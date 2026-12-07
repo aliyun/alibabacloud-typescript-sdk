@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUploadBlindWatermarkLinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the blind watermark file to upload.
+   * The name of the blind watermark file to be uploaded.
    * 
    * This parameter is required.
    * 

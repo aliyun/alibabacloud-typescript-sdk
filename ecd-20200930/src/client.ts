@@ -1448,7 +1448,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether Wuying Workspace in a specified region supports component disks.
+   * Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
    * 
    * @param request - CheckDcdSupportRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1479,7 +1479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether Wuying Workspace in a specified region supports component disks.
+   * Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
    * 
    * @param request - CheckDcdSupportRequest
    * @returns CheckDcdSupportResponse
@@ -6137,6 +6137,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates an Object Storage Service (OSS) path for a user and returns the path.
+   * 
+   * @param request - CreateUserOssPathRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateUserOssPathResponse
+   */
+  async createUserOssPathWithOptions(request: $_model.CreateUserOssPathRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUserOssPathResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateUserOssPath",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateUserOssPathResponse>(await this.callApi(params, req, runtime), new $_model.CreateUserOssPathResponse({}));
+  }
+
+  /**
+   * Creates an Object Storage Service (OSS) path for a user and returns the path.
+   * 
+   * @param request - CreateUserOssPathRequest
+   * @returns CreateUserOssPathResponse
+   */
+  async createUserOssPath(request: $_model.CreateUserOssPathRequest): Promise<$_model.CreateUserOssPathResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createUserOssPathWithOptions(request, runtime);
+  }
+
+  /**
    * Creates user tags based on the region ID and a list of tags.
    * 
    * @param request - CreateUserTagsRequest
@@ -6933,6 +6975,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified Wuying Cloud Computer classroom.
+   * 
    * @param request - DeleteEduRoomRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteEduRoomResponse
@@ -6966,6 +7010,8 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified Wuying Cloud Computer classroom.
+   * 
    * @param request - DeleteEduRoomRequest
    * @returns DeleteEduRoomResponse
    */
@@ -11282,8 +11328,8 @@ export default class Client extends OpenApi {
    * Queries the execution list and status of Cloud Assistant scripts.
    * 
    * @remarks
-   * - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-   * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+   * - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+   * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
    * 
    * @param request - DescribeInvocationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11328,6 +11374,10 @@ export default class Client extends OpenApi {
       query["InvokeStatus"] = request.invokeStatus;
     }
 
+    if (!$dara.isNull(request.jobId)) {
+      query["JobId"] = request.jobId;
+    }
+
     if (!$dara.isNull(request.maxResults)) {
       query["MaxResults"] = request.maxResults;
     }
@@ -11361,8 +11411,8 @@ export default class Client extends OpenApi {
    * Queries the execution list and status of Cloud Assistant scripts.
    * 
    * @remarks
-   * - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
-   * - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+   * - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
+   * - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
    * 
    * @param request - DescribeInvocationsRequest
    * @returns DescribeInvocationsResponse
@@ -11807,7 +11857,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+   * Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
    * 
    * @param request - DescribeOfficeSiteIpv6InfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11842,7 +11892,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+   * Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
    * 
    * @param request - DescribeOfficeSiteIpv6InfoRequest
    * @returns DescribeOfficeSiteIpv6InfoResponse
@@ -13773,7 +13823,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+   * Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
    * 
    * @param request - DescribeUnusualDesktopUserRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13816,7 +13866,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+   * Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
    * 
    * @param request - DescribeUnusualDesktopUserRequest
    * @returns DescribeUnusualDesktopUserResponse
@@ -13984,6 +14034,48 @@ export default class Client extends OpenApi {
   async describeUserConnectionRecords(request: $_model.DescribeUserConnectionRecordsRequest): Promise<$_model.DescribeUserConnectionRecordsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeUserConnectionRecordsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the Object Storage Service (OSS) paths associated with a specified user.
+   * 
+   * @param request - DescribeUserOssPathRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeUserOssPathResponse
+   */
+  async describeUserOssPathWithOptions(request: $_model.DescribeUserOssPathRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUserOssPathResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeUserOssPath",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeUserOssPathResponse>(await this.callApi(params, req, runtime), new $_model.DescribeUserOssPathResponse({}));
+  }
+
+  /**
+   * Queries the Object Storage Service (OSS) paths associated with a specified user.
+   * 
+   * @param request - DescribeUserOssPathRequest
+   * @returns DescribeUserOssPathResponse
+   */
+  async describeUserOssPath(request: $_model.DescribeUserOssPathRequest): Promise<$_model.DescribeUserOssPathResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeUserOssPathWithOptions(request, runtime);
   }
 
   /**
@@ -15619,6 +15711,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the export status and result URL of file transfer records based on the export task ID.
+   * 
+   * @param request - GetExportTransferFileRecordsResultRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetExportTransferFileRecordsResultResponse
+   */
+  async getExportTransferFileRecordsResultWithOptions(request: $_model.GetExportTransferFileRecordsResultRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetExportTransferFileRecordsResultResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetExportTransferFileRecordsResult",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetExportTransferFileRecordsResultResponse>(await this.callApi(params, req, runtime), new $_model.GetExportTransferFileRecordsResultResponse({}));
+  }
+
+  /**
+   * Queries the export status and result URL of file transfer records based on the export task ID.
+   * 
+   * @param request - GetExportTransferFileRecordsResultRequest
+   * @returns GetExportTransferFileRecordsResultResponse
+   */
+  async getExportTransferFileRecordsResult(request: $_model.GetExportTransferFileRecordsResultRequest): Promise<$_model.GetExportTransferFileRecordsResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getExportTransferFileRecordsResultWithOptions(request, runtime);
+  }
+
+  /**
    * Queries whether single sign-on (SSO) is enabled for an office network.
    * 
    * @param request - GetOfficeSiteSsoStatusRequest
@@ -15665,7 +15799,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the peripheral driver switch status based on the driver owner type.
+   * Queries the enabling status of peripheral drivers based on the driver ownership type.
    * 
    * @param request - GetPeripheralDriverSwitchStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15696,7 +15830,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the peripheral driver switch status based on the driver owner type.
+   * Queries the enabling status of peripheral drivers based on the driver ownership type.
    * 
    * @param request - GetPeripheralDriverSwitchStatusRequest
    * @returns GetPeripheralDriverSwitchStatusResponse
@@ -15704,6 +15838,52 @@ export default class Client extends OpenApi {
   async getPeripheralDriverSwitchStatus(request: $_model.GetPeripheralDriverSwitchStatusRequest): Promise<$_model.GetPeripheralDriverSwitchStatusResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getPeripheralDriverSwitchStatusWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the SAML IdP metadata in the configuration.
+   * 
+   * @param request - GetSamlIdpMetadataRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSamlIdpMetadataResponse
+   */
+  async getSamlIdpMetadataWithOptions(request: $_model.GetSamlIdpMetadataRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetSamlIdpMetadataResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.directoryId)) {
+      query["DirectoryId"] = request.directoryId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSamlIdpMetadata",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSamlIdpMetadataResponse>(await this.callApi(params, req, runtime), new $_model.GetSamlIdpMetadataResponse({}));
+  }
+
+  /**
+   * Queries the SAML IdP metadata in the configuration.
+   * 
+   * @param request - GetSamlIdpMetadataRequest
+   * @returns GetSamlIdpMetadataResponse
+   */
+  async getSamlIdpMetadata(request: $_model.GetSamlIdpMetadataRequest): Promise<$_model.GetSamlIdpMetadataResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getSamlIdpMetadataWithOptions(request, runtime);
   }
 
   /**
@@ -21900,7 +22080,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+   * Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
    * 
    * @param request - RemoveDesktopGroupConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21935,7 +22115,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+   * Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
    * 
    * @param request - RemoveDesktopGroupConfigRequest
    * @returns RemoveDesktopGroupConfigResponse
@@ -23620,7 +23800,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+   * Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
    * 
    * @param request - StopPostTransferLogToSlsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23644,7 +23824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+   * Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
    * 
    * @param request - StopPostTransferLogToSlsRequest
    * @returns StopPostTransferLogToSlsResponse

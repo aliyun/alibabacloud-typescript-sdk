@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUnusualDesktopUserRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return per page for paging in a paged query.
+   * The number of entries to return per page during paging in a paged query.
    * 
    * - Maximum value: 10.
    * - Default value: 10.
@@ -16,7 +16,7 @@ export class DescribeUnusualDesktopUserRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to start the next query. If NextToken is empty, no more results are available.
+   * The token used to start the next query. If this parameter is empty, no more results are available.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -36,8 +36,8 @@ export class DescribeUnusualDesktopUserRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - desktop: Cloud Desktop.
-   * - desktopGroup: Cloud Desktop pool.
+   * - desktop: cloud desktop.
+   * - desktopGroup: cloud desktop pool.
    * 
    * Default value: empty. If this parameter is left empty, only the total number of all resources is returned.
    * 

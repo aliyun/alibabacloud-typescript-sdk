@@ -13,7 +13,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   commandType?: string;
   /**
    * @remarks
-   * The encoding method of the returned data.
+   * The encoding format of the returned data.
    * 
    * @example
    * PlainText
@@ -21,7 +21,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   contentEncoding?: string;
   /**
    * @remarks
-   * The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.
+   * The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.
    * 
    * @example
    * ecd-7w78ozhjcwa3u****
@@ -31,7 +31,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
    * @remarks
    * The list of cloud desktop IDs.
    * 
-   * > The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
+   * > The `DesktopId` parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
    */
   desktopIds?: string[];
   /**
@@ -49,7 +49,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   includeInvokeDesktops?: boolean;
   /**
    * @remarks
-   * Specifies whether to return the output of the script execution in the results.
+   * Specifies whether to return the output information of the script execution in the result.
    * 
    * @example
    * false
@@ -57,7 +57,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   includeOutput?: boolean;
   /**
    * @remarks
-   * The execution ID of the script process. Obtained from the response of [RunCommand](~~RunCommand~~).
+   * The execution ID of the script process. This value is obtained from the response parameter of the [RunCommand](~~RunCommand~~) operation.
    * 
    * @example
    * t-hz0jdfwd9f****
@@ -65,7 +65,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   invokeId?: string;
   /**
    * @remarks
-   * The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.
+   * The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.
    * 
    * @example
    * Finished
@@ -73,7 +73,15 @@ export class DescribeInvocationsRequest extends $dara.Model {
   invokeStatus?: string;
   /**
    * @remarks
-   * The number of entries per page for a paged query.    
+   * The ID of the command task, which starts with ct-.
+   * 
+   * @example
+   * ct-0bf5d87fmqqmgxxxx
+   */
+  jobId?: string;
+  /**
+   * @remarks
+   * The number of entries per page for a paging query.    
    * 
    * - Maximum value: 50.
    * - Default value: 10.
@@ -84,7 +92,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+   * The pagination token. The value is the NextToken parameter value returned by the previous API call.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
@@ -92,7 +100,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The region ID. Call [DescribeRegions](~~DescribeRegions~~) to query the regions supported by Elastic Desktop Service.
+   * The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by cloud desktops.
    * 
    * This parameter is required.
    * 
@@ -111,6 +119,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
       includeOutput: 'IncludeOutput',
       invokeId: 'InvokeId',
       invokeStatus: 'InvokeStatus',
+      jobId: 'JobId',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
       regionId: 'RegionId',
@@ -128,6 +137,7 @@ export class DescribeInvocationsRequest extends $dara.Model {
       includeOutput: 'boolean',
       invokeId: 'string',
       invokeStatus: 'string',
+      jobId: 'string',
       maxResults: 'number',
       nextToken: 'string',
       regionId: 'string',

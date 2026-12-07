@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPeripheralDriverSwitchStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the API request.
+   * The ID of the request.
    * 
    * @example
    * A87DBB05-653A-5E4B-B72B-5F4A1E07****
@@ -13,7 +13,7 @@ export class GetPeripheralDriverSwitchStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The peripheral driver switch status for the queried owner type.
+   * The enabling status of the peripheral driver for the queried ownership type.
    * 
    * @example
    * ENABLED

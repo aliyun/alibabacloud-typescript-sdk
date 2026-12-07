@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $dara.Model {
   /**
    * @remarks
-   * The time when the script process was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The time when the script process was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-20T06:15:54Z
@@ -13,7 +13,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   creationTime?: string;
   /**
    * @remarks
-   * The cloud desktop ID.
+   * The ID of the cloud desktop.
    * 
    * @example
    * ecd-7w78ozhjcwa3u****
@@ -21,7 +21,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   desktopId?: string;
   /**
    * @remarks
-   * The cloud desktop name.
+   * The name of the cloud desktop.
    * 
    * @example
    * demo1234
@@ -29,7 +29,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   desktopName?: string;
   /**
    * @remarks
-   * The length of the truncated and discarded text after the text length in the Output field exceeds 24 KB.
+   * The length of the truncated and discarded text when the text length in the Output field exceeds 24 KB.
    * 
    * @example
    * 0
@@ -37,22 +37,22 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   dropped?: number;
   /**
    * @remarks
-   * The error code that indicates the reason for a command delivery failure or execution failure. Valid values:
+   * The error code for the failure to deliver or execute the command. Valid values:
    * 
-   * - Empty: The command ran normally.
+   * - Empty: The command runs normally.
    * - InstanceNotExists: The specified cloud desktop does not exist or has been released.
-   * - InstanceReleased: The cloud desktop was released during task execution.
+   * - InstanceReleased: The cloud desktop was released during the task execution.
    * - InstanceNotRunning: The cloud desktop was not running when the task was created.
    * - CommandNotApplicable: The command is not applicable to the specified cloud desktop.
    * - ClientNotRunning: The Cloud Assistant client is not running.
    * - ClientNotResponse: The Cloud Assistant client is not responding.
    * - ClientIsUpgrading: The Cloud Assistant client is being upgraded.
    * - ClientNeedUpgrade: The Cloud Assistant client needs to be upgraded.
-   * - DeliveryTimeout: Command delivery timed out.
-   * - ExecutionTimeout: Command execution timed out.
+   * - DeliveryTimeout: The command delivery timed out.
+   * - ExecutionTimeout: The command execution timed out.
    * - ExecutionException: An exception occurred during command execution.
-   * - ExecutionInterrupted: Command execution was interrupted.
-   * - ExitCodeNonzero: Command execution completed with a non-zero exit code.
+   * - ExecutionInterrupted: The command execution task was interrupted.
+   * - ExitCodeNonzero: The command execution completed, but the exit code is not 0.
    * 
    * @example
    * InstanceNotExists
@@ -60,22 +60,22 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   errorCode?: string;
   /**
    * @remarks
-   * The detailed information about the reason for a command delivery failure or execution failure. Valid values:
+   * The details about the failure to deliver or execute the command. Valid values:
    * 
-   * - Empty: The command ran normally.
+   * - Empty: The command runs normally.
    * - the specified instance does not exists: The specified cloud desktop does not exist or has been released.
-   * - the instance has released when create task: The cloud desktop was released during task execution.
+   * - the instance has released when create task: The cloud desktop was released during the task execution.
    * - the instance is not running when create task: The cloud desktop was not running when the task was created.
    * - the command is not applicable: The command is not applicable to the specified cloud desktop.
    * - the aliyun service is not running on the instance: The Cloud Assistant client is not running.
    * - the aliyun service in the instance does not response: The Cloud Assistant client is not responding.
    * - the aliyun service in the instance is upgrading now: The Cloud Assistant client is being upgraded.
    * - the aliyun service in the instance need upgrade: The Cloud Assistant client needs to be upgraded.
-   * - the command delivery has been timeout: Command delivery timed out.
-   * - the command execution has been timeout: Command execution timed out.
+   * - the command delivery has been timeout: The command delivery timed out.
+   * - the command execution has been timeout: The command execution timed out.
    * - the command execution got an exception: An exception occurred during command execution.
-   * - the command execution has been interrupted: Command execution was interrupted.
-   * - the command execution exit code is not zero: Command execution completed with a non-zero exit code.
+   * - the command execution has been interrupted: The command execution task was interrupted.
+   * - the command execution exit code is not zero: The command execution completed, but the exit code is not 0.
    * 
    * @example
    * The specified instance does not exist.
@@ -91,7 +91,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   exitCode?: number;
   /**
    * @remarks
-   * The time when the script process ended. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The end time of the script process. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-20T06:15:56Z
@@ -99,7 +99,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   finishTime?: string;
   /**
    * @remarks
-   * The script execution status on a single cloud desktop.
+   * The script execution status of a single cloud desktop.
    * 
    * @example
    * Success
@@ -107,7 +107,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   invocationStatus?: string;
   /**
    * @remarks
-   * jvs agent id。
+   * The JVS agent ID.
    * 
    * @example
    * jvs-7xjos2l****
@@ -115,10 +115,10 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   jvsAgentId?: string;
   /**
    * @remarks
-   * The output of the script process.
+   * The output information of the script process.
    * 
-   * - If the request parameter IncludeOutput is set to false, Output is not returned.
-   * - If the request parameter ContentEncoding is set to Base64, Output is the Base64-encoded output.
+   * - If the `IncludeOutput` request parameter is set to false, Output is not returned.
+   * - If the `ContentEncoding` request parameter is set to Base64, Output is the output information encoded in Base64.
    * 
    * @example
    * OutPutTestmsg
@@ -134,7 +134,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   repeats?: number;
   /**
    * @remarks
-   * The time when the script process started running on the cloud desktop. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The time when the script process started to execute on the cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-20T06:15:55Z
@@ -142,7 +142,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   startTime?: string;
   /**
    * @remarks
-   * The time when the execution was stopped, if StopInvocation was called. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The time when the execution was stopped if the StopInvocation operation was called. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-25T09:15:47Z
@@ -150,7 +150,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
   stopTime?: string;
   /**
    * @remarks
-   * The time when the task status was last updated. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The time when the task status was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-25T06:15:56Z
@@ -208,7 +208,7 @@ export class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends $d
 export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   /**
    * @remarks
-   * The script content, transmitted in Base64 encoding.
+   * The script content, which is encoded in Base64 before transmission.
    * 
    * @example
    * cnBtIC1xYSB8IGdyZXAgdnNm****
@@ -224,7 +224,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   commandType?: string;
   /**
    * @remarks
-   * The time when the task was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+   * The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
    * 
    * @example
    * 2020-12-19T09:15:46Z
@@ -233,8 +233,8 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   /**
    * @remarks
    * The cloud desktop scenario. Valid values:
-   * - Classic: Classic cloud desktop scenario.
-   * - JvsClaw: JVS Claw cloud desktop scenario.
+   * - Classic: The classic cloud desktop scenario.
+   * - JvsClaw: The JVS Claw cloud desktop scenario.
    * 
    * @example
    * Classic
@@ -242,7 +242,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   desktopScenario?: string;
   /**
    * @remarks
-   * The end user ID.
+   * The ID of the end user.
    * 
    * @example
    * User1
@@ -250,22 +250,22 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   endUserId?: string;
   /**
    * @remarks
-   * The overall execution status of the script. The overall execution status is determined by the combined execution status of all cloud desktops in this invocation. Valid values:
+   * The overall execution status of the script. The overall execution status depends on the combined execution status of all cloud desktops in the current invocation. Valid values:
    * 
-   * - Pending: The system is validating or sending the command. The overall execution status is Pending if at least one cloud desktop has a script execution status of Pending.
-   * - Running: The command is running on the cloud desktop. The overall execution status is Running if at least one cloud desktop has a script execution status of Running.
-   * - Success: The overall execution status is Success if the script execution status on each cloud desktop is Stopped or Success, and at least one cloud desktop has a script execution status of Success.
-   * - Failed: The overall execution status is Failed if the script execution status on each cloud desktop is Stopped or Failed. The return value is Failed if one or more of the following statuses occur on a cloud desktop:
-   *     - Command validation failed (Invalid).
-   *     - Command delivery failed (Aborted).
-   *     - Command execution completed but the exit code is non-zero (Failed).
-   *     - Command execution timed out (Timeout).
-   *     - Command execution encountered an exception (Error).
-   * - Stopping: The task is being stopped. The overall execution status is Stopping if at least one instance has a script execution status of Stopping.
-   * - Stopped: The task is stopped. The overall execution status is Stopped if the script execution status on all instances is Stopped. The return value is Stopped if the script execution status on an instance is one of the following:
-   *     - Task cancelled (Cancelled).
-   *     - Task terminated (Terminated).
-   * - PartialFailed: The overall execution status is PartialFailed if some instances succeeded and some instances failed. The script execution status on each instance is Success, Failed, or Stopped.
+   * - Pending: The system is verifying or sending the command. If the script execution status of at least one cloud desktop is Pending, the overall execution status is Pending.
+   * - Running: The command is running on the cloud desktops. If the script execution status of at least one cloud desktop is Running, the overall execution status is Running.
+   * - Success: The script execution status on all cloud desktops is Stopped or Success, and the script execution status on at least one cloud desktop is Success. In this case, the overall execution status is Success.
+   * - Failed: The script execution status on all cloud desktops is Stopped or Failed. In this case, the overall execution status is Failed. If the script execution status on a cloud desktop is one of the following, the returned value is Failed:
+   *     - Invalid: Command verification failed.
+   *     - Aborted: Command sending failed.
+   *     - Failed: Command execution completed but the exit code is not 0.
+   *     - Timeout: Command execution timed out.
+   *     - Error: An exception occurred during command execution.
+   * - Stopping: The task is being stopped. If the script execution status of at least one instance is Stopping, the overall execution status is Stopping.
+   * - Stopped: The task is stopped. If the script execution status of all instances is Stopped, the overall execution status is Stopped. If the script execution status on an instance is one of the following, the returned value is Stopped:
+   *     - Cancelled: The task is canceled.
+   *     - Terminated: The task is terminated.
+   * - PartialFailed: The execution succeeded on some instances and failed on others. If the script execution status of all instances is Success, Failed, or Stopped, the overall execution status is PartialFailed.
    * 
    * @example
    * Pending
@@ -273,7 +273,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   invocationStatus?: string;
   /**
    * @remarks
-   * The total number of cloud desktops on which the script was executed.
+   * The total number of cloud desktops on which the script is executed.
    * 
    * @example
    * 1
@@ -281,7 +281,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
   invokeDesktopCount?: number;
   /**
    * @remarks
-   * The total number of cloud desktops on which the script was executed successfully.
+   * The total number of cloud desktops on which the script is successfully executed.
    * 
    * @example
    * 1
@@ -300,6 +300,15 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
    * t-hz0jdfwd9f****
    */
   invokeId?: string;
+  /**
+   * @remarks
+   * The ID of the command task, which starts with ct-.
+   * The ID of the first task in the invocation record.
+   * 
+   * @example
+   * ct-0bf5d87fmqqmgxxxx
+   */
+  jobId?: string;
   static names(): { [key: string]: string } {
     return {
       commandContent: 'CommandContent',
@@ -312,6 +321,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
       invokeDesktopSucceedCount: 'InvokeDesktopSucceedCount',
       invokeDesktops: 'InvokeDesktops',
       invokeId: 'InvokeId',
+      jobId: 'JobId',
     };
   }
 
@@ -327,6 +337,7 @@ export class DescribeInvocationsResponseBodyInvocations extends $dara.Model {
       invokeDesktopSucceedCount: 'number',
       invokeDesktops: { 'type': 'array', 'itemType': DescribeInvocationsResponseBodyInvocationsInvokeDesktops },
       invokeId: 'string',
+      jobId: 'string',
     };
   }
 
@@ -350,7 +361,7 @@ export class DescribeInvocationsResponseBody extends $dara.Model {
   invocations?: DescribeInvocationsResponseBodyInvocations[];
   /**
    * @remarks
-   * The pagination token returned in this call.
+   * The pagination token returned by the current call.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****

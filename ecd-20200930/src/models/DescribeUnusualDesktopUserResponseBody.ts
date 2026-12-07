@@ -21,7 +21,7 @@ export class DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers extends $
   officeSiteName?: string;
   /**
    * @remarks
-   * The resource ID, which is the Cloud Desktop ID or Cloud Desktop pool ID.
+   * The resource ID, which is the cloud desktop ID or cloud desktop pool ID.
    * 
    * @example
    * ecd-65zx70kkumz38p3v*
@@ -29,7 +29,7 @@ export class DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers extends $
   resourceId?: string;
   /**
    * @remarks
-   * The resource name, which is the Cloud Desktop name or Cloud Desktop pool name.
+   * The resource name, which is the cloud desktop name or cloud desktop pool name.
    * 
    * @example
    * user01\"s desktop
@@ -37,7 +37,7 @@ export class DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers extends $
   resourceName?: string;
   /**
    * @remarks
-   * The resource type. A value of desktop indicates a Cloud Desktop, and a value of desktopGroup indicates a Cloud Desktop pool.
+   * The resource type. A value of desktop indicates a cloud desktop, and a value of desktopGroup indicates a cloud desktop pool.
    * 
    * @example
    * desktop
@@ -85,7 +85,7 @@ export class DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers extends $
 export class DescribeUnusualDesktopUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token used to start the next query. If NextToken is empty, no more results are available.
+   * The token used to start the next query. If this parameter is empty, no more results are available.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -109,7 +109,7 @@ export class DescribeUnusualDesktopUserResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and unavailable AD domain account name.
+   * The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and the names of the unavailable AD domain accounts.
    */
   unusualDesktopUsers?: DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers[];
   static names(): { [key: string]: string } {

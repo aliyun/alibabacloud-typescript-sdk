@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPeripheralDriverSwitchStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The owner type of the peripheral driver to query.
+   * The ownership type of the peripheral driver to query.
    * 
    * This parameter is required.
    * 

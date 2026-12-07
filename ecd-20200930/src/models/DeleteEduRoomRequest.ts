@@ -5,12 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEduRoomRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the classroom to delete.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * er-0bzwt****
    */
   eduRoomId?: string;
   /**
    * @remarks
+   * The region ID.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * cn-hangzhou
    */
   regionId?: string;
   static names(): { [key: string]: string } {

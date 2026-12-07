@@ -13,7 +13,7 @@ export class DescribeResourcePackageQuotaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total resource plan quota.
+   * The total quota of resource plans.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeResourcePackageQuotaResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The used resource plan quota.
+   * The used quota of resource plans.
    * 
    * @example
    * 3
