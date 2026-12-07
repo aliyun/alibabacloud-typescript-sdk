@@ -5,12 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class AddMembersRequest extends $dara.Model {
   /**
    * @remarks
+   * The list of member ARNs.
+   * 
    * This parameter is required.
-   * 
-   * @example
-   * Ram User Example value: acs:ram::113545727984****:user/20468369839086****
-   * 
-   * Ram Role Example value: acs:ram::113545727984****:role/aliyunemrsparkjobrundefaultrole
    */
   memberArns?: string[];
   /**

@@ -1943,7 +1943,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a job run.
+   * Retrieves the details of a job run.
    * 
    * @param request - GetJobRunRequest
    * @param headers - map
@@ -1976,7 +1976,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a job run.
+   * Retrieves the details of a job run.
    * 
    * @param request - GetJobRunRequest
    * @returns GetJobRunResponse
@@ -3702,7 +3702,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists secrets.
+   * Lists ciphertexts.
    * 
    * @param request - ListSecretValueRequest
    * @param headers - map
@@ -3729,7 +3729,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists secrets.
+   * Lists ciphertexts.
    * 
    * @param request - ListSecretValueRequest
    * @returns ListSecretValueResponse

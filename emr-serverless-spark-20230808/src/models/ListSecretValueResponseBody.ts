@@ -13,7 +13,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The content of the secret.
+   * The ciphertext content.
    * 
    * @example
    * password
@@ -45,7 +45,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The name of the secret.
+   * The ciphertext name.
    * 
    * @example
    * mysecret
@@ -53,7 +53,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The secret ID.
+   * The ciphertext ID.
    * 
    * @example
    * st-xxxxxxxxxxxx
@@ -61,7 +61,7 @@ export class ListSecretValueResponseBodySecrets extends $dara.Model {
   secretId?: string;
   /**
    * @remarks
-   * The type of the secret. The value is fixed to secret.
+   * The ciphertext type. The value is fixed to secret.
    * 
    * @example
    * secret
@@ -113,7 +113,7 @@ export class ListSecretValueResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of secrets.
+   * The list of ciphertexts.
    */
   secrets?: ListSecretValueResponseBodySecrets[];
   static names(): { [key: string]: string } {
