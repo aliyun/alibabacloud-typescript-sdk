@@ -63,7 +63,7 @@ export class OnsConsumerAccumulateResponseBodyDataDetailInTopicList extends $dar
 export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The transactions per second (TPS) for message consumption performed by consumers in the group.
+   * The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.
    * 
    * @example
    * 10
@@ -71,7 +71,9 @@ export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
   consumeTps?: number;
   /**
    * @remarks
-   * The consumption latency.
+   * The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.
+   * 
+   * Unit: milliseconds.
    * 
    * @example
    * 10000
@@ -80,7 +82,9 @@ export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
   detailInTopicList?: OnsConsumerAccumulateResponseBodyDataDetailInTopicList;
   /**
    * @remarks
-   * The point in time when the latest message consumed by a consumer in the consumer group was produced.
+   * The production time of the most recently consumed message in the consumer instance group under the group ID.
+   * 
+   * Unit: UNIX timestamp in milliseconds.
    * 
    * @example
    * 1566231000000
@@ -88,10 +92,11 @@ export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
   lastTimestamp?: number;
   /**
    * @remarks
-   * Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:
+   * Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:
    * 
-   * *   **true**: The consumer group is online.
-   * *   **false**: The consumer group is offline.
+   * - **true**: The group ID is online.
+   * 
+   * - **false**: The group ID is offline.
    * 
    * @example
    * true
@@ -99,7 +104,7 @@ export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
   online?: boolean;
   /**
    * @remarks
-   * The total number of accumulated messages in all topics to which the consumer group subscribes.
+   * The total number of backlogged messages for all topics to which the group ID subscribes.
    * 
    * @example
    * 100
@@ -142,12 +147,12 @@ export class OnsConsumerAccumulateResponseBodyData extends $dara.Model {
 export class OnsConsumerAccumulateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The message accumulation information about topics to which the specified consumer subscribes.
+   * The message consumption backlog of the specified consumer.
    */
   data?: OnsConsumerAccumulateResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.
    * 
    * @example
    * CE817BFF-B389-43CD-9419-95011AC9****

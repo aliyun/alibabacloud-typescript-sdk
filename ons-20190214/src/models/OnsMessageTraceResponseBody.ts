@@ -61,7 +61,7 @@ export class OnsMessageTraceResponseBody extends $dara.Model {
   data?: OnsMessageTraceResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The ID of the request. This is a common parameter. Each request has a unique ID. Use this ID to troubleshoot issues.
    * 
    * @example
    * EAE5BE23-37A1-4354-94D6-E44AE17E****

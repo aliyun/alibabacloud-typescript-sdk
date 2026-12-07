@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsDLQMessageResendByIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group in which you want to query dead-letter messages.
+   * The ID of the consumer group.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsDLQMessageResendByIdRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the instance in which the dead-letter message you want to query resides.
+   * The ID of the instance corresponding to the message to be queried.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -23,7 +23,7 @@ export class OnsDLQMessageResendByIdRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the dead-letter message that you want to send to a consumer group for consumption.
+   * The ID of the message.
    * 
    * This parameter is required.
    * 

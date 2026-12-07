@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsGroupCreateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * A common parameter. The ID of the request is unique for each request. Use this ID to troubleshoot and locate issues.
    * 
    * @example
    * A07E3902-B92E-44A6-B6C5-6AA111111****

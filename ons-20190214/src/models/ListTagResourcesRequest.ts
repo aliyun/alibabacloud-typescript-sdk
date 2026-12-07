@@ -7,10 +7,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag that you want to detach from the resource.
+   * The tag key of the resource.
    * 
-   * *   If you include this parameter in a request, the value of this parameter cannot be an empty string.
-   * *   The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+   * - If you specify this parameter, the value cannot be an empty string.
+   * - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
    * 
    * @example
    * CartService
@@ -18,10 +18,10 @@ export class ListTagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag that you want to query.
+   * The tag value of the resource.
    * 
-   * *   The value of this parameter can be an empty string.
-   * *   The tag key must be 1 to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+   * - If you specify this parameter, the value can be an empty string.
+   * - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
    * 
    * @example
    * ServiceA
@@ -53,9 +53,8 @@ export class ListTagResourcesRequestTag extends $dara.Model {
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ApsaraMQ for RocketMQ instance to which the resource whose tags you want to query belongs.
-   * 
-   * > This parameter is required when you query the tags of a topic or a group.
+   * The instance ID of the resource to which the tags to be queried are bound.
+   * > If you want to query the tags of a topic or a group, you must specify this parameter.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -63,7 +62,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The token that determines the start point of the next query.
+   * The token used to start the next query.
    * 
    * @example
    * caeba0****be03f84eb48b699f0a4883
@@ -79,11 +78,11 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceId?: string[];
   /**
    * @remarks
-   * The type of the resource whose tags you want to query. Valid values:
+   * The resource type. Valid values:
    * 
-   * *   **INSTANCE**
-   * *   **TOPIC**
-   * *   **GROUP**
+   * - **INSTANCE**
+   * - **TOPIC**
+   * - **GROUP**
    * 
    * This parameter is required.
    * 
@@ -93,7 +92,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags that you want to query. A maximum of 20 tags can be included in the list.
+   * The list of tags. The list can contain up to 20 elements.
    */
   tag?: ListTagResourcesRequestTag[];
   static names(): { [key: string]: string } {

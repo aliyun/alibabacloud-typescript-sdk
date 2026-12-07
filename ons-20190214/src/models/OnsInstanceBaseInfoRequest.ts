@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsInstanceBaseInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance that you want to query.
+   * The ID of the instance.
    * 
    * This parameter is required.
    * 

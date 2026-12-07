@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance
+   * The instance ID.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -13,7 +13,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Indicates the ID of the resource.
+   * The resource ID.
    * 
    * @example
    * TopicA
@@ -21,11 +21,11 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The type of the resource whose tags you want to query.
+   * The resource type.
    * 
-   * *   ALIYUN::MQ::INSTANCE: indicates that the resource is a ApsaraMQ for RocketMQ instance.
-   * *   ALIYUN::MQ::TOPIC: indicates that the resource is a topic.
-   * *   ALIYUN::MQ::GROUP: indicates that the resource is a group.
+   * - ALIYUN::MQ::INSTANCE: The resource is an instance.
+   * - ALIYUN::MQ::TOPIC: The resource is a topic.
+   * - ALIYUN::MQ::GROUP: The resource is a group.
    * 
    * @example
    * ALIYUN::MQ::TOPIC
@@ -79,7 +79,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token that determines the start point of the next query.
+   * The token used to start the next query.
    * 
    * @example
    * caeba0****be03f84eb48b699f0a4883
@@ -87,7 +87,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 301D2CBE-66F8-403D-AEC0-82582478****
@@ -95,7 +95,7 @@ export class ListTagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Details of the resource and tags, including the resource ID, the resource type, tag keys, and tag values.
+   * The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
    */
   tagResources?: ListTagResourcesResponseBodyTagResources[];
   static names(): { [key: string]: string } {

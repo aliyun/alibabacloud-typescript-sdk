@@ -209,7 +209,7 @@ export class OnsTraceGetResultResponseBodyTraceDataTraceList extends $dara.Model
 export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   /**
    * @remarks
-   * The point in time when the task was created.
+   * The creation time of the query task.
    * 
    * @example
    * 1570966857000
@@ -217,7 +217,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The ID of the instance
+   * The instance ID.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -225,7 +225,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the message that is queried.
+   * The message ID that corresponds to the query task.
    * 
    * @example
    * 1E05791C117818B4AAC23B1BB0CE****
@@ -233,7 +233,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   msgId?: string;
   /**
    * @remarks
-   * The key of the message that is queried.
+   * The message key that corresponds to the query task.
    * 
    * @example
    * ORDERID_100
@@ -241,7 +241,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   msgKey?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The ID of the query task.
    * 
    * @example
    * 272967562652883649157096685****
@@ -249,11 +249,13 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   queryId?: string;
   /**
    * @remarks
-   * The status of the task. Valid values:
+   * The result of the query task. Valid values:
    * 
-   * *   **finish**: The task is complete.
-   * *   **working**: The task is in progress.
-   * *   **removed**: The task is deleted.
+   * - **finish**: The query is complete.
+   * 
+   * - **working**: The query is in progress.
+   * 
+   * - **removed**: The task is deleted.
    * 
    * @example
    * finish
@@ -261,7 +263,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The topic in which the message is stored.
+   * The topic of the query task.
    * 
    * @example
    * test
@@ -270,7 +272,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   traceList?: OnsTraceGetResultResponseBodyTraceDataTraceList;
   /**
    * @remarks
-   * The most recent point in time when the task was updated.
+   * The last update time of the query task.
    * 
    * @example
    * 1570966877000
@@ -278,7 +280,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
   updateTime?: number;
   /**
    * @remarks
-   * The ID of the user who created the task.
+   * The ID of the user who initiated the query.
    * 
    * @example
    * 27296756265288****
@@ -329,7 +331,7 @@ export class OnsTraceGetResultResponseBodyTraceData extends $dara.Model {
 export class OnsTraceGetResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
    * 
    * @example
    * 84EE24D2-851F-40D6-B99E-4D6AB909****
@@ -337,7 +339,7 @@ export class OnsTraceGetResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the message trace.
+   * The details of the query task results.
    */
   traceData?: OnsTraceGetResultResponseBodyTraceData;
   static names(): { [key: string]: string } {

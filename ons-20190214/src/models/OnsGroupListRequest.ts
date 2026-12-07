@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class OnsGroupListRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag that is attached to the consumer group. This parameter is not required. If you configure this parameter, you must configure the **Key** parameter.**** If you configure both the Key and Value parameters, the consumer groups are filtered based on the specified tag. If you do not configure these parameters, all consumer groups are queried.
+   * The tag key of the group ID. You must specify both **Key** and **Value** or leave both empty. If you specify both, the system filters group IDs based on the tag. If you leave both empty, all group IDs are queried.
    * 
-   * *   The value of this parameter cannot be an empty string.
-   * *   The tag value must be 1 to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+   * - If you specify this parameter, the value cannot be an empty string.
+   * - The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -18,10 +18,10 @@ export class OnsGroupListRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag that is attached to the group. This parameter is not required. If you configure this parameter, you must configure the **Key** parameter.**** If you configure both the Key and Value parameters, the consumer groups are filtered based on the specified tag. If you do not configure these parameters, all consumer groups are queried.
+   * The tag value of the group ID. You must specify both **Key** and **Value** or leave both empty. If you specify both, the system filters group IDs based on the tag. If you leave both empty, all group IDs are queried.
    * 
-   * *   The value of this parameter can be an empty string.
-   * *   The tag key must be 1 to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+   * - If you specify this parameter, the value can be an empty string.
+   * - The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -55,9 +55,9 @@ export class OnsGroupListRequestTag extends $dara.Model {
 export class OnsGroupListRequest extends $dara.Model {
   /**
    * @remarks
-   * This parameter is required only when you query specific consumer groups by using the fuzzy search method. If this parameter is not configured, the system queries all consumer groups that can be accessed by the current account.
+   * The group ID used for fuzzy match. If you do not specify this parameter, all group IDs are queried.
    * 
-   * If you set this parameter to GID_ABC, the information about the consumer groups whose IDs contain GID_ABC is returned. For example, the information about the GID_test_GID_ABC_123 and GID_ABC_356 consumer groups is returned.
+   * If you enter GID_ABC, a fuzzy match is performed by using prefix and suffix matching. All group IDs that contain \*GID_ABC\* are returned, such as GID_test_GID_ABC_123 and GID_ABC_356.
    * 
    * @example
    * GID_test_group_id
@@ -65,10 +65,10 @@ export class OnsGroupListRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The protocol over which the queried consumer group publishes and subscribes to messages. All clients in a consumer group communicate with the ApsaraMQ for RocketMQ broker over the same protocol. You must create different consumer groups for TCP clients and HTTP clients. Valid values:
+   * The protocol applicable to the queried group IDs. Group IDs for the TCP protocol and the HTTP protocol cannot be shared and must be created separately. Valid values:
    * 
-   * *   **tcp**: specifies that the consumer group publishes or subscribes to messages over TCP. This value is the default value.
-   * *   **http**: specifies that the consumer group publishes or subscribes to messages over HTTP.
+   * - **tcp**: the default value. This value indicates that the group ID is applicable only to message sending and receiving over the TCP protocol.
+   * - **http**: This value indicates that the group ID is applicable only to message sending and receiving over the HTTP protocol.
    * 
    * @example
    * tcp
@@ -76,7 +76,7 @@ export class OnsGroupListRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The ID of the instance to which the consumer group you want to query belongs.
+   * The instance ID corresponding to the group ID for which you want to retrieve the resources.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -84,7 +84,23 @@ export class OnsGroupListRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The list of tags that are attached to the consumer group. A maximum of 20 tags can be included in the list.
+   * The maximum number of entries per page. Valid values: 1 to 1000. If you do not specify this parameter, pagination is not applied and all data is returned for compatibility with earlier API versions. If you specify this parameter, pagination is applied.
+   * 
+   * @example
+   * 10
+   */
+  maxResults?: number;
+  /**
+   * @remarks
+   * The NextToken returned from the previous call. Do not specify this parameter for the first query. You must specify this parameter together with MaxResults. If you specify only this parameter, a parameter error is reported.
+   * 
+   * @example
+   * FFmyTO70tTpLG6I3FmYAXG****
+   */
+  nextToken?: string;
+  /**
+   * @remarks
+   * The list of tags bound to the group IDs. The list can contain up to 20 elements.
    */
   tag?: OnsGroupListRequestTag[];
   static names(): { [key: string]: string } {
@@ -92,6 +108,8 @@ export class OnsGroupListRequest extends $dara.Model {
       groupId: 'GroupId',
       groupType: 'GroupType',
       instanceId: 'InstanceId',
+      maxResults: 'MaxResults',
+      nextToken: 'NextToken',
       tag: 'Tag',
     };
   }
@@ -101,6 +119,8 @@ export class OnsGroupListRequest extends $dara.Model {
       groupId: 'string',
       groupType: 'string',
       instanceId: 'string',
+      maxResults: 'number',
+      nextToken: 'string',
       tag: { 'type': 'array', 'itemType': OnsGroupListRequestTag },
     };
   }

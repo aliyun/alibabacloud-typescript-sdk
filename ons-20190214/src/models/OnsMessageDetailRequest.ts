@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsMessageDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ApsaraMQ for RocketMQ Instance.
+   * The ID of the ApsaraMQ for RocketMQ instance.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsMessageDetailRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the message that you want to query.
+   * The ID of the message to query. This is the message ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class OnsMessageDetailRequest extends $dara.Model {
   msgId?: string;
   /**
    * @remarks
-   * The name of the topic in which the message you want to query is stored.
+   * The topic of the message to query.
    * 
    * This parameter is required.
    * 

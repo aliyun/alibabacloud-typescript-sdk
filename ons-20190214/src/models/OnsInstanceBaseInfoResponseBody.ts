@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $dara.Model {
   /**
    * @remarks
-   * The private HTTP endpoint of the instance.
+   * The internal endpoint for the HTTP protocol.
    * 
    * @example
    * http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com
@@ -13,7 +13,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $d
   httpInternalEndpoint?: string;
   /**
    * @remarks
-   * The public HTTP endpoint of the instance.
+   * The public endpoint for the HTTP protocol.
    * 
    * @example
    * http://138015630679****.mqrest.cn-chengdu.aliyuncs.com
@@ -21,7 +21,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $d
   httpInternetEndpoint?: string;
   /**
    * @remarks
-   * The public HTTPS endpoint of the instance.
+   * The public endpoint for the HTTPS protocol.
    * 
    * @example
    * https://138015630679****.mqrest.cn-chengdu.aliyuncs.com
@@ -29,7 +29,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $d
   httpInternetSecureEndpoint?: string;
   /**
    * @remarks
-   * The private TCP endpoint of the instance.
+   * The internal endpoint for the TCP protocol.
    * 
    * @example
    * http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080
@@ -37,16 +37,12 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $d
   tcpEndpoint?: string;
   /**
    * @remarks
-   * The public TCP endpoint of the instance.
-   * 
-   * *   Only instances that are deployed in the China (Chengdu), China (Qingdao), or China (Shenzhen) region can be accessed by using public TCP endpoints.
-   * 
-   * *   Before you use a public TCP endpoint, make sure that your client SDK meets the following requirements:
-   * 
-   *     *   TCP client SDK for Java: V2.0.0.Final or later For more information, see [Release notes for the SDK for Java](https://help.aliyun.com/document_detail/325569.html).
-   *     *   TCP client SDK for C++: V3.0.0 or later For more information, see [Release notes for the SDK for C++](https://help.aliyun.com/document_detail/325570.html).
-   * 
-   * *   You are charged for Internet traffic when you use a public TCP endpoint. For more information, see [Internet traffic fee](https://help.aliyun.com/document_detail/325571.html).
+   * The public endpoint for the TCP protocol.
+   * - Only instances in the China (Chengdu), China (Qingdao), or China (Shenzhen) region support public endpoints for the TCP protocol.
+   * - To use a public endpoint for the TCP protocol, you must upgrade the client SDK to the corresponding version:
+   *      - TCP SDK for Java: version 2.0.0.Final or later. For more information, see [Release notes for TCP SDK for Java](https://help.aliyun.com/document_detail/325569.html).
+   *      - TCP SDK for C++: version 3.0.0 or later. For more information, see [Release notes for TCP SDK for C++](https://help.aliyun.com/document_detail/325570.html).
+   * - You are charged for Internet traffic when you use a public endpoint for the TCP protocol. For more information about billing, see [Internet traffic fees](https://help.aliyun.com/document_detail/325571.html).
    * 
    * @example
    * http://MQ_INST_138015630679****_BAAy1Hac.mq.cn-chengdu.aliyuncs.com:80
@@ -84,7 +80,8 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends $d
 export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model {
   /**
    * @remarks
-   * The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.
+   * The time when the instance was created.
+   * The value of this parameter is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1570701259403
@@ -92,15 +89,16 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   createTime?: string;
   /**
    * @remarks
-   * The endpoints used to access ApsaraMQ for RocketMQ over different protocols.
+   * The endpoints for different protocols.
    */
   endpoints?: OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints;
   /**
    * @remarks
-   * Indicates whether the instance uses a namespace. Valid values:
+   * Specifies whether the instance has a namespace. Valid values:
    * 
-   * *   **true**: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.
-   * *   **false**: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.
+   * - **true**: The instance has an independent namespace. Resource names must be unique within the instance but can be duplicated across instances.
+   * 
+   * - **false**: The instance does not have an independent namespace. Resource names must be globally unique within and across instances.
    * 
    * @example
    * true
@@ -108,7 +106,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   independentNaming?: boolean;
   /**
    * @remarks
-   * The ID of the instance
+   * The instance ID.
    * 
    * @example
    * MQ_INST_138015630679****_BAAy1Hac
@@ -126,12 +124,15 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   instanceName?: string;
   /**
    * @remarks
-   * The status of the instance. Valid values:
+   * The instance status. Valid values:
    * 
-   * *   **0**: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.
-   * *   **2**: The instance has overdue payments. This value is valid only for Standard Edition instances.
-   * *   **5**: The instance is running. This value is valid for Standard Edition instances and Enterprise Platinum Edition instances.
-   * *   **7**: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.
+   * - **0**: The Enterprise Platinum Edition instance is in deployment.
+   * 
+   * - **2**: The standard instance has an overdue payment.
+   * 
+   * - **5**: The standard instance or Enterprise Platinum Edition instance is running.
+   * 
+   * - **7**: The Enterprise Platinum Edition instance is being upgraded and is active.
    * 
    * @example
    * 5
@@ -139,12 +140,13 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   instanceStatus?: number;
   /**
    * @remarks
-   * The instance type. Valid values:
+   * The type of the instance. Valid values:
    * 
-   * *   **1**: Standard Edition instances that use the pay-as-you-go billing method.
-   * *   **2**: Enterprise Platinum Edition instances that use the subscription billing method.
+   * - **1**: standard (pay-as-you-go) instance
    * 
-   * For information about the editions and specifications of ApsaraMQ for RocketMQ instances, see [Instance editions](https://help.aliyun.com/document_detail/185261.html).
+   * - **2**: Enterprise Platinum Edition (subscription) instance
+   * 
+   * For more information about the instance types and specifications of ApsaraMQ for RocketMQ, see [Instance specifications](https://help.aliyun.com/document_detail/185261.html).
    * 
    * @example
    * 2
@@ -152,11 +154,11 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   instanceType?: number;
   /**
    * @remarks
-   * The maximum messaging transactions per second (TPS). Valid values: 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
+   * The maximum transactions per second (TPS) for sending and receiving messages. Valid values:
+   * 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
    * 
-   * You can view the details about messaging TPS on the buy page of ApsaraMQ for RocketMQ.
-   * 
-   * > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+   * For more information, see the buy page.
+   * > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
    * 
    * @example
    * 10000
@@ -164,7 +166,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   maxTps?: number;
   /**
    * @remarks
-   * The time when the Enterprise Platinum Edition instance expires.
+   * The expiration time of the Enterprise Platinum Edition instance.
    * 
    * @example
    * 1603555200000
@@ -172,22 +174,28 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   releaseTime?: number;
   /**
    * @remarks
-   * The description of the instance.
+   * The remarks.
    * 
    * @example
    * ons-cn-m7r1r5f****
    */
   remark?: string;
   /**
+   * @remarks
+   * Specifies whether the classic network is supported. Valid values:
+   * 0: Unknown
+   * 1: Supported
+   * 2: Not supported
+   * 
    * @example
    * 2
    */
   supportClassic?: number;
   /**
    * @remarks
-   * The maximum number of topics that can be created on the instance. Valid values: 25, 50, 100, 300, and 500.
-   * 
-   * > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+   * The maximum number of topics that can be created in the instance. Valid values:
+   * 25, 50, 100, 300, and 500.
+   * > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
    * 
    * @example
    * 50
@@ -203,7 +211,7 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
   spInstanceId?: string;
   /**
    * @remarks
-   * The commodity type of the instance.
+   * The sales type of the instance.
    * 
    * @example
    * 1
@@ -262,12 +270,12 @@ export class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends $dara.Model
 export class OnsInstanceBaseInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the instance.
+   * The instance information object.
    */
   instanceBaseInfo?: OnsInstanceBaseInfoResponseBodyInstanceBaseInfo;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
    * 
    * @example
    * 6CC46974-65E8-4C20-AB07-D20D102E****

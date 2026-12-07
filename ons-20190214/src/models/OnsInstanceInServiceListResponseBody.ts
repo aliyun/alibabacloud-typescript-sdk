@@ -137,7 +137,7 @@ export class OnsInstanceInServiceListResponseBody extends $dara.Model {
   data?: OnsInstanceInServiceListResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
    * 
    * @example
    * 0598E46F-DB06-40E2-AD7B-C45923EE****

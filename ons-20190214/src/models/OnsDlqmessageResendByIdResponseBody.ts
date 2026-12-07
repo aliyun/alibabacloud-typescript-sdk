@@ -32,7 +32,7 @@ export class OnsDLQMessageResendByIdResponseBody extends $dara.Model {
   data?: OnsDLQMessageResendByIdResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used for troubleshooting.
    * 
    * @example
    * D94CC769-4DC3-4690-A868-9D0631B1****

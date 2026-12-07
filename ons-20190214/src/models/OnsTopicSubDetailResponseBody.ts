@@ -64,7 +64,7 @@ export class OnsTopicSubDetailResponseBodyData extends $dara.Model {
   subscriptionDataList?: OnsTopicSubDetailResponseBodyDataSubscriptionDataList;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * test
@@ -99,12 +99,12 @@ export class OnsTopicSubDetailResponseBodyData extends $dara.Model {
 export class OnsTopicSubDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The data object.
    */
   data?: OnsTopicSubDetailResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.
    * 
    * @example
    * 87B6207F-2908-42B5-A134-84956DCA****

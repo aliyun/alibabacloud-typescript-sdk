@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTraceGetResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to which the message you want to query belongs.
+   * The ID of the instance that contains the message you want to query.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -13,7 +13,7 @@ export class OnsTraceGetResultRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the task that was created to query the trace of the message.
+   * The ID of the task for which to fetch the message trace query results.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class OnsTraceGetResultRequest extends $dara.Model {
   queryId?: string;
   /**
    * @remarks
-   * The topic to which the message belongs.
+   * The topic of the message you want to query.
    * 
    * @example
    * test

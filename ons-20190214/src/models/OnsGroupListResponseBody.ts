@@ -134,7 +134,15 @@ export class OnsGroupListResponseBody extends $dara.Model {
   data?: OnsGroupListResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The cursor for the next page. If this parameter is empty, no next page exists. The client uses this value as the NextToken for the next request.
+   * 
+   * @example
+   * FFmyTO70tTpLG6I3FmYAXGKPd****
+   */
+  nextToken?: string;
+  /**
+   * @remarks
+   * The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
    * 
    * @example
    * 16996623-AC4A-43AF-9248-FD9D2D75****
@@ -143,6 +151,7 @@ export class OnsGroupListResponseBody extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       data: 'Data',
+      nextToken: 'NextToken',
       requestId: 'RequestId',
     };
   }
@@ -150,6 +159,7 @@ export class OnsGroupListResponseBody extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       data: OnsGroupListResponseBodyData,
+      nextToken: 'string',
       requestId: 'string',
     };
   }

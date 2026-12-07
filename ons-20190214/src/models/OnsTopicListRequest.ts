@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTopicListRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the **Value** parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.
+   * The tag key of the topic. **Key** and **Value** must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.
    * 
-   * *   The value of this parameter cannot be an empty string.
-   * *   A tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+   * - If this parameter is specified, the value cannot be an empty string.
+   * - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -18,10 +18,10 @@ export class OnsTopicListRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the **Key** parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.
+   * The tag value of the topic. **Key** and **Value** must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.
    * 
-   * *   The value of this parameter can be an empty string.
-   * *   A tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+   * - If this parameter is specified, the value can be an empty string.
+   * - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class OnsTopicListRequestTag extends $dara.Model {
 export class OnsTopicListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance that contains the topics you want to query.
+   * The instance ID corresponding to the topic list to retrieve.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -63,12 +63,28 @@ export class OnsTopicListRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The list of tags that are attached to the topic. A maximum of 20 tags can be included in the list.
+   * The maximum number of entries to return on each page. Valid values: 1 to 1000. If you do not specify this parameter, all data is returned without pagination, which is compatible with legacy calls. If you specify this parameter, pagination is enabled.
+   * 
+   * @example
+   * 10
+   */
+  maxResults?: number;
+  /**
+   * @remarks
+   * The next token returned from the previous call. Do not specify this parameter for the first query. This parameter must be specified together with MaxResults. If you specify only this parameter, a parameter error is reported.
+   * 
+   * @example
+   * FFmyTO70tTpLG6I3FmYAXG****
+   */
+  nextToken?: string;
+  /**
+   * @remarks
+   * The list of tags bound to the topics. The list can contain a maximum of 20 elements.
    */
   tag?: OnsTopicListRequestTag[];
   /**
    * @remarks
-   * The name of the topic that you want to query. This parameter is required if you want to query a specific topic. If you do not include this parameter in a request, all topics that you can access are queried.
+   * Specifies the topic to query. If this parameter is not specified, all topics are queried.
    * 
    * @example
    * test
@@ -77,6 +93,8 @@ export class OnsTopicListRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       instanceId: 'InstanceId',
+      maxResults: 'MaxResults',
+      nextToken: 'NextToken',
       tag: 'Tag',
       topic: 'Topic',
     };
@@ -85,6 +103,8 @@ export class OnsTopicListRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       instanceId: 'string',
+      maxResults: 'number',
+      nextToken: 'string',
       tag: { 'type': 'array', 'itemType': OnsTopicListRequestTag },
       topic: 'string',
     };

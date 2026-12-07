@@ -62,6 +62,15 @@ export class OnsConsumerGetConnectionResponseBodyDataConnectionList extends $dar
 
 export class OnsConsumerGetConnectionResponseBodyData extends $dara.Model {
   connectionList?: OnsConsumerGetConnectionResponseBodyDataConnectionList;
+  /**
+   * @remarks
+   * The consumption mode. Valid values:
+   * - CLUSTERING: clustered consumption.
+   * - BROADCASTING: broadcast consumption.
+   * 
+   * @example
+   * CLUSTERING
+   */
   messageModel?: string;
   static names(): { [key: string]: string } {
     return {
@@ -92,12 +101,12 @@ export class OnsConsumerGetConnectionResponseBodyData extends $dara.Model {
 export class OnsConsumerGetConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data structure.
    */
   data?: OnsConsumerGetConnectionResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.
    * 
    * @example
    * DE4140C7-F42D-473D-A5FF-B1E31692****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTopicStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance that contains the topic you want to query.
+   * The instance ID corresponding to the topic to query.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -13,7 +13,7 @@ export class OnsTopicStatusRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the topic that you want to query.
+   * The name of the topic to query.
    * 
    * This parameter is required.
    * 

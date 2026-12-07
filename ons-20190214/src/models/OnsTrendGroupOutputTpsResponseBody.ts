@@ -61,20 +61,20 @@ export class OnsTrendGroupOutputTpsResponseBodyData extends $dara.Model {
    * The name of the table.
    * 
    * @example
-   * MQ_INST_111111111111_DOxxxxxx%test@MQ_INST_111111111111_DOxxxxxx%GID_test trend chart of delivered messages
+   * TopicXXX@GID_XXXReceive Trend Chart
    */
   title?: string;
   /**
    * @remarks
-   * The unit of the timestamp.
+   * The unit of the x-axis. The time is measured in ms.
    * 
    * @example
-   * time
+   * ms
    */
   XUnit?: string;
   /**
    * @remarks
-   * The total number of messages.
+   * The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).
    * 
    * @example
    * msg
@@ -113,12 +113,12 @@ export class OnsTrendGroupOutputTpsResponseBodyData extends $dara.Model {
 export class OnsTrendGroupOutputTpsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: OnsTrendGroupOutputTpsResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+   * The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
    * 
    * @example
    * CE57AEDC-8FD2-43ED-8E3B-1F878077****

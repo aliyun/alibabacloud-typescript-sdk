@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTraceQueryByMsgKeyRequest extends $dara.Model {
   /**
    * @remarks
-   * The start of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+   * The beginning of the time range to query. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsTraceQueryByMsgKeyRequest extends $dara.Model {
   beginTime?: number;
   /**
    * @remarks
-   * The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+   * The end of the time range to query. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class OnsTraceQueryByMsgKeyRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.
+   * The ID of the instance to which the topic of the message belongs.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -33,7 +33,7 @@ export class OnsTraceQueryByMsgKeyRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The key of the message that you want to query.
+   * The message key of the message to query.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class OnsTraceQueryByMsgKeyRequest extends $dara.Model {
   msgKey?: string;
   /**
    * @remarks
-   * The topic that contains the message you want to query.
+   * The topic of the message to query.
    * 
    * This parameter is required.
    * 

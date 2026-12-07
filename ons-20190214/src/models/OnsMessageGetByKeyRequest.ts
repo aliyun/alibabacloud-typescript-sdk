@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsMessageGetByKeyRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to which the messages that you want to query belong.
+   * The ID of the instance to which the message belongs.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -13,7 +13,7 @@ export class OnsMessageGetByKeyRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The key of the messages that you want to query.
+   * The message key of the message to query.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class OnsMessageGetByKeyRequest extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The topic that contains the messages that you want to query.
+   * The topic of the message to query.
    * 
    * This parameter is required.
    * 

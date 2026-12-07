@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsGroupSubDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group that you want to query.
+   * The ID of the group to query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsGroupSubDetailRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the instance to which the consumer group you want to query belongs.
+   * The instance ID to which the group ID to query belongs.
    * 
    * This parameter is required.
    * 

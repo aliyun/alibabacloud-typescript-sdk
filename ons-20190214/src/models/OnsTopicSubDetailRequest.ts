@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTopicSubDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance that contains the topic you want to query.
+   * The ID of the instance to which the topic to query belongs.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsTopicSubDetailRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the topic that you want to query.
+   * The topic to query.
    * 
    * This parameter is required.
    * 

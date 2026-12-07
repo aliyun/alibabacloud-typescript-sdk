@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   /**
    * @remarks
-   * The timestamp that indicates the beginning of the time range to query. Unit: milliseconds.
+   * The beginning of the time range to query. This value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   beginTime?: number;
   /**
    * @remarks
-   * The timestamp that indicates the end of the time range to query. Unit: milliseconds.
+   * The end of the time range to query. This value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The ID of the consumer group that you want to query.
+   * The ID of the group to query.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the instance to which the consumer group you want to query belongs.
+   * The ID of the instance to which the group belongs.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -51,7 +51,7 @@ export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The name of the topic that you want to query.
+   * The name of the topic to query.
    * 
    * This parameter is required.
    * 
@@ -61,10 +61,11 @@ export class OnsTrendGroupOutputTpsRequest extends $dara.Model {
   topic?: string;
   /**
    * @remarks
-   * The type of information that you want to query. Valid values:
+   * The type of information to query. Valid values:
    * 
-   * *   **0**: the number of messages that are consumed during each sampling period.
-   * *   **1**: the TPS for message consumption during each sampling period.
+   * - **0**: The statistical curve of the total number of consumed messages.
+   * 
+   * - **1**: The statistical curve of the TPS for message consumption.
    * 
    * This parameter is required.
    * 

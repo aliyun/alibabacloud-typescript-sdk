@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsInstanceCreateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance that you created.
+   * The ID of the created instance.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -13,9 +13,9 @@ export class OnsInstanceCreateResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The edition of the instance that you created. Valid value:
+   * The type of the created instance. Valid value:
    * 
-   * *   **1**: Standard Edition instances
+   * - **1**: standard instance
    * 
    * @example
    * 1
@@ -47,12 +47,12 @@ export class OnsInstanceCreateResponseBodyData extends $dara.Model {
 export class OnsInstanceCreateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result returned.
+   * The data returned.
    */
   data?: OnsInstanceCreateResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The ID of the request. This ID is unique to each request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * A07E3902-B92E-44A6-B6C5-6AA111111****

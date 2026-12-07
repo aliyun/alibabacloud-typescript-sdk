@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTopicDeleteRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to which the topic you want to delete belongs.
+   * The ID of the instance that contains the topic to delete.
    * 
    * @example
    * MQ_INST_188077086902****_BXSuW61e
@@ -13,7 +13,7 @@ export class OnsTopicDeleteRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the topic that you want to delete.
+   * The topic to delete.
    * 
    * This parameter is required.
    * 

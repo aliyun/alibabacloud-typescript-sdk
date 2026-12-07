@@ -139,7 +139,7 @@ export class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDoMsgFoundList e
 export class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number.
    * 
    * @example
    * 1
@@ -147,7 +147,7 @@ export class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo extends $dara
   currentPage?: number;
   /**
    * @remarks
-   * The total number of returned pages.
+   * The maximum number of pages in the query result.
    * 
    * @example
    * 400
@@ -156,7 +156,7 @@ export class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo extends $dara
   msgFoundList?: OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDoMsgFoundList;
   /**
    * @remarks
-   * The ID of the query task. The first time you call this operation to query the dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is returned. You can use the task ID to query the details of dead-letter messages on other returned pages.
+   * The ID of the query task returned when the query is created for the first time. This ID is used to retrieve subsequent messages.
    * 
    * @example
    * 0BC1310300002A9F000021E4D7A48346
@@ -195,12 +195,12 @@ export class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo extends $dara
 export class OnsDLQMessagePageQueryByGroupIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about dead-letter messages that are queried.
+   * The query result.
    */
   msgFoundDo?: OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
    * 
    * @example
    * B00CD3C8-D81E-4A41-85E2-38F19252****

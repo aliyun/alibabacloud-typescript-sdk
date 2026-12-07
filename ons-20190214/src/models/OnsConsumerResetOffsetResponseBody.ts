@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsConsumerResetOffsetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The request ID. This is a common parameter. Each request has a unique ID that can be used for troubleshooting.
    * 
    * @example
    * D52C68F8-EC5D-4294-BFFF-1A6A25AF****

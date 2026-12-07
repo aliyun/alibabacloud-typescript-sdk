@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsConsumerGetConnectionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group whose client connection status you want to query.
+   * The ID of the group.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsConsumerGetConnectionRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the instance to which the consumer group belongs.
+   * The instance ID corresponding to the group ID.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx

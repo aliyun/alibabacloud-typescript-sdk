@@ -57,7 +57,7 @@ export class OnsDLQMessageGetByIdResponseBodyDataPropertyList extends $dara.Mode
 export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The cyclic redundancy check (CRC) value of the message body.
+   * The CRC checksum of the message body.
    * 
    * @example
    * 914112295
@@ -65,15 +65,15 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   bodyCRC?: number;
   /**
    * @remarks
-   * The producer instance that generated the message.
+   * The producer instance that generates the message.
    * 
    * @example
-   * ``42.120.**.**``:64646
+   * `42.120.**.**`:64646
    */
   bornHost?: string;
   /**
    * @remarks
-   * The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+   * The timestamp when the message is generated. Unit: milliseconds.
    * 
    * @example
    * 1570761026630
@@ -81,7 +81,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   bornTimestamp?: number;
   /**
    * @remarks
-   * The ID of the instance
+   * The instance ID.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -89,7 +89,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the dead-letter message.
+   * The message ID.
    * 
    * @example
    * 0BC16699165C03B925DB8A404E2D****
@@ -98,7 +98,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   propertyList?: OnsDLQMessageGetByIdResponseBodyDataPropertyList;
   /**
    * @remarks
-   * The number of retries that were performed to send the message to consumers.
+   * The number of times the message is retried for consumption.
    * 
    * @example
    * 1
@@ -106,7 +106,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   reconsumeTimes?: number;
   /**
    * @remarks
-   * The ApsaraMQ for RocketMQ broker that stores the message.
+   * The server instance that stores the message.
    * 
    * @example
    * 11.220.***.***:10911
@@ -122,7 +122,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   storeSize?: number;
   /**
    * @remarks
-   * The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+   * The timestamp when the message is stored on the server. Unit: milliseconds.
    * 
    * @example
    * 1570761026708
@@ -130,7 +130,7 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
   storeTimestamp?: number;
   /**
    * @remarks
-   * The topic to which the message belongs.
+   * The topic of the message.
    * 
    * @example
    * test-mq_topic
@@ -183,12 +183,12 @@ export class OnsDLQMessageGetByIdResponseBodyData extends $dara.Model {
 export class OnsDLQMessageGetByIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The query result.
    */
   data?: OnsDLQMessageGetByIdResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID.
+   * The common parameter. The request ID is unique for each request.
    * 
    * @example
    * A07E3902-B92E-44A6-B6C5-6AA111111****

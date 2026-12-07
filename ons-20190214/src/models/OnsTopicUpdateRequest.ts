@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsTopicUpdateRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to which the topic belongs.
+   * The ID of the instance to which the topic that you want to configure belongs.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -13,11 +13,11 @@ export class OnsTopicUpdateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The read/write mode that you want to configure for the topic. Valid values:
+   * The read and write mode of the topic. Valid values:
    * 
-   * *   **6**: Both read and write operations are allowed.
-   * *   **4**: Write operations are forbidden.
-   * *   **2**: Read operations are forbidden.
+   * - **6**: Both read and write operations are supported.
+   * - **4**: Write operations are prohibited.
+   * - **2**: Read operations are prohibited.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class OnsTopicUpdateRequest extends $dara.Model {
   perm?: number;
   /**
    * @remarks
-   * The name of the topic that you want to manage.
+   * The name of the topic that you want to configure.
    * 
    * This parameter is required.
    * 

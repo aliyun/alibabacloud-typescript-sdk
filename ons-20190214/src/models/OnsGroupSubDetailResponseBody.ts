@@ -57,7 +57,7 @@ export class OnsGroupSubDetailResponseBodyDataSubscriptionDataList extends $dara
 export class OnsGroupSubDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group that you want to query.
+   * The ID of the group to query.
    * 
    * @example
    * GID_test_group_id
@@ -67,10 +67,11 @@ export class OnsGroupSubDetailResponseBodyData extends $dara.Model {
    * @remarks
    * The consumption mode. Valid values:
    * 
-   * *   **CLUSTERING**: the clustering consumption mode
-   * *   **BROADCASTING**: the broadcasting consumption mode
+   * - **CLUSTERING**: Cluster subscription.
    * 
-   * For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+   * - **BROADCASTING**: Broadcast subscription.
+   * 
+   * For more information about consumption modes, see [Cluster consumption and broadcast consumption](https://help.aliyun.com/document_detail/43163.html).
    * 
    * @example
    * CLUSTERING
@@ -78,7 +79,7 @@ export class OnsGroupSubDetailResponseBodyData extends $dara.Model {
   messageModel?: string;
   /**
    * @remarks
-   * Indicates whether consumers in the group are online.
+   * Indicates whether the consumer is online.
    * 
    * @example
    * true
@@ -118,12 +119,12 @@ export class OnsGroupSubDetailResponseBodyData extends $dara.Model {
 export class OnsGroupSubDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned Data object.
    */
   data?: OnsGroupSubDetailResponseBodyData;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 3364E875-013B-442A-BC3C-C1A84DC6****

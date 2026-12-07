@@ -68,7 +68,7 @@ export class OnsMessageGetByMsgIdResponseBodyData extends $dara.Model {
    * The producer instance that generated the message.
    * 
    * @example
-   * ``42.120.**.**``:64646
+   * `42.120.**.**`:64646
    */
   bornHost?: string;
   /**

@@ -15,22 +15,24 @@ export class OnsInstanceUpdateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The new name of the instance. The name must meet the following rules:
+   * The updated name of the instance. The name must meet the following requirements:
    * 
-   * *   The name of the instance must be unique in the region where the instance is deployed.
-   * *   The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), underscores (_), and Chinese characters.
-   * *   If you do not configure this parameter, the instance name remains unchanged.
+   * - The instance name must be unique in the region where the instance is deployed.
+   * 
+   * - The name must be 3 to 64 characters in length and can contain Chinese characters, letters, digits, hyphens (-), and underscores (_).
+   * 
+   * - If you leave this parameter empty, the name is not updated.
    * 
    * @example
-   * Updatedname
+   * 名字更新
    */
   instanceName?: string;
   /**
    * @remarks
-   * The updated description of the instance. If you do not configure this parameter, the instance description remains unchanged.
+   * The updated description of the instance. If you leave this parameter empty, the description is not updated.
    * 
    * @example
-   * Updateddescription
+   * 备注更新
    */
   remark?: string;
   static names(): { [key: string]: string } {

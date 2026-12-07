@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OpenOnsServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 2068689****0272
@@ -13,7 +13,7 @@ export class OpenOnsServiceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The common parameter. Each request has a unique ID, which is active for troubleshooting.
    * 
    * @example
    * 8C5B4603-8977-4513-AB60-9C3E2F88****

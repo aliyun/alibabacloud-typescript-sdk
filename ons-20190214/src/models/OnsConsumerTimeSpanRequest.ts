@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OnsConsumerTimeSpanRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group whose reset time range you want to query.
+   * The ID of the consumer group to query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OnsConsumerTimeSpanRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The ID of the instance to which the consumer group belongs.
+   * The instance ID corresponding to the consumer group ID to query.
    * 
    * @example
    * MQ_INST_111111111111_DOxxxxxx
@@ -23,7 +23,7 @@ export class OnsConsumerTimeSpanRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The topic to which the consumer group subscribes.
+   * The topic subscribed to by the consumer group to query.
    * 
    * This parameter is required.
    * 
