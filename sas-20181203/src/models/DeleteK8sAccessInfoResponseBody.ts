@@ -6,8 +6,8 @@ export class DeleteK8sAccessInfoResponseBody extends $dara.Model {
   /**
    * @remarks
    * The processing result. Valid values:
-   * - **true**: Success.
-   * - **false**: Failure.
+   * - **true**: Succeeded.
+   * - **false**: Failed.
    * 
    * @example
    * true

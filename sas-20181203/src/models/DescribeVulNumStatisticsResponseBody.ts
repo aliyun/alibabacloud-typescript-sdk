@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of scanner application vulnerability records in the assets.
+   * The number of records for scanner application vulnerabilities in the assets.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   appNum?: number;
   /**
    * @remarks
-   * The number of handled Web-CMS vulnerabilities.
+   * The number of handled CMS vulnerabilities.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   cmsDealedTotalNum?: number;
   /**
    * @remarks
-   * The number of the Web-CMS vulnerability in the assets.
+   * The number of Web-CMS vulnerability records in the assets.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   cmsNum?: number;
   /**
    * @remarks
-   * The number of the Linux system vulnerability in the assets.
+   * The number of Linux system vulnerability records in the assets.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   scaNum?: number;
   /**
    * @remarks
-   * The number of the Windows system vulnerability in the assets.
+   * The number of Windows system vulnerability records in the assets.
    * 
    * @example
    * 0
@@ -85,10 +85,12 @@ export class DescribeVulNumStatisticsResponseBody extends $dara.Model {
   vulAsapSum?: number;
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   vulDealedTotalNum?: number;
   /**

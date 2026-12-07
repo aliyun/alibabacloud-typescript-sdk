@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAttestorRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the attestor.
+   * The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is "The parameter Name should not be empty."
    * 
    * @example
    * attestor
@@ -14,7 +14,7 @@ export class DeleteAttestorRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 221.214.XXX.XX

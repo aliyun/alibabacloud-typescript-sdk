@@ -13,7 +13,7 @@ export class ListCheckConfigsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging.
+   * The maximum number of entries to return on each page.
    * 
    * @example
    * 20
@@ -21,8 +21,8 @@ export class ListCheckConfigsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the resource folder member accounts (Alibaba Cloud account).
-   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****
@@ -38,7 +38,7 @@ export class ListCheckConfigsRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * Leave this parameter empty.
+   * Do not specify this parameter.
    * 
    * @example
    * user

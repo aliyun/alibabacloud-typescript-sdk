@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class EnableServiceAccessResourceDirectoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
-   * You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****

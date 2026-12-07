@@ -29,7 +29,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
   instanceId?: string;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * db-server-01
@@ -45,7 +45,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
   regionId?: string;
   /**
    * @remarks
-   * Indicates whether the asset is a sensitive asset. Valid values:
+   * The sensitive asset flag. Valid values:
    * - **0**: Non-sensitive asset.
    * - **1**: Sensitive asset.
    * 
@@ -97,7 +97,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventDstAsset extends
 export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList extends $dara.Model {
   /**
    * @remarks
-   * The edge ID.
+   * The ID of the edge.
    * 
    * @example
    * 123
@@ -105,7 +105,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeLis
   edgeId?: number;
   /**
    * @remarks
-   * The edge type.
+   * The type of the edge.
    * 
    * @example
    * role_trust_user
@@ -177,7 +177,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeLis
 export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the asset is an AI asset. Valid values:
+   * The AI asset flag. Valid values:
    * - **0**: Non-AI asset.
    * - **1**: AI asset.
    * 
@@ -195,7 +195,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   elementType?: string;
   /**
    * @remarks
-   * The node details.
+   * The details of the node.
    * 
    * @example
    * {"assetId":0}
@@ -203,7 +203,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeDetail?: string;
   /**
    * @remarks
-   * The node name.
+   * The name of the node.
    * 
    * @example
    * hypermatch_uploader
@@ -211,7 +211,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeName?: string;
   /**
    * @remarks
-   * The node type.
+   * The type of the node.
    * 
    * @example
    * user
@@ -219,7 +219,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeType?: string;
   /**
    * @remarks
-   * The node UUID.
+   * The UUID of the node.
    * 
    * @example
    * 52d59cca9d1768bab5fe081317637990
@@ -227,7 +227,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeLis
   nodeUuid?: string;
   /**
    * @remarks
-   * Indicates whether the asset is a sensitive asset. Valid values:
+   * The sensitive asset flag. Valid values:
    * - **0**: Non-sensitive asset.
    * - **1**: Sensitive asset.
    * 
@@ -295,7 +295,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventSrcAsset extends
   instanceId?: string;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * web-server-01
@@ -311,7 +311,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEventSrcAsset extends
   regionId?: string;
   /**
    * @remarks
-   * Indicates whether the asset is a sensitive asset. Valid values:
+   * The sensitive asset flag. Valid values:
    * - **0**: Non-sensitive asset.
    * - **1**: Sensitive asset.
    * 
@@ -376,7 +376,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   firstTime?: number;
   /**
    * @remarks
-   * The timestamp when the event was last detected. Unit: milliseconds.
+   * The timestamp when the event was last discovered. Unit: milliseconds.
    * 
    * @example
    * 1741832168000
@@ -410,7 +410,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   pathInterpretationStatus?: string;
   /**
    * @remarks
-   * The URL to access the attack path interpretation result.
+   * The URL for accessing the attack path interpretation result.
    * 
    * @example
    * https://example.com/attack-path/interpretation.html
@@ -418,7 +418,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   pathInterpretationUrl?: string;
   /**
    * @remarks
-   * The path name.
+   * The name of the path.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -434,7 +434,7 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
   pathNameDesc?: string;
   /**
    * @remarks
-   * The path type.
+   * The type of the path.
    * 
    * @example
    * role_escalation
@@ -523,12 +523,12 @@ export class GetAttackPathEventDetailResponseBodyAttackPathEvent extends $dara.M
 export class GetAttackPathEventDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The attack path event details.
+   * The details of the attack path event.
    */
   attackPathEvent?: GetAttackPathEventDetailResponseBodyAttackPathEvent;
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

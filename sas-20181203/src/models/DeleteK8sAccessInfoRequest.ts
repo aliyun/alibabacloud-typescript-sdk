@@ -9,6 +9,8 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayApiName?: string;
   /**
@@ -17,6 +19,8 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayPopName?: string;
   /**
@@ -25,11 +29,13 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayProjectName?: string;
   /**
    * @remarks
-   * The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.
+   * The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
    * 
    * @example
    * cf3824769c85441b4bf3****

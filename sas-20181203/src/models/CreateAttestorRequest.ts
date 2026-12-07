@@ -13,7 +13,7 @@ export class CreateAttestorRequest extends $dara.Model {
   keyId?: string;
   /**
    * @remarks
-   * The region ID of the Key Management Service (KMS) key.
+   * The region ID of the KMS key.
    * 
    * @example
    * cn-hangzhou
@@ -29,7 +29,8 @@ export class CreateAttestorRequest extends $dara.Model {
   keyVersionId?: string;
   /**
    * @remarks
-   * The name of the witness.
+   * The name of the attester.
+   * > Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter Name should not be empty".
    * 
    * @example
    * attestor-auto-ad5316
@@ -37,7 +38,9 @@ export class CreateAttestorRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The description.
+   * The remark.
+   * 
+   * This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message "The parameter Remark should not be empty".
    * 
    * @example
    * attestor

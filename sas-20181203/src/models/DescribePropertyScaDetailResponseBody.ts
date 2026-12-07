@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyScaDetailResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page in the paged query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class DescribePropertyScaDetailResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in the paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribePropertyScaDetailResponseBodyPageInfo extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page in the paged query. Default value: **10**, which indicates that 10 entries of Asset Fingerprints information are displayed per page.
+   * The number of asset fingerprint entries returned on each page in a paging query. Default value: **10**, which indicates that 10 asset fingerprint entries are returned on each page.
    * 
    * @example
    * 20
@@ -37,7 +37,7 @@ export class DescribePropertyScaDetailResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of Asset Fingerprints entries returned.
+   * The total number of queried asset fingerprint entries.
    * 
    * @example
    * 2
@@ -76,13 +76,13 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   /**
    * @remarks
    * The type of the middleware, database, or web service. Valid values:
-   * - **system_service**: system service
-   * - **software_library**: software library
-   * - **docker_component**: container component
-   * - **database**: database
-   * - **web_container**: web container
-   * - **jar**: JAR package
-   * - **web_framework**: web framework
+   * - **system_service**: System service.
+   * - **software_library**: Software library.
+   * - **docker_component**: Docker component.
+   * - **database**: Database.
+   * - **web_container**: Web container.
+   * - **jar**: JAR package.
+   * - **web_framework**: Web framework.
    * 
    * @example
    * software_library
@@ -90,25 +90,25 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   bizType?: string;
   /**
    * @remarks
-   * The display name of the middleware, database, or web service type. Valid values:
+   * The name of the middleware, database, or web service type. Valid values:
    * 
    * <props="china">
-   * - 系统服务
-   * - 软件库
-   * - 容器组件
-   * - 数据库
-   * - Web容器
-   * - Jar包
-   * - Web框架
+   * - System service
+   * - Software library
+   * - Docker component
+   * - Database
+   * - Web container
+   * - JAR package
+   * - Web framework
    * 
    * <props="intl">
-   * - System Service
-   * - Software Library
-   * - Docker Component
+   * - System service
+   * - Software library
+   * - Docker component
    * - Database
-   * - Web Container
+   * - Web container
    * - Jar
-   * - Web Framework
+   * - Web framework
    * 
    * @example
    * System Service
@@ -124,7 +124,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   cmdline?: string;
   /**
    * @remarks
-   * The path of the configuration file.
+   * The path to the configuration file.
    * 
    * @example
    * /etc/my.cnf
@@ -140,7 +140,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   containerName?: string;
   /**
    * @remarks
-   * The timestamp of the latest scan, which is the most recent time when Security Center collected the middleware, database, or web service information. Unit: milliseconds.
+   * The timestamp of the latest scan, which is the timestamp when Security Center last collected information about the middleware, database, or web service, in milliseconds.
    * 
    * @example
    * 1597987834000
@@ -156,7 +156,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   imageName?: string;
   /**
    * @remarks
-   * The instance ID of the server on which the middleware, database, or web service is deployed.
+   * The instance ID of the server where the middleware, database, or web service resides.
    * 
    * @example
    * i-2zeclqj7ti****
@@ -164,7 +164,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   instanceId?: string;
   /**
    * @remarks
-   * The name of the server on which the middleware, database, or web service is deployed.
+   * The name of the server where the middleware, database, or web service resides.
    * 
    * @example
    * Test01
@@ -172,7 +172,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   instanceName?: string;
   /**
    * @remarks
-   * The public IP address of the server on which the middleware, database, or web service is deployed.
+   * The public IP address of the server where the middleware, database, or web service resides.
    * 
    * @example
    * 47.42.XX.XX
@@ -180,7 +180,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the server on which the middleware, database, or web service is deployed.
+   * The private IP address of the server where the middleware, database, or web service resides.
    * 
    * @example
    * 192.210.XX.XX
@@ -188,7 +188,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   intranetIp?: string;
   /**
    * @remarks
-   * The public IP address of the server on which the middleware, database, or web service is deployed.
+   * The public IP address of the server where the middleware, database, or web service resides.
    * 
    * @example
    * 47.42.XX.XX
@@ -196,7 +196,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   ip?: string;
   /**
    * @remarks
-   * The IP address on which the process listens.
+   * The listening IP address of the process.
    * 
    * @example
    * 0.0.XX.XX
@@ -204,7 +204,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   listenIp?: string;
   /**
    * @remarks
-   * The protocol on which the process listens. Valid values:
+   * The listening protocol of the process. Valid values:
    * - **UDP**
    * - **TCP**
    * 
@@ -272,7 +272,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   ppid?: string;
   /**
    * @remarks
-   * The timestamp when the process started. Unit: seconds.
+   * The timestamp when the process started, in seconds.
    * 
    * @example
    * 1596539788
@@ -313,7 +313,7 @@ export class DescribePropertyScaDetailResponseBodyPropertys extends $dara.Model 
   type?: string;
   /**
    * @remarks
-   * The UUID of the server on which the middleware, database, or web service is deployed.
+   * The UUID of the server where the middleware, database, or web service resides.
    * 
    * @example
    * uuid-02ebabe7-1c19-a****
@@ -420,12 +420,12 @@ export class DescribePropertyScaDetailResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyScaDetailResponseBodyPageInfo;
   /**
    * @remarks
-   * The details of the Asset Fingerprints list.
+   * The list details of asset fingerprints.
    */
   propertys?: DescribePropertyScaDetailResponseBodyPropertys[];
   /**
    * @remarks
-   * The ID of the request. The China Chinese Cloud generates a unique identifier for the request, which can be used to troubleshoot and locate issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.
    * 
    * @example
    * F9146867-16C8-4AAB-BB4FB8C2A4

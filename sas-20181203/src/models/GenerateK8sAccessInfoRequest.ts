@@ -9,6 +9,8 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayApiName?: string;
   /**
@@ -17,6 +19,8 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayPopName?: string;
   /**
@@ -25,6 +29,8 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * None
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayProjectName?: string;
   /**
@@ -53,7 +59,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   auditRegionId?: string;
   /**
    * @remarks
-   * The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
+   * The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.
    * 
    * @example
    * cf3824769c85441b4bf3****
@@ -100,7 +106,7 @@ export class GenerateK8sAccessInfoRequest extends $dara.Model {
   groupId?: number;
   /**
    * @remarks
-   * The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.
+   * The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.
    * 
    * @example
    * cloud-k8s-install-v2

@@ -7,8 +7,8 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The operation type. Valid values:
    * 
-   * - **0**: whitelist
-   * - **1**: blacklist
+   * - **0**: Add to the allowlist.
+   * - **1**: Add to the blocklist.
    * 
    * This parameter is required.
    * 
@@ -26,7 +26,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
   cmdline?: string;
   /**
    * @remarks
-   * The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.
+   * The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.
    * 
    * @example
    * out
@@ -60,7 +60,7 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The ID of the custom rule.
    * 
-   * >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to query this parameter.
+   * > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -113,9 +113,9 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The operating system type. Valid values:
    * 
-   * - **windows**: Windows
-   * - **linux**: Linux
-   * - **all**: all
+   * - **windows**: Windows.
+   * - **linux**: Linux.
+   * - **all**: All.
    * 
    * @example
    * linux
@@ -127,6 +127,8 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * 
    * @example
    * 22
+   * 
+   * @deprecated
    */
   port?: number;
   /**
@@ -168,15 +170,15 @@ export class ModifyClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The rule type. Valid values:
    * 
-   * - **1**: process hash
-   * - **2**: command line
-   * - **3**: process network
-   * - **4**: file read and write
-   * - **5**: registry operation
-   * - **6**: dynamic-link library loading
-   * - **7**: file renaming
+   * - **1**: Process hash.
+   * - **2**: Command line.
+   * - **3**: Process network.
+   * - **4**: File read and write.
+   * - **5**: Registry operation.
+   * - **6**: Dynamic-link library loading.
+   * - **7**: File rename.
    * 
-   * This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value".
+   * This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value."
    * 
    * @example
    * 2

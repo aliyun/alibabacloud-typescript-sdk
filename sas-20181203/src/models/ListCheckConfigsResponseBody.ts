@@ -29,7 +29,7 @@ export class ListCheckConfigsResponseBodyCheckConfigs extends $dara.Model {
   configId?: string;
   /**
    * @remarks
-   * The specific days of the month for reminders. Valid values: 1 to 31.
+   * The specific days of the month for monthly reminders. Valid values: 1 to 31.
    * 
    * @example
    * [1,2]
@@ -117,7 +117,7 @@ export class ListCheckConfigsResponseBodyCheckConfigs extends $dara.Model {
   gmtModifiedTime?: string;
   /**
    * @remarks
-   * Indicates whether the policy is the default policy.
+   * Specifies whether the policy is the default policy.
    * 
    * @example
    * true
@@ -154,7 +154,7 @@ export class ListCheckConfigsResponseBodyCheckConfigs extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * Leave this parameter empty.
+   * Do not specify this parameter.
    * 
    * @example
    * user

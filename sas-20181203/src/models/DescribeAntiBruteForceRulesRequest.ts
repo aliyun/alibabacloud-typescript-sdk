@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**, which indicates the first page.
+   * Specifies the number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The ID of the brute-force attacks prevention rule.
+   * The ID of the rule against brute-force attacks.
    * >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
    * 
    * @example
@@ -22,7 +22,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the brute-force attacks prevention rule.
+   * The name of the rule against brute-force attacks.
    * 
    * @example
    * testName
@@ -30,7 +30,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
+   * The maximum number of entries to display per page during paging in a paged query.
    * 
    * @example
    * 10

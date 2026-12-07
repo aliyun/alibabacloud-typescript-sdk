@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBinarySecurityPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 89AD16CC-97EE-50F3-9B12-9E28E5C8****

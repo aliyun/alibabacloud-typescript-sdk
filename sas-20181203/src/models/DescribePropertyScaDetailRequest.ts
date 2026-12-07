@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyScaDetailRequestSearchCriteriaList extends $dara.Model {
   /**
    * @remarks
-   * The name of the search criterion.
+   * The name of the search condition.
    * 
    * @example
    * Name
@@ -13,7 +13,7 @@ export class DescribePropertyScaDetailRequestSearchCriteriaList extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * The filter value of the search criterion.
+   * The filter value of the search condition.
    * 
    * @example
    * test
@@ -45,13 +45,13 @@ export class DescribePropertyScaDetailRequestSearchCriteriaList extends $dara.Mo
 export class DescribePropertyScaDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of Asset Fingerprints to query. Default value: **sca**. Valid values:
+   * Specifies the type of asset fingerprint to query. Default value: **sca**. Valid values:
    * 
-   * - **sca**: middleware
-   * - **sca_database**: database
-   * - **sca_web**: web service
+   * - **sca**: Middleware.
+   * - **sca_database**: Database.
+   * - **sca_web**: Web service.
    * 
-   * > If you do not set this parameter, the default value **sca** is used, which indicates that the Asset Fingerprints information of the middleware type is queried.
+   * > If you do not specify this parameter, the default value **sca** is used, which indicates that middleware asset fingerprints are queried.
    * 
    * @example
    * sca
@@ -59,14 +59,14 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   biz?: string;
   /**
    * @remarks
-   * The type of the middleware, database, or web service to query. Valid values:  
-   * - **system_service**: system service
-   * - **software_library**: software library
-   * - **docker_component**: container component
-   * - **database**: database
-   * - **web_container**: web container
-   * - **jar**: JAR package
-   * - **web_framework**: web framework
+   * Specifies the type of the middleware, database, or web service to query. Valid values:  
+   * - **system_service**: System service.
+   * - **software_library**: Software library.
+   * - **docker_component**: Docker component.
+   * - **database**: Database.
+   * - **web_container**: Web container.
+   * - **jar**: JAR package.
+   * - **web_framework**: Web framework.
    * 
    * @example
    * system_service
@@ -74,7 +74,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The page number of the page to return in the query results. Default value: **1**, which indicates that the query results are displayed from page 1.
+   * Specifies the page number of the returned results to display. Default value: **1**, which indicates that the first page is displayed.
    * 
    * @example
    * 1
@@ -82,10 +82,10 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -94,17 +94,19 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the middleware, database, or web service.
-   * > This parameter is deprecated and does not need to be specified.
+   * > This parameter is deprecated. Ignore this parameter.
    * 
    * @example
    * 1
+   * 
+   * @deprecated
    */
   name?: number;
   /**
    * @remarks
-   * The token that marks the current position from which to start reading. Leave this parameter empty to start reading from the beginning.
+   * The token that marks the position from which to start reading. If you leave this parameter empty, the reading starts from the beginning.
    * 
-   * > You do not need to set this parameter for the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.
+   * > You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6k+AtdhNE3kgQEK36GujZ5on+tWdc+4WoaoMP/kUNxxxx
@@ -112,8 +114,8 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: **10**, which indicates that 10 entries of Asset Fingerprints information are displayed per page.
-   * > We recommend that you do not leave PageSize empty.
+   * The number of asset fingerprint entries to return on each page in a paging query. Default value: **10**, which indicates that 10 asset fingerprint entries are returned on each page.
+   * > Do not leave PageSize empty.
    * 
    * @example
    * 10
@@ -129,7 +131,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   pid?: string;
   /**
    * @remarks
-   * The port on which the process listens.
+   * The listening port of the process.
    * 
    * @example
    * 68
@@ -137,7 +139,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The end of the time range to query the process start timestamp. Unit: seconds.
+   * The end time of the timestamp query for process startup, in seconds.
    * 
    * @example
    * 1641110965
@@ -145,7 +147,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   processStartedEnd?: number;
   /**
    * @remarks
-   * The start of the time range to query the process start timestamp. Unit: seconds.
+   * The start time of the timestamp query for process startup, in seconds.
    * 
    * @example
    * 1641024565
@@ -153,7 +155,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   processStartedStart?: number;
   /**
    * @remarks
-   * The search condition (server name or IP address).
+   * The search condition, which is the server name or IP address.
    * > Fuzzy search is supported.
    * 
    * @example
@@ -162,8 +164,8 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the member account in the resource directory.
-   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 1234567890123456
@@ -171,7 +173,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the Asset Fingerprints to query.
+   * The name of the asset fingerprint to query.
    * 
    * @example
    * openssl
@@ -195,23 +197,23 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   scaVersion?: string;
   /**
    * @remarks
-   * The list of search criteria.
+   * The search condition list.
    */
   searchCriteriaList?: DescribePropertyScaDetailRequestSearchCriteriaList[];
   /**
    * @remarks
-   * The content to query. You must enter different content based on the value of **SearchItem**:
-   * - If **SearchItem** is set to **name**, enter the name of the Asset Fingerprints.
-   * - If **SearchItem** is set to **type**, select the type of the Asset Fingerprints to query. Valid values:   
-   *     - **system_service**: system service
-   *     - **software_library**: software library
-   *     - **docker_component**: container component
-   *     - **database**: database
-   *     - **web_container**: web container
-   *     - **jar**: JAR package
-   *     - **web_framework**: web framework  
+   * Specifies the content to query. You must enter different query content based on the value of **SearchItem**:
+   * - If **SearchItem** is set to **name**, you must enter the name of the asset fingerprint.
+   * - If **SearchItem** is set to **type**, you must select the type of the asset fingerprint to query. Valid values:   
+   *     - **system_service**: System service.
+   *     - **software_library**: Software library.
+   *     - **docker_component**: Docker component.
+   *     - **database**: Database.
+   *     - **web_container**: Web container.
+   *     - **jar**: JAR package.
+   *     - **web_framework**: Web framework.  
    * 
-   * > The **SearchItem** and **SearchInfo** parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.
+   * > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.
    * 
    * @example
    * openssl
@@ -219,13 +221,13 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   searchInfo?: string;
   /**
    * @remarks
-   * The content of the sub-query condition. You must enter different content based on the value of **SearchItemSub**:
-   * - If **SearchItemSub** is set to **port**, enter the port as the sub-query condition.
-   * - If **SearchItemSub** is set to **pid**, enter the process ID as the sub-query condition.
-   * - If **SearchItemSub** is set to **version**, enter the version of the middleware, database, or web service as the sub-query condition.
-   * - If **SearchItemSub** is set to **user**, enter the username as the sub-query condition.
+   * Specifies the content of the sub-search condition. You must enter different query content based on the value of **SearchItemSub**:
+   * - If **SearchItemSub** is set to **port**, you must enter the port.
+   * - If **SearchItemSub** is set to **pid**, you must enter the process ID.
+   * - If **SearchItemSub** is set to **version**, you must enter the version of the middleware, database, or web service.
+   * - If **SearchItemSub** is set to **user**, you must enter the username.
    * 
-   * > Sub-query conditions help you search for the data list of a specific middleware, database, or web service.
+   * > Sub-search conditions help you search for specific data lists of middleware, databases, or web services.
    * 
    * @example
    * 1.0.2k
@@ -233,11 +235,11 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   searchInfoSub?: string;
   /**
    * @remarks
-   * The type of the search condition. Valid values:
-   * - **name**: the name of the middleware, database, or web service.
-   * - **type**: the type of the middleware, database, or web service.
+   * Specifies the type of the search condition. Valid values:
+   * - **name**: The name of the middleware, database, or web service.
+   * - **type**: The type of the middleware, database, or web service.
    * 
-   * > The **SearchItem** and **SearchInfo** parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.
+   * > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.
    * 
    * @example
    * name
@@ -245,11 +247,11 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   searchItem?: string;
   /**
    * @remarks
-   * The type of the sub-query condition. Valid values:
-   * - **port**: port
-   * - **pid**: process ID
-   * - **version**: version
-   * - **user**: user
+   * Specifies the type of the sub-search condition. Valid values:
+   * - **port**: Port.
+   * - **pid**: Process ID.
+   * - **version**: Version.
+   * - **user**: User.
    * 
    * @example
    * version
@@ -257,7 +259,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   searchItemSub?: string;
   /**
    * @remarks
-   * Specifies whether to use the NextToken method to retrieve asset list data. If this parameter is used, TotalCount is no longer returned. Valid values:
+   * Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:
    * 
    * - **true**: Use the NextToken method.
    * - **false**: Do not use the NextToken method.
@@ -276,7 +278,7 @@ export class DescribePropertyScaDetailRequest extends $dara.Model {
   user?: string;
   /**
    * @remarks
-   * The UUID of the server on which the middleware, database, or web service is deployed.
+   * The UUID of the server where the middleware, database, or web service resides.
    * 
    * @example
    * uuid-02ebabe7-1c19-ab****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetServerlessAppAuthDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Serverless App Engine (SAE) application. You can obtain the ID by calling the [ListMachineApps](~~ListMachineApps~~) operation. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
+   * The SAE application ID. You can call the [ListMachineApps](~~ListMachineApps~~) operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
    * 
    * @example
    * 3de9f2ac-f***769226df
@@ -13,7 +13,9 @@ export class GetServerlessAppAuthDetailRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.
+   * The region ID of the application.
+   * 
+   * This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.
    * 
    * @example
    * cn-hangzhou

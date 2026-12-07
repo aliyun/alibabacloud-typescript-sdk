@@ -6,7 +6,7 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the check item.
-   * > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is specified, the Uuid parameter is required.
+   * > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the check item ID.>Notice: If this parameter is not empty, the Uuid parameter is required.
    * 
    * @example
    * 1
@@ -17,7 +17,7 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
    * The ID of the check item alert.
    * 
    * > To query the details of a specified check item, you must provide the check item alert ID. You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain the ID.
-   * >Notice: This parameter is required if both the Uuid and CheckId parameters are left empty.
+   * >Notice: If both the Uuid and CheckId parameters are left empty, this parameter is required.
    * 
    * @example
    * 98675301
@@ -43,13 +43,25 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account for the member accounts in the resource folder.
+   * The primary account ID of the member accounts in the resource folder.
    * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 16670360956*****
    */
   resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The business source. Valid values:
+   * - default: Server baseline
+   * - agentless: AI full-disk investigation - server security check
+   * - ecs_image: AI full-disk investigation - custom image security check
+   * - ecs_snapshot: AI full-disk investigation - snapshot security check
+   * 
+   * @example
+   * agentless
+   */
+  source?: string;
   /**
    * @remarks
    * The source IP address.
@@ -61,7 +73,7 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server to query.
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is specified, the CheckId parameter is required.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.>Notice: If this parameter is not empty, the CheckId parameter is required.
    * 
    * @example
    * 06125d19-6a02-4451-9f65-2083996e****
@@ -74,6 +86,7 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
       containerName: 'ContainerName',
       lang: 'Lang',
       resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
+      source: 'Source',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -86,6 +99,7 @@ export class DescribeCheckWarningDetailRequest extends $dara.Model {
       containerName: 'string',
       lang: 'string',
       resourceDirectoryAccountId: 'number',
+      source: 'string',
       sourceIp: 'string',
       uuid: 'string',
     };

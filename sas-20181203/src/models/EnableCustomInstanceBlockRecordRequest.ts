@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableCustomInstanceBlockRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address on the server for which to enable protection against brute-force attacks.
+   * The IP address for which to enable protection against brute-force attacks on the server.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class EnableCustomInstanceBlockRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The direction of the IP address blocked by the interception policy for brute-force attacks on the server. Valid values:
-   * - **in**: inbound
-   * - **out**: outbound
+   * The direction of the IP address blocked by the blocking policy for brute-force attacks on the server. Valid values:
+   * - **in**: Inbound.
+   * - **out**: Outbound.
    * 
    * @example
    * in

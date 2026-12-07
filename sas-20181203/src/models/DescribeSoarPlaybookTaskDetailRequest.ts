@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSoarPlaybookTaskDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the playbook.
-   * >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
+   * The playbook ID.
+   * >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,8 @@ export class DescribeSoarPlaybookTaskDetailRequest extends $dara.Model {
   playbookId?: number;
   /**
    * @remarks
-   * The ID of the vulnerability passed when creating the policy task.
-   * >You can call the [DescribeVulList](~~DescribeVulList~~) operation to obtain this parameter.
+   * The ID of the vulnerability that is passed when the policy task is created.
+   * >You can call the [DescribeVulList](~~DescribeVulList~~) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class DescribeSoarPlaybookTaskDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook task execution.
-   * >You can call the [DescribeSoarRecords](https://help.aliyun.com/document_detail/2627455.html) operation to obtain this parameter.
+   * >You can call the [DescribeSoarRecords](https://help.aliyun.com/document_detail/2627455.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 

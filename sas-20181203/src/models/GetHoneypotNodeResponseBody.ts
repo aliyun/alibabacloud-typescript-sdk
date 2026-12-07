@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the honeypot is allowed to access the Internet. Valid values:
+   * Specifies whether the honeypot is allowed to access the Internet. Valid values:
    * 
    * - **true**: Allowed.
    * - **false**: Not allowed.
@@ -16,7 +16,7 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   allowHoneypotAccessInternet?: boolean;
   /**
    * @remarks
-   * The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-12-02 17:13:43
@@ -95,11 +95,11 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
    * @remarks
    * The status of the management node. Valid values:
    * 
-   * - **0**: Preparing.
-   * - **1**: Running.
-   * - **2**: Abnormal.
-   * - **4**: Starting.
-   * - **5**: Upgrading.
+   * - **0**: Preparing
+   * - **1**: Running normally
+   * - **2**: Abnormal
+   * - **4**: Starting
+   * - **5**: Upgrading
    * 
    * @example
    * 2
@@ -107,7 +107,7 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   totalStatus?: number;
   /**
    * @remarks
-   * Indicates whether the node can be upgraded to a major version. Valid values:
+   * Specifies whether the node can be upgraded to a major version. Valid values:
    * 
    * - **true**: The node can be upgraded.
    * - **false**: The node cannot be upgraded.
@@ -167,7 +167,7 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
 export class GetHoneypotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -204,9 +204,9 @@ export class GetHoneypotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

@@ -24,12 +24,12 @@ export class DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList extends $dar
    * The platform where the asset resides. The value is fixed as **cloud platform**.
    * 
    * @example
-   * cloud platform
+   * Cloud platform
    */
   asset?: string;
   /**
    * @remarks
-   * The time when the AccessKey leak record was processed.
+   * The time when the AccessKey leak information was processed.
    * 
    * @example
    * 2020-12-03 21:23:38
@@ -37,7 +37,7 @@ export class DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList extends $dar
   dealTime?: string;
   /**
    * @remarks
-   * The processing method for the AccessKey leak record. Valid values:
+   * The processing method for the AccessKey leak information. Valid values:
    * - **pending**: Unprocessed.
    * - **manual**: Manually processed.
    * - **disable**: Disabled.
@@ -49,7 +49,7 @@ export class DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList extends $dar
   dealType?: string;
   /**
    * @remarks
-   * The time when the AccessKey leak was first discovered. The value is a timestamp in milliseconds.
+   * The time when the AccessKey leak was first discovered. This parameter is a timestamp in milliseconds.
    * 
    * @example
    * 1612357897000
@@ -75,7 +75,7 @@ export class DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList extends $dar
   status?: string;
   /**
    * @remarks
-   * The type of the leak information. The value is fixed as **AccessKey**.
+   * The type of the leaked information. The value is fixed as **AccessKey**.
    * 
    * @example
    * AccessKey
@@ -140,7 +140,7 @@ export class DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList extends $dar
 export class DescribeAccesskeyLeakListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of AccessKey leak details.
+   * The list of detailed AccessKey leak information.
    */
   accessKeyLeakList?: DescribeAccesskeyLeakListResponseBodyAccessKeyLeakList[];
   /**
@@ -153,7 +153,7 @@ export class DescribeAccesskeyLeakListResponseBody extends $dara.Model {
   akLeakCount?: number;
   /**
    * @remarks
-   * The page number of the current page during paging in a paged query.
+   * The page number of the current page in a paged query.
    * 
    * @example
    * 1
@@ -165,11 +165,13 @@ export class DescribeAccesskeyLeakListResponseBody extends $dara.Model {
    * 
    * @example
    * 1612357897000
+   * 
+   * @deprecated
    */
   gmtLast?: number;
   /**
    * @remarks
-   * The maximum number of entries returned on each page during paging in a paged query.
+   * The maximum number of entries returned on each page in a paged query.
    * 
    * @example
    * 20
@@ -185,7 +187,7 @@ export class DescribeAccesskeyLeakListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of AccessKey leak records returned.
+   * The total number of queried AccessKey leak records.
    * 
    * @example
    * 2

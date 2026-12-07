@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBinarySecurityPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the binary security policy.
+   * The name of the binary policy.
+   * 
+   * This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
    * 
    * @example
    * policy-auto-bfu7pm
@@ -14,7 +16,7 @@ export class DeleteBinarySecurityPolicyRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 42.120.XXX.XXX

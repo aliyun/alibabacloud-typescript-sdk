@@ -103,6 +103,8 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList ex
    * 
    * @example
    * [{"name":"${logtime}","value":"$!{time}"}]
+   * 
+   * @deprecated
    */
   displayTemplate?: string;
   /**
@@ -207,8 +209,8 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList 
    * @remarks
    * Indicates whether the edge is directed. Valid values:
    * 
-   * - **1**: Yes
-   * - **0**: No
+   * - **1**: Yes.
+   * - **0**: No.
    * 
    * @example
    * 1
@@ -244,6 +246,8 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList 
    * 
    * @example
    * Deprecated
+   * 
+   * @deprecated
    */
   showType?: string;
   static names(): { [key: string]: string } {
@@ -286,7 +290,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighbo
   count?: number;
   /**
    * @remarks
-   * Indicates whether a next page exists.
+   * Indicates whether more pages exist.
    * 
    * @example
    * False
@@ -336,7 +340,7 @@ export class DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList extend
   count?: number;
   /**
    * @remarks
-   * The vertex ID.
+   * The ID of the vertex.
    * 
    * @example
    * a1d1fa39e5345dcef3f9712172xxxxxx

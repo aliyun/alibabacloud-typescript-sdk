@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The number of the page to return. Default value: **1**, which indicates that the first page is returned.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeBackupFilesRequest extends $dara.Model {
   currentPage?: string;
   /**
    * @remarks
-   * The number of backup files to return on each page during paging. Default value: **10**, which indicates that 10 backup files are returned on each page.
+   * The settings for the number of backup files to return on each page during paging in a paged query. Default value: **10**, which indicates that 10 backup files are returned on each page.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeBackupFilesRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The path of the backup file.
+   * The path of the backup policy file.
    * 
    * @example
    * “”

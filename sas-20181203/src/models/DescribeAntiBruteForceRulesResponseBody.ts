@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAntiBruteForceRulesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page in a paged query. This parameter is used for paging.
+   * The number of entries displayed on the current page during paging in a paged query.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class DescribeAntiBruteForceRulesResponseBodyPageInfo extends $dara.Model
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query. This parameter is used for paging.
+   * The current page number during paging in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeAntiBruteForceRulesResponseBodyPageInfo extends $dara.Model
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page in a paged query. This parameter is used for paging.
+   * The maximum number of entries displayed per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribeAntiBruteForceRulesResponseBodyPageInfo extends $dara.Model
   pageSize?: number;
   /**
    * @remarks
-   * The total number of brute-force attacks prevention rules that have been created.
+   * The total number of created rules against brute-force attacks.
    * 
    * @example
    * 2
@@ -65,9 +65,9 @@ export class DescribeAntiBruteForceRulesResponseBodyPageInfo extends $dara.Model
 export class DescribeAntiBruteForceRulesResponseBodyRulesProtocolType extends $dara.Model {
   /**
    * @remarks
-   * The RDP interception mode. Valid values:
-   *   - **on**: enabled
-   *   - **off**: disabled.
+   * The blocking mode for RDP. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * on
@@ -75,9 +75,9 @@ export class DescribeAntiBruteForceRulesResponseBodyRulesProtocolType extends $d
   rdp?: string;
   /**
    * @remarks
-   * The SqlServer interception mode. Valid values:
-   *   - **on**: enabled
-   *   - **off**: disabled.
+   * The blocking mode for SQL Server. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * off
@@ -85,9 +85,9 @@ export class DescribeAntiBruteForceRulesResponseBodyRulesProtocolType extends $d
   sqlServer?: string;
   /**
    * @remarks
-   * The SSH interception mode. Valid values:
-   *   - **on**: enabled
-   *   - **off**: disabled.
+   * The blocking mode for SSH. Valid values:
+   *   - **on**: Enabled.
+   *   - **off**: Disabled.
    * 
    * @example
    * on
@@ -121,7 +121,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRulesProtocolType extends $d
 export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   /**
    * @remarks
-   * The UNIX timestamp when the brute-force attacks prevention rule was created. Unit: milliseconds.
+   * The UNIX timestamp when the rule against brute-force attacks was created. Unit: milliseconds.
    * 
    * @example
    * 1669800181000
@@ -129,11 +129,11 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   createTimestamp?: number;
   /**
    * @remarks
-   * Indicates whether the current rule is the default rule. Valid values:
+   * Specifies whether the current rule is the default rule. Valid values:
    * - **true**: The rule is the default rule.
    * - **false**: The rule is not the default rule.
    * 
-   * > A brute-force attacks prevention rule that is configured as the default rule takes effect on all servers that do not have a prevention rule configured. See Settings for more information.
+   * > The rule against brute-force attacks set in Settings as the default rule applies to all servers to which no defense rules are added.
    * 
    * @example
    * true
@@ -141,15 +141,17 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   defaultRule?: boolean;
   /**
    * @remarks
-   * This parameter is deprecated and does not need to be specified.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * false
+   * 
+   * @deprecated
    */
   enableSmartRule?: boolean;
   /**
    * @remarks
-   * The threshold for the number of failed logon attempts that triggers the brute-force attacks prevention rule.
+   * The threshold for the number of failed logon attempts that triggers the defense rule against brute-force attacks.
    * 
    * @example
    * 15
@@ -157,7 +159,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * The duration for which the attacker IP address is disabled after the brute-force attacks prevention rule is triggered. Unit: minutes.
+   * The period of time during which the IP address of the attacker is disabled after the defense rule against brute-force attacks takes effect. Unit: minutes.
    * 
    * @example
    * 360
@@ -165,7 +167,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   forbiddenTime?: number;
   /**
    * @remarks
-   * The ID of the brute-force attacks prevention rule.
+   * The ID of the defense rule against brute-force attacks.
    * 
    * @example
    * 1629
@@ -173,7 +175,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The number of servers to which the brute-force attacks prevention rule is applied.
+   * The number of servers configured with the defense rule against brute-force attacks.
    * 
    * @example
    * 3
@@ -181,7 +183,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   machineCount?: number;
   /**
    * @remarks
-   * The name of the brute-force attacks prevention rule.
+   * The name of the defense rule against brute-force attacks.
    * 
    * @example
    * AntiBruteForceRule01
@@ -189,12 +191,12 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The protocol types that the brute-force attacks prevention rule supports for interception.
+   * The protocol types that the rule against brute-force attacks supports blocking.
    */
   protocolType?: DescribeAntiBruteForceRulesResponseBodyRulesProtocolType;
   /**
    * @remarks
-   * The time threshold within which the brute-force attacks prevention rule takes effect. Unit: minutes. For example, if **Span** is set to 10, the brute-force attacks prevention rule is triggered and blocks logon attempts for the specified duration when the number of failed logon attempts within 10 minutes exceeds the settings threshold.
+   * The time threshold for the defense rule against brute-force attacks to take effect. Unit: minutes. For example, if **span** is 10, it indicates that if the number of failed logon attempts exceeds the threshold in Settings within 10 minutes, the rule against brute-force attacks takes effect and blocks logons for the specified period of time.
    * 
    * @example
    * 10
@@ -202,7 +204,7 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
   span?: number;
   /**
    * @remarks
-   * The list of UUIDs of the servers to which the brute-force attacks prevention rule is applied.
+   * The list of UUIDs of the servers configured with the defense rule against brute-force attacks.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {
@@ -255,12 +257,12 @@ export class DescribeAntiBruteForceRulesResponseBodyRules extends $dara.Model {
 export class DescribeAntiBruteForceRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information of the query result.
+   * The pagination information of the query results.
    */
   pageInfo?: DescribeAntiBruteForceRulesResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 4E5BFDCF-B9DD-430D-9DA4-151BCB581C9D
@@ -268,7 +270,7 @@ export class DescribeAntiBruteForceRulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of brute-force attacks prevention rules.
+   * The list of details of rules against brute-force attacks.
    */
   rules?: DescribeAntiBruteForceRulesResponseBodyRules[];
   static names(): { [key: string]: string } {

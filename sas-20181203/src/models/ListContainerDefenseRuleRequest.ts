@@ -7,7 +7,7 @@ export class ListContainerDefenseRuleRequestConditions extends $dara.Model {
    * @remarks
    * The condition type. The following types are supported:
    * 
-   * - **ruleName**: the rule name.
+   * - **ruleName**: rule name
    * 
    * @example
    * ruleName
@@ -15,7 +15,7 @@ export class ListContainerDefenseRuleRequestConditions extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The condition content.
+   * The condition value.
    * 
    * @example
    * auto-test-rule-**
@@ -52,7 +52,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   conditions?: ListContainerDefenseRuleRequestConditions[];
   /**
    * @remarks
-   * Specifies the page number from which to display the query results. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -60,10 +60,12 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether the rule is a system default rule. <notice>**[Deprecated]**</notice>
+   * Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
    * 
    * @example
    * 1
+   * 
+   * @deprecated
    */
   isDefaultRule?: number;
   /**
@@ -78,8 +80,7 @@ export class ListContainerDefenseRuleRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-   * > Specify a value for PageSize.
+   * The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
    * 
    * @example
    * 20

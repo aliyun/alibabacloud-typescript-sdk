@@ -9,6 +9,8 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * deprecated
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayApiName?: string;
   /**
@@ -17,6 +19,8 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * deprecated
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayPopName?: string;
   /**
@@ -25,11 +29,13 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
    * 
    * @example
    * deprecated
+   * 
+   * @deprecated
    */
   aliyunYundunGatewayProjectName?: string;
   /**
    * @remarks
-   * Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.
+   * Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
    * 
    * @example
    * cf3824769c85441b4bf3****
@@ -37,7 +43,7 @@ export class ListK8sAccessInfoRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The language type of the request and response messages. Valid values:
+   * The language of the request and response messages. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 

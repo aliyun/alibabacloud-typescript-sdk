@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteHoneypotNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -16,7 +16,8 @@ export class DeleteHoneypotNodeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the ID.
+   * The ID of the management node.
+   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

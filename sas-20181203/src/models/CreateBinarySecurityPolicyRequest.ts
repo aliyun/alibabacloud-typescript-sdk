@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the cluster.
+   * The cluster information.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   clusters?: string;
   /**
    * @remarks
-   * The name of the policy.
+   * The policy name.
    * 
    * @example
    * mv-test
@@ -23,10 +23,9 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The content of the policy. Specify a value in the JSON format. You can specify the following keys:
-   * 
-   * *   **policyMode**: the type of the policy. Default value: requireAttestor.
-   * *   **requiredAttestors**: the required witnesses.
+   * The policy content in JSON format. Valid keys:
+   * - **policyMode**: the policy type. Default value: requireAttestor.
+   * - **requiredAttestors**: the required attestors.
    * 
    * This parameter is required.
    * 
@@ -36,7 +35,8 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The description.
+   * The remark.
+   * > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
    * 
    * @example
    * remark test
@@ -53,13 +53,12 @@ export class CreateBinarySecurityPolicyRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The status of the policy. Valid values:
-   * 
-   * *   **enable**
-   * *   **disable**
+   * The policy status. Valid values:
+   * - **enabled**: Enables the policy.
+   * - **disabled**: Disables the policy.
    * 
    * @example
-   * enable
+   * enabled
    */
   status?: string;
   static names(): { [key: string]: string } {

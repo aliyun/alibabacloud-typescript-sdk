@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAttestorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B44EA7F0-497A-5F10-B5A8-87291356****

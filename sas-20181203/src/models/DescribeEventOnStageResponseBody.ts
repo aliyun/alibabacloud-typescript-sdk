@@ -5,14 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEventOnStageResponseBodySecurityEventStageResponse extends $dara.Model {
   /**
    * @remarks
-   * The platforms supported by threat detection. Valid values:
-   * 
-   * - **container**: Container
-   * - **linux**: Linux
-   * - **windows**: Windows
+   * The threat detection events supported in each attack stage. The key is the stage sequence number (incrementing from 1), and the value is a JSON string that maps tactics to event lists. Each event includes displayEventType, displayEventName, and stageSupportType (the platforms supported by the event: container, linux, or windows).
    * 
    * @example
-   * container
+   * {"1":"{}"}
    */
   securityEventOnStag?: { [key: string]: any };
   static names(): { [key: string]: string } {

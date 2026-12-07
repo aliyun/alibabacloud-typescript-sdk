@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRdDefaultSyncListRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of folders in the resource directory.
+   * The IDs of the folders in the resource directory.
    * 
-   * > You can call [GetRdTree](~~GetRdTree~~) to obtain folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
+   * > You can call the [GetRdTree](~~GetRdTree~~) operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
    * 
    * @example
    * fd-BwoXuf****,fd-CFamY7****

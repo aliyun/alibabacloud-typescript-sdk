@@ -55,7 +55,6 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
    * @remarks
    * The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
    * - arm64
-   * 
    * - x86
    * 
    * @example
@@ -98,7 +97,7 @@ export class GenerateK8sAccessInfoResponseBodyData extends $dara.Model {
   groupPolicy?: string;
   /**
    * @remarks
-   * The installation key for the server.
+   * The key used for server installation.
    * 
    * @example
    * BC66185***

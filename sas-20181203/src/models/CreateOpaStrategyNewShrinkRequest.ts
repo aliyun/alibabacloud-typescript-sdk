@@ -7,7 +7,7 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
    * @remarks
    * The instance ID of the policy in the cluster.
    * 
-   * >Notice: This parameter is not required when you create a policy.
+   * >Notice: This parameter is not required during creation.
    * 
    * @example
    * ack-p-1
@@ -27,7 +27,7 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   /**
    * @remarks
    * The ID of the cluster included in the policy.
-   * >You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+   * > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
    * 
    * @example
    * cc50d***015d2
@@ -37,7 +37,7 @@ export class CreateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
    * @remarks
    * The list of namespaces.
    * 
-   * >Notice: This parameter takes effect only when AllNamespace is set to 0.
+   * >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
    */
   namespaceList?: string[];
   static names(): { [key: string]: string } {
@@ -83,6 +83,8 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
    * 
    * @example
    * cfa7e2fb8c221483ba59e098c34c6****
+   * 
+   * @deprecated
    */
   clusterId?: string;
   /**
@@ -93,6 +95,8 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
    * 
    * @example
    * sas-test-cnnf
+   * 
+   * @deprecated
    */
   clusterName?: string;
   /**
@@ -144,9 +148,9 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The policy ID.
-   * >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
-   * <notice>This parameter does not take effect when you create a policy.
+   * <notice>This parameter does not take effect when you create a policy.</notice>
    * 
    * @example
    * 16
@@ -163,7 +167,7 @@ export class CreateOpaStrategyNewShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The policy template ID.
-   * >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109

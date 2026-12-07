@@ -189,14 +189,14 @@ export class CreateCheckConfigRequest extends $dara.Model {
   addedCheck?: CreateCheckConfigRequestAddedCheck[];
   /**
    * @remarks
-   * Configures the check policy by passing the regulation IDs.
+   * Configures the check policy by using the specified regulation IDs.
    * 
    * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.
    */
   configRequirementIds?: CreateCheckConfigRequestConfigRequirementIds;
   /**
    * @remarks
-   * Configures the check policy by passing the standard IDs.
+   * Configures the check policy by using the specified standard IDs.
    * 
    * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the standard IDs.
    * 
@@ -214,7 +214,7 @@ export class CreateCheckConfigRequest extends $dara.Model {
   cycleDays?: number[];
   /**
    * @remarks
-   * The specific day of the month for reminders. Valid values: 1 to 31.
+   * The specific days of the month for reminders. Valid values: 1 to 31.
    * 
    * @example
    * [1,2]
@@ -233,7 +233,7 @@ export class CreateCheckConfigRequest extends $dara.Model {
   enableAddCheck?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable automatic periodic checks. Valid values:
+   * Specifies whether to enable automatic periodic detection. Valid values:
    * 
    * - **true**: Enabled.
    * - **false**: Disabled.
@@ -254,7 +254,7 @@ export class CreateCheckConfigRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The end time of policy execution.
+   * The end time of the policy execution.
    * 
    * @example
    * 32399
@@ -301,7 +301,7 @@ export class CreateCheckConfigRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The start time of policy execution.
+   * The start time of the policy execution.
    * 
    * @example
    * 25200

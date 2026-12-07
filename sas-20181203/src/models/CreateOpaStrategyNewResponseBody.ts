@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOpaStrategyNewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -26,7 +26,7 @@ export class CreateOpaStrategyNewResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned in the response.
+   * The message returned for the request.
    * 
    * @example
    * success
