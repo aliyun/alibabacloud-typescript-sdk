@@ -6,8 +6,8 @@ export class ListMediaInfoJobsResponseBodyJobsInput extends $dara.Model {
   /**
    * @remarks
    * The media value.
-   * - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-   * - If the type is Media, the value is a media asset ID.
+   * - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+   * - If Type is set to Media, the value is a media asset ID.
    * 
    * @example
    * oss://bucket/path/to/video.mp4
@@ -17,7 +17,7 @@ export class ListMediaInfoJobsResponseBodyJobsInput extends $dara.Model {
    * @remarks
    * The media object type. Valid values:
    * - OSS: OSS file.
-   * - Media: media asset ID.
+   * - Media: Media asset ID.
    * 
    * @example
    * OSS
@@ -73,7 +73,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoLi
   channels?: string;
   /**
    * @remarks
-   * The full codec name.
+   * The codec long name.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -81,7 +81,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoLi
   codecLongName?: string;
   /**
    * @remarks
-   * The codec format.
+   * The codec name.
    * 
    * @example
    * aac
@@ -113,7 +113,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoLi
   codecTimeBase?: string;
   /**
    * @remarks
-   * The duration, in seconds.
+   * The duration. Unit: seconds.
    * 
    * @example
    * 403.039989
@@ -153,7 +153,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoLi
   sampleRate?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time. Unit: seconds.
    * 
    * @example
    * 1.473556
@@ -161,7 +161,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoLi
   startTime?: string;
   /**
    * @remarks
-   * The time base.
+   * The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
    * 
    * @example
    * 1/90000
@@ -260,8 +260,8 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyFileBasicInfo ext
   /**
    * @remarks
    * The file type. Valid values:
-   * - source_file: source file.
-   * - transcode_file: transcoded file.
+   * - source_file: Source file.
+   * - transcode_file: Transcoded file.
    * 
    * @example
    * source_file
@@ -377,7 +377,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoLi
   bitRate?: string;
   /**
    * @remarks
-   * The full codec name.
+   * The codec long name.
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -385,7 +385,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoLi
   codecLongName?: string;
   /**
    * @remarks
-   * The codec format.
+   * The codec name.
    * 
    * @example
    * h264
@@ -425,7 +425,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoLi
   dar?: string;
   /**
    * @remarks
-   * The duration, in seconds.
+   * The duration. Unit: seconds.
    * 
    * @example
    * 403.039989
@@ -441,9 +441,9 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoLi
   fps?: string;
   /**
    * @remarks
-   * Indicates whether B-frames are present. Valid values:
-   * - 0: No B-frames.
-   * - 1: One B-frame.
+   * Specifies whether B-frames are included. Valid values:
+   * - 0: No B-frames. 
+   * - 1: One B-frame. 
    * - 2: Multiple consecutive B-frames.
    * 
    * @example
@@ -527,7 +527,7 @@ export class ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoLi
   sar?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time. Unit: seconds.
    * 
    * @example
    * 1.473556
@@ -764,7 +764,7 @@ export class ListMediaInfoJobsResponseBodyJobs extends $dara.Model {
    * @remarks
    * The job status. Valid values:
    * - Init: Submitted.
-   * - Success: Succeeded.
+   * - Success: Successful.
    * - Fail: Failed.
    * 
    * @example
@@ -774,6 +774,9 @@ export class ListMediaInfoJobsResponseBodyJobs extends $dara.Model {
   /**
    * @remarks
    * The job submission information.
+   * 
+   * @example
+   * {}
    */
   submitResultJson?: { [key: string]: any };
   /**
@@ -786,10 +789,10 @@ export class ListMediaInfoJobsResponseBodyJobs extends $dara.Model {
   submitTime?: string;
   /**
    * @remarks
-   * The job source. Valid values:
+   * The source of the job. Valid values:
    * - API: API.
-   * - WorkFlow: workflow.
-   * - Console: console.
+   * - WorkFlow: Workflow.
+   * - Console: Console.
    * 
    * @example
    * API

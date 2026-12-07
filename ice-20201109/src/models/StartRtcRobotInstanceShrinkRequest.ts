@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class StartRtcRobotInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The RTC join token. You must generate this token by using the RTC AppKey.
+   * The RTC access token, which you must generate by using the RTC AppKey.
    * 
    * This parameter is required.
    * 
    * @example
-   * **********
+   * abc***123
    */
   authToken?: string;
   /**
@@ -25,7 +25,7 @@ export class StartRtcRobotInstanceShrinkRequest extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.
+   * The advanced call configurations. If specified, these configurations override the default configurations set when the AI agent was created. Otherwise, the default configurations are used.
    */
   configShrink?: string;
   /**

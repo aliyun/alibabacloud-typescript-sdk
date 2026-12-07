@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $dara.Model {
   /**
    * @remarks
-   * The media asset ID of the demo audio.
+   * The ID of the demo audio media asset.
    * 
    * @example
    * ****4d5e829d498aaf966b119348****
@@ -23,6 +23,14 @@ export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $da
   gender?: string;
   /**
    * @remarks
+   * The ID of the voice cloning model.
+   * 
+   * @example
+   * cosyvoice-v3.5-flash
+   */
+  modelId?: string;
+  /**
+   * @remarks
    * The scenario. Valid values:
    * - story: Story.
    * - interaction: Interaction.
@@ -35,8 +43,8 @@ export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $da
   /**
    * @remarks
    * The voice type. Valid values:
-   * - Basic: Basic edition.
-   * - Standard: Standard edition.
+   *   - Basic: Basic edition.
+   *   - Standard: Standard edition.
    * 
    * @example
    * Standard
@@ -70,6 +78,7 @@ export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $da
     return {
       demoAudioMediaId: 'DemoAudioMediaId',
       gender: 'Gender',
+      modelId: 'ModelId',
       scenario: 'Scenario',
       type: 'Type',
       voiceDesc: 'VoiceDesc',
@@ -82,6 +91,7 @@ export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $da
     return {
       demoAudioMediaId: 'string',
       gender: 'string',
+      modelId: 'string',
       scenario: 'string',
       type: 'string',
       voiceDesc: 'string',
@@ -142,7 +152,7 @@ export class ListCustomizedVoicesResponseBodyData extends $dara.Model {
 export class ListCustomizedVoicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    */
   data?: ListCustomizedVoicesResponseBodyData;
   /**

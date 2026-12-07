@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAvatarTrainingJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the digital human. The description can be up to 1000 characters in length.
+   * The description of the digital human. The description can be up to 1,000 characters in length.
    * 
    * @example
-   * This is a digital human used for a specific scenario.
+   * This is a digital human used for a specific scenario
    */
   avatarDescription?: string;
   /**
@@ -18,7 +18,7 @@ export class CreateAvatarTrainingJobRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Decimal
+   * Xiaoshu
    */
   avatarName?: string;
   /**
@@ -31,9 +31,9 @@ export class CreateAvatarTrainingJobRequest extends $dara.Model {
   avatarType?: string;
   /**
    * @remarks
-   * - The media asset ID of the avatar image. The ID is 32 characters in length.
-   * - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
-   * - The image must have equal width and height.
+   * - The media asset ID of the profile picture, which is 32 characters in length.
+   * - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
+   * - The width and height of the image must be the same.
    * 
    * @example
    * ****571c704445f9a0ee011406c2****
@@ -41,10 +41,10 @@ export class CreateAvatarTrainingJobRequest extends $dara.Model {
   portrait?: string;
   /**
    * @remarks
-   * The thumbnail URL.
-   * - After training succeeds, the thumbnail is uploaded to this address.
-   * - The URL must be a valid public OSS URL under the current user.
-   * - The URL can be up to 512 characters in length.
+   * The URL of the thumbnail.
+   * - After the training succeeds, the thumbnail is uploaded to this URL.
+   * - The URL must be a valid public OSS URL under your account.
+   * - The URL cannot exceed 512 characters in length.
    * 
    * @example
    * https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png
@@ -52,8 +52,8 @@ export class CreateAvatarTrainingJobRequest extends $dara.Model {
   thumbnail?: string;
   /**
    * @remarks
-   * Specifies whether the training video supports a transparent channel.
-   * >Notice: Make sure that this setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.</notice>
+   * Specifies whether the training video supports an alpha channel.
+   * >Notice: Make sure that the current setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.
    * 
    * @example
    * True
@@ -63,10 +63,10 @@ export class CreateAvatarTrainingJobRequest extends $dara.Model {
    * @remarks
    * The media asset ID of the training video.
    * - The ID is 32 characters in length.
-   * - Supported formats: mp4, mov, and webm.
-   * - The duration of the material must be between 5 minutes and 15 minutes.
+   * - The MP4, MOV, and WebM formats are supported.
+   * - The duration of the material must be between 5 and 15 minutes.
    * - The resolution of the material must be 1920 × 1080 or 1080 × 1920.
-   * - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
+   * - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
    * 
    * @example
    * ****571c704445f9a0ee011406c2****

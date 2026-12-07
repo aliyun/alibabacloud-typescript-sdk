@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created. The time is in UTC.
+   * The time when the task was created.
+   * - The time is in UTC.
    * 
    * @example
    * 2023-04-01T06:23:59Z
@@ -58,7 +59,7 @@ export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList exten
   scenario?: string;
   /**
    * @remarks
-   * The status of the task. Valid values:
+   * The task status. Valid values:
    * - Initialization: Initialized.
    * - AudioDetecting: Audio detection in progress.
    * - PreTraining: Submitted and pending training.
@@ -73,8 +74,8 @@ export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList exten
   /**
    * @remarks
    * The voice type. Valid values:
-   * - Basic: Basic edition.
-   * - Standard: Standard edition.
+   *   - Basic: Basic Edition.
+   *   - Standard: Standard Edition.
    * 
    * @example
    * Standard
@@ -155,7 +156,7 @@ export class ListCustomizedVoiceJobsResponseBodyData extends $dara.Model {
   customizedVoiceJobList?: ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 271
@@ -203,9 +204,7 @@ export class ListCustomizedVoiceJobsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
    * 
    * @example
    * true

@@ -15,7 +15,7 @@ export class VodPackagingConfigDrmProvider extends $dara.Model {
   encryptionMethod?: string;
   /**
    * @remarks
-   * The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, which is used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
+   * The optional 128-bit (16-byte) hexadecimal value, represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
    * 
    * @example
    * 0123456789abcdef0123456789abcdef
@@ -23,11 +23,11 @@ export class VodPackagingConfigDrmProvider extends $dara.Model {
   IV?: string;
   /**
    * @remarks
-   * The DRM system IDs. The number of system IDs depends on the protocol type used:
-   * - DASH: up to two
-   * - HLS: one
-   * - HLS_CMAF: up to two
-   * Only the following three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+   * The DRM system IDs. The number of system IDs is determined by the protocol type used:
+   * - DASH: up to two.
+   * - HLS: one.
+   * - HLS_CMAF: up to two.
+   * Only Apple FairPlay, Google Widevine, and Microsoft PlayReady DRM systems are supported. The corresponding SystemIds are:
    * Apple FairPlay:
    * 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
    * Google Widevine:
@@ -38,7 +38,10 @@ export class VodPackagingConfigDrmProvider extends $dara.Model {
   systemIds?: string[];
   /**
    * @remarks
-   * The URL of the DRM key provider.
+   * The service URL of the DRM key provider. Specify this parameter based on the provider\"s integration plan when configuring DRM encryption.
+   * 
+   * @example
+   * https://drm.example.com/getcontent
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -74,7 +77,7 @@ export class VodPackagingConfigDrmProvider extends $dara.Model {
 export class VodPackagingConfigStreamSelection extends $dara.Model {
   /**
    * @remarks
-   * The maximum video stream bitrate in bps.
+   * The maximum video stream bitrate, in bps.
    * 
    * @example
    * 1000000000
@@ -82,7 +85,7 @@ export class VodPackagingConfigStreamSelection extends $dara.Model {
   maxVideoBitsPerSecond?: number;
   /**
    * @remarks
-   * The minimum video stream bitrate in bps.
+   * The minimum video stream bitrate, in bps.
    * 
    * @example
    * 100000
@@ -90,10 +93,10 @@ export class VodPackagingConfigStreamSelection extends $dara.Model {
   minVideoBitsPerSecond?: number;
   /**
    * @remarks
-   * The stream sorting rule. Valid values:
-   * - ORIGINAL: Keeps the input sequence number.
-   * - VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.
-   * - VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.
+   * The stream sorting rules. Valid values:
+   * - ORIGINAL: Keeps the input ordinal numbers.
+   * - VIDEO_BITRATE_ASCENDING: Sorts by video stream bitrate in ascending order.
+   * - VIDEO_BITRATE_DESCENDING: Sorts by video stream bitrate in descending order.
    * 
    * @example
    * ORIGINAL
@@ -132,7 +135,7 @@ export class VodPackagingConfig extends $dara.Model {
   drmProvider?: VodPackagingConfigDrmProvider;
   /**
    * @remarks
-   * The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.
+   * The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and be up to 128 characters in length.
    * 
    * @example
    * index
@@ -140,7 +143,7 @@ export class VodPackagingConfig extends $dara.Model {
   manifestName?: string;
   /**
    * @remarks
-   * The duration of each segment in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.
+   * The duration of each segment, in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.
    * 
    * @example
    * 6
@@ -148,7 +151,7 @@ export class VodPackagingConfig extends $dara.Model {
   segmentDuration?: number;
   /**
    * @remarks
-   * The stream selection configuration for packaging output.
+   * The packaging output stream selection configuration.
    */
   streamSelection?: VodPackagingConfigStreamSelection;
   static names(): { [key: string]: string } {

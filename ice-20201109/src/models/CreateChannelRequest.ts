@@ -13,10 +13,10 @@ export class CreateChannelRequest extends $dara.Model {
   accessPolicy?: boolean;
   /**
    * @remarks
-   * The token for accessing the channel.
+   * The access token for the channel.
    * 
    * @example
-   * xxxxx
+   * ****12e8864746a0a398****
    */
   accessToken?: string;
   /**
@@ -31,7 +31,7 @@ export class CreateChannelRequest extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The tier of the channel. Valid values: basic and standard.
+   * The tier of the channel.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class CreateChannelRequest extends $dara.Model {
   channelTier?: string;
   /**
    * @remarks
-   * The source location of the filler slate.
+   * The name of the filler source location.
    * 
    * @example
    * MySourceLocation
@@ -49,7 +49,7 @@ export class CreateChannelRequest extends $dara.Model {
   fillerSourceLocationName?: string;
   /**
    * @remarks
-   * The name of the filler slate.
+   * The name of the filler source.
    * 
    * @example
    * FillerSource
@@ -57,7 +57,7 @@ export class CreateChannelRequest extends $dara.Model {
   fillerSourceName?: string;
   /**
    * @remarks
-   * The channel output configurations.
+   * The output configurations of the channel.
    * 
    * This parameter is required.
    * 
@@ -75,7 +75,7 @@ export class CreateChannelRequest extends $dara.Model {
   outPutConfigList?: string;
   /**
    * @remarks
-   * The playback mode. Valid values: loop and linear.
+   * The playback mode.
    * 
    * This parameter is required.
    * 

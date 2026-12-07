@@ -13,7 +13,7 @@ export class VodPackagingAssetInput extends $dara.Model {
   media?: string;
   /**
    * @remarks
-   * The input type. Currently, only OSS is supported.
+   * The input type. Currently, only Object Storage Service (OSS) is supported.
    * 
    * @example
    * OSS
@@ -45,7 +45,7 @@ export class VodPackagingAssetInput extends $dara.Model {
 export class VodPackagingAsset extends $dara.Model {
   /**
    * @remarks
-   * The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.
+   * The asset name. It must be unique per user, have a maximum length of 128 characters, and match the format [A-Za-z0-9_-]+.
    * 
    * @example
    * example-asset
@@ -53,7 +53,7 @@ export class VodPackagingAsset extends $dara.Model {
   assetName?: string;
   /**
    * @remarks
-   * The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
+   * The content ID in the digital rights management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
    * 
    * @example
    * example-content
@@ -69,12 +69,15 @@ export class VodPackagingAsset extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The name of the packaging group.
+   * The name of the packaging group to which the VOD packaging asset belongs, which is used to associate the packaging configurations and playback domain names of the group.
+   * 
+   * @example
+   * example-group
    */
   groupName?: string;
   /**
    * @remarks
-   * The input configuration of the asset.
+   * The asset input configuration.
    */
   input?: VodPackagingAssetInput;
   static names(): { [key: string]: string } {

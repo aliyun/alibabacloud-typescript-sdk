@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Model {
   /**
    * @remarks
-   * The ID of the sample audio media asset.
+   * The ID of the demo audio media asset.
    * 
    * @example
    * ****42d3c312402982be65975f5b****
@@ -25,7 +25,15 @@ export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Mod
   gender?: string;
   /**
    * @remarks
-   * The demonstration scenario. Valid values:
+   * The ID of the voice cloning model.
+   * 
+   * @example
+   * cosyvoice-v3.5-flash
+   */
+  modelId?: string;
+  /**
+   * @remarks
+   * The demo scenario. Valid values:
    * 
    * - **story**: Story.
    * - **interaction**: Interaction.
@@ -35,6 +43,14 @@ export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Mod
    * interaction
    */
   scenario?: string;
+  /**
+   * @remarks
+   * The voice cloning timbre type.
+   * 
+   * @example
+   * CosyVoice
+   */
+  type?: string;
   /**
    * @remarks
    * The voice description.
@@ -63,7 +79,9 @@ export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Mod
     return {
       demoAudioMediaId: 'DemoAudioMediaId',
       gender: 'Gender',
+      modelId: 'ModelId',
       scenario: 'Scenario',
+      type: 'Type',
       voiceDesc: 'VoiceDesc',
       voiceId: 'VoiceId',
       voiceName: 'VoiceName',
@@ -74,7 +92,9 @@ export class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends $dara.Mod
     return {
       demoAudioMediaId: 'string',
       gender: 'string',
+      modelId: 'string',
       scenario: 'string',
+      type: 'string',
       voiceDesc: 'string',
       voiceId: 'string',
       voiceName: 'string',

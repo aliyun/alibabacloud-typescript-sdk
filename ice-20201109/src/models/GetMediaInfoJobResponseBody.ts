@@ -5,11 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMediaInfoJobResponseBodyMediaInfoJobInput extends $dara.Model {
   /**
    * @remarks
-   * The media value:
-   *       
-   * - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-   *      
-   * - If the type is Media, the value is a media asset ID.
+   * The media value. If Type is set to OSS, this parameter is a URL that supports the OSS and HTTP protocols. If Type is set to Media, this parameter is a media asset ID.
    * 
    * @example
    * oss://bucket/path/to/video.mp4
@@ -115,7 +111,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStream
   codecTimeBase?: string;
   /**
    * @remarks
-   * The duration, in seconds.
+   * The duration. Unit: seconds.
    * 
    * @example
    * 403.039989
@@ -147,7 +143,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStream
   sampleFmt?: string;
   /**
    * @remarks
-   * The sample rate in Hz.
+   * The sample rate. Unit: Hz.
    * 
    * @example
    * 44100
@@ -155,7 +151,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStream
   sampleRate?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time. Unit: seconds.
    * 
    * @example
    * 1.473556
@@ -163,7 +159,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStream
   startTime?: string;
   /**
    * @remarks
-   * The time base.
+   * The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
    * 
    * @example
    * 1/90000
@@ -229,7 +225,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicIn
   bitrate?: string;
   /**
    * @remarks
-   * The video duration in seconds.
+   * The video duration. Unit: seconds.
    * 
    * @example
    * 403.039999
@@ -245,7 +241,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicIn
   fileName?: string;
   /**
    * @remarks
-   * The file size.
+   * The file size. Unit: bytes.
    * 
    * @example
    * 31737
@@ -441,7 +437,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStream
   fps?: string;
   /**
    * @remarks
-   * Indicates whether B-frames exist. Valid values:
+   * Specifies whether B-frames are present. Valid values:
    * - 0: No B-frames.
    * - 1: One B-frame.
    * - 2: Multiple consecutive B-frames.
@@ -508,7 +504,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStream
   profile?: string;
   /**
    * @remarks
-   * The video rotation angle.
+   * The rotation angle of the video.
    * 
    * @example
    * 0
@@ -524,7 +520,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStream
   sar?: string;
   /**
    * @remarks
-   * The start time, in seconds.
+   * The start time. Unit: seconds.
    * 
    * @example
    * 1.473556
@@ -704,7 +700,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJobScheduleConfig extends $dara
 export class GetMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the job is processed asynchronously.
+   * Specifies whether asynchronous processing is enabled.
    * 
    * @example
    * true
@@ -712,7 +708,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   async?: boolean;
   /**
    * @remarks
-   * The job completion time in ISO 8601 format, in UTC.
+   * The time when the job was completed. The time is in ISO 8601 format and displayed in UTC (ending with Z).
    * 
    * @example
    * 2022-01-12T08:49:41Z
@@ -773,11 +769,14 @@ export class GetMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
   /**
    * @remarks
    * The job submission information.
+   * 
+   * @example
+   * {}
    */
   submitResultJson?: { [key: string]: any };
   /**
    * @remarks
-   * The job submission time in ISO 8601 format, in UTC.
+   * The time when the job was submitted. The time is in ISO 8601 format and displayed in UTC (ending with Z).
    * 
    * @example
    * 2022-01-12T08:49:41Z
@@ -865,7 +864,7 @@ export class GetMediaInfoJobResponseBodyMediaInfoJob extends $dara.Model {
 export class GetMediaInfoJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * MediaInfoJobDTO
+   * The media information job details.
    */
   mediaInfoJob?: GetMediaInfoJobResponseBodyMediaInfoJob;
   /**

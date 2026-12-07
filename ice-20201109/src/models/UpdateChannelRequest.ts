@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateChannelRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable access control.
+   * Specifies whether access control is enabled.
    * 
    * @example
    * true
@@ -13,15 +13,15 @@ export class UpdateChannelRequest extends $dara.Model {
   accessPolicy?: boolean;
   /**
    * @remarks
-   * The token for accessing the channel.
+   * The access token for channel playback.
    * 
    * @example
-   * xxxxx
+   * exampleAccessToken001
    */
   accessToken?: string;
   /**
    * @remarks
-   * The name of the channel.
+   * The channel name.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class UpdateChannelRequest extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The source location of the filler slate.
+   * The filler source location.
    * 
    * @example
    * MySourceLocation
@@ -39,7 +39,7 @@ export class UpdateChannelRequest extends $dara.Model {
   fillerSourceLocationName?: string;
   /**
    * @remarks
-   * The name of the filler slate.
+   * The filler source name.
    * 
    * @example
    * MySource

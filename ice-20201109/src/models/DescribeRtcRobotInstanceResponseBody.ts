@@ -55,10 +55,10 @@ export class DescribeRtcRobotInstanceResponseBodyConfig extends $dara.Model {
 export class DescribeRtcRobotInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The authentication token for joining the RTC channel.
+   * The token for joining the RTC channel.
    * 
    * @example
-   * **********
+   * abc***123
    */
   authToken?: string;
   /**
@@ -71,7 +71,7 @@ export class DescribeRtcRobotInstanceResponseBody extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The advanced configuration of the AI agent.
+   * The advanced configuration of the agent.
    */
   config?: DescribeRtcRobotInstanceResponseBodyConfig;
   /**
@@ -85,9 +85,7 @@ export class DescribeRtcRobotInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The instance status. Valid values:
-   * 
    * - Executing: Running.
-   * 
    * - Finished: Finished.
    * 
    * @example
@@ -96,7 +94,7 @@ export class DescribeRtcRobotInstanceResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The custom user information.
+   * The custom user data.
    * 
    * @example
    * {}
@@ -104,7 +102,7 @@ export class DescribeRtcRobotInstanceResponseBody extends $dara.Model {
   userData?: string;
   /**
    * @remarks
-   * The ID of the AI agent in the channel.
+   * The ID of the agent in the channel.
    * 
    * @example
    * my-robot

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEditingProjectResponseBodyProject extends $dara.Model {
   /**
    * @remarks
-   * The business configuration of the project. This can be ignored for standard editing projects.
+   * The business configuration of the project. You can ignore this parameter for regular editing projects.
    * 
    * @example
    * { "OutputMediaConfig" : { "StorageLocation": "test-bucket.oss-cn-shanghai.aliyuncs.com", "Path": "test-path" }, "OutputMediaTarget": "oss-object", "ReservationTime": "2021-06-21T08:05:00Z" }
@@ -13,12 +13,12 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   businessConfig?: string;
   /**
    * @remarks
-   * The business status of the project. This can be ignored for standard editing projects. Valid values:
-   * - Reserving: Reserving.
-   * - ReservationCanceled: Reservation canceled.
-   * - BroadCasting: Broadcasting.
+   * The business status of the project. You can ignore this parameter for regular editing projects. Valid values:
+   * - Reserving: The reservation is in progress.
+   * - ReservationCanceled: The reservation is canceled.
+   * - BroadCasting: The live streaming is in progress.
    * - LoadingFailed: Loading failed.
-   * - LiveFinished: Live streaming finished.
+   * - LiveFinished: The live streaming is finished.
    * 
    * @example
    * Reserving
@@ -26,7 +26,7 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+   * The media asset parameters corresponding to the template, in JSON format. If TemplateId is not empty, ClipsParam cannot be empty. For more information about the specific format, see [Create and use basic templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
    * 
    * @example
    * See the template usage documentation
@@ -42,7 +42,7 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   coverURL?: string;
   /**
    * @remarks
-   * The creation method of the cloud editing project. Valid values:
+   * The method used to create the cloud editing project. Valid values:
    * - OpenAPI
    * - AliyunConsole
    * - WebSDK
@@ -55,7 +55,7 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   createSource?: string;
   /**
    * @remarks
-   * The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+   * The time when the cloud editing project was created. The time follows the ISO 8601 standard in UTC (ending with Z).
    * 
    * @example
    * 2020-12-20T12:00:00Z
@@ -74,12 +74,12 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
    * The total duration of the cloud editing project.
    * 
    * @example
-   * 24.120000
+   * 24
    */
   duration?: number;
   /**
    * @remarks
-   * The editing method of the cloud editing project. Valid values:
+   * The method used to edit the cloud editing project. Valid values:
    * - OpenAPI
    * - AliyunConsole
    * - WebSDK
@@ -92,7 +92,7 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   modifiedSource?: string;
   /**
    * @remarks
-   * The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+   * The time when the cloud editing project was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
    * 
    * @example
    * 2020-12-20T13:00:00Z
@@ -109,8 +109,8 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   /**
    * @remarks
    * The type of the editing project. Default value: EditingProject. Valid values:
-   * - EditingProject: Standard editing project.
-   * - LiveEditingProject: Live editing project.
+   * - EditingProject: A regular editing project.
+   * - LiveEditingProject: A live editing project.
    * 
    * @example
    * EditingProject
@@ -158,7 +158,7 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   timeline?: string;
   /**
    * @remarks
-   * The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.
+   * The error message for project conversion failure. This parameter is returned only when TimelineConvertStatus is ConvertFailed. It contains the detailed failure information of the project conversion.
    * 
    * @example
    * The StorageLocation must be in the same division(apiRegion) as ICE service access point.
@@ -166,10 +166,10 @@ export class GetEditingProjectResponseBodyProject extends $dara.Model {
   timelineConvertErrorMessage?: string;
   /**
    * @remarks
-   * The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:
+   * The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process. This parameter takes effect only when RequestSource is set to WebSDK. Valid values:
    * - Unconverted: The timeline is not converted.
    * - Converting: The project is being converted.
-   * - Converted: The project conversion is completed.
+   * - Converted: The project is converted.
    * - ConvertFailed: The project conversion failed.
    * 
    * @example

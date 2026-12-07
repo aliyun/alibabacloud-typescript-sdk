@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertsResponseBodyAlerts extends $dara.Model {
   /**
    * @remarks
-   * The category. Valid values:
-   * - Scheduling Error: An error occurred while building the schedule.
-   * - PlayBack Warning: An exception occurred while pulling the address when adding a source.
-   * - info: Information.
+   * The alert category identifier, returned as a number by the server. Valid values:
+   * - 0: Scheduling error (SchedulingError).
+   * - 1: Playback alert (PlayBackWarning).
+   * - 2: Information (Info).
    * 
    * @example
-   * Scheduling Error
+   * 1
    */
   category?: string;
   /**
@@ -19,7 +19,7 @@ export class ListAlertsResponseBodyAlerts extends $dara.Model {
    * The error code.
    * 
    * @example
-   * ScheduleError
+   * SourceCodecNotMatch
    */
   code?: string;
   /**
@@ -43,7 +43,7 @@ export class ListAlertsResponseBodyAlerts extends $dara.Model {
    * The error message.
    * 
    * @example
-   * xxxxx
+   * At least two source\"s codec does not match which may affect the playback effect. Info: SourceGroup: group1, Source:MySource,Codec:[mp4a.40.2, avc1.64001f] and Source:MySource2,Codec:[mp4a.40.2, hev1.1.6.L120.90]
    */
   message?: string;
   /**
@@ -51,15 +51,15 @@ export class ListAlertsResponseBodyAlerts extends $dara.Model {
    * The ARNs of related resources.
    * 
    * @example
-   * acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
+   * acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
    */
   relatedResourceArns?: string;
   /**
    * @remarks
-   * The resource ARN.
+   * The ARN of the resource.
    * 
    * @example
-   * acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
+   * acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>
    */
   resourceArn?: string;
   static names(): { [key: string]: string } {
@@ -98,7 +98,7 @@ export class ListAlertsResponseBodyAlerts extends $dara.Model {
 export class ListAlertsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The alert list.
+   * The list of alerts.
    */
   alerts?: ListAlertsResponseBodyAlerts[];
   /**
@@ -111,7 +111,7 @@ export class ListAlertsResponseBody extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10. Maximum value: 100.
+   * The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.
    * 
    * @example
    * 10

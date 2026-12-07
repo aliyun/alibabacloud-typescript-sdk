@@ -13,7 +13,7 @@ export class ChannelAssemblyChannelOutPutConfigList extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The streaming protocol. Only HTTP Live Streaming (HLS) is supported.
+   * The output format.
    * 
    * @example
    * hls
@@ -21,7 +21,7 @@ export class ChannelAssemblyChannelOutPutConfigList extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * The name of the manifest file.
+   * The name of the manifest.
    * 
    * @example
    * index1
@@ -85,7 +85,7 @@ export class ChannelAssemblyChannelOutPutConfigList extends $dara.Model {
 export class ChannelAssemblyChannel extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable access control.
+   * Specifies whether access control is enabled.
    * 
    * @example
    * true
@@ -93,15 +93,15 @@ export class ChannelAssemblyChannel extends $dara.Model {
   accessPolicy?: boolean;
   /**
    * @remarks
-   * The token for accessing the channel.
+   * The playback token of the channel.
    * 
    * @example
-   * xxxxx
+   * exampleAccessToken001
    */
   accessToken?: string;
   /**
    * @remarks
-   * The ARN of the channel.
+   * The ARN of the resource.
    * 
    * @example
    * acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel
@@ -117,7 +117,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The tier of the channel. Valid values: basic and standard.
+   * The tier of the channel.
    * 
    * @example
    * basic
@@ -125,7 +125,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   channelTier?: string;
   /**
    * @remarks
-   * The source location of the filler slate.
+   * The name of the filler source location.
    * 
    * @example
    * MySourceLocation
@@ -133,7 +133,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   fillerSourceLocationName?: string;
   /**
    * @remarks
-   * The source name of the filler slate.
+   * The name of the filler source.
    * 
    * @example
    * MySource
@@ -141,7 +141,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   fillerSourceName?: string;
   /**
    * @remarks
-   * The time when the channel was created.
+   * The creation time.
    * 
    * @example
    * 2024-01-15T03:44:16Z
@@ -149,7 +149,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the channel was last modified.
+   * The modification time.
    * 
    * @example
    * 2024-09-01T10:09Z
@@ -157,12 +157,12 @@ export class ChannelAssemblyChannel extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The channel output configurations.
+   * The output configurations of the channel.
    */
   outPutConfigList?: ChannelAssemblyChannelOutPutConfigList[];
   /**
    * @remarks
-   * The playback mode. Valid values: loop and linear.
+   * The playback mode.
    * 
    * @example
    * loop
@@ -170,7 +170,7 @@ export class ChannelAssemblyChannel extends $dara.Model {
   playbackMode?: string;
   /**
    * @remarks
-   * The channel status. A value of 0 specifies stopped. A value of 1 specifies running.
+   * The status of the channel.
    * 
    * @example
    * 0

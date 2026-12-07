@@ -13,7 +13,7 @@ export class ListMediaInfoJobsRequest extends $dara.Model {
   endOfCreateTime?: string;
   /**
    * @remarks
-   * The job ID used to filter results.
+   * The job ID.
    * 
    * @example
    * 7b38a5d86f1e47838927b6e7ccb1****
@@ -21,7 +21,7 @@ export class ListMediaInfoJobsRequest extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
+   * The mark for the next page in a paged query. This parameter is not required for the first paging request.
    * 
    * @example
    * ab4802364a2e49208c99efab82df****
@@ -39,7 +39,7 @@ export class ListMediaInfoJobsRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The page size. Default value: 10.
    * 
    * @example
    * 10
@@ -57,7 +57,7 @@ export class ListMediaInfoJobsRequest extends $dara.Model {
    * @remarks
    * The job status. Valid values:
    * - Init: Submitted.
-   * - Success: Succeeded.
+   * - Success: Successful.
    * - Fail: Failed.
    * 
    * @example

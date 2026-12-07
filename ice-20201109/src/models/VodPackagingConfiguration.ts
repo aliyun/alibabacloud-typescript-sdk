@@ -6,7 +6,7 @@ import { VodPackagingConfig } from "./VodPackagingConfig";
 export class VodPackagingConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
+   * The name of the packaging configuration. The name must be unique per user, can be up to 128 characters in length, and must be in the `[A-Za-z0-9_-]+` format.
    * 
    * @example
    * example-config
@@ -14,22 +14,32 @@ export class VodPackagingConfiguration extends $dara.Model {
   configurationName?: string;
   /**
    * @remarks
-   * The creation time.
+   * The time when the configuration was created. This value is returned by the service.
+   * 
+   * @example
+   * 2024-11-21T06:46:00Z
    */
   createTime?: string;
   /**
    * @remarks
-   * The description of the packaging configuration.
+   * The description of the packaging configuration, which specifies the protocol, segment, or business purpose.
+   * 
+   * @example
+   * HLS 6-second segment course video configuration
    */
   description?: string;
   /**
    * @remarks
-   * The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
+   * The name of the packaging group to which the configuration belongs. It can be up to 128 characters in length and must be in the `[A-Za-z0-9_-]+` format.
    * 
    * @example
    * example-group
    */
   groupName?: string;
+  /**
+   * @remarks
+   * The specific packaging parameters of the `VodPackagingConfig` type.
+   */
   packageConfig?: VodPackagingConfig;
   /**
    * @remarks
