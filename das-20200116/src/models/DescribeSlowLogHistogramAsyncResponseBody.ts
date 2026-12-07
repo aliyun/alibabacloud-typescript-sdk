@@ -11,7 +11,7 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataDataItemInsItems exten
   /**
    * @remarks
    * The instance role ID.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 2492
@@ -20,7 +20,7 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataDataItemInsItems exten
   /**
    * @remarks
    * The instance role.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * userAdmin
@@ -73,13 +73,13 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataDataItem extends $dara
   /**
    * @remarks
    * The trend metrics.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    */
   insItems?: DescribeSlowLogHistogramAsyncResponseBodyDataDataItemInsItems[];
   /**
    * @remarks
    * The instance role.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * userAdmin
@@ -139,60 +139,87 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataDataItem extends $dara
 export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
-   * The average CPU processing time. Unit: seconds.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * The average CPU time. Unit: seconds.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [2.306, 1.141, 0.0, 4.538, 1.247, 0.0]
    */
   avgCPUTime?: number[];
   /**
    * @remarks
    * The average number of scanned documents.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]
    */
   avgDocExamined?: number[];
   /**
    * @remarks
-   * The average number of fetched rows.
+   * The average number of pulled rows.
    */
   avgFrows?: number[];
   /**
    * @remarks
    * The average number of I/O writes.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [384, 256, 0, 207030, 4, 256]
    */
   avgIOWrites?: number[];
   /**
    * @remarks
-   * The average number of scanned index rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * The average number of scanned index keys.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]
    */
   avgKeysExamined?: number[];
   /**
    * @remarks
    * The average number of rows affected by the last statement.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]
    */
   avgLastRowsCountAffected?: number[];
   /**
    * @remarks
    * The average lock wait time, in seconds.
+   * 
+   * @example
+   * [1.051, 0.0, 0.3357, 0.755, 0.324, 0.814]
    */
   avgLockTime?: number[];
   /**
    * @remarks
    * The average number of logical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]
    */
   avgLogicalIOReads?: number[];
   /**
    * @remarks
    * The average number of physical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]
    */
   avgPhysicalIOReads?: number[];
   /**
    * @remarks
    * The average number of returned rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]
    */
   avgReturnNum?: number[];
   /**
@@ -203,22 +230,34 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   /**
    * @remarks
    * The average number of affected rows.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [1.593, 2.306, 1.141, 14.115, 0.0, 1.783, 0.0, 1.972]
    */
   avgRowsCountAffected?: number[];
   /**
    * @remarks
    * The average number of scanned rows.
+   * 
+   * @example
+   * [256.0, 256.3333, 512.0, 370860.1111, 0.0, 1.0]
    */
   avgRowsExamined?: number[];
   /**
    * @remarks
    * The average number of returned rows.
+   * 
+   * @example
+   * [128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]
    */
   avgRowsSent?: number[];
   /**
    * @remarks
    * The average execution duration.
+   * 
+   * @example
+   * [1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]
    */
   avgRt?: number[];
   /**
@@ -228,8 +267,11 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   avgScnt?: number[];
   /**
    * @remarks
-   * The CPU processing time. Unit: seconds.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * The CPU time. Unit: seconds.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [1.051, 1.007, 0.755, 0.0, 0.05, 0.656]
    */
   CPUTime?: number[];
   /**
@@ -240,20 +282,26 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   /**
    * @remarks
    * The number of scanned documents.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   docExamined?: number[];
   /**
    * @remarks
-   * The number of rows fetched by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+   * The number of rows pulled by the compute nodes (CN) of a PolarDB-X 2.0 database.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
    */
   frows?: number[];
   /**
    * @remarks
    * The number of I/O writes.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   IOWrites?: number[];
   /**
@@ -263,83 +311,122 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   item?: DescribeSlowLogHistogramAsyncResponseBodyDataDataItem[];
   /**
    * @remarks
-   * The number of scanned index rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * The number of scanned index keys.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [384, 256, 0, 207030, 4, 256]
    */
   keysExamined?: number[];
   /**
    * @remarks
    * The number of rows affected by the last statement.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   lastRowsCountAffected?: number[];
   /**
    * @remarks
    * The total lock wait time, in seconds.
+   * 
+   * @example
+   * [1.051, 1.007, 0.0, 0.755, 0.096, 0.0]
    */
   lockTime?: number[];
   /**
    * @remarks
    * The number of logical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [384, 256, 0, 207030, 4, 256]
    */
   logicalIOReads?: number[];
   /**
    * @remarks
-   * The maximum CPU processing time. Unit: seconds.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * The maximum CPU time. Unit: seconds.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [2.306, 1.141, 0.0, 4.538, 1.247, 0.0]
    */
   maxCPUTime?: number[];
   /**
    * @remarks
    * The maximum number of scanned documents.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   maxDocExamined?: number[];
   /**
    * @remarks
-   * The maximum number of fetched rows.
+   * The maximum number of pulled rows.
    */
   maxFrows?: number[];
   /**
    * @remarks
    * The maximum number of I/O writes.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [256, 1, 512, 0, 1476678, 24430]
    */
   maxIOWrites?: number[];
   /**
    * @remarks
-   * The maximum number of scanned index rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * The maximum number of scanned index keys.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [384, 256, 0, 207030, 4, 256]
    */
   maxKeysExamined?: number[];
   /**
    * @remarks
    * The maximum number of rows affected by the last statement.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [1, 1, 3, 1, 2, 3]
    */
   maxLastRowsCountAffected?: number[];
   /**
    * @remarks
    * The maximum lock wait time, in seconds.
+   * 
+   * @example
+   * [1.051, 1.007, 0.755, 0.0, 0.05, 0.656]
    */
   maxLockTime?: number[];
   /**
    * @remarks
    * The maximum number of logical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [124, 2, 24, 251, 191, 721]
    */
   maxLogicalIOReads?: number[];
   /**
    * @remarks
    * The maximum number of physical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [314, 242, 114, 351, 191, 721]
    */
   maxPhysicalIOReads?: number[];
   /**
    * @remarks
    * The maximum number of returned rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   maxReturnNum?: number[];
   /**
@@ -350,22 +437,34 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   /**
    * @remarks
    * The maximum number of affected rows.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [714, 442, 314, 151, 291, 521]
    */
   maxRowsCountAffected?: number[];
   /**
    * @remarks
    * The maximum number of scanned rows.
+   * 
+   * @example
+   * [256, 1, 512, 0, 1476678, 24430]
    */
   maxRowsExamined?: number[];
   /**
    * @remarks
    * The maximum number of returned rows.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   maxRowsSent?: number[];
   /**
    * @remarks
    * The maximum execution duration, in seconds.
+   * 
+   * @example
+   * [1.593, 2.306, 1.141, 14.115, 0.0, 1.972]
    */
   maxRt?: number[];
   /**
@@ -376,54 +475,72 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   /**
    * @remarks
    * The number of physical reads.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [324, 22, 254, 251, 191, 721]
    */
   physicalIOReads?: number[];
   /**
    * @remarks
    * The number of returned rows.
-   * > This field is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
+   * 
+   * @example
+   * [256, 207023, 0, 128, 0, 0]
    */
   returnNum?: number[];
   /**
    * @remarks
    * The total number of rows updated or returned by the compute nodes of a PolarDB-X 2.0 database instance.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
    */
   rows?: number[];
   /**
    * @remarks
    * The number of affected rows.
-   * >Only ApsaraDB RDS for SQL Server instances are supported.
+   * > Supported only for ApsaraDB RDS for SQL Server instances.
+   * 
+   * @example
+   * [34, 42, 14, 51, 91, 71]
    */
   rowsCountAffected?: number[];
   /**
    * @remarks
    * The total number of scanned rows.
-   * > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * > This field is currently supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * 
+   * @example
+   * [256, 1, 512, 0, 1476678, 24430]
    */
   rowsExamined?: number[];
   /**
    * @remarks
    * The number of returned rows.
+   * 
+   * @example
+   * [384, 256, 0, 207030, 4, 256]
    */
   rowsSent?: number[];
   /**
    * @remarks
    * The total execution duration, in seconds.
+   * 
+   * @example
+   * [2.306, 1.141, 0.0, 4.538, 1.247, 1.972]
    */
   rt?: number[];
   /**
    * @remarks
-   * The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database instance.
+   * The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > Supported only for ApsaraDB for PolarDB-X 2.0 database instances.
    */
   scnt?: number[];
   /**
    * @remarks
-   * The total number of records queried.
+   * The total number of queried records.
    * 
    * @example
    * 1
@@ -439,7 +556,10 @@ export class DescribeSlowLogHistogramAsyncResponseBodyDataData extends $dara.Mod
   totalCount?: number;
   /**
    * @remarks
-   * The timestamp. This field is used only for relational databases.
+   * This field is used only for relational databases.
+   * 
+   * @example
+   * [1735098480000, 1735098540000, 1735098600000, 1735098660000, 1735098720000, 1735098780000]
    */
   ts?: number[];
   /**
@@ -746,7 +866,7 @@ export class DescribeSlowLogHistogramAsyncResponseBodyData extends $dara.Model {
   errorCode?: number;
   /**
    * @remarks
-   * Indicates whether the task is completed.
+   * Indicates whether the operation is complete.
    * 
    * @example
    * true
@@ -779,9 +899,9 @@ export class DescribeSlowLogHistogramAsyncResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The current state. Valid values:
-   * - **RUNNING**: The task is running.
-   * - **SUCCESS**: The task was successful.
-   * - **FAIL**: The task failed.
+   * - **RUNNING**: Running.
+   * - **SUCCESS**: Successful.
+   * - **FAIL**: Failed.
    * 
    * @example
    * SUCCESS
@@ -836,7 +956,7 @@ export class DescribeSlowLogHistogramAsyncResponseBodyData extends $dara.Model {
 export class DescribeSlowLogHistogramAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The status code.
    * 
    * @example
    * 200
@@ -844,12 +964,12 @@ export class DescribeSlowLogHistogramAsyncResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The AsyncResult<Histogram>.
+   * The returned histogram data for slow query log statistics.
    */
   data?: DescribeSlowLogHistogramAsyncResponseBodyData;
   /**
    * @remarks
-   * The message returned for the request.
+   * The message returned.
    * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example

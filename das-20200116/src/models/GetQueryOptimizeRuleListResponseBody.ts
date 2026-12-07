@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetQueryOptimizeRuleListResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The name of the tag.
+   * The rule name. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
    * 
    * @example
    * LARGE_ROWS_EXAMINED
@@ -13,7 +13,7 @@ export class GetQueryOptimizeRuleListResponseBodyDataList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * None
@@ -21,7 +21,7 @@ export class GetQueryOptimizeRuleListResponseBodyDataList extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * The type of the tag. **Predefined** is returned, which indicates that the tag is added by the system.
+   * The rule type. Currently, only **Predefined** (system-defined) is supported.
    * 
    * @example
    * Predefined
@@ -55,7 +55,7 @@ export class GetQueryOptimizeRuleListResponseBodyDataList extends $dara.Model {
 export class GetQueryOptimizeRuleListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * None
@@ -63,28 +63,28 @@ export class GetQueryOptimizeRuleListResponseBodyData extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * The information about tags.
+   * The list of rules.
    */
   list?: GetQueryOptimizeRuleListResponseBodyDataList[];
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
-   * None
+   * 1
    */
   pageNo?: number;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
-   * None
+   * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1
@@ -125,7 +125,7 @@ export class GetQueryOptimizeRuleListResponseBodyData extends $dara.Model {
 export class GetQueryOptimizeRuleListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -133,7 +133,7 @@ export class GetQueryOptimizeRuleListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information.
+   * The list of details.
    */
   data?: GetQueryOptimizeRuleListResponseBodyData;
   /**
@@ -156,9 +156,8 @@ export class GetQueryOptimizeRuleListResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -8,9 +8,7 @@ export class GetQueryOptimizeSolutionRequest extends $dara.Model {
    * The database engine. Valid values:
    * 
    * - **MySQL**
-   * 
    * - **PolarDBMySQL**
-   * 
    * - **PostgreSQL**
    * 
    * This parameter is required.
@@ -21,7 +19,7 @@ export class GetQueryOptimizeSolutionRequest extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The instance ID. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the instance ID.
+   * Instance ID of the instance. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query instance ID of the instance.
    * 
    * @example
    * rm-bp1o3z6beqpej****
@@ -29,7 +27,7 @@ export class GetQueryOptimizeSolutionRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The tag ID. For more information, see [Query governance](https://help.aliyun.com/document_detail/290038.html).
+   * The IDs of the rules. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
    * 
    * This parameter is required.
    * 
@@ -39,7 +37,7 @@ export class GetQueryOptimizeSolutionRequest extends $dara.Model {
   ruleIds?: string;
   /**
    * @remarks
-   * The SQL template ID. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the SQL template ID.
+   * The ID of the SQL template. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the ID of the SQL template.
    * 
    * This parameter is required.
    * 

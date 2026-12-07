@@ -15,9 +15,8 @@ export class GetQueryOptimizeDataTopResponseBodyDataList extends $dara.Model {
    * @remarks
    * The metric name. Valid values:
    * 
-   * - **sqlExecuteCount**: the number of slow SQL executions.
-   * 
-   * - **optimizedSqlExecuteCount**: the number of slow SQL executions that need to be optimized.
+   * - **sqlExecuteCount**: the number of slow SQL query executions.
+   * - **optimizedSqlExecuteCount**: the number of executions of slow SQL queries that are recommended for optimization.
    * 
    * @example
    * sqlExecuteCount
@@ -25,7 +24,7 @@ export class GetQueryOptimizeDataTopResponseBodyDataList extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The metric value.
+   * The value of the metric.
    * 
    * @example
    * 100
@@ -67,7 +66,7 @@ export class GetQueryOptimizeDataTopResponseBodyData extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * The information about the instances.
+   * The list of ranking information.
    */
   list?: GetQueryOptimizeDataTopResponseBodyDataList[];
   /**
@@ -75,7 +74,7 @@ export class GetQueryOptimizeDataTopResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 1
    */
   pageNo?: number;
   /**
@@ -83,12 +82,12 @@ export class GetQueryOptimizeDataTopResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of data entries.
    * 
    * @example
    * 10
@@ -129,7 +128,7 @@ export class GetQueryOptimizeDataTopResponseBodyData extends $dara.Model {
 export class GetQueryOptimizeDataTopResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -137,7 +136,7 @@ export class GetQueryOptimizeDataTopResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information.
+   * The list of detailed information.
    */
   data?: GetQueryOptimizeDataTopResponseBodyData;
   /**
@@ -161,7 +160,6 @@ export class GetQueryOptimizeDataTopResponseBody extends $dara.Model {
    * Indicates whether the request was successful. Valid values:
    * 
    * - **true**: The request was successful.
-   * 
    * - **false**: The request failed.
    * 
    * @example

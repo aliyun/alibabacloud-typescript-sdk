@@ -24,6 +24,9 @@ export class GetMySQLAllSessionAsyncResponseBodyDataSessionDataClientStats exten
   /**
    * @remarks
    * The IDs of the sessions that belong to the client IP address.
+   * 
+   * @example
+   * [14526018, 14525956]
    */
   threadIdList?: number[];
   /**
@@ -96,6 +99,9 @@ export class GetMySQLAllSessionAsyncResponseBodyDataSessionDataDbStats extends $
   /**
    * @remarks
    * The IDs of the sessions of the database.
+   * 
+   * @example
+   * [14525727, 14526269]
    */
   threadIdList?: number[];
   /**
@@ -310,6 +316,9 @@ export class GetMySQLAllSessionAsyncResponseBodyDataSessionDataUserStats extends
   /**
    * @remarks
    * The IDs of the sessions within the account.
+   * 
+   * @example
+   * [14525727, 14526269]
    */
   threadIdList?: number[];
   /**

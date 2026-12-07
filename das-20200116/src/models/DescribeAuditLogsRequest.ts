@@ -106,6 +106,10 @@ export class DescribeAuditLogsRequest extends $dara.Model {
    * false
    */
   loadWhiteList?: boolean;
+  /**
+   * @example
+   * {"test":"test"}
+   */
   logQueryOpJson?: string;
   /**
    * @remarks
@@ -200,7 +204,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
    * The content of the SQL statement.
    * 
    * @example
-   * SELECT * FROM test where name = \\"das\\"
+   * SELECT * FROM test where name = \"das\"
    */
   sqlText?: string;
   /**

@@ -56,7 +56,7 @@ export class GetDeadLockDetailListResponseBodyDataListBlockProcessList extends $
    * The logon name of the user.
    * 
    * @example
-   * sd7402****\\\\Administrator
+   * sd7402****\\Administrator
    */
   loginName?: string;
   /**
@@ -263,7 +263,7 @@ export class GetDeadLockDetailListResponseBodyDataList extends $dara.Model {
    * The logon name of the user.
    * 
    * @example
-   * sd7402****\\\\Administrator
+   * sd7402****\\Administrator
    */
   loginName?: string;
   /**

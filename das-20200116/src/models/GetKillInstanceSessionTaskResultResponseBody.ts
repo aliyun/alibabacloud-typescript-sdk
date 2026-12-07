@@ -67,7 +67,7 @@ export class GetKillInstanceSessionTaskResultResponseBodyDataResult extends $dar
    * 
    * - **SESSION_IGNORED_USER**: The session of the account does not need to be terminated.
    * 
-   * - **SESSION_INTERNAL_USER_OR_COMMAND**: The session is a session initiated by or a command run by an Alibaba Cloud O\\&M account.
+   * - **SESSION_INTERNAL_USER_OR_COMMAND**: The session is a session initiated by or a command run by an Alibaba Cloud O\&M account.
    * 
    * - **SESSION_KILL_TASK_TIMEOUT**: Timeout occurs when the session is terminated.
    * 
@@ -153,7 +153,7 @@ export class GetKillInstanceSessionTaskResultResponseBodyDataResult extends $dar
 export class GetKillInstanceSessionTaskResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\\&M accounts of Alibaba Cloud, and **Binlog Dump** sessions.
+   * The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\&M accounts of Alibaba Cloud, and **Binlog Dump** sessions.
    * 
    * @example
    * 9
@@ -203,6 +203,9 @@ export class GetKillInstanceSessionTaskResultResponseBodyData extends $dara.Mode
    * The session IDs.
    * 
    * > If all sessions are terminated, the IDs of all sessions on the instance or node are returned.
+   * 
+   * @example
+   * [152, 112, 106, 146, 8357323, 5697053, 8357518, 8357519, 14964383]
    */
   sessions?: number[];
   /**

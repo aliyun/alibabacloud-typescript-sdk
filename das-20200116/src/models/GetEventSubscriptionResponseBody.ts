@@ -8,7 +8,7 @@ export class GetEventSubscriptionResponseBodyDataContactGroups extends $dara.Mod
    * The members of the alert contact group.
    * 
    * @example
-   * "[\\"Mr. Zhang\\",\\"Mr. Wang\\",\\"Mr. Li\\"]"
+   * "[\"Mr. Zhang\",\"Mr. Wang\",\"Mr. Li\"]"
    */
   contacts?: string;
   /**

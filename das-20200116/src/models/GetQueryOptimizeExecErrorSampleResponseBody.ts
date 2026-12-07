@@ -13,7 +13,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyDataList extends $dara.M
   dbname?: string;
   /**
    * @remarks
-   * The error code returned.
+   * The error code.
    * 
    * @example
    * 1146
@@ -37,7 +37,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyDataList extends $dara.M
   sqlId?: string;
   /**
    * @remarks
-   * The content of the SQL statement that failed to be executed.
+   * The text of the failed SQL statement.
    * 
    * @example
    * select * from test1
@@ -45,7 +45,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyDataList extends $dara.M
   sqlText?: string;
   /**
    * @remarks
-   * The point in time when the failed SQL statement was executed. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The time when the failed SQL statement was executed. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1643020306739
@@ -103,7 +103,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyData extends $dara.Model
   extra?: string;
   /**
    * @remarks
-   * The queried data.
+   * The list of returned information.
    */
   list?: GetQueryOptimizeExecErrorSampleResponseBodyDataList[];
   /**
@@ -111,7 +111,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyData extends $dara.Model
    * A reserved parameter.
    * 
    * @example
-   * None
+   * 1
    */
   pageNo?: number;
   /**
@@ -119,12 +119,12 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyData extends $dara.Model
    * A reserved parameter.
    * 
    * @example
-   * None
+   * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 2
@@ -165,7 +165,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBodyData extends $dara.Model
 export class GetQueryOptimizeExecErrorSampleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -173,7 +173,7 @@ export class GetQueryOptimizeExecErrorSampleResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information.
+   * The list of detailed information.
    */
   data?: GetQueryOptimizeExecErrorSampleResponseBodyData;
   /**
@@ -196,9 +196,8 @@ export class GetQueryOptimizeExecErrorSampleResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

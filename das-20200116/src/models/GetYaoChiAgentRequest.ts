@@ -5,12 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class GetYaoChiAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * Optional. The additional information, which is a JSON string.
+   * The additional information, which is a JSON string. This parameter is optional.
    * 
    * @example
    * {}
    */
   extraInfo?: string;
+  /**
+   * @remarks
+   * The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.
+   * 
+   * @example
+   * ["yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png"]
+   */
   imageKeys?: string;
   /**
    * @remarks
@@ -24,7 +31,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * Optional. The session ID, which is a UUID string. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+   * The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
@@ -32,7 +39,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+   * The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&A belongs. If this parameter is not specified, the default value is yaochi.
    * 
    * @example
    * yaochi

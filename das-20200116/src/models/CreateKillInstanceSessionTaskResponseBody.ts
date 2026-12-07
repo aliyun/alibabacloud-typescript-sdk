@@ -15,7 +15,7 @@ export class CreateKillInstanceSessionTaskResponseBody extends $dara.Model {
    * @remarks
    * The task ID for terminating sessions.
    * 
-   * > When you invoke this API operation for a PolarDB for MySQL instance with the **NodeId** request parameter left empty (no node ID specified) and the **KillAllSessions** request parameter set to **true** (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as ["f77d535b45405bd462b21caa3ee8\\*\\*\\*\\*", "e93ab549abb081eb5dcd5396a29b\\*\\*\\*\\*"\\].
+   * > When you invoke this API operation for a PolarDB for MySQL instance with the **NodeId** request parameter left empty (no node ID specified) and the **KillAllSessions** request parameter set to **true** (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as ["f77d535b45405bd462b21caa3ee8\*\*\*\*", "e93ab549abb081eb5dcd5396a29b\*\*\*\*"\].
    * 
    * @example
    * f77d535b45405bd462b21caa3ee8****

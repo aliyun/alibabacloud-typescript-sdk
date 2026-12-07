@@ -28,7 +28,7 @@ export class GetSqlConcurrencyControlKeywordsFromSqlTextRequest extends $dara.Mo
    * This parameter is required.
    * 
    * @example
-   * SELECT * FROM test where name = \\"das\\"
+   * SELECT * FROM test where name = \"das\"
    */
   sqlText?: string;
   static names(): { [key: string]: string } {

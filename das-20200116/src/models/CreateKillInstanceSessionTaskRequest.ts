@@ -27,10 +27,10 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
    * @remarks
    * The list of accounts whose sessions will not be terminated.
    * 
-   * > The data is in JSONArray format, such as [\\"DatabaseAccount1\\",\\"DatabaseAccount2\\"\\]. Separate multiple database accounts with commas (,).
+   * > The data is in JSONArray format, such as [\"DatabaseAccount1\",\"DatabaseAccount2\"\]. Separate multiple database accounts with commas (,).
    * 
    * @example
-   * [\\"db_user1\\",\\"db_user2\\"]
+   * [\"db_user1\",\"db_user2\"]
    */
   ignoredUsers?: string;
   /**
@@ -73,7 +73,7 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
    * @remarks
    * The list of session IDs to be terminated.
    * 
-   * > The data is in JSONArray format, such as [SessionID1,SessionID2\\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (terminate all sessions), this list is ignored.
+   * > The data is in JSONArray format, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (terminate all sessions), this list is ignored.
    * 
    * @example
    * [10805639,10805623,10805645,10805553,10805566,10805616]

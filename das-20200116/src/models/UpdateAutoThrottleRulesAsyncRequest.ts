@@ -95,12 +95,12 @@ export class UpdateAutoThrottleRulesAsyncRequest extends $dara.Model {
    * @remarks
    * The database instance IDs.
    * 
-   * > The data format is JSONArray, such as `[\\"Instance ID 1\\",\\"Instance ID 2\\"]`. Separate instance IDs with commas (,).
+   * > The data format is JSONArray, such as `[\"Instance ID 1\",\"Instance ID 2\"]`. Separate instance IDs with commas (,).
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"rm-2ze8g2am97624****\\",\\"rm-2ze9xrhze0709****\\"]
+   * [\"rm-2ze8g2am97624****\",\"rm-2ze9xrhze0709****\"]
    */
   instanceIds?: string;
   /**

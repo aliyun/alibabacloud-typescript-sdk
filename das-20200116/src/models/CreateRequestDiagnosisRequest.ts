@@ -40,7 +40,7 @@ export class CreateRequestDiagnosisRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * select * from test where name = \\"mockUser\\"
+   * select * from test where name = \"mockUser\"
    */
   sql?: string;
   static names(): { [key: string]: string } {

@@ -267,7 +267,7 @@ export class DescribeHotBigKeysResponseBodyData extends $dara.Model {
    * The reason why the big keys sorted by the number of child elements failed to be retrieved.
    * 
    * @example
-   * current version doesn\\"t support
+   * current version doesn\"t support
    */
   bigKeyMsg?: string;
   bigKeys?: DescribeHotBigKeysResponseBodyDataBigKeys;
@@ -276,7 +276,7 @@ export class DescribeHotBigKeysResponseBodyData extends $dara.Model {
    * The reason why the hot keys sorted by traffic failed to be retrieved.
    * 
    * @example
-   * current version doesn\\"t support
+   * current version doesn\"t support
    */
   highTrafficKeyMsg?: string;
   highTrafficKeys?: DescribeHotBigKeysResponseBodyDataHighTrafficKeys;
@@ -285,7 +285,7 @@ export class DescribeHotBigKeysResponseBodyData extends $dara.Model {
    * The reason why the hot keys sorted by QPS failed to be retrieved.
    * 
    * @example
-   * current version doesn\\"t support
+   * current version doesn\"t support
    */
   hotKeyMsg?: string;
   hotKeys?: DescribeHotBigKeysResponseBodyDataHotKeys;
@@ -294,7 +294,7 @@ export class DescribeHotBigKeysResponseBodyData extends $dara.Model {
    * The reason why the big keys sorted by memory usage failed to be retrieved.
    * 
    * @example
-   * current version doesn\\"t support
+   * current version doesn\"t support
    */
   largeKeyMsg?: string;
   largeKeys?: DescribeHotBigKeysResponseBodyDataLargeKeys;

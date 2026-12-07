@@ -5,23 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class GetQueryOptimizeDataTrendResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The name of the metric. Valid values:
+   * The name of the metric. The metrics and their meanings are as follows:
    * 
-   * - **sqlExecuteCount**: the number of executions of slow SQL queries.
-   * 
-   * - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL queries compared to the previous day.
-   * 
+   * - **sqlExecuteCount**: the number of executions of slow SQL statements.
+   * - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements compared to the previous day.
    * - **sqlCount**: the number of slow SQL templates.
-   * 
    * - **sqlCountDiff**: the difference in the number of slow SQL templates compared to the previous day.
-   * 
-   * - **optimizedSqlExecuteCount**: the number of optimizable executions of slow SQL queries.
-   * 
-   * - **optimizedSqlExecuteCountDiff**: the difference in the number of optimizable executions of slow SQL queries compared to the previous day.
-   * 
-   * - **optimizedSqlCount**: the number of optimizable slow SQL templates.
-   * 
-   * - **optimizedSqlCountDiff**: the difference in the number of optimizable slow SQL templates compared to the previous day.
+   * - **optimizedSqlExecuteCount**: the number of executions of slow SQL statements recommended for optimization.
+   * - **optimizedSqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements recommended for optimization compared to the previous day.
+   * - **optimizedSqlCount**: the number of slow SQL statements recommended for optimization.
+   * - **optimizedSqlCountDiff**: the difference in the number of slow SQL statements recommended for optimization compared to the previous day.
    * 
    * @example
    * sqlExecuteCount
@@ -29,7 +22,7 @@ export class GetQueryOptimizeDataTrendResponseBodyDataList extends $dara.Model {
   kpi?: string;
   /**
    * @remarks
-   * The data timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The data timestamp. Specify the time in the UNIX timestamp format. Unit: milliseconds.
    * 
    * @example
    * 1643040000000
@@ -79,7 +72,7 @@ export class GetQueryOptimizeDataTrendResponseBodyData extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * The details of the trend data.
+   * The list of trend data.
    */
   list?: GetQueryOptimizeDataTrendResponseBodyDataList[];
   /**
@@ -87,7 +80,7 @@ export class GetQueryOptimizeDataTrendResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 1
    */
   pageNo?: number;
   /**
@@ -95,12 +88,12 @@ export class GetQueryOptimizeDataTrendResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of data entries.
    * 
    * @example
    * 10
@@ -141,7 +134,7 @@ export class GetQueryOptimizeDataTrendResponseBodyData extends $dara.Model {
 export class GetQueryOptimizeDataTrendResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -149,7 +142,7 @@ export class GetQueryOptimizeDataTrendResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information.
+   * The list of detailed information.
    */
   data?: GetQueryOptimizeDataTrendResponseBodyData;
   /**
@@ -172,9 +165,8 @@ export class GetQueryOptimizeDataTrendResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

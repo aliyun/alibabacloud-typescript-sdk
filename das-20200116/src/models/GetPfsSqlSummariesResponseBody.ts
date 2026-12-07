@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * Average SQL execution duration, in milliseconds.
+   * The average SQL execution duration. Unit: milliseconds.
    * 
    * @example
    * 0.1717
@@ -13,7 +13,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   avgLatency?: number;
   /**
    * @remarks
-   * Total number of executions.
+   * The total number of executions.
    * 
    * @example
    * 100000
@@ -21,7 +21,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * Percentage of total executions.
+   * The proportion of executions.
    * 
    * @example
    * 0.0586
@@ -29,7 +29,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   countRate?: number;
   /**
    * @remarks
-   * Ratio of CPU execution time to total SQL execution time.
+   * The ratio of the CPU execution time to the total SQL execution time.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   cpuRate?: number;
   /**
    * @remarks
-   * CPU runtime, in milliseconds.
+   * The CPU execution time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   cpuTime?: number;
   /**
    * @remarks
-   * Data read time, in milliseconds.
+   * The readable data timestamp. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   dataReadTime?: number;
   /**
    * @remarks
-   * Number of readable data nodes.
+   * The number of readable data nodes.
    * 
    * @example
    * 0
@@ -61,7 +61,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   dataReads?: number;
   /**
    * @remarks
-   * Data write time, in milliseconds.
+   * The data write time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   dataWriteTime?: number;
   /**
    * @remarks
-   * Number of writable data nodes.
+   * The number of writable data nodes.
    * 
    * @example
    * 0
@@ -77,7 +77,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   dataWrites?: number;
   /**
    * @remarks
-   * Database name.
+   * The database name.
    * 
    * @example
    * testDB
@@ -85,7 +85,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   db?: string;
   /**
    * @remarks
-   * Actual runtime, in milliseconds.
+   * The actual execution time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -93,7 +93,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   elapsedTime?: number;
   /**
    * @remarks
-   * Number of errors.
+   * The number of errors.
    * 
    * @example
    * 0
@@ -101,7 +101,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   errCount?: number;
   /**
    * @remarks
-   * First execution time, in Unix time format, in milliseconds.
+   * The first execution time in the UNIX timestamp format. Unit: milliseconds.
    * 
    * @example
    * 1659308149000
@@ -109,10 +109,9 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   firstTime?: number;
   /**
    * @remarks
-   * Indicates whether a full table scan occurred. Valid values:
+   * Specifies whether a full table scan is performed. Valid values:
    * 
    * - **true**: Yes.
-   * 
    * - **false**: No.
    * 
    * @example
@@ -121,7 +120,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   fullScan?: boolean;
   /**
    * @remarks
-   * Primary key ID.
+   * The primary key ID.
    * 
    * @example
    * 26186357
@@ -129,7 +128,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * rm-2ze8g2am97624****
@@ -137,7 +136,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Last update time, in Unix time format, in milliseconds.
+   * The last modification time in the UNIX timestamp format. Unit: milliseconds.
    * 
    * @example
    * 1661306520000
@@ -145,7 +144,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   lastTime?: number;
   /**
    * @remarks
-   * Average lock wait time, in milliseconds.
+   * The average lock wait time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -153,7 +152,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   lockLatencyAvg?: number;
   /**
    * @remarks
-   * Logical database ID.
+   * The logical database ID.
    * 
    * @example
    * 58275984
@@ -161,7 +160,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   logicId?: number;
   /**
    * @remarks
-   * Number of logical nodes.
+   * The number of logical nodes.
    * 
    * @example
    * 0
@@ -169,7 +168,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   logicReads?: number;
   /**
    * @remarks
-   * Maximum execution duration, in milliseconds.
+   * The maximum execution duration. Unit: milliseconds.
    * 
    * @example
    * 36.233
@@ -177,7 +176,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   maxLatency?: number;
   /**
    * @remarks
-   * Number of mutex spins.
+   * The number of mutex spins.
    * 
    * @example
    * 1
@@ -185,7 +184,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   mutexSpins?: number;
   /**
    * @remarks
-   * Number of mutex waits.
+   * The number of mutex waits.
    * 
    * @example
    * 1
@@ -193,9 +192,8 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   mutexWaits?: number;
   /**
    * @remarks
-   * Node ID.
-   * 
-   * > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.
+   * The node ID.
+   * > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.
    * 
    * @example
    * r-x****-db-0
@@ -203,7 +201,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * Number of physical asynchronous nodes.
+   * The number of physical asynchronous nodes.
    * 
    * @example
    * 0
@@ -211,7 +209,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   physicalAsyncReads?: number;
   /**
    * @remarks
-   * Number of physical nodes.
+   * The number of physical nodes.
    * 
    * @example
    * 0
@@ -219,7 +217,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   physicalReads?: number;
   /**
    * @remarks
-   * SQL template.
+   * The SQL template.
    * 
    * @example
    * select ?
@@ -227,7 +225,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   psql?: string;
   /**
    * @remarks
-   * Number of redo nodes.
+   * The number of redo nodes.
    * 
    * @example
    * 0
@@ -235,7 +233,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   redoWrites?: number;
   /**
    * @remarks
-   * Number of rows affected.
+   * The number of affected rows.
    * 
    * @example
    * 0
@@ -243,7 +241,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsAffected?: number;
   /**
    * @remarks
-   * Average number of rows affected.
+   * The average number of affected rows.
    * 
    * @example
    * 0
@@ -251,7 +249,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsAffectedAvg?: number;
   /**
    * @remarks
-   * Total number of rows scanned.
+   * The total number of scanned rows.
    * 
    * @example
    * 100
@@ -259,7 +257,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsExamined?: number;
   /**
    * @remarks
-   * Average number of rows scanned.
+   * The average number of scanned rows.
    * 
    * @example
    * 0
@@ -267,7 +265,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsExaminedAvg?: number;
   /**
    * @remarks
-   * Average number of rows sent.
+   * The average number of sent rows.
    * 
    * @example
    * 0
@@ -275,7 +273,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsSendAvg?: number;
   /**
    * @remarks
-   * Number of rows returned.
+   * The number of returned rows.
    * 
    * @example
    * 0
@@ -283,7 +281,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsSent?: number;
   /**
    * @remarks
-   * Average number of rows returned per SQL statement.
+   * The average number of rows returned per SQL statement.
    * 
    * @example
    * 0.52
@@ -291,7 +289,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsSentAvg?: number;
   /**
    * @remarks
-   * Number of rows sorted.
+   * The number of sorted rows.
    * 
    * @example
    * 0
@@ -299,7 +297,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rowsSorted?: number;
   /**
    * @remarks
-   * Percentage of total execution duration.
+   * The proportion of the execution duration.
    * 
    * @example
    * 0.1384
@@ -307,10 +305,9 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rtRate?: number;
   /**
    * @remarks
-   * Indicates whether read/write splitting is enabled. Valid values:
+   * Specifies whether read/write splitting is enabled. Valid values:
    * 
    * - **0**: Disabled.
-   * 
    * - **1**: Enabled.
    * 
    * @example
@@ -319,7 +316,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rwlockOsWaits?: number;
   /**
    * @remarks
-   * Read/write splitting parameter.
+   * The read/write splitting parameter.
    * 
    * @example
    * 0
@@ -327,10 +324,9 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rwlockSpinRounds?: number;
   /**
    * @remarks
-   * Indicates whether multiple index scans are enabled. Valid values:
+   * Specifies whether multiple index scanning is enabled. Valid values:
    * 
    * - **0**: Disabled.
-   * 
    * - **1**: Enabled.
    * 
    * @example
@@ -339,8 +335,8 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   rwlockSpinWaits?: number;
   /**
    * @remarks
-   * The average number of connections that perform table scans without using an index.
-   * >Notice: If this parameter value is not 0, carefully check the indexes of the table.
+   * The average number of joins that perform table scans without using indexes.
+   * >Notice: If the value of this parameter is not 0, carefully check the indexes of the table.
    * 
    * @example
    * 0
@@ -348,7 +344,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   selectFullJoinAvg?: number;
   /**
    * @remarks
-   * Average number of range joins.
+   * The average number of range joins.
    * 
    * @example
    * 0
@@ -356,7 +352,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   selectFullRangeJoinAvg?: number;
   /**
    * @remarks
-   * Average range selection.
+   * The average selection range.
    * 
    * @example
    * 0
@@ -364,7 +360,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   selectRangeAvg?: number;
   /**
    * @remarks
-   * Average number of scans.
+   * The average number of scans.
    * 
    * @example
    * 0
@@ -372,7 +368,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   selectScanAvg?: number;
   /**
    * @remarks
-   * Semi-synchronous replication delay, in milliseconds.
+   * The semi-synchronous delay time. Unit: milliseconds.
    * 
    * @example
    * 0.12
@@ -380,7 +376,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   semisyncDelayTime?: number;
   /**
    * @remarks
-   * Server lock time, in milliseconds.
+   * The server lock time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -388,7 +384,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   serverLockTime?: number;
   /**
    * @remarks
-   * Number of merge passes required by the sort algorithm.
+   * The number of merge passes that the sorting algorithm must perform.
    * 
    * @example
    * 0
@@ -396,7 +392,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sortMergePasses?: number;
   /**
    * @remarks
-   * Average number of range-based sorts.
+   * The average number of range sorts.
    * 
    * @example
    * 0
@@ -404,7 +400,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sortRangeAvg?: number;
   /**
    * @remarks
-   * Average number of sorted rows.
+   * The average number of sorted rows.
    * 
    * @example
    * 0
@@ -412,7 +408,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sortRowsAvg?: number;
   /**
    * @remarks
-   * Average number of sorted scans.
+   * The average number of sort scans.
    * 
    * @example
    * 0
@@ -420,7 +416,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sortScanAvg?: number;
   /**
    * @remarks
-   * SQL template ID.
+   * The SQL template ID.
    * 
    * @example
    * 2e8147b5ca2dfc640dfd5e43d96a****
@@ -428,12 +424,9 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sqlId?: string;
   /**
    * @remarks
-   * SQL type. Valid values:
-   * 
+   * The SQL type. Valid values:
    * - **SELECT**
-   * 
    * - **UPDATE**
-   * 
    * - **DELETE**
    * 
    * @example
@@ -442,20 +435,20 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * Database table names.
+   * The database table name.
    */
   tables?: string[];
   /**
    * @remarks
-   * Reserved parameter.
+   * The reserved parameter.
    * 
    * @example
-   * None
+   * 0
    */
   timerWaitAvg?: number;
   /**
    * @remarks
-   * Data timestamp in Unix time format, in milliseconds.
+   * The data date in the UNIX timestamp format. Unit: milliseconds.
    * 
    * @example
    * 1643040000000
@@ -463,7 +456,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   timestamp?: number;
   /**
    * @remarks
-   * Number of temporary disk tables.
+   * The number of temporary disk tables.
    * 
    * @example
    * 0
@@ -471,7 +464,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   tmpDiskTables?: number;
   /**
    * @remarks
-   * Average number of temporary disk tables.
+   * The average number of temporary disk tables.
    * 
    * @example
    * 0
@@ -479,7 +472,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   tmpDiskTablesAvg?: number;
   /**
    * @remarks
-   * Number of temporary tables.
+   * The number of temporary tables.
    * 
    * @example
    * 0
@@ -487,7 +480,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   tmpTables?: number;
   /**
    * @remarks
-   * Average number of temporary tables.
+   * The average number of temporary tables.
    * 
    * @example
    * 0
@@ -495,7 +488,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   tmpTablesAvg?: number;
   /**
    * @remarks
-   * Total execution duration, in milliseconds.
+   * The total execution duration. Unit: milliseconds.
    * 
    * @example
    * 60913.256
@@ -503,7 +496,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   totalLatency?: number;
   /**
    * @remarks
-   * Transaction lock time, in milliseconds.
+   * The storage transaction lock time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -511,7 +504,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   transactionLockTime?: number;
   /**
    * @remarks
-   * User ID.
+   * The user ID.
    * 
    * @example
    * 196278346919****
@@ -519,7 +512,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * Number of warnings.
+   * The number of warnings.
    * 
    * @example
    * 0
@@ -676,7 +669,7 @@ export class GetPfsSqlSummariesResponseBodyDataList extends $dara.Model {
 export class GetPfsSqlSummariesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * None
@@ -684,12 +677,12 @@ export class GetPfsSqlSummariesResponseBodyData extends $dara.Model {
   extra?: any;
   /**
    * @remarks
-   * Detailed information list.
+   * The list of details.
    */
   list?: GetPfsSqlSummariesResponseBodyDataList[];
   /**
    * @remarks
-   * Page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -697,7 +690,7 @@ export class GetPfsSqlSummariesResponseBodyData extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * Maximum number of records per page.
+   * The maximum number of entries per page.
    * 
    * @example
    * 10
@@ -705,7 +698,7 @@ export class GetPfsSqlSummariesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of entries.
    * 
    * @example
    * 264
@@ -746,7 +739,7 @@ export class GetPfsSqlSummariesResponseBodyData extends $dara.Model {
 export class GetPfsSqlSummariesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Response status code.
+   * The response status code.
    * 
    * @example
    * 200
@@ -754,14 +747,13 @@ export class GetPfsSqlSummariesResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * Response data.
+   * The response data.
    */
   data?: GetPfsSqlSummariesResponseBodyData;
   /**
    * @remarks
-   * Response message.
-   * 
-   * > If the request succeeds, this parameter returns **Successful**. If it fails, it returns error details such as an error code.
+   * The response message.
+   * >If the request is successful, this parameter returns **Successful**. If the request fails, this parameter returns the exception information, such as the error code.
    * 
    * @example
    * Successful
@@ -769,7 +761,7 @@ export class GetPfsSqlSummariesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 54F3DBAE-9420-511A-9C29-265E8C04****
@@ -777,11 +769,10 @@ export class GetPfsSqlSummariesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: Succeeded.
-   * 
-   * - **false**: Failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

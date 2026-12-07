@@ -7,7 +7,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
    * @remarks
    * The average number of scanned rows.
    * 
-   * > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
    * 
    * @example
    * 10000
@@ -15,7 +15,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   avgExaminedRows?: number;
   /**
    * @remarks
-   * The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+   * The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
    * 
    * @example
    * 0
@@ -63,7 +63,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   avgReturnedRows?: number;
   /**
    * @remarks
-   * The average time to execute.
+   * The average execution duration.
    * 
    * @example
    * 2.499
@@ -81,7 +81,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
    * @remarks
    * The average number of updated rows.
    * 
-   * > This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.
+   * > This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.
    * 
    * @example
    * 10000
@@ -97,7 +97,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   count?: number;
   /**
    * @remarks
-   * The proportion of times the statements execute.
+   * The proportion of executions.
    * 
    * @example
    * 0.0586
@@ -123,7 +123,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
    * @remarks
    * The total number of scanned rows.
    * 
-   * > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+   * > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
    * 
    * @example
    * 10000
@@ -131,7 +131,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   examinedRows?: number;
   /**
    * @remarks
-   * The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+   * The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
    * 
    * @example
    * 0
@@ -195,7 +195,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   psql?: string;
   /**
    * @remarks
-   * The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.
+   * The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
    * 
    * @example
    * 0
@@ -211,7 +211,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   rtGreaterThanOneSecondCount?: number;
   /**
    * @remarks
-   * The execution time proportion.
+   * The proportion of execution time.
    * 
    * @example
    * 2.499
@@ -235,7 +235,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyDataResultList exte
   sqlId?: string;
   /**
    * @remarks
-   * The total number of changed rows.
+   * The total number of updated rows.
    * 
    * @example
    * 100
@@ -430,11 +430,11 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyData extends $dara.
    * @remarks
    * The execution status of the asynchronous request. Valid values:
    * 
-   * - **RUNNING**: running.
+   * - **RUNNING**: The request is running.
    * 
-   * - **SUCCESS**: successful.
+   * - **SUCCESS**: The request succeeded.
    * 
-   * - **FAIL**: failed.
+   * - **FAIL**: The request failed.
    * 
    * @example
    * SUCCESS
@@ -485,7 +485,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBodyData extends $dara.
 export class GetFullRequestStatResultByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The returned HTTP status code.
    * 
    * @example
    * 200
@@ -498,7 +498,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBody extends $dara.Mode
   data?: GetFullRequestStatResultByInstanceIdResponseBodyData;
   /**
    * @remarks
-   * The message returned for the request.
+   * The returned message.
    * 
    * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
@@ -508,7 +508,7 @@ export class GetFullRequestStatResultByInstanceIdResponseBody extends $dara.Mode
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7172BECE-588A-5961-8126-C216E16B****

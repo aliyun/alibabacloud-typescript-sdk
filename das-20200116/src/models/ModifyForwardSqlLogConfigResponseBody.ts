@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyForwardSqlLogConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The name of the Simple Log Service Logstore for real-time log delivery.
+   * The name of the Simple Log Service Logstore used for real-time log delivery.
    * 
    * @example
    * cdn222
@@ -87,8 +87,8 @@ export class ModifyForwardSqlLogConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
-   * - true: The request was successful.
-   * - false: The request failed.
+   * * true: The request was successful.
+   * * false: The request failed.
    * 
    * @example
    * true

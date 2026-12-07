@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-12-11 00:39:00
@@ -13,7 +13,15 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   createTime?: string;
   /**
    * @remarks
-   * The date of diagnosis, in the YYYY-MM-DD format.
+   * The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+   * 
+   * @example
+   * 2026-10-30
+   */
+  endDate?: string;
+  /**
+   * @remarks
+   * The diagnosis date. The format is YYYY-MM-DD.
    * 
    * @example
    * 2025-12-10
@@ -29,7 +37,23 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   reportId?: string;
   /**
    * @remarks
-   * The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
+   * The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+   * 
+   * @example
+   * monthly
+   */
+  reportType?: string;
+  /**
+   * @remarks
+   * The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+   * 
+   * @example
+   * 2026-10-01
+   */
+  startDate?: string;
+  /**
+   * @remarks
+   * The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
    * 
    * @example
    * 3
@@ -38,8 +62,11 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   static names(): { [key: string]: string } {
     return {
       createTime: 'CreateTime',
+      endDate: 'EndDate',
       reportDate: 'ReportDate',
       reportId: 'ReportId',
+      reportType: 'ReportType',
+      startDate: 'StartDate',
       status: 'Status',
     };
   }
@@ -47,8 +74,11 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      endDate: 'string',
       reportDate: 'string',
       reportId: 'string',
+      reportType: 'string',
+      startDate: 'string',
       status: 'string',
     };
   }
@@ -78,7 +108,7 @@ export class GetInstanceGroupInspectReportListResponseBody extends $dara.Model {
   data?: GetInstanceGroupInspectReportListResponseBodyData[];
   /**
    * @remarks
-   * The returned message.
+   * The message returned for the request.
    * >If the request is successful, **Successful** is returned. If the request fails, an exception message such as an error code is returned.
    * 
    * @example

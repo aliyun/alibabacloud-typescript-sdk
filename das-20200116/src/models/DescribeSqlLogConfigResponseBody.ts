@@ -7,7 +7,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether cold data storage is enabled. Valid values:
    * - **true**: Enabled.
-   * - **false**: Not enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -23,7 +23,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   coldRetention?: number;
   /**
    * @remarks
-   * The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.
+   * The start time of cold data storage. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683712800000
@@ -32,6 +32,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The collector version. Valid values:
+   * 
    * - **MYSQL_V0**: MySQL V0.
    * - **MYSQL_V1**: MySQL V1.
    * - **MYSQL_V2**: MySQL V2.
@@ -53,7 +54,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether hot data storage is enabled. Valid values:
    * - **true**: Enabled.
-   * - **false**: Not enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -69,7 +70,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   hotRetention?: number;
   /**
    * @remarks
-   * The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.
+   * The start time of hot data storage. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683712800000
@@ -77,7 +78,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   hotStartTime?: number;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * None
@@ -87,7 +88,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether SQL Explorer is enabled. Valid values:
    * - **true**: Enabled.
-   * - **false**: Not enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -95,7 +96,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   requestEnable?: boolean;
   /**
    * @remarks
-   * The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683712800000
@@ -103,7 +104,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   requestStartTime?: number;
   /**
    * @remarks
-   * The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1715335200000
@@ -121,7 +122,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
    * @remarks
    * Indicates whether DAS Enterprise Edition is enabled. Valid values:
    * - **true**: Enabled.
-   * - **false**: Not enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -129,7 +130,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   sqlLogEnable?: boolean;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
    * None
@@ -139,7 +140,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
    * @remarks
    * The data migration status. Valid values:
    * 
-   * - **FINISH**: Historical data migration is complete.
+   * - **FINISH**: Historical data migration is completed.
    * - **RUNNING**: Historical data migration is in progress.
    * - **FAILURE**: Historical data migration failed.
    * 
@@ -149,7 +150,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   sqlLogState?: string;
   /**
    * @remarks
-   * The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1683712800000
@@ -157,20 +158,20 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   sqlLogVisibleTime?: number;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
    * 
    * @example
-   * None
+   * true
    */
   supportMigration?: boolean;
   /**
    * @remarks
-   * Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.
+   * Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.
    */
   supportSecurityAudit?: boolean;
   /**
    * @remarks
-   * The latest DAS Enterprise Edition version supported by the current instance. Valid values:
+   * The latest supported DAS Enterprise Edition version. Valid values:
    * - **SQL_LOG_V0**: Enterprise Edition V0.
    * - **SQL_LOG_V1**: Enterprise Edition V1.
    * - **SQL_LOG_V2**: Enterprise Edition V2.
@@ -184,7 +185,7 @@ export class DescribeSqlLogConfigResponseBodyData extends $dara.Model {
   supportVersion?: string;
   /**
    * @remarks
-   * The current DAS Enterprise Edition version that is enabled. Valid values:
+   * The enabled DAS Enterprise Edition version. Valid values:
    * - **SQL_LOG_V0**: Enterprise Edition V0.
    * - **SQL_LOG_V1**: Enterprise Edition V1.
    * - **SQL_LOG_V2**: Enterprise Edition V2.
@@ -274,7 +275,7 @@ export class DescribeSqlLogConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned message.
-   * >If the request is successful, **Successful** is returned. If the request fails, an error message is returned, such as an error code.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -282,7 +283,7 @@ export class DescribeSqlLogConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0A74B755-98B7-59DB-8724-1321B394****

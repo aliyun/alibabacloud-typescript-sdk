@@ -37,7 +37,7 @@ export class ChatResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Specifies whether the content is incremental.
+   * Indicates whether the content is incremental.
    * 
    * @example
    * hello
@@ -53,7 +53,7 @@ export class ChatResponseBody extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The display name of the sub-agent for STEP_STARTED.
+   * The display name of the child agent for STEP_STARTED.
    * 
    * @example
    * SQL performance diagnostics
@@ -85,7 +85,7 @@ export class ChatResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The original ID of the tool call.
+   * The originating ID of the tool call.
    * 
    * @example
    * ag-xxxx
@@ -125,7 +125,7 @@ export class ChatResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The name of the execution step.
+   * The execution step name.
    * 
    * @example
    * sub_agent_performance_diagnose_mysql
@@ -165,7 +165,7 @@ export class ChatResponseBody extends $dara.Model {
   timestamp?: number;
   /**
    * @remarks
-   * The fault that occurs when you invoke tool calling.
+   * The fault that occurred during the tool calling invoke.
    * 
    * @example
    * error
@@ -173,7 +173,7 @@ export class ChatResponseBody extends $dara.Model {
   toolCallError?: string;
   /**
    * @remarks
-   * The ID of the tool calling to invoke.
+   * The tool calling invoke ID.
    * 
    * @example
    * call_edf9cdb69e0e4c9796a6a5a6

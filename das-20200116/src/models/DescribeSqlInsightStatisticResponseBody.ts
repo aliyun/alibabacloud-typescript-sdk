@@ -181,7 +181,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   avgRowsUpdated?: number;
   /**
    * @remarks
-   * The average execution time per execution, in milliseconds.
+   * The average execution time, in milliseconds.
    * 
    * @example
    * 2.499
@@ -191,7 +191,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The average number of scanned rows.
    * 
-   * > This operation does not return this field. To obtain the average number of scanned rows, use **AvgRowsExamined**.
+   * > This operation does not return this field. Use **AvgRowsExamined** for the average number of scanned rows.
    * 
    * @example
    * 53421.0
@@ -219,7 +219,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   avgWrites?: number;
   /**
    * @remarks
-   * The total number of executions for the SQL template within the statistical period.
+   * The total number of executions for the SQL template within the statistical interval.
    * 
    * @example
    * 127
@@ -227,7 +227,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   count?: number;
   /**
    * @remarks
-   * The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.
+   * The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.
    * 
    * @example
    * 0.0586
@@ -255,7 +255,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The error code returned by the SQL execution.
    * 
-   * > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use **ErrorCount**.
+   * > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use **ErrorCount** for error statistics.
    * 
    * @example
    * 1146
@@ -263,7 +263,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   errorCode?: string;
   /**
    * @remarks
-   * The number of execution errors for the SQL template within the statistical period.
+   * The number of execution errors for the SQL template within the statistical interval.
    * 
    * @example
    * 1
@@ -303,7 +303,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The endpoint of the instance to which the statistical data belongs.
    * 
-   * > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+   * > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
    * 
    * @example
    * rm-2ze1jdv45i7l6****.mysql.rds.aliyuncs.com
@@ -331,7 +331,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   logicalRead?: number;
   /**
    * @remarks
-   * The maximum CPU time consumed in a single execution, in microseconds.
+   * The maximum CPU time in a single execution, in microseconds.
    * 
    * > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
    * 
@@ -363,7 +363,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The maximum number of scanned rows in a single execution.
    * 
-   * > This operation does not return this field. To obtain the number of scanned rows, use **RowsExamined** and **AvgRowsExamined**.
+   * > This operation does not return this field. Use **RowsExamined** and **AvgRowsExamined** for the number of scanned rows.
    * 
    * @example
    * 318613
@@ -397,7 +397,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   maxWrites?: number;
   /**
    * @remarks
-   * The minimum CPU time consumed in a single execution, in microseconds.
+   * The minimum CPU time in a single execution, in microseconds.
    * 
    * > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
    * 
@@ -455,7 +455,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The display alias configured for the source access address.
    * 
-   * > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). In other scenarios, the value is null.
+   * > Returned only when aggregated by access source (when **Type** is **FullRequestOrigin**). For other scenarios, the value is null.
    * 
    * @example
    * order-1
@@ -465,7 +465,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The source address of the client that initiated the SQL statement.
    * 
-   * > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistics.
+   * > When **Type** is **FullRequestOrigin**, this field is the aggregation dimension for the statistic.
    * 
    * @example
    * 172.26.XX.XXX
@@ -475,7 +475,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The parameter content of the SQL sample.
    * 
-   * > This operation returns aggregated statistics at the template level and does not return this field.
+   * > This operation returns aggregated statistics at the template dimension and does not return this field.
    * 
    * @example
    * [1, "das"]
@@ -515,7 +515,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The connection port of the instance to which the statistical data belongs.
    * 
-   * > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+   * > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
    * 
    * @example
    * 3306
@@ -531,7 +531,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   psql?: string;
   /**
    * @remarks
-   * The total number of updated and returned rows for PolarDB-X compute nodes.
+   * The total number of updated and returned rows on PolarDB-X compute nodes.
    * 
    * > This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.
    * 
@@ -557,7 +557,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   rowsReturned?: number;
   /**
    * @remarks
-   * The total execution time of the SQL template within the statistical period, in milliseconds.
+   * The total execution duration for the SQL template within the statistical period, in milliseconds.
    * 
    * > For PolarDB-X compute nodes (where **Role** is **polarx_cn**) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.
    * 
@@ -567,9 +567,9 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   rt?: number;
   /**
    * @remarks
-   * The number of times the execution duration exceeded 1 second.
+   * The number of times the SQL statement takes more than 1 second to execute.
    * 
-   * > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+   * > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
    * 
    * @example
    * 20
@@ -577,7 +577,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   rtGreaterThanOneSecondCount?: number;
   /**
    * @remarks
-   * The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.
+   * The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.
    * 
    * @example
    * 0.1384
@@ -597,7 +597,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The number of scanned rows for a single SQL statement.
    * 
-   * > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
+   * > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **RowsExamined** and **AvgRowsExamined** instead.
    * 
    * @example
    * 29
@@ -625,7 +625,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   sql?: string;
   /**
    * @remarks
-   * The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.
+   * The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.
    * 
    * @example
    * 651b56fe9418d48edb8fdf0980ec****
@@ -633,7 +633,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   sqlId?: string;
   /**
    * @remarks
-   * The SQL text after unified processing of parameter values, used in sample data scenarios.
+   * The SQL text with unified processing applied to parameter values, used in sample data scenarios.
    * 
    * > This operation does not return this field.
    * 
@@ -682,7 +682,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The database thread ID that executed the SQL statement.
    * 
-   * > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.
+   * > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.
    * 
    * @example
    * 57472578
@@ -690,9 +690,9 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   threadId?: string;
   /**
    * @remarks
-   * The execution time proportion.
+   * The execution duration proportion.
    * 
-   * > This operation returns the execution time proportion through **RtRate** and does not return this field.
+   * > This operation returns the execution duration proportion through **RtRate** and does not return this field.
    * 
    * @example
    * 0.1384
@@ -702,7 +702,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The data timestamp, which is a UNIX timestamp in milliseconds.
    * 
-   * > The statistical results are aggregated at the SQL template dimension and do not return this field.
+   * > The statistical results are aggregated at the SQL template level and do not return this field.
    * 
    * @example
    * 1718600000000
@@ -720,9 +720,9 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   totalAffectRows?: number;
   /**
    * @remarks
-   * The total execution time of the SQL statement.
+   * The total execution duration of the SQL statement.
    * 
-   * > This operation does not return this field. Use **Rt** for the total execution time.
+   * > This operation does not return this field. Use **Rt** for the total execution duration.
    * 
    * @example
    * 310
@@ -740,7 +740,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   totalScanRows?: number;
   /**
    * @remarks
-   * The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.
+   * The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.
    * 
    * > This field is returned only when the request parameter **DoFillTrend** is set to **true** and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.
    */
@@ -749,7 +749,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The number of updated rows for a single SQL statement.
    * 
-   * > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
+   * > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **SumRowsUpdated** and **AvgRowsUpdated** instead.
    * 
    * @example
    * 30
@@ -759,7 +759,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The database username that executed the SQL statement.
    * 
-   * > When **Type** is **FullRequestUser**, this field is the aggregation dimension for this statistic.
+   * > When **Type** is **FullRequestUser**, this field is the aggregation dimension for the statistical record.
    * 
    * @example
    * testUser
@@ -767,10 +767,10 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
   user?: string;
   /**
    * @remarks
-   * The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is **1**. Otherwise, the value is **0**. Valid values:
+   * The version of the SQL Explorer data collection link. The value **1** is returned when the instance collects logical read or lock wait data. Otherwise, **0** is returned. Valid values:
    * 
    * - **0**: V0 basic collection link.
-   * - **1**: V1 collection link, which collects four additional metrics based on V0: **LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**.
+   * - **1**: V1 collection link, which collects four additional metrics (**LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**) based on V0.
    * 
    * > When **0** is returned, the preceding extended metrics have no data.
    * 
@@ -782,7 +782,7 @@ export class DescribeSqlInsightStatisticResponseBodyDataDataList extends $dara.M
    * @remarks
    * The VPC ID of the instance to which the statistical data belongs.
    * 
-   * > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+   * > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
    * 
    * @example
    * vpc-2zentqj1sk4qmolci****
@@ -1063,7 +1063,7 @@ export class DescribeSqlInsightStatisticResponseBodyData extends $dara.Model {
   data?: DescribeSqlInsightStatisticResponseBodyDataData;
   /**
    * @remarks
-   * The error code for the failed asynchronous query.
+   * The error code returned when the asynchronous query fails.
    * 
    * > This field is returned only when the query fails.
    * 
@@ -1081,7 +1081,7 @@ export class DescribeSqlInsightStatisticResponseBodyData extends $dara.Model {
   isFinish?: boolean;
   /**
    * @remarks
-   * The error description for the failed asynchronous query.
+   * The error description returned when the asynchronous query fails.
    * 
    * > This field is returned only when the query fails.
    * 
@@ -1103,7 +1103,7 @@ export class DescribeSqlInsightStatisticResponseBodyData extends $dara.Model {
    * @remarks
    * The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.
    * 
-   * > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
+   * > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different **ResultId** and triggers a new query.
    * 
    * @example
    * async__507044db6c4eadfa2dab9b084e80****

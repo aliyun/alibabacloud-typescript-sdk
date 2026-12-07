@@ -8,7 +8,7 @@ export class GetInstanceGroupInspectReportDetailResponseBodyData extends $dara.M
    * The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.
    * 
    * @example
-   * "### Summary\\n\\nReport date: 2025-12-10  \\nComparison period: [previous day] → 2025-12-10 The rest is omitted"
+   * "### Summary\n\nReport date: 2025-12-10  \nComparison period: [previous day] → 2025-12-10 The rest is omitted"
    */
   reportDetail?: string;
   /**

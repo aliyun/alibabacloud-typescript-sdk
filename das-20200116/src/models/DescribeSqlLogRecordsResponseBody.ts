@@ -249,7 +249,7 @@ export class DescribeSqlLogRecordsResponseBodyDataItemsSQLLogRecord extends $dar
    * The SQL statement.
    * 
    * @example
-   * select resource_id as cluster_id, tpl_name \\n\\tfrom dbfree_alert_resource_tpl_ref\\n\\twhere user_id=? and type=\\"cluster\\" group by resource_id, tpl_name
+   * select resource_id as cluster_id, tpl_name \n\tfrom dbfree_alert_resource_tpl_ref\n\twhere user_id=? and type=\"cluster\" group by resource_id, tpl_name
    */
   sqlText?: string;
   /**

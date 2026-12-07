@@ -39,7 +39,7 @@ export class ModifyForwardSqlLogConfigRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The source of the task. Valid values:
+   * The task source. Valid values:
    * - TOP_KEY: enables top key delivery.
    * 
    * This parameter is required.

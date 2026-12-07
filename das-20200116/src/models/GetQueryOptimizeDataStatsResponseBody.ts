@@ -279,7 +279,7 @@ export class GetQueryOptimizeDataStatsResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 1
    */
   pageNo?: number;
   /**
@@ -287,7 +287,7 @@ export class GetQueryOptimizeDataStatsResponseBodyData extends $dara.Model {
    * The reserved parameter.
    * 
    * @example
-   * None
+   * 10
    */
   pageSize?: number;
   /**

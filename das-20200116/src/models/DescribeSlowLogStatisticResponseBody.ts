@@ -1067,7 +1067,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
    * The details of the SQL statement.
    * 
    * @example
-   * SELECT \\"Hello, World!\\" FROM DUAL
+   * SELECT \"Hello, World!\" FROM DUAL
    */
   SQLText?: string;
   /**
@@ -1122,7 +1122,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
    * The name of the table.
    * 
    * @example
-   * users\\nifconfig\\n
+   * users\nifconfig\n
    */
   tableName?: string;
   /**

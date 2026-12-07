@@ -5,13 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the feature of automatically creating and deleting indexes is enabled. Valid values:
+   * The auto index creation and deletion status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 2
@@ -19,13 +17,11 @@ export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dar
   autoIndex?: number;
   /**
    * @remarks
-   * Indicates whether the automatic throttling feature is enabled. Valid values:
+   * The automatic SQL throttling status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 2
@@ -33,13 +29,11 @@ export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dar
   autoLimitedSql?: number;
   /**
    * @remarks
-   * Indicates whether the automatic fragment recycling feature is enabled. Valid values:
+   * The automatic fragment reclamation status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 0
@@ -47,13 +41,11 @@ export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dar
   autoResourceOptimize?: number;
   /**
    * @remarks
-   * Indicates whether the auto scaling feature is enabled. Valid values:
+   * The automatic elastic scaling status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 0
@@ -61,13 +53,11 @@ export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dar
   autoScale?: number;
   /**
    * @remarks
-   * Indicates whether the event subscription feature is enabled. Valid values:
+   * The event subscription status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 0
@@ -105,7 +95,7 @@ export class GetInstanceInspectionsResponseBodyDataListAutoFunction extends $dar
 export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Model {
   /**
    * @remarks
-   * The account ID. You can view the ID of the logon account by moving the pointer over the profile in the Alibaba Cloud management console.
+   * The account ID. You can obtain the logon account ID on the **Security Settings** page of **Account Management** in the Alibaba Cloud Management Console.
    * 
    * @example
    * 108398049688****
@@ -113,10 +103,8 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   accountId?: string;
   /**
    * @remarks
-   * The connection mode of the instance. Valid values:
-   * 
-   * - **standard**: standard mode.
-   * 
+   * The access mode of the instance. Valid values:
+   * - **standard**: standard access mode.
    * - **safe**: database proxy mode.
    * 
    * @example
@@ -125,7 +113,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   category?: string;
   /**
    * @remarks
-   * The CPU specification of the instance. For example, if a value of 8 is returned, the instance has eight CPU cores.
+   * The CPU specifications. For example, a value of 8 indicates 8 CPU cores.
    * 
    * @example
    * 8
@@ -136,9 +124,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
    * The database engine. Valid values:
    * 
    * - **MySQL**
-   * 
    * - **Redis**
-   * 
    * - **PolarDBMySQL**
    * 
    * @example
@@ -147,7 +133,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   engine?: string;
   /**
    * @remarks
-   * The version number of the database engine.
+   * The database engine version.
    * 
    * @example
    * 8.0
@@ -163,15 +149,12 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   instanceAlias?: string;
   /**
    * @remarks
-   * The type of the instance on which the database is deployed. Valid values:
+   * The database service to which the instance belongs. Valid values:
    * 
-   * - **RDS**: an Alibaba Cloud database instance.
-   * 
-   * - **ECS**: an Elastic Compute Service (ECS) instance on which a self-managed database is deployed.
-   * 
-   * - **IDC**: a self-managed database instance that is not deployed on Alibaba Cloud.
-   * 
-   * > The value IDC indicates that the instance is deployed in a data center.
+   * - **RDS**: cloud instances.
+   * - **ECS**: self-managed instances on ECS instances.
+   * - **IDC**: self-managed instances in data centers.
+   * > IDC refers to a user data center.
    * 
    * @example
    * RDS
@@ -195,7 +178,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   instanceId?: string;
   /**
    * @remarks
-   * The memory capacity of the database that is deployed on the instance. Unit: MB.
+   * The memory size of the database. Unit: MB.
    * 
    * @example
    * 32768
@@ -211,7 +194,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   networkType?: string;
   /**
    * @remarks
-   * The ID of the node on the instance.
+   * The node ID of the instance.
    * 
    * @example
    * rm-bp10usoc1erj7****
@@ -227,7 +210,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   region?: string;
   /**
    * @remarks
-   * The storage space of the instance. Unit: GB.
+   * The storage capacity. Unit: GB.
    * 
    * @example
    * 150
@@ -235,7 +218,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   storage?: number;
   /**
    * @remarks
-   * The unique identifier of the instance.
+   * The UUID of the instance.
    * 
    * @example
    * hdm_3063db6792965c080a4bcb6e6304****
@@ -243,7 +226,7 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
   uuid?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) in which the instance is deployed.
+   * The VPC ID of the instance.
    * 
    * @example
    * vpc-bp1knt7m55z9exoo7****
@@ -303,26 +286,24 @@ export class GetInstanceInspectionsResponseBodyDataListInstance extends $dara.Mo
 export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the autonomy service is enabled.
+   * The enabling status of autonomy features.
    */
   autoFunction?: GetInstanceInspectionsResponseBodyDataListAutoFunction;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    * 
    * @example
-   * "data": { "hasDeadLock": false, "exceptionTableMap": {}, "bigTransactionCount": 0, "cpu": 4, "isRds": true, "rdsEnable": true, "enable": false, "activeSessions": [], "bigTransactionList": [], "bigSessionList": [ { "blockDuration": 0, "active": false, "Time": 0, "db": "" },
+   * {}
    */
   data?: { [key: string]: any };
   /**
    * @remarks
-   * Indicates whether DAS Enterprise Edition is enabled. Valid values:
+   * The DAS Enterprise Edition status. Valid values:
    * 
-   * - **0**: disabled.
-   * 
-   * - **1**: enabled.
-   * 
-   * - **2**: not supported.
+   * - **0**: Disabled.
+   * - **1**: Enabled.
+   * - **2**: Not supported.
    * 
    * @example
    * 0
@@ -330,8 +311,7 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   enableDasPro?: number;
   /**
    * @remarks
-   * The end time of the inspection and scoring task. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
-   * 
+   * The end time of the task. The value is a UNIX timestamp in milliseconds.
    * > The end time must be later than the start time.
    * 
    * @example
@@ -340,7 +320,7 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The time when the task was created. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The creation time of the task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1603247192000
@@ -348,12 +328,12 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The information about the instance.
+   * The instance information.
    */
   instance?: GetInstanceInspectionsResponseBodyDataListInstance;
   /**
    * @remarks
-   * The inspection score of the instance.
+   * The inspection score.
    * 
    * @example
    * 100
@@ -361,12 +341,31 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The scores that are deducted for the instance.
+   * The details of score deductions.
+   * 
+   * @example
+   * {
+   *     "BigTable": {
+   *         "score": -8,
+   *         "metric": "BigTable",
+   *         "module": "InstanceStorage"
+   *     },
+   *     "SlowLogDanger": {
+   *         "score": -30,
+   *         "metric": "SlowLogDanger",
+   *         "module": "InstanceSql"
+   *     },
+   *     "ThreadRunningWarning": {
+   *         "score": -3,
+   *         "metric": "ThreadRunningWarning",
+   *         "module": "ThreadRunning"
+   *     }
+   * }
    */
   scoreMap?: { [key: string]: any };
   /**
    * @remarks
-   * The start time of the inspection and scoring task. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start time of the task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1608888296000
@@ -374,13 +373,11 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The state of the inspection and scoring task. Valid values:
+   * The inspection task status. Valid values:
    * 
-   * - **0**: The task is waiting for execution.
-   * 
-   * - **1**: The task is in progress.
-   * 
-   * - **2**: The task is complete.
+   * - **0**: Pending execution.
+   * - **1**: Executing.
+   * - **2**: Inspection completed.
    * 
    * @example
    * 2
@@ -388,11 +385,10 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
   state?: number;
   /**
    * @remarks
-   * The mode in which the inspection and scoring task was initiated. Valid values:
+   * The initiation type of the inspection task. Valid values:
    * 
-   * - **0**: automatic mode.
-   * 
-   * - **1**: manual mode.
+   * - **0**: Automatic.
+   * - **1**: Manual.
    * 
    * @example
    * 0
@@ -454,12 +450,12 @@ export class GetInstanceInspectionsResponseBodyDataList extends $dara.Model {
 export class GetInstanceInspectionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The detailed information.
+   * The list of details.
    */
   list?: GetInstanceInspectionsResponseBodyDataList[];
   /**
    * @remarks
-   * The page number. The value returned is a positive integer. Default value: 1.
+   * The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -467,7 +463,7 @@ export class GetInstanceInspectionsResponseBodyData extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The maximum number of entries per page. Default value: 10.
    * 
    * @example
    * 10
@@ -475,7 +471,7 @@ export class GetInstanceInspectionsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 4
@@ -514,7 +510,7 @@ export class GetInstanceInspectionsResponseBodyData extends $dara.Model {
 export class GetInstanceInspectionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -528,8 +524,7 @@ export class GetInstanceInspectionsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned message.
-   * 
-   * > If the request was successful, Successful is returned. If the request failed, an error message such as an error code is returned.
+   * > If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -537,7 +532,7 @@ export class GetInstanceInspectionsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B6D17591-B48B-4D31-9CD6-9B9796B2****
@@ -545,11 +540,10 @@ export class GetInstanceInspectionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Specifies whether the request was successful. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

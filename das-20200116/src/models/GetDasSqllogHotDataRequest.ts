@@ -7,7 +7,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The database account.
    * 
-   * > You can use multiple database accounts for a combined query. Separate multiple database accounts with spaces. Example: `user1 user2 user3`.
+   * > You can specify multiple database accounts for a combined query. Separate multiple accounts with spaces. Example: `user1 user2 user3`.
    * 
    * @example
    * testuser
@@ -17,7 +17,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * > For a PolarDB for MySQL instance, you must specify the node ID.
+   * > For PolarDB for MySQL instances, you must specify the node ID.
    * 
    * @example
    * pi-bp179lg03445l****
@@ -27,7 +27,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The database name.
    * 
-   * > You can use multiple database names for a combined query. Separate multiple database names with spaces. Example: `DB1 DB2 DB3`.
+   * > You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: `DB1 DB2 DB3`.
    * 
    * @example
    * testDB
@@ -35,7 +35,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The end time of the query. The time is a UNIX timestamp in milliseconds.
    * 
    * > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
    * 
@@ -47,7 +47,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   end?: number;
   /**
    * @remarks
-   * The error code returned when the SQL statement is executed. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+   * The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
    * 
    * @example
    * 1064
@@ -57,7 +57,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The IP address of the client.
    * 
-   * > You can use multiple client IP addresses for a combined query. Separate multiple client IP addresses with spaces. Example: `IP1 IP2 IP3`.
+   * > You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: `IP1 IP2 IP3`.
    * 
    * @example
    * 47.100.XX.XX
@@ -76,6 +76,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   /**
    * @remarks
    * The logical relationship between multiple keywords. Valid values:
+   * 
    * - **or**: OR.
    * - **and**: AND.
    * 
@@ -85,7 +86,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   logicalOperator?: string;
   /**
    * @remarks
-   * The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+   * The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
    * 
    * @example
    * 100
@@ -104,7 +105,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * The reserved parameter. This parameter is not supported.
    * 
    * @example
-   * None
+   * 10
    */
   maxRows?: number;
   /**
@@ -120,12 +121,12 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * The reserved parameter. This parameter is not supported.
    * 
    * @example
-   * None
+   * 0
    */
   maxSpillCnt?: number;
   /**
    * @remarks
-   * The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+   * The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
    * 
    * @example
    * 10
@@ -136,7 +137,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * The reserved parameter. This parameter is not supported.
    * 
    * @example
-   * None
+   * 0
    */
   minRows?: number;
   /**
@@ -152,7 +153,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * The reserved parameter. This parameter is not supported.
    * 
    * @example
-   * None
+   * 0
    */
   minSpillCnt?: number;
   /**
@@ -167,7 +168,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The keyword.
    * 
-   * > Fuzzy match is supported. You can use a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+   * > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
    * 
    * @example
    * a1 b2
@@ -183,7 +184,8 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The sort key. Valid values:
+   * The sorting criterion. Valid values:
+   * 
    * - **ScanRows**: the number of scanned rows.
    * - **UpdateRows**: the number of updated rows.
    * - **Consume**: the execution duration.
@@ -196,7 +198,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   sortKey?: string;
   /**
    * @remarks
-   * The sort order. Valid values:
+   * The sorting method. Valid values:
    * - **ASC**: ascending order.
    * - **DESC**: descending order.
    * 
@@ -217,9 +219,9 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The start time of the query. The time is a UNIX timestamp in milliseconds.
    * 
-   * > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be more than 7 days earlier than the current time.
+   * > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
    * 
    * This parameter is required.
    * 
@@ -229,7 +231,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   start?: number;
   /**
    * @remarks
-   * The execution result. If you enter **0**, the system queries SQL statements that are successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+   * The execution result. Enter **0** to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
    * 
    * @example
    * 0
@@ -239,7 +241,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The thread ID.
    * 
-   * > You can use multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: `ThreadID1 ThreadID2 ThreadID3`.
+   * > You can specify multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: `ThreadID1 ThreadID2 ThreadID3`.
    * 
    * @example
    * 657
