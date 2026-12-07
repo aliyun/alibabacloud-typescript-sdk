@@ -1,0 +1,12 @@
+export { GetApprovalResponseBodyAssignedApproverInfoApprovers } from './GetApprovalResponseBody';
+export { GetApprovalResponseBodyAssignedApproverInfo } from './GetApprovalResponseBody';
+export { ListApprovalsResponseBodyApprovals } from './ListApprovalsResponseBody';
+export { GetApprovalRequest } from './GetApprovalRequest';
+export { GetApprovalResponseBody } from './GetApprovalResponseBody';
+export { GetApprovalResponse } from './GetApprovalResponse';
+export { ListApprovalsRequest } from './ListApprovalsRequest';
+export { ListApprovalsResponseBody } from './ListApprovalsResponseBody';
+export { ListApprovalsResponse } from './ListApprovalsResponse';
+export { ProcessApprovalRequest } from './ProcessApprovalRequest';
+export { ProcessApprovalResponseBody } from './ProcessApprovalResponseBody';
+export { ProcessApprovalResponse } from './ProcessApprovalResponse';
