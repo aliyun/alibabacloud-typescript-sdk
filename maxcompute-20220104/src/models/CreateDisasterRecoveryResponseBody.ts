@@ -13,7 +13,7 @@ export class CreateDisasterRecoveryResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.
+   * The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.
    * 
    * @example
    * ILLEGAL_ARGUMENT

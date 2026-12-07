@@ -13,7 +13,7 @@ export class ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications 
   backupRegion?: string;
   /**
    * @remarks
-   * The time when the replication task was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+   * The creation time of the replication task. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-12-01 09:30:00
@@ -29,7 +29,7 @@ export class ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications 
   id?: number;
   /**
    * @remarks
-   * The time when the last security snapshot was backed up. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+   * The time of the most recent backup security snapshot. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-12-03 16:20:00
@@ -53,7 +53,7 @@ export class ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications 
   region?: string;
   /**
    * @remarks
-   * The cross-region replication traffic of the task on the current day.
+   * The cross-region replication transfer volume of the task on the current day.
    * 
    * @example
    * 131072

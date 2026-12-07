@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCrossRegionReplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cross-region replication task returned after the task is created.
+   * The ID of the cross-region replication task returned after the task is successfully created.
    * 
    * @example
    * 12345

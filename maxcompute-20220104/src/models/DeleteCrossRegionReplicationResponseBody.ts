@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCrossRegionReplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Returns success when the request succeeds.
+   * The value returned when the request succeeds. The value is success.
    * 
    * @example
    * success
@@ -37,7 +37,7 @@ export class DeleteCrossRegionReplicationResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. Provide this value for troubleshooting.
+   * The unique identifier of the request. You can provide this value for troubleshooting.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

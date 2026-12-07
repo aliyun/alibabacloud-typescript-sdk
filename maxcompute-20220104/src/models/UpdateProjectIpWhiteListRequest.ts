@@ -8,8 +8,11 @@ export class UpdateProjectIpWhiteListRequest extends $dara.Model {
    * The request body parameters.
    * 
    * @example
-   * {"ipWhiteList":{"ipList": "", //string, separate multiple values with commas
-   *                 "vpcIpList": ""}}
+   * json
+   * 
+   * {"ipWhiteList":{"ipList": "", //string Separate multiple values with commas
+   *                 "vpcIpList": "", //}
+   *                }
    */
   body?: string;
   static names(): { [key: string]: string } {

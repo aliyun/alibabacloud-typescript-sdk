@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SwitchCrossRegionReplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
+   * Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
    * 
    * @example
    * ok
@@ -29,7 +29,7 @@ export class SwitchCrossRegionReplicationResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code of the request. The value is 200 if the request succeeds.
+   * The HTTP status code of the request. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class SwitchCrossRegionReplicationResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can provide this value for troubleshooting.
+   * The unique identifier of the request. Provide this value for troubleshooting.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

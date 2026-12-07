@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends extends $dara.Model {
   /**
    * @remarks
-   * The statistical date to which the trend record belongs.
+   * The date to which the trend record belongs.
    * 
    * @example
    * 2026-12-04T00:00:00.000+08:00
@@ -21,7 +21,7 @@ export class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicati
   projectName?: string;
   /**
    * @remarks
-   * The amount of replicated data in the backup region on the statistical date.
+   * The volume of replicated data in the backup region for the date.
    * 
    * @example
    * 524288
@@ -29,7 +29,7 @@ export class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicati
   replicatedDataSize?: number;
   /**
    * @remarks
-   * The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.
+   * The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.
    * 
    * @example
    * 131072
@@ -37,7 +37,7 @@ export class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicati
   replicationFlowSize?: number;
   /**
    * @remarks
-   * The total data volume of the source project on the statistical date.
+   * The total data volume of the source project for the date.
    * 
    * @example
    * 1048576
@@ -75,7 +75,7 @@ export class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicati
 export class GetCrossRegionReplicationTrendsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.
+   * The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.
    */
   crossRegionReplicationTrends?: GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends[];
   static names(): { [key: string]: string } {
@@ -105,7 +105,7 @@ export class GetCrossRegionReplicationTrendsResponseBodyData extends $dara.Model
 export class GetCrossRegionReplicationTrendsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The query result, which contains a list of daily cross-region replication trends.
+   * The query result, which includes a list of daily cross-region replication trends.
    */
   data?: GetCrossRegionReplicationTrendsResponseBodyData;
   /**

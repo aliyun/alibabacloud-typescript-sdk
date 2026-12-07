@@ -387,7 +387,7 @@ export default class Client extends OpenApi {
    * Provides the public endpoint for the MaxAgent service.
    * 
    * @remarks
-   * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+   * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
    * 
    * @param request - ChatSseRequest
    * @param headers - ChatSseHeaders
@@ -502,7 +502,7 @@ export default class Client extends OpenApi {
    * Provides the public endpoint for the MaxAgent service.
    * 
    * @remarks
-   * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+   * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
    * 
    * @param request - ChatSseRequest
    * @param headers - ChatSseHeaders
@@ -603,7 +603,7 @@ export default class Client extends OpenApi {
    * Provides the public endpoint for the MaxAgent service.
    * 
    * @remarks
-   * Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+   * Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
    * 
    * @param request - ChatSseRequest
    * @returns ChatSseResponse
@@ -829,7 +829,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
    * 
    * @param request - CreateDisasterRecoveryRequest
    * @param headers - map
@@ -872,7 +872,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+   * Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
    * 
    * @param request - CreateDisasterRecoveryRequest
    * @returns CreateDisasterRecoveryResponse
@@ -1903,7 +1903,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+   * Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
    * 
    * @param request - DeleteCrossRegionReplicationRequest
    * @param headers - map
@@ -1936,7 +1936,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+   * Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
    * 
    * @param request - DeleteCrossRegionReplicationRequest
    * @returns DeleteCrossRegionReplicationResponse
@@ -1948,7 +1948,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
    * 
    * @param request - DeleteDisasterRecoveryRequest
    * @param headers - map
@@ -1981,7 +1981,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+   * Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
    * 
    * @param request - DeleteDisasterRecoveryRequest
    * @returns DeleteDisasterRecoveryResponse
@@ -3164,7 +3164,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+   * Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
    * 
    * @param request - GetConversationMessagesRequest
    * @param headers - map
@@ -3205,7 +3205,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+   * Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
    * 
    * @param request - GetConversationMessagesRequest
    * @returns GetConversationMessagesResponse
@@ -3217,7 +3217,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+   * Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
    * 
    * @param request - GetCrossRegionReplicationTrendsRequest
    * @param headers - map
@@ -3262,7 +3262,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+   * Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
    * 
    * @param request - GetCrossRegionReplicationTrendsRequest
    * @returns GetCrossRegionReplicationTrendsResponse
@@ -3271,6 +3271,100 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getCrossRegionReplicationTrendsWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the number of diagnostic tasks.
+   * 
+   * @param request - GetDiagnosisCountRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDiagnosisCountResponse
+   */
+  async getDiagnosisCountWithOptions(request: $_model.GetDiagnosisCountRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetDiagnosisCountResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.from)) {
+      query["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      query["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDiagnosisCount",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobinsight/count`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDiagnosisCountResponse>(await this.callApi(params, req, runtime), new $_model.GetDiagnosisCountResponse({}));
+  }
+
+  /**
+   * Retrieves the number of diagnostic tasks.
+   * 
+   * @param request - GetDiagnosisCountRequest
+   * @returns GetDiagnosisCountResponse
+   */
+  async getDiagnosisCount(request: $_model.GetDiagnosisCountRequest): Promise<$_model.GetDiagnosisCountResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getDiagnosisCountWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+   * 
+   * @param request - GetDisasterRecoveryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDisasterRecoveryResponse
+   */
+  async getDisasterRecoveryWithOptions(projectName: string, request: $_model.GetDisasterRecoveryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetDisasterRecoveryResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDisasterRecovery",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries/${$dara.URL.percentEncode(projectName)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDisasterRecoveryResponse>(await this.callApi(params, req, runtime), new $_model.GetDisasterRecoveryResponse({}));
+  }
+
+  /**
+   * Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+   * 
+   * @param request - GetDisasterRecoveryRequest
+   * @returns GetDisasterRecoveryResponse
+   */
+  async getDisasterRecovery(projectName: string, request: $_model.GetDisasterRecoveryRequest): Promise<$_model.GetDisasterRecoveryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getDisasterRecoveryWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -3388,6 +3482,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the fault information of a job.
+   * 
+   * @param tmpReq - GetErrorMsgRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetErrorMsgResponse
+   */
+  async getErrorMsgWithOptions(project: string, instance: string, tmpReq: $_model.GetErrorMsgRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetErrorMsgResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetErrorMsgShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetErrorMsg",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/errorMsg`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetErrorMsgResponse>(await this.callApi(params, req, runtime), new $_model.GetErrorMsgResponse({}));
+  }
+
+  /**
+   * Retrieves the fault information of a job.
+   * 
+   * @param request - GetErrorMsgRequest
+   * @returns GetErrorMsgResponse
+   */
+  async getErrorMsg(project: string, instance: string, request: $_model.GetErrorMsgRequest): Promise<$_model.GetErrorMsgResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getErrorMsgWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
    * Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
    * 
    * @param request - GetExistUserResourceRegionRequest
@@ -3479,6 +3664,97 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getFunctionInfoWithOptions(projectName, functionName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+   * 
+   * @param tmpReq - GetFuxiSensorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetFuxiSensorResponse
+   */
+  async getFuxiSensorWithOptions(project: string, instance: string, tmpReq: $_model.GetFuxiSensorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetFuxiSensorResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetFuxiSensorShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetFuxiSensor",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/fuxisensor`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetFuxiSensorResponse>(await this.callApi(params, req, runtime), new $_model.GetFuxiSensorResponse({}));
+  }
+
+  /**
+   * Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+   * 
+   * @param request - GetFuxiSensorRequest
+   * @returns GetFuxiSensorResponse
+   */
+  async getFuxiSensor(project: string, instance: string, request: $_model.GetFuxiSensorRequest): Promise<$_model.GetFuxiSensorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getFuxiSensorWithOptions(project, instance, request, headers, runtime);
   }
 
   /**
@@ -4054,6 +4330,55 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the download URL for the LogView table.
+   * 
+   * @param request - GetLogviewTableDownloadUrlRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLogviewTableDownloadUrlResponse
+   */
+  async getLogviewTableDownloadUrlWithOptions(project: string, instance: string, request: $_model.GetLogviewTableDownloadUrlRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetLogviewTableDownloadUrlResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.extendParams)) {
+      query["extendParams"] = request.extendParams;
+    }
+
+    if (!$dara.isNull(request.useVpcEndpoint)) {
+      query["useVpcEndpoint"] = request.useVpcEndpoint;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLogviewTableDownloadUrl",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/logviewTable/downloadUrl`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLogviewTableDownloadUrlResponse>(await this.callApi(params, req, runtime), new $_model.GetLogviewTableDownloadUrlResponse({}));
+  }
+
+  /**
+   * Retrieves the download URL for the LogView table.
+   * 
+   * @param request - GetLogviewTableDownloadUrlRequest
+   * @returns GetLogviewTableDownloadUrlResponse
+   */
+  async getLogviewTableDownloadUrl(project: string, instance: string, request: $_model.GetLogviewTableDownloadUrlRequest): Promise<$_model.GetLogviewTableDownloadUrlResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getLogviewTableDownloadUrlWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
    * Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
    * 
    * @param request - GetMaterializedViewRequest
@@ -4186,6 +4511,97 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getMaterializedViewsUtilityByProjectWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+   * 
+   * @param tmpReq - GetMatrixByParserTypeAndIdRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMatrixByParserTypeAndIdResponse
+   */
+  async getMatrixByParserTypeAndIdWithOptions(project: string, instance: string, parserType: string, matrixItem: string, tmpReq: $_model.GetMatrixByParserTypeAndIdRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMatrixByParserTypeAndIdResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetMatrixByParserTypeAndIdShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMatrixByParserTypeAndId",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/type/${$dara.URL.percentEncode(parserType)}/matrix/${$dara.URL.percentEncode(matrixItem)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMatrixByParserTypeAndIdResponse>(await this.callApi(params, req, runtime), new $_model.GetMatrixByParserTypeAndIdResponse({}));
+  }
+
+  /**
+   * Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+   * 
+   * @param request - GetMatrixByParserTypeAndIdRequest
+   * @returns GetMatrixByParserTypeAndIdResponse
+   */
+  async getMatrixByParserTypeAndId(project: string, instance: string, parserType: string, matrixItem: string, request: $_model.GetMatrixByParserTypeAndIdRequest): Promise<$_model.GetMatrixByParserTypeAndIdResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMatrixByParserTypeAndIdWithOptions(project, instance, parserType, matrixItem, request, headers, runtime);
   }
 
   /**
@@ -4835,6 +5251,97 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getNetworkLinkWithOptions(networkLinkName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+   * 
+   * @param tmpReq - GetOperationHistoryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetOperationHistoryResponse
+   */
+  async getOperationHistoryWithOptions(project: string, instance: string, tmpReq: $_model.GetOperationHistoryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetOperationHistoryResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetOperationHistoryShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetOperationHistory",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/operationHistory`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetOperationHistoryResponse>(await this.callApi(params, req, runtime), new $_model.GetOperationHistoryResponse({}));
+  }
+
+  /**
+   * Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+   * 
+   * @param request - GetOperationHistoryRequest
+   * @returns GetOperationHistoryResponse
+   */
+  async getOperationHistory(project: string, instance: string, request: $_model.GetOperationHistoryRequest): Promise<$_model.GetOperationHistoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getOperationHistoryWithOptions(project, instance, request, headers, runtime);
   }
 
   /**
@@ -5561,6 +6068,67 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getRunningJobsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+   * 
+   * @param request - GetSQLJobDiagnosisRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSQLJobDiagnosisResponse
+   */
+  async getSQLJobDiagnosisWithOptions(request: $_model.GetSQLJobDiagnosisRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSQLJobDiagnosisResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.jobInsightId)) {
+      query["jobInsightId"] = request.jobInsightId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSQLJobDiagnosis",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobinsight/sql`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSQLJobDiagnosisResponse>(await this.callApi(params, req, runtime), new $_model.GetSQLJobDiagnosisResponse({}));
+  }
+
+  /**
+   * Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+   * 
+   * @param request - GetSQLJobDiagnosisRequest
+   * @returns GetSQLJobDiagnosisResponse
+   */
+  async getSQLJobDiagnosis(request: $_model.GetSQLJobDiagnosisRequest): Promise<$_model.GetSQLJobDiagnosisResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSQLJobDiagnosisWithOptions(request, headers, runtime);
   }
 
   /**
@@ -6320,6 +6888,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+   * 
+   * @param tmpReq - GetSubStatusHistoryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSubStatusHistoryResponse
+   */
+  async getSubStatusHistoryWithOptions(project: string, instance: string, tmpReq: $_model.GetSubStatusHistoryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetSubStatusHistoryResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetSubStatusHistoryShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSubStatusHistory",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/subStatusHistory`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSubStatusHistoryResponse>(await this.callApi(params, req, runtime), new $_model.GetSubStatusHistoryResponse({}));
+  }
+
+  /**
+   * Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+   * 
+   * @param request - GetSubStatusHistoryRequest
+   * @returns GetSubStatusHistoryResponse
+   */
+  async getSubStatusHistory(project: string, instance: string, request: $_model.GetSubStatusHistoryRequest): Promise<$_model.GetSubStatusHistoryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getSubStatusHistoryWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
    * Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
    * 
    * @param request - GetTableInfoRequest
@@ -6366,6 +7025,97 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getTableInfoWithOptions(projectName, tableName, request, headers, runtime);
+  }
+
+  /**
+   * Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+   * 
+   * @param tmpReq - GetTaskTypeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTaskTypeResponse
+   */
+  async getTaskTypeWithOptions(project: string, instance: string, tmpReq: $_model.GetTaskTypeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetTaskTypeResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetTaskTypeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTaskType",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/taskType`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTaskTypeResponse>(await this.callApi(params, req, runtime), new $_model.GetTaskTypeResponse({}));
+  }
+
+  /**
+   * Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+   * 
+   * @param request - GetTaskTypeRequest
+   * @returns GetTaskTypeResponse
+   */
+  async getTaskType(project: string, instance: string, request: $_model.GetTaskTypeRequest): Promise<$_model.GetTaskTypeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getTaskTypeWithOptions(project, instance, request, headers, runtime);
   }
 
   /**
@@ -7683,7 +8433,72 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+   * Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+   * 
+   * @param request - ListCrossRegionRepTablesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListCrossRegionRepTablesResponse
+   */
+  async listCrossRegionRepTablesWithOptions(projectName: string, request: $_model.ListCrossRegionRepTablesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListCrossRegionRepTablesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.backupRegion)) {
+      query["backupRegion"] = request.backupRegion;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    if (!$dara.isNull(request.tableName)) {
+      query["tableName"] = request.tableName;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListCrossRegionRepTables",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/crossRegionReplications/${$dara.URL.percentEncode(projectName)}/tables`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListCrossRegionRepTablesResponse>(await this.callApi(params, req, runtime), new $_model.ListCrossRegionRepTablesResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+   * 
+   * @param request - ListCrossRegionRepTablesRequest
+   * @returns ListCrossRegionRepTablesResponse
+   */
+  async listCrossRegionRepTables(projectName: string, request: $_model.ListCrossRegionRepTablesRequest): Promise<$_model.ListCrossRegionRepTablesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listCrossRegionRepTablesWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
    * 
    * @param request - ListCrossRegionReplicationsRequest
    * @param headers - map
@@ -7740,7 +8555,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+   * Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
    * 
    * @param request - ListCrossRegionReplicationsRequest
    * @returns ListCrossRegionReplicationsResponse
@@ -7749,6 +8564,230 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listCrossRegionReplicationsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+   * 
+   * @param request - ListDisasterRecoveriesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDisasterRecoveriesResponse
+   */
+  async listDisasterRecoveriesWithOptions(request: $_model.ListDisasterRecoveriesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDisasterRecoveriesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDisasterRecoveries",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDisasterRecoveriesResponse>(await this.callApi(params, req, runtime), new $_model.ListDisasterRecoveriesResponse({}));
+  }
+
+  /**
+   * Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+   * 
+   * @param request - ListDisasterRecoveriesRequest
+   * @returns ListDisasterRecoveriesResponse
+   */
+  async listDisasterRecoveries(request: $_model.ListDisasterRecoveriesRequest): Promise<$_model.ListDisasterRecoveriesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDisasterRecoveriesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+   * 
+   * @param request - ListDisasterRecoveryAzRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDisasterRecoveryAzResponse
+   */
+  async listDisasterRecoveryAzWithOptions(projectName: string, request: $_model.ListDisasterRecoveryAzRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDisasterRecoveryAzResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDisasterRecoveryAz",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries/${$dara.URL.percentEncode(projectName)}/az`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDisasterRecoveryAzResponse>(await this.callApi(params, req, runtime), new $_model.ListDisasterRecoveryAzResponse({}));
+  }
+
+  /**
+   * Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+   * 
+   * @param request - ListDisasterRecoveryAzRequest
+   * @returns ListDisasterRecoveryAzResponse
+   */
+  async listDisasterRecoveryAz(projectName: string, request: $_model.ListDisasterRecoveryAzRequest): Promise<$_model.ListDisasterRecoveryAzResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDisasterRecoveryAzWithOptions(projectName, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+   * 
+   * @param request - ListDisasterRecoveryPartitionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDisasterRecoveryPartitionsResponse
+   */
+  async listDisasterRecoveryPartitionsWithOptions(projectName: string, tableName: string, request: $_model.ListDisasterRecoveryPartitionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDisasterRecoveryPartitionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.partitionName)) {
+      query["partitionName"] = request.partitionName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDisasterRecoveryPartitions",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries/${$dara.URL.percentEncode(projectName)}/tables/${$dara.URL.percentEncode(tableName)}/partitions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDisasterRecoveryPartitionsResponse>(await this.callApi(params, req, runtime), new $_model.ListDisasterRecoveryPartitionsResponse({}));
+  }
+
+  /**
+   * Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+   * 
+   * @param request - ListDisasterRecoveryPartitionsRequest
+   * @returns ListDisasterRecoveryPartitionsResponse
+   */
+  async listDisasterRecoveryPartitions(projectName: string, tableName: string, request: $_model.ListDisasterRecoveryPartitionsRequest): Promise<$_model.ListDisasterRecoveryPartitionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDisasterRecoveryPartitionsWithOptions(projectName, tableName, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+   * 
+   * @param request - ListDisasterRecoveryTablesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDisasterRecoveryTablesResponse
+   */
+  async listDisasterRecoveryTablesWithOptions(projectName: string, request: $_model.ListDisasterRecoveryTablesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDisasterRecoveryTablesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.schemaName)) {
+      query["schemaName"] = request.schemaName;
+    }
+
+    if (!$dara.isNull(request.tableName)) {
+      query["tableName"] = request.tableName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDisasterRecoveryTables",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveries/${$dara.URL.percentEncode(projectName)}/tables`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDisasterRecoveryTablesResponse>(await this.callApi(params, req, runtime), new $_model.ListDisasterRecoveryTablesResponse({}));
+  }
+
+  /**
+   * Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+   * 
+   * @param request - ListDisasterRecoveryTablesRequest
+   * @returns ListDisasterRecoveryTablesResponse
+   */
+  async listDisasterRecoveryTables(projectName: string, request: $_model.ListDisasterRecoveryTablesRequest): Promise<$_model.ListDisasterRecoveryTablesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDisasterRecoveryTablesWithOptions(projectName, request, headers, runtime);
   }
 
   /**
@@ -9699,6 +10738,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists the disaster recovery switchover progress of disaster recovery projects.
+   * 
+   * @param request - ListProjectDrProgressRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListProjectDrProgressResponse
+   */
+  async listProjectDrProgressWithOptions(request: $_model.ListProjectDrProgressRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListProjectDrProgressResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListProjectDrProgress",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/disasterRecoveriesProgress`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListProjectDrProgressResponse>(await this.callApi(params, req, runtime), new $_model.ListProjectDrProgressResponse({}));
+  }
+
+  /**
+   * Lists the disaster recovery switchover progress of disaster recovery projects.
+   * 
+   * @param request - ListProjectDrProgressRequest
+   * @returns ListProjectDrProgressResponse
+   */
+  async listProjectDrProgress(request: $_model.ListProjectDrProgressRequest): Promise<$_model.ListProjectDrProgressResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listProjectDrProgressWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
    * 
    * @param request - ListProjectMvRecommendationsRequest
@@ -11255,6 +12351,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+   * 
+   * @param tmpReq - MessageInfoRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns MessageInfoResponse
+   */
+  async messageInfoWithOptions(project: string, instance: string, tmpReq: $_model.MessageInfoRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.MessageInfoResponse> {
+    tmpReq.validate();
+    let request = new $_model.MessageInfoShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "MessageInfo",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/message`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.MessageInfoResponse>(await this.callApi(params, req, runtime), new $_model.MessageInfoResponse({}));
+  }
+
+  /**
+   * Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+   * 
+   * @param request - MessageInfoRequest
+   * @returns MessageInfoResponse
+   */
+  async messageInfo(project: string, instance: string, request: $_model.MessageInfoRequest): Promise<$_model.MessageInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.messageInfoWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
    * Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
    * 
    * @param request - OperateOdpsCatalogRequest
@@ -12525,6 +13712,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+   * 
+   * @param tmpReq - SaveLogviewRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SaveLogviewResponse
+   */
+  async saveLogviewWithOptions(project: string, instance: string, tmpReq: $_model.SaveLogviewRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SaveLogviewResponse> {
+    tmpReq.validate();
+    let request = new $_model.SaveLogviewShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.extendParams)) {
+      request.extendParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.subkeys)) {
+      request.subkeysShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accessId)) {
+      query["accessId"] = request.accessId;
+    }
+
+    if (!$dara.isNull(request.accessKey)) {
+      query["accessKey"] = request.accessKey;
+    }
+
+    if (!$dara.isNull(request.authType)) {
+      query["authType"] = request.authType;
+    }
+
+    if (!$dara.isNull(request.extendParamsShrink)) {
+      query["extendParams"] = request.extendParamsShrink;
+    }
+
+    if (!$dara.isNull(request.h)) {
+      query["h"] = request.h;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.subkeysShrink)) {
+      query["subkeys"] = request.subkeysShrink;
+    }
+
+    if (!$dara.isNull(request.token)) {
+      query["token"] = request.token;
+    }
+
+    if (!$dara.isNull(request.yunKp)) {
+      query["yunKp"] = request.yunKp;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SaveLogview",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/inner/logview/project/${$dara.URL.percentEncode(project)}/instance/${$dara.URL.percentEncode(instance)}/save`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SaveLogviewResponse>(await this.callApi(params, req, runtime), new $_model.SaveLogviewResponse({}));
+  }
+
+  /**
+   * Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+   * 
+   * @param request - SaveLogviewRequest
+   * @returns SaveLogviewResponse
+   */
+  async saveLogview(project: string, instance: string, request: $_model.SaveLogviewRequest): Promise<$_model.SaveLogviewResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.saveLogviewWithOptions(project, instance, request, headers, runtime);
+  }
+
+  /**
    * Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
    * 
    * @param request - SetTableStorageTierRequest
@@ -13098,7 +14376,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
    * 
    * @param request - SwitchCrossRegionReplicationRequest
    * @param headers - map
@@ -13131,7 +14409,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+   * Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
    * 
    * @param request - SwitchCrossRegionReplicationRequest
    * @returns SwitchCrossRegionReplicationResponse
@@ -13248,6 +14526,63 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.triggerMmsTimerWithOptions(sourceId, timerId, request, headers, runtime);
+  }
+
+  /**
+   * Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+   * 
+   * @param request - TriggerSQLJobDiagnosisRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TriggerSQLJobDiagnosisResponse
+   */
+  async triggerSQLJobDiagnosisWithOptions(request: $_model.TriggerSQLJobDiagnosisRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TriggerSQLJobDiagnosisResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["instanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.projectName)) {
+      query["projectName"] = request.projectName;
+    }
+
+    if (!$dara.isNull(request.region)) {
+      query["region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TriggerSQLJobDiagnosis",
+      version: "2022-01-04",
+      protocol: "HTTPS",
+      pathname: `/api/v1/jobinsight/sql`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TriggerSQLJobDiagnosisResponse>(await this.callApi(params, req, runtime), new $_model.TriggerSQLJobDiagnosisResponse({}));
+  }
+
+  /**
+   * Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+   * 
+   * @param request - TriggerSQLJobDiagnosisRequest
+   * @returns TriggerSQLJobDiagnosisResponse
+   */
+  async triggerSQLJobDiagnosis(request: $_model.TriggerSQLJobDiagnosisRequest): Promise<$_model.TriggerSQLJobDiagnosisResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.triggerSQLJobDiagnosisWithOptions(request, headers, runtime);
   }
 
   /**

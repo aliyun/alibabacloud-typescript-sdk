@@ -1,0 +1,124 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class GetTaskTypeShrinkRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.
+   * 
+   * @example
+   * accessId
+   */
+  accessId?: string;
+  /**
+   * @remarks
+   * The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.
+   * 
+   * @example
+   * accessKey
+   */
+  accessKey?: string;
+  /**
+   * @remarks
+   * The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
+   * 
+   * @example
+   * BEARER_TOKEN
+   */
+  authType?: string;
+  /**
+   * @remarks
+   * The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
+   * 
+   * @example
+   * {}
+   */
+  extendParamsShrink?: string;
+  /**
+   * @remarks
+   * The MaxCompute service registration endpoint.
+   * 
+   * @example
+   * https://service.cn-hangzhou.maxcompute.aliyun.com/api
+   */
+  h?: string;
+  /**
+   * @remarks
+   * The instance ID is obtained from the instance path parameter. This query parameter can be omitted.
+   * 
+   * @example
+   * 20261204000000000example
+   */
+  instanceId?: string;
+  /**
+   * @remarks
+   * The project name is obtained from the project path parameter. This query parameter can be omitted.
+   * 
+   * @example
+   * example_project
+   */
+  projectName?: string;
+  /**
+   * @remarks
+   * The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+   * 
+   * @example
+   * []
+   */
+  subkeysShrink?: string;
+  /**
+   * @remarks
+   * The legacy authentication parameter. A token is not required in this field for the current operation.
+   * 
+   * @example
+   * token
+   */
+  token?: string;
+  /**
+   * @remarks
+   * The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
+   * 
+   * @example
+   * yunKp
+   */
+  yunKp?: string;
+  static names(): { [key: string]: string } {
+    return {
+      accessId: 'accessId',
+      accessKey: 'accessKey',
+      authType: 'authType',
+      extendParamsShrink: 'extendParams',
+      h: 'h',
+      instanceId: 'instanceId',
+      projectName: 'projectName',
+      subkeysShrink: 'subkeys',
+      token: 'token',
+      yunKp: 'yunKp',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      accessId: 'string',
+      accessKey: 'string',
+      authType: 'string',
+      extendParamsShrink: 'string',
+      h: 'string',
+      instanceId: 'string',
+      projectName: 'string',
+      subkeysShrink: 'string',
+      token: 'string',
+      yunKp: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

@@ -24,7 +24,7 @@ export class GetConversationMessagesRequest extends $dara.Model {
    * Specifies whether to refresh the latest status of analysis runs in the conversation before reading the history. Valid values:
    * - true: Refreshes the status.
    * - false: Does not refresh the status.
-   * Default value: false. The refresh result is returned in the runRefresh field.
+   * Default value: false. The refresh results are returned in the runRefresh field.
    */
   refreshRuns?: boolean;
   static names(): { [key: string]: string } {

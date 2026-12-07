@@ -15,7 +15,7 @@ export class GetCrossRegionReplicationTrendsRequest extends $dara.Model {
   backupRegion?: string;
   /**
    * @remarks
-   * The end date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid. If the end date is the same as the start date, the trend records for that day are queried.
+   * The end date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date. If the end date is the same as the start date, the trend records for that day are queried.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetCrossRegionReplicationTrendsRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The start date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid and cannot be later than the end date.
+   * The start date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date and cannot be later than the end date.
    * 
    * This parameter is required.
    * 
