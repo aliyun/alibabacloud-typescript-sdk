@@ -6,7 +6,7 @@ export class SendMessageHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The idempotency key for the request. Use the same key and the same business parameters when retrying the same request.
+   * The idempotency key for the request. To retry the same request, use the same key and the same business parameters.
    * 
    * @example
    * send-message-example-001

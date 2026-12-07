@@ -6,7 +6,7 @@ export class DeleteSessionHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The idempotency key of the request. Subsequent calls after deletion, including those using the same key, return 404 Session.NotFound.
+   * The idempotency key for the request. Subsequent calls after the session is deleted, including those using the same key, return a 404 Session.NotFound error.
    * 
    * @example
    * delete-session-example-001

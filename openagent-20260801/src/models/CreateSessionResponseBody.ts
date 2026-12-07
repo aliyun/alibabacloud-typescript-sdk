@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSessionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the session was created, in ISO 8601 format.
+   * The session creation time in ISO 8601 format.
    * 
    * @example
    * 2026-01-01T00:00:00Z

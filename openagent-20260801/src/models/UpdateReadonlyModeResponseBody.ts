@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateReadonlyModeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The configuration name. The value is fixed as readonly.
+   * The configuration name. The value is fixed to readonly.
    * 
    * @example
    * readonly
@@ -13,7 +13,7 @@ export class UpdateReadonlyModeResponseBodyData extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * Indicates whether a configuration record already exists.
+   * Indicates whether a configuration record exists.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class UpdateReadonlyModeResponseBodyData extends $dara.Model {
   gmtUpdate?: string;
   /**
    * @remarks
-   * The current effective configuration value. The value is returned as a string, either true or false.
+   * The current effective configuration value, returned as a string of true or false.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class UpdateReadonlyModeResponseBodyData extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The type of the configuration value. For this operation, the value is BOOL.
+   * The type of the configuration value. The value is BOOL for this operation.
    * 
    * @example
    * BOOL
@@ -80,7 +80,7 @@ export class UpdateReadonlyModeResponseBody extends $dara.Model {
   data?: UpdateReadonlyModeResponseBodyData;
   /**
    * @remarks
-   * The request ID used to locate and troubleshoot issues.
+   * The request ID, which is used to locate and troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -88,7 +88,7 @@ export class UpdateReadonlyModeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. A value of true indicates success.
+   * Indicates whether the request was successful. A value of true indicates success.
    * 
    * @example
    * true
