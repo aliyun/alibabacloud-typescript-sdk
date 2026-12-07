@@ -15,7 +15,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   createTime?: string;
   /**
    * @remarks
-   * The total number of files read by the data retrieval task.
+   * The total number of files read during the execution of the data retrieval task.
    * 
    * @example
    * 100
@@ -23,7 +23,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   discoveredFileCount?: number;
   /**
    * @remarks
-   * The file system ID.
+   * The ID of the file system.
    * 
    * @example
    * 31a8e4****
@@ -31,7 +31,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   fileSystemId?: string;
   /**
    * @remarks
-   * The data retrieval task ID.
+   * The ID of the data retrieval task.
    * 
    * @example
    * lrj-nfstest-ia-160****853-hshvw
@@ -39,12 +39,12 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   jobId?: string;
   /**
    * @remarks
-   * The execution paths of the data retrieval task.
+   * The execution paths specified for the retrieval task.
    */
   paths?: string[];
   /**
    * @remarks
-   * The number of files successfully retrieved by the data retrieval task.
+   * The number of files successfully retrieved during the execution of the data retrieval task.
    * 
    * @example
    * 80
@@ -64,7 +64,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   status?: string;
   /**
    * @remarks
-   * The storage class. Valid values:
+   * The tiered storage type. Valid values:
    * - InfrequentAccess: IA storage class.
    * - Archive: Archive storage class.
    * 
@@ -74,7 +74,7 @@ export class ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs extends 
   storageType?: string;
   /**
    * @remarks
-   * The time when the task was last updated.
+   * The time when the task was updated.
    * 
    * The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
    * 
@@ -130,7 +130,7 @@ export class ListLifecycleRetrieveJobsResponseBody extends $dara.Model {
   lifecycleRetrieveJobs?: ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs[];
   /**
    * @remarks
-   * The page number of the list.
+   * The page number.
    * 
    * @example
    * 1
@@ -138,7 +138,7 @@ export class ListLifecycleRetrieveJobsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of data retrieval tasks on each page.
+   * The number of data retrieval tasks per page.
    * 
    * @example
    * 10

@@ -68,10 +68,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+   * Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
    * 
    * @remarks
-   * This operation supports only CPFS parallel file systems.
+   * This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
    * 
    * @deprecated OpenAPI AddClientToBlackList is deprecated
    * 
@@ -116,10 +116,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+   * Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
    * 
    * @remarks
-   * This operation supports only CPFS parallel file systems.
+   * This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
    * 
    * @deprecated OpenAPI AddClientToBlackList is deprecated
    * 
@@ -814,7 +814,7 @@ export default class Client extends OpenApi {
    * Cancels a data retrieval task that is in the active state.
    * 
    * @remarks
-   * This feature is supported only by General-purpose NAS file systems.
+   * Only general-purpose NAS file systems support this feature.
    * 
    * @param request - CancelLifecycleRetrieveJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -823,6 +823,10 @@ export default class Client extends OpenApi {
   async cancelLifecycleRetrieveJobWithOptions(request: $_model.CancelLifecycleRetrieveJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CancelLifecycleRetrieveJobResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.fileSystemId)) {
+      query["FileSystemId"] = request.fileSystemId;
+    }
+
     if (!$dara.isNull(request.jobId)) {
       query["JobId"] = request.jobId;
     }
@@ -848,7 +852,7 @@ export default class Client extends OpenApi {
    * Cancels a data retrieval task that is in the active state.
    * 
    * @remarks
-   * This feature is supported only by General-purpose NAS file systems.
+   * Only general-purpose NAS file systems support this feature.
    * 
    * @param request - CancelLifecycleRetrieveJobRequest
    * @returns CancelLifecycleRetrieveJobResponse
@@ -2084,12 +2088,12 @@ export default class Client extends OpenApi {
    * @remarks
    * <props="china">
    * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * <props="intl">
    * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * 
    * @param request - CreateFileSystemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2144,6 +2148,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.protocolType)) {
       query["ProtocolType"] = request.protocolType;
+    }
+
+    if (!$dara.isNull(request.readCacheCapacity)) {
+      query["ReadCacheCapacity"] = request.readCacheCapacity;
     }
 
     if (!$dara.isNull(request.redundancyType)) {
@@ -2205,12 +2213,12 @@ export default class Client extends OpenApi {
    * @remarks
    * <props="china">
    * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * <props="intl">
    * - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
-   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
-   * - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+   * - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
    * 
    * @param request - CreateFileSystemRequest
    * @returns CreateFileSystemResponse
@@ -5571,7 +5579,7 @@ export default class Client extends OpenApi {
    * @remarks
    * Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
    * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-   * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+   * The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
    * 
    * @param request - DescribePriceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5612,6 +5620,10 @@ export default class Client extends OpenApi {
       query["ProtocolType"] = request.protocolType;
     }
 
+    if (!$dara.isNull(request.readCacheCapacity)) {
+      query["ReadCacheCapacity"] = request.readCacheCapacity;
+    }
+
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
@@ -5647,7 +5659,7 @@ export default class Client extends OpenApi {
    * @remarks
    * Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
    * This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-   * The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+   * The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
    * 
    * @param request - DescribePriceRequest
    * @returns DescribePriceResponse
@@ -8711,6 +8723,10 @@ export default class Client extends OpenApi {
   async retryLifecycleRetrieveJobWithOptions(request: $_model.RetryLifecycleRetrieveJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RetryLifecycleRetrieveJobResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.fileSystemId)) {
+      query["FileSystemId"] = request.fileSystemId;
+    }
+
     if (!$dara.isNull(request.jobId)) {
       query["JobId"] = request.jobId;
     }
@@ -9281,7 +9297,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes specified resource tags.
+   * Deletes the specified resource tags.
    * 
    * @param request - UntagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9324,7 +9340,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes specified resource tags.
+   * Deletes the specified resource tags.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse
@@ -9449,11 +9465,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+   * Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
    * 
    * @remarks
-   * - Only Extreme NAS file systems and CPFS file systems can be scaled up.
-   * - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+   * - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
+   * - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
    * 
    * @param request - UpgradeFileSystemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9478,6 +9494,10 @@ export default class Client extends OpenApi {
       query["FileSystemId"] = request.fileSystemId;
     }
 
+    if (!$dara.isNull(request.readCacheCapacity)) {
+      query["ReadCacheCapacity"] = request.readCacheCapacity;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -9496,11 +9516,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+   * Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
    * 
    * @remarks
-   * - Only Extreme NAS file systems and CPFS file systems can be scaled up.
-   * - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+   * - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
+   * - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
    * 
    * @param request - UpgradeFileSystemRequest
    * @returns UpgradeFileSystemResponse

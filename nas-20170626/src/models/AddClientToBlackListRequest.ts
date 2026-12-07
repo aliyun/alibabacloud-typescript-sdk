@@ -15,7 +15,7 @@ export class AddClientToBlackListRequest extends $dara.Model {
   clientIP?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
@@ -27,12 +27,12 @@ export class AddClientToBlackListRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The file system ID.
+   * The ID of the file system.
    * 
    * This parameter is required.
    * 
    * @example
-   * 1ca404a348
+   * cpfs-00dfe7963fc6****
    */
   fileSystemId?: string;
   /**

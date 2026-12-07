@@ -8,7 +8,7 @@ export class CreateLifecyclePolicyRequestDeleteRules extends $dara.Model {
    * The attribute of the rule.
    * 
    * Valid values:
-   * - Atime: the access time of the file.
+   * - Atime: The access time of the file.
    * 
    * @example
    * Atime
@@ -52,7 +52,7 @@ export class CreateLifecyclePolicyRequestRetrieveRules extends $dara.Model {
   /**
    * @remarks
    * The attribute of the rule. Valid values:
-   * - RetrieveType: the retrieval method.
+   * - RetrieveType: The retrieval method.
    * 
    * @example
    * RetrieveType
@@ -62,8 +62,8 @@ export class CreateLifecyclePolicyRequestRetrieveRules extends $dara.Model {
    * @remarks
    * The threshold of the rule. Valid values:
    * - RetrieveType
-   *     - AfterVisit: supported when LifecyclePolicyType is set to Auto, which indicates best-effort recall on visit.
-   *     - All: supported when LifecyclePolicyType is set to OnDemand, which indicates retrieving all files.
+   *     - AfterVisit: Supported when LifecyclePolicyType is set to Auto. It indicates best-effort recall on visit.
+   *     - All: Supported when LifecyclePolicyType is set to OnDemand. It indicates retrieving all files.
    * 
    * @example
    * All
@@ -98,7 +98,7 @@ export class CreateLifecyclePolicyRequestTransitRules extends $dara.Model {
    * The attribute of the rule.
    * 
    * Valid values:
-   * - Atime: the access time of the file.
+   * - Atime: The access time of the file.
    * 
    * @example
    * Atime
@@ -141,7 +141,7 @@ export class CreateLifecyclePolicyRequestTransitRules extends $dara.Model {
 export class CreateLifecyclePolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The file data expiration and deletion rules. You can configure up to 1 rule.
+   * The file data expiration and deletion rules. You can configure up to one rule.
    */
   deleteRules?: CreateLifecyclePolicyRequestDeleteRules[];
   /**
@@ -179,8 +179,8 @@ export class CreateLifecyclePolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The policy type.
-   * - Auto (default): automatic execution.
-   * - OnDemand: on-demand execution.
+   * - Auto: Automatically executed. This is the default value.
+   * - OnDemand: Executed on demand.
    * 
    * @example
    * Auto
@@ -192,12 +192,12 @@ export class CreateLifecyclePolicyRequest extends $dara.Model {
    * 
    * Valid values:
    * 
-   * - DEFAULT_ATIME_14: files that have not been accessed for 14 days.
-   * - DEFAULT_ATIME_30: files that have not been accessed for 30 days.
-   * - DEFAULT_ATIME_60: files that have not been accessed for 60 days.
-   * - DEFAULT_ATIME_90: files that have not been accessed for 90 days.
-   * - DEFAULT_ATIME_180: files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
-   * >- If an IA storage class policy is already configured for the directory, the time threshold for the archive storage class policy must be longer than that of the IA storage class policy when you configure the archive storage class policy.
+   * - DEFAULT_ATIME_14: Files that have not been accessed for 14 days.
+   * - DEFAULT_ATIME_30: Files that have not been accessed for 30 days.
+   * - DEFAULT_ATIME_60: Files that have not been accessed for 60 days.
+   * - DEFAULT_ATIME_90: Files that have not been accessed for 90 days.
+   * - DEFAULT_ATIME_180: Files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
+   * > - If an IA storage class policy is already configured for the directory, the time specified in the archive policy must be longer than that in the IA storage class policy when you configure an archive policy.
    * > - This parameter is supported only by General-purpose NAS.
    * 
    * @example
@@ -210,8 +210,8 @@ export class CreateLifecyclePolicyRequest extends $dara.Model {
    * 
    * - General-purpose NAS supports associating only a single directory. The path must start with a forward slash (/) and must be an existing path in the mount target.
    * 
-   * > This parameter is supported only by General-purpose NAS. For General-purpose NAS, configure Paths.N to associate multiple directories at the same time.
-   * >- You must specify either Path or Paths, but not both.
+   * > This parameter is supported only by General-purpose NAS. For General-purpose NAS, we recommend that you configure Paths.N to associate multiple directories at the same time.
+   * > - You must specify either Path or Paths, but not both.
    * 
    * @example
    * /pathway/to/folder
@@ -227,17 +227,17 @@ export class CreateLifecyclePolicyRequest extends $dara.Model {
   paths?: string[];
   /**
    * @remarks
-   * The file data retrieval rules. You can configure up to 1 rule.
+   * The file data retrieval rules. You can configure up to one rule.
    * > This parameter is supported only by CPFS for Lingjun file systems.
    * 
-   * > When LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transition rules (TransitRules) and retrieval rules (RetrieveRules).
+   * > If LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transit rules (TransitRules) and retrieval rules (RetrieveRules).
    */
   retrieveRules?: CreateLifecyclePolicyRequestRetrieveRules[];
   /**
    * @remarks
-   * The tiered storage type.
+   * The tiered storage class.
    * - InfrequentAccess: IA storage class.
-   * - Archive: archive storage class.
+   * - Archive: Archive storage class.
    * 
    * > General-purpose NAS supports both InfrequentAccess and Archive. CPFS for Lingjun supports only InfrequentAccess.
    * 
@@ -249,7 +249,7 @@ export class CreateLifecyclePolicyRequest extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The file data transit rules. You can configure up to 1 rule.
+   * The file data transit rules. You can configure up to one rule.
    * 
    * > This parameter is supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.
    */

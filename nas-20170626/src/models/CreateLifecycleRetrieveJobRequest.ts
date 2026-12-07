@@ -15,7 +15,7 @@ export class CreateLifecycleRetrieveJobRequest extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * The list of paths of the directories or files to retrieve. You can specify up to 10 paths.
+   * The list of directories or file paths to retrieve. You can specify up to 10 paths.
    * 
    * This parameter is required.
    * 
@@ -25,9 +25,10 @@ export class CreateLifecycleRetrieveJobRequest extends $dara.Model {
   paths?: string[];
   /**
    * @remarks
-   * The tiered storage type. Valid values:
-   * - InfrequentAccess (default): IA storage class.
-   * - Archive: Archive storage.
+   * The tiered storage class. Valid values:
+   * - InfrequentAccess: IA storage class.
+   * - Archive: Archive storage class.
+   * Default value: InfrequentAccess.
    * 
    * @example
    * InfrequentAccess

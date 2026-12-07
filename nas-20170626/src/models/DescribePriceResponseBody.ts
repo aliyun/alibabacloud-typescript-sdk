@@ -238,7 +238,7 @@ export class DescribePriceResponseBodyPriceRules extends $dara.Model {
 export class DescribePriceResponseBodyPrice extends $dara.Model {
   /**
    * @remarks
-   * The order price information.
+   * The order pricing information.
    */
   order?: DescribePriceResponseBodyPriceOrder;
   rules?: DescribePriceResponseBodyPriceRules;
@@ -274,7 +274,7 @@ export class DescribePriceResponseBodyPrice extends $dara.Model {
 export class DescribePriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The price information, including the order price, commodity details, and discount rules.
+   * The pricing information, including the order price, commodity details, and discount rules.
    */
   price?: DescribePriceResponseBodyPrice;
   /**

@@ -354,6 +354,47 @@ export class DescribeFileSystemsResponseBodyFileSystemsFileSystemPackages extend
   }
 }
 
+export class DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache extends $dara.Model {
+  /**
+   * @example
+   * 10240
+   */
+  readCacheCapacity?: number;
+  /**
+   * @example
+   * Running
+   */
+  status?: string;
+  /**
+   * @example
+   * 2020-01-05T16:00:00Z
+   */
+  updateTime?: string;
+  static names(): { [key: string]: string } {
+    return {
+      readCacheCapacity: 'ReadCacheCapacity',
+      status: 'Status',
+      updateTime: 'UpdateTime',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      readCacheCapacity: 'number',
+      status: 'string',
+      updateTime: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeFileSystemsResponseBodyFileSystemsFileSystemRedundancyVSwitchIds extends $dara.Model {
   redundancyVSwitchId?: string[];
   static names(): { [key: string]: string } {
@@ -507,6 +548,7 @@ export class DescribeFileSystemsResponseBodyFileSystemsFileSystem extends $dara.
   packages?: DescribeFileSystemsResponseBodyFileSystemsFileSystemPackages;
   protocolType?: string;
   quorumVswId?: string;
+  readCache?: DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache;
   /**
    * @example
    * LRS
@@ -548,6 +590,7 @@ export class DescribeFileSystemsResponseBodyFileSystemsFileSystem extends $dara.
       packages: 'Packages',
       protocolType: 'ProtocolType',
       quorumVswId: 'QuorumVswId',
+      readCache: 'ReadCache',
       redundancyType: 'RedundancyType',
       redundancyVSwitchIds: 'RedundancyVSwitchIds',
       regionId: 'RegionId',
@@ -588,6 +631,7 @@ export class DescribeFileSystemsResponseBodyFileSystemsFileSystem extends $dara.
       packages: DescribeFileSystemsResponseBodyFileSystemsFileSystemPackages,
       protocolType: 'string',
       quorumVswId: 'string',
+      readCache: DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache,
       redundancyType: 'string',
       redundancyVSwitchIds: DescribeFileSystemsResponseBodyFileSystemsFileSystemRedundancyVSwitchIds,
       regionId: 'string',
@@ -619,6 +663,9 @@ export class DescribeFileSystemsResponseBodyFileSystemsFileSystem extends $dara.
     }
     if(this.packages && typeof (this.packages as any).validate === 'function') {
       (this.packages as any).validate();
+    }
+    if(this.readCache && typeof (this.readCache as any).validate === 'function') {
+      (this.readCache as any).validate();
     }
     if(this.redundancyVSwitchIds && typeof (this.redundancyVSwitchIds as any).validate === 'function') {
       (this.redundancyVSwitchIds as any).validate();
@@ -678,7 +725,7 @@ export class DescribeFileSystemsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of file systems on each page.
+   * The number of file systems per page.
    * 
    * @example
    * 1

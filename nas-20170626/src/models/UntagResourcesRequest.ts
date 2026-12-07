@@ -5,14 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to unbind all tags from the target file system.
+   * Specifies whether to remove all tags from the target file system.
    * 
-   * This parameter takes effect when TagKey.N is empty.
+   * This parameter takes effect only when TagKey.N is empty.
    * 
    * Valid values:
    * 
-   * - true: Unbinds all tags from the target file system. If a file system has no tags, no processing is performed and success is returned directly.
-   * - false (default): Does not perform the operation and returns success directly.
+   * - true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.
+   * - false: Does not execute the operation and directly returns a success response.
+   * Default value: false.
    * 
    * @example
    * false
@@ -27,7 +28,7 @@ export class UntagResourcesRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 03e08484f0
+   * ["03e08484f0"]
    */
   resourceId?: string[];
   /**
@@ -46,7 +47,7 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The list of tag keys of the resource. You can enter up to 20 tag keys.
+   * The list of tag keys of the resource. You can specify up to 20 tag keys.
    * 
    * @example
    * nastest

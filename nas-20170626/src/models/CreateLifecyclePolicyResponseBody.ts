@@ -21,7 +21,7 @@ export class CreateLifecyclePolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The request status.
+   * The status of the request.
    * 
    * Valid values:
    * 
