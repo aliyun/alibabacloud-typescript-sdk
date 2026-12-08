@@ -8413,7 +8413,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+   * Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
    * 
    * @param request - DescribeClientEventsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8508,7 +8508,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+   * Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
    * 
    * @param request - DescribeClientEventsRequest
    * @returns DescribeClientEventsResponse
@@ -13477,7 +13477,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot list and details of a cloud desktop.
+   * Queries a list of snapshots and snapshot details for a cloud desktop.
    * 
    * @param request - DescribeSnapshotsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13560,7 +13560,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot list and details of a cloud desktop.
+   * Queries a list of snapshots and snapshot details for a cloud desktop.
    * 
    * @param request - DescribeSnapshotsRequest
    * @returns DescribeSnapshotsResponse
@@ -14037,7 +14037,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Object Storage Service (OSS) paths associated with a specified user.
+   * Queries the Object Storage Service (OSS) path associated with a specified user.
    * 
    * @param request - DescribeUserOssPathRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14068,7 +14068,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Object Storage Service (OSS) paths associated with a specified user.
+   * Queries the Object Storage Service (OSS) path associated with a specified user.
    * 
    * @param request - DescribeUserOssPathRequest
    * @returns DescribeUserOssPathResponse

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientEventsResponseBodyEventsTerminalInfo extends $dara.Model {
   /**
    * @remarks
-   * The terminal device model.
+   * The terminal device type.
    * 
    * @example
    * wuying_mac_x86_64
@@ -55,7 +55,7 @@ export class DescribeClientEventsResponseBodyEventsTerminalInfo extends $dara.Mo
 export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account associated with the event.
+   * The information about the Alibaba Cloud account associated with the event.
    * 
    * @example
    * 112259558861****
@@ -63,7 +63,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   aliUid?: string;
   /**
    * @remarks
-   * The number of bytes received. Unit: bytes.
+   * The number of received bytes. Unit: bytes.
    * 
    * @example
    * 8665
@@ -71,12 +71,28 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   bytesReceived?: string;
   /**
    * @remarks
-   * The number of bytes sent. Unit: bytes.
+   * The number of sent bytes. Unit: bytes.
    * 
    * @example
    * 2345
    */
   bytesSend?: string;
+  /**
+   * @remarks
+   * The Chinese name of the city to which the client IP address belongs.
+   * 
+   * @example
+   * 北京市
+   */
+  city?: string;
+  /**
+   * @remarks
+   * The English name of the city to which the client IP address belongs.
+   * 
+   * @example
+   * Beijing
+   */
+  cityEn?: string;
   /**
    * @remarks
    * The client IP address.
@@ -111,7 +127,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The cloud computer pool ID.
+   * The ID of the cloud desktop group.
    * 
    * @example
    * dg-kadkdfaf****
@@ -119,7 +135,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   desktopGroupId?: string;
   /**
    * @remarks
-   * The cloud computer pool name.
+   * The name of the cloud desktop group.
    * 
    * @example
    * testName
@@ -127,7 +143,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   desktopGroupName?: string;
   /**
    * @remarks
-   * The cloud computer ID.
+   * The ID of the cloud desktop.
    * 
    * @example
    * ecd-8fupvkhg0aayu****
@@ -135,7 +151,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   desktopId?: string;
   /**
    * @remarks
-   * The IP address of the cloud computer.
+   * The IP address of the cloud desktop.
    * 
    * @example
    * 10.10.XX.XX
@@ -143,15 +159,15 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   desktopIp?: string;
   /**
    * @remarks
-   * The name of the cloud computer.
+   * The name of the cloud desktop.
    * 
    * @example
-   * Finance cloud computer
+   * Finance Department Cloud Desktop
    */
   desktopName?: string;
   /**
    * @remarks
-   * The directory ID to which the cloud computer belongs.
+   * The ID of the directory to which the cloud desktop belongs.
    * 
    * @example
    * cn-hangzhou+dir-bh77qa8nmjot4****
@@ -167,7 +183,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   directoryType?: string;
   /**
    * @remarks
-   * The logon user information, which is a Resource Access Management (RAM) user ID or AD username.
+   * The logon user information, which is the Resource Access Management (RAM) user ID or the Active Directory (AD) username.
    * 
    * @example
    * 28961708130834****
@@ -183,7 +199,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The time when the event occurred. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+   * The time when the event occurred. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2020-11-30T06:32:31Z
@@ -199,7 +215,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The ID of the office network to which the cloud computer belongs.
+   * The ID of the office network to which the cloud desktop belongs.
    * 
    * @example
    * cn-hangzhou+dir-bh77qa8nmjot4****
@@ -210,7 +226,7 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
    * The name of the office network.
    * 
    * @example
-   * R&D office network
+   * R&D Department Office Network
    */
   officeSiteName?: string;
   /**
@@ -231,8 +247,8 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status of the event action. This field typically appears in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
-   * - 200: success.
+   * The status of the event action. This field is generally included in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
+   * - 200: Success.
    * - A failure message, such as FailedToGetConnectionTicket.
    * 
    * @example
@@ -249,6 +265,8 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
       aliUid: 'AliUid',
       bytesReceived: 'BytesReceived',
       bytesSend: 'BytesSend',
+      city: 'City',
+      cityEn: 'CityEn',
       clientIp: 'ClientIp',
       clientOS: 'ClientOS',
       clientVersion: 'ClientVersion',
@@ -278,6 +296,8 @@ export class DescribeClientEventsResponseBodyEvents extends $dara.Model {
       aliUid: 'string',
       bytesReceived: 'string',
       bytesSend: 'string',
+      city: 'string',
+      cityEn: 'string',
       clientIp: 'string',
       clientOS: 'string',
       clientVersion: 'string',
@@ -322,7 +342,7 @@ export class DescribeClientEventsResponseBody extends $dara.Model {
   events?: DescribeClientEventsResponseBodyEvents[];
   /**
    * @remarks
-   * The pagination token for the next query. If NextToken is empty, no more results exist.
+   * The token used to start the next query. An empty NextToken indicates that no more results are available.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
@@ -338,7 +358,7 @@ export class DescribeClientEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 15

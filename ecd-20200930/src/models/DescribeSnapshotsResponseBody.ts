@@ -22,7 +22,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+   * The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
    * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
@@ -31,7 +31,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   deletionTime?: string;
   /**
    * @remarks
-   * The description of the snapshot.
+   * The snapshot description.
    * 
    * @example
    * testDescription
@@ -55,7 +55,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   desktopName?: string;
   /**
    * @remarks
-   * The status of the cloud desktop.
+   * The cloud desktop status.
    * 
    * @example
    * Running
@@ -85,6 +85,13 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
    * default
    */
   envType?: string;
+  /**
+   * @remarks
+   * The ID of the cloud desktop.
+   * 
+   * @example
+   * jvs-8kunwolqj6bwc****
+   */
   jvsId?: string;
   /**
    * @remarks
@@ -96,7 +103,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The progress of the snapshot creation. Unit: %.
+   * The snapshot creation progress. Unit: %.
    * 
    * @example
    * 100%
@@ -112,9 +119,9 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * The remaining time required to complete the snapshot creation. Unit: seconds.
+   * The remaining time required to create the snapshot. Unit: seconds.
    * 
-   * > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
+   * > If `Status` is `PROGRESSING`, a value of `-1` for `RemainTime` indicates that the remaining time is being calculated.
    * 
    * @example
    * 30
@@ -122,7 +129,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   remainTime?: number;
   /**
    * @remarks
-   * The ID of the restore point.
+   * The restore point ID.
    * 
    * @example
    * rp-btgmaa20wkcju****
@@ -130,7 +137,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   restorePointId?: string;
   /**
    * @remarks
-   * The name of the restore point.
+   * The restore point name.
    * 
    * @example
    * Data cloud disk backup
@@ -146,7 +153,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The name of the snapshot.
+   * The snapshot name.
    * 
    * @example
    * testSnapshotName
@@ -154,7 +161,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotName?: string;
   /**
    * @remarks
-   * The creation type of the snapshot.
+   * The snapshot creation type.
    * 
    * @example
    * USER
@@ -170,7 +177,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceDiskSize?: string;
   /**
    * @remarks
-   * The type of the source cloud disk.
+   * The source cloud disk type.
    * 
    * @example
    * SYSTEM
@@ -178,7 +185,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceDiskType?: string;
   /**
    * @remarks
-   * The status of the snapshot.
+   * The snapshot status.
    * 
    * @example
    * ACCOMPLISHED
@@ -186,7 +193,7 @@ export class DescribeSnapshotsResponseBodySnapshots extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether cloud disk encryption is enabled.
+   * Indicates whether cloud disk encryption is enabled.
    * 
    * @example
    * false
@@ -280,7 +287,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 51592A88-0F2C-55E6-AD2C-2AD9C10D****
@@ -288,7 +295,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The collection of snapshot information.
+   * The snapshot list.
    */
   snapshots?: DescribeSnapshotsResponseBodySnapshots[];
   static names(): { [key: string]: string } {

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetExportTransferFileRecordsResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the export task is completed.
+   * Indicates whether the export task is complete.
    */
   isCompleted?: boolean;
   /**
    * @remarks
-   * The ID of the request.
+   * The unique identifier of the API request.
    * 
    * @example
    * A87DBB05-653A-5E4B-B72B-5F4A1E07****
