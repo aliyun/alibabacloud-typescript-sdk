@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeRegionsResponseBodyDataRegions extends $dara.Model {
   /**
+   * @remarks
+   * The region name.
+   * 
    * @example
    * China (Hangzhou)
    */
@@ -42,7 +45,7 @@ export class DescribeRegionsResponseBodyDataRegions extends $dara.Model {
 export class DescribeRegionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Regions
+   * The list of regions.
    */
   regions?: DescribeRegionsResponseBodyDataRegions[];
   static names(): { [key: string]: string } {
@@ -72,7 +75,7 @@ export class DescribeRegionsResponseBodyData extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Response parameters
+   * The response data.
    */
   data?: DescribeRegionsResponseBodyData;
   /**

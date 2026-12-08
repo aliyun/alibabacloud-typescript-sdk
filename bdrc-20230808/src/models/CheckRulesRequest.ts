@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the resource.
+   * The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CheckRulesRequest extends $dara.Model {
   resourceArn?: string;
   /**
    * @remarks
-   * The ID of the rule to update. If you do not specify this parameter, all rules are updated.
+   * The ID of the rule to check. If this parameter is not specified, all rules are checked.
    * 
    * @example
    * rule-000***dav

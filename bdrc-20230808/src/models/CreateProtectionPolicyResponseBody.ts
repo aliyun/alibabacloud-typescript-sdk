@@ -35,12 +35,12 @@ export class CreateProtectionPolicyResponseBodyData extends $dara.Model {
 export class CreateProtectionPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: CreateProtectionPolicyResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 34081B20-C4C0-514F-93F6-8EEC3D1A587E

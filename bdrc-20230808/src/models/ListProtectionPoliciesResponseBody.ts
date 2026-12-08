@@ -13,7 +13,7 @@ export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryAppl
   applyStatus?: string;
   /**
    * @remarks
-   * The count of resources by type.
+   * The resource count by type.
    * 
    * @example
    * 3
@@ -45,7 +45,7 @@ export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryAppl
 export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount extends $dara.Model {
   /**
    * @remarks
-   * The count of resources by type.
+   * The resource count by type.
    * 
    * @example
    * 1
@@ -85,12 +85,12 @@ export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryReso
 export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary extends $dara.Model {
   /**
    * @remarks
-   * The count statistics of application status.
+   * The count of application statuses.
    */
   applyStatusCount?: ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplyStatusCount[];
   /**
    * @remarks
-   * The time when the task was completed. Unix timestamp format, in seconds.
+   * The time when the task was completed. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1742167218
@@ -98,7 +98,7 @@ export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary ext
   completeTime?: number;
   /**
    * @remarks
-   * The count of resources by type.
+   * The resource count by type.
    */
   resourceCount?: ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount[];
   static names(): { [key: string]: string } {
@@ -135,15 +135,15 @@ export class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary ext
 export class ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies extends $dara.Model {
   /**
    * @remarks
-   * The sub-protection policy configuration.
+   * The configuration of the sub-protection policy.
    * 
    * @example
-   * {\\"autoSnapshotPolicyId\\":\\"sp-123***7890\\"}
+   * {\"autoSnapshotPolicyId\":\"sp-123***7890\"}
    */
   config?: string;
   /**
    * @remarks
-   * The sub-protection policy type.
+   * The type of the sub-protection policy.
    * 
    * @example
    * ECS_AUTO_SNAPSHOT_POLICY
@@ -175,17 +175,17 @@ export class ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies 
 export class ListProtectionPoliciesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The attached resource category IDs.
+   * The IDs of the bound resource categories.
    */
   boundResourceCategoryIds?: string[];
   /**
    * @remarks
-   * The summary of the latest application result.
+   * The summary of the most recent application result.
    */
   latestApplySummary?: ListProtectionPoliciesResponseBodyDataContentLatestApplySummary;
   /**
    * @remarks
-   * The time when the policy was last applied.
+   * The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1742167218
@@ -193,7 +193,7 @@ export class ListProtectionPoliciesResponseBodyDataContent extends $dara.Model {
   latestApplyTime?: number;
   /**
    * @remarks
-   * The task ID of the latest policy application.
+   * The task ID of the most recent policy application.
    * 
    * @example
    * t-123***7890
@@ -201,7 +201,7 @@ export class ListProtectionPoliciesResponseBodyDataContent extends $dara.Model {
   latestTaskId?: string;
   /**
    * @remarks
-   * The protection policy ID.
+   * The ID of the protection policy.
    * 
    * @example
    * p-123***7890
@@ -209,7 +209,7 @@ export class ListProtectionPoliciesResponseBodyDataContent extends $dara.Model {
   protectionPolicyId?: string;
   /**
    * @remarks
-   * The protection policy name.
+   * The name of the protection policy.
    * 
    * @example
    * MyProtectionPolicy
@@ -275,7 +275,7 @@ export class ListProtectionPoliciesResponseBodyDataContent extends $dara.Model {
 export class ListProtectionPoliciesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The response content.
    */
   content?: ListProtectionPoliciesResponseBodyDataContent[];
   /**
@@ -288,7 +288,7 @@ export class ListProtectionPoliciesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The paging token.
+   * The pagination token.
    * 
    * @example
    * CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=
@@ -296,7 +296,7 @@ export class ListProtectionPoliciesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of results.
    * 
    * @example
    * 5
@@ -335,12 +335,12 @@ export class ListProtectionPoliciesResponseBodyData extends $dara.Model {
 export class ListProtectionPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: ListProtectionPoliciesResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5

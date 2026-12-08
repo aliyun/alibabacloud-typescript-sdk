@@ -5,7 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The check status. Valid values: NOT_CHECKED, PASSED, FAILED, CHECKING, and CHECK_FAILED.
+   * The check status. Valid values:
+   * - NOT_CHECKED: not checked
+   * - PASSED: passed
+   * - FAILED: failed
+   * - CHECKING: checking
+   * - CHECK_FAILED: check failed
    * 
    * @example
    * PASSED
@@ -13,7 +18,7 @@ export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
   checkStatus?: string;
   /**
    * @remarks
-   * The time when the check was performed.
+   * The check time, in the format of a UNIX timestamp in seconds.
    * 
    * @example
    * 1701725715
@@ -37,7 +42,7 @@ export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The globally unique Alibaba Cloud Resource Name (ARN) of the resource.
+   * The ARN of the resource, which is globally unique.
    * 
    * @example
    * acs:ecs:123***890:cn-shanghai:instance/i-001***90
@@ -45,7 +50,7 @@ export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
   resourceArn?: string;
   /**
    * @remarks
-   * The unique ID of the resource.
+   * The unique identifier of the resource.
    * 
    * @example
    * i-xxxxxxxx
@@ -77,7 +82,7 @@ export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The unique ID of the rule.
+   * The unique identifier of the rule.
    * 
    * @example
    * rule-xxxxxxxx
@@ -135,12 +140,12 @@ export class DescribeCheckDetailsResponseBodyDataContent extends $dara.Model {
 export class DescribeCheckDetailsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The collection of records returned by this request.
+   * The collection of records returned by the current request.
    */
   content?: DescribeCheckDetailsResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of entries returned in this response.
+   * The maximum number of records returned by the current request.
    * 
    * @example
    * 10
@@ -148,7 +153,7 @@ export class DescribeCheckDetailsResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. If this parameter is empty, it indicates that all data has been retrieved.
+   * The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.
    * 
    * @example
    * CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=
@@ -156,7 +161,7 @@ export class DescribeCheckDetailsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+   * The total number of records that meet the request conditions. This parameter is optional and is not returned by default.
    * 
    * @example
    * 100
@@ -195,12 +200,12 @@ export class DescribeCheckDetailsResponseBodyData extends $dara.Model {
 export class DescribeCheckDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: DescribeCheckDetailsResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 92793A50-0B97-59F1-BAEA-EAED83BA1998

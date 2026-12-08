@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetResourceCategoryResponseBodyDataResourceCount extends $dara.Model {
   /**
    * @remarks
-   * Number of resources by type.
+   * The resource count of each type.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetResourceCategoryResponseBodyDataResourceCount extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * Resource type.
+   * The type of the resource.
    * 
    * @example
    * ACS::ECS::Instance
@@ -45,7 +45,7 @@ export class GetResourceCategoryResponseBodyDataResourceCount extends $dara.Mode
 export class GetResourceCategoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Applicable product type. If empty, matches all products.
+   * The applicable product type. An empty value indicates that all products are matched.
    * 
    * @example
    * ecs
@@ -53,7 +53,7 @@ export class GetResourceCategoryResponseBodyData extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * Resource category ID, globally unique.
+   * The globally unique ID of the resource category.
    * 
    * @example
    * rc-123***7890
@@ -61,7 +61,7 @@ export class GetResourceCategoryResponseBodyData extends $dara.Model {
   resourceCategoryId?: string;
   /**
    * @remarks
-   * Resource name, unique within the namespace.
+   * The name of the resource category. The name is unique within a namespace.
    * 
    * @example
    * My***ResourceCategory
@@ -69,11 +69,9 @@ export class GetResourceCategoryResponseBodyData extends $dara.Model {
   resourceCategoryName?: string;
   /**
    * @remarks
-   * Resource category type. Valid values:
-   * 
-   * - DEFAULT: default group, created by the system, cannot be deleted.
-   * 
-   * - CUSTOM: custom group, can be deleted.
+   * The type of the resource category. Valid values:
+   * - DEFAULT: The default group. It is created by the system and cannot be deleted.
+   * - CUSTOM: The custom group. It can be deleted.
    * 
    * @example
    * CUSTOM
@@ -81,20 +79,20 @@ export class GetResourceCategoryResponseBodyData extends $dara.Model {
   resourceCategoryType?: string;
   /**
    * @remarks
-   * Number of resources by type.
+   * The resource count of each type.
    */
   resourceCount?: GetResourceCategoryResponseBodyDataResourceCount[];
   /**
    * @remarks
-   * Resource matcher. If empty, no resources are matched.
+   * The resource matcher. An empty value indicates that no resources are matched.
    * 
    * @example
-   * {\\"type\\":\\"BOOL\\",\\"operator\\":\\"AND\\",\\"values\\":[{\\"type\\":\\"TAG\\",\\"key\\":\\"createdBy\\",\\"operator\\":\\"EQUAL\\",\\"values\\":[\\"me\\"]}]}
+   * {\"type\":\"BOOL\",\"operator\":\"AND\",\"values\":[{\"type\":\"TAG\",\"key\":\"createdBy\",\"operator\":\"EQUAL\",\"values\":[\"me\"]}]}
    */
   resourceMatcher?: string;
   /**
    * @remarks
-   * Applicable resource type. If empty, matches all resources.
+   * The applicable resource type. An empty value indicates that all resources are matched.
    * 
    * @example
    * ACS::ECS::Instance
@@ -139,7 +137,7 @@ export class GetResourceCategoryResponseBodyData extends $dara.Model {
 export class GetResourceCategoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetResourceCategoryResponseBodyData;
   /**

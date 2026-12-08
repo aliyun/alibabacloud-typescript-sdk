@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMessagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 100
@@ -21,7 +21,7 @@ export class ListMessagesRequest extends $dara.Model {
   messageLevel?: string;
   /**
    * @remarks
-   * Filters messages with a time earlier than the specified value.
+   * Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1740019610
@@ -29,7 +29,7 @@ export class ListMessagesRequest extends $dara.Model {
   messageTimeEarlierThan?: number;
   /**
    * @remarks
-   * Filters messages with a time later than the specified value.
+   * Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1740019609
@@ -45,7 +45,7 @@ export class ListMessagesRequest extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.
+   * The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.
    * 
    * @example
    * cae***********99

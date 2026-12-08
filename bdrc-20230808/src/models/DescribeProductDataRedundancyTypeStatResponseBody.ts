@@ -21,7 +21,7 @@ export class DescribeProductDataRedundancyTypeStatResponseBodyDataContent extend
   resourceCount?: number;
   /**
    * @remarks
-   * The storage class.
+   * The data storage type.
    * 
    * @example
    * STANDARD
@@ -55,7 +55,7 @@ export class DescribeProductDataRedundancyTypeStatResponseBodyDataContent extend
 export class DescribeProductDataRedundancyTypeStatResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of records returned by the request.
+   * The collection of records returned in this request.
    */
   content?: DescribeProductDataRedundancyTypeStatResponseBodyDataContent[];
   static names(): { [key: string]: string } {
@@ -85,12 +85,12 @@ export class DescribeProductDataRedundancyTypeStatResponseBodyData extends $dara
 export class DescribeProductDataRedundancyTypeStatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: DescribeProductDataRedundancyTypeStatResponseBodyData;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 5748C531-80B1-5C31-8421-63A1830B9E48

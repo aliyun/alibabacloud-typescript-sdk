@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResourceCategoriesResponseBodyDataContentResourceCount extends $dara.Model {
   /**
    * @remarks
-   * The number of resources of each type.
+   * The resource count for each resource type.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class ListResourceCategoriesResponseBodyDataContentResourceCount extends 
 export class ListResourceCategoriesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The applicable product type. If this parameter is empty, all products are matched.
+   * The applicable product type. If empty, all products are matched.
    * 
    * @example
    * ecs
@@ -70,10 +70,8 @@ export class ListResourceCategoriesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
    * The resource category type. Valid values:
-   * 
-   * - DEFAULT: default group created by the system, cannot be deleted.
-   * 
-   * - CUSTOM: custom group, can be deleted.
+   * - DEFAULT: a default group that is created by the system and cannot be deleted.
+   * - CUSTOM: a custom group that can be deleted.
    * 
    * @example
    * CUSTOM
@@ -81,20 +79,20 @@ export class ListResourceCategoriesResponseBodyDataContent extends $dara.Model {
   resourceCategoryType?: string;
   /**
    * @remarks
-   * The number of resources of each type.
+   * The resource count for each resource type.
    */
   resourceCount?: ListResourceCategoriesResponseBodyDataContentResourceCount[];
   /**
    * @remarks
-   * The resource matcher. If this parameter is empty, no resources are matched.
+   * The resource matcher. If empty, no resources are matched.
    * 
    * @example
-   * {\\"type\\":\\"BOOL\\",\\"operator\\":\\"AND\\",\\"values\\":[{\\"type\\":\\"TAG\\",\\"key\\":\\"createdBy\\",\\"operator\\":\\"EQUAL\\",\\"values\\":[\\"me\\"]}]}
+   * {\"type\":\"BOOL\",\"operator\":\"AND\",\"values\":[{\"type\":\"TAG\",\"key\":\"createdBy\",\"operator\":\"EQUAL\",\"values\":[\"me\"]}]}
    */
   resourceMatcher?: string;
   /**
    * @remarks
-   * The applicable resource type. If this parameter is empty, all resources are matched.
+   * The applicable resource type. If empty, all resources are matched.
    * 
    * @example
    * ACS::ECS::Instance
@@ -144,7 +142,7 @@ export class ListResourceCategoriesResponseBodyData extends $dara.Model {
   content?: ListResourceCategoriesResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of records returned in this request.
+   * The maximum number of records to return in this request.
    * 
    * @example
    * 10
@@ -152,7 +150,7 @@ export class ListResourceCategoriesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Indicates the position where the current call returns data from. An empty value indicates that all data has been read.
+   * The position to which the current call has read. An empty value indicates that all data has been read.
    * 
    * @example
    * eKDyCM0zFQ5op7jVMWmNNA==
@@ -160,7 +158,7 @@ export class ListResourceCategoriesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.
+   * The total number of records that match the request criteria. This parameter is optional and may not be returned by default.
    * 
    * @example
    * 5
@@ -204,7 +202,7 @@ export class ListResourceCategoriesResponseBody extends $dara.Model {
   data?: ListResourceCategoriesResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * AE43C4CB-8074-5EBD-9806-8CA6D12800B1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The task\\"s completion time, represented as a Unix timestamp in seconds.
+   * The task completion time in UNIX timestamp format. Unit: seconds.
    * 
    * @example
    * 1724983927
@@ -13,7 +13,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   completeTime?: number;
   /**
    * @remarks
-   * The error message returned if the task fails.
+   * The error message returned when the call fails.
    * 
    * @example
    * device not online
@@ -21,7 +21,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The execution ID. This parameter is currently unused and returns an empty string.
+   * The execution ID. This field is not currently used and returns an empty value.
    * 
    * @example
    * empty
@@ -29,7 +29,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   executionId?: string;
   /**
    * @remarks
-   * The task\\"s expiration time, represented as a Unix timestamp in seconds.
+   * The expiration time in UNIX timestamp format. Unit: seconds.
    * 
    * @example
    * 1724983927
@@ -37,7 +37,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The progress of the task, ranging from 0 to 10,000.
+   * The progress (0 to 10000).
    * 
    * @example
    * 100
@@ -53,7 +53,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task\\"s start time, represented as a Unix timestamp in seconds.
+   * The start time in UNIX timestamp format. Unit: seconds.
    * 
    * @example
    * 1724983927
@@ -93,7 +93,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The task priority. Valid values: `HIGH` (high-priority, for user-initiated tasks) and `LOW` (low-priority, for background tasks).
+   * The task priority.
    * 
    * @example
    * HIGH
@@ -101,7 +101,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   taskPriority?: string;
   /**
    * @remarks
-   * The result of the task.
+   * The task execution result.
    * 
    * @example
    * {"resourceCounts":[{"resourceType":"ACS::OSS::Bucket","count":2},{"resourceType":"ACS::NAS::FileSystem","count":3}]}
@@ -109,7 +109,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   taskResult?: string;
   /**
    * @remarks
-   * The task status. Valid values: `CREATED`, `RUNNING`, `COMPLETE`, `FAILED`, `EXPIRED`, and `CANCELED`.
+   * The task status.
    * 
    * @example
    * RUNNING
@@ -117,7 +117,7 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
   taskStatus?: string;
   /**
    * @remarks
-   * The task type. Valid values: `TEST`, `UPDATE_RESOURCES`, and `CHECK_RULES`.
+   * The task type.
    * 
    * @example
    * UPDATE_RESOURCES
@@ -175,12 +175,12 @@ export class DescribeTasksResponseBodyDataContent extends $dara.Model {
 export class DescribeTasksResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of tasks.
+   * The collection of records returned in this request.
    */
   content?: DescribeTasksResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of entries returned per page.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 10
@@ -188,7 +188,7 @@ export class DescribeTasksResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.
+   * The position to which the current call has read. An empty value indicates that all data has been read.
    * 
    * @example
    * f4b8c2504545a3b41af5e75147d17d12e3818a0b9b2ff9a2
@@ -196,7 +196,7 @@ export class DescribeTasksResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of entries matching the request criteria. This parameter is optional and is not returned by default.
+   * The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
    * 
    * @example
    * 100
@@ -240,7 +240,7 @@ export class DescribeTasksResponseBody extends $dara.Model {
   data?: DescribeTasksResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * AE43C4CB-8074-5EBD-9806-8CA6D12800B1

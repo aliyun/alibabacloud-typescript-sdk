@@ -8,7 +8,7 @@ export class CreateProtectionPolicyRequestSubProtectionPolicies extends $dara.Mo
    * The configuration of the sub-protection policy.
    * 
    * @example
-   * {\\"PlaybookUuid\\": \\"2093d1ea-0651-48a6-bea2-fa7157285dc1\\", \\"ParamType\\": \\"custom\\", \\"InputParams\\": \\"\\"}
+   * {\"PlaybookUuid\": \"2093d1ea-0651-48a6-bea2-fa7157285dc1\", \"ParamType\": \"custom\", \"InputParams\": \"\"}
    */
   config?: string;
   /**
@@ -47,16 +47,16 @@ export class CreateProtectionPolicyRequestSubProtectionPolicies extends $dara.Mo
 export class CreateProtectionPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of associated resource categories.
+   * The IDs of the associated resource categories.
    */
   boundResourceCategoryIds?: string[];
   /**
    * @remarks
-   * The client token used to ensure the idempotence of the request.
+   * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+   * You can generate the value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the **RequestId** as the **ClientToken**. The **RequestId** may be different for each API request.
+   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
    * 
    * @example
    * a1b2c3d4-****-****-****-a1b2c3d4f5e6

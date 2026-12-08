@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMessageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Message content.
+   * The message content.
    * 
    * @example
    * {********}
@@ -13,7 +13,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageContent?: string;
   /**
    * @remarks
-   * Message ID.
+   * The message ID.
    * 
    * @example
    * m-123***7890
@@ -21,7 +21,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * Message level.
+   * The message level.
    * 
    * @example
    * WARNING
@@ -29,7 +29,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageLevel?: string;
   /**
    * @remarks
-   * Message name.
+   * The message name.
    * 
    * @example
    * MyMessage
@@ -37,7 +37,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageName?: string;
   /**
    * @remarks
-   * Message source ID.
+   * The message source ID.
    * 
    * @example
    * p-123***7890
@@ -45,7 +45,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageSourceId?: string;
   /**
    * @remarks
-   * Message source region ID.
+   * The message source region ID.
    * 
    * @example
    * cn-hangzhou
@@ -53,7 +53,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageSourceRegionId?: string;
   /**
    * @remarks
-   * Message source type.
+   * The message source type.
    * 
    * @example
    * PROTECTION_POLICY
@@ -61,7 +61,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageSourceType?: string;
   /**
    * @remarks
-   * Message time.
+   * The message time. This value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1740019609
@@ -69,7 +69,7 @@ export class GetMessageResponseBodyData extends $dara.Model {
   messageTime?: number;
   /**
    * @remarks
-   * Message type.
+   * The message type.
    * 
    * @example
    * SUB_PROTECTION_POLICY_MODIFIED
@@ -115,12 +115,12 @@ export class GetMessageResponseBodyData extends $dara.Model {
 export class GetMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetMessageResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 8724BC18-904D-5A0D-BFF4-F0554F0037E7

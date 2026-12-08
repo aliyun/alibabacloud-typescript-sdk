@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteProtectionPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the request.
+   * The unique ID of the request.
    * 
    * @example
    * 5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5

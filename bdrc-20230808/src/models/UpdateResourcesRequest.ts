@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource type. If this parameter is not specified, all types of resources are updated.
+   * The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).
    * 
    * @example
    * ACS::ECS::Instance

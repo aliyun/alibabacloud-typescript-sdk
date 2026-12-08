@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,12 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "BDRC";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'cn-shanghai-finance-1': "bdrc.cn-shanghai-finance-1.aliyuncs.com",
-      'cn-shanghai': "bdrc.cn-shanghai.aliyuncs.com",
-      'ap-southeast-1': "bdrc.ap-southeast-1.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("bdrc", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -35,7 +34,46 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+   * Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+   * 
+   * @param request - ArchiveAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ArchiveAgentSessionResponse
+   */
+  async archiveAgentSessionWithOptions(SessionId: string, request: $_model.ArchiveAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ArchiveAgentSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ArchiveAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/archive`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ArchiveAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.ArchiveAgentSessionResponse({}));
+  }
+
+  /**
+   * Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+   * 
+   * @param request - ArchiveAgentSessionRequest
+   * @returns ArchiveAgentSessionResponse
+   */
+  async archiveAgentSession(SessionId: string, request: $_model.ArchiveAgentSessionRequest): Promise<$_model.ArchiveAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.archiveAgentSessionWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
    * 
    * @param request - CheckRulesRequest
    * @param headers - map
@@ -72,7 +110,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+   * Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
    * 
    * @param request - CheckRulesRequest
    * @returns CheckRulesResponse
@@ -84,7 +122,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Shuts down the Backup and Disaster Recovery Center.
+   * Closes the data disaster recovery center.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -109,13 +147,62 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Shuts down the Backup and Disaster Recovery Center.
+   * Closes the data disaster recovery center.
    * @returns CloseBdrcServiceResponse
    */
   async closeBdrcService(): Promise<$_model.CloseBdrcServiceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.closeBdrcServiceWithOptions(headers, runtime);
+  }
+
+  /**
+   * Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+   * 
+   * @param request - CreateAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAgentSessionResponse
+   */
+  async createAgentSessionWithOptions(request: $_model.CreateAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAgentSessionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.title)) {
+      body["Title"] = request.title;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.CreateAgentSessionResponse({}));
+  }
+
+  /**
+   * Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+   * 
+   * @param request - CreateAgentSessionRequest
+   * @returns CreateAgentSessionResponse
+   */
+  async createAgentSession(request: $_model.CreateAgentSessionRequest): Promise<$_model.CreateAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createAgentSessionWithOptions(request, headers, runtime);
   }
 
   /**
@@ -243,6 +330,45 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified session and its associated events and file resources. This operation is irreversible.
+   * 
+   * @param request - DeleteAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteAgentSessionResponse
+   */
+  async deleteAgentSessionWithOptions(SessionId: string, request: $_model.DeleteAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAgentSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteAgentSessionResponse({}));
+  }
+
+  /**
+   * Deletes a specified session and its associated events and file resources. This operation is irreversible.
+   * 
+   * @param request - DeleteAgentSessionRequest
+   * @returns DeleteAgentSessionResponse
+   */
+  async deleteAgentSession(SessionId: string, request: $_model.DeleteAgentSessionRequest): Promise<$_model.DeleteAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteAgentSessionWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
    * Deletes a protection policy.
    * 
    * @param request - DeleteProtectionPolicyRequest
@@ -327,7 +453,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the check results for data protection rules.
+   * Queries the check results of data protection rules.
    * 
    * @param request - DescribeCheckDetailsRequest
    * @param headers - map
@@ -372,7 +498,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the check results for data protection rules.
+   * Queries the check results of data protection rules.
    * 
    * @param request - DescribeCheckDetailsRequest
    * @returns DescribeCheckDetailsResponse
@@ -384,7 +510,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on data redundancy types for a cloud service.
+   * Queries statistics information on data redundancy types for cloud services.
    * 
    * @param tmpReq - DescribeProductDataRedundancyTypeStatRequest
    * @param headers - map
@@ -431,7 +557,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries statistics on data redundancy types for a cloud service.
+   * Queries statistics information on data redundancy types for cloud services.
    * 
    * @param request - DescribeProductDataRedundancyTypeStatRequest
    * @returns DescribeProductDataRedundancyTypeStatResponse
@@ -506,10 +632,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available regions.
+   * Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
    * 
    * @remarks
-   * BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+   * BDRC is a centralized service. This operation is used for features that are related to specific regions.
    * 
    * @param request - DescribeRegionsRequest
    * @param headers - map
@@ -536,10 +662,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available regions.
+   * Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
    * 
    * @remarks
-   * BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+   * BDRC is a centralized service. This operation is used for features that are related to specific regions.
    * 
    * @param request - DescribeRegionsRequest
    * @returns DescribeRegionsResponse
@@ -551,7 +677,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query resources
+   * Queries a list of resources.
    * 
    * @param tmpReq - DescribeResourcesRequest
    * @param headers - map
@@ -638,7 +764,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query resources
+   * Queries a list of resources.
    * 
    * @param request - DescribeResourcesRequest
    * @returns DescribeResourcesResponse
@@ -721,7 +847,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an asynchronous task.
+   * Queries the details of an asynchronous task.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -746,7 +872,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an asynchronous task.
+   * Queries the details of an asynchronous task.
    * @returns DescribeTaskResponse
    */
   async describeTask(TaskId: string): Promise<$_model.DescribeTaskResponse> {
@@ -756,7 +882,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves asynchronous tasks.
+   * Queries the list of asynchronous tasks.
    * 
    * @param request - DescribeTasksRequest
    * @param headers - map
@@ -801,7 +927,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves asynchronous tasks.
+   * Queries the list of asynchronous tasks.
    * 
    * @param request - DescribeTasksRequest
    * @returns DescribeTasksResponse
@@ -813,7 +939,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the most threatened resources.
+   * Queries the list of resources with the most risks.
    * 
    * @param tmpReq - DescribeTopRiskyResourcesRequest
    * @param headers - map
@@ -860,7 +986,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the most threatened resources.
+   * Queries the list of resources with the most risks.
    * 
    * @param request - DescribeTopRiskyResourcesRequest
    * @returns DescribeTopRiskyResourcesResponse
@@ -872,7 +998,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the data protection score for a cloud service.
+   * Disables the data protection scoring for a cloud service.
    * 
    * @param request - DisableCheckProductRequest
    * @param headers - map
@@ -905,7 +1031,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the data protection score for a cloud service.
+   * Disables the data protection scoring for a cloud service.
    * 
    * @param request - DisableCheckProductRequest
    * @returns DisableCheckProductResponse
@@ -917,7 +1043,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the data protection score for a resource.
+   * Disables the data protection scoring for a resource.
    * 
    * @param request - DisableCheckResourceRequest
    * @param headers - map
@@ -950,7 +1076,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the data protection score for a resource.
+   * Disables the data protection scoring for a resource.
    * 
    * @param request - DisableCheckResourceRequest
    * @returns DisableCheckResourceResponse
@@ -962,7 +1088,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables data protection scoring for an Alibaba Cloud service.
+   * Enables the data protection scoring for an Alibaba Cloud service.
    * 
    * @param request - EnableCheckProductRequest
    * @param headers - map
@@ -995,7 +1121,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables data protection scoring for an Alibaba Cloud service.
+   * Enables the data protection scoring for an Alibaba Cloud service.
    * 
    * @param request - EnableCheckProductRequest
    * @returns EnableCheckProductResponse
@@ -1007,7 +1133,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables data protection scoring for a single resource.
+   * Enables the data protection score for a single resource.
    * 
    * @param request - EnableCheckResourceRequest
    * @param headers - map
@@ -1040,7 +1166,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables data protection scoring for a single resource.
+   * Enables the data protection score for a single resource.
    * 
    * @param request - EnableCheckResourceRequest
    * @returns EnableCheckResourceResponse
@@ -1052,7 +1178,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 开启跨账号管理
+   * Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
    * 
    * @param request - EnableCrossAccountManagementRequest
    * @param headers - map
@@ -1079,7 +1205,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 开启跨账号管理
+   * Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
    * 
    * @param request - EnableCrossAccountManagementRequest
    * @returns EnableCrossAccountManagementResponse
@@ -1091,7 +1217,130 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status of the Backup and Disaster Recovery Center.
+   * Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+   * 
+   * @param request - GenerateAgentFileDownloadLinkRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GenerateAgentFileDownloadLinkResponse
+   */
+  async generateAgentFileDownloadLinkWithOptions(FileId: string, request: $_model.GenerateAgentFileDownloadLinkRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateAgentFileDownloadLinkResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.sessionId)) {
+      query["SessionId"] = request.sessionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GenerateAgentFileDownloadLink",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/files/${$dara.URL.percentEncode(FileId)}/generate-download-link`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GenerateAgentFileDownloadLinkResponse>(await this.callApi(params, req, runtime), new $_model.GenerateAgentFileDownloadLinkResponse({}));
+  }
+
+  /**
+   * Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+   * 
+   * @param request - GenerateAgentFileDownloadLinkRequest
+   * @returns GenerateAgentFileDownloadLinkResponse
+   */
+  async generateAgentFileDownloadLink(FileId: string, request: $_model.GenerateAgentFileDownloadLinkRequest): Promise<$_model.GenerateAgentFileDownloadLinkResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.generateAgentFileDownloadLinkWithOptions(FileId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+   * 
+   * @param request - GetAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAgentSessionResponse
+   */
+  async getAgentSessionWithOptions(SessionId: string, request: $_model.GetAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.GetAgentSessionResponse({}));
+  }
+
+  /**
+   * Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+   * 
+   * @param request - GetAgentSessionRequest
+   * @returns GetAgentSessionResponse
+   */
+  async getAgentSession(SessionId: string, request: $_model.GetAgentSessionRequest): Promise<$_model.GetAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAgentSessionWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+   * 
+   * @param request - GetBdrcAgentServiceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetBdrcAgentServiceResponse
+   */
+  async getBdrcAgentServiceWithOptions(request: $_model.GetBdrcAgentServiceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetBdrcAgentServiceResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetBdrcAgentService",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/service`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetBdrcAgentServiceResponse>(await this.callApi(params, req, runtime), new $_model.GetBdrcAgentServiceResponse({}));
+  }
+
+  /**
+   * Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+   * 
+   * @param request - GetBdrcAgentServiceRequest
+   * @returns GetBdrcAgentServiceResponse
+   */
+  async getBdrcAgentService(request: $_model.GetBdrcAgentServiceRequest): Promise<$_model.GetBdrcAgentServiceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getBdrcAgentServiceWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the status of the Data Disaster Recovery center.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1116,7 +1365,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status of the Backup and Disaster Recovery Center.
+   * Queries the status of the Data Disaster Recovery center.
    * @returns GetBdrcServiceResponse
    */
   async getBdrcService(): Promise<$_model.GetBdrcServiceResponse> {
@@ -1249,7 +1498,197 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建跨账号纳管关系
+   * Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+   * 
+   * @param request - InterruptAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InterruptAgentSessionResponse
+   */
+  async interruptAgentSessionWithOptions(SessionId: string, request: $_model.InterruptAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.InterruptAgentSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InterruptAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/interrupt`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InterruptAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.InterruptAgentSessionResponse({}));
+  }
+
+  /**
+   * Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+   * 
+   * @param request - InterruptAgentSessionRequest
+   * @returns InterruptAgentSessionResponse
+   */
+  async interruptAgentSession(SessionId: string, request: $_model.InterruptAgentSessionRequest): Promise<$_model.InterruptAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.interruptAgentSessionWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+   * 
+   * @param request - ListAgentEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAgentEventsResponse
+   */
+  async listAgentEventsWithOptions(SessionId: string, request: $_model.ListAgentEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentEventsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.order)) {
+      query["Order"] = request.order;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAgentEvents",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/events`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAgentEventsResponse>(await this.callApi(params, req, runtime), new $_model.ListAgentEventsResponse({}));
+  }
+
+  /**
+   * Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+   * 
+   * @param request - ListAgentEventsRequest
+   * @returns ListAgentEventsResponse
+   */
+  async listAgentEvents(SessionId: string, request: $_model.ListAgentEventsRequest): Promise<$_model.ListAgentEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAgentEventsWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+   * 
+   * @param request - ListAgentSessionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAgentSessionsResponse
+   */
+  async listAgentSessionsWithOptions(request: $_model.ListAgentSessionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentSessionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAgentSessions",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAgentSessionsResponse>(await this.callApi(params, req, runtime), new $_model.ListAgentSessionsResponse({}));
+  }
+
+  /**
+   * Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+   * 
+   * @param request - ListAgentSessionsRequest
+   * @returns ListAgentSessionsResponse
+   */
+  async listAgentSessions(request: $_model.ListAgentSessionsRequest): Promise<$_model.ListAgentSessionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAgentSessionsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+   * 
+   * @param request - ListAgentSkillsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAgentSkillsResponse
+   */
+  async listAgentSkillsWithOptions(request: $_model.ListAgentSkillsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAgentSkillsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAgentSkills",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/skills`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAgentSkillsResponse>(await this.callApi(params, req, runtime), new $_model.ListAgentSkillsResponse({}));
+  }
+
+  /**
+   * Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+   * 
+   * @param request - ListAgentSkillsRequest
+   * @returns ListAgentSkillsResponse
+   */
+  async listAgentSkills(request: $_model.ListAgentSkillsRequest): Promise<$_model.ListAgentSkillsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAgentSkillsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the list of cross-account management relationships.
    * 
    * @param request - ListCrossAccountsRequest
    * @param headers - map
@@ -1302,7 +1741,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建跨账号纳管关系
+   * Queries the list of cross-account management relationships.
    * 
    * @param request - ListCrossAccountsRequest
    * @returns ListCrossAccountsResponse
@@ -1436,7 +1875,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the application history of the protection policy.
+   * Retrieves the application history of a protection policy.
    * 
    * @param request - ListProtectionPolicyApplicationsRequest
    * @param headers - map
@@ -1489,7 +1928,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the application history of the protection policy.
+   * Retrieves the application history of a protection policy.
    * 
    * @param request - ListProtectionPolicyApplicationsRequest
    * @returns ListProtectionPolicyApplicationsResponse
@@ -1501,7 +1940,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of resource categories.
+   * Retrieves the list of resource categories.
    * 
    * @param request - ListResourceCategoriesRequest
    * @param headers - map
@@ -1542,7 +1981,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of resource categories.
+   * Retrieves the list of resource categories.
    * 
    * @param request - ListResourceCategoriesRequest
    * @returns ListResourceCategoriesResponse
@@ -1554,7 +1993,46 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the Backup and Disaster Recovery Center.
+   * Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+   * 
+   * @param request - OpenBdrcAgentServiceRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OpenBdrcAgentServiceResponse
+   */
+  async openBdrcAgentServiceWithOptions(request: $_model.OpenBdrcAgentServiceRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.OpenBdrcAgentServiceResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OpenBdrcAgentService",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/service/open`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OpenBdrcAgentServiceResponse>(await this.callApi(params, req, runtime), new $_model.OpenBdrcAgentServiceResponse({}));
+  }
+
+  /**
+   * Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+   * 
+   * @param request - OpenBdrcAgentServiceRequest
+   * @returns OpenBdrcAgentServiceResponse
+   */
+  async openBdrcAgentService(request: $_model.OpenBdrcAgentServiceRequest): Promise<$_model.OpenBdrcAgentServiceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.openBdrcAgentServiceWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Enables the data disaster recovery center.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1579,7 +2057,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables the Backup and Disaster Recovery Center.
+   * Enables the data disaster recovery center.
    * @returns OpenBdrcServiceResponse
    */
   async openBdrcService(): Promise<$_model.OpenBdrcServiceResponse> {
@@ -1589,7 +2067,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 预检查资源数量
+   * Prechecks the resource count.
    * 
    * @param tmpReq - PrecheckResourceCountRequest
    * @param headers - map
@@ -1632,7 +2110,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 预检查资源数量
+   * Prechecks the resource count.
    * 
    * @param request - PrecheckResourceCountRequest
    * @returns PrecheckResourceCountResponse
@@ -1644,7 +2122,246 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 更新跨账号纳管关系
+   * Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+   * 
+   * @param request - SendAgentMessageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SendAgentMessageResponse
+   */
+  async sendAgentMessageWithOptions(SessionId: string, request: $_model.SendAgentMessageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SendAgentMessageResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.message)) {
+      body["Message"] = request.message;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SendAgentMessage",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/send-message`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SendAgentMessageResponse>(await this.callApi(params, req, runtime), new $_model.SendAgentMessageResponse({}));
+  }
+
+  /**
+   * Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+   * 
+   * @param request - SendAgentMessageRequest
+   * @returns SendAgentMessageResponse
+   */
+  async sendAgentMessage(SessionId: string, request: $_model.SendAgentMessageRequest): Promise<$_model.SendAgentMessageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.sendAgentMessageWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+   * 
+   * @param request - StreamAgentEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StreamAgentEventsResponse
+   */
+  async *streamAgentEventsWithSSE(SessionId: string, request: $_model.StreamAgentEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): AsyncGenerator<$_model.StreamAgentEventsResponse, any, unknown> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.lastEventId)) {
+      query["LastEventId"] = request.lastEventId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StreamAgentEvents",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/events/stream`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    let sseResp = await this.callSSEApi(params, req, runtime);
+
+    for await (let resp of sseResp) {
+      if (!$dara.isNull(resp.event) && !$dara.isNull(resp.event.data)) {
+        let data = JSON.parse(resp.event.data);
+        yield $dara.cast<$_model.StreamAgentEventsResponse>({
+          statusCode: resp.statusCode,
+          headers: resp.headers,
+          id: resp.event.id,
+          event: resp.event.event,
+          body: data,
+        }, new $_model.StreamAgentEventsResponse({}));
+      }
+
+    }
+  }
+
+  /**
+   * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+   * 
+   * @param request - StreamAgentEventsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns StreamAgentEventsResponse
+   */
+  async streamAgentEventsWithOptions(SessionId: string, request: $_model.StreamAgentEventsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.StreamAgentEventsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.lastEventId)) {
+      query["LastEventId"] = request.lastEventId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "StreamAgentEvents",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/events/stream`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.StreamAgentEventsResponse>(await this.callApi(params, req, runtime), new $_model.StreamAgentEventsResponse({}));
+  }
+
+  /**
+   * Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+   * 
+   * @param request - StreamAgentEventsRequest
+   * @returns StreamAgentEventsResponse
+   */
+  async streamAgentEvents(SessionId: string, request: $_model.StreamAgentEventsRequest): Promise<$_model.StreamAgentEventsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.streamAgentEventsWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+   * 
+   * @param request - SubmitAgentToolResultRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitAgentToolResultResponse
+   */
+  async submitAgentToolResultWithOptions(SessionId: string, request: $_model.SubmitAgentToolResultRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitAgentToolResultResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.content)) {
+      body["Content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.customToolUseId)) {
+      body["CustomToolUseId"] = request.customToolUseId;
+    }
+
+    if (!$dara.isNull(request.isError)) {
+      body["IsError"] = request.isError;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitAgentToolResult",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}/submit-tool-result`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitAgentToolResultResponse>(await this.callApi(params, req, runtime), new $_model.SubmitAgentToolResultResponse({}));
+  }
+
+  /**
+   * Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+   * 
+   * @param request - SubmitAgentToolResultRequest
+   * @returns SubmitAgentToolResultResponse
+   */
+  async submitAgentToolResult(SessionId: string, request: $_model.SubmitAgentToolResultRequest): Promise<$_model.SubmitAgentToolResultResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.submitAgentToolResultWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+   * 
+   * @param request - UpdateAgentSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAgentSessionResponse
+   */
+  async updateAgentSessionWithOptions(SessionId: string, request: $_model.UpdateAgentSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAgentSessionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.title)) {
+      body["Title"] = request.title;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAgentSession",
+      version: "2023-08-08",
+      protocol: "HTTPS",
+      pathname: `/api/v1/agent/sessions/${$dara.URL.percentEncode(SessionId)}`,
+      method: "PATCH",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAgentSessionResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAgentSessionResponse({}));
+  }
+
+  /**
+   * Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+   * 
+   * @param request - UpdateAgentSessionRequest
+   * @returns UpdateAgentSessionResponse
+   */
+  async updateAgentSession(SessionId: string, request: $_model.UpdateAgentSessionRequest): Promise<$_model.UpdateAgentSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAgentSessionWithOptions(SessionId, request, headers, runtime);
+  }
+
+  /**
+   * Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
    * 
    * @param tmpReq - UpdateCrossAccountsRequest
    * @param headers - map
@@ -1691,7 +2408,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 更新跨账号纳管关系
+   * Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
    * 
    * @param request - UpdateCrossAccountsRequest
    * @returns UpdateCrossAccountsResponse
@@ -1770,7 +2487,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a resource category.
+   * Updates a resource categorization.
    * 
    * @param request - UpdateResourceCategoryRequest
    * @param headers - map
@@ -1811,7 +2528,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a resource category.
+   * Updates a resource categorization.
    * 
    * @param request - UpdateResourceCategoryRequest
    * @returns UpdateResourceCategoryResponse
@@ -1823,7 +2540,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+   * Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
    * 
    * @param request - UpdateResourcesRequest
    * @param headers - map
@@ -1856,7 +2573,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+   * Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
    * 
    * @param request - UpdateResourcesRequest
    * @returns UpdateResourcesResponse

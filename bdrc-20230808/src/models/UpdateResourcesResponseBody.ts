@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateResourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The unique identity of the asynchronous task.
+   * The unique identifier of the asynchronous task.
    * 
    * @example
    * t-bp1ewftyzmeg3bl4dtd2
@@ -35,12 +35,12 @@ export class UpdateResourcesResponseBodyData extends $dara.Model {
 export class UpdateResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: UpdateResourcesResponseBodyData;
   /**
    * @remarks
-   * The unique identity of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5

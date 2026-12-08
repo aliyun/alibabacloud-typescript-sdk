@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableCheckResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request identity
+   * The unique identifier of the request.
    * 
    * @example
    * 86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9

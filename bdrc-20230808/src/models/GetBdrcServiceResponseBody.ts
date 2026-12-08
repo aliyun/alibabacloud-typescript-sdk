@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetBdrcServiceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the service was enabled (UNIX timestamp).
+   * The time when the service was activated. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1726169608
@@ -13,7 +13,7 @@ export class GetBdrcServiceResponseBodyData extends $dara.Model {
   openTime?: number;
   /**
    * @remarks
-   * The time when the data protection score was updated (UNIX timestamp).
+   * The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1726169608
@@ -21,7 +21,7 @@ export class GetBdrcServiceResponseBodyData extends $dara.Model {
   protectionScoreUpdatedTime?: number;
   /**
    * @remarks
-   * The initialization status of the service.
+   * The service initialization status.
    * 
    * @example
    * SUCCESS
@@ -29,7 +29,7 @@ export class GetBdrcServiceResponseBodyData extends $dara.Model {
   serviceInitializeStatus?: string;
   /**
    * @remarks
-   * The enabling status of the service.
+   * The service enabling status.
    * 
    * @example
    * OPENED
@@ -65,12 +65,12 @@ export class GetBdrcServiceResponseBodyData extends $dara.Model {
 export class GetBdrcServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data that is returned if the call is successful.
+   * The data returned when the call is successful.
    */
   data?: GetBdrcServiceResponseBodyData;
   /**
    * @remarks
-   * The unique identity of the request.
+   * The unique ID of the request.
    * 
    * @example
    * 5748C531-80B1-5C31-8421-63A1830B9E48

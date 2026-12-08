@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteResourceCategoryRequest extends $dara.Model {
   /**
    * @remarks
-   * Resource category ID
+   * The ID of the resource category.
    * 
    * This parameter is required.
    * 

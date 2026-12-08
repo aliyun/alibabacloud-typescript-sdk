@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The completion time, formatted as a Unix timestamp in seconds.
+   * The task completion time. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1724983927
@@ -13,7 +13,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   completeTime?: number;
   /**
    * @remarks
-   * The error message returned if the task fails.
+   * The error message if the task fails.
    * 
    * @example
    * too many requests.
@@ -21,7 +21,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The execution ID. This parameter is deprecated and always returns an empty string.
+   * The execution ID. This parameter is not currently used and returns an empty value.
    * 
    * @example
    * empty
@@ -29,7 +29,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   executionId?: string;
   /**
    * @remarks
-   * The expiration time, formatted as a Unix timestamp in seconds.
+   * The expiration time. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1719026680
@@ -37,7 +37,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The task\\"s progress, measured on a scale of 0 to 10,000.
+   * The progress (0 - 10000).
    * 
    * @example
    * 100
@@ -45,7 +45,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 784076D6-BD6D-5564-9CEA-834EB11F0C62
@@ -53,7 +53,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time, formatted as a Unix timestamp in seconds.
+   * The start time. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1724983927
@@ -69,7 +69,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   taskDescription?: string;
   /**
    * @remarks
-   * The details of the task execution.
+   * The detailed information about the task execution.
    * 
    * @example
    * {"resourceTypes":["ACS::ECS::Instance","ACS::OSS::Bucket","ACS::OTS::Instance","ACS::NAS::FileSystem"]}
@@ -77,7 +77,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   taskDetail?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * t-xxxxxxxx
@@ -88,12 +88,12 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
    * The task name.
    * 
    * @example
-   * test5566
+   * mock-task-name
    */
   taskName?: string;
   /**
    * @remarks
-   * The task priority. Valid values: `HIGH` (typically for user-initiated tasks) and `LOW` (typically for background tasks).
+   * The task priority.
    * 
    * @example
    * HIGH
@@ -101,7 +101,7 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   taskPriority?: string;
   /**
    * @remarks
-   * The result of the task.
+   * The task execution result.
    * 
    * @example
    * {"resourceCounts":[{"resourceType":"ACS::OSS::Bucket","count":2},{"resourceType":"ACS::NAS::FileSystem","count":3}]}
@@ -109,15 +109,15 @@ export class DescribeTaskResponseBodyData extends $dara.Model {
   taskResult?: string;
   /**
    * @remarks
-   * The status of the task. Valid values: `CREATED` (Created), `RUNNING` (Running), `COMPLETE` (Completed), `FAILED` (Failed), `EXPIRED` (Expired), and `CANCELED` (Canceled).
+   * The task status.
    * 
    * @example
-   * RUNNING
+   * COMPLETE
    */
   taskStatus?: string;
   /**
    * @remarks
-   * The task type. Valid values: `UPDATE_RESOURCES` (updates resources and their statuses) and `CHECK_RULES`.
+   * The task type.
    * 
    * @example
    * UPDATE_RESOURCES
@@ -180,7 +180,7 @@ export class DescribeTaskResponseBody extends $dara.Model {
   data?: DescribeTaskResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 14DFF801-A4E3-5136-AAB8-7D246012CD7A

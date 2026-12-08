@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetProtectionPolicyResponseBodyDataSubProtectionPolicies extends $dara.Model {
   /**
    * @remarks
-   * The sub-protection policy configuration.
+   * The configuration of the sub-protection policy.
    * 
    * @example
-   * {\\"autoSnapshotPolicyId\\":\\"sp-123***7890\\"}
+   * {\"autoSnapshotPolicyId\":\"sp-123***7890\"}
    */
   config?: string;
   /**
    * @remarks
-   * The sub-protection policy type.
+   * The type of the sub-protection policy.
    * 
    * @example
    * ECS_AUTO_SNAPSHOT_POLICY
@@ -50,7 +50,7 @@ export class GetProtectionPolicyResponseBodyData extends $dara.Model {
   boundResourceCategoryIds?: string[];
   /**
    * @remarks
-   * The time when the policy was last applied.
+   * The most recent application time. This value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1742167218
@@ -58,7 +58,7 @@ export class GetProtectionPolicyResponseBodyData extends $dara.Model {
   latestApplyTime?: number;
   /**
    * @remarks
-   * The ID of the latest application task.
+   * The ID of the most recent application task.
    * 
    * @example
    * t-123***7890
@@ -74,7 +74,7 @@ export class GetProtectionPolicyResponseBodyData extends $dara.Model {
   protectionPolicyId?: string;
   /**
    * @remarks
-   * The protection policy name.
+   * The name of the protection policy.
    * 
    * @example
    * MyProtectionPolicy
@@ -135,12 +135,12 @@ export class GetProtectionPolicyResponseBodyData extends $dara.Model {
 export class GetProtectionPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetProtectionPolicyResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * AE43C4CB-8074-5EBD-9806-8CA6D12800B1

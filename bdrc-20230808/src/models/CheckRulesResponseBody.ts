@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckRulesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the asynchronous task.
+   * The unique identifier of the asynchronous task.
    * 
    * @example
    * t-0000e4w0u1v592zdf6s7
@@ -37,12 +37,12 @@ export class CheckRulesResponseBodyData extends $dara.Model {
 export class CheckRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: CheckRulesResponseBodyData;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 700683DE-0154-56D4-8D76-3B7A2C2C7DF9

@@ -53,7 +53,7 @@ export class ListMessagesResponseBodyDataContent extends $dara.Model {
   messageSourceType?: string;
   /**
    * @remarks
-   * The message time.
+   * The message time. UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1740019609

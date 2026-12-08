@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The error details, returned when the application fails.
+   * The error message.
    * 
    * @example
    * {"errorCode":"HbrPolicyNotFound","errorMessage":"po-123***7890"}
@@ -13,7 +13,7 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   applyDetail?: string;
   /**
    * @remarks
-   * The policy application status.
+   * The status of the policy application.
    * 
    * @example
    * FAILED
@@ -21,15 +21,15 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   applyStatus?: string;
   /**
    * @remarks
-   * The time the policy was applied.
+   * The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
-   * 2024-11-19T02:19:06Z
+   * 1731982746
    */
   applyTime?: number;
   /**
    * @remarks
-   * The product type.
+   * The type of the product.
    * 
    * @example
    * ecs
@@ -37,7 +37,7 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   productType?: string;
   /**
    * @remarks
-   * The protection policy ID.
+   * The ID of the protection policy.
    * 
    * @example
    * p-123***7890
@@ -45,7 +45,7 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   protectionPolicyId?: string;
   /**
    * @remarks
-   * The resource ARN.
+   * The Alibaba Cloud Resource Name (ARN) of the resource.
    * 
    * @example
    * acs:ecs:123***890:cn-shanghai:instance/i-001***90
@@ -53,20 +53,23 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   resourceArn?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * i-xxxxxxxx
    */
   resourceId?: string;
   /**
+   * @remarks
+   * The owner of the resource.
+   * 
    * @example
    * 123***7890
    */
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The resource type.
+   * The type of the resource.
    * 
    * @example
    * ACS::ECS::Instance
@@ -74,7 +77,7 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   resourceType?: string;
   /**
    * @remarks
-   * The sub-protection policy type.
+   * The type of the sub-protection policy.
    * 
    * @example
    * ECS_AUTO_SNAPSHOT_POLICY
@@ -82,7 +85,7 @@ export class ListProtectionPolicyApplicationsResponseBodyDataContent extends $da
   subProtectionPolicyType?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * t-0000e4w0u1v592zdf6s7
@@ -137,7 +140,7 @@ export class ListProtectionPolicyApplicationsResponseBodyData extends $dara.Mode
   content?: ListProtectionPolicyApplicationsResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of results to return.
+   * The maximum number of results requested.
    * 
    * @example
    * 10
@@ -145,7 +148,7 @@ export class ListProtectionPolicyApplicationsResponseBodyData extends $dara.Mode
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.
+   * The pagination token.
    * 
    * @example
    * fb836242f4225fa0f0e0257362dfc6dd
@@ -153,7 +156,7 @@ export class ListProtectionPolicyApplicationsResponseBodyData extends $dara.Mode
   nextToken?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of results.
    * 
    * @example
    * 5
@@ -197,7 +200,7 @@ export class ListProtectionPolicyApplicationsResponseBody extends $dara.Model {
   data?: ListProtectionPolicyApplicationsResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 34081B20-C4C0-514F-93F6-8EEC3D1A587E

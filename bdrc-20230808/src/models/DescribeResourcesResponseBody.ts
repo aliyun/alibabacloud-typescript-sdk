@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The amount of data in the Archive storage class.
+   * The data volume of the Archive storage type.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   checkFailedCount?: number;
   /**
    * @remarks
-   * The amount of data in the Cold Archive storage class.
+   * The data volume of the Cold Archive storage type.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   coldArchiveDataSize?: number;
   /**
    * @remarks
-   * The UNIX timestamp that indicates when the resource was created.
+   * The creation time of the resource. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1697798340
@@ -45,15 +45,15 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   dataRedundancyType?: string;
   /**
    * @remarks
-   * Indicates whether data protection scoring is enabled for the resource.
+   * Indicates whether data protection score assessment is enabled.
    * 
    * @example
-   * 0
+   * true
    */
   enableCheck?: boolean;
   /**
    * @remarks
-   * The amount of data in the Infrequent Access (IA) storage class.
+   * The data volume of the Infrequent Access storage type.
    * 
    * @example
    * 0
@@ -61,7 +61,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   iaDataSize?: number;
   /**
    * @remarks
-   * The type of the cloud service.
+   * The cloud product type.
    * 
    * @example
    * ecs
@@ -69,7 +69,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The data protection score of the resource.
+   * The resource protection score.
    * 
    * @example
    * 0
@@ -77,7 +77,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   protectionScore?: number;
   /**
    * @remarks
-   * The UNIX timestamp that indicates when the score was last updated.
+   * The time when the protection score was last updated. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 0
@@ -85,7 +85,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   protectionScoreUpdatedTime?: number;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -93,7 +93,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The unique resource ARN.
+   * The resource ARN (globally unique).
    * 
    * @example
    * acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx
@@ -101,7 +101,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   resourceArn?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The unique identifier of the resource.
    * 
    * @example
    * i-xxxxxxxx
@@ -109,7 +109,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The name of the resource.
+   * The resource name.
    * 
    * @example
    * test server
@@ -133,7 +133,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The number of check items with potential risks.
+   * The number of check items with risks.
    * 
    * @example
    * 0
@@ -141,7 +141,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   riskCount?: number;
   /**
    * @remarks
-   * The amount of data in the Standard storage class.
+   * The data volume of the Standard storage type.
    * 
    * @example
    * 0
@@ -157,7 +157,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The storage class of the resource.
+   * The data storage class.
    * 
    * @example
    * STANDARD
@@ -165,7 +165,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   storageClass?: string;
   /**
    * @remarks
-   * The total amount of data.
+   * The total data volume.
    * 
    * @example
    * 0
@@ -173,7 +173,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   totalDataSize?: number;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-xxxxxxxx
@@ -181,7 +181,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the VPC.
    * 
    * @example
    * vpc-xxxxxxxx
@@ -189,7 +189,7 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The zone ID.
+   * The zone.
    * 
    * @example
    * cn-hangzhou-i
@@ -265,12 +265,12 @@ export class DescribeResourcesResponseBodyDataContent extends $dara.Model {
 export class DescribeResourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of returned resources.
+   * The collection of records returned in this request.
    */
   content?: DescribeResourcesResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of resources to return on each page.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 100
@@ -278,7 +278,7 @@ export class DescribeResourcesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token to retrieve the next page of results. If this parameter is empty, all results have been returned.
+   * The position from which the current call starts reading. An empty value indicates that all data has been read.
    * 
    * @example
    * fb836242f4225fa0f0e0257362dfc6dd
@@ -286,7 +286,7 @@ export class DescribeResourcesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of resources that match the query criteria. This parameter is optional and is not returned by default.
+   * The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
    * 
    * @example
    * 149
@@ -325,12 +325,12 @@ export class DescribeResourcesResponseBodyData extends $dara.Model {
 export class DescribeResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: DescribeResourcesResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 700683DE-0154-56D4-8D76-3B7A2C2C7DF9

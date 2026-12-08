@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class EnableCrossAccountManagementResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 14DFF801-A4E3-5136-AAB8-7D246012CD7A
    */

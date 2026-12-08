@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The application status.
+   * The application status. Valid values:
    * 
    * @example
    * FAILED
@@ -13,7 +13,7 @@ export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   applyStatus?: string;
   /**
    * @remarks
-   * The maximum number of results to return in a single page.
+   * The maximum number of records to return in this request.
    * 
    * @example
    * 100
@@ -21,7 +21,7 @@ export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. The response returns a `NextToken` value only when more results are available. To retrieve the next page, include the `NextToken` from the previous response in your request. If the response does not include a `NextToken` value, all results have been retrieved.
+   * The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.
    * 
    * @example
    * cae**********699
@@ -29,7 +29,7 @@ export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The resource type.
+   * The resource type. Valid values:
    * 
    * @example
    * ACS::ECS::Instance
@@ -37,7 +37,7 @@ export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The sub-protection policy type.
+   * The type of the sub-protection policy.
    * 
    * @example
    * ECS_AUTO_SNAPSHOT_POLICY
@@ -45,7 +45,7 @@ export class ListProtectionPolicyApplicationsRequest extends $dara.Model {
   subProtectionPolicyType?: string;
   /**
    * @remarks
-   * The task ID. You can call the DescribeTasks operation to query task IDs.
+   * The task ID. You can call DescribeTasks to query the task ID.
    * 
    * This parameter is required.
    * 

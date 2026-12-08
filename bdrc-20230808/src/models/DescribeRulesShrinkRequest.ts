@@ -13,7 +13,7 @@ export class DescribeRulesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Specifies whether a next query token exists. Valid values: If NextToken is empty, no more results exist. If NextToken is returned, the value indicates the token for the next query.
+   * The pagination token. Valid values: If NextToken is empty, no next query exists. If NextToken is returned, the value indicates the token for the next query.
    * 
    * @example
    * cae**********699
@@ -21,16 +21,20 @@ export class DescribeRulesShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The resource category ID.
+   * The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).
    * 
    * @example
    * rc-000***123
    */
   resourceCategoryId?: string;
+  /**
+   * @remarks
+   * The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.
+   */
   resourceOwnerIdsShrink?: string;
   /**
    * @remarks
-   * The region ID of the resource.
+   * The region ID of the resource. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. You can specify multiple region IDs separated by commas (,).
    * 
    * @example
    * cn-hangzhou

@@ -133,7 +133,7 @@ export class DescribeProductsResponseBodyDataContent extends $dara.Model {
   protectionScore?: number;
   /**
    * @remarks
-   * The distribution of resources across different score ranges.
+   * The distribution of resource counts by score range.
    */
   protectionScoreDistribution?: DescribeProductsResponseBodyDataContentProtectionScoreDistribution[];
   /**
@@ -238,7 +238,7 @@ export class DescribeProductsResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The position from which the current call starts reading. An empty value indicates that all data has been read.
+   * The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.
    * 
    * @example
    * b4fd3cffcacafd65e3818a0b9b2ff9a2
@@ -246,7 +246,7 @@ export class DescribeProductsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
+   * The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
    * 
    * @example
    * 50

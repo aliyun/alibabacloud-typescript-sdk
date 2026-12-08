@@ -40,7 +40,7 @@ export class CreateResourceCategoryResponseBody extends $dara.Model {
   data?: CreateResourceCategoryResponseBodyData;
   /**
    * @remarks
-   * The unique identifier of the request.
+   * The unique ID of the request.
    * 
    * @example
    * AF95C627-D725-5656-B128-B9BCCAF89025

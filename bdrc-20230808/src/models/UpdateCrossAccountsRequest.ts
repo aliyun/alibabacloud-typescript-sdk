@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCrossAccountsRequestCreateTargets extends $dara.Model {
   /**
    * @remarks
+   * The ID of the cross-account management target.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class UpdateCrossAccountsRequestCreateTargets extends $dara.Model {
   targetId?: string;
   /**
    * @remarks
+   * The type of the cross-account management target.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -45,6 +49,8 @@ export class UpdateCrossAccountsRequestCreateTargets extends $dara.Model {
 export class UpdateCrossAccountsRequestDeleteTargets extends $dara.Model {
   /**
    * @remarks
+   * The ID of the cross-account management target.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -53,6 +59,8 @@ export class UpdateCrossAccountsRequestDeleteTargets extends $dara.Model {
   targetId?: string;
   /**
    * @remarks
+   * The type of the cross-account management target.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -83,7 +91,15 @@ export class UpdateCrossAccountsRequestDeleteTargets extends $dara.Model {
 }
 
 export class UpdateCrossAccountsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The cross-account management relationships to add.
+   */
   createTargets?: UpdateCrossAccountsRequestCreateTargets[];
+  /**
+   * @remarks
+   * The cross-account management relationships to remove.
+   */
   deleteTargets?: UpdateCrossAccountsRequestDeleteTargets[];
   static names(): { [key: string]: string } {
     return {

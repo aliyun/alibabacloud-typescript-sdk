@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRulesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The number of resources for which the check failed.
+   * The number of resources that failed the check.
    * 
    * @example
    * 0
@@ -13,12 +13,7 @@ export class DescribeRulesResponseBodyDataContent extends $dara.Model {
   checkFailedResourceCount?: number;
   /**
    * @remarks
-   * The check status. Valid values:
-   * - NOT_CHECKED: not checked.
-   * - PASSED: check passed.
-   * - FAILED: check failed.
-   * - CHECKING: checking in progress.
-   * - CHECK_FAILED: check execution failed.
+   * The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.
    * 
    * @example
    * PASSED
@@ -26,7 +21,7 @@ export class DescribeRulesResponseBodyDataContent extends $dara.Model {
   checkStatus?: string;
   /**
    * @remarks
-   * The check time.
+   * The check time. This value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1704157635
@@ -50,7 +45,7 @@ export class DescribeRulesResponseBodyDataContent extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The number of resources with risks.
+   * The number of risky resources.
    * 
    * @example
    * 0
@@ -133,7 +128,7 @@ export class DescribeRulesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The position from which the current call starts reading. An empty value indicates that all data has been read.
+   * The position from which the current call starts to read. An empty value indicates that all data has been read.
    * 
    * @example
    * 0975951c75d7b41464c8d08ae17043ca

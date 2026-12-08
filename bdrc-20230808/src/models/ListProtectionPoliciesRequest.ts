@@ -13,7 +13,7 @@ export class ListProtectionPoliciesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The paging token.
+   * The pagination token.
    * 
    * @example
    * cae**********699
@@ -21,7 +21,7 @@ export class ListProtectionPoliciesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The protection policy ID.
+   * The ID of the protection policy.
    * 
    * @example
    * p-123***7890

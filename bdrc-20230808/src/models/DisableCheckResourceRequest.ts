@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableCheckResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * Unique resource identity
+   * The unique identifier of the resource.
    * 
    * This parameter is required.
    * 

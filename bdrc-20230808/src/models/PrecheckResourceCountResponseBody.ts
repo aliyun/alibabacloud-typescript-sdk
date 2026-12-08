@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class PrecheckResourceCountResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the asynchronous task.
+   * 
    * @example
    * t-bp1ewftyzmeg3bl4dtd2
    */
@@ -30,8 +33,15 @@ export class PrecheckResourceCountResponseBodyData extends $dara.Model {
 }
 
 export class PrecheckResourceCountResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The response data.
+   */
   data?: PrecheckResourceCountResponseBodyData;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9
    */

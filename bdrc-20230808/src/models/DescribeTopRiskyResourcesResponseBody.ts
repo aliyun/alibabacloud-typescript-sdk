@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The size of data in the Archive storage class, in bytes.
+   * The data volume of the archive storage type.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   archiveDataSize?: number;
   /**
    * @remarks
-   * The number of checks that failed.
+   * The number of failed check items.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   checkFailedCount?: number;
   /**
    * @remarks
-   * The size of data in the Cold Archive storage class, in bytes.
+   * The data volume of the cold archive storage type.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   coldArchiveDataSize?: number;
   /**
    * @remarks
-   * The timestamp indicating when the resource was created.
+   * The creation time of the resource. This value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1697798340
@@ -37,7 +37,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   createTime?: number;
   /**
    * @remarks
-   * The data redundancy type. For example, \\"LRS\\" (locally redundant storage).
+   * The data redundancy type.
    * 
    * @example
    * LRS
@@ -53,7 +53,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   enableCheck?: boolean;
   /**
    * @remarks
-   * The size of data in the Infrequent Access (IA) storage class, in bytes.
+   * The data volume of the infrequent access storage type.
    * 
    * @example
    * 0
@@ -61,7 +61,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   iaDataSize?: number;
   /**
    * @remarks
-   * The product type.
+   * The cloud product type.
    * 
    * @example
    * ecs
@@ -69,7 +69,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   productType?: string;
   /**
    * @remarks
-   * The data protection score of the resource.
+   * The resource protection score.
    * 
    * @example
    * 90
@@ -77,7 +77,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   protectionScore?: number;
   /**
    * @remarks
-   * The timestamp when the protection score was last updated.
+   * The time when the protection score was last updated. This value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1726036498
@@ -85,7 +85,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   protectionScoreUpdatedTime?: number;
   /**
    * @remarks
-   * The ID of the region.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -93,7 +93,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the resource.
+   * The resource ARN (globally unique).
    * 
    * @example
    * acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx
@@ -101,7 +101,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   resourceArn?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The unique identifier of the resource.
    * 
    * @example
    * i-xxxxxxxx
@@ -117,7 +117,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   resourceName?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that owns the resource.
+   * The resource owner ID.
    * 
    * @example
    * 123***7890
@@ -133,7 +133,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   resourceType?: string;
   /**
    * @remarks
-   * The number of identified risks.
+   * The number of check items with risks.
    * 
    * @example
    * 0
@@ -141,7 +141,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   riskCount?: number;
   /**
    * @remarks
-   * The size of data in the Standard storage class, in bytes.
+   * The data volume of the standard storage type.
    * 
    * @example
    * 0
@@ -149,7 +149,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   standardDataSize?: number;
   /**
    * @remarks
-   * The status of the resource.
+   * The resource status.
    * 
    * @example
    * Running
@@ -157,7 +157,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   status?: string;
   /**
    * @remarks
-   * The storage class of the data. For example, \\"Standard\\".
+   * The data storage class.
    * 
    * @example
    * STANDARD
@@ -165,7 +165,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   storageClass?: string;
   /**
    * @remarks
-   * The total data size, in bytes.
+   * The data volume.
    * 
    * @example
    * 0
@@ -189,7 +189,7 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the zone.
+   * The zone.
    * 
    * @example
    * cn-hangzhou-j
@@ -265,12 +265,12 @@ export class DescribeTopRiskyResourcesResponseBodyDataContent extends $dara.Mode
 export class DescribeTopRiskyResourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * A list of resource objects.
+   * The collection of records returned in this request.
    */
   content?: DescribeTopRiskyResourcesResponseBodyDataContent[];
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The maximum number of records returned in this request.
    * 
    * @example
    * 10
@@ -278,7 +278,7 @@ export class DescribeTopRiskyResourcesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that all results have been returned.
+   * The position from which the current call starts reading. An empty value indicates that all data has been read.
    * 
    * @example
    * e557bc9a65fe22cb5e2a3b240f06b0de
@@ -286,7 +286,7 @@ export class DescribeTopRiskyResourcesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of matching entries. This parameter is optional and might not be returned in the response.
+   * The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
    * 
    * @example
    * 10
@@ -325,12 +325,12 @@ export class DescribeTopRiskyResourcesResponseBodyData extends $dara.Model {
 export class DescribeTopRiskyResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned in the response.
+   * The returned data.
    */
   data?: DescribeTopRiskyResourcesResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique identifier of the request.
    * 
    * @example
    * 34081B20-C4C0-514F-93F6-8EEC3D1A587E

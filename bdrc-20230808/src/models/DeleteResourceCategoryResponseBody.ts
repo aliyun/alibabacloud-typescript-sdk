@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteResourceCategoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the request.
+   * The ID of the request.
    * 
    * @example
    * 8724BC18-904D-5A0D-BFF4-F0554F0037E7

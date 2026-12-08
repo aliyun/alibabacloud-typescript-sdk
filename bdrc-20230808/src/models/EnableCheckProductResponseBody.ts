@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableCheckProductResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * 8724BC18-904D-5A0D-BFF4-F0554F0037E7
