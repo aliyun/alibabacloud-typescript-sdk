@@ -931,6 +931,73 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a gym.
+   * 
+   * @param request - CreateGymRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateGymResponse
+   */
+  async createGymWithOptions(agentSpace: string, request: $_model.CreateGymRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateGymResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["clientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.config)) {
+      body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.gymId)) {
+      body["gymId"] = request.gymId;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      body["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateGym",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateGymResponse>(await this.callApi(params, req, runtime), new $_model.CreateGymResponse({}));
+  }
+
+  /**
+   * Creates a gym.
+   * 
+   * @param request - CreateGymRequest
+   * @returns CreateGymResponse
+   */
+  async createGym(agentSpace: string, request: $_model.CreateGymRequest): Promise<$_model.CreateGymResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createGymWithOptions(agentSpace, request, headers, runtime);
+  }
+
+  /**
    * Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
    * 
    * @param request - CreateMultiModalTaskRequest
@@ -1704,6 +1771,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a gym.
+   * 
+   * @param request - DeleteGymRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteGymResponse
+   */
+  async deleteGymWithOptions(agentSpace: string, gymId: string, request: $_model.DeleteGymRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteGymResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.force)) {
+      query["force"] = request.force;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteGym",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms/${$dara.URL.percentEncode(gymId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteGymResponse>(await this.callApi(params, req, runtime), new $_model.DeleteGymResponse({}));
+  }
+
+  /**
+   * Deletes a gym.
+   * 
+   * @param request - DeleteGymRequest
+   * @returns DeleteGymResponse
+   */
+  async deleteGym(agentSpace: string, gymId: string, request: $_model.DeleteGymRequest): Promise<$_model.DeleteGymResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteGymWithOptions(agentSpace, gymId, request, headers, runtime);
+  }
+
+  /**
    * Deletes an optimization task in a specified AgentSpace.
    * 
    * @param request - DeleteOptimizeTaskRequest
@@ -2415,6 +2527,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the details of a gym.
+   * 
+   * @param request - GetGymRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetGymResponse
+   */
+  async getGymWithOptions(agentSpace: string, gymId: string, request: $_model.GetGymRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetGymResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.includeAssets)) {
+      query["includeAssets"] = request.includeAssets;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetGym",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms/${$dara.URL.percentEncode(gymId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetGymResponse>(await this.callApi(params, req, runtime), new $_model.GetGymResponse({}));
+  }
+
+  /**
+   * Queries the details of a gym.
+   * 
+   * @param request - GetGymRequest
+   * @returns GetGymResponse
+   */
+  async getGym(agentSpace: string, gymId: string, request: $_model.GetGymRequest): Promise<$_model.GetGymResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getGymWithOptions(agentSpace, gymId, request, headers, runtime);
+  }
+
+  /**
    * Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
    * 
    * @param request - GetOptimizeRunRequest
@@ -2631,6 +2788,65 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getPipelineStatsWithOptions(agentSpace, pipelineName, request, headers, runtime);
+  }
+
+  /**
+   * Triggers a gym action.
+   * 
+   * @param request - InvokeGymActionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns InvokeGymActionResponse
+   */
+  async invokeGymActionWithOptions(agentSpace: string, gymId: string, request: $_model.InvokeGymActionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.InvokeGymActionResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["clientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.action)) {
+      body["action"] = request.action;
+    }
+
+    if (!$dara.isNull(request.params)) {
+      body["params"] = request.params;
+    }
+
+    if (!$dara.isNull(request.triggerId)) {
+      body["triggerId"] = request.triggerId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "InvokeGymAction",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms/${$dara.URL.percentEncode(gymId)}/actions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.InvokeGymActionResponse>(await this.callApi(params, req, runtime), new $_model.InvokeGymActionResponse({}));
+  }
+
+  /**
+   * Triggers a gym action.
+   * 
+   * @param request - InvokeGymActionRequest
+   * @returns InvokeGymActionResponse
+   */
+  async invokeGymAction(agentSpace: string, gymId: string, request: $_model.InvokeGymActionRequest): Promise<$_model.InvokeGymActionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.invokeGymActionWithOptions(agentSpace, gymId, request, headers, runtime);
   }
 
   /**
@@ -3334,6 +3550,71 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listExperimentRunsWithOptions(agentSpace, request, headers, runtime);
+  }
+
+  /**
+   * Queries a list of training gyms.
+   * 
+   * @param request - ListGymsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGymsResponse
+   */
+  async listGymsWithOptions(agentSpace: string, request: $_model.ListGymsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListGymsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.desiredState)) {
+      query["desiredState"] = request.desiredState;
+    }
+
+    if (!$dara.isNull(request.keyword)) {
+      query["keyword"] = request.keyword;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.type)) {
+      query["type"] = request.type;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGyms",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGymsResponse>(await this.callApi(params, req, runtime), new $_model.ListGymsResponse({}));
+  }
+
+  /**
+   * Queries a list of training gyms.
+   * 
+   * @param request - ListGymsRequest
+   * @returns ListGymsResponse
+   */
+  async listGyms(agentSpace: string, request: $_model.ListGymsRequest): Promise<$_model.ListGymsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listGymsWithOptions(agentSpace, request, headers, runtime);
   }
 
   /**
@@ -4884,6 +5165,69 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateExperimentRunWithOptions(agentSpace, recordId, request, headers, runtime);
+  }
+
+  /**
+   * Updates a gym.
+   * 
+   * @param request - UpdateGymRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateGymResponse
+   */
+  async updateGymWithOptions(agentSpace: string, gymId: string, request: $_model.UpdateGymRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateGymResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["clientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.config)) {
+      body["config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.desiredState)) {
+      body["desiredState"] = request.desiredState;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateGym",
+      version: "2026-05-20",
+      protocol: "HTTPS",
+      pathname: `/agentspace/${$dara.URL.percentEncode(agentSpace)}/gyms/${$dara.URL.percentEncode(gymId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateGymResponse>(await this.callApi(params, req, runtime), new $_model.UpdateGymResponse({}));
+  }
+
+  /**
+   * Updates a gym.
+   * 
+   * @param request - UpdateGymRequest
+   * @returns UpdateGymResponse
+   */
+  async updateGym(agentSpace: string, gymId: string, request: $_model.UpdateGymRequest): Promise<$_model.UpdateGymResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateGymWithOptions(agentSpace, gymId, request, headers, runtime);
   }
 
   /**
