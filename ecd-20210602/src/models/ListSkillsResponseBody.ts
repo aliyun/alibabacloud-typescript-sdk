@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
   /**
    * @remarks
-   * The changelog of the skill version.
+   * The change log of the skill version.
    * 
    * @example
-   * 修复已知问题。
+   * Fixed known issues
    */
   changeLog?: string;
   /**
    * @remarks
-   * The creation time of the skill version.
+   * The creation time of the skill version. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 0
@@ -22,6 +22,9 @@ export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
   /**
    * @remarks
    * The publish status of the skill version.
+   * 
+   * @example
+   * PUBLISHED
    */
   publishStatus?: string;
   /**
@@ -29,7 +32,7 @@ export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
    * The reason for the security scan failure of the skill version.
    * 
    * @example
-   * 安全扫描未通过。
+   * The security scan failed
    */
   securityScanFailReason?: string;
   /**
@@ -43,6 +46,9 @@ export class ListSkillsResponseBodySkillsSkillVersions extends $dara.Model {
   /**
    * @remarks
    * The security scan status of the skill version.
+   * 
+   * @example
+   * PASSED
    */
   securityScanStatus?: string;
   /**
@@ -90,6 +96,9 @@ export class ListSkillsResponseBodySkillsSupportAgentList extends $dara.Model {
   /**
    * @remarks
    * The agent tag ID.
+   * 
+   * @example
+   * t-0a1b2c3d4e5f6g7h8
    */
   tagId?: string;
   /**
@@ -142,7 +151,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   author?: string;
   /**
    * @remarks
-   * The current effective version number. If no effective version is available, an empty value is returned.
+   * The current effective version number. If no effective version exists, an empty value is returned.
    * 
    * @example
    * 1.0.0
@@ -175,6 +184,9 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   /**
    * @remarks
    * The environment variables.
+   * 
+   * @example
+   * {"key":"value"}
    */
   envVars?: { [key: string]: string };
   /**
@@ -187,6 +199,11 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   gmtCreated?: string;
   /**
    * @remarks
+   * Indicates whether the skill is a built-in skill. If the skill ID is in the built-in skill configuration, true is returned. Otherwise, false is returned.
+   */
+  isBuiltIn?: boolean;
+  /**
+   * @remarks
    * The URL of the skill icon.
    * 
    * @example
@@ -195,7 +212,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   skillIconUrl?: string;
   /**
    * @remarks
-   * The unique identifier of the skill.
+   * The unique ID of the skill.
    * 
    * @example
    * s-04rj8mzqj1fu****
@@ -216,7 +233,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   skillVersions?: ListSkillsResponseBodySkillsSkillVersions[];
   /**
    * @remarks
-   * The slug identifier of the skill, which is user-defined and unique within a tenant.
+   * The slug identifier of the skill. It is user-defined and unique within a tenant.
    * 
    * @example
    * find-skills****
@@ -224,7 +241,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   slug?: string;
   /**
    * @remarks
-   * The code of the source market.
+   * The code of the source marketplace.
    * 
    * @example
    * CLAWHUB
@@ -232,7 +249,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   sourceMarket?: string;
   /**
    * @remarks
-   * The name of the source market.
+   * The name of the source marketplace.
    * 
    * @example
    * ClawHub
@@ -248,7 +265,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
   supplierType?: string;
   /**
    * @remarks
-   * The list of agent tags that support this skill.
+   * The list of agent tags that support using this skill.
    */
   supportAgentList?: ListSkillsResponseBodySkillsSupportAgentList[];
   static names(): { [key: string]: string } {
@@ -261,6 +278,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
       enable: 'Enable',
       envVars: 'EnvVars',
       gmtCreated: 'GmtCreated',
+      isBuiltIn: 'IsBuiltIn',
       skillIconUrl: 'SkillIconUrl',
       skillId: 'SkillId',
       skillName: 'SkillName',
@@ -283,6 +301,7 @@ export class ListSkillsResponseBodySkills extends $dara.Model {
       enable: 'boolean',
       envVars: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       gmtCreated: 'string',
+      isBuiltIn: 'boolean',
       skillIconUrl: 'string',
       skillId: 'string',
       skillName: 'string',
@@ -329,7 +348,7 @@ export class ListSkillsResponseBody extends $dara.Model {
   skills?: ListSkillsResponseBodySkills[];
   /**
    * @remarks
-   * The total number of results.
+   * The total number of query results.
    * 
    * @example
    * 15

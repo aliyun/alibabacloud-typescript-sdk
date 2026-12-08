@@ -454,7 +454,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of skills.
+   * Queries the list of skills.
    * 
    * @param request - ListSkillsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -505,7 +505,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of skills.
+   * Queries the list of skills.
    * 
    * @param request - ListSkillsRequest
    * @returns ListSkillsResponse

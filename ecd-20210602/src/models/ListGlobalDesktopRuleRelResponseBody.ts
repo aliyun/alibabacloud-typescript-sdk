@@ -13,7 +13,7 @@ export class ListGlobalDesktopRuleRelResponseBodyDesktops extends $dara.Model {
   bindStatus?: string;
   /**
    * @remarks
-   * Indicates whether the cloud desktop is operable.
+   * Indicates whether the cloud desktop can be operated.
    * 
    * @example
    * true
@@ -145,7 +145,7 @@ export class ListGlobalDesktopRuleRelResponseBodyDesktops extends $dara.Model {
 export class ListGlobalDesktopRuleRelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The execution result.
+   * The result code.
    * 
    * @example
    * 200
@@ -206,7 +206,7 @@ export class ListGlobalDesktopRuleRelResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of queried entries.
+   * The total number of entries returned.
    * 
    * @example
    * 0
