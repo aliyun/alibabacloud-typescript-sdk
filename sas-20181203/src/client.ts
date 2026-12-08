@@ -285,7 +285,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds check items to the whitelist for cloud platform configuration checks.
+   * Adds check items to the whitelist for cloud service configuration checks.
    * 
    * @param request - AddCheckResultWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -352,7 +352,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds check items to the whitelist for cloud platform configuration checks.
+   * Adds check items to the whitelist for cloud service configuration checks.
    * 
    * @param request - AddCheckResultWhiteListRequest
    * @returns AddCheckResultWhiteListResponse
@@ -5403,7 +5403,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a risky image blocking policy.
+   * Creates a policy to block risky images.
    * 
    * @param tmpReq - CreateOpaStrategyNewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5415,6 +5415,10 @@ export default class Client extends OpenApi {
     OpenApiUtil.convert(tmpReq, request);
     if (!$dara.isNull(tmpReq.alarmDetail)) {
       request.alarmDetailShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.alarmDetail, "AlarmDetail", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.registryScope)) {
+      request.registryScopeShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.registryScope, "RegistryScope", "json");
     }
 
     let query = { };
@@ -5444,6 +5448,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.maliciousImage)) {
       query["MaliciousImage"] = request.maliciousImage;
+    }
+
+    if (!$dara.isNull(request.registryScopeShrink)) {
+      query["RegistryScope"] = request.registryScopeShrink;
     }
 
     if (!$dara.isNull(request.ruleAction)) {
@@ -5492,7 +5500,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a risky image blocking policy.
+   * Creates a policy to block risky images.
    * 
    * @param request - CreateOpaStrategyNewRequest
    * @returns CreateOpaStrategyNewResponse
@@ -53550,7 +53558,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the blocking policy for risky images.
+   * Updates the risky image blocking policy.
    * 
    * @param tmpReq - UpdateOpaStrategyNewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -53562,6 +53570,10 @@ export default class Client extends OpenApi {
     OpenApiUtil.convert(tmpReq, request);
     if (!$dara.isNull(tmpReq.alarmDetail)) {
       request.alarmDetailShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.alarmDetail, "AlarmDetail", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.registryScope)) {
+      request.registryScopeShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.registryScope, "RegistryScope", "json");
     }
 
     let query = { };
@@ -53591,6 +53603,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.maliciousImage)) {
       query["MaliciousImage"] = request.maliciousImage;
+    }
+
+    if (!$dara.isNull(request.registryScopeShrink)) {
+      query["RegistryScope"] = request.registryScopeShrink;
     }
 
     if (!$dara.isNull(request.ruleAction)) {
@@ -53639,7 +53655,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the blocking policy for risky images.
+   * Updates the risky image blocking policy.
    * 
    * @param request - UpdateOpaStrategyNewRequest
    * @returns UpdateOpaStrategyNewResponse

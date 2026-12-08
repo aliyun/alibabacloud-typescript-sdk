@@ -87,6 +87,9 @@ export { CreateOpaStrategyNewRequestAlarmDetailVulItem } from './CreateOpaStrate
 export { CreateOpaStrategyNewRequestAlarmDetailVulRiskClass } from './CreateOpaStrategyNewRequest';
 export { CreateOpaStrategyNewRequestAlarmDetailVul } from './CreateOpaStrategyNewRequest';
 export { CreateOpaStrategyNewRequestAlarmDetail } from './CreateOpaStrategyNewRequest';
+export { CreateOpaStrategyNewRequestRegistryScopeExclude } from './CreateOpaStrategyNewRequest';
+export { CreateOpaStrategyNewRequestRegistryScopeInclude } from './CreateOpaStrategyNewRequest';
+export { CreateOpaStrategyNewRequestRegistryScope } from './CreateOpaStrategyNewRequest';
 export { CreateOpaStrategyNewRequestScopes } from './CreateOpaStrategyNewRequest';
 export { CreateOpaStrategyNewShrinkRequestScopes } from './CreateOpaStrategyNewShrinkRequest';
 export { CreateSasTrialRequestRequestForm } from './CreateSasTrialRequest';
@@ -700,6 +703,9 @@ export { GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulItem } from './Get
 export { GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVulRiskClass } from './GetOpaStrategyDetailNewResponseBody';
 export { GetOpaStrategyDetailNewResponseBodyDataAlarmDetailVul } from './GetOpaStrategyDetailNewResponseBody';
 export { GetOpaStrategyDetailNewResponseBodyDataAlarmDetail } from './GetOpaStrategyDetailNewResponseBody';
+export { GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude } from './GetOpaStrategyDetailNewResponseBody';
+export { GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude } from './GetOpaStrategyDetailNewResponseBody';
+export { GetOpaStrategyDetailNewResponseBodyDataRegistryScope } from './GetOpaStrategyDetailNewResponseBody';
 export { GetOpaStrategyDetailNewResponseBodyDataScopes } from './GetOpaStrategyDetailNewResponseBody';
 export { GetOpaStrategyDetailNewResponseBodyData } from './GetOpaStrategyDetailNewResponseBody';
 export { GetOpaStrategyTemplateSummaryResponseBodyData } from './GetOpaStrategyTemplateSummaryResponseBody';
@@ -1099,6 +1105,9 @@ export { UpdateOpaStrategyNewRequestAlarmDetailVulItem } from './UpdateOpaStrate
 export { UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass } from './UpdateOpaStrategyNewRequest';
 export { UpdateOpaStrategyNewRequestAlarmDetailVul } from './UpdateOpaStrategyNewRequest';
 export { UpdateOpaStrategyNewRequestAlarmDetail } from './UpdateOpaStrategyNewRequest';
+export { UpdateOpaStrategyNewRequestRegistryScopeExclude } from './UpdateOpaStrategyNewRequest';
+export { UpdateOpaStrategyNewRequestRegistryScopeInclude } from './UpdateOpaStrategyNewRequest';
+export { UpdateOpaStrategyNewRequestRegistryScope } from './UpdateOpaStrategyNewRequest';
 export { UpdateOpaStrategyNewRequestScopes } from './UpdateOpaStrategyNewRequest';
 export { UpdateOpaStrategyNewShrinkRequestScopes } from './UpdateOpaStrategyNewShrinkRequest';
 export { UpdatePostPaidBindRelRequestBindAction } from './UpdatePostPaidBindRelRequest';

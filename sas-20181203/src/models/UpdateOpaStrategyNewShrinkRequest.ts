@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the policy in the cluster.
+   * The policy instance ID in the cluster.
    * > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
    * 
    * @example
@@ -14,10 +14,10 @@ export class UpdateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   ackPolicyInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether all namespaces are included. Valid values:
+   * Specifies whether to include all namespaces. Valid values:
    * 
-   * - **0**: no
-   * - **1**: yes
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -77,9 +77,9 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   alarmDetailShrink?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
-   * >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
+   * >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
    * 
    * @example
    * c870ec78ecbcb41d2a35c679823ef****
@@ -89,7 +89,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * >Notice: This parameter is deprecated.</notice>
    * 
    * @example
@@ -100,7 +100,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The policy description.
+   * The description of the policy.
    * 
    * @example
    * 4566
@@ -118,7 +118,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the policy supports malicious images from the Internet. Valid values:
+   * Specifies whether the policy applies to malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -129,7 +129,12 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The action to perform when the policy is triggered. Valid values:
+   * The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+   */
+  registryScopeShrink?: string;
+  /**
+   * @remarks
+   * The action to perform when the policy is matched. Valid values:
    * 
    * - **1**: Alert.
    * - **2**: Block.
@@ -146,8 +151,8 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   scopes?: UpdateOpaStrategyNewShrinkRequestScopes[];
   /**
    * @remarks
-   * The policy ID.
-   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
+   * The ID of the policy.
+   * >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
    * @example
    * 1003
@@ -163,8 +168,8 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The policy template ID.
-   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
+   * The ID of the policy template.
+   * >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109
@@ -172,7 +177,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy supports unscanned images. Valid values:
+   * Specifies whether the policy applies to unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -195,6 +200,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
       imageName: 'ImageName',
       label: 'Label',
       maliciousImage: 'MaliciousImage',
+      registryScopeShrink: 'RegistryScope',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -214,6 +220,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
       imageName: { 'type': 'array', 'itemType': 'string' },
       label: { 'type': 'array', 'itemType': 'string' },
       maliciousImage: 'boolean',
+      registryScopeShrink: 'string',
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': UpdateOpaStrategyNewShrinkRequestScopes },
       strategyId: 'number',

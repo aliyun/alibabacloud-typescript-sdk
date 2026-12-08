@@ -6,12 +6,12 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
   /**
    * @remarks
    * The IDs of the check items.
-   * > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the value of this parameter.
+   * > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
    */
   checkIds?: number[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -19,12 +19,12 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.
+   * Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The effective end time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM. The whitelist automatically expires after the specified end time.
+   * The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
    * 
    * @example
    * 1774915200000
@@ -32,7 +32,7 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
   effectEndTime?: number;
   /**
    * @remarks
-   * The effective start time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be less than or equal to the value of EffectEndTime.
+   * The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
    * 
    * @example
    * 1767225600000
@@ -40,7 +40,7 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
   effectStartTime?: number;
   /**
    * @remarks
-   * The effective pattern of the whitelist rule. Valid values: PERMANENT (permanently effective, default value) and CUSTOM (custom effective period). If you set this parameter to CUSTOM, you must specify both EffectStartTime and EffectEndTime.
+   * The effective mode of the whitelist.
    * 
    * @example
    * PERMANENT
@@ -48,18 +48,22 @@ export class AddCheckResultWhiteListRequest extends $dara.Model {
   effectType?: string;
   /**
    * @remarks
-   * The instance IDs of the cloud services to be added to the whitelist. Separate multiple instance IDs with commas (,).
+   * The instance IDs of the cloud service instances to be added to the whitelist. Separate multiple instance IDs with commas (,).
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The remark. The maximum length is 65,535 bytes.
+   * The remark. The maximum size is 65,535 bytes.
    * 
    * @example
    * Sample remark for whitelisting
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

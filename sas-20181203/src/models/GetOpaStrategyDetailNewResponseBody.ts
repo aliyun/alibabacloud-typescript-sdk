@@ -86,7 +86,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBuildRiskItem ext
   /**
    * @remarks
    * The ID of the risky image build command type.
-   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the value.
    * 
    * @example
    * key
@@ -95,7 +95,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBuildRiskItem ext
   /**
    * @remarks
    * The name of the risky image build command type.
-   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+   * > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query the value.
    * 
    * @example
    * name
@@ -167,7 +167,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailBuildRisk extends
 export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem extends $dara.Model {
   /**
    * @remarks
-   * The malicious sample ID.
+   * The ID of the malicious sample.
    * 
    * @example
    * 1811
@@ -175,7 +175,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem
   id?: string;
   /**
    * @remarks
-   * The malicious sample name.
+   * The name of the malicious sample.
    * 
    * @example
    * abnormal binary file
@@ -248,7 +248,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailSensitiveFileItem
   /**
    * @remarks
    * The ID of the sensitive file type.
-   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the value.
    * 
    * @example
    * key
@@ -257,7 +257,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailSensitiveFileItem
   /**
    * @remarks
    * The name of the sensitive file type.
-   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+   * > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query the value.
    * 
    * @example
    * name
@@ -530,6 +530,146 @@ export class GetOpaStrategyDetailNewResponseBodyDataAlarmDetail extends $dara.Mo
   }
 }
 
+export class GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.
+   * 
+   * @example
+   * example-team
+   */
+  namespace?: string;
+  /**
+   * @remarks
+   * The domain name of the repository in the image pull address, which can include a port. Use the domain name that is used when the image is actually pulled.
+   * 
+   * @example
+   * registry.cn-hangzhou.aliyuncs.com
+   */
+  registry?: string;
+  /**
+   * @remarks
+   * The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+   * 
+   * @example
+   * order-api
+   */
+  repository?: string;
+  static names(): { [key: string]: string } {
+    return {
+      namespace: 'Namespace',
+      registry: 'Registry',
+      repository: 'Repository',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      namespace: 'string',
+      registry: 'string',
+      repository: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.
+   * 
+   * @example
+   * example-team
+   */
+  namespace?: string;
+  /**
+   * @remarks
+   * The domain name of the repository in the image pull address, which can include a port. Use the domain name that is used when the image is actually pulled.
+   * 
+   * @example
+   * registry.cn-hangzhou.aliyuncs.com
+   */
+  registry?: string;
+  /**
+   * @remarks
+   * The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+   * 
+   * @example
+   * order-api
+   */
+  repository?: string;
+  static names(): { [key: string]: string } {
+    return {
+      namespace: 'Namespace',
+      registry: 'Registry',
+      repository: 'Repository',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      namespace: 'string',
+      registry: 'string',
+      repository: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetOpaStrategyDetailNewResponseBodyDataRegistryScope extends $dara.Model {
+  /**
+   * @remarks
+   * The list of excluded sources. If an image matches both an included source and an excluded source, the excluded source takes precedence.
+   */
+  exclude?: GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude[];
+  /**
+   * @remarks
+   * The list of sources to be checked. If this parameter is left empty, all sources are included.
+   */
+  include?: GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude[];
+  static names(): { [key: string]: string } {
+    return {
+      exclude: 'Exclude',
+      include: 'Include',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      exclude: { 'type': 'array', 'itemType': GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude },
+      include: { 'type': 'array', 'itemType': GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.exclude)) {
+      $dara.Model.validateArray(this.exclude);
+    }
+    if(Array.isArray(this.include)) {
+      $dara.Model.validateArray(this.include);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   /**
    * @remarks
@@ -541,7 +681,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   ackPolicyInstanceId?: string;
   /**
    * @remarks
-   * Indicates whether all namespaces are included. Valid values:
+   * Specifies whether all namespaces are included. Valid values:
    * 
    * - **1**: Yes.
    * - **0**: No.
@@ -552,7 +692,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * c1fdb5fd8d**7163
@@ -596,7 +736,7 @@ export class GetOpaStrategyDetailNewResponseBodyDataScopes extends $dara.Model {
 export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The policy configuration information.
+   * The strategy configuration information.
    */
   alarmDetail?: GetOpaStrategyDetailNewResponseBodyDataAlarmDetail;
   /**
@@ -617,7 +757,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The page number of the returned results. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 4
@@ -638,7 +778,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   imageName?: string[];
   /**
    * @remarks
-   * The image tag.
+   * The image label.
    */
   label?: string[];
   /**
@@ -653,7 +793,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Indicates whether the policy supports malicious images from the Internet. Valid values:
+   * Specifies whether the strategy supports malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -664,7 +804,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries to return per page in a paging query.
    * 
    * @example
    * 20
@@ -672,7 +812,12 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The action to perform when the policy is matched. Valid values:
+   * The scope of ACR image sources configured for the rule, including the sources to be checked and the excluded sources.
+   */
+  registryScope?: GetOpaStrategyDetailNewResponseBodyDataRegistryScope;
+  /**
+   * @remarks
+   * The action to perform when the strategy is matched. Valid values:
    * - **1**: Alert.
    * - **2**: Block.
    * - **3**: Allow.
@@ -688,7 +833,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   scopes?: GetOpaStrategyDetailNewResponseBodyDataScopes[];
   /**
    * @remarks
-   * The policy ID.
+   * The strategy ID.
    * 
    * @example
    * 1005
@@ -712,7 +857,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Indicates whether the policy supports unscanned images. Valid values:
+   * Specifies whether the strategy supports unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -723,7 +868,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
   unScanedImage?: boolean;
   /**
    * @remarks
-   * The whitelist of image tags.
+   * The image label whitelist.
    */
   whiteList?: string[];
   static names(): { [key: string]: string } {
@@ -738,6 +883,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
       lang: 'Lang',
       maliciousImage: 'MaliciousImage',
       pageSize: 'PageSize',
+      registryScope: 'RegistryScope',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -760,6 +906,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
       lang: 'string',
       maliciousImage: 'boolean',
       pageSize: 'number',
+      registryScope: GetOpaStrategyDetailNewResponseBodyDataRegistryScope,
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': GetOpaStrategyDetailNewResponseBodyDataScopes },
       strategyId: 'number',
@@ -780,6 +927,9 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
     if(Array.isArray(this.label)) {
       $dara.Model.validateArray(this.label);
     }
+    if(this.registryScope && typeof (this.registryScope as any).validate === 'function') {
+      (this.registryScope as any).validate();
+    }
     if(Array.isArray(this.scopes)) {
       $dara.Model.validateArray(this.scopes);
     }
@@ -797,7 +947,7 @@ export class GetOpaStrategyDetailNewResponseBodyData extends $dara.Model {
 export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, and other values indicate failure. You can identify the cause of the failure based on this field.
    * 
    * @example
    * 200
@@ -805,7 +955,7 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetOpaStrategyDetailNewResponseBodyData;
   /**
@@ -818,7 +968,7 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned by the API request.
+   * The message returned for the request.
    * 
    * @example
    * success
@@ -826,7 +976,7 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * E819FD71-D240-5E54-AA7F-20FED2ECBEB6
@@ -834,10 +984,10 @@ export class GetOpaStrategyDetailNewResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The API call is successful.
-   * - **false**: The API call fails.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

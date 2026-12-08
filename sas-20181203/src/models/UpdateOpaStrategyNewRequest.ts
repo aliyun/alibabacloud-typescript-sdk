@@ -333,7 +333,7 @@ export class UpdateOpaStrategyNewRequestAlarmDetailSensitiveFile extends $dara.M
 export class UpdateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   /**
    * @remarks
-   * The vulnerability ID.
+   * The ID of the vulnerability.
    * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
@@ -342,7 +342,7 @@ export class UpdateOpaStrategyNewRequestAlarmDetailVulItem extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The vulnerability name.
+   * The name of the vulnerability.
    * > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
    * 
    * @example
@@ -376,8 +376,8 @@ export class UpdateOpaStrategyNewRequestAlarmDetailVulRiskClass extends $dara.Mo
   /**
    * @remarks
    * The ID of the vulnerability type. Valid values:
-   * - **cve**: system vulnerability
-   * - **app**: application vulnerability
+   * - **cve**: System vulnerability.
+   * - **app**: Application vulnerability.
    * 
    * @example
    * cve
@@ -489,7 +489,7 @@ export class UpdateOpaStrategyNewRequestAlarmDetail extends $dara.Model {
   sensitiveFile?: UpdateOpaStrategyNewRequestAlarmDetailSensitiveFile;
   /**
    * @remarks
-   * The vulnerability information.
+   * The vulnerability item information.
    */
   vul?: UpdateOpaStrategyNewRequestAlarmDetailVul;
   static names(): { [key: string]: string } {
@@ -536,10 +536,157 @@ export class UpdateOpaStrategyNewRequestAlarmDetail extends $dara.Model {
   }
 }
 
+export class UpdateOpaStrategyNewRequestRegistryScopeExclude extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+   * 
+   * @example
+   * example-team
+   */
+  namespace?: string;
+  /**
+   * @remarks
+   * The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+   * 
+   * @example
+   * registry.cn-hangzhou.aliyuncs.com
+   */
+  registry?: string;
+  /**
+   * @remarks
+   * The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+   * 
+   * @example
+   * order-api
+   */
+  repository?: string;
+  static names(): { [key: string]: string } {
+    return {
+      namespace: 'Namespace',
+      registry: 'Registry',
+      repository: 'Repository',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      namespace: 'string',
+      registry: 'string',
+      repository: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateOpaStrategyNewRequestRegistryScopeInclude extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.
+   * 
+   * @example
+   * example-team
+   */
+  namespace?: string;
+  /**
+   * @remarks
+   * The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.
+   * 
+   * @example
+   * registry.cn-hangzhou.aliyuncs.com
+   */
+  registry?: string;
+  /**
+   * @remarks
+   * The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
+   * 
+   * @example
+   * order-api
+   */
+  repository?: string;
+  static names(): { [key: string]: string } {
+    return {
+      namespace: 'Namespace',
+      registry: 'Registry',
+      repository: 'Repository',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      namespace: 'string',
+      registry: 'string',
+      repository: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateOpaStrategyNewRequestRegistryScope extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to clear the configured sources. Set to true to clear the include and exclude lists.
+   */
+  clear?: boolean;
+  /**
+   * @remarks
+   * The list of sources to exclude. If an image matches both an include item and an exclude item, the exclude item takes precedence.
+   */
+  exclude?: UpdateOpaStrategyNewRequestRegistryScopeExclude[];
+  /**
+   * @remarks
+   * The list of sources to include in the check. If left empty, all sources are included.
+   */
+  include?: UpdateOpaStrategyNewRequestRegistryScopeInclude[];
+  static names(): { [key: string]: string } {
+    return {
+      clear: 'Clear',
+      exclude: 'Exclude',
+      include: 'Include',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      clear: 'boolean',
+      exclude: { 'type': 'array', 'itemType': UpdateOpaStrategyNewRequestRegistryScopeExclude },
+      include: { 'type': 'array', 'itemType': UpdateOpaStrategyNewRequestRegistryScopeInclude },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.exclude)) {
+      $dara.Model.validateArray(this.exclude);
+    }
+    if(Array.isArray(this.include)) {
+      $dara.Model.validateArray(this.include);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateOpaStrategyNewRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the policy in the cluster.
+   * The policy instance ID in the cluster.
    * > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
    * 
    * @example
@@ -548,10 +695,10 @@ export class UpdateOpaStrategyNewRequestScopes extends $dara.Model {
   ackPolicyInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether all namespaces are included. Valid values:
+   * Specifies whether to include all namespaces. Valid values:
    * 
-   * - **0**: no
-   * - **1**: yes
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -611,9 +758,9 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   alarmDetail?: UpdateOpaStrategyNewRequestAlarmDetail;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
-   * >Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice>
+   * >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
    * 
    * @example
    * c870ec78ecbcb41d2a35c679823ef****
@@ -623,7 +770,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * >Notice: This parameter is deprecated.</notice>
    * 
    * @example
@@ -634,7 +781,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The policy description.
+   * The description of the policy.
    * 
    * @example
    * 4566
@@ -652,7 +799,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the policy supports malicious images from the Internet. Valid values:
+   * Specifies whether the policy applies to malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -663,7 +810,12 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   maliciousImage?: boolean;
   /**
    * @remarks
-   * The action to perform when the policy is triggered. Valid values:
+   * The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+   */
+  registryScope?: UpdateOpaStrategyNewRequestRegistryScope;
+  /**
+   * @remarks
+   * The action to perform when the policy is matched. Valid values:
    * 
    * - **1**: Alert.
    * - **2**: Block.
@@ -680,8 +832,8 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   scopes?: UpdateOpaStrategyNewRequestScopes[];
   /**
    * @remarks
-   * The policy ID.
-   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to query this parameter.
+   * The ID of the policy.
+   * >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
    * 
    * @example
    * 1003
@@ -697,8 +849,8 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The policy template ID.
-   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to query this parameter.
+   * The ID of the policy template.
+   * >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
    * 
    * @example
    * 109
@@ -706,7 +858,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy supports unscanned images. Valid values:
+   * Specifies whether the policy applies to unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -729,6 +881,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
       imageName: 'ImageName',
       label: 'Label',
       maliciousImage: 'MaliciousImage',
+      registryScope: 'RegistryScope',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -748,6 +901,7 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
       imageName: { 'type': 'array', 'itemType': 'string' },
       label: { 'type': 'array', 'itemType': 'string' },
       maliciousImage: 'boolean',
+      registryScope: UpdateOpaStrategyNewRequestRegistryScope,
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': UpdateOpaStrategyNewRequestScopes },
       strategyId: 'number',
@@ -767,6 +921,9 @@ export class UpdateOpaStrategyNewRequest extends $dara.Model {
     }
     if(Array.isArray(this.label)) {
       $dara.Model.validateArray(this.label);
+    }
+    if(this.registryScope && typeof (this.registryScope as any).validate === 'function') {
+      (this.registryScope as any).validate();
     }
     if(Array.isArray(this.scopes)) {
       $dara.Model.validateArray(this.scopes);
