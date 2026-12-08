@@ -37,7 +37,7 @@ export class DownloadVerifyRecordIntlRequest extends $dara.Model {
    * The parameters for the export and download query task.
    * 
    * @example
-   * {\\"productCode\\":\\"FACE_LIVENESS\\",\\"startDs\\":\\"20251121\\",\\"endDs\\":\\"20251128\\",\\"language\\":\\"en\\"}
+   * {\"productCode\":\"FACE_LIVENESS\",\"startDs\":\"20251121\",\"endDs\":\"20251128\",\"language\":\"en\"}
    */
   param?: string;
   /**

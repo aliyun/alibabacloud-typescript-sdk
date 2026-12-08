@@ -139,7 +139,7 @@ export class InitializeV2AdvanceRequest extends $dara.Model {
    * 
    * - N: No. This is the default value.
    * 
-   * - Y: Yes. During the authentication process, a video of the user\\"s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.
+   * - Y: Yes. During the authentication process, a video of the user\"s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.
    * 
    * > Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.
    * 
@@ -325,7 +325,7 @@ export class InitializeV2AdvanceRequest extends $dara.Model {
    * The Metainfo environment parameter, which must be obtained by using the client SDK.
    * 
    * @example
-   * {\\"bioMetaInfo\\":\\"4.1.0:2916352,0\\",\\"deviceType\\":\\"web\\",\\"ua\\":\\"Mozilla/5.0\\"}
+   * {\"bioMetaInfo\":\"4.1.0:2916352,0\",\"deviceType\":\"web\",\"ua\":\"Mozilla/5.0\"}
    */
   metaInfo?: string;
   /**
