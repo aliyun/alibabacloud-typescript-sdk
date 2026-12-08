@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalAsyncCancelRequest extends $dara.Model {
   /**
    * @remarks
-   * The moderation service type. Valid values:
+   * The type of the moderation service. Valid values:
    * audio_stream_security_check
    * 
    * @example
@@ -14,7 +14,7 @@ export class MultiModalAsyncCancelRequest extends $dara.Model {
   service?: string;
   /**
    * @remarks
-   * The parameter set required for the moderation service, in JSON string format.
+   * The set of parameters required by the moderation service, in JSON string format.
    * 
    * taskId: required. The task ID.
    * 

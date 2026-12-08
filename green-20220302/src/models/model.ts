@@ -146,6 +146,7 @@ export { VideoModerationResultResponseBodyDataFrameResultFrames } from './VideoM
 export { VideoModerationResultResponseBodyDataFrameResult } from './VideoModerationResultResponseBody';
 export { VideoModerationResultResponseBodyData } from './VideoModerationResultResponseBody';
 export { VoiceModerationResponseBodyData } from './VoiceModerationResponseBody';
+export { VoiceModerationResultResponseBodyDataAudioSummarys } from './VoiceModerationResultResponseBody';
 export { VoiceModerationResultResponseBodyDataSliceDetailsResultCustomizedHit } from './VoiceModerationResultResponseBody';
 export { VoiceModerationResultResponseBodyDataSliceDetailsResultRiskPositions } from './VoiceModerationResultResponseBody';
 export { VoiceModerationResultResponseBodyDataSliceDetailsResult } from './VoiceModerationResultResponseBody';

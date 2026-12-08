@@ -13,7 +13,7 @@ export class MultiModalAsyncCancelResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The response message for the request.
+   * The response message for the current request.
    * 
    * @example
    * OK
