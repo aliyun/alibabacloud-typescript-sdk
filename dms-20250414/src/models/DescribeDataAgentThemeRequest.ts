@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataAgentThemeRequest extends $dara.Model {
   /**
    * @remarks
-   * The business ID of the theme.
+   * The business identifier of the theme.
    * 
    * @example
    * 0f8b2c1d************9a3e5f7b1c2d

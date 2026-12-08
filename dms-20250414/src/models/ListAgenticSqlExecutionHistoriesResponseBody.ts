@@ -39,12 +39,28 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   affectedRows?: number;
   /**
    * @remarks
-   * The ID of the user to whom the agent belongs, starting with usr_.
+   * The ID of the user to which the agent belongs. The ID starts with usr_.
    * 
    * @example
    * usr_10001
    */
   agentOwnerId?: string;
+  /**
+   * @remarks
+   * The API ID of the data service.
+   * 
+   * @example
+   * api-hzkp1dtxxxxxx
+   */
+  apiId?: string;
+  /**
+   * @remarks
+   * The name of the data service API.
+   * 
+   * @example
+   * user_test_api
+   */
+  apiName?: string;
   /**
    * @remarks
    * The catalog UUID to which this execution belongs.
@@ -55,7 +71,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   catalogUuid?: string;
   /**
    * @remarks
-   * The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
+   * The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
    * 
    * @example
    * 203.0.113.10
@@ -140,7 +156,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
    * @remarks
    * The execution scenario. Valid values:
    * - AGENT_QUERY: The agent directly executes the SQL statement.
-   * - WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.
+   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
    * 
    * @example
    * AGENT_QUERY
@@ -156,7 +172,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   sqlType?: string;
   /**
    * @remarks
-   * The execution start time, in the yyyy-MM-dd HH:mm:ss format.
+   * The execution start time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-01-01 00:00:00
@@ -164,7 +180,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   startTime?: string;
   /**
    * @remarks
-   * The workflow ID. This field may be empty in non-workflow scenarios.
+   * The workflow ID. This parameter may be empty in non-workflow scenarios.
    * 
    * @example
    * wf-10001
@@ -177,6 +193,8 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
       actorType: 'ActorType',
       affectedRows: 'AffectedRows',
       agentOwnerId: 'AgentOwnerId',
+      apiId: 'ApiId',
+      apiName: 'ApiName',
       catalogUuid: 'CatalogUuid',
       clientIp: 'ClientIp',
       cost: 'Cost',
@@ -202,6 +220,8 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
       actorType: 'string',
       affectedRows: 'number',
       agentOwnerId: 'string',
+      apiId: 'string',
+      apiName: 'string',
       catalogUuid: 'string',
       clientIp: 'string',
       cost: 'number',
@@ -237,7 +257,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBody extends $dara.Model {
   data?: ListAgenticSqlExecutionHistoriesResponseBodyData[];
   /**
    * @remarks
-   * The error code. This field is empty when the request is successful.
+   * The error code. This parameter is empty when the request is successful.
    * 
    * @example
    * INVALID_PARAMETER

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.
+   * The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
    * 
    * @example
    * usr_10001
@@ -13,7 +13,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   actorId?: string;
   /**
    * @remarks
-   * The name of the executor.
+   * The name of the actor.
    * 
    * @example
    * demo-user
@@ -21,7 +21,9 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   actorName?: string;
   /**
    * @remarks
-   * The type of the executor. Valid values: HUMAN (user) and AGENT (agent).
+   * The type of the actor. Valid values:
+   * - HUMAN: User.
+   * - AGENT: Agent.
    * 
    * @example
    * HUMAN
@@ -37,7 +39,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   affectedRows?: number;
   /**
    * @remarks
-   * The ID of the user to which the agent belongs. The ID starts with usr_.
+   * The ID of the user to whom the agent belongs, starting with usr_.
    * 
    * @example
    * usr_10001
@@ -45,7 +47,23 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   agentOwnerId?: string;
   /**
    * @remarks
-   * The Catalog UUID to which the current execution belongs.
+   * The API ID of the data service.
+   * 
+   * @example
+   * api-hzkp1dtxxxxxx
+   */
+  apiId?: string;
+  /**
+   * @remarks
+   * The name of the data service API.
+   * 
+   * @example
+   * user_test_api
+   */
+  apiName?: string;
+  /**
+   * @remarks
+   * The catalog UUID to which this execution belongs.
    * 
    * @example
    * mc-HZ-OfjcNc2z***
@@ -53,7 +71,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   catalogUuid?: string;
   /**
    * @remarks
-   * The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
+   * The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
    * 
    * @example
    * 203.0.113.10
@@ -77,7 +95,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   databaseSearchName?: string;
   /**
    * @remarks
-   * The Database UUID to which the current execution belongs.
+   * The database UUID to which this execution belongs.
    * 
    * @example
    * md-HZ-fp9K7r***
@@ -85,7 +103,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   databaseUuid?: string;
   /**
    * @remarks
-   * The error message when the execution fails.
+   * The error message returned when the execution fails.
    * 
    * @example
    * syntax error
@@ -93,7 +111,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   error?: string;
   /**
    * @remarks
-   * The actually executed SQL statement.
+   * The actual SQL statement executed.
    * 
    * @example
    * SELECT 1
@@ -101,7 +119,10 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   executedSql?: string;
   /**
    * @remarks
-   * The execution status. Valid values: SUCCESS, FAILED, and BLOCKED (intercepted or not actually executed).
+   * The execution status. Valid values:
+   * - SUCCESS: The execution is successful.
+   * - FAILED: The execution fails.
+   * - BLOCKED: The execution is intercepted or not actually executed.
    * 
    * @example
    * SUCCESS
@@ -117,7 +138,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   originalSql?: string;
   /**
    * @remarks
-   * The query ID of the current execution.
+   * The query ID of this execution.
    * 
    * @example
    * trace-10001
@@ -133,7 +154,9 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   returnedRows?: number;
   /**
    * @remarks
-   * The execution scenario. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow).
+   * The execution scenario. Valid values:
+   * - AGENT_QUERY: The agent directly executes the SQL statement.
+   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
    * 
    * @example
    * AGENT_QUERY
@@ -157,7 +180,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   startTime?: string;
   /**
    * @remarks
-   * The workflow ID. This parameter may be empty in non-workflow scenarios.
+   * The workflow ID. This field may be empty in non-workflow scenarios.
    * 
    * @example
    * wf-10001
@@ -170,6 +193,8 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
       actorType: 'ActorType',
       affectedRows: 'AffectedRows',
       agentOwnerId: 'AgentOwnerId',
+      apiId: 'ApiId',
+      apiName: 'ApiName',
       catalogUuid: 'CatalogUuid',
       clientIp: 'ClientIp',
       cost: 'Cost',
@@ -195,6 +220,8 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
       actorType: 'string',
       affectedRows: 'number',
       agentOwnerId: 'string',
+      apiId: 'string',
+      apiName: 'string',
       catalogUuid: 'string',
       clientIp: 'string',
       cost: 'number',
@@ -230,7 +257,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends $dara.Mo
   data?: ListAgenticGlobalSqlExecutionHistoriesResponseBodyData[];
   /**
    * @remarks
-   * The error code. This parameter is empty when the request is successful.
+   * The error code. This field is empty when the request is successful.
    * 
    * @example
    * INVALID_PARAMETER
@@ -254,7 +281,9 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values: true and false.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    */
   success?: boolean;
   /**

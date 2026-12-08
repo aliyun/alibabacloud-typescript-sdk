@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The common scenarios. Valid values: report, infographic, and others.
+   * The common scenarios of the theme, such as report or infographic.
    * 
    * @example
    * custom
@@ -37,7 +37,7 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   modifiedAt?: string;
   /**
    * @remarks
-   * The tracing information of the theme. This field is currently not enabled.
+   * The tracing information of the theme. This feature is currently disabled.
    * 
    * @example
    * 6d1e3f9a-****-****-****-2b8c4e6f0a1d
@@ -45,7 +45,12 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   referTo?: string;
   /**
    * @remarks
-   * The source of the theme. Valid values: system, custom.
+   * The list of custom agents associated with the theme.
+   */
+  relatedCustomAgentIds?: string[];
+  /**
+   * @remarks
+   * The source of the theme: system or custom.
    * 
    * @example
    * custom
@@ -53,7 +58,7 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   themeFrom?: string;
   /**
    * @remarks
-   * The business ID of the theme.
+   * The business identifier of the theme.
    * 
    * @example
    * 0f8b2c1d***********9a3e5f7b1c2d
@@ -69,9 +74,7 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   themeName?: string;
   /**
    * @remarks
-   * The stage of the theme. Valid values:
-   * - design: The theme contains only design.md.
-   * - template: The theme is complete and renderable.
+   * The stage of the theme: design (design.md only) or template (complete and renderable).
    * 
    * @example
    * template
@@ -84,6 +87,7 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
       description: 'Description',
       modifiedAt: 'ModifiedAt',
       referTo: 'ReferTo',
+      relatedCustomAgentIds: 'RelatedCustomAgentIds',
       themeFrom: 'ThemeFrom',
       themeId: 'ThemeId',
       themeName: 'ThemeName',
@@ -98,6 +102,7 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
       description: 'string',
       modifiedAt: 'string',
       referTo: 'string',
+      relatedCustomAgentIds: { 'type': 'array', 'itemType': 'string' },
       themeFrom: 'string',
       themeId: 'string',
       themeName: 'string',
@@ -106,6 +111,9 @@ export class DescribeDataAgentThemeResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.relatedCustomAgentIds)) {
+      $dara.Model.validateArray(this.relatedCustomAgentIds);
+    }
     super.validate();
   }
 
@@ -122,7 +130,7 @@ export class DescribeDataAgentThemeResponseBody extends $dara.Model {
   data?: DescribeDataAgentThemeResponseBodyData;
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -146,7 +154,7 @@ export class DescribeDataAgentThemeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Specifies whether the request is successful. Valid values:
    * 
    * - **true**: The request is successful.
    * - **false**: The request fails.

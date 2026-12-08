@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The common scenario of the theme. Valid values: report, infographic, and others.
+   * The common scenarios, such as report or infographic.
    * 
    * @example
    * report
@@ -37,7 +37,7 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   modifiedAt?: string;
   /**
    * @remarks
-   * The traceability reference that points to the UUID of the source theme.
+   * The tracing information, which points to the UUID of the source theme.
    * 
    * @example
    * 6d1e3f9a-****-****-****-2b8c4e6f0a1d
@@ -45,11 +45,12 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   referTo?: string;
   /**
    * @remarks
-   * The source of the theme. Valid values:
-   * 
-   * - system
-   * - custom
-   * - derived
+   * The list of custom agents associated with the theme.
+   */
+  relatedCustomAgentIds?: string[];
+  /**
+   * @remarks
+   * The source. Valid values: system, custom, and derived.
    * 
    * @example
    * custom
@@ -65,7 +66,7 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   themeId?: string;
   /**
    * @remarks
-   * The display name of the theme.
+   * The display name.
    * 
    * @example
    * weekly report
@@ -73,10 +74,7 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   themeName?: string;
   /**
    * @remarks
-   * The theme stage. Valid values:
-   * 
-   * - design: The theme contains only design.md.
-   * - template: The theme is complete and renderable.
+   * The theme stage. Valid values: design (design.md only) and template (complete and renderable).
    * 
    * @example
    * template
@@ -89,6 +87,7 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
       description: 'Description',
       modifiedAt: 'ModifiedAt',
       referTo: 'ReferTo',
+      relatedCustomAgentIds: 'RelatedCustomAgentIds',
       themeFrom: 'ThemeFrom',
       themeId: 'ThemeId',
       themeName: 'ThemeName',
@@ -103,6 +102,7 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
       description: 'string',
       modifiedAt: 'string',
       referTo: 'string',
+      relatedCustomAgentIds: { 'type': 'array', 'itemType': 'string' },
       themeFrom: 'string',
       themeId: 'string',
       themeName: 'string',
@@ -111,6 +111,9 @@ export class ListDataAgentThemeResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.relatedCustomAgentIds)) {
+      $dara.Model.validateArray(this.relatedCustomAgentIds);
+    }
     super.validate();
   }
 
@@ -127,7 +130,7 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   data?: ListDataAgentThemeResponseBodyData[];
   /**
    * @remarks
-   * The error code returned if the request failed.
+   * The error code returned when an exception occurs.
    * 
    * @example
    * UnknownError
@@ -135,7 +138,7 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message returned when the call fails.
    * 
    * @example
    * UnknownError
@@ -143,7 +146,7 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -167,7 +170,7 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -175,7 +178,7 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID, which is used to locate logs and troubleshoot issues.
+   * The request ID. You can use this ID to locate logs and troubleshoot issues.
    * 
    * @example
    * 67E910F2-4B62-5B0C-ACA3-7547695C****
@@ -183,15 +186,15 @@ export class ListDataAgentThemeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
+   * - **true**: The request is successful.
    * - **false**: The request failed.
    */
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 3
