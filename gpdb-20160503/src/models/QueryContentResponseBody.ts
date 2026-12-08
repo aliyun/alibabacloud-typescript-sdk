@@ -426,8 +426,8 @@ export class QueryContentResponseBody extends $dara.Model {
    * @remarks
    * The status. Valid values:
    * 
-   * - **success**: Successful.
-   * - **fail**: Failed.
+   * - **success**: Success.
+   * - **fail**: Failure.
    * 
    * @example
    * success
@@ -435,7 +435,7 @@ export class QueryContentResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The resource usage of the current query.
+   * The resource usage of this query.
    */
   usage?: QueryContentResponseBodyUsage;
   windowMatches?: QueryContentResponseBodyWindowMatches;

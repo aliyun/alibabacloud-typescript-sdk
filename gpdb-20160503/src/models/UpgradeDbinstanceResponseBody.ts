@@ -16,7 +16,7 @@ export class UpgradeDBInstanceResponseBody extends $dara.Model {
    * The order ID.
    * 
    * @example
-   * *********
+   * 9078397435946543
    */
   orderId?: string;
   /**

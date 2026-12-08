@@ -21,9 +21,9 @@ export class CreateDocumentCollectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The execution status of the operation. Valid values:
-   * - **success**: The operation is successful.
-   * - **fail**: The operation fails.
+   * The API execution status. Valid values:
+   * - **success**: The execution is successful.
+   * - **fail**: The execution fails.
    * 
    * @example
    * successs

@@ -2762,10 +2762,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a model service.
+   * Creates a model creation service.
    * 
    * @remarks
-   * Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+   * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param tmpReq - CreateModelServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2848,10 +2848,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a model service.
+   * Creates a model creation service.
    * 
    * @remarks
-   * Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+   * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param request - CreateModelServiceRequest
    * @returns CreateModelServiceResponse
@@ -3649,7 +3649,7 @@ export default class Client extends OpenApi {
    * Creates a Supabase project.
    * 
    * @remarks
-   * Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+   * This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
    * 
    * @param request - CreateSupabaseProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3680,6 +3680,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.diskPerformanceLevel)) {
       query["DiskPerformanceLevel"] = request.diskPerformanceLevel;
+    }
+
+    if (!$dara.isNull(request.enableMultiTenant)) {
+      query["EnableMultiTenant"] = request.enableMultiTenant;
     }
 
     if (!$dara.isNull(request.engineVersion)) {
@@ -3763,7 +3767,7 @@ export default class Client extends OpenApi {
    * Creates a Supabase project.
    * 
    * @remarks
-   * Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+   * This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
    * 
    * @param request - CreateSupabaseProjectRequest
    * @returns CreateSupabaseProjectResponse
@@ -4240,7 +4244,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes chunks from a document collection.
+   * Deletes document chunks.
    * 
    * @param tmpReq - DeleteChunksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4297,7 +4301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes chunks from a document collection.
+   * Deletes document chunks.
    * 
    * @param request - DeleteChunksRequest
    * @returns DeleteChunksResponse
@@ -4556,12 +4560,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a plan from an AnalyticDB for PostgreSQL instance.
-   * 
-   * @remarks
-   * If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * Deletes a plan for an AnalyticDB for PostgreSQL instance.
    * 
    * @param request - DeleteDBInstancePlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4600,12 +4599,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a plan from an AnalyticDB for PostgreSQL instance.
-   * 
-   * @remarks
-   * If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * Deletes a plan for an AnalyticDB for PostgreSQL instance.
    * 
    * @param request - DeleteDBInstancePlanRequest
    * @returns DeleteDBInstancePlanResponse
@@ -6629,9 +6623,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Usage notes
    * This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
-   * ## QPS limits
-   * The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-   * <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+   * ## QPS limit
+   * The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+   * <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6675,9 +6669,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Usage notes
    * This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
-   * ## QPS limits
-   * The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-   * <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+   * ## QPS limit
+   * The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+   * <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @returns DescribeDBInstanceAttributeResponse
@@ -9036,13 +9030,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a model service.
+   * Queries the model service.
    * 
    * @remarks
-   * ## Operation description
-   * You can call this operation to query the details of a model service.
-   * ## Rate limit
-   * The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+   * ## Usage notes
+   * This operation queries the details of a model service.
+   * ## QPS limit
+   * The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - DescribeModelServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9077,13 +9071,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a model service.
+   * Queries the model service.
    * 
    * @remarks
-   * ## Operation description
-   * You can call this operation to query the details of a model service.
-   * ## Rate limit
-   * The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+   * ## Usage notes
+   * This operation queries the details of a model service.
+   * ## QPS limit
+   * The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - DescribeModelServiceRequest
    * @returns DescribeModelServiceResponse
@@ -11152,7 +11146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specific account.
+   * Queries the details of a specific account.
    * 
    * @param request - GetAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11187,7 +11181,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about a specific account.
+   * Queries the details of a specific account.
    * 
    * @param request - GetAccountRequest
    * @returns GetAccountResponse
@@ -11733,7 +11727,7 @@ export default class Client extends OpenApi {
    * Queries the details of a Supabase instance.
    * 
    * @remarks
-   * Queries the details of a Supabase instance.
+   * This operation queries the details of a Supabase instance.
    * 
    * @param request - GetSupabaseProjectRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11771,7 +11765,7 @@ export default class Client extends OpenApi {
    * Queries the details of a Supabase instance.
    * 
    * @remarks
-   * Queries the details of a Supabase instance.
+   * This operation queries the details of a Supabase instance.
    * 
    * @param request - GetSupabaseProjectRequest
    * @returns GetSupabaseProjectResponse
@@ -17046,7 +17040,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves vectors and metadata from a specified document collection by using natural language.
+   * Retrieves vectors and metadata from a specified document collection by using natural language queries.
    * 
    * @param tmpReq - QueryContentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17197,7 +17191,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves vectors and metadata from a specified document collection by using natural language.
+   * Retrieves vectors and metadata from a specified document collection by using natural language queries.
    * 
    * @param request - QueryContentRequest
    * @returns QueryContentResponse
@@ -17277,7 +17271,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -17285,7 +17279,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       queryContentReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -18366,11 +18360,6 @@ export default class Client extends OpenApi {
   /**
    * Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
    * 
-   * @remarks
-   * You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
-   * 
    * @param request - SetDBInstancePlanStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns SetDBInstancePlanStatusResponse
@@ -18413,11 +18402,6 @@ export default class Client extends OpenApi {
 
   /**
    * Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
-   * 
-   * @remarks
-   * You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
    * 
    * @param request - SetDBInstancePlanStatusRequest
    * @returns SetDBInstancePlanStatusResponse
@@ -19172,12 +19156,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a plan for an AnalyticDB for PostgreSQL instance.
+   * Modifies a scheduled plan for AnalyticDB for PostgreSQL.
    * 
    * @remarks
-   * You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * - The instance must use the pay-as-you-go billing method.
+   * - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+   * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param request - UpdateDBInstancePlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19236,12 +19220,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a plan for an AnalyticDB for PostgreSQL instance.
+   * Modifies a scheduled plan for AnalyticDB for PostgreSQL.
    * 
    * @remarks
-   * You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
-   * ## Limits
-   * You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+   * - The instance must use the pay-as-you-go billing method.
+   * - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+   * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param request - UpdateDBInstancePlanRequest
    * @returns UpdateDBInstancePlanResponse
@@ -19307,7 +19291,7 @@ export default class Client extends OpenApi {
    * Upgrades the version of a Supabase project.
    * 
    * @remarks
-   * This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+   * Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
    * 
    * @param request - UpdateSupabaseVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19316,6 +19300,10 @@ export default class Client extends OpenApi {
   async updateSupabaseVersionWithOptions(request: $_model.UpdateSupabaseVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSupabaseVersionResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.enableMultiTenant)) {
+      query["EnableMultiTenant"] = request.enableMultiTenant;
+    }
+
     if (!$dara.isNull(request.minorVersion)) {
       query["MinorVersion"] = request.minorVersion;
     }
@@ -19349,7 +19337,7 @@ export default class Client extends OpenApi {
    * Upgrades the version of a Supabase project.
    * 
    * @remarks
-   * This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+   * Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
    * 
    * @param request - UpdateSupabaseVersionRequest
    * @returns UpdateSupabaseVersionResponse
@@ -19360,10 +19348,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the specifications of an AnalyticDB for PostgreSQL instance.
+   * Modifies the specifications of an AnalyticDB for PostgreSQL instance.
    * 
    * @remarks
-   * This operation does not support instances in storage reservation mode.
+   * This operation does not support modifying instances in reserved storage mode.
    * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param request - UpgradeDBInstanceRequest
@@ -19459,10 +19447,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the specifications of an AnalyticDB for PostgreSQL instance.
+   * Modifies the specifications of an AnalyticDB for PostgreSQL instance.
    * 
    * @remarks
-   * This operation does not support instances in storage reservation mode.
+   * This operation does not support modifying instances in reserved storage mode.
    * Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
    * 
    * @param request - UpgradeDBInstanceRequest
@@ -19807,7 +19795,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -19815,7 +19803,7 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       uploadDocumentAsyncReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
@@ -20165,7 +20153,7 @@ export default class Client extends OpenApi {
         contentType: "",
       });
       ossHeader = {
-        host: OpenApiUtil.getEndpoint(authResponseBody["Endpoint"], useAccelerate, this._endpointType),
+        host: authResponseBody["Endpoint"],
         OSSAccessKeyId: authResponseBody["AccessKeyId"],
         policy: authResponseBody["EncodedPolicy"],
         Signature: authResponseBody["Signature"],
@@ -20173,12 +20161,22 @@ export default class Client extends OpenApi {
         file: fileObj,
         success_action_status: "201",
       };
-      await this._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime);
+      await this._uploadOSSObject(authResponseBody["Bucket"], ossHeader, useAccelerate, runtime);
       upsertCollectionDataAsyncReq.fileUrl = `http://${authResponseBody["Bucket"]}.${authResponseBody["Endpoint"]}/${authResponseBody["ObjectKey"]}`;
     }
 
     let upsertCollectionDataAsyncResp = await this.upsertCollectionDataAsyncWithOptions(upsertCollectionDataAsyncReq, runtime);
     return upsertCollectionDataAsyncResp;
+  }
+
+  async _uploadOSSObject(bucketName: string, form: {[key: string]: any}, useAccelerate: boolean, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
+    let ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+    if (!$dara.isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+      return await this.postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+    }
+
+    form["host"] = OpenApiUtil.getEndpoint(String(form["host"]), useAccelerate, this._endpointType);
+    return await this._postOSSObject(bucketName, form, runtime);
   }
 
 }

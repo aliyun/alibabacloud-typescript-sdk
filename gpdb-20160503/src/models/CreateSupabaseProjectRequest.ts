@@ -7,9 +7,9 @@ export class CreateSupabaseProjectRequestTags extends $dara.Model {
    * @remarks
    * The tag key. Limits:
    * 
-   * - It cannot be an empty string.
-   * - It can be up to 128 characters in length.
-   * - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * - The tag key cannot be an empty string.
+   * - The tag key can be up to 128 characters in length.
+   * - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * test-key
@@ -17,7 +17,7 @@ export class CreateSupabaseProjectRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+   * The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
    * @example
    * test-value
@@ -49,7 +49,7 @@ export class CreateSupabaseProjectRequestTags extends $dara.Model {
 export class CreateSupabaseProjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The initial account password.
+   * The initial password of the account.
    * 
    * Password rules:
    * 
@@ -73,9 +73,9 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   autoScale?: boolean;
   /**
    * @remarks
-   * The backup set ID.
+   * The ID of the backup set.
    * 
-   * > You can call [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) to view the IDs of all backup sets under the target Supabase project.
+   * > You can call the [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) operation to query the IDs of all backup sets under the target Supabase project.
    * 
    * @example
    * 2176307784
@@ -83,7 +83,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   backupId?: string;
   /**
    * @remarks
-   * The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.
+   * The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -112,6 +112,11 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
    * PL0
    */
   diskPerformanceLevel?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.
+   */
+  enableMultiTenant?: boolean;
   /**
    * @remarks
    * The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.
@@ -149,12 +154,12 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.
+   * The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.
    * 
    * Valid values:
    * 
-   * - Month: month.
-   * - Year: year.
+   * - Month: months.
+   * - Year: years.
    * 
    * @example
    * Month
@@ -178,7 +183,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.
+   * The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.
    * 
    * This parameter is required.
    * 
@@ -188,7 +193,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   projectSpec?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region ID. Specifies the region where the query or operation is performed.
    * 
    * @example
    * cn-hangzhou
@@ -214,7 +219,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   srcProjectId?: string;
   /**
    * @remarks
-   * The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.
+   * The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.
    * 
    * @example
    * 50
@@ -227,7 +232,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   tags?: CreateSupabaseProjectRequestTags[];
   /**
    * @remarks
-   * The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.
+   * The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.
    * 
    * @example
    * 1
@@ -235,7 +240,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
   usedTime?: string;
   /**
    * @remarks
-   * The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.
+   * The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.
    * 
    * This parameter is required.
    * 
@@ -271,6 +276,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
       clientToken: 'ClientToken',
       createOptions: 'CreateOptions',
       diskPerformanceLevel: 'DiskPerformanceLevel',
+      enableMultiTenant: 'EnableMultiTenant',
       engineVersion: 'EngineVersion',
       lightweight: 'Lightweight',
       payType: 'PayType',
@@ -297,6 +303,7 @@ export class CreateSupabaseProjectRequest extends $dara.Model {
       clientToken: 'string',
       createOptions: 'string',
       diskPerformanceLevel: 'string',
+      enableMultiTenant: 'boolean',
       engineVersion: 'string',
       lightweight: 'boolean',
       payType: 'string',

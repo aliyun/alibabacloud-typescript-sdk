@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDBInstancePlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * gp-bp12ga6v69h86****
@@ -13,17 +13,17 @@ export class DeleteDBInstancePlanResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
-   * This parameter is returned only when the operation fails.
+   * This parameter is returned only when the API operation fails.
    * 
    * @example
-   * ****
+   * Sample error message
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the plan.
+   * The plan ID.
    * 
    * @example
    * 1234
@@ -31,7 +31,7 @@ export class DeleteDBInstancePlanResponseBody extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 34b32a0a-08ef-4a87-b6be-cdd988888888
@@ -39,7 +39,7 @@ export class DeleteDBInstancePlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The state of the operation.
+   * The execution status of the API operation.
    * 
    * If the operation is successful, **success** is returned. If the operation fails, this parameter is not returned.
    * 

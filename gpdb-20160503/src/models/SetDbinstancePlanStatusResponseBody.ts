@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class SetDBInstancePlanStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
-   * This parameter is returned only when the operation fails.
+   * This parameter is returned only when the API call fails.
    * 
    * @example
-   * ****
+   * Sample error message
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The ID of the plan.
+   * The plan ID.
    * 
    * @example
    * 1234
@@ -23,7 +23,7 @@ export class SetDBInstancePlanStatusResponseBody extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 34b32a0a-08ef-4a87-b6be-cdd988888888
@@ -31,9 +31,9 @@ export class SetDBInstancePlanStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The state of the operation.
+   * The execution status of the API operation.
    * 
-   * If the operation is successful, **success** is returned. If the operation fails, this parameter is not returned.
+   * If the call is successful, **success** is returned. If the call fails, this parameter is not returned.
    * 
    * @example
    * success

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The auto-pause duration in hours.
+   * The automatic pause time.
    * 
    * @example
    * 0.5
@@ -13,11 +13,9 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   appliedIdleTimeHours?: string;
   /**
    * @remarks
-   * Specifies whether **auto start/stop** is enabled.
-   * 
-   * Valid values:
-   * - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.
-   * - false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.
+   * Indicates whether the **auto-pause and resume** feature is enabled. Valid values:
+   * - true: enabled. After this feature is enabled, Supabase automatically pauses and resumes the instance based on traffic.
+   * - false: disabled. After this feature is disabled, the auto-pause and resume feature of Supabase is turned off.
    * 
    * @example
    * false
@@ -25,7 +23,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   autoScale?: string;
   /**
    * @remarks
-   * The creation time.
+   * The time when the instance was created.
    * 
    * @example
    * 2019-09-08T16:00:00Z
@@ -41,7 +39,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   DBSecurityIpList?: string;
   /**
    * @remarks
-   * The Supabase Dashboard password (not currently used).
+   * The password for the Supabase Dashboard. This parameter is not used.
    * 
    * @example
    * xxpassword
@@ -49,7 +47,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   dashboardPassword?: string;
   /**
    * @remarks
-   * The Supabase Dashboard username (not currently used).
+   * The username for the Supabase Dashboard. This parameter is not used.
    * 
    * @example
    * username
@@ -57,7 +55,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   dashboardUserName?: string;
   /**
    * @remarks
-   * The cloud disk performance level. Valid values:
+   * The performance level (PL) of the cloud disk. Valid values:
    * - PL0
    * - PL1
    * 
@@ -67,7 +65,47 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   diskPerformanceLevel?: string;
   /**
    * @remarks
-   * The database engine type.
+   * The upper limit of the dynamic elastic capacity. Unit: CU.
+   * 
+   * @example
+   * 8
+   */
+  elasticMaxCu?: number;
+  /**
+   * @remarks
+   * The lower limit of the dynamic elastic capacity. Unit: CU.
+   * 
+   * @example
+   * 1.5
+   */
+  elasticMinCu?: number;
+  /**
+   * @remarks
+   * Indicates whether dynamic elastic scaling is enabled for the instance. A value of true indicates that dynamic elastic scaling is enabled, and a value of false indicates that dynamic elastic scaling is disabled.
+   * 
+   * @example
+   * true
+   */
+  enableDynamicElastic?: boolean;
+  /**
+   * @remarks
+   * Indicates whether high availability is enabled for the instance. A value of true indicates that high availability is enabled, and a value of false indicates that high availability is disabled. This field is omitted when the status cannot be obtained.
+   * 
+   * @example
+   * true
+   */
+  enableHA?: boolean;
+  /**
+   * @remarks
+   * Indicates whether the multi-tenant mode is enabled for the instance. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled.
+   * 
+   * @example
+   * true
+   */
+  enableMultiTenant?: boolean;
+  /**
+   * @remarks
+   * The type of the database engine.
    * 
    * @example
    * postgres
@@ -75,7 +113,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The database DPI engine version.
+   * The DPI engine version.
    * 
    * @example
    * 15
@@ -83,7 +121,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The elastic network interface controller (NIC) ID.
+   * The ID of the elastic network interface controller (NIC).
    * 
    * @example
    * eni-xxxxxx
@@ -91,7 +129,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   eni?: string;
   /**
    * @remarks
-   * The current instance version.
+   * The current version of the instance.
    * 
    * @example
    * v1.0.3
@@ -99,7 +137,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   instanceVersion?: string;
   /**
    * @remarks
-   * Indicates whether the project is a lightweight edition.
+   * Indicates whether the project is a lightweight project.
    * 
    * @example
    * false
@@ -108,9 +146,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
    * - POSTPAY: pay-as-you-go.
-   * 
    * - PREPAY: subscription.
    * 
    * @example
@@ -119,7 +155,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The Supabase Dashboard internal network connection string.
+   * The internal network connection string for the Supabase Dashboard.
    * 
    * @example
    * 192.168.0.11
@@ -135,7 +171,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   projectDescription?: string;
   /**
    * @remarks
-   * The Supabase instance ID.
+   * The instance ID of the Supabase instance.
    * 
    * @example
    * sbp-545434
@@ -143,7 +179,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
-   * The Supabase project name.
+   * The name of the Supabase project.
    * 
    * @example
    * supabase_project
@@ -151,7 +187,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The Supabase instance specifications.
+   * The specifications of the Supabase instance.
    * 
    * @example
    * 1C1G
@@ -159,7 +195,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   projectSpec?: string;
   /**
    * @remarks
-   * The Supabase Dashboard public network connection string.
+   * The public network connection string for the Supabase Dashboard.
    * 
    * @example
    * 10.154.11.10
@@ -168,7 +204,6 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
    * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
    * 
    * @example
@@ -185,7 +220,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of IP addresses in the IP whitelist group, separated by commas.
+   * The IP addresses in the IP whitelist, separated by commas.
    * 
    * @example
    * 127.0.0.1
@@ -193,7 +228,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   securityIpList?: string;
   /**
    * @remarks
-   * The Supabase instance status.
+   * The status of the Supabase instance.
    * 
    * @example
    * running
@@ -201,7 +236,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The storage size, in GB.
+   * The size of the storage space. Unit: GB.
    * 
    * @example
    * 2
@@ -221,7 +256,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The vSwitch ID. This parameter is required if a VPC ID is specified.
+   * The vSwitch ID. This parameter is required if the VPC ID is specified.
    * 
    * @example
    * vsw-bp1cpq8mr64paltkb****
@@ -230,7 +265,7 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The VPC ID.
-   * >  - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
+   * > - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
    * > - This parameter is required.
    * 
    * @example
@@ -240,7 +275,6 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
    * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available zone IDs.
    * 
    * @example
@@ -256,6 +290,11 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
       dashboardPassword: 'DashboardPassword',
       dashboardUserName: 'DashboardUserName',
       diskPerformanceLevel: 'DiskPerformanceLevel',
+      elasticMaxCu: 'ElasticMaxCu',
+      elasticMinCu: 'ElasticMinCu',
+      enableDynamicElastic: 'EnableDynamicElastic',
+      enableHA: 'EnableHA',
+      enableMultiTenant: 'EnableMultiTenant',
       engine: 'Engine',
       engineVersion: 'EngineVersion',
       eni: 'Eni',
@@ -289,6 +328,11 @@ export class GetSupabaseProjectResponseBody extends $dara.Model {
       dashboardPassword: 'string',
       dashboardUserName: 'string',
       diskPerformanceLevel: 'string',
+      elasticMaxCu: 'number',
+      elasticMinCu: 'number',
+      enableDynamicElastic: 'boolean',
+      enableHA: 'boolean',
+      enableMultiTenant: 'boolean',
       engine: 'string',
       engineVersion: 'string',
       eni: 'string',

@@ -45,7 +45,7 @@ export class DescribeModelServiceResponseBody extends $dara.Model {
    * The model parameters.
    * 
    * @example
-   * 暂未开放
+   * Not yet available
    */
   modelParams?: { [key: string]: any };
   /**
@@ -82,7 +82,7 @@ export class DescribeModelServiceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of IP addresses in the IP whitelist, separated by commas.
+   * The list of IP addresses in the IP whitelist group, separated by commas.
    * 
    * @example
    * 127.0.0.1

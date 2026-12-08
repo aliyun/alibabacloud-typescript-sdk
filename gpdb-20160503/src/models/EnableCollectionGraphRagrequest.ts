@@ -7,7 +7,7 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
    * @remarks
    * The name of the document collection.
    * 
-   * > The document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
+   * > A document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
    * 
    * This parameter is required.
    * 
@@ -34,9 +34,6 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
    * > This parameter is required when knowledge graph construction is enabled.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * Location
    */
   entityTypes?: string[];
   /**
@@ -44,7 +41,7 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
    * The name of the large language model (LLM).
    * 
    * > Valid values:
-   * > - knowledge-extract-standard: Default value.
+   * > - knowledge-extract-standard: the default value.
    * > - knowledge-extract-mini
    * 
    * > This parameter takes effect only when knowledge graph construction is enabled.
@@ -56,7 +53,7 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
   /**
    * @remarks
    * The language used to construct the knowledge graph. Valid values:
-   * - Simplified Chinese: Simplified Chinese. Default value.
+   * - Simplified Chinese: simplified Chinese. Default value.
    * - English: English.
    * 
    * > This parameter takes effect only when knowledge graph construction is enabled.
@@ -99,7 +96,7 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The password for the namespace.
+   * The password corresponding to the namespace.
    * 
    * > This value is specified when you call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation.
    * 
@@ -129,9 +126,6 @@ export class EnableCollectionGraphRAGRequest extends $dara.Model {
    * > This parameter is required when knowledge graph construction is enabled.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * Occurred
    */
   relationshipTypes?: string[];
   static names(): { [key: string]: string } {

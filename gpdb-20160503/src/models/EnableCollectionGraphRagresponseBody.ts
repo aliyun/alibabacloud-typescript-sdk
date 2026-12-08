@@ -30,8 +30,8 @@ export class EnableCollectionGraphRAGResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status. Valid values:
-   * - **success**: Success.
-   * - **fail**: Failure.
+   * - **success**: The operation is successful.
+   * - **fail**: The operation failed.
    * 
    * @example
    * success

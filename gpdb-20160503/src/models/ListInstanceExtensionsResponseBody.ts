@@ -21,7 +21,7 @@ export class ListInstanceExtensionsResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The extension ID.
+   * The ID of the extension.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListInstanceExtensionsResponseBodyItems extends $dara.Model {
   extensionId?: string;
   /**
    * @remarks
-   * The names of the databases in which the extension is installed.
+   * The databases where the extension is installed.
    * 
    * @example
    * test
@@ -37,7 +37,7 @@ export class ListInstanceExtensionsResponseBodyItems extends $dara.Model {
   installedDatabases?: string;
   /**
    * @remarks
-   * Indicates whether an instance restart is required after you install the extension for the extension to take effect.
+   * Specifies whether the instance must be restarted to install the extension.
    * 
    * @example
    * false
@@ -105,7 +105,7 @@ export class ListInstanceExtensionsResponseBodyItems extends $dara.Model {
 export class ListInstanceExtensionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried extensions.
+   * The extensions.
    */
   items?: ListInstanceExtensionsResponseBodyItems[];
   /**
@@ -118,7 +118,7 @@ export class ListInstanceExtensionsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries on the current page.
    * 
    * @example
    * 20
@@ -134,7 +134,7 @@ export class ListInstanceExtensionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

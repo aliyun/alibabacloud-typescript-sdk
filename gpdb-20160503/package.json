@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/gpdb20160503",
-  "version": "3.16.1",
+  "version": "3.16.3",
   "description": "",
   "main": "dist/client.js",
   "scripts": {
@@ -22,7 +22,7 @@
     "@darabonba/typescript": "^1.0.0",
     "@alicloud/gateway-pop": "^0.0.8",
     "@alicloud/credentials": "^2.4.2",
-    "@alicloud/openapi-core": "^1.0.8"
+    "@alicloud/openapi-core": "^1.0.10"
   },
   "files": [
     "dist",

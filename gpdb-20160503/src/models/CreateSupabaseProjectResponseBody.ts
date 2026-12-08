@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSupabaseProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The associated order ID.
+   * The ID of the associated order.
    * 
    * @example
    * 278880417310796
