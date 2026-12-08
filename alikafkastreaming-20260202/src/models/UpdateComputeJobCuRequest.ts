@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateComputeJobCuRequest extends $dara.Model {
   /**
    * @remarks
-   * **The CU limit for the job.**
+   * **The CU limit of the job.**
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class UpdateComputeJobCuRequest extends $dara.Model {
   cuLimit?: number;
   /**
    * @remarks
-   * **The reserved CUs for the job.**
+   * **The reserved CUs of the job.**
    * 
-   * > The number of reserved CUs must not exceed the CU limit.
+   * > The reserved CUs must not exceed the CU limit.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class UpdateComputeJobCuRequest extends $dara.Model {
   cuReserved?: number;
   /**
    * @remarks
-   * **The compute instance ID.**
+   * **The computing instance ID.**
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class UpdateComputeJobCuRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * **The name of the compute job.**
+   * **The name of the computing job.**
    * 
    * This parameter is required.
    * 

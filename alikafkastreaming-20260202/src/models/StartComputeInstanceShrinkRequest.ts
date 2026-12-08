@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartComputeInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -33,6 +33,14 @@ export class StartComputeInstanceShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
+   * The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.
+   * 
+   * @example
+   * sg-bp1a2b3c4d5e6f7g8h9i
+   */
+  securityGroup?: string;
+  /**
+   * @remarks
    * The list of vSwitch IDs.
    * 
    * This parameter is required.
@@ -53,6 +61,7 @@ export class StartComputeInstanceShrinkRequest extends $dara.Model {
       instanceId: 'InstanceId',
       instanceName: 'InstanceName',
       regionId: 'RegionId',
+      securityGroup: 'SecurityGroup',
       vSwitchIdsShrink: 'VSwitchIds',
       vpcId: 'VpcId',
     };
@@ -63,6 +72,7 @@ export class StartComputeInstanceShrinkRequest extends $dara.Model {
       instanceId: 'string',
       instanceName: 'string',
       regionId: 'string',
+      securityGroup: 'string',
       vSwitchIdsShrink: 'string',
       vpcId: 'string',
     };

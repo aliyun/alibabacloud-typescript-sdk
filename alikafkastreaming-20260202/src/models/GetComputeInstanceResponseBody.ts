@@ -89,6 +89,17 @@ export class GetComputeInstanceResponseBodyData extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
+   * The ID of the security group configured during the deployment of the stream compute instance.
+   * 
+   * @example
+   * sg-bp1a2b3c4d5e6f7g8h9i
+   * 
+   * **if can be null:**
+   * true
+   */
+  securityGroupId?: string;
+  /**
+   * @remarks
    * The service status of the instance.
    * 
    * @example
@@ -136,6 +147,7 @@ export class GetComputeInstanceResponseBodyData extends $dara.Model {
       instanceName: 'InstanceName',
       regionId: 'RegionId',
       resourceGroupId: 'ResourceGroupId',
+      securityGroupId: 'SecurityGroupId',
       serviceStatus: 'ServiceStatus',
       totalJobs: 'TotalJobs',
       totalRunningJobs: 'TotalRunningJobs',
@@ -156,6 +168,7 @@ export class GetComputeInstanceResponseBodyData extends $dara.Model {
       instanceName: 'string',
       regionId: 'string',
       resourceGroupId: 'string',
+      securityGroupId: 'string',
       serviceStatus: 'string',
       totalJobs: 'number',
       totalRunningJobs: 'number',
@@ -187,7 +200,7 @@ export class GetComputeInstanceResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetComputeInstanceResponseBodyData;
   /**
