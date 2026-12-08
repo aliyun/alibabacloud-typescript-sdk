@@ -13,7 +13,7 @@ export class VerifyPythonFileRequest extends $dara.Model {
    * import logging
    * def execute (params):
    *   success=True
-   *   message=\\"OK\\"
+   *   message=\"OK\"
    *   data=[]
    *   return (success,message,data)
    */

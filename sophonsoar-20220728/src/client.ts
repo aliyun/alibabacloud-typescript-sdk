@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,9 +12,11 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "sophonsoar";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
-      'ap-southeast-1': "sophonsoar.ap-southeast-1.aliyuncs.com",
       public: "sophonsoar.aliyuncs.com",
     };
     this.checkConfig(config);
@@ -34,7 +37,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Compares the configurations of two published playbook versions.
+   * Compares the configuration information of two published versions of a playbook.
    * 
    * @param request - ComparePlaybooksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -77,7 +80,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Compares the configurations of two published playbook versions.
+   * Compares the configuration information of two published versions of a playbook.
    * 
    * @param request - ComparePlaybooksRequest
    * @returns ComparePlaybooksResponse
@@ -88,10 +91,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Convert XML configuration.
+   * Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
    * 
    * @remarks
-   * Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+   * Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
    * 
    * @param request - ConvertPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -136,10 +139,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Convert XML configuration.
+   * Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
    * 
    * @remarks
-   * Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+   * Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
    * 
    * @param request - ConvertPlaybookRequest
    * @returns ConvertPlaybookResponse
@@ -153,7 +156,7 @@ export default class Client extends OpenApi {
    * Copies a playbook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - CopyPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -213,7 +216,7 @@ export default class Client extends OpenApi {
    * Copies a playbook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - CopyPlaybookRequest
    * @returns CopyPlaybookResponse
@@ -224,7 +227,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new playbook.
+   * Creates an initialized playbook.
    * 
    * @param request - CreatePlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -275,7 +278,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new playbook.
+   * Creates an initialized playbook.
    * 
    * @param request - CreatePlaybookRequest
    * @returns CreatePlaybookResponse
@@ -340,7 +343,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a component asset.
+   * Deletes the asset information of a component configuration.
    * 
    * @param request - DeleteComponentAssetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -375,7 +378,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a component asset.
+   * Deletes the asset information of a component configuration.
    * 
    * @param request - DeleteComponentAssetRequest
    * @returns DeleteComponentAssetResponse
@@ -432,7 +435,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+   * Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+   * 
+   * @remarks
+   * Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
    * 
    * @param request - DescribeComponentAssetFormRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -459,7 +465,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+   * Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+   * 
+   * @remarks
+   * Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
    * 
    * @param request - DescribeComponentAssetFormRequest
    * @returns DescribeComponentAssetFormResponse
@@ -470,7 +479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the asset list for a component.
+   * Retrieves the list of assets for a specified component.
    * 
    * @param request - DescribeComponentAssetsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -497,7 +506,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the asset list for a component.
+   * Retrieves the list of assets for a specified component.
    * 
    * @param request - DescribeComponentAssetsRequest
    * @returns DescribeComponentAssetsResponse
@@ -508,7 +517,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of standard components that you can use.
+   * Retrieves the list of common components available to the user.
    * 
    * @param request - DescribeComponentListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -535,7 +544,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of standard components that you can use.
+   * Retrieves the list of common components available to the user.
    * 
    * @param request - DescribeComponentListRequest
    * @returns DescribeComponentListResponse
@@ -546,7 +555,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of predefined components.
+   * Retrieves the list of predefined components available to the user.
    * 
    * @param request - DescribeComponentPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -573,7 +582,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of predefined components.
+   * Retrieves the list of predefined components available to the user.
    * 
    * @param request - DescribeComponentPlaybookRequest
    * @returns DescribeComponentPlaybookResponse
@@ -584,7 +593,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the JavaScript (JS) file that a component uses to render the page.
+   * Retrieves the JavaScript file of a component for page rendering.
+   * 
+   * @remarks
+   * When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
    * 
    * @param request - DescribeComponentsJsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -611,7 +623,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the JavaScript (JS) file that a component uses to render the page.
+   * Retrieves the JavaScript file of a component for page rendering.
+   * 
+   * @remarks
+   * When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
    * 
    * @param request - DescribeComponentsJsRequest
    * @returns DescribeComponentsJsResponse
@@ -622,7 +637,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of distinct playbook releases.
+   * Retrieves a list of deduplicated published playbook versions.
+   * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
    * 
    * @param request - DescribeDistinctReleasesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -649,7 +667,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of distinct playbook releases.
+   * Retrieves a list of deduplicated published playbook versions.
+   * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0** indicates the current Alibaba Cloud account view, and **1** indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
    * 
    * @param request - DescribeDistinctReleasesRequest
    * @returns DescribeDistinctReleasesResponse
@@ -660,7 +681,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the enumeration information for a product.
+   * Retrieves the enumeration information required by the product.
    * 
    * @param request - DescribeEnumItemsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -687,7 +708,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the enumeration information for a product.
+   * Retrieves the enumeration information required by the product.
    * 
    * @param request - DescribeEnumItemsRequest
    * @returns DescribeEnumItemsResponse
@@ -698,7 +719,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of executable playbooks that are used to configure automated response plans.
+   * Retrieves a list of executable playbooks for configuring an automatic response plan.
    * 
    * @param request - DescribeExecutePlaybooksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -725,7 +746,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of executable playbooks that are used to configure automated response plans.
+   * Retrieves a list of executable playbooks for configuring an automatic response plan.
    * 
    * @param request - DescribeExecutePlaybooksRequest
    * @returns DescribeExecutePlaybooksResponse
@@ -736,7 +757,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves global configuration information for the product.
+   * Retrieves the global and general configuration information for the service.
+   * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
    * 
    * @param request - DescribeFieldRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -763,7 +787,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves global configuration information for the product.
+   * Retrieves the global and general configuration information for the service.
+   * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0** indicates the view of the current Alibaba Cloud account, and a value of **1** indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
    * 
    * @param request - DescribeFieldRequest
    * @returns DescribeFieldResponse
@@ -774,10 +801,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries groups of Alibaba Cloud services.
+   * Retrieves the group list of Alibaba Cloud products.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeGroupProductionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -804,10 +831,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries groups of Alibaba Cloud services.
+   * Retrieves the group list of Alibaba Cloud products.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeGroupProductionsRequest
    * @returns DescribeGroupProductionsResponse
@@ -818,7 +845,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the output structure of each node in a playbook based on the latest execution record.
+   * Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
    * 
    * @param request - DescribeLatestRecordSchemaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -845,7 +872,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the output structure of each node in a playbook based on the latest execution record.
+   * Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
    * 
    * @param request - DescribeLatestRecordSchemaRequest
    * @returns DescribeLatestRecordSchemaResponse
@@ -894,10 +921,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries notification templates.
+   * Queries the list of notification message templates.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeNotifyTemplateListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -924,10 +951,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries notification templates.
+   * Queries the list of notification message templates.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeNotifyTemplateListRequest
    * @returns DescribeNotifyTemplateListResponse
@@ -938,10 +965,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an API operation.
+   * Retrieves the details of a product API.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeOpenApiInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -968,10 +995,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an API operation.
+   * Retrieves the details of a product API.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeOpenApiInfoRequest
    * @returns DescribeOpenApiInfoResponse
@@ -982,10 +1009,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the API list for a product.
+   * Retrieves the list of API operations for a product.
    * 
    * @remarks
-   * Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeOpenApiListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1012,10 +1039,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the API list for a product.
+   * Retrieves the list of API operations for a product.
    * 
    * @remarks
-   * Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeOpenApiListRequest
    * @returns DescribeOpenApiListResponse
@@ -1026,7 +1053,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the XML configuration of a playbook.
+   * Retrieves the XML configuration information of a playbook.
    * 
    * @param request - DescribePlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1053,7 +1080,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the XML configuration of a playbook.
+   * Retrieves the XML configuration information of a playbook.
    * 
    * @param request - DescribePlaybookRequest
    * @returns DescribePlaybookResponse
@@ -1064,7 +1091,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the input and output parameter configurations for a playbook.
+   * Retrieves the configuration information of the input and output parameters for a playbook.
    * 
    * @param request - DescribePlaybookInputOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1091,7 +1118,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the input and output parameter configurations for a playbook.
+   * Retrieves the configuration information of the input and output parameters for a playbook.
    * 
    * @param request - DescribePlaybookInputOutputRequest
    * @returns DescribePlaybookInputOutputResponse
@@ -1254,10 +1281,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of playbooks.
+   * Retrieves a list of playbooks.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribePlaybooksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1284,10 +1311,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of playbooks.
+   * Retrieves a list of playbooks.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribePlaybooksRequest
    * @returns DescribePlaybooksResponse
@@ -1351,7 +1378,7 @@ export default class Client extends OpenApi {
    * Retrieves statistics information.
    * 
    * @remarks
-   * Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeProcessStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1381,7 +1408,7 @@ export default class Client extends OpenApi {
    * Retrieves statistics information.
    * 
    * @remarks
-   * Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeProcessStatisticsRequest
    * @returns DescribeProcessStatisticsResponse
@@ -1430,10 +1457,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of disposal tasks.
+   * Queries the list of response tasks.
    * 
    * @remarks
-   * Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+   * Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - DescribeProcessTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1560,10 +1587,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of disposal tasks.
+   * Queries the list of response tasks.
    * 
    * @remarks
-   * Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+   * Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - DescribeProcessTasksRequest
    * @returns DescribeProcessTasksResponse
@@ -1768,10 +1795,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the API operations of a cloud service provider.
+   * Queries the list of OpenAPIs from cloud vendors.
    * 
    * @remarks
-   * Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeVendorApiListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1822,10 +1849,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the API operations of a cloud service provider.
+   * Queries the list of OpenAPIs from cloud vendors.
    * 
    * @remarks
-   * Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - DescribeVendorApiListRequest
    * @returns DescribeVendorApiListResponse
@@ -2088,6 +2115,9 @@ export default class Client extends OpenApi {
   /**
    * Retrieves a list of all playbooks.
    * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+   * 
    * @param request - QueryTreeDataRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns QueryTreeDataResponse
@@ -2115,6 +2145,9 @@ export default class Client extends OpenApi {
   /**
    * Retrieves a list of all playbooks.
    * 
+   * @remarks
+   * When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0** specifies the current Alibaba Cloud account view, and **1** specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+   * 
    * @param request - QueryTreeDataRequest
    * @returns QueryTreeDataResponse
    */
@@ -2124,7 +2157,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+   * Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+   * 
+   * @remarks
+   * This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
    * 
    * @param request - RevertPlaybookReleaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2163,7 +2199,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+   * Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+   * 
+   * @remarks
+   * This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
    * 
    * @param request - RevertPlaybookReleaseRequest
    * @returns RevertPlaybookReleaseResponse
@@ -2174,10 +2213,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs the notification component to send an email message.
+   * Sends a message by using the email notification component.
    * 
    * @remarks
-   * Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithEmailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2248,10 +2287,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs the notification component to send an email message.
+   * Sends a message by using the email notification component.
    * 
    * @remarks
-   * Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithEmailRequest
    * @returns RunNotifyComponentWithEmailResponse
@@ -2262,10 +2301,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a message using the notification component in Message Center.
+   * Executes the notification component to send a message through Message Center.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithMessageCenterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2340,10 +2379,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a message using the notification component in Message Center.
+   * Executes the notification component to send a message through Message Center.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithMessageCenterRequest
    * @returns RunNotifyComponentWithMessageCenterResponse
@@ -2354,10 +2393,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a message from a notification component using a webhook.
+   * Sends a message by using the notification component webhook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithWebhookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2432,10 +2471,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a message from a notification component using a webhook.
+   * Sends a message by using the notification component webhook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+   * Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
    * 
    * @param request - RunNotifyComponentWithWebhookRequest
    * @returns RunNotifyComponentWithWebhookResponse
@@ -2446,10 +2485,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a Python 3 code snippet for data processing.
+   * Submits and executes a Python 3 code snippet for data processing only.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+   * Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - RunPython3ScriptRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2498,10 +2537,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes a Python 3 code snippet for data processing.
+   * Submits and executes a Python 3 code snippet for data processing only.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+   * Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - RunPython3ScriptRequest
    * @returns RunPython3ScriptResponse
@@ -2515,7 +2554,7 @@ export default class Client extends OpenApi {
    * Triggers an enabled custom or predefined playbook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+   * Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
    * 
    * @param request - TriggerPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2553,7 +2592,7 @@ export default class Client extends OpenApi {
    * Triggers an enabled custom or predefined playbook.
    * 
    * @remarks
-   * Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+   * Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
    * 
    * @param request - TriggerPlaybookRequest
    * @returns TriggerPlaybookResponse
@@ -2612,10 +2651,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers a playbook or a response command.
+   * Triggers the execution of a playbook or a response command.
    * 
    * @remarks
-   * Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+   * Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - TriggerSophonPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2666,10 +2705,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers a playbook or a response command.
+   * Triggers the execution of a playbook or a response command.
    * 
    * @remarks
-   * Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+   * Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
    * 
    * @param request - TriggerSophonPlaybookRequest
    * @returns TriggerSophonPlaybookResponse
@@ -2680,7 +2719,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies that a playbook configuration is correct and its orchestration logic is valid.
+   * Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
    * 
    * @param request - VerifyPlaybookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2715,7 +2754,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Verifies that a playbook configuration is correct and its orchestration logic is valid.
+   * Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
    * 
    * @param request - VerifyPlaybookRequest
    * @returns VerifyPlaybookResponse

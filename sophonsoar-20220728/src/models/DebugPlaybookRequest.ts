@@ -17,9 +17,7 @@ export class DebugPlaybookRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * The UUID of the playbook. You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -40,9 +38,7 @@ export class DebugPlaybookRequest extends $dara.Model {
   record?: string;
   /**
    * @remarks
-   * The XML configuration of the playbook.
-   * 
-   * > Call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
+   * The XML configuration of the playbook. You can call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
    * 
    * This parameter is required.
    * 

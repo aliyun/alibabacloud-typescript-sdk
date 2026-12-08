@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOpenApiListRequest extends $dara.Model {
   /**
    * @remarks
-   * The API name.
+   * The name of the API.
    * 
    * @example
    * DescribePopApiItemList
@@ -13,9 +13,8 @@ export class DescribeOpenApiListRequest extends $dara.Model {
   apiName?: string;
   /**
    * @remarks
-   * The API version number.
-   * 
-   * > Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) API to get this parameter.
+   * The version number of the API.
+   * >Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,10 +24,8 @@ export class DescribeOpenApiListRequest extends $dara.Model {
   apiVersion?: string;
   /**
    * @remarks
-   * The language type for requests and responses. The default value is **zh**. Values:
-   * 
+   * The language type for requests and responses. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -37,7 +34,7 @@ export class DescribeOpenApiListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The POP CODE of the Alibaba Cloud product API.
+   * The POP code of the Alibaba Cloud product API.
    * 
    * This parameter is required.
    * 
@@ -47,7 +44,7 @@ export class DescribeOpenApiListRequest extends $dara.Model {
   popCode?: string;
   /**
    * @remarks
-   * The user ID of the member whose perspective the administrator switches to.
+   * The user ID used when an administrator switches to the perspective of another member.
    * 
    * @example
    * 137602xxx8718726
@@ -55,11 +52,10 @@ export class DescribeOpenApiListRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The view type. The default is 0. Values:
+   * The view type. Default value: 0. Valid values:
    * 
-   * - 0: Current Alibaba Cloud account view.
-   * 
-   * - 1: View of all accounts under the enterprise.
+   * - 0: the view of the current Alibaba Cloud account.
+   * - 1: the view of all accounts within the enterprise.
    * 
    * @example
    * 0

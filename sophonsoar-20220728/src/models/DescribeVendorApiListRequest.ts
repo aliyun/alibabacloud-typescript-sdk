@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVendorApiListRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the Alibaba Cloud product interface, supporting fuzzy search.
+   * The name of the Alibaba Cloud product API. Fuzzy search is supported.
    * 
    * @example
    * AddAssetCleanConfig
@@ -13,7 +13,7 @@ export class DescribeVendorApiListRequest extends $dara.Model {
   apiName?: string;
   /**
    * @remarks
-   * Keyword.
+   * The keyword.
    * 
    * @example
    * Create
@@ -21,7 +21,7 @@ export class DescribeVendorApiListRequest extends $dara.Model {
   keyWord?: string;
   /**
    * @remarks
-   * The current page number for pagination. The default value is 1.
+   * The page number of the current page. Default value: 1.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeVendorApiListRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page when displaying paginated results. The default is 10.
+   * The number of entries per page. Default value: 10.
    * 
    * @example
    * 10
@@ -37,8 +37,8 @@ export class DescribeVendorApiListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Vendor\\"s product identifier:
-   * - **waf**: Web Application Firewall.
+   * The product code of the vendor. Valid values:
+   * - **waf**: Web Application Firewall (WAF).
    * - **cfw**: Cloud Firewall.
    * 
    * @example
@@ -47,9 +47,9 @@ export class DescribeVendorApiListRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * Vendor code:
+   * The vendor code. Valid values:
    * - **Tencent**: Tencent.
-   * - **HUAWEICLOUD**: Huawei.
+   * - **HUAWEICLOUD:** Huawei.
    * - **Azure**: Microsoft Azure.
    * - **AWS**: Amazon Web Services.
    * - **Chaitin**: Chaitin.

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   /**
    * @remarks
-   * Advanced configuration for the API.
+   * The advanced configuration of the API.
    * 
    * @example
    * {
@@ -15,7 +15,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   advanceConfig?: string;
   /**
    * @remarks
-   * The name of the vendor\\"s API.
+   * The API name of the vendor.
    * 
    * @example
    * VerifyMobile
@@ -23,7 +23,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   apiName?: string;
   /**
    * @remarks
-   * The version number of the API.
+   * The API version.
    * 
    * @example
    * 2017-08-01
@@ -31,11 +31,11 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   apiVersion?: string;
   /**
    * @remarks
-   * Request methods: 
-   * - **POST**: POST request method. 
-   * - **GET**: GET request method. 
-   * - **PUT**: PUT request method. 
-   * - **DELETE**: DELETE request method.
+   * The request method. Valid values:
+   * - **POST**: POST.
+   * - **GET**: GET.
+   * - **PUT**: PUT.
+   * - **DELETE**: DELETE.
    * 
    * @example
    * POST
@@ -43,7 +43,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * Indicates whether advanced configuration is included.
+   * Indicates whether advanced configuration is included. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -53,7 +53,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   needAdvanceConfig?: boolean;
   /**
    * @remarks
-   * Indicates whether pagination is needed.
+   * Indicates whether pagination is required. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -63,15 +63,15 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   needPageInfo?: boolean;
   /**
    * @remarks
-   * Information displayed on the page.
+   * The page display information.
    * 
    * @example
-   * {\\"Count\\": 10, \\"TotalCount\\": 23, \\"PageSize\\": 10, \\"CurrentPage\\": 1}
+   * {\"Count\": 10, \"TotalCount\": 23, \"PageSize\": 10, \"CurrentPage\": 1}
    */
   pageInfo?: string;
   /**
    * @remarks
-   * Interface request parameter configuration information.
+   * The request parameter configuration of the API.
    * 
    * @example
    * [
@@ -87,8 +87,8 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   parameter?: string;
   /**
    * @remarks
-   * Vendor\\"s product identifier:
-   * - **waf**: Web Application Firewall.
+   * The product code of the vendor. Valid values:
+   * - **waf**: Web Application Firewall (WAF).
    * - **cfw**: Cloud Firewall.
    * 
    * @example
@@ -97,7 +97,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * Default domain of the product.
+   * The default domain name of the product.
    * 
    * @example
    * cfw.xxx.com
@@ -105,7 +105,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   productDomain?: string;
   /**
    * @remarks
-   * Product name.
+   * The product name.
    * 
    * @example
    * waf
@@ -113,9 +113,9 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   productName?: string;
   /**
    * @remarks
-   * Request protocol. Values:
-   * - **http**: HTTP request protocol.
-   * - **https**: HTTPS request protocol.
+   * The request protocol. Valid values:
+   * - **http**: HTTP.
+   * - **https**: HTTPS.
    * 
    * @example
    * https
@@ -123,9 +123,9 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * Vendor code:
+   * The vendor code. Valid values:
    * - **Tencent**: Tencent.
-   * - **HUAWEICLOUD**: Huawei.
+   * - **HUAWEICLOUD:** Huawei.
    * - **Azure**: Microsoft Azure.
    * - **AWS**: Amazon Web Services.
    * - **Chaitin**: Chaitin.
@@ -182,7 +182,7 @@ export class DescribeVendorApiListResponseBodyApiList extends $dara.Model {
 export class DescribeVendorApiListResponseBodyPage extends $dara.Model {
   /**
    * @remarks
-   * The current page number in the pagination query.
+   * The page number of the current page.
    * 
    * @example
    * 1
@@ -190,7 +190,7 @@ export class DescribeVendorApiListResponseBodyPage extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items displayed per page in the pagination query.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -198,7 +198,7 @@ export class DescribeVendorApiListResponseBodyPage extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Total number of items.
+   * The total number of entries.
    * 
    * @example
    * 100
@@ -232,17 +232,17 @@ export class DescribeVendorApiListResponseBodyPage extends $dara.Model {
 export class DescribeVendorApiListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Product information.
+   * The product information.
    */
   apiList?: DescribeVendorApiListResponseBodyApiList[];
   /**
    * @remarks
-   * Pagination query information.
+   * The pagination information.
    */
   page?: DescribeVendorApiListResponseBodyPage;
   /**
    * @remarks
-   * The ID of this call request, which is a unique identifier generated by Alibaba Cloud for the request, and can be used to troubleshoot and locate issues.
+   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * E7698CFB-****-5840-8EC9-691B86729E94

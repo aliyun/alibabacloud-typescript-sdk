@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupProductionsResponseBodyDataProductionsPolicyList extends $dara.Model {
   /**
    * @remarks
-   * The name of the RAM policy.
+   * The RAM policy name.
    * 
    * @example
    * AliyunRAMReadOnlyAccess
@@ -13,13 +13,12 @@ export class DescribeGroupProductionsResponseBodyDataProductionsPolicyList exten
   policyName?: string;
   /**
    * @remarks
-   * The type of the RAM policy. Valid values:
-   * 
-   * *   **All**: permissions.
-   * *   **Read-only**: permissions.
+   * The RAM policy type. Valid values:
+   * - Full permissions
+   * - Read-only permissions
    * 
    * @example
-   * Read-only permission
+   * Read-only permissions
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -48,7 +47,7 @@ export class DescribeGroupProductionsResponseBodyDataProductionsPolicyList exten
 export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.Model {
   /**
    * @remarks
-   * The code of the cloud service.
+   * The cloud product code.
    * 
    * @example
    * Rds
@@ -56,7 +55,7 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   code?: string;
   /**
    * @remarks
-   * The default requested domain name.
+   * The default request domain name.
    * 
    * @example
    * rds.aliyuncs.com
@@ -72,28 +71,28 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   defaultVersion?: string;
   /**
    * @remarks
-   * The description of the cloud service.
+   * The description of the cloud product.
    * 
    * @example
-   * ApsaraDB
+   * Cloud Database
    */
   description?: string;
   /**
    * @remarks
-   * The requested domain names.
+   * All domain names.
    */
   fullDomains?: string[];
   /**
    * @remarks
-   * The name of the group.
+   * The group name.
    * 
    * @example
-   * ApsaraDB
+   * Cloud Database
    */
   group?: string;
   /**
    * @remarks
-   * The name of the cloud service.
+   * The cloud product name.
    * 
    * @example
    * ApsaraDB RDS
@@ -101,12 +100,12 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The RAM policies of the cloud service.
+   * The RAM policy collection of the product.
    */
   policyList?: DescribeGroupProductionsResponseBodyDataProductionsPolicyList[];
   /**
    * @remarks
-   * The Resource Access Management (RAM) code of the POP to which the resource belongs.
+   * The RAM code of the POP service to which the resource belongs.
    * 
    * @example
    * rds
@@ -114,7 +113,7 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   ramCode?: string;
   /**
    * @remarks
-   * The short name of the cloud service.
+   * The short name of the cloud product.
    * 
    * @example
    * RDS
@@ -122,7 +121,7 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   shortName?: string;
   /**
    * @remarks
-   * The information source of the cloud service.
+   * The information source of the product.
    * 
    * @example
    * next
@@ -130,7 +129,7 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
   source?: string;
   /**
    * @remarks
-   * The API versions.
+   * The collection of API versions.
    */
   versions?: string[];
   static names(): { [key: string]: string } {
@@ -188,7 +187,7 @@ export class DescribeGroupProductionsResponseBodyDataProductions extends $dara.M
 export class DescribeGroupProductionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The name of the cloud service.
+   * The cloud product name.
    * 
    * @example
    * Database
@@ -196,7 +195,7 @@ export class DescribeGroupProductionsResponseBodyData extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The information about the cloud services.
+   * The collection of product information.
    */
   productions?: DescribeGroupProductionsResponseBodyDataProductions[];
   static names(): { [key: string]: string } {
@@ -228,7 +227,7 @@ export class DescribeGroupProductionsResponseBodyData extends $dara.Model {
 export class DescribeGroupProductionsResponseBodyPage extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page in a paginated query.
    * 
    * @example
    * 1
@@ -236,7 +235,7 @@ export class DescribeGroupProductionsResponseBodyPage extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries per page in a paginated query.
    * 
    * @example
    * 10
@@ -278,7 +277,7 @@ export class DescribeGroupProductionsResponseBodyPage extends $dara.Model {
 export class DescribeGroupProductionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the groups.
+   * The result dataset returned.
    */
   data?: DescribeGroupProductionsResponseBodyData[];
   /**
@@ -288,7 +287,7 @@ export class DescribeGroupProductionsResponseBody extends $dara.Model {
   page?: DescribeGroupProductionsResponseBodyPage;
   /**
    * @remarks
-   * The request ID.
+   * The request ID generated by Alibaba Cloud for this request. You can use it to troubleshoot and locate issues.
    * 
    * @example
    * 358E012F-B516-599D-9Exxx-A1A361CDE615

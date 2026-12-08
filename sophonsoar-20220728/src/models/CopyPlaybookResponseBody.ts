@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class CopyPlaybookResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The status of the playbook. Valid values:
+   * The enabled status of the playbook. Valid values:
    * 
-   * *   1: enabled.
-   * *   0: disabled.
+   * - 1: The playbook is enabled.
+   * 
+   * - 0: The playbook is disabled.
    * 
    * @example
    * 1
@@ -24,7 +25,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The name of the new playbook.
+   * The name of the copied playbook.
    * 
    * @example
    * 11111
@@ -32,7 +33,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The number of playbook execution failures.
+   * The number of failed executions of the playbook.
    * 
    * @example
    * 1
@@ -40,7 +41,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   failNum?: number;
   /**
    * @remarks
-   * The failure rate of playbook execution.
+   * The execution failure rate of the playbook.
    * 
    * @example
    * 0.5
@@ -48,7 +49,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   failRate?: number;
   /**
    * @remarks
-   * The time when the playbook was created. The value is a 13-digit timestamp.
+   * The creation time of the playbook. Format: 13-digit timestamp.
    * 
    * @example
    * 1655951601000
@@ -56,7 +57,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The time when the playbook was modified. The value is a 13-digit timestamp.
+   * The modification time of the playbook. Format: 13-digit timestamp.
    * 
    * @example
    * 1638270967000
@@ -75,12 +76,12 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
    * The input parameters of the playbook.
    * 
    * @example
-   * [{\\"name\\":\\"1\\",\\"dataType\\":\\"String\\",\\"required\\":false,\\"isArray\\":false,\\"example\\":\\"\\",\\"description\\":\\"\\",\\"id\\":0,\\"typeName\\":\\"String\\",\\"dataClass\\":\\"normal\\"}]
+   * [{\"name\":\"1\",\"dataType\":\"String\",\"required\":false,\"isArray\":false,\"example\":\"\",\"description\":\"\",\"id\":0,\"typeName\":\"String\",\"dataClass\":\"normal\"}]
    */
   inputParams?: string;
   /**
    * @remarks
-   * The time when the playbook was last run. The value is a 13-digit timestamp.
+   * The last execution time of the playbook. Format: 13-digit timestamp.
    * 
    * @example
    * 1725258397847
@@ -88,7 +89,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   lastRuntime?: number;
   /**
    * @remarks
-   * The online version MD5 of the playbook.
+   * The MD5 hash of the published version of the playbook.
    * 
    * @example
    * 037046****1b00c4717963818ccbf2xx
@@ -106,8 +107,9 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
    * @remarks
    * The type of the playbook. Valid values:
    * 
-   * *   preset: predefined playbook.
-   * *   user: custom playbook.
+   * - preset: predefined playbook.
+   * 
+   * - user: custom playbook.
    * 
    * @example
    * user
@@ -115,10 +117,11 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   ownType?: string;
   /**
    * @remarks
-   * The permission to operate the playbook. Valid values:
+   * The operation permission of the playbook. Valid values:
    * 
-   * *   1: view.
-   * *   2: edit.
+   * - 1: not editable, view only.
+   * 
+   * - 2: editable.
    * 
    * @example
    * 1
@@ -134,7 +137,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   playbookStatus?: number;
   /**
    * @remarks
-   * The UUID of the new playbook.
+   * The UUID of the copied playbook.
    * 
    * @example
    * 9e38111e-9794-4784-9ca8-xxxxxxx
@@ -142,7 +145,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The number of successful playbook executions.
+   * The number of successful executions of the playbook.
    * 
    * @example
    * 1
@@ -150,7 +153,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
   succNum?: number;
   /**
    * @remarks
-   * The ID of the user to which the playbook belongs.
+   * The user ID to which the playbook belongs.
    * 
    * @example
    * 13760*****8718726
@@ -214,7 +217,7 @@ export class CopyPlaybookResponseBodyData extends $dara.Model {
 export class CopyPlaybookResponseBodyPage extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page in a paginated query.
    * 
    * @example
    * 1
@@ -222,7 +225,7 @@ export class CopyPlaybookResponseBodyPage extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries per page in a paginated query.
    * 
    * @example
    * 10
@@ -230,7 +233,7 @@ export class CopyPlaybookResponseBodyPage extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 100
@@ -264,7 +267,8 @@ export class CopyPlaybookResponseBodyPage extends $dara.Model {
 export class CopyPlaybookResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The returned result information.
+   * In actual calls, the Data object typically returns only the PlaybookUuid field. The other fields (DisplayName, OwnType, Active, LastRuntime, Permission, GmtCreate, GmtModified, HistoryMd5, SuccNum, FailNum, FailRate, InputParams, OutputParams, Description, LogicReleaseTaskflowMd5, PlaybookStatus, TenantId) may not be returned.
    */
   data?: CopyPlaybookResponseBodyData;
   /**
@@ -274,7 +278,7 @@ export class CopyPlaybookResponseBody extends $dara.Model {
   page?: CopyPlaybookResponseBodyPage;
   /**
    * @remarks
-   * The request ID.
+   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use it to troubleshoot issues.
    * 
    * @example
    * 2EC05B06-****-5F3E-****-3B1FAD76087A

@@ -18,8 +18,7 @@ export class DescribeDistinctReleasesRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -29,7 +28,7 @@ export class DescribeDistinctReleasesRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The MD5 value of the playbook\\"s XML configuration.
+   * The MD5 hash value of the playbook XML configuration.
    * 
    * @example
    * be0a4ef084dd174abe47xxxxx

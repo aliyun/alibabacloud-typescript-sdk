@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   /**
    * @remarks
-   * The current page number in the paging query.
+   * The current page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page in the paging query.
+   * The number of entries per page for paging in a paged query.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of queried entries.
    * 
    * @example
    * 30
@@ -55,7 +55,7 @@ export class DescribeProcessTasksResponseBodyPage extends $dara.Model {
 export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID that submitted the disposal task.
+   * The ID of the Alibaba Cloud account that submitted the remediation task.
    * 
    * @example
    * 123xxxx355
@@ -63,7 +63,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The name of the disposed entity.
+   * The name of the remediated entity.
    * 
    * @example
    * 1.1.1.x
@@ -71,7 +71,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   entityName?: string;
   /**
    * @remarks
-   * The type of the disposed entity.
+   * The type of the remediated entity.
    * 
    * @example
    * ip
@@ -103,7 +103,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   errMsg?: string;
   /**
    * @remarks
-   * The error tip.
+   * The error hint.
    * 
    * @example
    * Verify that the input parameters of the components are correct
@@ -119,7 +119,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   eventUuid?: string;
   /**
    * @remarks
-   * The creation time of the disposal task. Format: 13-digit timestamp.
+   * The creation time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -127,7 +127,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   gmtCreateMillis?: number;
   /**
    * @remarks
-   * The modification time of the disposal task. Format: 13-digit timestamp.
+   * The modification time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -135,7 +135,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   gmtModifiedMillis?: number;
   /**
    * @remarks
-   * The input parameters of the disposal task.
+   * The input parameters of the remediation task.
    * 
    * @example
    * {"groupuuid":"c6a9b1df-f4ac-4078-bef4-99xxxxxx"}
@@ -143,7 +143,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   inputParams?: string;
   /**
    * @remarks
-   * The ID of the associated strategy.
+   * The ID of the associated policy.
    * 
    * @example
    * 92af3c79-1754-4646-9366-9ddbd1e45536_****
@@ -151,7 +151,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   processStrategyUuid?: string;
   /**
    * @remarks
-   * The time when the disposal task was dispatched. Format: 13-digit timestamp.
+   * The dispatch time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -159,7 +159,18 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   processTime?: number;
   /**
    * @remarks
-   * The unblocking time of the disposal task. Format: 13-digit timestamp.
+   * The registered protection configuration for the current disposal task. The value is a JSON object string. After parsing, the corresponding location field is retrieved based on the Type. This field is empty if no registered location information is available.
+   * 
+   * @example
+   * {"Type":"WAF_RULE","RuleId":"24676384"}
+   * 
+   * **if can be null:**
+   * true
+   */
+  protectionConfig?: string;
+  /**
+   * @remarks
+   * The unblocking time of the remediation task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1700031183572
@@ -175,7 +186,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   reqUuid?: string;
   /**
    * @remarks
-   * The scene code of the disposal task.
+   * The code of the scenario for the remediation task.
    * 
    * @example
    * event_xxx_whole_process
@@ -183,7 +194,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   sceneCode?: string;
   /**
    * @remarks
-   * The scene name of the disposal task.
+   * The name of the scenario for the remediation task.
    * 
    * @example
    * waf_whole_process
@@ -191,7 +202,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   sceneName?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID for the disposal.
+   * The ID of the Alibaba Cloud account for the response task.
    * 
    * @example
    * 123xxxxx234
@@ -199,7 +210,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The submission source of the disposal task.
+   * The submission source of the remediation task.
    * 
    * @example
    * system
@@ -207,7 +218,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The unique identifier of the disposal task.
+   * The unique identifier of the remediation task.
    * 
    * @example
    * 150xxxxxxxxx95066
@@ -215,7 +226,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The status of the disposal task.
+   * The status of the remediation task.
    * 
    * @example
    * 11
@@ -223,13 +234,13 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   taskStatus?: number;
   /**
    * @remarks
-   * The trigger source of the disposal task. Valid values:
+   * The trigger source of the response task. Valid values:
    * 
-   * - **system**: Triggered by manual event disposal.
-   * - **custom**: Triggered by an automatic response rule based on an event.
-   * - **custom_alert**: Triggered by an automatic response rule based on an alert.
-   * - **soar-manual**: Triggered by manually invoking a SOAR playbook.
-   * - **soar-mdr**: Triggered by the Managed Security Service.
+   * - **system**: Triggered by manual event response.
+   * - **custom**: Triggered by an event based on an automatic response rule.
+   * - **custom_alert**: Triggered by an alert based on an automatic response rule.
+   * - **soar-manual**: Triggered by manually calling a playbook in SOAR.
+   * - **soar-mdr**: Triggered by Managed Security Service.
    * 
    * @example
    * system
@@ -237,7 +248,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
   triggerSource?: string;
   /**
    * @remarks
-   * The code of the cloud product associated with the disposal task.
+   * The code of the cloud service associated with the remediation task.
    * 
    * @example
    * WAF
@@ -258,6 +269,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
       inputParams: 'InputParams',
       processStrategyUuid: 'ProcessStrategyUuid',
       processTime: 'ProcessTime',
+      protectionConfig: 'ProtectionConfig',
       removeTime: 'RemoveTime',
       reqUuid: 'ReqUuid',
       sceneCode: 'SceneCode',
@@ -286,6 +298,7 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
       inputParams: 'string',
       processStrategyUuid: 'string',
       processTime: 'number',
+      protectionConfig: 'string',
       removeTime: 'number',
       reqUuid: 'string',
       sceneCode: 'string',
@@ -311,17 +324,17 @@ export class DescribeProcessTasksResponseBodyProcessTasks extends $dara.Model {
 export class DescribeProcessTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The information displayed on the page.
    */
   page?: DescribeProcessTasksResponseBodyPage;
   /**
    * @remarks
-   * The list of disposal tasks.
+   * The list of remediation tasks.
    */
   processTasks?: DescribeProcessTasksResponseBodyProcessTasks[];
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * E7698CFB-4E1C-5840-8EC9-691B86729E94

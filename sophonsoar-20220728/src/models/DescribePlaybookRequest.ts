@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePlaybookRequest extends $dara.Model {
   /**
    * @remarks
-   * A flag that indicates whether the version is a published version or a debug version. Valid values:
+   * Specifies whether to retrieve the online version or the debug version. Valid values:
    * 
-   * - **1**: retrieves the debug version.
-   * 
-   * - **0**: retrieves the published version.
+   * - **1**: debug version
+   * - **0**: online release version
    * 
    * @example
    * 0
@@ -17,10 +16,9 @@ export class DescribePlaybookRequest extends $dara.Model {
   debugFlag?: number;
   /**
    * @remarks
-   * The language of the request and response. The default value is **zh**. Valid values:
+   * Specifies the language type of the request and response messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -30,8 +28,7 @@ export class DescribePlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -41,7 +38,7 @@ export class DescribePlaybookRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The MD5 value of the playbook configuration.
+   * The MD5 hash value of the playbook configuration.
    * 
    * @example
    * 7a8f608dc64c242632aa578xxxxx

@@ -24,7 +24,7 @@ export class VerifyPythonFileResponseBodySyntax extends $dara.Model {
    * The error message for the code.
    * 
    * @example
-   * undefined name \\"ab\\"
+   * undefined name \"ab\"
    */
   message?: string;
   /**

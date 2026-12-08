@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ComparePlaybooksRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response.
-   * 
+   * The language of the request and response. Valid values:
    * - **zh** (default): Chinese
-   * 
    * - **en**: English
    * 
    * @example
@@ -17,9 +15,8 @@ export class ComparePlaybooksRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The UUID of the second published version for comparison.
-   * 
-   * > To obtain the UUID of a historical version, call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation. The system automatically generates a UUID for a new version.
+   * The UUID of the second published version used for comparison.
+   * You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.
    * 
    * This parameter is required.
    * 
@@ -29,9 +26,8 @@ export class ComparePlaybooksRequest extends $dara.Model {
   newPlaybookReleaseId?: number;
   /**
    * @remarks
-   * The UUID of the first published version for comparison.
-   * 
-   * > To obtain the UUID of a historical version, call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation. The system automatically generates a UUID for a new version.
+   * The UUID of the first published version used for comparison.
+   * You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.
    * 
    * This parameter is required.
    * 
@@ -42,8 +38,7 @@ export class ComparePlaybooksRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

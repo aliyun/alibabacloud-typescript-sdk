@@ -17,9 +17,8 @@ export class DescribeComponentPlaybookRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The UUID of the component playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * The UUID of the playbook.
+   * You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 

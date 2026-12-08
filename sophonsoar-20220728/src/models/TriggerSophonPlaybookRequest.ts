@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerSophonPlaybookRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token.
+   * The client token that is used to ensure the idempotence of the request.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426614174000
@@ -13,8 +13,8 @@ export class TriggerSophonPlaybookRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The name of the command that you want to trigger.
-   * >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain this parameter.
+   * The name of the command to trigger.
+   * >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain the value of this parameter.
    * 
    * @example
    * waf_process_command
@@ -35,7 +35,7 @@ export class TriggerSophonPlaybookRequest extends $dara.Model {
   inputParams?: string;
   /**
    * @remarks
-   * The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.
+   * The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.
    * 
    * @example
    * f916b93e-e814-459f-9662-xxxxxxxxxx
@@ -55,7 +55,7 @@ export class TriggerSophonPlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
    * 
    * @example
    * f916b93e-e814-459f-9662-xxxxxxxxxx

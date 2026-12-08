@@ -23,10 +23,11 @@ export class CopyPlaybookRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The language of the content within the request and the response. Valid values:
+   * The language type for the request and response messages. Valid values:
    * 
-   * *   **zh**: Chinese (default).
-   * *   **en**: English.
+   * - **zh** (default): Chinese.
+   * 
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -34,10 +35,11 @@ export class CopyPlaybookRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The release version of the playbook that you want to copy. Default value: 0. Valid values:
+   * The release version of the playbook to copy. Default value: 0. Valid values:
+   * - -1: the version currently being edited.
    * 
-   * *   \\-1: The version that is being edited.
-   * *   0: The latest online version of the current playbook.
+   * - 0: the latest published version of the playbook.
+   * When SourcePlaybookUuid points to a preset-type playbook (which you can verify by checking the OwnType field returned by DescribePlaybooks), use ReleaseVersion=0. Preset playbooks do not have editable draft versions. Setting ReleaseVersion=-1 causes the request to fail.
    * 
    * @example
    * 0
@@ -45,7 +47,7 @@ export class CopyPlaybookRequest extends $dara.Model {
   releaseVersion?: string;
   /**
    * @remarks
-   * The ID of the user who switches from the current view to the destination view by using the management account.
+   * The user ID of the member to which the administrator switches the view.
    * 
    * @example
    * 137602*****718726
@@ -53,10 +55,11 @@ export class CopyPlaybookRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The type of the view. Valid values:
+   * The view type. Valid values:
    * 
-   * *   **0** (default): the view of the current account.
-   * *   **1**: the view of the global account.
+   * - **0** (default): the current account view.
+   * 
+   * - **1**: the global account view.
    * 
    * @example
    * 0
@@ -64,9 +67,8 @@ export class CopyPlaybookRequest extends $dara.Model {
   roleType?: string;
   /**
    * @remarks
-   * The UUID of the playbook that you want to copy.
-   * 
-   * >  You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to query the UUIDs of playbooks.
+   * The UUID of the playbook to copy.
+   * >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

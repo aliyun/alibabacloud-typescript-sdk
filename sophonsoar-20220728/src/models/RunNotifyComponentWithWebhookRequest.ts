@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the playbook action.
+   * The action name of the playbook.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   actionName?: string;
   /**
    * @remarks
-   * The ID of the resource. This parameter is deprecated and no longer used.
+   * The resource instance ID. This parameter is deprecated and no longer used.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   assetId?: string;
   /**
    * @remarks
-   * The name of the playbook component.
+   * The component name of the playbook.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   componentName?: string;
   /**
    * @remarks
-   * The content of the message sent by the webhook of the DingTalk group robot.
+   * The message body sent by the DingTalk group robot webhook.
    * 
    * This parameter is required.
    * 
@@ -57,10 +57,8 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
-   * 
+   * The language type for the request and response messages. Valid values:
    * - **zh** (default): Chinese.
-   * 
    * - **en**: English.
    * 
    * @example
@@ -69,12 +67,9 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The message type of the webhook. Valid values:
-   * 
+   * The webhook message type. Valid values:
    * - text
-   * 
    * - markdown
-   * 
    * - actionCard
    * 
    * This parameter is required.
@@ -85,7 +80,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   msgType?: string;
   /**
    * @remarks
-   * The name of the playbook node.
+   * The node name of the playbook.
    * 
    * This parameter is required.
    * 
@@ -96,8 +91,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
+   * >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -107,7 +101,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The UID of the member that the administrator wants to switch to.
+   * The user ID of the member whose perspective the administrator switches to.
    * 
    * @example
    * 126339xxxx805497
@@ -118,8 +112,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
    * The view type. Valid values:
    * 
    * - 0 (default): the view of the current Alibaba Cloud account.
-   * 
-   * - 1: the view of all accounts that belong to the enterprise.
+   * - 1: the view of all accounts within the enterprise.
    * 
    * @example
    * 0
@@ -127,7 +120,7 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   roleType?: string;
   /**
    * @remarks
-   * The secret key for the webhook of the DingTalk group robot. This parameter is deprecated and no longer used.
+   * The DingTalk group robot webhook message secret. This parameter is deprecated and no longer used.
    * 
    * @example
    * SECc1*****e157b32b380f********bb8c70e1a67a22072
@@ -135,12 +128,12 @@ export class RunNotifyComponentWithWebhookRequest extends $dara.Model {
   secret?: string;
   /**
    * @remarks
-   * The IDs of the DingTalk robots. Obtain the IDs on the robot management page in Message Center.
+   * The collection of robot IDs configured on the Message Center - Robot Receiving Management page. Currently, only DingTalk robot type is supported.
    * 
    * This parameter is required.
    * 
    * @example
-   * [\\"10651\\"]
+   * [\"10651\"]
    */
   webhook?: string;
   static names(): { [key: string]: string } {

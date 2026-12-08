@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeComponentAssetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The component name.
+   * The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class DescribeComponentAssetsRequest extends $dara.Model {
   componentName?: string;
   /**
    * @remarks
-   * The language of the request and response.
-   * 
+   * The language of the request and response. Valid values:
    * - **zh**: Chinese
-   * 
    * - **en**: English
    * 
    * @example

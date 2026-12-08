@@ -6,8 +6,8 @@ export class VerifyPlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * Note: You must specify at least one of PlaybookUuid and TaskFlow. You can call the DescribePlaybooks operation to obtain a valid PlaybookUuid.
    * 
    * @example
    * 9fcd3829-80ff-4681-be1e-4d2662c35fed

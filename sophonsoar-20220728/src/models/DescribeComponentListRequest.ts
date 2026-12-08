@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeComponentListRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Valid values:
+   * The language type of the request and response messages. Valid values:
    * 
    * - **zh** (default): Chinese.
    * 
@@ -18,8 +18,7 @@ export class DescribeComponentListRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to get this parameter.
+   * >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProcessStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the response message. Valid values:
    * 
    * - **zh** (default): Chinese.
    * - **en**: English.
@@ -16,7 +16,7 @@ export class DescribeProcessStatisticsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The end time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+   * The end time for querying disposal tasks. Format: a 13-digit timestamp.
    * 
    * @example
    * 17561XXX77435
@@ -24,7 +24,7 @@ export class DescribeProcessStatisticsRequest extends $dara.Model {
   processActionEnd?: number;
   /**
    * @remarks
-   * The start time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+   * The start time for querying disposal tasks. Format: a 13-digit timestamp.
    * 
    * @example
    * 17000XXX83572
@@ -32,7 +32,7 @@ export class DescribeProcessStatisticsRequest extends $dara.Model {
   processActionStart?: number;
   /**
    * @remarks
-   * The user ID of the member to which the administrator switches the view.
+   * The user ID used when an administrator switches to the perspective of another member.
    * 
    * @example
    * 1709821xxxxx3093
@@ -43,7 +43,7 @@ export class DescribeProcessStatisticsRequest extends $dara.Model {
    * The view type. Valid values:
    * 
    * - 0 (default): the view of the current Alibaba Cloud account.
-   * - 1: the view of all accounts in the enterprise.
+   * - 1: the view of all accounts within the enterprise.
    * 
    * @example
    * 0

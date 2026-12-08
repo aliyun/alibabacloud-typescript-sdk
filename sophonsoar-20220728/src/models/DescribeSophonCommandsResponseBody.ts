@@ -8,7 +8,7 @@ export class DescribeSophonCommandsResponseBodyDataParamConfig extends $dara.Mod
    * The regular expression that is used to check the format of the field. If this parameter is empty, no check is performed.
    * 
    * @example
-   * [0-9]{4}\\.[0-9]{4}\\.[0-9]{4}\\.[0-9]{4}
+   * [0-9]{4}\.[0-9]{4}\.[0-9]{4}\.[0-9]{4}
    */
   checkField?: string;
   /**

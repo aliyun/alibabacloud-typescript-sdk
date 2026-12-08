@@ -43,7 +43,7 @@ export class DescribePopApiResponseBodyOpenApiMetaList extends $dara.Model {
    * @remarks
    * The serialization method for an array parameter. Valid values:
    * 
-   * - **repeatList**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&\\&Instance.2=i-instance2.
+   * - **repeatList**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&\&Instance.2=i-instance2.
    * 
    * - **simple**: An array is serialized as a comma-separated string. Example: i-instance1,i-instance2.
    * 
@@ -53,7 +53,7 @@ export class DescribePopApiResponseBodyOpenApiMetaList extends $dara.Model {
    * 
    * - **json**: An array is serialized in JSON format. Example: ["i-instance1","i-instance2"].
    * 
-   * - **flat**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\\&Instance.2=i-instance2.
+   * - **flat**: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\&Instance.2=i-instance2.
    * 
    * @example
    * json

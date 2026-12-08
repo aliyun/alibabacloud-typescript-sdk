@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RunPython3ScriptRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the playbook node.
+   * The name of the node in the playbook.
    * 
    * @example
    * python3_3
@@ -25,8 +25,9 @@ export class RunPython3ScriptRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * > You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >
+   * > When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.
    * 
    * @example
    * 8baa6cff-319e-4ede-97bc-xxxxxxx
@@ -34,15 +35,15 @@ export class RunPython3ScriptRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The Python 3 script.
+   * The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.
    * 
    * @example
    * import logging
    * def execute (params):
-   *   #ip = params[\\"ip\\"]
+   *   #ip = params[\"ip\"]
    *   #logging.info("enter execute,ip is "+ip)
    *   success=True
-   *   message=\\"OK\\"
+   *   message=\"OK\"
    *   data=[]
    *   return (success,message,data)
    */

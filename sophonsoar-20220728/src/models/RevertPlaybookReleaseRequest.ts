@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class RevertPlaybookReleaseRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to publish the playbook after the rollback.
-   * 
-   * - **true** (default): Publishes the playbook after the rollback.
-   * 
-   * - **false**: Rolls back the playbook without publishing it.
+   * Specifies whether to publish the version directly after the rollback.
+   * - **true** (default): Publish and roll back.
+   * - **false**: Only roll back without publishing.
    * 
    * @example
    * true
@@ -17,21 +15,19 @@ export class RevertPlaybookReleaseRequest extends $dara.Model {
   isPublish?: boolean;
   /**
    * @remarks
-   * The ID of the published playbook version.
-   * 
-   * > Call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
+   * The ID of the playbook release version.
+   * >You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
    * @example
-   * 3f97b56e-064e-47e7-a309-xxxxxxx
+   * 32372
    */
   playReleaseId?: number;
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerPlaybookRequest extends $dara.Model {
   /**
    * @remarks
-   * The input parameters for the playbook.
+   * The input parameters of the playbook, which are formatted as a JSON character string. The structure depends on the input parameter settings of the target playbook. Before you call this operation, call DescribePlaybooks to obtain the PlaybookUuid, and then call DescribePlaybookInputOutput to obtain the InputParams of the playbook, including the names, types, and whether the input fields are required. Then, construct the JSON character string based on the field names.
    * 
    * This parameter is required.
    * 
@@ -19,8 +19,7 @@ export class TriggerPlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the playbook.
-   * 
-   * > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+   * > You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 

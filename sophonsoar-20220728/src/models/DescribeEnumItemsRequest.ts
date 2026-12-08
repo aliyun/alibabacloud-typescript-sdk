@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEnumItemsRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the enumeration. Valid value:
-   * 
-   * - **process**: The enumeration for response scenarios.
+   * The type of the enumeration value. Valid values:
+   * - **process**: the enumeration for handling scenarios.
    * 
    * This parameter is required.
    * 
@@ -17,11 +16,9 @@ export class DescribeEnumItemsRequest extends $dara.Model {
   enumType?: string;
   /**
    * @remarks
-   * The language of the request and response. Valid values:
-   * 
-   * - **zh_cn**: The default value. Simplified Chinese.
-   * 
-   * - **en_us**: American English.
+   * The language of the request and response messages. Valid values:
+   * - **zh_cn**: Simplified Chinese. This is the default value.
+   * - **en_us**: English (US).
    * 
    * @example
    * zh

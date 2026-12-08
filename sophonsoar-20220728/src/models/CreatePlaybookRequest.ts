@@ -26,15 +26,13 @@ export class CreatePlaybookRequest extends $dara.Model {
    * The input configuration of the playbook.
    * 
    * @example
-   * {\\"key1\\": \\"value1\\", \\"key2\\": \\"value2\\"}
+   * {\"key1\": \"value1\", \"key2\": \"value2\"}
    */
   inputParams?: string;
   /**
    * @remarks
-   * The language of the messages to receive. Valid values:
-   * 
+   * The language in which messages are received. Valid values:
    * - **zh** (default): Chinese.
-   * 
    * - **en**: English.
    * 
    * @example
@@ -46,15 +44,13 @@ export class CreatePlaybookRequest extends $dara.Model {
    * The output configuration of the playbook.
    * 
    * @example
-   * {\\"result\\": \\"success\\"}
+   * {\"result\": \"success\"}
    */
   outputParams?: string;
   /**
    * @remarks
-   * The configuration format of the playbook.
-   * 
+   * The configuration format of the playbook. Valid values:
    * - **xml**: XML format.
-   * 
    * - **x6**: JSON format.
    * 
    * @example
