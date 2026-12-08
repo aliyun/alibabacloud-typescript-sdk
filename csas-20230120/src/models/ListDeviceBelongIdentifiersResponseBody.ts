@@ -13,7 +13,7 @@ export class ListDeviceBelongIdentifiersResponseBodyIdentifiers extends $dara.Mo
   createTime?: string;
   /**
    * @remarks
-   * The ID of the identifier record, returned as a decimal string. You can use the ID to query or remove the record.
+   * The ID of the identifier record, returned as a decimal string. You can use this ID to query or remove the record.
    * 
    * @example
    * 482731
@@ -29,7 +29,7 @@ export class ListDeviceBelongIdentifiersResponseBodyIdentifiers extends $dara.Mo
   identifierType?: string;
   /**
    * @remarks
-   * The identifier value in the record. MAC addresses are in the lowercase colon-separated format. System serial numbers and BIOS serial numbers are returned as recorded.
+   * The identifier value in the record. MAC addresses use the lowercase colon-separated format. System serial numbers and BIOS serial numbers return the recorded values.
    * 
    * @example
    * 02:00:00:00:00:01
@@ -78,7 +78,7 @@ export class ListDeviceBelongIdentifiersResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A reserved pagination cursor. No valid value is returned in the current version.
+   * A reserved pagination token. No valid value is returned in the current version.
    * 
    * @example
    * d9fbd0d1ac24be90
@@ -86,7 +86,7 @@ export class ListDeviceBelongIdentifiersResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID. You can use this ID to locate the call.
    * 
    * @example
    * 7A92B549-EC82-5F79-8301-63711AFC9DCE

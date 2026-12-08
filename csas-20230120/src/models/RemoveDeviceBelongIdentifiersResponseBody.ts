@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveDeviceBelongIdentifiersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, which can be used to locate the call.
+   * The request ID. You can use this ID to locate the call.
    * 
    * @example
    * 7A92B549-EC82-5F79-8301-63711AFC9DCE

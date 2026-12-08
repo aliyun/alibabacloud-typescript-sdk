@@ -6,8 +6,8 @@ export class GetPrivateAccessApplicationRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the private access application. You can obtain the value from the following operations:
-   * - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): List private access applications.
-   * - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Create a private access application.
+   * - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Queries private access applications in batches.
+   * - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Creates a private access application.
    * 
    * This parameter is required.
    * 

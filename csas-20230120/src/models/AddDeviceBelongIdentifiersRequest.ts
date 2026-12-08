@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddDeviceBelongIdentifiersRequestIdentifiers extends $dara.Model {
   /**
    * @remarks
-   * The identifier type. MAC indicates a network interface controller (NIC) MAC address, SystemSN indicates a system serial number, and BIOSSN indicates a BIOS serial number.
+   * The identifier type. MAC indicates a MAC address, SystemSN indicates a system serial number, and BIOSSN indicates a BIOS serial number.
    * 
    * @example
    * MAC
@@ -13,7 +13,7 @@ export class AddDeviceBelongIdentifiersRequestIdentifiers extends $dara.Model {
   identifierType?: string;
   /**
    * @remarks
-   * The identifier value. A MAC address must be a 6-byte address. A system serial number accepts 1 to 64 characters, and a BIOS serial number accepts 1 to 128 characters. MAC addresses are converted to the lowercase colon-separated format when stored, while system serial numbers and BIOS serial numbers retain their original values.
+   * The identifier value. A MAC address must be a 6-byte address. A system SN must be 1 to 64 characters in length, and a BIOS SN must be 1 to 128 characters in length. MAC addresses are uniformly converted to lowercase colon-separated format when stored, while system SNs and BIOS SNs retain their original values.
    * 
    * @example
    * 02:00:00:00:00:01
@@ -45,7 +45,7 @@ export class AddDeviceBelongIdentifiersRequestIdentifiers extends $dara.Model {
 export class AddDeviceBelongIdentifiersRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of device ownership identifiers to add. Each batch supports 1 to 1,000 items. Each item must include IdentifierType and IdentifierValue.
+   * The list of device ownership identifiers to be added. Each batch can contain 1 to 1,000 items. Each item must include IdentifierType and IdentifierValue.
    * 
    * This parameter is required.
    */

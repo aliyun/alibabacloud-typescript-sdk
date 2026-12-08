@@ -46,6 +46,47 @@ export class GetPrivateAccessApplicationResponseBodyApplicationPortRanges extend
   }
 }
 
+export class GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to display the application on the desktop client portal.
+   */
+  client?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the mobile client portal.
+   */
+  mobile?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the web portal.
+   */
+  web?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      client: 'Client',
+      mobile: 'Mobile',
+      web: 'Web',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      client: 'boolean',
+      mobile: 'boolean',
+      web: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Model {
   /**
    * @remarks
@@ -68,8 +109,8 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   /**
    * @remarks
    * Specifies whether the application is automatically created. Valid values:
-   * * 0: Manual creation.
-   * * 1: Automatic creation.
+   * * 0: Manually created.
+   * * 1: Automatically created.
    * 
    * @example
    * 0
@@ -88,8 +129,8 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: Default mode.
-   * * Precise: Precise mode.
+   * * Empty string: default mode.
+   * * Precise: precise mode.
    * 
    * @example
    * Precise
@@ -124,7 +165,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: On-access check.
+   * * OnAccess: Check on access.
    * * Continuous: Continuous check.
    * 
    * @example
@@ -167,9 +208,14 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   policyIds?: string[];
   /**
    * @remarks
-   * The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
+   * The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.
    */
   portRanges?: GetPrivateAccessApplicationResponseBodyApplicationPortRanges[];
+  /**
+   * @remarks
+   * The application portal display flag.
+   */
+  portalDisplay?: GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay;
   /**
    * @remarks
    * The protocol of the private access application. Valid values:
@@ -198,7 +244,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   tagIds?: string[];
   /**
    * @remarks
-   * The configuration for unauthorized application access requests.
+   * The unauthorized application access request configuration.
    */
   unauthorizedAccessConfig?: PAApplicationUnauthorizedAccessConfig;
   static names(): { [key: string]: string } {
@@ -220,6 +266,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
       name: 'Name',
       policyIds: 'PolicyIds',
       portRanges: 'PortRanges',
+      portalDisplay: 'PortalDisplay',
       protocol: 'Protocol',
       status: 'Status',
       tagIds: 'TagIds',
@@ -246,6 +293,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
       name: 'string',
       policyIds: { 'type': 'array', 'itemType': 'string' },
       portRanges: { 'type': 'array', 'itemType': GetPrivateAccessApplicationResponseBodyApplicationPortRanges },
+      portalDisplay: GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay,
       protocol: 'string',
       status: 'string',
       tagIds: { 'type': 'array', 'itemType': 'string' },
@@ -274,6 +322,9 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
     }
     if(Array.isArray(this.portRanges)) {
       $dara.Model.validateArray(this.portRanges);
+    }
+    if(this.portalDisplay && typeof (this.portalDisplay as any).validate === 'function') {
+      (this.portalDisplay as any).validate();
     }
     if(Array.isArray(this.tagIds)) {
       $dara.Model.validateArray(this.tagIds);

@@ -44,10 +44,51 @@ export class ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges ext
   }
 }
 
+export class ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to display the application on the desktop client portal.
+   */
+  client?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the mobile client portal.
+   */
+  mobile?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the web portal.
+   */
+  web?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      client: 'Client',
+      mobile: 'Mobile',
+      web: 'Web',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      client: 'boolean',
+      mobile: 'boolean',
+      web: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara.Model {
   /**
    * @remarks
-   * The application address groups. This parameter is returned when ConfigMode is Precise, and is empty when ConfigMode is an empty string.
+   * The application address groups. This parameter is returned when ConfigMode is set to Precise, and is empty when ConfigMode is an empty string.
    */
   addressGroups?: AddressGroup[];
   /**
@@ -66,8 +107,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * Specifies whether the application is automatically created. Valid values:
-   * * 0: Manually created.
-   * * 1: Automatically created.
+   * * 0: Manual creation.
+   * * 1: Automatic creation.
    * 
    * @example
    * 0
@@ -76,8 +117,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The browser access mode. Valid values:
-   * - **Enabled**: Enabled.
-   * - **Disabled**: Disabled.
+   * - **Enabled**: enabled.
+   * - **Disabled**: disabled.
    * 
    * @example
    * Enabled
@@ -86,8 +127,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: Default mode.
-   * * Precise: Precise mode.
+   * * Empty string: default mode.
+   * * Precise: precise mode.
    * 
    * @example
    * Precise
@@ -116,14 +157,14 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   description?: string;
   /**
    * @remarks
-   * The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.
+   * The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.
    */
   healthCheckConfig?: HealthCheckConfig;
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: Check on access.
-   * * Continuous: Continuous check.
+   * * OnAccess: check upon access.
+   * * Continuous: continuous check.
    * 
    * @example
    * OnAccess
@@ -131,7 +172,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   healthCheckMode?: string;
   /**
    * @remarks
-   * The parameter for the browser access mode: the mapped proxy domain name.
+   * The mapped proxy domain name for the browser access mode.
    * 
    * @example
    * app1-xxx.at.cloudssecsase.com
@@ -139,7 +180,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   l7ProxyDomainAutomatic?: string;
   /**
    * @remarks
-   * The parameter for the browser access mode: the custom proxy domain name.
+   * The custom proxy domain name for the browser access mode.
    * 
    * @example
    * app1.example.com
@@ -160,13 +201,18 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   policyIds?: string[];
   /**
    * @remarks
-   * The port ranges of the private access application. Multiple port ranges cannot be duplicated or overlap.
+   * The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
    */
   portRanges?: ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges[];
   /**
    * @remarks
+   * The application portal display flag.
+   */
+  portalDisplay?: ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay;
+  /**
+   * @remarks
    * The protocol of the private access application. Valid values:
-   * - **All**: All protocols.
+   * - **All**: all protocols.
    * - **TCP**
    * - **UDP**
    * 
@@ -177,8 +223,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The status of the private access application. Valid values:
-   * - **Enabled**: Enabled.
-   * - **Disabled**: Disabled.
+   * - **Enabled**: enabled
+   * - **Disabled**: disabled
    * 
    * @example
    * Enabled
@@ -207,6 +253,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
       name: 'Name',
       policyIds: 'PolicyIds',
       portRanges: 'PortRanges',
+      portalDisplay: 'PortalDisplay',
       protocol: 'Protocol',
       status: 'Status',
       tagIds: 'TagIds',
@@ -231,6 +278,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
       name: 'string',
       policyIds: { 'type': 'array', 'itemType': 'string' },
       portRanges: { 'type': 'array', 'itemType': ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges },
+      portalDisplay: ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay,
       protocol: 'string',
       status: 'string',
       tagIds: { 'type': 'array', 'itemType': 'string' },
@@ -255,6 +303,9 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
     }
     if(Array.isArray(this.portRanges)) {
       $dara.Model.validateArray(this.portRanges);
+    }
+    if(this.portalDisplay && typeof (this.portalDisplay as any).validate === 'function') {
+      (this.portalDisplay as any).validate();
     }
     if(Array.isArray(this.tagIds)) {
       $dara.Model.validateArray(this.tagIds);

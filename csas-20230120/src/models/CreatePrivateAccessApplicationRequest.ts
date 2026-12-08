@@ -50,10 +50,51 @@ export class CreatePrivateAccessApplicationRequestPortRanges extends $dara.Model
   }
 }
 
+export class CreatePrivateAccessApplicationRequestPortalDisplay extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to display the application on the desktop client portal.
+   */
+  client?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the mobile client portal.
+   */
+  mobile?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display the application on the web portal.
+   */
+  web?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      client: 'Client',
+      mobile: 'Mobile',
+      web: 'Web',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      client: 'boolean',
+      mobile: 'boolean',
+      web: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreatePrivateAccessApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.
+   * The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.
    */
   addressGroups?: AddressGroup[];
   /**
@@ -63,7 +104,7 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
   addresses?: string[];
   /**
    * @remarks
-   * The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: **Disabled**. Valid values:
+   * The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: **Disabled**. Valid values:
    * - **Enabled**: enabled.
    * - **Disabled**: disabled.
    * 
@@ -74,8 +115,8 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: default mode.
-   * * Precise: precise mode.
+   * * Empty string: the default mode.
+   * * Precise: the precise mode.
    * 
    * @example
    * Precise
@@ -91,15 +132,15 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.
+   * The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.
    */
   healthCheckConfig?: HealthCheckConfig;
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: checks upon access without proactive probing.
-   * * Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-   * If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
+   * * OnAccess: Checks upon access without proactive probing.
+   * * Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+   * If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.
    * 
    * @example
    * OnAccess
@@ -141,6 +182,11 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
    * The collection of port ranges for the private access application. You can enter up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
    */
   portRanges?: CreatePrivateAccessApplicationRequestPortRanges[];
+  /**
+   * @remarks
+   * The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+   */
+  portalDisplay?: CreatePrivateAccessApplicationRequestPortalDisplay;
   /**
    * @remarks
    * The protocol of the private access application. Valid values:
@@ -190,6 +236,7 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
       l7ProxyDomainCustom: 'L7ProxyDomainCustom',
       name: 'Name',
       portRanges: 'PortRanges',
+      portalDisplay: 'PortalDisplay',
       protocol: 'Protocol',
       status: 'Status',
       tagIds: 'TagIds',
@@ -211,6 +258,7 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
       l7ProxyDomainCustom: 'string',
       name: 'string',
       portRanges: { 'type': 'array', 'itemType': CreatePrivateAccessApplicationRequestPortRanges },
+      portalDisplay: CreatePrivateAccessApplicationRequestPortalDisplay,
       protocol: 'string',
       status: 'string',
       tagIds: { 'type': 'array', 'itemType': 'string' },
@@ -233,6 +281,9 @@ export class CreatePrivateAccessApplicationRequest extends $dara.Model {
     }
     if(Array.isArray(this.portRanges)) {
       $dara.Model.validateArray(this.portRanges);
+    }
+    if(this.portalDisplay && typeof (this.portalDisplay as any).validate === 'function') {
+      (this.portalDisplay as any).validate();
     }
     if(Array.isArray(this.tagIds)) {
       $dara.Model.validateArray(this.tagIds);

@@ -58,6 +58,7 @@ export { CreatePADiagnosisTaskResponseBodyDiagnosisTaskUdpExtraConfigs } from '.
 export { CreatePADiagnosisTaskResponseBodyDiagnosisTaskUserGroup } from './CreatePadiagnosisTaskResponseBody';
 export { CreatePADiagnosisTaskResponseBodyDiagnosisTask } from './CreatePadiagnosisTaskResponseBody';
 export { CreatePrivateAccessApplicationRequestPortRanges } from './CreatePrivateAccessApplicationRequest';
+export { CreatePrivateAccessApplicationRequestPortalDisplay } from './CreatePrivateAccessApplicationRequest';
 export { CreatePrivateAccessApplicationShrinkRequestPortRanges } from './CreatePrivateAccessApplicationShrinkRequest';
 export { CreatePrivateAccessPolicyRequestCustomUserAttributes } from './CreatePrivateAccessPolicyRequest';
 export { CreateProhibitedPolicyRequestSoftwareIds } from './CreateProhibitedPolicyRequest';
@@ -170,6 +171,7 @@ export { GetPADiagnosisTaskResponseBodyDiagnosisTaskUdpExtraConfigs } from './Ge
 export { GetPADiagnosisTaskResponseBodyDiagnosisTaskUserGroup } from './GetPadiagnosisTaskResponseBody';
 export { GetPADiagnosisTaskResponseBodyDiagnosisTask } from './GetPadiagnosisTaskResponseBody';
 export { GetPrivateAccessApplicationResponseBodyApplicationPortRanges } from './GetPrivateAccessApplicationResponseBody';
+export { GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay } from './GetPrivateAccessApplicationResponseBody';
 export { GetPrivateAccessApplicationResponseBodyApplication } from './GetPrivateAccessApplicationResponseBody';
 export { GetPrivateAccessPolicyResponseBodyPolicyCustomUserAttributes } from './GetPrivateAccessPolicyResponseBody';
 export { GetPrivateAccessPolicyResponseBodyPolicy } from './GetPrivateAccessPolicyResponseBody';
@@ -272,6 +274,7 @@ export { ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesPortRanges 
 export { ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAccessPaths } from './ListPrivateAccessApplicationL7switchesResponseBody';
 export { ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches } from './ListPrivateAccessApplicationL7switchesResponseBody';
 export { ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges } from './ListPrivateAccessApplicationsResponseBody';
+export { ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay } from './ListPrivateAccessApplicationsResponseBody';
 export { ListPrivateAccessApplicationsResponseBodyApplications } from './ListPrivateAccessApplicationsResponseBody';
 export { ListPrivateAccessApplicationsForDynamicRouteResponseBodyDynamicRoutesApplicationsPortRanges } from './ListPrivateAccessApplicationsForDynamicRouteResponseBody';
 export { ListPrivateAccessApplicationsForDynamicRouteResponseBodyDynamicRoutesApplications } from './ListPrivateAccessApplicationsForDynamicRouteResponseBody';
@@ -409,6 +412,7 @@ export { UpdateConnectorClientResponseBodyConnectorClient } from './UpdateConnec
 export { UpdateExcessiveDeviceRegistrationApplicationsStatusResponseBodyApplications } from './UpdateExcessiveDeviceRegistrationApplicationsStatusResponseBody';
 export { UpdateNacUserCertStatusRequestIdList } from './UpdateNacUserCertStatusRequest';
 export { UpdatePrivateAccessApplicationRequestPortRanges } from './UpdatePrivateAccessApplicationRequest';
+export { UpdatePrivateAccessApplicationRequestPortalDisplay } from './UpdatePrivateAccessApplicationRequest';
 export { UpdatePrivateAccessApplicationShrinkRequestPortRanges } from './UpdatePrivateAccessApplicationShrinkRequest';
 export { UpdatePrivateAccessApplicationL7SwitchRequestPortRanges } from './UpdatePrivateAccessApplicationL7switchRequest';
 export { UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPaths } from './UpdatePrivateAccessApplicationL7switchRequest';

@@ -56,8 +56,8 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   addresses?: string[];
   /**
    * @remarks
-   * The ID of the private access application. You can obtain the value from the following operations:
-   * - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Lists private access applications.
+   * The ID of the private access application. Valid values:
+   * - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Queries private access applications.
    * - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Creates a private access application.
    * 
    * This parameter is required.
@@ -69,8 +69,8 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: Default mode.
-   * * Precise: Precise mode.
+   * * Empty string: the default mode.
+   * * Precise: the precise mode.
    * 
    * @example
    * Precise
@@ -89,14 +89,14 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
+   * The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
    */
   healthCheckConfigShrink?: string;
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: Checks health upon access without active probing.
-   * * Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+   * * OnAccess: checks upon access without active probing.
+   * * Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
    * If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
    * 
    * @example
@@ -105,12 +105,12 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   healthCheckMode?: string;
   /**
    * @remarks
-   * The Layer 7 application configuration in browser access mode.
+   * The browser access mode parameter: the Layer 7 application configuration.
    */
   l7ConfigShrink?: string;
   /**
    * @remarks
-   * The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
+   * The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
    * 
    * @example
    * app1-xxx
@@ -118,7 +118,7 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   l7ProxyDomainAutomaticPrefix?: string;
   /**
    * @remarks
-   * The custom proxy domain name in browser access mode.
+   * The browser access mode parameter: the custom proxy domain name.
    * 
    * @example
    * app1.example.com
@@ -126,7 +126,7 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   l7ProxyDomainCustom?: string;
   /**
    * @remarks
-   * The private proxy domain name in browser access mode.
+   * The browser access mode parameter: the private proxy domain name.
    * 
    * @example
    * app1.example.com
@@ -137,8 +137,8 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The modification type of the private access application. Valid values:
-   * - **Cover** (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds** parameters.
-   * - **Append**: Appends the values of the **Addresses**, **PortRanges**, and **TagIds** parameters to the original addresses, port ranges, and tag IDs.
+   * - **Cover** (default): overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds** parameters.
+   * - **Append**: appends the values of the **Addresses**, **PortRanges**, and **TagIds** parameters to the original addresses, port ranges, and tag IDs.
    * 
    * @example
    * Cover
@@ -159,8 +159,13 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   portRanges?: UpdatePrivateAccessApplicationShrinkRequestPortRanges[];
   /**
    * @remarks
+   * The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+   */
+  portalDisplayShrink?: string;
+  /**
+   * @remarks
    * The protocol of the private access application. Valid values:
-   * - **All**: All protocols.
+   * - **All**: all protocols.
    * - **TCP**
    * - **UDP**
    * 
@@ -171,8 +176,8 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the private access application. Valid values:
-   * - **Enabled**: Enabled.
-   * - **Disabled**: Disabled.
+   * - **Enabled**: enabled.
+   * - **Disabled**: disabled.
    * 
    * @example
    * Enabled
@@ -207,6 +212,7 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
       modifyType: 'ModifyType',
       name: 'Name',
       portRanges: 'PortRanges',
+      portalDisplayShrink: 'PortalDisplay',
       protocol: 'Protocol',
       status: 'Status',
       tagIds: 'TagIds',
@@ -230,6 +236,7 @@ export class UpdatePrivateAccessApplicationShrinkRequest extends $dara.Model {
       modifyType: 'string',
       name: 'string',
       portRanges: { 'type': 'array', 'itemType': UpdatePrivateAccessApplicationShrinkRequestPortRanges },
+      portalDisplayShrink: 'string',
       protocol: 'string',
       status: 'string',
       tagIds: { 'type': 'array', 'itemType': 'string' },

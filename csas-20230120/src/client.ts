@@ -38,7 +38,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+   * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
    * 
    * @param request - AddDeviceBelongIdentifiersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -74,7 +74,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+   * Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
    * 
    * @param request - AddDeviceBelongIdentifiersRequest
    * @returns AddDeviceBelongIdentifiersResponse
@@ -1434,7 +1434,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a private access application within the current Alibaba Cloud account.
+   * Creates a private access application under the current Alibaba Cloud account.
    * 
    * @remarks
    * By default, you can create up to 500 private access applications.
@@ -1453,6 +1453,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(tmpReq.l7Config)) {
       request.l7ConfigShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.portalDisplay)) {
+      request.portalDisplayShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json");
     }
 
     if (!$dara.isNull(tmpReq.unauthorizedAccessConfig)) {
@@ -1509,6 +1513,10 @@ export default class Client extends OpenApi {
       bodyFlat["PortRanges"] = request.portRanges;
     }
 
+    if (!$dara.isNull(request.portalDisplayShrink)) {
+      body["PortalDisplay"] = request.portalDisplayShrink;
+    }
+
     if (!$dara.isNull(request.protocol)) {
       body["Protocol"] = request.protocol;
     }
@@ -1547,7 +1555,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a private access application within the current Alibaba Cloud account.
+   * Creates a private access application under the current Alibaba Cloud account.
    * 
    * @remarks
    * By default, you can create up to 500 private access applications.
@@ -5370,7 +5378,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a private access application within the current Alibaba Cloud account.
+   * Queries the details of a private access application under the current Alibaba Cloud account.
    * 
    * @param request - GetPrivateAccessApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5397,7 +5405,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a private access application within the current Alibaba Cloud account.
+   * Queries the details of a private access application under the current Alibaba Cloud account.
    * 
    * @param request - GetPrivateAccessApplicationRequest
    * @returns GetPrivateAccessApplicationResponse
@@ -6434,7 +6442,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+   * Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
    * 
    * @param request - ListDeviceBelongIdentifiersRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6494,7 +6502,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+   * Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
    * 
    * @param request - ListDeviceBelongIdentifiersRequest
    * @returns ListDeviceBelongIdentifiersResponse
@@ -7662,7 +7670,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all private access applications under the current Alibaba Cloud account.
+   * Queries the details of all private access applications within the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7733,7 +7741,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all private access applications under the current Alibaba Cloud account.
+   * Queries the details of all private access applications within the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessApplicationsRequest
    * @returns ListPrivateAccessApplicationsResponse
@@ -10747,6 +10755,10 @@ export default class Client extends OpenApi {
       request.l7ConfigShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json");
     }
 
+    if (!$dara.isNull(tmpReq.portalDisplay)) {
+      request.portalDisplayShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json");
+    }
+
     if (!$dara.isNull(tmpReq.unauthorizedAccessConfig)) {
       request.unauthorizedAccessConfigShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.unauthorizedAccessConfig, "UnauthorizedAccessConfig", "json");
     }
@@ -10807,6 +10819,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.portRanges)) {
       bodyFlat["PortRanges"] = request.portRanges;
+    }
+
+    if (!$dara.isNull(request.portalDisplayShrink)) {
+      body["PortalDisplay"] = request.portalDisplayShrink;
     }
 
     if (!$dara.isNull(request.protocol)) {
