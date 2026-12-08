@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChatRequestMessages extends $dara.Model {
   /**
    * @remarks
-   * The conversation text content.
+   * The text content of the conversation.
    * 
    * @example
    * Hello
@@ -58,10 +58,19 @@ export class ChatRequest extends $dara.Model {
    * UUID
    */
   sessionId?: string;
+  /**
+   * @remarks
+   * The name of the dedicated environment for the agent.
+   * 
+   * @example
+   * poc
+   */
+  env?: string;
   static names(): { [key: string]: string } {
     return {
       messages: 'messages',
       sessionId: 'sessionId',
+      env: 'env',
     };
   }
 
@@ -69,6 +78,7 @@ export class ChatRequest extends $dara.Model {
     return {
       messages: { 'type': 'array', 'itemType': ChatRequestMessages },
       sessionId: 'string',
+      env: 'string',
     };
   }
 
