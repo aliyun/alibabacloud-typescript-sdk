@@ -107,6 +107,9 @@ export declare class ChatMessagesResponseBody extends $dara.Model {
     /**
      * @remarks
      * The tool invocation parameters.
+     *
+     * @example
+     * {"query": "实例磁盘使用率"}
      */
     toolArguments?: {
         [key: string]: any;

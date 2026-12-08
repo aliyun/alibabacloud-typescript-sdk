@@ -5,12 +5,28 @@ import * as $dara from '@darabonba/typescript';
 export class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.
+   * 
+   * @example
+   * 2026-12-02T08:00:00.000Z
+   */
+  childrenDiscoveredAt?: string;
+  /**
+   * @remarks
    * The discovery time.
    * 
    * @example
    * 2026-09-23T10:00:00+08:00
    */
   discoveredAt?: string;
+  /**
+   * @remarks
+   * Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.
+   * 
+   * @example
+   * true
+   */
+  expanded?: boolean;
   /**
    * @remarks
    * The file name extension.
@@ -77,7 +93,9 @@ export class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends $dar
   unsupportedReason?: string;
   static names(): { [key: string]: string } {
     return {
+      childrenDiscoveredAt: 'ChildrenDiscoveredAt',
       discoveredAt: 'DiscoveredAt',
+      expanded: 'Expanded',
       extension: 'Extension',
       hasChildren: 'HasChildren',
       kind: 'Kind',
@@ -91,7 +109,9 @@ export class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      childrenDiscoveredAt: 'string',
       discoveredAt: 'string',
+      expanded: 'boolean',
       extension: 'string',
       hasChildren: 'boolean',
       kind: 'string',
@@ -118,7 +138,7 @@ export class ListContextDatabaseSyncSourceTreeNodesResponseBody extends $dara.Mo
    * The error code.
    * 
    * @example
-   * Example value
+   * Sample value
    */
   code?: string;
   /**
@@ -139,7 +159,7 @@ export class ListContextDatabaseSyncSourceTreeNodesResponseBody extends $dara.Mo
    * The message.
    * 
    * @example
-   * Example value
+   * Sample value
    */
   message?: string;
   /**

@@ -44,7 +44,7 @@ export declare class DescribeInstanceSSLResponseBody extends $dara.Model {
     SSLEnabled?: string;
     /**
      * @remarks
-     * The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format and in the UTC+8 time zone.
+     * The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format, and the time zone is UTC+8.
      *
      * @example
      * 2027-12-31 23:59:59

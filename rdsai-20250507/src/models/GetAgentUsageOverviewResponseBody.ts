@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentUsageOverviewResponseBodyDataSeries extends $dara.Model {
   /**
    * @remarks
-   * The settled usage for the grouping item on the specified day, measured in Credits.
+   * The settled daily usage for the grouping item, in Credits.
    * 
    * @example
    * 48.5
@@ -13,7 +13,7 @@ export class GetAgentUsageOverviewResponseBodyDataSeries extends $dara.Model {
   credits?: string;
   /**
    * @remarks
-   * The date to which the usage belongs in YYYY-MM-DD format.
+   * The date to which the usage belongs, in YYYY-MM-DD format.
    * 
    * @example
    * 2026-12-02
@@ -21,7 +21,7 @@ export class GetAgentUsageOverviewResponseBodyDataSeries extends $dara.Model {
   day?: string;
   /**
    * @remarks
-   * The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.
+   * The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.
    * 
    * @example
    * chat
@@ -55,7 +55,7 @@ export class GetAgentUsageOverviewResponseBodyDataSeries extends $dara.Model {
 export class GetAgentUsageOverviewResponseBodyDataTotals extends $dara.Model {
   /**
    * @remarks
-   * The free quota deducted for the specified month, measured in Credits.
+   * The free quota deducted in the specified month, in Credits.
    * 
    * @example
    * 162.4
@@ -63,7 +63,7 @@ export class GetAgentUsageOverviewResponseBodyDataTotals extends $dara.Model {
   free?: string;
   /**
    * @remarks
-   * The settled plan-included usage for the specified month, measured in Credits.
+   * The settled plan-included usage for the specified month, in Credits.
    * 
    * @example
    * 0.0
@@ -71,7 +71,7 @@ export class GetAgentUsageOverviewResponseBodyDataTotals extends $dara.Model {
   included?: string;
   /**
    * @remarks
-   * The settled pay-as-you-go usage for the specified month, measured in Credits.
+   * The settled pay-as-you-go usage for the specified month, in Credits.
    * 
    * @example
    * 86.4
@@ -105,7 +105,7 @@ export class GetAgentUsageOverviewResponseBodyDataTotals extends $dara.Model {
 export class GetAgentUsageOverviewResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).
+   * The grouping dimension for usage trends. Valid values: source, model, and usage_type.
    * 
    * @example
    * source
@@ -113,7 +113,7 @@ export class GetAgentUsageOverviewResponseBodyData extends $dara.Model {
   groupBy?: string;
   /**
    * @remarks
-   * The month to which the usage belongs in YYYY-MM format.
+   * The month to which the usage belongs, in YYYY-MM format.
    * 
    * @example
    * 2026-12
@@ -126,7 +126,7 @@ export class GetAgentUsageOverviewResponseBodyData extends $dara.Model {
   series?: GetAgentUsageOverviewResponseBodyDataSeries[];
   /**
    * @remarks
-   * The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.
+   * The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.
    * 
    * @example
    * 248.8
@@ -134,7 +134,7 @@ export class GetAgentUsageOverviewResponseBodyData extends $dara.Model {
   totalCredits?: string;
   /**
    * @remarks
-   * The Credits aggregated by usage type for the specified month.
+   * The Credit usage aggregated by usage type for the specified month.
    */
   totals?: GetAgentUsageOverviewResponseBodyDataTotals;
   static names(): { [key: string]: string } {

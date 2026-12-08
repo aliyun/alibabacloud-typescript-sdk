@@ -25,7 +25,7 @@ export declare class StartContextDatabaseSyncSourceDiscoveryResponseBody extends
      * The error code.
      *
      * @example
-     * Example value
+     * Sample value
      */
     code?: string;
     /**
@@ -46,7 +46,7 @@ export declare class StartContextDatabaseSyncSourceDiscoveryResponseBody extends
      * The message.
      *
      * @example
-     * Example value
+     * Sample value
      */
     message?: string;
     /**
@@ -59,7 +59,7 @@ export declare class StartContextDatabaseSyncSourceDiscoveryResponseBody extends
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful.
+     * Indicates whether the request is successful.
      */
     success?: boolean;
     static names(): {

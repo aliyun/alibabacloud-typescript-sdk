@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateScheduledTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * Scheduled inspection task created successfully
@@ -29,7 +29,7 @@ export class CreateScheduledTaskResponseBody extends $dara.Model {
   scheduledId?: string;
   /**
    * @remarks
-   * The request result.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

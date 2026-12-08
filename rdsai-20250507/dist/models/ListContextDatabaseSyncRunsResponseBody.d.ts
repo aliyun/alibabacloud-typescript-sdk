@@ -58,7 +58,7 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary exte
     unchanged?: number;
     /**
      * @remarks
-     * The number of accepted uploads.
+     * The number of accepted items.
      *
      * @example
      * 12
@@ -118,6 +118,11 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $da
     finishedAt?: string;
     /**
      * @remarks
+     * Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+     */
+    force?: boolean;
+    /**
+     * @remarks
      * The configuration version number of the import job.
      *
      * @example
@@ -153,7 +158,7 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $da
      * The latest error message.
      *
      * @example
-     * Data source authorization has expired
+     * The data source authorization has expired
      */
     lastError?: string;
     /**
@@ -234,7 +239,7 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $da
 export declare class ListContextDatabaseSyncRunsResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The page number. Pages start from 1.
+     * The page number, starting from 1.
      *
      * @example
      * 1
@@ -315,7 +320,7 @@ export declare class ListContextDatabaseSyncRunsResponseBody extends $dara.Model
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful.
+     * Indicates whether the request is successful.
      */
     success?: boolean;
     static names(): {

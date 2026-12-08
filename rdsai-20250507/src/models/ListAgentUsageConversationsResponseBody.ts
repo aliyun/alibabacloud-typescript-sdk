@@ -21,7 +21,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   channelId?: string;
   /**
    * @remarks
-   * The type of the visible IM channel. Valid values: dingtalk for DingTalk, feishu for Lark, and wechat for WeCom. This field is empty when the type is unknown.
+   * The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
    * 
    * @example
    * dingtalk
@@ -37,7 +37,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   conversationId?: string;
   /**
    * @remarks
-   * The ID of the associated connection flow. This field can be empty when there is no visible association.
+   * The ID of the associated flow. This field can be empty if there is no visible association.
    * 
    * @example
    * flow-0bf1640de8714271a2d5
@@ -50,7 +50,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   isDeleted?: boolean;
   /**
    * @remarks
-   * The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+   * The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
    * 
    * @example
    * 2026-12-02T08:15:42
@@ -66,7 +66,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
    * The session title or the display name of the inspection or alert analysis record.
    * 
    * @example
-   * Query instances in the Beijing region
+   * Query instances in the China (Beijing) region
    */
   name?: string;
   /**
@@ -87,7 +87,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduleId?: string;
   /**
    * @remarks
-   * The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same primary account and application.
+   * The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.
    * 
    * @example
    * Daily instance check
@@ -95,7 +95,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduleName?: string;
   /**
    * @remarks
-   * The ID of the scheduled inspection plan. You can use this ID to navigate to the inspection report list of the plan. This field is empty for manual inspections.
+   * The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
    * 
    * @example
    * 97317830-5092-48a1-a1e2-15a7dc9fd204
@@ -103,7 +103,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduledId?: string;
   /**
    * @remarks
-   * The usage source. Valid values: chat for regular conversations, im for IM, scheduled_task for scheduled tasks, and ai_post for inspection or alert analysis.
+   * The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
    * 
    * @example
    * im
@@ -127,7 +127,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   taskId?: string;
   /**
    * @remarks
-   * The settled usage for the record, in credits, rounded to one decimal place.
+   * The settled usage of the record, in Credits. The value is rounded to one decimal place.
    * 
    * @example
    * 48.5
@@ -135,7 +135,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   totalCredits?: string;
   /**
    * @remarks
-   * The usage type. Valid values: free for free quota, postpay for pay-as-you-go, included for usage within a plan, and mixed for a combination of multiple usage types.
+   * The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
    * 
    * @example
    * free
@@ -242,7 +242,7 @@ export class ListAgentUsageConversationsResponseBodyData extends $dara.Model {
 export class ListAgentUsageConversationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The settled usage. Intelligent O&M usage is aggregated by TaskId, while usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
+   * The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
    */
   data?: ListAgentUsageConversationsResponseBodyData;
   /**

@@ -29,12 +29,18 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ListContextDatabaseSyncSourceTreeNodesRequest extends $dara.Model {
     static names() {
         return {
+            discoveryScope: 'DiscoveryScope',
+            pageSize: 'PageSize',
+            parentKey: 'ParentKey',
             sourceId: 'SourceId',
             workspaceId: 'WorkspaceId',
         };
     }
     static types() {
         return {
+            discoveryScope: 'string',
+            pageSize: 'number',
+            parentKey: 'string',
             sourceId: 'string',
             workspaceId: 'string',
         };

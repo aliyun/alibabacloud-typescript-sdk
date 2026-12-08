@@ -5,12 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The reserved parameter.
+   * A reserved parameter.
    * 
    * @example
    * Reserved parameter
    */
   branchName?: string;
+  /**
+   * @remarks
+   * The ID of the AI application instance.
+   * 
+   * @example
+   * ra-supabase-8moov5lxba****
+   */
   instanceName?: string;
   /**
    * @remarks

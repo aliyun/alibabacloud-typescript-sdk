@@ -3,6 +3,9 @@ export declare class ModifyInstanceSSLRequest extends $dara.Model {
     /**
      * @remarks
      * The reserved parameter.
+     *
+     * @example
+     * ra-branch-123456789012abcd
      */
     branchName?: string;
     /**

@@ -6,6 +6,9 @@ export class DisableAgentRuntimeRequest extends $dara.Model {
   /**
    * @remarks
    * The reserved parameter.
+   * 
+   * @example
+   * ra-branch-123456789012abcd
    */
   branchName?: string;
   /**

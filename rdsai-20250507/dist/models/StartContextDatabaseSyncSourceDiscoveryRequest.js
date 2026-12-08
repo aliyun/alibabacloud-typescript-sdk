@@ -30,6 +30,8 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends $dara.Model {
     static names() {
         return {
             clientToken: 'ClientToken',
+            discoveryScope: 'DiscoveryScope',
+            parentKey: 'ParentKey',
             sourceId: 'SourceId',
             workspaceId: 'WorkspaceId',
         };
@@ -37,6 +39,8 @@ class StartContextDatabaseSyncSourceDiscoveryRequest extends $dara.Model {
     static types() {
         return {
             clientToken: 'string',
+            discoveryScope: 'string',
+            parentKey: 'string',
             sourceId: 'string',
             workspaceId: 'string',
         };

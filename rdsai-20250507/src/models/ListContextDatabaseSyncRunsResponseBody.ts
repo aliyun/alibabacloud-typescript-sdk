@@ -61,7 +61,7 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary extends $dar
   unchanged?: number;
   /**
    * @remarks
-   * The number of accepted uploads.
+   * The number of accepted items.
    * 
    * @example
    * 12
@@ -147,6 +147,11 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $dara.Model
   finishedAt?: string;
   /**
    * @remarks
+   * Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+   */
+  force?: boolean;
+  /**
+   * @remarks
    * The configuration version number of the import job.
    * 
    * @example
@@ -182,7 +187,7 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $dara.Model
    * The latest error message.
    * 
    * @example
-   * Data source authorization has expired
+   * The data source authorization has expired
    */
   lastError?: string;
   /**
@@ -255,6 +260,7 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $dara.Model
       cancelRequestedAt: 'CancelRequestedAt',
       dryRun: 'DryRun',
       finishedAt: 'FinishedAt',
+      force: 'Force',
       jobConfigVersion: 'JobConfigVersion',
       jobId: 'JobId',
       jobName: 'JobName',
@@ -277,6 +283,7 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $dara.Model
       cancelRequestedAt: 'string',
       dryRun: 'boolean',
       finishedAt: 'string',
+      force: 'boolean',
       jobConfigVersion: 'number',
       jobId: 'string',
       jobName: 'string',
@@ -308,7 +315,7 @@ export class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $dara.Model
 export class ListContextDatabaseSyncRunsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1
@@ -408,7 +415,7 @@ export class ListContextDatabaseSyncRunsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

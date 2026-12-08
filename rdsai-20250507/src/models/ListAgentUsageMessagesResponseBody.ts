@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentUsageMessagesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The UUID of the associated instant messaging (IM) channel. This parameter can be empty if there is no associated IM channel or if the channel is invisible to the caller.
+   * The UUID of the associated IM channel. This parameter is empty if there is no associated IM channel or if it is invisible to the caller.
    * 
    * @example
    * c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
@@ -13,7 +13,7 @@ export class ListAgentUsageMessagesResponseBodyDataItems extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The ID of the associated flow. This parameter can be empty if no visible association exists.
+   * The ID of the associated connection flow. This parameter is empty if there is no visible association.
    * 
    * @example
    * flow-0bf1640de8714271a2d5
@@ -42,7 +42,7 @@ export class ListAgentUsageMessagesResponseBodyDataItems extends $dara.Model {
   models?: string[];
   /**
    * @remarks
-   * The message source. A value of chat indicates a regular conversation, im indicates instant messaging, and scheduled_task indicates a scheduled task.
+   * The message source. A value of chat indicates a regular conversation, im indicates an IM message, and scheduled_task indicates a scheduled task.
    * 
    * @example
    * im
@@ -50,7 +50,7 @@ export class ListAgentUsageMessagesResponseBodyDataItems extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The settled usage for the record, in credits, rounded to one decimal place.
+   * The settled usage of the record in credits, rounded to one decimal place.
    * 
    * @example
    * 48.5
@@ -58,7 +58,7 @@ export class ListAgentUsageMessagesResponseBodyDataItems extends $dara.Model {
   totalCredits?: string;
   /**
    * @remarks
-   * The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
+   * The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go billing, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
    * 
    * @example
    * free
@@ -110,7 +110,7 @@ export class ListAgentUsageMessagesResponseBodyData extends $dara.Model {
   items?: ListAgentUsageMessagesResponseBodyDataItems[];
   /**
    * @remarks
-   * The cursor for the next page. This parameter is empty when the end of the list is reached.
+   * The cursor for the next page. This parameter is empty when the list ends.
    * 
    * @example
    * 2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2
@@ -145,7 +145,7 @@ export class ListAgentUsageMessagesResponseBodyData extends $dara.Model {
 export class ListAgentUsageMessagesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The settled message usage for the specified conversation. The usage type can be free, postpay, included, or mixed.
+   * The settled message usage of the specified conversation. The usage type can be free, postpay, included, or mixed.
    */
   data?: ListAgentUsageMessagesResponseBodyData;
   /**

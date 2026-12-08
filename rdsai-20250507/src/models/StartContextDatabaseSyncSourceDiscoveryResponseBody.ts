@@ -38,7 +38,7 @@ export class StartContextDatabaseSyncSourceDiscoveryResponseBody extends $dara.M
    * The error code.
    * 
    * @example
-   * Example value
+   * Sample value
    */
   code?: string;
   /**
@@ -59,7 +59,7 @@ export class StartContextDatabaseSyncSourceDiscoveryResponseBody extends $dara.M
    * The message.
    * 
    * @example
-   * Example value
+   * Sample value
    */
   message?: string;
   /**
@@ -72,7 +72,7 @@ export class StartContextDatabaseSyncSourceDiscoveryResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

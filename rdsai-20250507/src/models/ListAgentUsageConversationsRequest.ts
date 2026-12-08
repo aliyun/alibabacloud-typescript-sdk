@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentUsageConversationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+   * The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
    * 
    * @example
    * c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
@@ -13,7 +13,7 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
   channelIds?: string;
   /**
    * @remarks
-   * The NextCursor value returned from the previous query.
+   * The cursor returned from the previous query.
    * 
    * @example
    * 2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f
@@ -29,7 +29,7 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+   * The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
    * 
    * @example
    * qwen4-max
@@ -45,7 +45,7 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
   month?: string;
   /**
    * @remarks
-   * The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.
+   * The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
    * 
    * @example
    * chat,im

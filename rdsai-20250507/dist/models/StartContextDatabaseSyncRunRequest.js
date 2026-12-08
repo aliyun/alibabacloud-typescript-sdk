@@ -31,6 +31,7 @@ class StartContextDatabaseSyncRunRequest extends $dara.Model {
         return {
             clientToken: 'ClientToken',
             dryRun: 'DryRun',
+            force: 'Force',
             jobId: 'JobId',
             workspaceId: 'WorkspaceId',
         };
@@ -39,6 +40,7 @@ class StartContextDatabaseSyncRunRequest extends $dara.Model {
         return {
             clientToken: 'string',
             dryRun: 'boolean',
+            force: 'boolean',
             jobId: 'string',
             workspaceId: 'string',
         };

@@ -18,7 +18,7 @@ export declare class DescribeCommonSandboxTemplatesResponseBodyTemplates extends
     defaultDisk?: string;
     /**
      * @remarks
-     * The default memory size for sandboxes created by using this template, in Gi.
+     * The default memory size for sandboxes created by using this template. The unit is Gi.
      *
      * @example
      * 1Gi
@@ -65,12 +65,12 @@ export declare class DescribeCommonSandboxTemplatesResponseBody extends $dara.Mo
      * A reserved parameter. You can ignore this parameter.
      *
      * @example
-     * None
+     * 10
      */
     maxResults?: number;
     /**
      * @remarks
-     * The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+     * The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
      *
      * @example
      * AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=

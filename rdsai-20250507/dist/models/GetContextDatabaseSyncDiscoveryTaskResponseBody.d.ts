@@ -26,7 +26,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBodyData extends
     containers?: number;
     /**
      * @remarks
-     * The time when the task was created.
+     * The creation time.
      *
      * @example
      * 2026-09-23T10:00:00+08:00
@@ -42,7 +42,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBodyData extends
     error?: string;
     /**
      * @remarks
-     * The plug-in reference.
+     * The plugin reference.
      *
      * @example
      * dingtalk@1.0.0
@@ -58,7 +58,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBodyData extends
     scanned?: number;
     /**
      * @remarks
-     * The datasource config. The structure varies depending on the plug-in.
+     * The datasource config. The structure varies depending on the plugin.
      *
      * @example
      * {"folderIds":["https://alidocs.dingtalk.com/i/p/p2N9kLmQxYz****"],"pageSize":50,"maxDepth":5}
@@ -74,7 +74,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBodyData extends
     sourceId?: string;
     /**
      * @remarks
-     * The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.
+     * The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.
      *
      * @example
      * running
@@ -90,7 +90,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBodyData extends
     taskId?: string;
     /**
      * @remarks
-     * The time when the task was last updated.
+     * The update time.
      *
      * @example
      * 2026-09-23T10:00:00+08:00
@@ -113,7 +113,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBody extends $da
      * The error code.
      *
      * @example
-     * Example value
+     * Sample value
      */
     code?: string;
     /**
@@ -131,10 +131,10 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBody extends $da
     httpStatusCode?: number;
     /**
      * @remarks
-     * The response message.
+     * The message.
      *
      * @example
-     * Example value
+     * Sample value
      */
     message?: string;
     /**
@@ -147,7 +147,7 @@ export declare class GetContextDatabaseSyncDiscoveryTaskResponseBody extends $da
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful.
+     * Indicates whether the request is successful.
      */
     success?: boolean;
     static names(): {

@@ -18,7 +18,7 @@ export class GetAgentUsageEntitlementResponseBodyData extends $dara.Model {
   instanceIds?: string[];
   /**
    * @remarks
-   * The month to which the free quota belongs, in YYYY-MM format.
+   * The month to which the free quota belongs, in the YYYY-MM format.
    * 
    * @example
    * 2026-12
@@ -26,7 +26,7 @@ export class GetAgentUsageEntitlementResponseBodyData extends $dara.Model {
   period?: string;
   /**
    * @remarks
-   * The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.
+   * The version of the active subscription plan. For example, PRO indicates the Professional Edition.
    * 
    * @example
    * PRO
@@ -47,7 +47,7 @@ export class GetAgentUsageEntitlementResponseBodyData extends $dara.Model {
   remainingCredits?: string;
   /**
    * @remarks
-   * The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.
+   * The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.
    * 
    * @example
    * 2027-01-01
@@ -112,12 +112,12 @@ export class GetAgentUsageEntitlementResponseBodyData extends $dara.Model {
 export class GetAgentUsageEntitlementResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.
+   * The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.
    */
   data?: GetAgentUsageEntitlementResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The unique identifier of the request.
    * 
    * @example
    * 20B57C06-AB61-4A87-9F43-D3AD4399319F

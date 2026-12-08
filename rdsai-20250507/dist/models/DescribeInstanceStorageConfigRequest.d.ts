@@ -3,6 +3,9 @@ export declare class DescribeInstanceStorageConfigRequest extends $dara.Model {
     /**
      * @remarks
      * A reserved parameter.
+     *
+     * @example
+     * ra-branch-123456789012abcd
      */
     branchName?: string;
     /**

@@ -29,7 +29,9 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends $dara.Model {
     static names() {
         return {
+            childrenDiscoveredAt: 'ChildrenDiscoveredAt',
             discoveredAt: 'DiscoveredAt',
+            expanded: 'Expanded',
             extension: 'Extension',
             hasChildren: 'HasChildren',
             kind: 'Kind',
@@ -42,7 +44,9 @@ class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends $dara.Model
     }
     static types() {
         return {
+            childrenDiscoveredAt: 'string',
             discoveredAt: 'string',
+            expanded: 'boolean',
             extension: 'string',
             hasChildren: 'boolean',
             kind: 'string',

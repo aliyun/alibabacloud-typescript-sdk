@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyScheduledTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * Scheduled task updated successfully
