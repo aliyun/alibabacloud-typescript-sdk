@@ -475,6 +475,100 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+   * 
+   * @param request - ListAuditRiskRulesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAuditRiskRulesResponse
+   */
+  async listAuditRiskRulesWithOptions(request: $_model.ListAuditRiskRulesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAuditRiskRulesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.alarmSource)) {
+      query["AlarmSource"] = request.alarmSource;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.handleEndTime)) {
+      query["HandleEndTime"] = request.handleEndTime;
+    }
+
+    if (!$dara.isNull(request.handleStartTime)) {
+      query["HandleStartTime"] = request.handleStartTime;
+    }
+
+    if (!$dara.isNull(request.handleStatus)) {
+      query["HandleStatus"] = request.handleStatus;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.productCode)) {
+      query["ProductCode"] = request.productCode;
+    }
+
+    if (!$dara.isNull(request.ruleCategoryId)) {
+      query["RuleCategoryId"] = request.ruleCategoryId;
+    }
+
+    if (!$dara.isNull(request.ruleCategoryIds)) {
+      query["RuleCategoryIds"] = request.ruleCategoryIds;
+    }
+
+    if (!$dara.isNull(request.ruleId)) {
+      query["RuleId"] = request.ruleId;
+    }
+
+    if (!$dara.isNull(request.ruleName)) {
+      query["RuleName"] = request.ruleName;
+    }
+
+    if (!$dara.isNull(request.warnLevel)) {
+      query["WarnLevel"] = request.warnLevel;
+    }
+
+    if (!$dara.isNull(request.warnLevelName)) {
+      query["WarnLevelName"] = request.warnLevelName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAuditRiskRules",
+      version: "2026-01-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAuditRiskRulesResponse>(await this.callApi(params, req, runtime), new $_model.ListAuditRiskRulesResponse({}));
+  }
+
+  /**
+   * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+   * 
+   * @param request - ListAuditRiskRulesRequest
+   * @returns ListAuditRiskRulesResponse
+   */
+  async listAuditRiskRules(request: $_model.ListAuditRiskRulesRequest): Promise<$_model.ListAuditRiskRulesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listAuditRiskRulesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries data table columns and detection results.
    * 
    * @remarks

@@ -3,6 +3,7 @@ export { CreateDataMaskingRuleRequestUserList } from './CreateDataMaskingRuleReq
 export { DeleteDataMaskingRuleRequestSubRuleList } from './DeleteDataMaskingRuleRequest';
 export { GetDataMaskingAccountCountResponseBodyAccountCount } from './GetDataMaskingAccountCountResponseBody';
 export { GetDataMaskingColumnCountResponseBodyColumnCount } from './GetDataMaskingColumnCountResponseBody';
+export { ListAuditRiskRulesResponseBodyItems } from './ListAuditRiskRulesResponseBody';
 export { ListColumnsResponseBodyItems } from './ListColumnsResponseBody';
 export { ListDataAssetAccountsResponseBodyItems } from './ListDataAssetAccountsResponseBody';
 export { ListDataMaskingColumnsResponseBodyItemsModelTags } from './ListDataMaskingColumnsResponseBody';
@@ -43,6 +44,9 @@ export { GetDataMaskingColumnCountResponse } from './GetDataMaskingColumnCountRe
 export { GetInstanceAttributeRequest } from './GetInstanceAttributeRequest';
 export { GetInstanceAttributeResponseBody } from './GetInstanceAttributeResponseBody';
 export { GetInstanceAttributeResponse } from './GetInstanceAttributeResponse';
+export { ListAuditRiskRulesRequest } from './ListAuditRiskRulesRequest';
+export { ListAuditRiskRulesResponseBody } from './ListAuditRiskRulesResponseBody';
+export { ListAuditRiskRulesResponse } from './ListAuditRiskRulesResponse';
 export { ListColumnsRequest } from './ListColumnsRequest';
 export { ListColumnsResponseBody } from './ListColumnsResponseBody';
 export { ListColumnsResponse } from './ListColumnsResponse';
