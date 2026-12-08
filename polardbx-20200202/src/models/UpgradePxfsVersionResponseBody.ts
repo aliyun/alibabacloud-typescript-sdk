@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradePxfsVersionResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The authorization action.
+   * The authentication action.
    * 
    * @example
    * polardbx:UpgradePxfsVersion
@@ -37,7 +37,7 @@ export class UpgradePxfsVersionResponseBodyAccessDeniedDetail extends $dara.Mode
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic information.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -45,7 +45,7 @@ export class UpgradePxfsVersionResponseBodyAccessDeniedDetail extends $dara.Mode
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the access denial.
+   * The type of the permission denial.
    * 
    * @example
    * ImplicitDeny
@@ -53,7 +53,7 @@ export class UpgradePxfsVersionResponseBodyAccessDeniedDetail extends $dara.Mode
   noPermissionType?: string;
   /**
    * @remarks
-   * The type of the policy.
+   * The policy type.
    * 
    * @example
    * PRIORITY
@@ -119,7 +119,7 @@ export class UpgradePxfsVersionResponseBodyData extends $dara.Model {
   pxfsInstanceId?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * 123456789
@@ -155,7 +155,7 @@ export class UpgradePxfsVersionResponseBodyData extends $dara.Model {
 export class UpgradePxfsVersionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the unauthorized access.
+   * The access denial details.
    */
   accessDeniedDetail?: UpgradePxfsVersionResponseBodyAccessDeniedDetail;
   /**
@@ -165,7 +165,7 @@ export class UpgradePxfsVersionResponseBody extends $dara.Model {
   data?: UpgradePxfsVersionResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

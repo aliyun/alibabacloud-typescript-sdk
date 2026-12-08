@@ -8,15 +8,15 @@ export class ResetOpenSearchPasswordResponseBodyAccessDeniedDetail extends $dara
    * The authentication action.
    * 
    * @example
-   * xxx
+   * polardbx:ResetOpenSearchPassword
    */
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authentication principal.
+   * The name of the authentication principal.
    * 
    * @example
-   * xxx
+   * Sample RAM user
    */
   authPrincipalDisplayName?: string;
   /**
@@ -37,7 +37,7 @@ export class ResetOpenSearchPasswordResponseBodyAccessDeniedDetail extends $dara
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic message.
+   * The diagnostic information.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -45,7 +45,7 @@ export class ResetOpenSearchPasswordResponseBodyAccessDeniedDetail extends $dara
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the missing permission.
+   * The no-permission type.
    * 
    * @example
    * ImplicitDeny
@@ -95,7 +95,7 @@ export class ResetOpenSearchPasswordResponseBodyAccessDeniedDetail extends $dara
 export class ResetOpenSearchPasswordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The additional information returned by the API operation. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+   * The additional information returned by the API operation. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
    * 
    * @example
    * [Environment: huanghe]\nhuanghe 503_UC_OUTBOUND alert exceeds the threshold!\n\nFor details, see: https://grafana-cn-lbj34sreu03.grafana.aliyuncs.com/d/_rOiq2lNk/asm-status-code-monitor?var-datasource=DataSource-HUANGHE\n
@@ -135,7 +135,7 @@ export class ResetOpenSearchPasswordResponseBodyData extends $dara.Model {
 export class ResetOpenSearchPasswordResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reasons for access denial.
+   * The details about the access denial.
    */
   accessDeniedDetail?: ResetOpenSearchPasswordResponseBodyAccessDeniedDetail;
   /**

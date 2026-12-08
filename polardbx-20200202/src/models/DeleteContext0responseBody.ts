@@ -111,7 +111,7 @@ export class DeleteContext0ResponseBodyData extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The name of the dashboard instance for the context service.
+   * The name of the dashboard replica set for the context service.
    * 
    * @example
    * pxt-*********-d
@@ -119,7 +119,7 @@ export class DeleteContext0ResponseBodyData extends $dara.Model {
   dashboardReplicaSetName?: string;
   /**
    * @remarks
-   * The name of the service instance for the context service.
+   * The name of the service replica set for the context service.
    * 
    * @example
    * pxt-*********-s

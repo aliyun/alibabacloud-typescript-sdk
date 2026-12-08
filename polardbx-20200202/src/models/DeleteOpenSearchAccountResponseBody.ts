@@ -13,7 +13,7 @@ export class DeleteOpenSearchAccountResponseBodyAccessDeniedDetail extends $dara
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authentication principal.
+   * The display name of the security principal.
    * 
    * @example
    * Sample RAM user
@@ -21,7 +21,7 @@ export class DeleteOpenSearchAccountResponseBodyAccessDeniedDetail extends $dara
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authentication principal.
+   * The owner ID of the security principal.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class DeleteOpenSearchAccountResponseBodyAccessDeniedDetail extends $dara
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of the authentication principal.
+   * The type of the security principal.
    * 
    * @example
    * 222
@@ -135,12 +135,12 @@ export class DeleteOpenSearchAccountResponseBodyData extends $dara.Model {
 export class DeleteOpenSearchAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details.
+   * The details of the access denial.
    */
   accessDeniedDetail?: DeleteOpenSearchAccountResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The data structure.
+   * The data struct.
    */
   data?: DeleteOpenSearchAccountResponseBodyData;
   /**

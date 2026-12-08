@@ -3,12 +3,61 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeMem0InfoResponseBodyAccessDeniedDetail extends $dara.Model {
+  /**
+   * @remarks
+   * The authentication action.
+   * 
+   * @example
+   * drds:DescribeDrdsInstances
+   */
   authAction?: string;
+  /**
+   * @remarks
+   * The display name of the authentication principal.
+   * 
+   * @example
+   * demo-user
+   */
   authPrincipalDisplayName?: string;
+  /**
+   * @remarks
+   * The ID of the account to which the authentication principal belongs.
+   * 
+   * @example
+   * 1234567890123456
+   */
   authPrincipalOwnerId?: string;
+  /**
+   * @remarks
+   * The authentication principal type.
+   * 
+   * @example
+   * SubUser
+   */
   authPrincipalType?: string;
+  /**
+   * @remarks
+   * The encoded diagnostic message.
+   * 
+   * @example
+   * ZXhhbXBsZS1kaWFnbm9zdGljLWluZm8=
+   */
   encodedDiagnosticMessage?: string;
+  /**
+   * @remarks
+   * The no-permission type: ImplicitDeny or ExplicitDeny.
+   * 
+   * @example
+   * ExplicitDeny
+   */
   noPermissionType?: string;
+  /**
+   * @remarks
+   * The policy type.
+   * 
+   * @example
+   * IdentityBasedPolicy
+   */
   policyType?: string;
   static names(): { [key: string]: string } {
     return {
@@ -49,7 +98,7 @@ export class DescribeMem0InfoResponseBodyDataInstanceConnAddrs extends $dara.Mod
    * The endpoint.
    * 
    * @example
-   * pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com
+   * pxc-spsil01pwwxxxx.polarx.singapore.rds.aliyuncs.com
    */
   connectionString?: string;
   /**
@@ -73,7 +122,7 @@ export class DescribeMem0InfoResponseBodyDataInstanceConnAddrs extends $dara.Mod
    * VPC ID
    * 
    * @example
-   * vpc-t4n4hf9xey7ea3lp4bwwx
+   * vpc-t4n4hf9xey7ea3lp4xxxx
    */
   VPCId?: string;
   /**
@@ -81,15 +130,15 @@ export class DescribeMem0InfoResponseBodyDataInstanceConnAddrs extends $dara.Mod
    * The vSwitch ID.
    * 
    * @example
-   * vsw-t4ny14pr37spmjsbv5dc2
+   * vsw-t4ny14pr37spmjsbvxxxx
    */
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC instance ID.
+   * The VPC-connected instance ID.
    * 
    * @example
-   * pxc-spsil01pww4hfzjayd-cn-20251013180429
+   * pxc-spsil01pww4hfxxxx-cn-20251013180429
    */
   vpcInstanceId?: string;
   static names(): { [key: string]: string } {
@@ -150,7 +199,7 @@ export class DescribeMem0InfoResponseBodyDataInstance extends $dara.Model {
    * The instance ID.
    * 
    * @example
-   * pxc-spsil01pww4hfz-mem
+   * pxc-spsil01pwwxxxx-mem
    */
   instanceId?: string;
   /**
@@ -190,7 +239,7 @@ export class DescribeMem0InfoResponseBodyDataInstance extends $dara.Model {
    * VPC ID
    * 
    * @example
-   * vpc-t4n4hf9xey7ea3lp4bwwx
+   * vpc-t4n4hf9xey7ea3lp4xxxx
    */
   VPCId?: string;
   /**
@@ -198,7 +247,7 @@ export class DescribeMem0InfoResponseBodyDataInstance extends $dara.Model {
    * The vSwitch ID.
    * 
    * @example
-   * vsw-t4ny14pr37spmjsbv5dc2
+   * vsw-t4ny14pr37spmjsbvxxxx
    */
   vSwitchId?: string;
   /**
@@ -284,10 +333,14 @@ export class DescribeMem0InfoResponseBodyData extends $dara.Model {
 }
 
 export class DescribeMem0InfoResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The authentication failure details.
+   */
   accessDeniedDetail?: DescribeMem0InfoResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: DescribeMem0InfoResponseBodyData;
   /**
@@ -295,7 +348,7 @@ export class DescribeMem0InfoResponseBody extends $dara.Model {
    * The request ID.
    * 
    * @example
-   * C457B28E-9CAB-4B77-B5C6-5D71B7870B6E
+   * C457B28E-xxxx-xxxx-xxxx-5D71B7870B6E
    */
   requestId?: string;
   static names(): { [key: string]: string } {

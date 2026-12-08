@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The authentication action.
+   * The authorization action.
    * 
    * @example
    * polardbx:ModifyOpenSearchAccessProtocol
@@ -29,10 +29,10 @@ export class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail extend
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of identity used for authentication in the request. Valid values:
-   * - SubUser: RAM user
-   * - AssumedRoleUser: RAM role
-   * - Federated: SSO federated identity
+   * The type of the identity used for authentication in the request. Valid values:
+   * - SubUser: RAM user.
+   * - AssumedRoleUser: RAM role.
+   * - Federated: SSO federated identity.
    * 
    * @example
    * 222
@@ -48,7 +48,7 @@ export class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail extend
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The permission denial type.
+   * The type of the access denial.
    * 
    * @example
    * ImplicitDeny
@@ -98,12 +98,12 @@ export class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail extend
 export class ModifyOpenSearchAccessProtocolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denied error.
+   * The access denial details.
    */
   accessDeniedDetail?: ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
+   * The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
    * 
    * @example
    * success

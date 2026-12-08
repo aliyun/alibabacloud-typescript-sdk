@@ -13,7 +13,7 @@ export class ReleasePxfsPublicConnectionResponseBodyAccessDeniedDetail extends $
   authAction?: string;
   /**
    * @remarks
-   * The identity used for authentication in the request.
+   * The display name of the identity used for authentication in the request.
    * 
    * @example
    * Sample RAM user
@@ -21,7 +21,7 @@ export class ReleasePxfsPublicConnectionResponseBodyAccessDeniedDetail extends $
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authentication principal.
+   * The owner ID of the authenticated principal.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class ReleasePxfsPublicConnectionResponseBodyAccessDeniedDetail extends $
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of the authentication principal.
+   * The type of the authenticated principal.
    * 
    * @example
    * 222
@@ -103,7 +103,7 @@ export class ReleasePxfsPublicConnectionResponseBodyData extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The Agent file service instance ID.
+   * The agent file service instance ID.
    * 
    * @example
    * pxfs-xxxxxxxx
@@ -145,7 +145,7 @@ export class ReleasePxfsPublicConnectionResponseBodyData extends $dara.Model {
 export class ReleasePxfsPublicConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed cause of the access denial.
+   * The details of the access denial.
    */
   accessDeniedDetail?: ReleasePxfsPublicConnectionResponseBodyAccessDeniedDetail;
   /**

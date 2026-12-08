@@ -23,7 +23,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   CNNodeCount?: number;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.
+   * The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
    * 
    * @example
    * xxxxxx-xxx
@@ -31,10 +31,9 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+   * The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
    * 
-   * Local SSD specifications for Enterprise Edition:
-   * 
+   * Local disk specifications for Enterprise Edition:
    * - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
    * - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
    * - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
@@ -48,7 +47,6 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
    * - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
    * - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
    * - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
-   * 
    * 
    * Cloud disk specifications for Enterprise Edition:
    * - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
@@ -71,9 +69,9 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   cnClass?: string;
   /**
    * @remarks
-   * The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.
+   * The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
    * 
-   * Local SSD specifications for Standard Edition:
+   * Local disk specifications for Standard Edition:
    * - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
    * - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
    * - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
@@ -140,9 +138,9 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   DBNodeClass?: string;
   /**
    * @remarks
-   * The number of nodes in the instance.
-   * * Standard Edition: 1
-   * * Enterprise Edition: >=2
+   * The number of nodes in the instance. Valid values:
+   * - Standard Edition: 1
+   * - Enterprise Edition: >=2
    * 
    * @example
    * 3
@@ -166,10 +164,9 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+   * The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
    * 
-   * Local SSD specifications for Enterprise Edition:
-   * 
+   * Local disk specifications for Enterprise Edition:
    * - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
    * - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
    * - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
@@ -188,9 +185,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
    * - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
    * - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
    * 
-   * 
    * Cloud disk specifications for Enterprise Edition:
-   * 
    * - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
    * - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
    * - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
@@ -215,7 +210,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   dnClass?: string;
   /**
    * @remarks
-   * The disk space size of the storage node.
+   * The disk space of the storage node.
    * 
    * @example
    * 1500
@@ -233,7 +228,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The extra parameters.
+   * The additional parameters.
    * 
    * @example
    * {}
@@ -259,7 +254,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   isReadDBInstance?: boolean;
   /**
    * @remarks
-   * The network type of the instance. Only VPC is supported.
+   * The network type. Only VPC is supported.
    * 
    * @example
    * vpc
@@ -267,7 +262,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The minor engine version. This parameter is generally not required.
+   * The minor version number. This parameter is generally not required.
    * 
    * @example
    * polardb-2.4.0_standard_xcluster8.4.20-20260331
@@ -287,7 +282,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.
+   * The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
    * 
    * @example
    * Month
@@ -321,7 +316,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID. This parameter is not supported and can be left empty.
+   * The resource group ID. This parameter can be left empty. Resource groups are not supported.
    * 
    * @example
    * null
@@ -337,7 +332,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   secondaryZone?: string;
   /**
    * @remarks
-   * The edition of the instance. Valid values:
+   * The instance edition. Valid values:
    * - enterprise: Enterprise Edition
    * - standard: Standard Edition
    * 
@@ -348,8 +343,8 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The storage type. Valid values:
-   * * custom_local_ssd: local SSD
-   * * cloud_auto: cloud disk
+   * - custom_local_ssd: local disk
+   * - cloud_auto: cloud disk
    * 
    * @example
    * cloud_auto
@@ -357,7 +352,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The tertiary zone. This is the third active zone in a Three-zone deployment.
+   * The third active zone in a Three-zone deployment.
    * 
    * @example
    * cn-shenzhen-e
@@ -366,8 +361,8 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The topology type. Valid values:
-   * - **3azones**: Three-zone deployment
-   * - **1azone**: single active zone
+   * - **3azones**: Three-zone deployment (three active zones).
+   * - **1azone**: Single-zone deployment (one active zone).
    * 
    * This parameter is required.
    * 
@@ -377,7 +372,7 @@ export class CreateDBInstanceShrinkRequest extends $dara.Model {
   topologyType?: string;
   /**
    * @remarks
-   * The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.
+   * The subscription duration. This parameter is valid when the billing method is subscription.
    * 
    * > If Period is set to Year, valid values are 1, 2, and 3.
    * 

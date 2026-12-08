@@ -20,7 +20,7 @@ export class ResetOpenSearchPasswordRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * *****
+   * DemoPass1!
    */
   accountPassword?: string;
   /**

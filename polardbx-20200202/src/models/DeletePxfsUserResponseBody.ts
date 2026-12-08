@@ -37,7 +37,7 @@ export class DeletePxfsUserResponseBodyAccessDeniedDetail extends $dara.Model {
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic information.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -103,7 +103,7 @@ export class DeletePxfsUserResponseBodyData extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * The name of the identity.
+   * The identity name.
    * 
    * @example
    * agent-runtime
@@ -111,7 +111,7 @@ export class DeletePxfsUserResponseBodyData extends $dara.Model {
   identityName?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * tenant-001
@@ -145,7 +145,7 @@ export class DeletePxfsUserResponseBodyData extends $dara.Model {
 export class DeletePxfsUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denial details.
    */
   accessDeniedDetail?: DeletePxfsUserResponseBodyAccessDeniedDetail;
   /**
@@ -155,7 +155,7 @@ export class DeletePxfsUserResponseBody extends $dara.Model {
   data?: DeletePxfsUserResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

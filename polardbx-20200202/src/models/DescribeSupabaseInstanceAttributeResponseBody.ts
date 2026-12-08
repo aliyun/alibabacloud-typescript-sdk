@@ -8,7 +8,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail ext
    * The authentication action.
    * 
    * @example
-   * xxx
+   * testxxx
    */
   authAction?: string;
   /**
@@ -16,7 +16,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail ext
    * The display name of the authentication principal.
    * 
    * @example
-   * xxx
+   * testxxx
    */
   authPrincipalDisplayName?: string;
   /**
@@ -37,7 +37,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail ext
   authPrincipalType?: string;
   /**
    * @remarks
-   * The encoded diagnostic message.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -45,7 +45,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail ext
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of missing permissions.
+   * The no permission type.
    * 
    * @example
    * ImplicitDeny
@@ -215,7 +215,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyDataNodes extends $dar
 export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The connection endpoints.
+   * The endpoints.
    */
   connAddrs?: DescribeSupabaseInstanceAttributeResponseBodyDataConnAddrs[];
   /**
@@ -236,7 +236,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Mod
   DBInstanceName?: string;
   /**
    * @remarks
-   * The DPI engine version.
+   * The database engine version.
    * 
    * @example
    * 2.0
@@ -252,7 +252,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Mod
   expired?: boolean;
   /**
    * @remarks
-   * The latest minor engine version.
+   * The latest minor version.
    * 
    * @example
    * polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915
@@ -268,7 +268,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Mod
   lockMode?: string;
   /**
    * @remarks
-   * The minor engine version.
+   * The minor version.
    * 
    * @example
    * polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915
@@ -361,7 +361,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Mod
   vpcId?: string;
   /**
    * @remarks
-   * The complete HTTP access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+   * The HTTP access URL of the app.
    * 
    * @example
    * http://example.com:8000/apps/
@@ -369,7 +369,7 @@ export class DescribeSupabaseInstanceAttributeResponseBodyData extends $dara.Mod
   webAppsHttpUrl?: string;
   /**
    * @remarks
-   * The complete HTTPS access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+   * The HTTPS access URL of the app.
    * 
    * @example
    * https://example.com:8443/apps/

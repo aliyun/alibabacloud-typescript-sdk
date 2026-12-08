@@ -8,7 +8,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail exte
    * The authentication action.
    * 
    * @example
-   * xxx
+   * polardbx:ReleaseContextDBPublicConnection
    */
   authAction?: string;
   /**
@@ -16,7 +16,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail exte
    * The identity used for authentication in the request.
    * 
    * @example
-   * xxx
+   * Sample RAM user
    */
   authPrincipalDisplayName?: string;
   /**
@@ -45,7 +45,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail exte
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the permission denial.
+   * The type of missing permissions.
    * 
    * @example
    * ImplicitDeny
@@ -106,12 +106,12 @@ export class ReleaseContextDBPublicConnectionResponseBodyData extends $dara.Mode
    * The instance ID.
    * 
    * @example
-   * pxc-xxxxxxxxxx
+   * 123456
    */
   DBInstanceId?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The instance name.
    * 
    * @example
    * pxc-xxxxxxxxxx
@@ -127,7 +127,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyData extends $dara.Mode
   netType?: number;
   /**
    * @remarks
-   * The query node type. Valid values:
+   * The queried node type. Valid values:
    * - service
    * - dashboard
    * 
@@ -137,7 +137,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyData extends $dara.Mode
   nodeType?: string;
   /**
    * @remarks
-   * The database endpoint before the switchover.
+   * The database connection address before the switchover.
    * 
    * @example
    * ***.polarxcontextdb.rds.aliyuncs.com
@@ -145,7 +145,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyData extends $dara.Mode
   oldConnectionString?: string;
   /**
    * @remarks
-   * The previous port value.
+   * The previous port number.
    * 
    * @example
    * 8080
@@ -197,7 +197,7 @@ export class ReleaseContextDBPublicConnectionResponseBodyData extends $dara.Mode
 export class ReleaseContextDBPublicConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The detailed reason for the access denial.
    */
   accessDeniedDetail?: ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail;
   /**

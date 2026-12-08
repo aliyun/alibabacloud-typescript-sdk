@@ -8,7 +8,7 @@ export class DeleteContextDBResponseBodyAccessDeniedDetail extends $dara.Model {
    * The authentication action.
    * 
    * @example
-   * xxx
+   * polardbx:DeleteContextDB
    */
   authAction?: string;
   /**
@@ -16,7 +16,7 @@ export class DeleteContextDBResponseBodyAccessDeniedDetail extends $dara.Model {
    * The display name of the authentication principal.
    * 
    * @example
-   * xxx
+   * Sample RAM user
    */
   authPrincipalDisplayName?: string;
   /**
@@ -29,7 +29,7 @@ export class DeleteContextDBResponseBodyAccessDeniedDetail extends $dara.Model {
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of the authentication principal.
+   * The authentication principal type.
    * 
    * @example
    * 222
@@ -45,7 +45,7 @@ export class DeleteContextDBResponseBodyAccessDeniedDetail extends $dara.Model {
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the permission denial.
+   * The no permission type.
    * 
    * @example
    * ImplicitDeny
@@ -111,7 +111,7 @@ export class DeleteContextDBResponseBodyData extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The context service dashboard instance name.
+   * The dashboard instance name of the context service.
    * 
    * @example
    * pxt-*********-d
@@ -119,7 +119,7 @@ export class DeleteContextDBResponseBodyData extends $dara.Model {
   dashboardReplicaSetName?: string;
   /**
    * @remarks
-   * The context service service instance name.
+   * The service instance name of the context service.
    * 
    * @example
    * pxt-*********-s
@@ -165,7 +165,7 @@ export class DeleteContextDBResponseBodyData extends $dara.Model {
 export class DeleteContextDBResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The access denied details.
    */
   accessDeniedDetail?: DeleteContextDBResponseBodyAccessDeniedDetail;
   /**

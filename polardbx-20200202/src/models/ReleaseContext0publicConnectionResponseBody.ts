@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The description as mentioned above.
+   * The authentication action.
    * 
    * @example
    * polardbx:ReleaseContext0PublicConnection
@@ -21,7 +21,7 @@ export class ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail exten
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The description as mentioned above.
+   * The authentication action.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail exten
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The description as mentioned above.
+   * The authentication action.
    * 
    * @example
    * 222
@@ -37,7 +37,7 @@ export class ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail exten
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic information.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -197,7 +197,7 @@ export class ReleaseContext0PublicConnectionResponseBodyData extends $dara.Model
 export class ReleaseContext0PublicConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reasons for the access denial.
+   * The details of the access denial.
    */
   accessDeniedDetail?: ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail;
   /**

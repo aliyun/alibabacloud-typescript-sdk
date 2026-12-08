@@ -39,7 +39,7 @@ export class AllocateContextDBPublicConnectionRequest extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region ID of the instance.
    * 
    * This parameter is required.
    * 

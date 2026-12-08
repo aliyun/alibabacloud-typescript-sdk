@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMem0InfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the instance.
+   * The instance name.
    * 
    * This parameter is required.
    * 
    * @example
-   * pxc-spsil01pww4hfz
+   * pxc-spsil01pwwxxxx
    */
   DBInstanceName?: string;
   /**

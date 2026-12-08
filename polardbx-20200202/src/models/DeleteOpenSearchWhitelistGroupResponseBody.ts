@@ -13,7 +13,7 @@ export class DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail extend
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authentication principal.
+   * The name of the authentication principal.
    * 
    * @example
    * Sample RAM user
@@ -45,7 +45,7 @@ export class DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail extend
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the permission denial.
+   * The type of the access denial.
    * 
    * @example
    * ImplicitDeny
@@ -95,7 +95,7 @@ export class DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail extend
 export class DeleteOpenSearchWhitelistGroupResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+   * The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.
    * 
    * @example
    * get app list success

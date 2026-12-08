@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReleaseContext0PublicConnectionRequest extends $dara.Model {
   /**
    * @remarks
-   * The public connection string to release. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.
+   * The public connection string to be released. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.
    * 
    * @example
    * pxc-hzjasdyuoo.polarx.rds.aliyuncs.com
@@ -23,7 +23,7 @@ export class ReleaseContext0PublicConnectionRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The type of the target node. Valid values: service, dashboard.
+   * The type of the target node. Valid values: service and dashboard.
    * 
    * @example
    * dn

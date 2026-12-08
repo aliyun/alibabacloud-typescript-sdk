@@ -23,11 +23,10 @@ export class ModifyContextDBSecurityIpsRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The whitelist modification mode. Valid values:
-   * 
-   * - 0: overwrites the whitelist group.
-   * - 1: adds IP addresses to the whitelist group.
-   * - 2: removes IP addresses from the whitelist group.
+   * The modification mode for the whitelist. Valid values:
+   * - 0: Overwrites the whitelist group.
+   * - 1: Adds to the whitelist group.
+   * - 2: Deletes the whitelist group.
    * 
    * @example
    * 1
@@ -45,7 +44,7 @@ export class ModifyContextDBSecurityIpsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IP addresses in the whitelist group. Separate multiple IP addresses with commas (,).
+   * The list of IP addresses in the whitelist group. Separate multiple IP addresses with commas (,).
    * 
    * This parameter is required.
    * 

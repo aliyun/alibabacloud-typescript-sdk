@@ -48,7 +48,7 @@ export class ModifyContextDBSecurityIpsResponseBodyAccessDeniedDetail extends $d
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The no permission type.
+   * The no-permission type.
    * 
    * @example
    * ImplicitDeny
@@ -130,7 +130,7 @@ export class ModifyContextDBSecurityIpsResponseBodyData extends $dara.Model {
   taskId?: number;
   /**
    * @remarks
-   * The list of task IDs in the task group.
+   * The list of task IDs under the task group.
    */
   taskIds?: number[];
   static names(): { [key: string]: string } {

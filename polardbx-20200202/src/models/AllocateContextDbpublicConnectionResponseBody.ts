@@ -21,7 +21,7 @@ export class AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail ext
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * See the preceding description.
+   * Same as above.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail ext
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * See the preceding description.
+   * Same as above.
    * 
    * @example
    * 222
@@ -37,7 +37,7 @@ export class AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail ext
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic information.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -119,7 +119,7 @@ export class AllocateContextDBPublicConnectionResponseBodyData extends $dara.Mod
   DBInstanceId?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * pxsp-*********
@@ -151,7 +151,7 @@ export class AllocateContextDBPublicConnectionResponseBodyData extends $dara.Mod
   port?: string;
   /**
    * @remarks
-   * The backend task ID.
+   * The ID of the backend task.
    * 
    * @example
    * 2209883
@@ -215,7 +215,7 @@ export class AllocateContextDBPublicConnectionResponseBody extends $dara.Model {
   data?: AllocateContextDBPublicConnectionResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * C458B1E8-1683-3645-B154-6BA32080EEA

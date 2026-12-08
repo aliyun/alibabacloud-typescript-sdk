@@ -111,7 +111,7 @@ export class ListPxfsTenantsResponseBodyDataTenants extends $dara.Model {
   logicalBytes?: number;
   /**
    * @remarks
-   * The current number of logical files for the tenant.
+   * The current number of logical files of the tenant.
    * 
    * @example
    * 1000

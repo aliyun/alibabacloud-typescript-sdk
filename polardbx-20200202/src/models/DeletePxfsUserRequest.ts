@@ -15,7 +15,7 @@ export class DeletePxfsUserRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The name of the identity.
+   * The identity name.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class DeletePxfsUserRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * This parameter is required.
    * 

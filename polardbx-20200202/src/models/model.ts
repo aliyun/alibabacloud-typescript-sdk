@@ -312,6 +312,7 @@ export { PreCheckSqlFlashbackTaskResponseBodyDataCheckResult } from './PreCheckS
 export { PreCheckSqlFlashbackTaskResponseBodyData } from './PreCheckSqlFlashbackTaskResponseBody';
 export { QueryColumnarLogResponseBodyAccessDeniedDetail } from './QueryColumnarLogResponseBody';
 export { QueryColumnarLogSSEResponseBodyAccessDeniedDetail } from './QueryColumnarLogSseresponseBody';
+export { QueryShowResponseBodyAccessDeniedDetail } from './QueryShowResponseBody';
 export { RefreshImportMetaResponseBodyData } from './RefreshImportMetaResponseBody';
 export { ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail } from './ReleaseContext0publicConnectionResponseBody';
 export { ReleaseContext0PublicConnectionResponseBodyData } from './ReleaseContext0publicConnectionResponseBody';
@@ -928,6 +929,9 @@ export { QueryColumnarLogResponse } from './QueryColumnarLogResponse';
 export { QueryColumnarLogSSERequest } from './QueryColumnarLogSserequest';
 export { QueryColumnarLogSSEResponseBody } from './QueryColumnarLogSseresponseBody';
 export { QueryColumnarLogSSEResponse } from './QueryColumnarLogSseresponse';
+export { QueryShowRequest } from './QueryShowRequest';
+export { QueryShowResponseBody } from './QueryShowResponseBody';
+export { QueryShowResponse } from './QueryShowResponse';
 export { RefreshImportMetaRequest } from './RefreshImportMetaRequest';
 export { RefreshImportMetaResponseBody } from './RefreshImportMetaResponseBody';
 export { RefreshImportMetaResponse } from './RefreshImportMetaResponse';
