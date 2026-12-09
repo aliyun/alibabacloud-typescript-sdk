@@ -204,6 +204,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a firewall policy.
+   * 
+   * @param tmpReq - CreateFirewallPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateFirewallPolicyResponse
+   */
+  async createFirewallPolicyWithOptions(tmpReq: $_model.CreateFirewallPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateFirewallPolicyResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateFirewallPolicyShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.firewallRules)) {
+      request.firewallRulesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.firewallRules, "FirewallRules", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.firewallRulesShrink)) {
+      query["FirewallRules"] = request.firewallRulesShrink;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateFirewallPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateFirewallPolicyResponse>(await this.callApi(params, req, runtime), new $_model.CreateFirewallPolicyResponse({}));
+  }
+
+  /**
+   * Creates a firewall policy.
+   * 
+   * @param request - CreateFirewallPolicyRequest
+   * @returns CreateFirewallPolicyResponse
+   */
+  async createFirewallPolicy(request: $_model.CreateFirewallPolicyRequest): Promise<$_model.CreateFirewallPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createFirewallPolicyWithOptions(request, runtime);
+  }
+
+  /**
    * Creates an E-HPC Instant job.
    * 
    * @param tmpReq - CreateJobRequest
@@ -416,6 +472,106 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a scheduling policy.
+   * 
+   * @param request - CreateSchedulingPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSchedulingPolicyResponse
+   */
+  async createSchedulingPolicyWithOptions(request: $_model.CreateSchedulingPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSchedulingPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.allocationPolicy)) {
+      query["AllocationPolicy"] = request.allocationPolicy;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.timeOut)) {
+      query["TimeOut"] = request.timeOut;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSchedulingPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSchedulingPolicyResponse>(await this.callApi(params, req, runtime), new $_model.CreateSchedulingPolicyResponse({}));
+  }
+
+  /**
+   * Creates a scheduling policy.
+   * 
+   * @param request - CreateSchedulingPolicyRequest
+   * @returns CreateSchedulingPolicyResponse
+   */
+  async createSchedulingPolicy(request: $_model.CreateSchedulingPolicyRequest): Promise<$_model.CreateSchedulingPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createSchedulingPolicyWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates network connectivity.
+   * 
+   * @param request - CreateVpcConnectionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateVpcConnectionResponse
+   */
+  async createVpcConnectionWithOptions(request: $_model.CreateVpcConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateVpcConnectionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.vpcId)) {
+      query["VpcId"] = request.vpcId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateVpcConnection",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateVpcConnectionResponse>(await this.callApi(params, req, runtime), new $_model.CreateVpcConnectionResponse({}));
+  }
+
+  /**
+   * Creates network connectivity.
+   * 
+   * @param request - CreateVpcConnectionRequest
+   * @returns CreateVpcConnectionResponse
+   */
+  async createVpcConnection(request: $_model.CreateVpcConnectionRequest): Promise<$_model.CreateVpcConnectionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createVpcConnectionWithOptions(request, runtime);
+  }
+
+  /**
    * Delete an execution plan
    * 
    * @remarks
@@ -463,6 +619,48 @@ export default class Client extends OpenApi {
   async deleteActionPlan(request: $_model.DeleteActionPlanRequest): Promise<$_model.DeleteActionPlanResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteActionPlanWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a firewall policy.
+   * 
+   * @param request - DeleteFirewallPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteFirewallPolicyResponse
+   */
+  async deleteFirewallPolicyWithOptions(request: $_model.DeleteFirewallPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteFirewallPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.firewallPolicyId)) {
+      query["FirewallPolicyId"] = request.firewallPolicyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteFirewallPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteFirewallPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DeleteFirewallPolicyResponse({}));
+  }
+
+  /**
+   * Deletes a firewall policy.
+   * 
+   * @param request - DeleteFirewallPolicyRequest
+   * @returns DeleteFirewallPolicyResponse
+   */
+  async deleteFirewallPolicy(request: $_model.DeleteFirewallPolicyRequest): Promise<$_model.DeleteFirewallPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteFirewallPolicyWithOptions(request, runtime);
   }
 
   /**
@@ -658,6 +856,132 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a scheduling policy.
+   * 
+   * @param request - DeleteSchedulingPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSchedulingPolicyResponse
+   */
+  async deleteSchedulingPolicyWithOptions(request: $_model.DeleteSchedulingPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSchedulingPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.schedulingPolicyId)) {
+      query["SchedulingPolicyId"] = request.schedulingPolicyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSchedulingPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSchedulingPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSchedulingPolicyResponse({}));
+  }
+
+  /**
+   * Deletes a scheduling policy.
+   * 
+   * @param request - DeleteSchedulingPolicyRequest
+   * @returns DeleteSchedulingPolicyResponse
+   */
+  async deleteSchedulingPolicy(request: $_model.DeleteSchedulingPolicyRequest): Promise<$_model.DeleteSchedulingPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteSchedulingPolicyWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes network connectivity.
+   * 
+   * @param request - DeleteVpcConnectionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteVpcConnectionResponse
+   */
+  async deleteVpcConnectionWithOptions(request: $_model.DeleteVpcConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteVpcConnectionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.vpcConnectionId)) {
+      query["VpcConnectionId"] = request.vpcConnectionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteVpcConnection",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteVpcConnectionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteVpcConnectionResponse({}));
+  }
+
+  /**
+   * Deletes network connectivity.
+   * 
+   * @param request - DeleteVpcConnectionRequest
+   * @returns DeleteVpcConnectionResponse
+   */
+  async deleteVpcConnection(request: $_model.DeleteVpcConnectionRequest): Promise<$_model.DeleteVpcConnectionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteVpcConnectionWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a firewall policy.
+   * 
+   * @param request - DescribeFirewallPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeFirewallPolicyResponse
+   */
+  async describeFirewallPolicyWithOptions(request: $_model.DescribeFirewallPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeFirewallPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.firewallPolicyId)) {
+      query["FirewallPolicyId"] = request.firewallPolicyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeFirewallPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeFirewallPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DescribeFirewallPolicyResponse({}));
+  }
+
+  /**
+   * Queries the details of a firewall policy.
+   * 
+   * @param request - DescribeFirewallPolicyRequest
+   * @returns DescribeFirewallPolicyResponse
+   */
+  async describeFirewallPolicy(request: $_model.DescribeFirewallPolicyRequest): Promise<$_model.DescribeFirewallPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeFirewallPolicyWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the monitoring time series dataset of a job by specifying the job array index and monitoring metric parameters.
    * 
    * @param tmpReq - DescribeJobMetricDataRequest
@@ -833,6 +1157,48 @@ export default class Client extends OpenApi {
   async describeJobResults(request: $_model.DescribeJobResultsRequest): Promise<$_model.DescribeJobResultsResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeJobResultsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a scheduling policy.
+   * 
+   * @param request - DescribeSchedulingPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSchedulingPolicyResponse
+   */
+  async describeSchedulingPolicyWithOptions(request: $_model.DescribeSchedulingPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSchedulingPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.schedulingPolicyId)) {
+      query["SchedulingPolicyId"] = request.schedulingPolicyId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSchedulingPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSchedulingPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSchedulingPolicyResponse({}));
+  }
+
+  /**
+   * Queries the details of a scheduling policy.
+   * 
+   * @param request - DescribeSchedulingPolicyRequest
+   * @returns DescribeSchedulingPolicyResponse
+   */
+  async describeSchedulingPolicy(request: $_model.DescribeSchedulingPolicyRequest): Promise<$_model.DescribeSchedulingPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeSchedulingPolicyWithOptions(request, runtime);
   }
 
   /**
@@ -1381,6 +1747,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the firewall policy list.
+   * 
+   * @param tmpReq - ListFirewallPoliciesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListFirewallPoliciesResponse
+   */
+  async listFirewallPoliciesWithOptions(tmpReq: $_model.ListFirewallPoliciesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListFirewallPoliciesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListFirewallPoliciesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.filter)) {
+      request.filterShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.filterShrink)) {
+      query["Filter"] = request.filterShrink;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListFirewallPolicies",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListFirewallPoliciesResponse>(await this.callApi(params, req, runtime), new $_model.ListFirewallPoliciesResponse({}));
+  }
+
+  /**
+   * Queries the firewall policy list.
+   * 
+   * @param request - ListFirewallPoliciesRequest
+   * @returns ListFirewallPoliciesResponse
+   */
+  async listFirewallPolicies(request: $_model.ListFirewallPoliciesRequest): Promise<$_model.ListFirewallPoliciesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listFirewallPoliciesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the image list.
    * 
    * @param tmpReq - ListImagesRequest
@@ -1683,6 +2105,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries scheduling policies.
+   * 
+   * @param request - ListSchedulingPoliciesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListSchedulingPoliciesResponse
+   */
+  async listSchedulingPoliciesWithOptions(request: $_model.ListSchedulingPoliciesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListSchedulingPoliciesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListSchedulingPolicies",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListSchedulingPoliciesResponse>(await this.callApi(params, req, runtime), new $_model.ListSchedulingPoliciesResponse({}));
+  }
+
+  /**
+   * Queries scheduling policies.
+   * 
+   * @param request - ListSchedulingPoliciesRequest
+   * @returns ListSchedulingPoliciesResponse
+   */
+  async listSchedulingPolicies(request: $_model.ListSchedulingPoliciesRequest): Promise<$_model.ListSchedulingPoliciesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listSchedulingPoliciesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the tags that are bound to one or more Instant resources.
    * 
    * @param request - ListTagResourcesRequest
@@ -1738,6 +2206,62 @@ export default class Client extends OpenApi {
   async listTagResources(request: $_model.ListTagResourcesRequest): Promise<$_model.ListTagResourcesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listTagResourcesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of network connections.
+   * 
+   * @param tmpReq - ListVpcConnectionsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListVpcConnectionsResponse
+   */
+  async listVpcConnectionsWithOptions(tmpReq: $_model.ListVpcConnectionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListVpcConnectionsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListVpcConnectionsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.filter)) {
+      request.filterShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.filterShrink)) {
+      query["Filter"] = request.filterShrink;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListVpcConnections",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListVpcConnectionsResponse>(await this.callApi(params, req, runtime), new $_model.ListVpcConnectionsResponse({}));
+  }
+
+  /**
+   * Queries the list of network connections.
+   * 
+   * @param request - ListVpcConnectionsRequest
+   * @returns ListVpcConnectionsResponse
+   */
+  async listVpcConnections(request: $_model.ListVpcConnectionsRequest): Promise<$_model.ListVpcConnectionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listVpcConnectionsWithOptions(request, runtime);
   }
 
   /**
@@ -1997,6 +2521,66 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the firewall policy.
+   * 
+   * @param tmpReq - UpdateFirewallPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateFirewallPolicyResponse
+   */
+  async updateFirewallPolicyWithOptions(tmpReq: $_model.UpdateFirewallPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateFirewallPolicyResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateFirewallPolicyShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.firewallRules)) {
+      request.firewallRulesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.firewallRules, "FirewallRules", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.firewallPolicyId)) {
+      query["FirewallPolicyId"] = request.firewallPolicyId;
+    }
+
+    if (!$dara.isNull(request.firewallRulesShrink)) {
+      query["FirewallRules"] = request.firewallRulesShrink;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateFirewallPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateFirewallPolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateFirewallPolicyResponse({}));
+  }
+
+  /**
+   * Updates the firewall policy.
+   * 
+   * @param request - UpdateFirewallPolicyRequest
+   * @returns UpdateFirewallPolicyResponse
+   */
+  async updateFirewallPolicy(request: $_model.UpdateFirewallPolicyRequest): Promise<$_model.UpdateFirewallPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateFirewallPolicyWithOptions(request, runtime);
+  }
+
+  /**
    * Updates the job retention period.
    * 
    * @param request - UpdateJobRecordDurationRequest
@@ -2156,6 +2740,56 @@ export default class Client extends OpenApi {
   async updatePool(request: $_model.UpdatePoolRequest): Promise<$_model.UpdatePoolResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updatePoolWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the scheduling policy.
+   * 
+   * @param request - UpdateSchedulingPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSchedulingPolicyResponse
+   */
+  async updateSchedulingPolicyWithOptions(request: $_model.UpdateSchedulingPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSchedulingPolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.allocationPolicy)) {
+      query["AllocationPolicy"] = request.allocationPolicy;
+    }
+
+    if (!$dara.isNull(request.schedulingPolicyId)) {
+      query["SchedulingPolicyId"] = request.schedulingPolicyId;
+    }
+
+    if (!$dara.isNull(request.timeOut)) {
+      query["TimeOut"] = request.timeOut;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSchedulingPolicy",
+      version: "2023-07-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSchedulingPolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSchedulingPolicyResponse({}));
+  }
+
+  /**
+   * Updates the scheduling policy.
+   * 
+   * @param request - UpdateSchedulingPolicyRequest
+   * @returns UpdateSchedulingPolicyResponse
+   */
+  async updateSchedulingPolicy(request: $_model.UpdateSchedulingPolicyRequest): Promise<$_model.UpdateSchedulingPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateSchedulingPolicyWithOptions(request, runtime);
   }
 
 }

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to assign a public IP address to the job. Default value: false.
+   * Specifies whether to create a public IP address for the job. Default value: false.
    * 
    * @example
    * false
@@ -24,7 +24,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork ex
    * The array of vSwitches.
    * 
    * @example
-   * vsw-xxxx
+   * ["vsw-xxx"]
    */
   vswitch?: string[];
   static names(): { [key: string]: string } {
@@ -108,9 +108,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   allocationSpec?: string;
   /**
    * @remarks
-   * The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-   * - General: general-purpose.
-   * - Performance: compute-optimized.
+   * The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General (general-purpose) and Performance (compute-optimized).
    * 
    * @example
    * General
@@ -131,7 +129,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
   pool?: string;
   /**
    * @remarks
-   * The priority of the job. A larger value indicates a higher scheduling priority for the job.
+   * The priority of the job. A larger value indicates a higher scheduling priority.
    * 
    * @example
    * 1
@@ -182,7 +180,7 @@ export class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy extends $
 export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy extends $dara.Model {
   /**
    * @remarks
-   * The firewall policy array.
+   * The array of firewall policy IDs.
    */
   firewallPolicyIds?: string[];
   static names(): { [key: string]: string } {
@@ -215,7 +213,7 @@ export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGrou
    * The array of security group IDs.
    * 
    * @example
-   * sg-xxxx
+   * ["sg-xxx"]
    */
   securityGroupIds?: string[];
   static names(): { [key: string]: string } {
@@ -285,7 +283,7 @@ export class CreateJobTemplateRequestJobTemplateConfigSecurityPolicy extends $da
 export class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec extends $dara.Model {
   /**
    * @remarks
-   * The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+   * The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
    * 
    * @example
    * 9
@@ -293,7 +291,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySp
   indexEnd?: number;
   /**
    * @remarks
-   * The start value of the array job index. Valid values: 0 to 4999.
+   * The start index of the array job. Valid values: 0 to 4999.
    * 
    * @example
    * 0
@@ -415,7 +413,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource extends $dara.Model {
   /**
    * @remarks
-   * The number of CPUs in the runtime environment.
+   * The number of CPU cores in the runtime environment.
    * 
    * @example
    * 2
@@ -444,10 +442,10 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource exte
   hostNamePrefix?: string;
   /**
    * @remarks
-   * The instance type of the runtime environment.
+   * The instance types of the runtime environment.
    * 
    * @example
-   * ecs.c7a.8xlarge
+   * ["ecs.c7.2xlarge"]
    */
   instanceTypes?: string[];
   /**
@@ -498,9 +496,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource exte
 export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions extends $dara.Model {
   /**
    * @remarks
-   * The next action for the task. Valid values:
-   * - Retry: Retries the task.
-   * - Exit: Exits the task.
+   * The next action for the task. Valid values: Retry: Retries the task. Exit: Exits the task.
    * 
    * @example
    * Retry
@@ -508,7 +504,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyEx
   action?: string;
   /**
    * @remarks
-   * The exit code of the task. This parameter is used together with Action to form the retry rules for the job. Valid values: 0 to 255.
+   * The exit code of the task. This code is used with the Action parameter to define job retry rules. Valid values: 0 to 255.
    * 
    * @example
    * 1
@@ -631,7 +627,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
    * The arguments for the container startup command.
    * 
    * @example
-   * 60s
+   * ["60s"]
    */
   arg?: string[];
   /**
@@ -639,7 +635,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
    * The list of container startup commands.
    * 
    * @example
-   * sleep
+   * ["sleep"]
    */
   command?: string[];
   /**
@@ -665,7 +661,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorC
   image?: string;
   /**
    * @remarks
-   * The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.
+   * The list of mount parameters for the custom image registry. The parameters are in key-value pair format and passed in JSON.
    * 
    * @example
    * {}
@@ -921,7 +917,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends $dar
   taskExecutor?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor[];
   /**
    * @remarks
-   * The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
+   * The list of data volumes mounted to the task. Up to 10 data volumes are supported.
    */
   volumeMount?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount[];
   static names(): { [key: string]: string } {
@@ -984,10 +980,7 @@ export class CreateJobTemplateRequestJobTemplateConfigTasks extends $dara.Model 
   taskSpec?: CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec;
   /**
    * @remarks
-   * Specifies whether the job is a long-running job. Valid values:
-   * - true: The job is a background service job.
-   * - false: The job is a batch job.
-   * Default value: false.
+   * Specifies whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
    * 
    * @example
    * false
@@ -1060,7 +1053,7 @@ export class CreateJobTemplateRequestJobTemplateConfig extends $dara.Model {
   securityPolicy?: CreateJobTemplateRequestJobTemplateConfigSecurityPolicy;
   /**
    * @remarks
-   * The list of tasks. A maximum of 5 tasks are supported.
+   * The task list. Up to 5 tasks are supported.
    */
   tasks?: CreateJobTemplateRequestJobTemplateConfigTasks[];
   static names(): { [key: string]: string } {

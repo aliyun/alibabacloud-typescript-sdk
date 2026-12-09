@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to assign a public IP address to the job. Default value: false.
+   * Specifies whether to create a public IP address for the job. Default value: false.
    * 
    * @example
    * false
@@ -24,7 +24,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork 
    * The vSwitches.
    * 
    * @example
-   * vsw-xxxx
+   * ["vsw-xxx"]
    */
   vswitch?: string[];
   static names(): { [key: string]: string } {
@@ -106,7 +106,9 @@ export class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicy extends
   allocationSpec?: string;
   /**
    * @remarks
-   * The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.
+   * The computing power level. This parameter is valid only when the resource type is economy. Valid values:
+   * - General: general-purpose.
+   * - Performance: compute-optimized.
    * 
    * @example
    * General
@@ -211,7 +213,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGr
    * The security group IDs.
    * 
    * @example
-   * sg-xxxx
+   * ["sg-xxx"]
    */
   securityGroupIds?: string[];
   static names(): { [key: string]: string } {
@@ -281,7 +283,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy extends $
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec extends $dara.Model {
   /**
    * @remarks
-   * The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+   * The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
    * 
    * @example
    * 9
@@ -371,7 +373,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicy exte
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks extends $dara.Model {
   /**
    * @remarks
-   * The size of the cloud disk. Unit: GiB.
+   * The cloud disk size. Unit: GiB.
    * 
    * @example
    * 40
@@ -379,7 +381,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDis
   size?: number;
   /**
    * @remarks
-   * The type of the cloud disk.
+   * The cloud disk type.
    * 
    * @example
    * System
@@ -419,7 +421,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource ex
   cores?: number;
   /**
    * @remarks
-   * The array of cloud disks.
+   * The cloud disk array.
    */
   disks?: GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks[];
   /**
@@ -443,7 +445,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource ex
    * The instance types of the runtime environment.
    * 
    * @example
-   * ecs.c7a.8xlarge
+   * ["ecs.c7.2xlarge"]
    */
   instanceTypes?: string[];
   /**
@@ -504,7 +506,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicy
   action?: string;
   /**
    * @remarks
-   * The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.
+   * The task exit code. This code is used together with Action to form the job retry rule. Valid values: 0 to 255.
    * 
    * @example
    * 1
@@ -616,7 +618,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer extends $dara.Model {
   /**
    * @remarks
-   * The container application ID.
+   * The ID of the container application.
    * 
    * @example
    * ci-vm-32k6LXAi3cOG
@@ -624,18 +626,18 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
   appId?: string;
   /**
    * @remarks
-   * The arguments for the container startup commands.
+   * The arguments for the startup commands of the container.
    * 
    * @example
-   * 60s
+   * ["60s"]
    */
   arg?: string[];
   /**
    * @remarks
-   * The container startup commands.
+   * The startup commands of the container.
    * 
    * @example
-   * sleep
+   * ["sleep"]
    */
   command?: string[];
   /**
@@ -732,7 +734,7 @@ export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecuto
 export class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM extends $dara.Model {
   /**
    * @remarks
-   * The virtual machine application ID.
+   * The ID of the virtual machine application.
    * 
    * @example
    * ci-vm-9jc58Pm5Leky
