@@ -343,6 +343,56 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Enables the AI function and creates built-in AI resources.
+   * 
+   * @param request - CreateAIResourceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAIResourceResponse
+   */
+  async createAIResourceWithOptions(request: $_model.CreateAIResourceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAIResourceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.product)) {
+      query["Product"] = request.product;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAIResource",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAIResourceResponse>(await this.callApi(params, req, runtime), new $_model.CreateAIResourceResponse({}));
+  }
+
+  /**
+   * Enables the AI function and creates built-in AI resources.
+   * 
+   * @param request - CreateAIResourceRequest
+   * @returns CreateAIResourceResponse
+   */
+  async createAIResource(request: $_model.CreateAIResourceRequest): Promise<$_model.CreateAIResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createAIResourceWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a cluster for a specified ApsaraDB for SelectDB instance.
    * 
    * @remarks
@@ -1170,6 +1220,56 @@ export default class Client extends OpenApi {
   async deleteVirtualCluster(request: $_model.DeleteVirtualClusterRequest): Promise<$_model.DeleteVirtualClusterResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteVirtualClusterWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves AI resources.
+   * 
+   * @param request - DescribeAIResourceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAIResourceResponse
+   */
+  async describeAIResourceWithOptions(request: $_model.DescribeAIResourceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAIResourceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBInstanceId)) {
+      query["DBInstanceId"] = request.DBInstanceId;
+    }
+
+    if (!$dara.isNull(request.product)) {
+      query["Product"] = request.product;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAIResource",
+      version: "2023-05-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAIResourceResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAIResourceResponse({}));
+  }
+
+  /**
+   * Retrieves AI resources.
+   * 
+   * @param request - DescribeAIResourceRequest
+   * @returns DescribeAIResourceResponse
+   */
+  async describeAIResource(request: $_model.DescribeAIResourceRequest): Promise<$_model.DescribeAIResourceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAIResourceWithOptions(request, runtime);
   }
 
   /**

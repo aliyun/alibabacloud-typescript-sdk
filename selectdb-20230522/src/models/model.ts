@@ -1,4 +1,5 @@
 export { CheckIpExistsInSecurityIpListResponseBodyData } from './CheckIpExistsInSecurityIpListResponseBody';
+export { CreateAIResourceResponseBodyData } from './CreateAiresourceResponseBody';
 export { CreateDBClusterResponseBodyData } from './CreateDbclusterResponseBody';
 export { CreateDBClusterBindingResponseBodyData } from './CreateDbclusterBindingResponseBody';
 export { CreateDBInstanceRequestMultiZone } from './CreateDbinstanceRequest';
@@ -8,6 +9,8 @@ export { CreateElasticRuleResponseBodyData } from './CreateElasticRuleResponseBo
 export { CreateVirtualClusterResponseBodyData } from './CreateVirtualClusterResponseBody';
 export { DeleteDBClusterResponseBodyData } from './DeleteDbclusterResponseBody';
 export { DeleteVirtualClusterResponseBodyData } from './DeleteVirtualClusterResponseBody';
+export { DescribeAIResourceResponseBodyDataItems } from './DescribeAiresourceResponseBody';
+export { DescribeAIResourceResponseBodyData } from './DescribeAiresourceResponseBody';
 export { DescribeAllDBInstanceClassResponseBodyClassCodeList } from './DescribeAllDbinstanceClassResponseBody';
 export { DescribeDBClusterConfigResponseBodyDataParams } from './DescribeDbclusterConfigResponseBody';
 export { DescribeDBClusterConfigResponseBodyData } from './DescribeDbclusterConfigResponseBody';
@@ -63,6 +66,9 @@ export { CheckIpExistsInSecurityIpListResponse } from './CheckIpExistsInSecurity
 export { CheckServiceLinkedRoleRequest } from './CheckServiceLinkedRoleRequest';
 export { CheckServiceLinkedRoleResponseBody } from './CheckServiceLinkedRoleResponseBody';
 export { CheckServiceLinkedRoleResponse } from './CheckServiceLinkedRoleResponse';
+export { CreateAIResourceRequest } from './CreateAiresourceRequest';
+export { CreateAIResourceResponseBody } from './CreateAiresourceResponseBody';
+export { CreateAIResourceResponse } from './CreateAiresourceResponse';
 export { CreateDBClusterRequest } from './CreateDbclusterRequest';
 export { CreateDBClusterResponseBody } from './CreateDbclusterResponseBody';
 export { CreateDBClusterResponse } from './CreateDbclusterResponse';
@@ -97,6 +103,9 @@ export { DeleteElasticRuleResponse } from './DeleteElasticRuleResponse';
 export { DeleteVirtualClusterRequest } from './DeleteVirtualClusterRequest';
 export { DeleteVirtualClusterResponseBody } from './DeleteVirtualClusterResponseBody';
 export { DeleteVirtualClusterResponse } from './DeleteVirtualClusterResponse';
+export { DescribeAIResourceRequest } from './DescribeAiresourceRequest';
+export { DescribeAIResourceResponseBody } from './DescribeAiresourceResponseBody';
+export { DescribeAIResourceResponse } from './DescribeAiresourceResponse';
 export { DescribeAllDBInstanceClassRequest } from './DescribeAllDbinstanceClassRequest';
 export { DescribeAllDBInstanceClassResponseBody } from './DescribeAllDbinstanceClassResponseBody';
 export { DescribeAllDBInstanceClassResponse } from './DescribeAllDbinstanceClassResponse';
