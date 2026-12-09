@@ -80,9 +80,9 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the detection rule. Valid values:
-   * - preset: Preset detection rules.
-   * - custom: Custom detection rules.
-   * - custom_template: Rule templates.
+   * - preset: Preset detection rule.
+   * - custom: Custom detection rule.
+   * - custom_template: Rule template.
    * 
    * @example
    * preset
@@ -92,10 +92,10 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
    * @remarks
    * The event summaries type. Valid values:
    * - none: No events are generated.
-   * - graph_compute: Graph computing (supported by preset rules).
+   * - graph_compute: Graph computing. Supported by preset rules.
    * - expert: Expert rules.
-   * - passthrough: Alerting pass-through (one-to-one).
-   * - window: Same-type aggregation (window).
+   * - passthrough: alerting pass-through (one-to-one).
+   * - window: Similar event aggregation (window).
    * 
    * @example
    * graph_compute
@@ -103,7 +103,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   incidentAggregationType?: string;
   /**
    * @remarks
-   * The language of the response message. Valid values:
+   * The language of the returned message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
@@ -131,12 +131,12 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   logSchemaId?: string;
   /**
    * @remarks
-   * The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.
+   * Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
    */
   logSchemaIdsShrink?: string;
   /**
    * @remarks
-   * The maximum number of results to return in this request.
+   * The maximum number of entries to return in the current request.
    * 
    * @example
    * 50
@@ -144,7 +144,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query.
+   * The token used to start the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -152,7 +152,8 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The sorting direction. Valid values:
+   * The sort order. Valid values:
+   * 
    * - **asc**: Ascending order. This is the default value.
    * - **desc**: Descending order.
    * 
@@ -180,7 +181,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 100
@@ -188,9 +189,9 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+   * - cn-hangzhou: Assets reside in the Chinese mainland.
+   * - ap-southeast-1: Assets reside outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -198,7 +199,7 @@ export class ListDetectionRulesShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user whose view the administrator switches to.
+   * The ID of the user whose perspective the administrator assumes.
    * 
    * @example
    * 113091674488****

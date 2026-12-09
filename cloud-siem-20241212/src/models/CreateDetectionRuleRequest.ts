@@ -21,7 +21,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertAttCkMapping?: string;
   /**
    * @remarks
-   * The description of the alert. You can use $$ to reference query output fields.
+   * The alert description. You can use $$ to reference query output fields.
    * 
    * @example
    * Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$
@@ -30,11 +30,11 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The threat level of the alert. Valid values:
-   * - 5: critical.
-   * - 4: high.
-   * - 3: medium.
-   * - 2: low.
-   * - 1: informational.
+   * - 5: critical
+   * - 4: high
+   * - 3: medium
+   * - 2: low
+   * - 1: informational
    * 
    * @example
    * 1
@@ -50,7 +50,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertLevelMapping?: string;
   /**
    * @remarks
-   * The name of the alert. You can use $$ to reference query output fields.
+   * The alert name. You can use $$ to reference query output fields.
    * 
    * @example
    * Detected high-frequency multi-type network attacks from $src_ip$
@@ -59,10 +59,10 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the alert template for the detection rule. Valid values:
-   * - ALERT_ACTIVITY: other alerts.
-   * - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.
-   * - FIREWALL_ALERT_ACTIVITY: firewall alerts.
-   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+   * - ALERT_ACTIVITY: other alerts
+   * - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
+   * - FIREWALL_ALERT_ACTIVITY: firewall alerts
+   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
    * 
    * @example
    * ALERT_ACTIVITY
@@ -86,7 +86,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of fields for the alert threshold. Separate multiple fields with commas (,).
+   * The list of alert threshold fields, separated by commas.
    * 
    * @example
    * alert_type,ip
@@ -94,7 +94,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertThresholdGroup?: string;
   /**
    * @remarks
-   * The period length of the alert threshold.
+   * The length of the alert threshold period.
    * 
    * @example
    * 5m
@@ -102,7 +102,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertThresholdPeriod?: string;
   /**
    * @remarks
-   * The alert type.
+   * The alerting type.
    * 
    * @example
    * WebShell
@@ -110,7 +110,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The alert type mapping.
+   * The alerting type mapping.
    * 
    * @example
    * benign_type_mapping
@@ -140,8 +140,8 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The expression type of the detection rule. Valid values:
-   * - sql: SQL.
-   * - playbook: playbook.
+   * - sql: SQL
+   * - playbook: playbook
    * 
    * @example
    * sql
@@ -190,9 +190,9 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the detection rule. Valid values:
-   * - preset: preset detection rule.
-   * - custom: custom detection rule.
-   * - custom_template: rule template.
+   * - preset: preset detection rule
+   * - custom: custom detection rule
+   * - custom_template: rule template
    * 
    * @example
    * custom
@@ -201,6 +201,9 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The list of detection rule conditions.
+   * 
+   * @example
+   * [{"name":"imported-rule","sql":"* | select 1","schedule_begin_time":1735689600000,"alert_threshold_period":"15m","alert_threshold_group":["src_ip","dst_ip"]}]
    */
   detectionRules?: string;
   /**
@@ -213,7 +216,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   entityMappings?: string;
   /**
    * @remarks
-   * The event aggregation period configuration.
+   * The configuration of the event aggregation period.
    * 
    * @example
    * 5m
@@ -222,11 +225,11 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The event aggregation type. Valid values:
-   * - none: no event is generated.
-   * - graph_compute: graph computing, supported by predefined rules.
-   * - expert: expert rules.
-   * - passthrough: alert pass-through (one-to-one).
-   * - window: homogeneous aggregation (window).
+   * - none: No events are generated.
+   * - graph_compute: graph computing, supported by predefined rules
+   * - expert: expert rules
+   * - passthrough: alerting pass-through, one-to-one mapping
+   * - window: homogeneous aggregation within a window
    * 
    * @example
    * window
@@ -262,7 +265,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   logSchemaId?: string;
   /**
    * @remarks
-   * The custom parameters of the playbook.
+   * The custom parameters for the playbook.
    * 
    * @example
    * {
@@ -282,7 +285,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: The assets are located in the Chinese mainland.
    * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
@@ -333,8 +336,8 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The scheduling type. Valid values:
-   * - fixed_rate: fixed interval.
-   * - cron: cron expression.
+   * - fixed_rate: fixed interval
+   * - cron: cron expression
    * 
    * @example
    * fixed_rate

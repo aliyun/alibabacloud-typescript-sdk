@@ -173,6 +173,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The MITRE ATT&CK technique mapping.
+   * 
+   * @example
+   * $dynamic_attck
    */
   alertAttCkMapping?: string;
   /**
@@ -215,10 +218,10 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The ID of the alert template for the detection rule. Valid values:
-   * - ALERT_ACTIVITY: other alerts
-   * - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
-   * - FIREWALL_ALERT_ACTIVITY: firewall alerts
-   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
+   * - ALERT_ACTIVITY: Other alerts.
+   * - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
+   * - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
+   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
    * 
    * @example
    * ALERT_ACTIVITY
@@ -336,9 +339,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The status of the detection rule. Valid values:
-   * - enabled: enabled
-   * - disabled: disabled
-   * - testing: testing
+   * - enabled: Enabled.
+   * - disabled: Disabled.
+   * - testing: Testing.
    * 
    * @example
    * enabled
@@ -369,9 +372,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The type of the detection rule. Valid values:
-   * - preset: preset detection rule
-   * - custom: custom detection rule
-   * - custom_template: rule template
+   * - preset: Preset detection rule.
+   * - custom: Custom detection rule.
+   * - custom_template: Rule template.
    * 
    * @example
    * custom
@@ -384,7 +387,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   entityMappings?: ListDetectionRulesResponseBodyDetectionRulesEntityMappings[];
   /**
    * @remarks
-   * The incident aggregation period configuration.
+   * The event aggregation period configuration.
    * 
    * @example
    * 5m
@@ -392,12 +395,12 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   incidentAggregationExpression?: string;
   /**
    * @remarks
-   * The incident aggregation type. Valid values:
-   * - none: no event generated
-   * - graph_compute: graph computing (supported by preset rules)
-   * - expert: expert rule
-   * - passthrough: alerting pass-through (one-to-one)
-   * - window: homogeneous aggregation (window)
+   * The event aggregation type. Valid values:
+   * - none: No events are generated.
+   * - graph_compute: Graph computing (supported by predefined rules).
+   * - expert: Expert rule.
+   * - passthrough: Alerting pass-through (one-to-one).
+   * - window: Same-type aggregation (window).
    * 
    * @example
    * passthrough
@@ -446,7 +449,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The start time of the schedule. The value is a 13-digit UNIX timestamp.
+   * The start time of the scheduling. The value is a 13-digit UNIX timestamp.
    * 
    * @example
    * 1733269771123
@@ -454,7 +457,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleBeginTime?: number;
   /**
    * @remarks
-   * The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+   * The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
    * 
    * @example
    * 5m
@@ -479,8 +482,8 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The scheduling type. Valid values:
-   * - fixed_rate: fixed interval
-   * - cron: cron expression
+   * - fixed_rate: Fixed interval.
+   * - cron: Cron expression.
    * 
    * @example
    * fixed_rate
@@ -611,7 +614,7 @@ export class ListDetectionRulesResponseBody extends $dara.Model {
   detectionRules?: ListDetectionRulesResponseBodyDetectionRules[];
   /**
    * @remarks
-   * The maximum number of results to return in this request.
+   * The maximum number of entries to return in the current request.
    * 
    * @example
    * 50
@@ -619,7 +622,7 @@ export class ListDetectionRulesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query.
+   * The token used to start the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -635,7 +638,7 @@ export class ListDetectionRulesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10

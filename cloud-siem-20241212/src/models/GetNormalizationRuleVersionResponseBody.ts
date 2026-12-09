@@ -13,7 +13,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   createTime?: number;
   /**
    * @remarks
-   * The category ID of the standardization rule.
+   * The ID of the normalization rule category.
    * 
    * @example
    * NETWORK_CATEGORY
@@ -21,7 +21,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationCategoryId?: string;
   /**
    * @remarks
-   * The description of the standardization rule.
+   * The description of the normalization rule.
    * 
    * @example
    * normalization_rule_Z57np
@@ -29,7 +29,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleDescription?: string;
   /**
    * @remarks
-   * The expression of the standardization rule.
+   * The expression of the normalization rule.
    * 
    * @example
    * * | pack-fields -include=\"[\s\S]+\" as extend_content
@@ -37,7 +37,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleExpression?: string;
   /**
    * @remarks
-   * The format of the standardization rule.
+   * The format of the normalization rule.
    * 
    * @example
    * SPL
@@ -45,7 +45,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleFormat?: string;
   /**
    * @remarks
-   * The ID of the standardization rule.
+   * The ID of the normalization rule.
    * 
    * @example
    * nr-z0b2ssjteut85uoh9nzp
@@ -53,7 +53,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleId?: string;
   /**
    * @remarks
-   * The name of the standardization rule.
+   * The name of the normalization rule.
    * 
    * @example
    * normalization_rule_Z57np
@@ -61,7 +61,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleName?: string;
   /**
    * @remarks
-   * The status of the standardization rule.
+   * The status of the normalization rule.
    * 
    * @example
    * started
@@ -69,9 +69,9 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleStatus?: string;
   /**
    * @remarks
-   * The type of the standardization rule. Valid values:
-   * - predefined: predefined standardization rule
-   * - custom: custom standardization rule
+   * The type of the normalization rule. Valid values:
+   * - predefined: Predefined normalization rule.
+   * - custom: Custom normalization rule.
    * 
    * @example
    * predefined
@@ -79,15 +79,15 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleType?: string;
   /**
    * @remarks
-   * The version of the standardization rule.
+   * The version of the normalization rule.
    * 
    * @example
-   * V1
+   * 1
    */
   normalizationRuleVersion?: number;
   /**
    * @remarks
-   * The version name of the standardization rule.
+   * The version name of the normalization rule.
    * 
    * @example
    * v1
@@ -95,7 +95,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   normalizationRuleVersionName?: string;
   /**
    * @remarks
-   * The ID of the standardization schema.
+   * The ID of the normalization schema.
    * 
    * @example
    * HTTP_ACTIVITY
@@ -112,8 +112,8 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   /**
    * @remarks
    * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside the Chinese mainland.
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -129,7 +129,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
   updateTime?: number;
   /**
    * @remarks
-   * The ID of the vendor corresponding to the standardization rule.
+   * The ID of the vendor associated with the normalization rule.
    * 
    * @example
    * alibaba_cloud
@@ -189,7 +189,7 @@ export class GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion ext
 export class GetNormalizationRuleVersionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The version of the standardization rule.
+   * The version of the normalization rule.
    */
   normalizationRuleVersion?: GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion;
   /**

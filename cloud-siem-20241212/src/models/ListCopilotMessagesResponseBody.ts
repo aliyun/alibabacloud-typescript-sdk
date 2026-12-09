@@ -13,15 +13,15 @@ export class ListCopilotMessagesResponseBodyItems extends $dara.Model {
   clientMessageId?: string;
   /**
    * @remarks
-   * The sent content.
+   * The content of the message.
    * 
    * @example
-   * The correlation analysis of alerts and network logs is complete
+   * The correlation analysis between alerts and network logs is complete
    */
   content?: string;
   /**
    * @remarks
-   * The creation time.
+   * The creation time in ISO 8601 format and UTC time zone.
    * 
    * @example
    * 2026-01-11T02:01:36Z
@@ -106,7 +106,6 @@ export class ListCopilotMessagesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The API version.
-   * > You can call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
    * 
    * @example
    * v1.2
@@ -114,12 +113,12 @@ export class ListCopilotMessagesResponseBody extends $dara.Model {
   apiVersion?: string;
   /**
    * @remarks
-   * The list of session messages.
+   * The list of conversation messages.
    */
   items?: ListCopilotMessagesResponseBodyItems[];
   /**
    * @remarks
-   * The maximum amount of data read in the current request.
+   * The maximum number of results returned in the current query.
    * 
    * @example
    * 50
@@ -127,7 +126,7 @@ export class ListCopilotMessagesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the start of the next query.
+   * The token that specifies the starting position for the next query.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****

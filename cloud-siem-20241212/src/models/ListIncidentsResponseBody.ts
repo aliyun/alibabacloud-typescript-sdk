@@ -61,7 +61,7 @@ export class ListIncidentsResponseBodyIncidents extends $dara.Model {
    * The description of the incident.
    * 
    * @example
-   * Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user
+   * Sample incident: On 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user
    */
   incidentDescription?: string;
   /**
@@ -85,7 +85,7 @@ export class ListIncidentsResponseBodyIncidents extends $dara.Model {
    * The status of the incident. Valid values:
    * - 0: Unhandled.
    * - 1: Processing.
-   * - 5: Processing failed.
+   * - 5: Failed.
    * - 10: Handled.
    * 
    * @example
@@ -249,7 +249,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   incidents?: ListIncidentsResponseBodyIncidents[];
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of entries to return in this call.
    * 
    * @example
    * 50
@@ -257,7 +257,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+   * The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -273,7 +273,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -281,7 +281,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

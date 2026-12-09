@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDataIngestionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data ingestion ID.
+   * The ID of the data ingestion.
    * 
    * @example
    * di-yxtm3l2rwa7fr5uvxtc7

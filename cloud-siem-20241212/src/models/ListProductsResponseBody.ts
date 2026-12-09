@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProductsResponseBodyProducts extends $dara.Model {
   /**
    * @remarks
-   * The number of abnormal data ingestion entries.
+   * The number of abnormal data ingestion records.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   activeTime?: number;
   /**
    * @remarks
-   * Indicates whether data ingestion can be added.
+   * Indicates whether data collection can be added.
    * 
    * @example
    * true
@@ -38,16 +38,16 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   /**
    * @remarks
    * The data ingestion status. Valid values:
-   * - enabled: enabled.
-   * - disabled: disabled.
+   * - enabled: Enabled.
+   * - disabled: Disabled.
    * 
    * @example
-   * enabled
+   * true
    */
   dataIngestionStatus?: boolean;
   /**
    * @remarks
-   * The number of enabled data ingestion entries.
+   * The number of enabled data ingestion records.
    * 
    * @example
    * 1
@@ -55,7 +55,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   enabledDataIngestionCount?: number;
   /**
    * @remarks
-   * The product alias.
+   * The alias of the product.
    * 
    * @example
    * alibaba_cloud_sas
@@ -71,7 +71,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * This parameter is deprecated. You can ignore this parameter.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * sas
@@ -89,7 +89,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The total number of data ingestion entries.
+   * The total number of data ingestion records.
    * 
    * @example
    * 10
@@ -113,7 +113,7 @@ export class ListProductsResponseBodyProducts extends $dara.Model {
   vendorId?: string;
   /**
    * @remarks
-   * The vendor name.
+   * The name of the vendor.
    * 
    * @example
    * 111
@@ -177,7 +177,7 @@ export class ListProductsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
+   * The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -190,7 +190,7 @@ export class ListProductsResponseBody extends $dara.Model {
   products?: ListProductsResponseBodyProducts[];
   /**
    * @remarks
-   * The request message ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

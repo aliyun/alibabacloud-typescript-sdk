@@ -26,6 +26,14 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
+   * The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.
+   * 
+   * @example
+   * flow:domain:network
+   */
+  flow?: string;
+  /**
+   * @remarks
    * The name of the incident.
    * 
    * @example
@@ -37,7 +45,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
    * The status of the incident. Valid values:
    * - 0: Unhandled.
    * - 1: Processing.
-   * - 5: Processing failed.
+   * - 5: Failed.
    * - 10: Handled.
    * 
    * @example
@@ -62,16 +70,16 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   incidentTags?: string;
   /**
    * @remarks
-   * The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
+   * The list of incident UUIDs. Separate multiple UUIDs with commas.
    */
   incidentUuidsShrink?: string;
   /**
    * @remarks
-   * The language of the response message. Valid values:
+   * The language of the returned message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+   * Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
    * 
    * @example
    * zh
@@ -79,7 +87,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of entries to return in this call.
    * 
    * @example
    * 10
@@ -87,7 +95,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+   * The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
    * 
    * @example
    * AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****
@@ -105,8 +113,8 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   orderDirection?: string;
   /**
    * @remarks
-   * The field used to sort the list. Valid values:
-   * - GmtModified: The time when the incident was updated (default).
+   * The name of the field used to sort the list. Valid values:
+   * - GmtModified: The time when the incident was updated. This is the default value.
    * - ThreatScore: The threat score.
    * 
    * @example
@@ -130,7 +138,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * This parameter is required.
    * 
@@ -140,9 +148,9 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -184,6 +192,14 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
   roleType?: number;
   /**
    * @remarks
+   * The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.
+   * 
+   * @example
+   * 58b2932a-bc16-49e1-b567-bc069a6dfc48
+   */
+  snapshotId?: string;
+  /**
+   * @remarks
    * The timestamp of the start time, accurate to milliseconds.
    * 
    * @example
@@ -208,6 +224,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
       alertUuid: 'AlertUuid',
       detectionRuleIds: 'DetectionRuleIds',
       endTime: 'EndTime',
+      flow: 'Flow',
       incidentName: 'IncidentName',
       incidentStatus: 'IncidentStatus',
       incidentStatusList: 'IncidentStatusList',
@@ -226,6 +243,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
       relateEntityId: 'RelateEntityId',
       roleFor: 'RoleFor',
       roleType: 'RoleType',
+      snapshotId: 'SnapshotId',
       startTime: 'StartTime',
       threatLevel: 'ThreatLevel',
     };
@@ -236,6 +254,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
       alertUuid: 'string',
       detectionRuleIds: { 'type': 'array', 'itemType': 'string' },
       endTime: 'number',
+      flow: 'string',
       incidentName: 'string',
       incidentStatus: 'number',
       incidentStatusList: { 'type': 'array', 'itemType': 'string' },
@@ -254,6 +273,7 @@ export class ListIncidentsShrinkRequest extends $dara.Model {
       relateEntityId: 'string',
       roleFor: 'number',
       roleType: 'number',
+      snapshotId: 'string',
       startTime: 'number',
       threatLevel: { 'type': 'array', 'itemType': 'string' },
     };

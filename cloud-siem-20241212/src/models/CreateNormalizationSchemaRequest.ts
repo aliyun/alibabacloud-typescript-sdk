@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys extends $dara.Model {
   /**
    * @remarks
-   * The description of the key for the JSON normalization field.
+   * The description of the key for a JSON-type normalization field.
    * 
    * @example
    * The alert severity levels are represented by the values 1, 2, 3, and 4.
@@ -13,7 +13,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldDescription?: string;
   /**
    * @remarks
-   * The example of the key for the JSON normalization field.
+   * The example of the key for a JSON-type normalization field.
    * 
    * @example
    * 1, 2, 3, 4
@@ -21,7 +21,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldExample?: string;
   /**
    * @remarks
-   * The source of the key for the JSON normalization field.
+   * The source of the key for a JSON-type normalization field.
    * 
    * @example
    * preset
@@ -29,7 +29,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldFrom?: string;
   /**
    * @remarks
-   * The name of the key for the JSON normalization field.
+   * The name of the key for a JSON-type normalization field.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldName?: string;
   /**
    * @remarks
-   * Specifies whether the key for the JSON normalization field is required.
+   * Specifies whether the key for a JSON-type normalization field is required.
    * 
    * @example
    * true
@@ -47,7 +47,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldRequired?: boolean;
   /**
    * @remarks
-   * Specifies whether the key for the JSON normalization field is tokenized.
+   * Specifies whether the key for a JSON-type normalization field is tokenized.
    * 
    * @example
    * true
@@ -55,7 +55,7 @@ export class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFie
   normalizationFieldTokenize?: boolean;
   /**
    * @remarks
-   * The type of the key for the JSON normalization field. Valid values: text, long, double, and json.
+   * The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.
    * 
    * This parameter is required.
    * 
@@ -115,7 +115,7 @@ export class CreateNormalizationSchemaRequestNormalizationFields extends $dara.M
   normalizationFieldExample?: string;
   /**
    * @remarks
-   * The source of the key for the JSON normalization field.
+   * The source of the key for a JSON-type normalization field.
    * 
    * @example
    * preset
@@ -123,7 +123,7 @@ export class CreateNormalizationSchemaRequestNormalizationFields extends $dara.M
   normalizationFieldFrom?: string;
   /**
    * @remarks
-   * Specifies whether to create indexes for all keys of the JSON normalization field.
+   * Specifies whether indexes are created for all keys of a JSON-type normalization field.
    * 
    * @example
    * true
@@ -131,7 +131,7 @@ export class CreateNormalizationSchemaRequestNormalizationFields extends $dara.M
   normalizationFieldJsonIndexAll?: boolean;
   /**
    * @remarks
-   * The list of keys for the JSON normalization field.
+   * The list of keys for a JSON-type normalization field.
    */
   normalizationFieldJsonKeys?: CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys[];
   /**
@@ -237,7 +237,7 @@ export class CreateNormalizationSchemaRequest extends $dara.Model {
    * - **zh** (default): Chinese.
    * - **en**: English.
    * 
-   * Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+   * Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
    * 
    * @example
    * zh
@@ -274,7 +274,7 @@ export class CreateNormalizationSchemaRequest extends $dara.Model {
   normalizationSchemaDescription?: string;
   /**
    * @remarks
-   * The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.
+   * The ID of the normalization schema. When you create a custom schema, the ID must start with `custom-` and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.
    * 
    * This parameter is required.
    * 
@@ -324,7 +324,7 @@ export class CreateNormalizationSchemaRequest extends $dara.Model {
    * @remarks
    * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-   * - ap-southeast-1: Assets are located in regions outside China.
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou
@@ -340,12 +340,12 @@ export class CreateNormalizationSchemaRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The Logstore of Simple Log Service.
+   * The name of the destination Logstore used by the custom normalization schema. The name must start with `custom-`, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).
    * 
    * This parameter is required.
    * 
    * @example
-   * xxx-activity
+   * custom-logstore-2
    */
   targetLogStore?: string;
   /**

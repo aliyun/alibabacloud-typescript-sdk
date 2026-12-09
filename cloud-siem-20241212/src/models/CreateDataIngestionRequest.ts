@@ -50,8 +50,9 @@ export class CreateDataIngestionRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the data source.
-   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified DataSourceId is invalid.".
-   * Before calling this operation, call the CreateDataSource operation to create a data source and obtain the data source ID.
+   * Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: \"The specified DataSourceId is invalid.\".
+   * Before calling this operation, you must call the CreateDataSource operation to create a data source and obtain the data source ID.
+   * For custom ingestion, you can only select non-central data sources. If you select a central data source, the operation returns an error indicating that the data source origin is invalid.
    * 
    * @example
    * ds-3g6lyf4eonngyohaq7tr
@@ -62,7 +63,7 @@ export class CreateDataIngestionRequest extends $dara.Model {
    * The language of the response message. Valid values:
    * - **zh** (default): Chinese.
    * - **en**: English.
-   * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty.".
+   * Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: \"The specified Lang can not be empty.\".
    * 
    * @example
    * zh
@@ -79,7 +80,7 @@ export class CreateDataIngestionRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the normalization rule.
-   * Before calling this operation, call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.
+   * Before calling this operation, you must call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.
    * 
    * @example
    * nr-hdmady54piigkjfv17yp
@@ -95,9 +96,9 @@ export class CreateDataIngestionRequest extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
-   * - cn-hangzhou: The assets are located in the Chinese mainland.
-   * - ap-southeast-1: The assets are located outside China.
+   * The location of the data management center for threat analysis. You must select the location of the management center based on the region where your assets reside. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland.
+   * - ap-southeast-1: Assets are located in regions outside the Chinese mainland.
    * - cn-shanghai: The actual valid value. RegionId represents the concept of the management center location, which is a different dimension from the API endpoint region (cn-shanghai).
    * 
    * @example

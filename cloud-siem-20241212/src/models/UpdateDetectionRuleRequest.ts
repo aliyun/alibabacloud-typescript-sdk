@@ -14,6 +14,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The MITRE ATT&CK technique mapping.
+   * 
+   * @example
+   * $dynamic_attck
    */
   alertAttCkMapping?: string;
   /**
@@ -79,7 +82,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of alert threshold fields, separated by commas.
+   * The list of alert threshold fields, separated by commas (,).
    * 
    * @example
    * alert_type,ip
@@ -221,10 +224,10 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
    * @remarks
    * The event summaries type. Valid values:
    * - none: No events are generated.
-   * - graph_compute: graph computing (supported by predefined rules)
+   * - graph_compute: graph computing (supported by preset rules)
    * - expert: expert rule
    * - passthrough: alerting pass-through (one-to-one)
-   * - window: similar aggregation (window)
+   * - window: homogeneous aggregation (window)
    * 
    * @example
    * window
@@ -258,7 +261,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   logSchemaId?: string;
   /**
    * @remarks
-   * The custom parameters for the playbook.
+   * The custom parameters of the playbook.
    * 
    * @example
    * {
@@ -278,7 +281,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+   * The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
    * - cn-hangzhou: Assets are deployed in the Chinese mainland.
    * - ap-southeast-1: Assets are deployed outside the Chinese mainland.
    * 
@@ -288,7 +291,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user whose perspective the administrator switches to.
+   * The ID of the user whose view the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -296,7 +299,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The start time of the scheduling. The value is a 13-digit timestamp.
+   * The start time of the schedule. The value is a 13-digit timestamp.
    * 
    * @example
    * 1733269771123

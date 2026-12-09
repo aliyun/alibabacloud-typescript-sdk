@@ -32,7 +32,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
    * The normalization rule version.
    * 
    * @example
-   * V1
+   * 1
    */
   normalizationRuleVersion?: number;
   /**
@@ -75,7 +75,7 @@ export class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions 
 export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for this request.
+   * The maximum number of entries returned for the current request.
    * 
    * @example
    * 50
@@ -83,7 +83,7 @@ export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
+   * The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****
@@ -104,7 +104,7 @@ export class ListNormalizationRuleVersionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records. The current operation response does not return this field.
+   * The total number of records. This field is not returned in the response of the current API operation.
    * 
    * @example
    * 57
