@@ -40,7 +40,7 @@ export class GetSkillDetailResponseBodyDataVersions extends $dara.Model {
    * The description.
    * 
    * @example
-   * Sample description to illustrate the resource purpose
+   * Sample description to illustrate the purpose of the resource
    */
   description?: string;
   /**
@@ -77,7 +77,7 @@ export class GetSkillDetailResponseBodyDataVersions extends $dara.Model {
   updateTime?: number;
   /**
    * @remarks
-   * The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.
+   * The version number.
    * 
    * @example
    * 1.0.0
@@ -136,7 +136,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
    * The description.
    * 
    * @example
-   * Sample description to illustrate the resource purpose
+   * Sample description to illustrate the purpose of the resource
    */
   description?: string;
   /**
@@ -149,7 +149,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
   downloadCount?: number;
   /**
    * @remarks
-   * The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.
+   * The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.
    * 
    * @example
    * HEAD
@@ -157,12 +157,12 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
   draftMode?: string;
   /**
    * @remarks
-   * Indicates whether the root data is editable.
+   * Specifies whether the root data is editable.
    */
   editable?: boolean;
   /**
    * @remarks
-   * The version being edited. The value is HEAD in HEAD draft mode.
+   * The version being edited.
    * 
    * @example
    * 1.0.0
@@ -170,7 +170,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
   editingVersion?: string;
   /**
    * @remarks
-   * Indicates whether the skill is enabled.
+   * Specifies whether the skill is enabled.
    */
   enable?: boolean;
   /**
@@ -220,7 +220,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The version under review. The value is HEAD in HEAD draft mode.
+   * The version under review.
    * 
    * @example
    * 1.0.0
@@ -257,7 +257,7 @@ export class GetSkillDetailResponseBodyData extends $dara.Model {
   workspaceId?: string;
   /**
    * @remarks
-   * Indicates whether the current user has write permissions.
+   * Specifies whether the current user has write permissions.
    */
   writeable?: boolean;
   static names(): { [key: string]: string } {

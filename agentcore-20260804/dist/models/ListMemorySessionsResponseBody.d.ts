@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The agent ID. This field is not returned if the session is not associated with an agent ID.
+     * The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
      *
      * @example
      * agent-001
@@ -28,7 +28,7 @@ export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
     };
     /**
      * @remarks
-     * The session ID.
+     * The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
      *
      * @example
      * session-001
@@ -36,7 +36,7 @@ export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
     sessionId?: string;
     /**
      * @remarks
-     * The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.
+     * The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
      *
      * @example
      * team-001
@@ -44,7 +44,7 @@ export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
     teamId?: string;
     /**
      * @remarks
-     * The session title.
+     * The title of the session.
      *
      * @example
      * Travel plan
@@ -52,7 +52,7 @@ export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
     title?: string;
     /**
      * @remarks
-     * The user ID. This field is not returned if the session is not associated with a user ID.
+     * The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
      *
      * @example
      * user-001
@@ -72,7 +72,7 @@ export declare class ListMemorySessionsResponseBodyItems extends $dara.Model {
 export declare class ListMemorySessionsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code.
+     * The code of the request processing result.
      *
      * @example
      * SUCCESS
@@ -80,7 +80,7 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The HTTP status code.
+     * The HTTP status code corresponding to the request processing result.
      *
      * @example
      * 200
@@ -88,12 +88,12 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The list of sessions.
+     * A record on the current page.
      */
     items?: ListMemorySessionsResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of records per page.
+     * The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
      *
      * @example
      * 100
@@ -101,7 +101,7 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The response message.
+     * The description of the request processing result.
      *
      * @example
      * success
@@ -109,7 +109,7 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The pagination token for the next page.
+     * The token for the next page. If this parameter is not returned, no more results are available.
      *
      * @example
      * eyJvZmZzZXQiOjEwMH0=
@@ -117,7 +117,7 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The request ID.
+     * The unique ID of the request. You can provide this value when troubleshooting call issues.
      *
      * @example
      * 01A00000-0000-0000-0000-000000000001
@@ -130,10 +130,10 @@ export declare class ListMemorySessionsResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of records.
+     * The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
      *
      * @example
-     * null
+     * 20
      */
     totalCount?: number;
     static names(): {

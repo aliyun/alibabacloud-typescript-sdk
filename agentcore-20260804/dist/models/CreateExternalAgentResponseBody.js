@@ -322,6 +322,8 @@ exports.CreateExternalAgentResponseBodyDataTools = CreateExternalAgentResponseBo
 class CreateExternalAgentResponseBodyData extends $dara.Model {
     static names() {
         return {
+            adoptRuntime: 'adoptRuntime',
+            adoptionMode: 'adoptionMode',
             agentId: 'agentId',
             configuredSkills: 'configuredSkills',
             createMode: 'createMode',
@@ -336,6 +338,7 @@ class CreateExternalAgentResponseBodyData extends $dara.Model {
             model: 'model',
             modelSource: 'modelSource',
             name: 'name',
+            operatingSystem: 'operatingSystem',
             regionId: 'regionId',
             runtime: 'runtime',
             skills: 'skills',
@@ -348,6 +351,8 @@ class CreateExternalAgentResponseBodyData extends $dara.Model {
     }
     static types() {
         return {
+            adoptRuntime: 'string',
+            adoptionMode: 'string',
             agentId: 'string',
             configuredSkills: { 'type': 'array', 'itemType': CreateExternalAgentResponseBodyDataConfiguredSkills },
             createMode: 'string',
@@ -362,6 +367,7 @@ class CreateExternalAgentResponseBodyData extends $dara.Model {
             model: CreateExternalAgentResponseBodyDataModel,
             modelSource: 'string',
             name: 'string',
+            operatingSystem: 'string',
             regionId: 'string',
             runtime: 'string',
             skills: { 'type': 'array', 'itemType': CreateExternalAgentResponseBodyDataSkills },

@@ -234,12 +234,14 @@ exports.UpdateExternalAgentRequestBodyTools = UpdateExternalAgentRequestBodyTool
 class UpdateExternalAgentRequestBody extends $dara.Model {
     static names() {
         return {
+            adoptRuntime: 'adoptRuntime',
             description: 'description',
             environment: 'environment',
             instruction: 'instruction',
             model: 'model',
             modelSource: 'modelSource',
             name: 'name',
+            operatingSystem: 'operatingSystem',
             skills: 'skills',
             template: 'template',
             tools: 'tools',
@@ -247,12 +249,14 @@ class UpdateExternalAgentRequestBody extends $dara.Model {
     }
     static types() {
         return {
+            adoptRuntime: 'string',
             description: 'string',
             environment: UpdateExternalAgentRequestBodyEnvironment,
             instruction: 'string',
             model: UpdateExternalAgentRequestBodyModel,
             modelSource: 'string',
             name: 'string',
+            operatingSystem: 'string',
             skills: { 'type': 'array', 'itemType': UpdateExternalAgentRequestBodySkills },
             template: UpdateExternalAgentRequestBodyTemplate,
             tools: { 'type': 'array', 'itemType': UpdateExternalAgentRequestBodyTools },

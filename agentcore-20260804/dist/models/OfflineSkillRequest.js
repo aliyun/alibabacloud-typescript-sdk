@@ -29,12 +29,14 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class OfflineSkillRequestBody extends $dara.Model {
     static names() {
         return {
+            force: 'force',
             scope: 'scope',
             skillVersion: 'skillVersion',
         };
     }
     static types() {
         return {
+            force: 'boolean',
             scope: 'string',
             skillVersion: 'string',
         };

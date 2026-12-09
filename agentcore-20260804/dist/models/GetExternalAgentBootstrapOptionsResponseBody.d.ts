@@ -7,12 +7,20 @@ export declare class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOpti
     available?: boolean;
     /**
      * @remarks
-     * The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
+     * The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
      *
      * @example
      * INTERNET
      */
     networkType?: string;
+    /**
+     * @remarks
+     * The CMS reason code when the network is unavailable.
+     *
+     * @example
+     * CMS_ENDPOINT_UNAVAILABLE
+     */
+    unavailableReasonCode?: string;
     static names(): {
         [key: string]: string;
     };
@@ -60,7 +68,7 @@ export declare class GetExternalAgentBootstrapOptionsResponseBodyData extends $d
 export declare class GetExternalAgentBootstrapOptionsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS for a successful request.
+     * The business status code. The value is SUCCESS if the request is successful.
      *
      * @example
      * SUCCESS
@@ -73,7 +81,7 @@ export declare class GetExternalAgentBootstrapOptionsResponseBody extends $dara.
     data?: GetExternalAgentBootstrapOptionsResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 for a successful request.
+     * The HTTP status code. The value is 200 if the request is successful.
      *
      * @example
      * 200
@@ -81,7 +89,7 @@ export declare class GetExternalAgentBootstrapOptionsResponseBody extends $dara.
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request processing result message.
+     * The message about the request result.
      *
      * @example
      * success

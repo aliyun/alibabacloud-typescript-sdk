@@ -10,16 +10,25 @@ export class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions exte
   available?: boolean;
   /**
    * @remarks
-   * The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
+   * The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
    * 
    * @example
    * INTERNET
    */
   networkType?: string;
+  /**
+   * @remarks
+   * The CMS reason code when the network is unavailable.
+   * 
+   * @example
+   * CMS_ENDPOINT_UNAVAILABLE
+   */
+  unavailableReasonCode?: string;
   static names(): { [key: string]: string } {
     return {
       available: 'available',
       networkType: 'networkType',
+      unavailableReasonCode: 'unavailableReasonCode',
     };
   }
 
@@ -27,6 +36,7 @@ export class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions exte
     return {
       available: 'boolean',
       networkType: 'string',
+      unavailableReasonCode: 'string',
     };
   }
 
@@ -92,7 +102,7 @@ export class GetExternalAgentBootstrapOptionsResponseBodyData extends $dara.Mode
 export class GetExternalAgentBootstrapOptionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS for a successful request.
+   * The business status code. The value is SUCCESS if the request is successful.
    * 
    * @example
    * SUCCESS
@@ -105,7 +115,7 @@ export class GetExternalAgentBootstrapOptionsResponseBody extends $dara.Model {
   data?: GetExternalAgentBootstrapOptionsResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 for a successful request.
+   * The HTTP status code. The value is 200 if the request is successful.
    * 
    * @example
    * 200
@@ -113,7 +123,7 @@ export class GetExternalAgentBootstrapOptionsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request processing result message.
+   * The message about the request result.
    * 
    * @example
    * success

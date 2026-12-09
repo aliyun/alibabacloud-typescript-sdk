@@ -5,7 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class ListExternalAgentsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The managed agent ID.
+   * The runtime selected during adoption. This field may be omitted in historical records.
+   * 
+   * @example
+   * codex
+   */
+  adoptRuntime?: string;
+  /**
+   * @remarks
+   * The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+   * 
+   * @example
+   * CONNECTED
+   */
+  adoptionMode?: string;
+  /**
+   * @remarks
+   * The ID of the managed agent.
    * 
    * @example
    * agent-1
@@ -93,6 +109,8 @@ export class ListExternalAgentsResponseBodyItems extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      adoptRuntime: 'adoptRuntime',
+      adoptionMode: 'adoptionMode',
       agentId: 'agentId',
       createMode: 'createMode',
       createdAt: 'createdAt',
@@ -109,6 +127,8 @@ export class ListExternalAgentsResponseBodyItems extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      adoptRuntime: 'string',
+      adoptionMode: 'string',
       agentId: 'string',
       createMode: 'string',
       createdAt: 'string',
@@ -199,7 +219,7 @@ export class ListExternalAgentsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records that meet the conditions.
+   * The total number of records that meet the filter conditions.
    * 
    * @example
    * 100

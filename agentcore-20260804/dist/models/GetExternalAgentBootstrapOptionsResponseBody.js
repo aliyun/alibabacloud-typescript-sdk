@@ -31,12 +31,14 @@ class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions extends $da
         return {
             available: 'available',
             networkType: 'networkType',
+            unavailableReasonCode: 'unavailableReasonCode',
         };
     }
     static types() {
         return {
             available: 'boolean',
             networkType: 'string',
+            unavailableReasonCode: 'string',
         };
     }
     validate() {

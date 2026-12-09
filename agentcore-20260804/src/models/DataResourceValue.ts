@@ -5,19 +5,6 @@ import * as $dara from '@darabonba/typescript';
 export class DataResourceValue extends $dara.Model {
   /**
    * @remarks
-   * The content.
-   * 
-   * @example
-   * Sample content
-   */
-  content?: string;
-  /**
-   * @remarks
-   * The metadata.
-   */
-  metadata?: { [key: string]: any };
-  /**
-   * @remarks
    * The name.
    * 
    * @example
@@ -32,21 +19,34 @@ export class DataResourceValue extends $dara.Model {
    * file
    */
   type?: string;
+  /**
+   * @remarks
+   * The content.
+   * 
+   * @example
+   * Sample content
+   */
+  content?: string;
+  /**
+   * @remarks
+   * The metadata.
+   */
+  metadata?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {
-      content: 'content',
-      metadata: 'metadata',
       name: 'name',
       type: 'type',
+      content: 'content',
+      metadata: 'metadata',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      content: 'string',
-      metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       name: 'string',
       type: 'string',
+      content: 'string',
+      metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
     };
   }
 

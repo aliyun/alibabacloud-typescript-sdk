@@ -2,21 +2,6 @@ import * as $dara from '@darabonba/typescript';
 export declare class DataResourceValue extends $dara.Model {
     /**
      * @remarks
-     * The content.
-     *
-     * @example
-     * Sample content
-     */
-    content?: string;
-    /**
-     * @remarks
-     * The metadata.
-     */
-    metadata?: {
-        [key: string]: any;
-    };
-    /**
-     * @remarks
      * The name.
      *
      * @example
@@ -31,6 +16,21 @@ export declare class DataResourceValue extends $dara.Model {
      * file
      */
     type?: string;
+    /**
+     * @remarks
+     * The content.
+     *
+     * @example
+     * Sample content
+     */
+    content?: string;
+    /**
+     * @remarks
+     * The metadata.
+     */
+    metadata?: {
+        [key: string]: any;
+    };
     static names(): {
         [key: string]: string;
     };

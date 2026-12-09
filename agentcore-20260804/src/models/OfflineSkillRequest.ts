@@ -5,7 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class OfflineSkillRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).
+   * Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.
+   */
+  force?: boolean;
+  /**
+   * @remarks
+   * The operation scope. Valid values: skill (the entire skill) and version (a specified version).
    * 
    * @example
    * version
@@ -21,6 +26,7 @@ export class OfflineSkillRequestBody extends $dara.Model {
   skillVersion?: string;
   static names(): { [key: string]: string } {
     return {
+      force: 'force',
       scope: 'scope',
       skillVersion: 'skillVersion',
     };
@@ -28,6 +34,7 @@ export class OfflineSkillRequestBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      force: 'boolean',
       scope: 'string',
       skillVersion: 'string',
     };

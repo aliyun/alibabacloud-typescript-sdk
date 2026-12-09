@@ -29,18 +29,18 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class DataResourceValue extends $dara.Model {
     static names() {
         return {
-            content: 'content',
-            metadata: 'metadata',
             name: 'name',
             type: 'type',
+            content: 'content',
+            metadata: 'metadata',
         };
     }
     static types() {
         return {
-            content: 'string',
-            metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             name: 'string',
             type: 'string',
+            content: 'string',
+            metadata: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
         };
     }
     validate() {

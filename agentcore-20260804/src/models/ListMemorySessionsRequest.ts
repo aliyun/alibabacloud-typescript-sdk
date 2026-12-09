@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemorySessionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent ID. If you do not specify this parameter, all agents are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).
+   * The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
    * 
    * @example
    * agent-001
@@ -13,7 +13,7 @@ export class ListMemorySessionsRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The maximum number of records per page. Default value: 100. Valid values: 1 to 100.
+   * The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
    * 
    * @example
    * 100
@@ -21,7 +21,7 @@ export class ListMemorySessionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page.
+   * The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
    * 
    * @example
    * eyJvZmZzZXQiOjEwMH0=
@@ -29,7 +29,7 @@ export class ListMemorySessionsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The business team ID defined by the caller.
+   * The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
    * 
    * @example
    * team-001
@@ -37,7 +37,7 @@ export class ListMemorySessionsRequest extends $dara.Model {
   teamId?: string;
   /**
    * @remarks
-   * The user ID. If you do not specify this parameter, all users are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).
+   * The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
    * 
    * @example
    * user-001

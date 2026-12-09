@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListMemoriesRequest extends $dara.Model {
     /**
      * @remarks
-     * The agent ID. If not specified, all agents are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+     * The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
      *
      * @example
      * agent-001
@@ -10,7 +10,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
-     * The maximum number of records per page. Default value: 50. Valid values: 1 to 100.
+     * The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.
      *
      * @example
      * 50
@@ -18,7 +18,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The pagination token for the next page.
+     * The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filtering conditions unchanged.
      *
      * @example
      * eyJvZmZzZXQiOjEwfQ==
@@ -26,7 +26,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The session ID. If not specified, all sessions are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+     * The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
      *
      * @example
      * session-001
@@ -34,10 +34,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     sessionId?: string;
     /**
      * @remarks
-     * The source of the memory. Valid values:
-     * - session_extraction: Extracted from session events.
-     * - content_extraction: Extracted from text or messages.
-     * - direct: Written directly.
+     * The memory source used for filtering. Valid values: session_extraction, content_extraction, and direct.
      *
      * @example
      * session_extraction
@@ -45,7 +42,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     source?: string;
     /**
      * @remarks
-     * The business team ID defined by the caller.
+     * The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
      *
      * @example
      * team-001
@@ -53,7 +50,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     teamId?: string;
     /**
      * @remarks
-     * The memory content types. Specify the value as a JSON array string, such as ["skill"]. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], all types are queried. The value auto is not supported. Keep the filter conditions consistent when you retrieve subsequent pages.
+     * The memory types used for filtering, passed as a JSON array string. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], no filtering by type is applied.
      *
      * @example
      * ["semantic"]
@@ -61,7 +58,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     types?: string;
     /**
      * @remarks
-     * The start time for filtering by update time. The time must be in RFC 3339 format with a time zone.
+     * The start time for filtering by update time, in RFC 3339 format with a time zone.
      *
      * @example
      * 2026-09-23T10:00:00Z
@@ -69,7 +66,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     updatedAtFrom?: string;
     /**
      * @remarks
-     * The end time for filtering by update time. The time must be in RFC 3339 format with a time zone.
+     * The end time for filtering by update time, in RFC 3339 format with a time zone.
      *
      * @example
      * 2026-09-24T10:00:00Z
@@ -77,7 +74,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     updatedAtTo?: string;
     /**
      * @remarks
-     * The user ID. If not specified, all users are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).
+     * The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.
      *
      * @example
      * user-001
@@ -85,7 +82,7 @@ export declare class ListMemoriesRequest extends $dara.Model {
     userId?: string;
     /**
      * @remarks
-     * Specifies whether the memory is valid. Default value: true. If this parameter is omitted, only valid records are returned. If set to false, revoked records are returned.
+     * Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.
      */
     valid?: boolean;
     static names(): {

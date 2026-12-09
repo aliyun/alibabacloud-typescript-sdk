@@ -2,7 +2,23 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListExternalAgentsResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The managed agent ID.
+     * The runtime selected during adoption. This field may be omitted in historical records.
+     *
+     * @example
+     * codex
+     */
+    adoptRuntime?: string;
+    /**
+     * @remarks
+     * The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+     *
+     * @example
+     * CONNECTED
+     */
+    adoptionMode?: string;
+    /**
+     * @remarks
+     * The ID of the managed agent.
      *
      * @example
      * agent-1
@@ -166,7 +182,7 @@ export declare class ListExternalAgentsResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of records that meet the conditions.
+     * The total number of records that meet the filter conditions.
      *
      * @example
      * 100

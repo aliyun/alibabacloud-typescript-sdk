@@ -63,7 +63,7 @@ export class UpdateExternalAgentResponseBodyDataConfiguredSkills extends $dara.M
   sourceType?: string;
   /**
    * @remarks
-   * The legacy compatibility field. For new requests, use sourceType and versionSelector.
+   * The legacy compatibility field. Use sourceType and versionSelector for new requests.
    * 
    * @example
    * 1.0.0
@@ -71,7 +71,7 @@ export class UpdateExternalAgentResponseBodyDataConfiguredSkills extends $dara.M
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -107,7 +107,7 @@ export class UpdateExternalAgentResponseBodyDataConfiguredSkills extends $dara.M
 export class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences extends $dara.Model {
   /**
    * @remarks
-   * The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.
+   * This parameter is required when a credential reference item is passed and is validated by the backend.
    * 
    * @example
    * cred-example
@@ -137,7 +137,7 @@ export class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences 
 export class UpdateExternalAgentResponseBodyDataEnvironment extends $dara.Model {
   /**
    * @remarks
-   * The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.
+   * When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
    */
   credentialReferences?: UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences[];
   static names(): { [key: string]: string } {
@@ -346,7 +346,7 @@ export class UpdateExternalAgentResponseBodyDataModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
+   * The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
    */
   quota?: UpdateExternalAgentResponseBodyDataModelQuota;
   static names(): { [key: string]: string } {
@@ -420,7 +420,7 @@ export class UpdateExternalAgentResponseBodyDataSkillsVersionSelector extends $d
 export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   /**
    * @remarks
-   * The effective version applied at runtime. This field is read-only.
+   * The effective runtime version. This field is read-only.
    * 
    * @example
    * 1.0.0
@@ -428,7 +428,7 @@ export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   appliedVersion?: string;
   /**
    * @remarks
-   * Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
+   * Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
    * 
    * @example
    * false
@@ -460,7 +460,7 @@ export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+   * The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
    * 
    * @example
    * 1.0.0
@@ -468,7 +468,7 @@ export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateExternalAgentResponseBodyDataSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -628,6 +628,22 @@ export class UpdateExternalAgentResponseBodyDataTools extends $dara.Model {
 export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * The runtime selected during onboarding. This field may be omitted in historical records.
+   * 
+   * @example
+   * codex
+   */
+  adoptRuntime?: string;
+  /**
+   * @remarks
+   * The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.
+   * 
+   * @example
+   * CONNECTED
+   */
+  adoptionMode?: string;
+  /**
+   * @remarks
    * The managed agent ID.
    * 
    * @example
@@ -668,7 +684,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
    * The description of the managed agent.
    * 
    * @example
-   * A code review agent that runs in the user environment
+   * A code review agent running in the user environment
    */
   description?: string;
   /**
@@ -712,7 +728,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   model?: UpdateExternalAgentResponseBodyDataModel;
   /**
    * @remarks
-   * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+   * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
    * 
    * @example
    * PLATFORM
@@ -726,6 +742,14 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
    * my-external-agent
    */
   name?: string;
+  /**
+   * @remarks
+   * The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+   * 
+   * @example
+   * linux-macos
+   */
+  operatingSystem?: string;
   /**
    * @remarks
    * The region ID.
@@ -783,6 +807,8 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      adoptRuntime: 'adoptRuntime',
+      adoptionMode: 'adoptionMode',
       agentId: 'agentId',
       configuredSkills: 'configuredSkills',
       createMode: 'createMode',
@@ -797,6 +823,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
       model: 'model',
       modelSource: 'modelSource',
       name: 'name',
+      operatingSystem: 'operatingSystem',
       regionId: 'regionId',
       runtime: 'runtime',
       skills: 'skills',
@@ -810,6 +837,8 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      adoptRuntime: 'string',
+      adoptionMode: 'string',
       agentId: 'string',
       configuredSkills: { 'type': 'array', 'itemType': UpdateExternalAgentResponseBodyDataConfiguredSkills },
       createMode: 'string',
@@ -824,6 +853,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
       model: UpdateExternalAgentResponseBodyDataModel,
       modelSource: 'string',
       name: 'string',
+      operatingSystem: 'string',
       regionId: 'string',
       runtime: 'string',
       skills: { 'type': 'array', 'itemType': UpdateExternalAgentResponseBodyDataSkills },
@@ -868,7 +898,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
 export class UpdateExternalAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS for a successful request.
+   * The business status code. A value of SUCCESS indicates success.
    * 
    * @example
    * SUCCESS
@@ -881,7 +911,7 @@ export class UpdateExternalAgentResponseBody extends $dara.Model {
   data?: UpdateExternalAgentResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 for a successful request.
+   * The HTTP status code. A value of 200 indicates success.
    * 
    * @example
    * 200

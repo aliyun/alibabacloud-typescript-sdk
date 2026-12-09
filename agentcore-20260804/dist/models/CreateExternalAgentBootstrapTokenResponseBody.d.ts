@@ -46,7 +46,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
     agentId?: string;
     /**
      * @remarks
-     * The bootstrap token used for the managed agent onboarding.
+     * The bootstrap token used for the managed agent to access the service.
      *
      * @example
      * bootstrap-token
@@ -54,12 +54,12 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
     bootstrapToken?: string;
     /**
      * @remarks
-     * The CMS configuration used for the managed agent onboarding.
+     * The CMS configuration used for the managed agent to access the service.
      */
     cms?: CreateExternalAgentBootstrapTokenResponseBodyDataCms;
     /**
      * @remarks
-     * The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).
+     * The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).
      *
      * @example
      * INTERNET
@@ -95,7 +95,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
 export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. A value of SUCCESS indicates success.
+     * The business status code. The value is SUCCESS if the request is successful.
      *
      * @example
      * SUCCESS
@@ -103,12 +103,12 @@ export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara
     code?: string;
     /**
      * @remarks
-     * The bootstrap token and CMS configuration required for the managed agent onboarding.
+     * The bootstrap token and CMS configuration required for the managed agent to access the service.
      */
     data?: CreateExternalAgentBootstrapTokenResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. A value of 200 indicates success.
+     * The HTTP status code. The value is 200 if the request is successful.
      *
      * @example
      * 200

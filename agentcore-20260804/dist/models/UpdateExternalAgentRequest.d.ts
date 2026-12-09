@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateExternalAgentRequestBodyEnvironmentCredentialReferences extends $dara.Model {
     /**
      * @remarks
-     * The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.
+     * This parameter is required when a credential reference item is passed and is validated by the backend.
      *
      * @example
      * cred-example
@@ -22,7 +22,7 @@ export declare class UpdateExternalAgentRequestBodyEnvironmentCredentialReferenc
 export declare class UpdateExternalAgentRequestBodyEnvironment extends $dara.Model {
     /**
      * @remarks
-     * The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.
+     * When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
      */
     credentialReferences?: UpdateExternalAgentRequestBodyEnvironmentCredentialReferences[];
     static names(): {
@@ -47,7 +47,7 @@ export declare class UpdateExternalAgentRequestBodyModelQuota extends $dara.Mode
     enabled?: boolean;
     /**
      * @remarks
-     * The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
+     * The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
      *
      * @example
      * token
@@ -55,7 +55,7 @@ export declare class UpdateExternalAgentRequestBodyModelQuota extends $dara.Mode
     limitType?: string;
     /**
      * @remarks
-     * The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+     * The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
      *
      * @example
      * day
@@ -63,7 +63,7 @@ export declare class UpdateExternalAgentRequestBodyModelQuota extends $dara.Mode
     periodType?: string;
     /**
      * @remarks
-     * The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
+     * The maximum number of tokens allowed to be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.
      *
      * @example
      * 1000000
@@ -103,7 +103,7 @@ export declare class UpdateExternalAgentRequestBodyModel extends $dara.Model {
     modelName?: string;
     /**
      * @remarks
-     * The model token quota configuration. If you do not pass this parameter, no quota is configured.
+     * The model token quota configuration. If this parameter is not passed, no quota is configured.
      */
     quota?: UpdateExternalAgentRequestBodyModelQuota;
     static names(): {
@@ -174,7 +174,7 @@ export declare class UpdateExternalAgentRequestBodySkills extends $dara.Model {
     version?: string;
     /**
      * @remarks
-     * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+     * The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
      */
     versionSelector?: UpdateExternalAgentRequestBodySkillsVersionSelector;
     static names(): {
@@ -272,15 +272,26 @@ export declare class UpdateExternalAgentRequestBodyTools extends $dara.Model {
 export declare class UpdateExternalAgentRequestBody extends $dara.Model {
     /**
      * @remarks
+     * The managed runtime. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.
+     *
+     * @example
+     * codex
+     *
+     * **if can be null:**
+     * true
+     */
+    adoptRuntime?: string;
+    /**
+     * @remarks
      * The description of the managed agent.
      *
      * @example
-     * A code review agent that runs in the user environment
+     * A code review agent running in the user environment
      */
     description?: string;
     /**
      * @remarks
-     * The credential binding configuration. If you do not pass this parameter, the original binding is retained. If you pass an object, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. If the list is empty or environment is null, the binding is cleared. Empty objects and objects that contain only common environment variables are invalid.
+     * If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. An empty list or a null environment clears the binding. Empty objects and objects containing only common environment variables are invalid.
      */
     environment?: UpdateExternalAgentRequestBodyEnvironment;
     /**
@@ -298,7 +309,7 @@ export declare class UpdateExternalAgentRequestBody extends $dara.Model {
     model?: UpdateExternalAgentRequestBodyModel;
     /**
      * @remarks
-     * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+     * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
      *
      * @example
      * PLATFORM
@@ -312,6 +323,17 @@ export declare class UpdateExternalAgentRequestBody extends $dara.Model {
      * my-external-agent
      */
     name?: string;
+    /**
+     * @remarks
+     * The managed operating system, which can be updated to linux-macos or windows. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.
+     *
+     * @example
+     * linux-macos
+     *
+     * **if can be null:**
+     * true
+     */
+    operatingSystem?: string;
     /**
      * @remarks
      * The list of skill configurations.
@@ -346,7 +368,7 @@ export declare class UpdateExternalAgentRequest extends $dara.Model {
     body?: UpdateExternalAgentRequestBody;
     /**
      * @remarks
-     * The reserved query parameter. The backend does not currently provide idempotence guarantees for deduplication or recovery of original acceptance results based on this identifier.
+     * The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or restoration of original acceptance results based on this identifier.
      *
      * @example
      * client-token-1

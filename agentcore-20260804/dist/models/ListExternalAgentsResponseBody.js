@@ -29,6 +29,8 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ListExternalAgentsResponseBodyItems extends $dara.Model {
     static names() {
         return {
+            adoptRuntime: 'adoptRuntime',
+            adoptionMode: 'adoptionMode',
             agentId: 'agentId',
             createMode: 'createMode',
             createdAt: 'createdAt',
@@ -44,6 +46,8 @@ class ListExternalAgentsResponseBodyItems extends $dara.Model {
     }
     static types() {
         return {
+            adoptRuntime: 'string',
+            adoptionMode: 'string',
             agentId: 'string',
             createMode: 'string',
             createdAt: 'string',
