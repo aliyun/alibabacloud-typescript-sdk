@@ -13,7 +13,7 @@ export class ListWorkspaceQueuesResponseBodyQueuesAllowActions extends $dara.Mod
   actionArn?: string;
   /**
    * @remarks
-   * The permission name.
+   * The name of the permission.
    * 
    * @example
    * view
@@ -32,7 +32,7 @@ export class ListWorkspaceQueuesResponseBodyQueuesAllowActions extends $dara.Mod
    * The description of the action.
    * 
    * @example
-   * Directory traversal and file browsing
+   * File directory traversal and file browsing
    */
   description?: string;
   /**
@@ -40,7 +40,7 @@ export class ListWorkspaceQueuesResponseBodyQueuesAllowActions extends $dara.Mod
    * The display name of the permission.
    * 
    * @example
-   * Directory traversal and file browsing
+   * File directory traversal and file browsing
    */
   displayName?: string;
   static names(): { [key: string]: string } {
@@ -91,7 +91,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The UID of the creator.
+   * The UID of the user who created the queue.
    * 
    * @example
    * 237109
@@ -110,6 +110,11 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
    * The list of environment types for the queue.
    */
   environments?: string[];
+  /**
+   * @remarks
+   * Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.
+   */
+  exclusive?: boolean;
   /**
    * @remarks
    * The number of GPU machines.
@@ -168,7 +173,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   preheat?: boolean;
   /**
    * @remarks
-   * The queue label.
+   * The labels of the queue.
    * 
    * @example
    * dev_queue
@@ -176,7 +181,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   properties?: string;
   /**
    * @remarks
-   * The queue category, such as CPU or GPU.
+   * The category of the queue, such as CPU or GPU.
    * 
    * @example
    * CPU
@@ -184,7 +189,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   queueCategory?: string;
   /**
    * @remarks
-   * The queue name.
+   * The name of the queue.
    * 
    * @example
    * dev_queue
@@ -192,7 +197,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   queueName?: string;
   /**
    * @remarks
-   * The queue architecture.
+   * The architecture of the queue.
    * 
    * @example
    * {"arch": "x86"}
@@ -200,7 +205,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   queueScope?: string;
   /**
    * @remarks
-   * The queue status.
+   * The status of the queue.
    * 
    * @example
    * RUNNING
@@ -208,7 +213,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
   queueStatus?: string;
   /**
    * @remarks
-   * The queue type. Valid values:
+   * The type of the queue. Valid values:
    * 
    * - instance: single task type
    * - instanceChildren: parent task type
@@ -248,6 +253,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
       creator: 'creator',
       description: 'description',
       environments: 'environments',
+      exclusive: 'exclusive',
       gpuMachineNum: 'gpuMachineNum',
       gpuSpec: 'gpuSpec',
       instanceId: 'instanceId',
@@ -274,6 +280,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
       creator: 'string',
       description: 'string',
       environments: { 'type': 'array', 'itemType': 'string' },
+      exclusive: 'boolean',
       gpuMachineNum: 'number',
       gpuSpec: { 'type': 'array', 'itemType': 'string' },
       instanceId: 'string',
@@ -314,7 +321,7 @@ export class ListWorkspaceQueuesResponseBodyQueues extends $dara.Model {
 export class ListWorkspaceQueuesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return per request.
+   * The maximum number of records returned per request.
    * 
    * @example
    * 20
@@ -335,7 +342,7 @@ export class ListWorkspaceQueuesResponseBody extends $dara.Model {
   queues?: ListWorkspaceQueuesResponseBodyQueues[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DD6B1B2A-5837-5237-ABE4-FF0C8944****

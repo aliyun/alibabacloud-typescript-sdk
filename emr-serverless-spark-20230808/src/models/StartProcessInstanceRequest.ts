@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class StartProcessInstanceRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The trigger method of the workflow.
+   * 
+   * @example
+   * BACKFILL
+   */
   action?: string;
+  /**
+   * @remarks
+   * The remarks.
+   * 
+   * @example
+   * back fill test
+   */
   comments?: string;
+  /**
+   * @remarks
+   * The email address for receiving alert notifications.
+   * 
+   * @example
+   * ops@example.com
+   */
   email?: string;
   /**
    * @remarks
@@ -14,6 +35,13 @@ export class StartProcessInstanceRequest extends $dara.Model {
    * 2
    */
   expectedParallelismNumber?: number;
+  /**
+   * @remarks
+   * The business time range for data backfill.
+   * 
+   * @example
+   * 2026-12-01 00:00:00,2026-12-03 23:59:59
+   */
   interval?: string;
   /**
    * @remarks
@@ -53,7 +81,7 @@ export class StartProcessInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The execution policy.
+   * The execution strategy.
    * 
    * @example
    * RUN_MODE_PARALLEL

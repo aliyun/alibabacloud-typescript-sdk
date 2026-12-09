@@ -86,7 +86,7 @@ export class GetRayJobResponseBodyHeadSpec extends $dara.Model {
   idleTimeoutSeconds?: number;
   /**
    * @remarks
-   * The memory size in GiB.
+   * The memory size, in GiB.
    * 
    * @example
    * 8Gi
@@ -186,7 +186,7 @@ export class GetRayJobResponseBodyWorkerSpecs extends $dara.Model {
   maxReplica?: number;
   /**
    * @remarks
-   * The memory size in GiB.
+   * The memory size, in GiB.
    * 
    * @example
    * 8Gi
@@ -292,7 +292,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.
+   * The consumed CU resources. This value is returned 10 minutes after the cluster is released.
    * 
    * @example
    * 1899
@@ -309,9 +309,6 @@ export class GetRayJobResponseBody extends $dara.Model {
   /**
    * @remarks
    * The additional dashboard UI URLs. This field is currently empty.
-   * 
-   * @example
-   * -
    */
   dashboardUrlExtra?: string[];
   /**
@@ -324,7 +321,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   displayReleaseVersion?: string;
   /**
    * @remarks
-   * The task duration in seconds.
+   * The duration of the job, in seconds.
    * 
    * @example
    * 2459764
@@ -332,7 +329,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The task end time. It is a UNIX timestamp in milliseconds.
+   * The end time of the job. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1762949372000
@@ -340,7 +337,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The startup command.
+   * The entrypoint command.
    * 
    * @example
    * python main.py
@@ -348,7 +345,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   entrypoint?: string;
   /**
    * @remarks
-   * The memory size requested by the entrypoint task.
+   * The memory size requested by the entrypoint job.
    * 
    * @example
    * 4Gi
@@ -356,7 +353,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   entrypointMemory?: string;
   /**
    * @remarks
-   * The number of CPUs requested by the entrypoint task.
+   * The number of CPUs requested by the entrypoint job.
    * 
    * @example
    * 1
@@ -364,7 +361,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   entrypointNumCpus?: string;
   /**
    * @remarks
-   * The number of GPUs requested by the entrypoint task.
+   * The number of GPUs requested by the entrypoint job.
    * 
    * @example
    * 0
@@ -372,7 +369,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   entrypointNumGpus?: string;
   /**
    * @remarks
-   * The JSON string of custom resource requests for the entrypoint task.
+   * The JSON string of custom resource requests for the entrypoint job.
    * 
    * @example
    * {"fpu": 1}
@@ -422,7 +419,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The JSON string of the task metadata.
+   * The JSON string of the job metadata.
    * 
    * @example
    * {"owner": "alice"}
@@ -438,7 +435,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The name of the network connectivity.
+   * The network connectivity name.
    * 
    * @example
    * vpc
@@ -462,7 +459,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   runtimeEnvJson?: string;
   /**
    * @remarks
-   * Specifies whether to automatically destroy the temporary cluster after the task is completed. Default value: true.
+   * Specifies whether to automatically destroy the temporary cluster after the job is completed. Default value: true.
    * 
    * @example
    * true
@@ -470,7 +467,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   shutdownAfterJobFinishes?: boolean;
   /**
    * @remarks
-   * The start time. It is a UNIX timestamp in milliseconds.
+   * The start time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1750327083303
@@ -478,15 +475,15 @@ export class GetRayJobResponseBody extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - Submitted: The task is submitted.
+   * The job status. Valid values:
+   * - Submitted: The job is submitted.
    * - Pending: The cluster is being created.
-   * - Running: The task is running.
-   * - Succeeded: The task succeeded.
-   * - Failed: The task failed.
-   * - Cancelling: The task is being cancelled.
-   * - Cancelled: The task is cancelled.
-   * - Timeout: The task is cancelled due to a timeout.
+   * - Running: The job is running.
+   * - Succeeded: The job succeeded.
+   * - Failed: The job failed.
+   * - Cancelling: The job is being cancelled.
+   * - Cancelled: The job is cancelled.
+   * - Timeout: The job is cancelled due to a timeout.
    * 
    * @example
    * Running
@@ -502,7 +499,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   submissionId?: string;
   /**
    * @remarks
-   * The job submission method.
+   * The method used to submit the job.
    * 
    * @example
    * HTTPMode
@@ -510,7 +507,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   submissionMode?: string;
   /**
    * @remarks
-   * The task submission time. It is a UNIX timestamp in milliseconds.
+   * The time when the job was submitted. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1750327082303
@@ -531,7 +528,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   taskBizId?: string;
   /**
    * @remarks
-   * The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
+   * The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
    * 
    * @example
    * 60
@@ -549,7 +546,7 @@ export class GetRayJobResponseBody extends $dara.Model {
   workerSpecs?: GetRayJobResponseBodyWorkerSpecs[];
   /**
    * @remarks
-   * The URL of the working directory for the task code.
+   * The URL of the working directory for the job code.
    * 
    * @example
    * oss://mybucket/hello.zip

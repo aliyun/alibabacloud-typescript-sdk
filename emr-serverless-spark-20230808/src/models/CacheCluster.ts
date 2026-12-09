@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class CacheClusterCachesets extends $dara.Model {
   /**
    * @remarks
-   * The name of the cache set.
+   * The cacheset name.
    * 
    * @example
    * cache1
@@ -15,7 +15,7 @@ export class CacheClusterCachesets extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The path of the cache set.
+   * The cacheset path.
    * 
    * @example
    * /path1
@@ -245,11 +245,17 @@ export class CacheClusterUsedResourceSpec extends $dara.Model {
   /**
    * @remarks
    * The used bandwidth.
+   * 
+   * @example
+   * 0
    */
   bandWidth?: number;
   /**
    * @remarks
    * The used storage capacity.
+   * 
+   * @example
+   * 0
    */
   storage?: number;
   static names(): { [key: string]: string } {
@@ -278,7 +284,7 @@ export class CacheClusterUsedResourceSpec extends $dara.Model {
 export class CacheCluster extends $dara.Model {
   /**
    * @remarks
-   * The associated workspaces.
+   * The bound workspaces.
    */
   bindedWorkspaces?: string[];
   /**
@@ -299,7 +305,7 @@ export class CacheCluster extends $dara.Model {
   cacheClusterName?: string;
   /**
    * @remarks
-   * The list of cache sets associated with the cache cluster.
+   * The list of cachesets associated with the cache cluster.
    */
   cachesets?: CacheClusterCachesets[];
   /**
@@ -311,6 +317,9 @@ export class CacheCluster extends $dara.Model {
    */
   clusterId?: string;
   /**
+   * @remarks
+   * The cacheset configuration, represented as a JSON string.
+   * 
    * @example
    * [{"name":"cache1","path":"/path1"}]
    */
@@ -355,7 +364,7 @@ export class CacheCluster extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The modifier UID.
+   * The updater UID.
    * 
    * @example
    * 123456
@@ -418,7 +427,7 @@ export class CacheCluster extends $dara.Model {
   tags?: CacheClusterTags[];
   /**
    * @remarks
-   * The resource specifications used by the cache cluster.
+   * The used resource specifications of the cache cluster.
    */
   usedResourceSpec?: CacheClusterUsedResourceSpec;
   /**

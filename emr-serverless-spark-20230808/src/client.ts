@@ -1259,6 +1259,9 @@ export default class Client extends OpenApi {
   /**
    * Creates a workspace queue.
    * 
+   * @remarks
+   * Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
+   * 
    * @param request - CreateWorkspaceQueueRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1329,6 +1332,9 @@ export default class Client extends OpenApi {
 
   /**
    * Creates a workspace queue.
+   * 
+   * @remarks
+   * Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
    * 
    * @param request - CreateWorkspaceQueueRequest
    * @returns CreateWorkspaceQueueResponse
@@ -1631,6 +1637,9 @@ export default class Client extends OpenApi {
   /**
    * Modifies a workspace queue.
    * 
+   * @remarks
+   * Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
+   * 
    * @param request - EditWorkspaceQueueRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1693,6 +1702,9 @@ export default class Client extends OpenApi {
 
   /**
    * Modifies a workspace queue.
+   * 
+   * @remarks
+   * Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
    * 
    * @param request - EditWorkspaceQueueRequest
    * @returns EditWorkspaceQueueResponse
@@ -3904,7 +3916,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the queues in a workspace.
+   * Queries the list of queues in a workspace.
+   * 
+   * @remarks
+   * Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
    * 
    * @param request - ListWorkspaceQueuesRequest
    * @param headers - map
@@ -3941,7 +3956,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the queues in a workspace.
+   * Queries the list of queues in a workspace.
+   * 
+   * @remarks
+   * Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
    * 
    * @param request - ListWorkspaceQueuesRequest
    * @returns ListWorkspaceQueuesResponse

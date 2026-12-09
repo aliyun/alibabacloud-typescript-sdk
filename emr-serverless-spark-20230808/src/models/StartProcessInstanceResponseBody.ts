@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartProcessInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The backend return code for the API request.
+   * The backend return code of the API request.
    * 
    * @example
    * 1400009
@@ -21,7 +21,7 @@ export class StartProcessInstanceResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * Specifies whether the manual workflow run failed.
+   * Indicates whether the workflow failed to run manually.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class StartProcessInstanceResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The detailed description corresponding to the return code.
+   * The detailed description corresponding to the request code.
    * 
    * @example
    * No permission for resource action

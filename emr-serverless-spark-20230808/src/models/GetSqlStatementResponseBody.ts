@@ -5,16 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class GetSqlStatementResponseBodyDataSqlOutputs extends $dara.Model {
   /**
    * @remarks
-   * The query data, formatted as a string serialized in JSON.
+   * The query data, formatted as a JSON-serialized string.
    * 
    * @example
    * [{\"values\":[\"test_db\",\"test_table\",false]}
    */
   rows?: string;
+  /**
+   * @remarks
+   * The full path of the file that contains the query result data. You can call the ListSqlStatementContents operation to read the query results from this file.
+   * 
+   * @example
+   * oss://oss-****.cn-hangzhou.oss-dls.aliyuncs.com/w-86a9a4da*****a1/spark/logs/jr-b737b****6164d/driver/st-afde7******bb3f
+   */
   rowsFilePath?: string;
   /**
    * @remarks
-   * The detailed schema information, formatted as a string serialized in JSON.
+   * The detailed schema information, formatted as a JSON-serialized string.
    * 
    * @example
    * {\"type\":\"struct\",\"fields\":[{\"name\":\"namespace\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"tableName\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"isTemporary\",\"type\":\"boolean\",\"nullable\":false,\"metadata\":{}}]}
@@ -48,12 +55,12 @@ export class GetSqlStatementResponseBodyDataSqlOutputs extends $dara.Model {
 export class GetSqlStatementResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of SQL query execution durations.
+   * The list of execution durations for the SQL query.
    */
   executionTime?: number[];
   /**
    * @remarks
-   * The SQL query error code.
+   * The error code of the SQL query.
    * 
    * @example
    * ERROR-102
@@ -61,7 +68,7 @@ export class GetSqlStatementResponseBodyData extends $dara.Model {
   sqlErrorCode?: string;
   /**
    * @remarks
-   * The SQL query error message.
+   * The error message of the SQL query.
    * 
    * @example
    * error message
@@ -74,7 +81,7 @@ export class GetSqlStatementResponseBodyData extends $dara.Model {
   sqlOutputs?: GetSqlStatementResponseBodyDataSqlOutputs[];
   /**
    * @remarks
-   * The query status.
+   * The query state.
    * 
    * @example
    * running
@@ -82,7 +89,7 @@ export class GetSqlStatementResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The query ID.
+   * The interactive query ID.
    * 
    * @example
    * st-1231311abadfaa
