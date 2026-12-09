@@ -6,7 +6,7 @@ import { EventInfo } from "./EventInfo";
 export class GetPodContextEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of context events retrieved in this query.
+   * The list of context events returned by this query.
    */
   events?: EventInfo[];
   /**

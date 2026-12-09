@@ -43,7 +43,7 @@ export class ListRLSamplesResponseBody extends $dara.Model {
   samples?: RLSample[];
   /**
    * @remarks
-   * The total number of trajectories within the window before pagination. If Truncated is set to true, this value represents a lower bound rather than the exact total count.
+   * The total number of trajectories within the query window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.
    * 
    * @example
    * 21596

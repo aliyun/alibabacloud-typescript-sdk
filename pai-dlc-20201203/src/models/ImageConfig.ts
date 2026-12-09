@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ImageConfig extends $dara.Model {
   /**
    * @remarks
-   * Image repository authentication information
+   * The image repository authentication information.
+   * 
+   * @example
+   * YWxpeXVuMUBhbGl5dW4uY29tOnBhJnNzOndvci5k==
    */
   auth?: string;
   /**
    * @remarks
-   * Image repository address
+   * The image repository address.
    * 
    * @example
    * docker****registry.com
@@ -18,7 +21,15 @@ export class ImageConfig extends $dara.Model {
   dockerRegistry?: string;
   /**
    * @remarks
-   * Image repository password
+   * The image pull policy for the main container. If not specified, the system default policy (usually Always) is used. Valid values: Always, Never, IfNotPresent.
+   * 
+   * @example
+   * Always
+   */
+  imagePullPolicy?: string;
+  /**
+   * @remarks
+   * The image repository password.
    * 
    * @example
    * password
@@ -26,7 +37,7 @@ export class ImageConfig extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * Image repository username
+   * The image repository username.
    * 
    * @example
    * username
@@ -36,6 +47,7 @@ export class ImageConfig extends $dara.Model {
     return {
       auth: 'Auth',
       dockerRegistry: 'DockerRegistry',
+      imagePullPolicy: 'ImagePullPolicy',
       password: 'Password',
       username: 'Username',
     };
@@ -45,6 +57,7 @@ export class ImageConfig extends $dara.Model {
     return {
       auth: 'string',
       dockerRegistry: 'string',
+      imagePullPolicy: 'string',
       password: 'string',
       username: 'string',
     };

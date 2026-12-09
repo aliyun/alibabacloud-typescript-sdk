@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRLTrajectoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query window in UTC RFC3339 format. Default value: now.
+   * The end time of the query window in UTC RFC 3339 format. Default value: now.
    * 
    * @example
    * 2026-08-07T00:00:00Z
@@ -33,7 +33,7 @@ export class GetRLTrajectoryRequest extends $dara.Model {
   sampleIndex?: string;
   /**
    * @remarks
-   * The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.
+   * The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
    * 
    * @example
    * 2026-08-04T00:00:00Z

@@ -6,12 +6,12 @@ import { JobItem } from "./JobItem";
 export class ListJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of jobs.
+   * The job list.
    */
   jobs?: JobItem[];
   /**
    * @remarks
-   * The request ID. Used for troubleshooting and technical support.
+   * The request ID, which is used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -19,7 +19,7 @@ export class ListJobsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of jobs that meet the filter conditions.
+   * The total number of jobs that meet the filtering conditions.
    * 
    * @example
    * 1

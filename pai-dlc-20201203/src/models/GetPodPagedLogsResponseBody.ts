@@ -15,7 +15,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   container?: string;
   /**
    * @remarks
-   * The information about containers that may be involved in the node.
+   * The information about the containers that may be associated with the node.
    */
   containerInfo?: ContainerInfo;
   /**
@@ -44,12 +44,12 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   latestLogOffset?: number;
   /**
    * @remarks
-   * The list of DLC job logs returned in this query.
+   * The list of DLC job logs returned in the current query.
    */
   logs?: LogInfo[];
   /**
    * @remarks
-   * The number of log lines returned in the current query.
+   * The number of log entries returned in the current query.
    * 
    * @example
    * 100
@@ -57,7 +57,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The ID of the task node to which the queried logs belong.
+   * The ID of the task node that contains the logs to query.
    * 
    * @example
    * dlcxxxxxx-master-0
@@ -65,12 +65,12 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   podId?: string;
   /**
    * @remarks
-   * The list of requested pod UIDs.
+   * The UIDs of the requested pods.
    */
   podUids?: string[];
   /**
    * @remarks
-   * The request ID, which is used for diagnostics and troubleshooting.
+   * The request ID used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -78,7 +78,8 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the logs are sorted in descending order. Valid values:
+   * Indicates whether the logs are sorted in descending order. Valid values:
+   * 
    * - **true**: The logs are sorted in descending order.
    * - **false**: The logs are sorted in ascending order.
    */
@@ -93,7 +94,7 @@ export class GetPodPagedLogsResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The total number of aggregated logs in the current query.
+   * The total number of aggregated log entries in the current query.
    * 
    * @example
    * 1000

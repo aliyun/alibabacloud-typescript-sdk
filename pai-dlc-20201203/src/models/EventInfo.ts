@@ -13,7 +13,7 @@ export class EventInfo extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The ID of the event, which is used to obtain the related context.
+   * The ID of the event, which is used to retrieve the related context.
    * 
    * @example
    * event-example-001

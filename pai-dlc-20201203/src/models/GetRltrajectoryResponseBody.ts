@@ -45,7 +45,7 @@ export class GetRLTrajectoryResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The raw rows of sgl-metric for each turn. The schema is dynamic and retains the Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.
+   * The raw sgl-metric rows for each turn. The schema is dynamic and retains Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.
    */
   turns?: { [key: string]: any }[];
   static names(): { [key: string]: string } {

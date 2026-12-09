@@ -52,6 +52,7 @@ export { FreeResourceClusterControlItem } from './FreeResourceClusterControlItem
 export { FreeResourceDetail } from './FreeResourceDetail';
 export { FreeResourceItem } from './FreeResourceItem';
 export { GPUDetail } from './Gpudetail';
+export { HotReplaceSpec } from './HotReplaceSpec';
 export { HyperNodeSchedulingConfig } from './HyperNodeSchedulingConfig';
 export { HyperNodeSpec } from './HyperNodeSpec';
 export { ImageConfig } from './ImageConfig';
@@ -149,6 +150,8 @@ export { Tensorboard } from './Tensorboard';
 export { TensorboardDataSourceSpec } from './TensorboardDataSourceSpec';
 export { TensorboardSpec } from './TensorboardSpec';
 export { TokenSettings } from './TokenSettings';
+export { UpdateJobContext } from './UpdateJobContext';
+export { UpdateJobField } from './UpdateJobField';
 export { UserVpc } from './UserVpc';
 export { Workspace } from './Workspace';
 export { CreateJobRequest } from './CreateJobRequest';

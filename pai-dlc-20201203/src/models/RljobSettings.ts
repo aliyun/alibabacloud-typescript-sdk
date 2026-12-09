@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLJobSettings extends $dara.Model {
   /**
    * @remarks
-   * 沿用 DLC 的高级设置键值约定；运行时值须为字符串且键不能为空，具体选项是否生效取决于运行环境支持。
+   * The key-value conventions for advanced settings inherited from DLC. Runtime values must be strings and keys cannot be empty. Whether specific options take effect depends on the support of the runtime environment.
    * 
    * @example
    * {"EnableDinD":"true"}
@@ -13,7 +13,7 @@ export class RLJobSettings extends $dara.Model {
   advancedSettings?: { [key: string]: any };
   /**
    * @remarks
-   * 作业关联用户 ID，沿用 DLC 的受信调用方规则。
+   * The ID of the user associated with the job, which follows the trusted caller rules of DLC.
    * 
    * @example
    * 166924
@@ -21,7 +21,7 @@ export class RLJobSettings extends $dara.Model {
   businessUserId?: string;
   /**
    * @remarks
-   * 调用方标识，与 DLC Settings.Caller 一致。
+   * The caller identifier, which is consistent with DLC Settings.Caller.
    * 
    * @example
    * pai-cli
@@ -29,7 +29,7 @@ export class RLJobSettings extends $dara.Model {
   caller?: string;
   /**
    * @remarks
-   * 沿用 DLC 的 RDMA 配置，是否生效取决于配额和运行环境。
+   * The RDMA configuration inherited from DLC, where its effectiveness depends on the quota and runtime environment.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class RLJobSettings extends $dara.Model {
   enableRDMA?: boolean;
   /**
    * @remarks
-   * 工作流 ID，与 DLC Settings.PipelineId 一致。
+   * The workflow ID, which is consistent with DLC Settings.PipelineId.
    * 
    * @example
    * pid-123456
@@ -45,7 +45,7 @@ export class RLJobSettings extends $dara.Model {
   pipelineId?: string;
   /**
    * @remarks
-   * DLC 作业标签，场景使用 rls.scene。
+   * The DLC job tags, where the scenario uses rls.scene.
    * 
    * @example
    * {"rls.scene":"code-rl"}

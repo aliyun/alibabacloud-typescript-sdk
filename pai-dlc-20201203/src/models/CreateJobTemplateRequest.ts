@@ -13,7 +13,7 @@ export class CreateJobTemplateRequest extends $dara.Model {
   constraints?: { [key: string]: any };
   /**
    * @remarks
-   * The configuration content of the task template, including job configuration parameters, passed as a JSON string.
+   * The configuration content of the task template, which includes job configuration parameters and is passed in JSON string format.
    * 
    * This parameter is required.
    * 

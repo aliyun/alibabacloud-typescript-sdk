@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDashboardRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the link is a shared link. If it is, the token parameter is also required.
+   * Specifies whether the link is shared. If true, the token parameter is currently required.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class GetDashboardRequest extends $dara.Model {
   isShared?: boolean;
   /**
    * @remarks
-   * The token obtained from the GetToken operation.
+   * The token obtained from GetToken.
    * 
    * @example
    * some_token_value

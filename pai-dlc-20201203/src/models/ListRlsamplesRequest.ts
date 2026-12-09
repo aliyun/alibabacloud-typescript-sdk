@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRLSamplesRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query window in UTC RFC 3339 format. Default value: now.
+   * The end time of the query window in UTC RFC 3339 format. Default value: the current time.
    * 
    * @example
    * 2026-08-07T00:00:00Z
@@ -29,7 +29,7 @@ export class ListRLSamplesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.
+   * The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.
    * 
    * @example
    * 2026-08-04T00:00:00Z

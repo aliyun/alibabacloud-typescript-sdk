@@ -6,6 +6,7 @@ import { JobReplicaStatus } from "./JobReplicaStatus";
 import { JobSpec } from "./JobSpec";
 import { JobSettings } from "./JobSettings";
 import { StatusTransitionItem } from "./StatusTransitionItem";
+import { UpdateJobContext } from "./UpdateJobContext";
 import { PodNetworkInterface } from "./PodNetworkInterface";
 
 
@@ -88,7 +89,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+   * The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.
    * 
    * @example
    * public
@@ -130,7 +131,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+   * The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
    * 
    * @example
    * /mnt/data/
@@ -138,7 +139,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The path of the data source.
+   * The URI of the data source.
    * 
    * @example
    * oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/
@@ -249,7 +250,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The pod status.
+   * The status of the pod.
    * 
    * @example
    * Failed
@@ -257,7 +258,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus of the pod, such as the preemption status. Valid values:
+   * The sub-status of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -267,7 +268,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The pod type.
+   * The type of the pod.
    * 
    * @example
    * Worker
@@ -387,7 +388,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+   * The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.
    * 
    * @example
    * Worker
@@ -416,7 +417,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The pod status. Valid values:
+   * The status of the pod. Valid values:
    * 
    * - Pending
    * - Running
@@ -430,7 +431,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus of the pod, such as the preemption status. Valid values:
+   * The sub-status of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -440,7 +441,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+   * The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
    * 
    * @example
    * Worker
@@ -626,7 +627,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   jobRestartCount?: number;
   /**
    * @remarks
-   * The phase in which the event occurred.
+   * The occurrence phase.
    * 
    * @example
    * Running
@@ -666,7 +667,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartFailReason?: string;
   /**
    * @remarks
-   * The restart level (Pod-level restart or job-level restart).
+   * The restart level, such as pod-level restart or job-level restart.
    * 
    * @example
    * JobLevel
@@ -734,9 +735,8 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
   /**
    * @remarks
    * The default route. This parameter is valid only for general compute resources. Valid values:
-   * 
-   * eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-   * eth1: uses the user elastic network interface (ENI) to access external networks through the private gateway.
+   * - eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+   * - eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.
    * 
    * @example
    * eth0
@@ -744,7 +744,7 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
   defaultRoute?: string;
   /**
    * @remarks
-   * The extended CIDR blocks. Example: 192.168.0.1/24.
+   * The extended CIDR block. Example: 192.168.0.1/24.
    */
   extendedCidrs?: string[];
   /**
@@ -808,7 +808,7 @@ export class GetJobResponseBody extends $dara.Model {
    * @remarks
    * The visibility of the job. Valid values:
    * - PUBLIC: Visible to all users in this workspace.
-   * - PRIVATE (default): Visible only to you and administrators in this workspace.
+   * - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
    * 
    * @example
    * PRIVATE
@@ -816,7 +816,7 @@ export class GetJobResponseBody extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * a*****
@@ -868,12 +868,12 @@ export class GetJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The elastic job parameters.
+   * The parameters for the elastic job.
    */
   elasticSpec?: JobElasticSpec;
   /**
    * @remarks
-   * Indicates whether the debugger task is enabled.
+   * Specifies whether the debugger task is enabled.
    * 
    * @example
    * false
@@ -889,7 +889,7 @@ export class GetJobResponseBody extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * The time when the job was created (UTC).
+   * The time when the job was created. The time is displayed in UTC.
    * 
    * @example
    * 2021-01-12T14:35:01Z
@@ -913,7 +913,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The time when the job started running (UTC).
+   * The time when the job started to run. The time is displayed in UTC.
    * 
    * @example
    * 2021-01-12T14:36:21Z
@@ -921,7 +921,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtRunningTime?: string;
   /**
    * @remarks
-   * The time when the job was stopped (UTC).
+   * The time when the job was stopped. The time is displayed in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -929,7 +929,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtStoppedTime?: string;
   /**
    * @remarks
-   * The time when the job was submitted to the cluster (UTC).
+   * The time when the job was submitted to the cluster. The time is displayed in UTC.
    * 
    * @example
    * 2021-01-12T14:36:01Z
@@ -937,7 +937,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The time when the job ended normally (UTC).
+   * The time when the job ended normally. The time is displayed in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -963,7 +963,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobSpecs?: JobSpec[];
   /**
    * @remarks
-   * The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+   * The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
    * 
    * @example
    * TFJob
@@ -971,7 +971,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * All pods that are running the job.
+   * All pods that run the job.
    */
   pods?: GetJobResponseBodyPods[];
   /**
@@ -1000,7 +1000,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The amount of CPU resources required by the job.
+   * The amount of CPU resources requested by the job.
    * 
    * @example
    * 10
@@ -1008,7 +1008,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestCPU?: number;
   /**
    * @remarks
-   * The amount of GPU resources required by the job.
+   * The amount of GPU resources requested by the job.
    * 
    * @example
    * 10
@@ -1016,7 +1016,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestGPU?: number;
   /**
    * @remarks
-   * The request ID, which is used for troubleshooting and diagnostics.
+   * The ID of the request, which is used for troubleshooting and support.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-xxxxxxxx
@@ -1024,7 +1024,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The amount of memory resources required by the job.
+   * The amount of memory resources requested by the job.
    * 
    * @example
    * 10
@@ -1093,7 +1093,7 @@ export class GetJobResponseBody extends $dara.Model {
    * The running status of the job. Valid values:
    * - Creating
    * - Queuing
-   * - Bidding (currently only for Lingjun spot jobs)
+   * - Bidding (currently applicable only to Lingjun spot jobs)
    * - EnvPreparing
    * - SanityChecking
    * - Running
@@ -1111,12 +1111,12 @@ export class GetJobResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The historical statuses.
+   * The historical statuses of the job.
    */
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The substatus of the job, such as the preemption retry status.
+   * The sub-status of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting
@@ -1124,7 +1124,7 @@ export class GetJobResponseBody extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The tenant ID.
+   * The ID of the tenant.
    * 
    * @example
    * GAR***W134
@@ -1132,7 +1132,7 @@ export class GetJobResponseBody extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The folder where the third-party library file (requirements.txt) is located.
+   * The directory where the requirements.txt file is located.
    * 
    * @example
    * /root/code/
@@ -1143,6 +1143,11 @@ export class GetJobResponseBody extends $dara.Model {
    * The list of third-party Python libraries to be installed.
    */
   thirdpartyLibs?: string[];
+  /**
+   * @remarks
+   * The UpdateJob asynchronous operation record.
+   */
+  updateJobContext?: UpdateJobContext;
   /**
    * @remarks
    * The startup command for each node.
@@ -1235,6 +1240,7 @@ export class GetJobResponseBody extends $dara.Model {
       tenantId: 'TenantId',
       thirdpartyLibDir: 'ThirdpartyLibDir',
       thirdpartyLibs: 'ThirdpartyLibs',
+      updateJobContext: 'UpdateJobContext',
       userCommand: 'UserCommand',
       userId: 'UserId',
       userVpc: 'UserVpc',
@@ -1291,6 +1297,7 @@ export class GetJobResponseBody extends $dara.Model {
       tenantId: 'string',
       thirdpartyLibDir: 'string',
       thirdpartyLibs: { 'type': 'array', 'itemType': 'string' },
+      updateJobContext: UpdateJobContext,
       userCommand: 'string',
       userId: 'string',
       userVpc: GetJobResponseBodyUserVpc,
@@ -1342,6 +1349,9 @@ export class GetJobResponseBody extends $dara.Model {
     }
     if(Array.isArray(this.thirdpartyLibs)) {
       $dara.Model.validateArray(this.thirdpartyLibs);
+    }
+    if(this.updateJobContext && typeof (this.updateJobContext as any).validate === 'function') {
+      (this.updateJobContext as any).validate();
     }
     if(this.userVpc && typeof (this.userVpc as any).validate === 'function') {
       (this.userVpc as any).validate();

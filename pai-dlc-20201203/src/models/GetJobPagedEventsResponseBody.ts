@@ -6,7 +6,7 @@ import { EventInfo } from "./EventInfo";
 export class GetJobPagedEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The end time of the current event query. The time is in UTC.
+   * The end time of the event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T18:00:00Z
@@ -14,7 +14,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The task events returned in the current query.
+   * The list of job events returned in this query.
    */
   events?: EventInfo[];
   /**
@@ -27,7 +27,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The offset of the last event in the current query.
+   * The offset of the last event in this query.
    * 
    * @example
    * 109
@@ -35,7 +35,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   latestEventOffest?: number;
   /**
    * @remarks
-   * The number of events returned in the current query.
+   * The number of events returned in this query.
    * 
    * @example
    * 100
@@ -43,12 +43,12 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The IDs of the requested pods.
+   * The list of requested pod IDs.
    */
   pods?: string[];
   /**
    * @remarks
-   * The ID of the request. You can use the ID for troubleshooting and diagnostics.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -56,15 +56,15 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the events are sorted in descending order. Valid values:
+   * Specifies whether to sort events in descending order. Valid values:
    * 
-   * - **true**: The events are sorted in descending order.
-   * - **false**: The events are sorted in ascending order.
+   *   - **true**: Sorts events in descending order.
+   *   - **false**: Sorts events in ascending order.
    */
   reverse?: boolean;
   /**
    * @remarks
-   * The start time of the current event query. The time is in UTC.
+   * The start time of the event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T16:00:00Z
@@ -72,7 +72,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The total number of events that match the current query.
+   * The total number of events that match the query.
    * 
    * @example
    * 1000

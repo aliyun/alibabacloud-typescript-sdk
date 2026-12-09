@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLJobDatasetConfig extends $dara.Model {
   /**
    * @remarks
-   * 数据集名称，在 Datasets 列表内唯一
+   * The name of the dataset, which must be unique within the Datasets list.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RLJobDatasetConfig extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * 工作容器内的数据集绝对路径；可指向目录或文件，可位于 DataSources 挂载目录内，也可由镜像预置
+   * The absolute path of the dataset in the worker container. The path can point to a directory or a file, and can be located in a DataSources mount directory or preset in the image.
    * 
    * This parameter is required.
    * 

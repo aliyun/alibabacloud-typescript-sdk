@@ -79,11 +79,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+   * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
    * 
    * @remarks
    * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
    * 
    * @param request - CreateJobRequest
    * @param headers - map
@@ -220,11 +220,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+   * Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
    * 
    * @remarks
    * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
    * 
    * @param request - CreateJobRequest
    * @returns CreateJobResponse
@@ -304,7 +304,7 @@ export default class Client extends OpenApi {
    * Creates a Ray History Server.
    * 
    * @remarks
-   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation. >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - CreateRayHistoryServerRequest
    * @param headers - map
@@ -364,7 +364,7 @@ export default class Client extends OpenApi {
    * Creates a Ray History Server.
    * 
    * @remarks
-   * Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation. >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
    * 
    * @param request - CreateRayHistoryServerRequest
    * @returns CreateRayHistoryServerResponse
@@ -727,7 +727,7 @@ export default class Client extends OpenApi {
    * Retrieves the dashboard URL of a DLC job if it exists.
    * 
    * @remarks
-   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
    * 
    * @param request - GetDashboardRequest
    * @param headers - map
@@ -767,7 +767,7 @@ export default class Client extends OpenApi {
    * Retrieves the dashboard URL of a DLC job if it exists.
    * 
    * @remarks
-   * Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+   * Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
    * 
    * @param request - GetDashboardRequest
    * @returns GetDashboardResponse
@@ -940,7 +940,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the paginated system events of a task.
+   * Queries the system events of a job by page.
    * 
    * @param request - GetJobPagedEventsRequest
    * @param headers - map
@@ -1001,7 +1001,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the paginated system events of a task.
+   * Queries the system events of a job by page.
    * 
    * @param request - GetJobPagedEventsRequest
    * @returns GetJobPagedEventsResponse
@@ -1013,11 +1013,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves paginated task-level aggregated logs.
+   * Retrieves a paginated list of task-level aggregated logs.
    * 
    * @remarks
    * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
    * 
    * @param request - GetJobPagedLogsRequest
    * @param headers - map
@@ -1090,11 +1090,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves paginated task-level aggregated logs.
+   * Retrieves a paginated list of task-level aggregated logs.
    * 
    * @remarks
    * Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-   * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+   * >Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
    * 
    * @param request - GetJobPagedLogsRequest
    * @returns GetJobPagedLogsResponse
@@ -1543,7 +1543,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the paginated system events for a node in a job.
+   * Retrieves the system events of a specific node in a job by page.
    * 
    * @param request - GetPodPagedEventsRequest
    * @param headers - map
@@ -1604,7 +1604,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the paginated system events for a node in a job.
+   * Retrieves the system events of a specific node in a job by page.
    * 
    * @param request - GetPodPagedEventsRequest
    * @returns GetPodPagedEventsResponse
@@ -1616,7 +1616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a specific segment of logs for a specified pod in a paginated manner.
+   * Retrieves a paginated segment of logs for a specified pod.
    * 
    * @param request - GetPodPagedLogsRequest
    * @param headers - map
@@ -1689,7 +1689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a specific segment of logs for a specified pod in a paginated manner.
+   * Retrieves a paginated segment of logs for a specified pod.
    * 
    * @param request - GetPodPagedLogsRequest
    * @returns GetPodPagedLogsResponse
@@ -1815,10 +1815,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
    * 
    * @remarks
-   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
    * 
    * @param request - GetRLSampleRequest
    * @param headers - map
@@ -1863,10 +1863,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
    * 
    * @remarks
-   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.
+   * Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
    * 
    * @param request - GetRLSampleRequest
    * @returns GetRLSampleResponse
@@ -2548,7 +2548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Queries a list of jobs with pagination, sorting, and conditional filtering.
    * 
    * @param tmpReq - ListJobsRequest
    * @param headers - map
@@ -2731,7 +2731,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Queries a list of jobs with pagination, sorting, and conditional filtering.
    * 
    * @param request - ListJobsRequest
    * @returns ListJobsResponse
@@ -3592,6 +3592,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.description)) {
       body["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.hotReplaceSpec)) {
+      body["HotReplaceSpec"] = request.hotReplaceSpec;
     }
 
     if (!$dara.isNull(request.jobSpecs)) {

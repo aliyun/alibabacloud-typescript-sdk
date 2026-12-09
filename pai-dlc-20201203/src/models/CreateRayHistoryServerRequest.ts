@@ -25,7 +25,7 @@ export class CreateRayHistoryServerRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The hardware specifications of the public resource group. For a detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html). >Notice: Prices vary based on specifications.
+   * The hardware specifications of the public resource group. For a detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).>Notice: Prices vary by specification.
    * 
    * @example
    * ecs.c6.large
@@ -43,7 +43,7 @@ export class CreateRayHistoryServerRequest extends $dara.Model {
    * @remarks
    * The resource group ID. This parameter is optional.
    * - If this parameter is left empty, the job is submitted to the public resource group.
-   * - If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+   * - If a resource quota is attached to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
    * 
    * @example
    * quotaxxx

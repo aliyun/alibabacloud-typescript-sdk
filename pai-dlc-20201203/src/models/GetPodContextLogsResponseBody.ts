@@ -14,12 +14,12 @@ export class GetPodContextLogsResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The list of DLC job logs returned by the query.
+   * The list of DLC job logs returned in this query.
    */
   logs?: LogInfo[];
   /**
    * @remarks
-   * The ID of the task node to which the log entry belongs.
+   * The ID of the task node to which the log to be queried belongs.
    * 
    * @example
    * dlcxxxxxx-master-0

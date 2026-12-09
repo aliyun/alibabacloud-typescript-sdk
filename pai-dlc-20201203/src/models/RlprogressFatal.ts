@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLProgressFatal extends $dara.Model {
   /**
    * @remarks
-   * Raw log collection time in the form of a nanosecond timestamp string, used to help locate raw log context. Pass this value as is when calling raw log context API to avoid precision loss caused by numeric conversion. This value does not guarantee an exact match with the original log.
+   * The agent_collect_time of the anchor line, which is a nanosecond string exceeding the JavaScript safe integer limit.
    * 
    * @example
    * 1787474487713456789

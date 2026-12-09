@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRLTrajectoriesRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query window in UTC RFC3339 format. Default value: now.
+   * The end time of the query window in UTC RFC3339 format. Default value: the current time.
    * 
    * @example
    * 2026-08-07T00:00:00Z
@@ -13,7 +13,7 @@ export class ListRLTrajectoriesRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The page number, starting from 1. This parameter must be provided together with PageSize. If neither is provided, the default values PageNumber=1 and PageSize=10 are used.
+   * The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListRLTrajectoriesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value 10 is used.
+   * The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.
    * 
    * @example
    * 10
@@ -39,7 +39,7 @@ export class ListRLTrajectoriesRequest extends $dara.Model {
   promptUid?: string;
   /**
    * @remarks
-   * The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.
+   * The start time of the query window in UTC RFC3339 format. Default value: EndTime minus 7 days.
    * 
    * @example
    * 2026-08-04T00:00:00Z

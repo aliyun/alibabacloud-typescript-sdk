@@ -21,7 +21,7 @@ export class GetPodContextLogsRequest extends $dara.Model {
   forwardLines?: number;
   /**
    * @remarks
-   * The ID of the log entry.
+   * The ID of the log.
    * 
    * @example
    * 4|xxxxxx|x|x%xxxxxx-x
@@ -29,7 +29,7 @@ export class GetPodContextLogsRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.
+   * Specifies whether to truncate logs. If IgnoreTruncate is set to false, a single log entry that exceeds a specific threshold is truncated in the response. If IgnoreTruncate is set to true, no log entries are truncated, but the logs may be returned early.
    */
   ignoreTruncate?: boolean;
   /**

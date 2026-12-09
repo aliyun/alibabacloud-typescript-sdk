@@ -6,7 +6,7 @@ import { EventInfo } from "./EventInfo";
 export class GetPodPagedEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The end time of the event query. The time is in UTC.
+   * The end time of this event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T18:00:00Z
@@ -14,7 +14,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The list of job events returned in this query.
+   * The job events returned in this query.
    */
   events?: EventInfo[];
   /**
@@ -51,7 +51,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   podId?: string;
   /**
    * @remarks
-   * The list of pod UIDs in the request.
+   * The UIDs of the requested pods.
    */
   podUids?: string[];
   /**
@@ -72,7 +72,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   reverse?: boolean;
   /**
    * @remarks
-   * The start time of the event query. The time is in UTC.
+   * The start time of this event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T16:00:00Z

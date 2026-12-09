@@ -6,7 +6,7 @@ import { RLLogContextLine } from "./RllogContextLine";
 export class GetRLLogContextResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor. In this case, Lines contains all lines in the window.
+   * The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.
    * 
    * @example
    * 100
@@ -27,7 +27,7 @@ export class GetRLLogContextResponseBody extends $dara.Model {
   lines?: RLLogContextLine[];
   /**
    * @remarks
-   * The log locating mode. Valid values: agent_collect_time for the exact path, and raw_time_cluster for the fallback path.
+   * The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.
    * 
    * @example
    * agent_collect_time

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLJobCheckpointConfig extends $dara.Model {
   /**
    * @remarks
-   * 工作容器内的绝对路径，必须位于可读写的数据源挂载目录内。
+   * The absolute path in the working container, which must be located in a read/write data source mount directory.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RLJobCheckpointConfig extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Checkpoint 保存间隔。-1 表示关闭，正整数表示每 N 个训练步保存
+   * The checkpoint save interval. A value of -1 disables this feature, and a positive integer specifies that a checkpoint is saved every N training steps.
    * 
    * @example
    * 10

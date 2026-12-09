@@ -41,7 +41,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   eval?: RLProgressEval;
   /**
    * @remarks
-   * The fatal errors. A maximum of 5 errors are included, and sandbox business noise is excluded.
+   * The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.
    */
   fatal?: RLProgressFatal[];
   /**
@@ -54,7 +54,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   found?: boolean;
   /**
    * @remarks
-   * Indicates whether no fatal errors are found. The value is true if Fatal is empty.
+   * Indicates whether no fatal errors are found. If Fatal is empty, the value is true.
    * 
    * @example
    * true
@@ -118,7 +118,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   serverNow?: number;
   /**
    * @remarks
-   * The soft alerts for slow inference. A maximum of 20 details are included.
+   * The soft alerts for slow inference. Up to 20 details are included.
    * 
    * **if can be null:**
    * true
@@ -137,7 +137,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   stages?: RLProgressStages;
   /**
    * @remarks
-   * The step progress. Pace is calculated based on the difference between two adjacent Step markers. ETA = (Total - Current) × Pace.
+   * The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
    * 
    * @example
    * 1
@@ -156,7 +156,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   throughput?: number;
   /**
    * @remarks
-   * The training mode. Valid values: disagg (decoupled training and inference), colocate (integrated training and inference), or an empty string (unrecognized).
+   * The training mode. Valid values: disagg (decoupled training and inference), colocate (co-located training and inference), or an empty string (unrecognized).
    * 
    * @example
    * disagg

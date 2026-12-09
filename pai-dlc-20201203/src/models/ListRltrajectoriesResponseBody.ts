@@ -14,7 +14,7 @@ export class ListRLTrajectoriesResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The effective page number. If pagination parameters are not provided, the default value 1 is used.
+   * The effective page number. If pagination parameters are not specified, the default value 1 is used.
    * 
    * @example
    * 1
@@ -22,7 +22,7 @@ export class ListRLTrajectoriesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.
+   * The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.
    * 
    * @example
    * 10
@@ -46,7 +46,7 @@ export class ListRLTrajectoriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of trajectories under this UID before pagination. This is an exact value, and represents a lower bound only when Truncated is true.
+   * The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.
    * 
    * @example
    * 16

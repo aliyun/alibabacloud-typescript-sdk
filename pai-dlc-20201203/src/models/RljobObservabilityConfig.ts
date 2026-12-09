@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLJobObservabilityConfig extends $dara.Model {
   /**
    * @remarks
-   * 是否开启 Ray Dashboard 入口。Ray 后端缺省 true，Monarch 后端缺省 false；Monarch 不接受 true
+   * Specifies whether to enable the Ray Dashboard entry point. The default value is true for the Ray backend and false for the Monarch backend. Monarch does not accept true.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class RLJobObservabilityConfig extends $dara.Model {
   rayDashboardEnabled?: boolean;
   /**
    * @remarks
-   * 是否启用训练观测数据采集，默认 true。
+   * Specifies whether training observability data collection is enabled. Default value: true.
    * 
    * @example
    * true
