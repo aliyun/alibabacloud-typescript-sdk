@@ -57,7 +57,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -65,7 +65,7 @@ export class DescribeRegionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. "successful" is returned for a successful request. An error message is returned for a failed request.
+   * The return message. The value successful is returned for successful requests, and specific error messages are returned for failed requests.
    * 
    * @example
    * successful
@@ -82,10 +82,9 @@ export class DescribeRegionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: The request was successful.
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

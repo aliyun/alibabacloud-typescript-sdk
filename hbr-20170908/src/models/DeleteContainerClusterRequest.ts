@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteContainerClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteContainerClusterRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to forcibly delete active container backup clients.
+   * Specifies whether active container backup clients are forcibly deleted.
    * 
    * @example
    * false

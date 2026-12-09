@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddContainerClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * cc-00049slr9iuvvv6pp134
@@ -13,7 +13,7 @@ export class AddContainerClusterResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the request is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class AddContainerClusterResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+   * The returned message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -29,7 +29,7 @@ export class AddContainerClusterResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1FCBC078-FFCB-542A-8555-566477679720
@@ -37,10 +37,9 @@ export class AddContainerClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
-   * 
-   * *   true: The request is successful.
-   * *   false: The request fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true
@@ -48,7 +47,7 @@ export class AddContainerClusterResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+   * The cluster token, which is used to register the HBR client in the cluster.
    * 
    * @example
    * eyJhY2NvdW*****VnZpgXQC5A==

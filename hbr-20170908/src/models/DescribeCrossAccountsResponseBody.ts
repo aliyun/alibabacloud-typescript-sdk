@@ -88,7 +88,7 @@ export class DescribeCrossAccountsResponseBody extends $dara.Model {
   crossAccounts?: DescribeCrossAccountsResponseBodyCrossAccounts;
   /**
    * @remarks
-   * A description of the response. Successful requests return "successful". Failed requests return an error message.
+   * The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -96,7 +96,7 @@ export class DescribeCrossAccountsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number for paging. Pages start from 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -104,7 +104,7 @@ export class DescribeCrossAccountsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -120,11 +120,9 @@ export class DescribeCrossAccountsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
-   * 
-   * - true: succeeded
-   * 
-   * - false: failed
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true

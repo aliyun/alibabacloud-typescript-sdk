@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeletePolicyV2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeletePolicyV2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, \\`successful\\` is returned. If the request failed, an error message is returned.
+   * The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -29,11 +29,10 @@ export class DeletePolicyV2ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

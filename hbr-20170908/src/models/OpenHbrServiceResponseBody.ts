@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OpenHbrServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 215463686160696
@@ -13,7 +13,7 @@ export class OpenHbrServiceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F4A1D5F4-5055-549A-8B25-6DD23311E299

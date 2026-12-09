@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   /**
    * @remarks
-   * The client group ID used to access the data source.
+   * The ID of the client group used to access the data source.
    * 
    * @example
    * cl-0003jyv******fsku5m
@@ -31,7 +31,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   connectionInfo?: string;
   /**
    * @remarks
-   * The time when the data source was created. UNIX timestamp in seconds.
+   * The creation time.
    * 
    * @example
    * 1770257653
@@ -39,7 +39,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * ds-000******2nqeo
@@ -47,7 +47,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * COMMON_NAS
@@ -55,7 +55,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   dataSourceName?: string;
   /**
    * @remarks
-   * The data source type.
+   * The type of the data source.
    * 
    * @example
    * COMMON_NAS
@@ -63,7 +63,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   dataSourceType?: string;
   /**
    * @remarks
-   * The paths excluded from analysis. Archiving feature only.
+   * The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * [
@@ -73,7 +73,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   exclude?: string;
   /**
    * @remarks
-   * The paths included in the analysis. Archiving feature only.
+   * The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * [
@@ -84,7 +84,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   include?: string;
   /**
    * @remarks
-   * Whether the index is available. Archiving feature only.
+   * Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * true
@@ -95,10 +95,8 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
    * The index level. Valid values:
    * 
    * - OFF: No index is created.
-   * 
-   * - META: A metadata index is created.
-   * 
-   * - ALL: A full-text index is created. This value is deprecated.
+   * - META: Metadata index.
+   * - ALL: Full-text index. **[Deprecated]**
    * 
    * @example
    * META
@@ -106,7 +104,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   indexLevel?: string;
   /**
    * @remarks
-   * The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.
+   * The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * 1745454604
@@ -114,7 +112,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   indexUpdateTime?: boolean;
   /**
    * @remarks
-   * Whether an index is being built. Archiving feature only.
+   * Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * false
@@ -122,7 +120,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   indexing?: boolean;
   /**
    * @remarks
-   * The analysis options. Archiving feature only.
+   * The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * {}
@@ -130,12 +128,12 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The analysis paths. Archiving feature only.
+   * The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    */
   paths?: string[];
   /**
    * @remarks
-   * The analysis plan ID. Archiving feature only.
+   * The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * plan-123***7890
@@ -143,7 +141,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The analysis schedule. Archiving feature only. Format: `I|{startTime}|{interval}`. `{startTime}` is the start time as a UNIX timestamp in seconds. `{interval}` is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.
+   * The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
    * 
    * @example
    * I|1729493847|P1D
@@ -151,7 +149,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   schedule?: string;
   /**
    * @remarks
-   * The rate limit configuration. Archiving feature only.
+   * The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
    * 
    * @example
    * 6:21:10240
@@ -159,7 +157,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
   speedLimit?: string;
   /**
    * @remarks
-   * The time when the data source was last updated. UNIX timestamp in seconds.
+   * The update time.
    * 
    * @example
    * 1745454604
@@ -226,7 +224,7 @@ export class DescribeDataSourcesResponseBodyDataSources extends $dara.Model {
 export class DescribeDataSourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -234,12 +232,12 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data sources.
+   * The list of data sources.
    */
   dataSources?: DescribeDataSourcesResponseBodyDataSources[];
   /**
    * @remarks
-   * The response message. The value is "successful" if the request was successful, or an error message if the request failed.
+   * The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -247,7 +245,7 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -255,7 +253,7 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -263,7 +261,7 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 36A5CD24-****-****-****-5F30C3F1753F
@@ -271,11 +269,10 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -283,7 +280,7 @@ export class DescribeDataSourcesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of returned data sources.
+   * The total number of data sources.
    * 
    * @example
    * 20

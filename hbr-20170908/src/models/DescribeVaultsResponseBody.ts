@@ -444,7 +444,7 @@ export class DescribeVaultsResponseBodyVaults extends $dara.Model {
 export class DescribeVaultsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -452,7 +452,7 @@ export class DescribeVaultsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. "successful" is returned for a successful request, and the corresponding error message is returned if an error occurs.
+   * The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
    * 
    * @example
    * successful
@@ -460,7 +460,7 @@ export class DescribeVaultsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -468,7 +468,7 @@ export class DescribeVaultsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 10
@@ -494,16 +494,12 @@ export class DescribeVaultsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of backup vaults returned.
+   * The total number of backup vaults.
    * 
    * @example
    * 8
    */
   totalCount?: number;
-  /**
-   * @example
-   * {\\"Vault\\": []}
-   */
   vaults?: DescribeVaultsResponseBodyVaults;
   static names(): { [key: string]: string } {
     return {

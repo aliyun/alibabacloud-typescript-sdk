@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupClientsRequestFilters extends $dara.Model {
   /**
    * @remarks
-   * The key of the query filter.
+   * The key in the query filter.
    * 
    * @example
    * InstanceId
@@ -45,7 +45,7 @@ export class DescribeBackupClientsRequestFilters extends $dara.Model {
 export class DescribeBackupClientsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the backup vault. Valid values of N: 1 to 20.
+   * The tag key of the vault. Valid values of N: 1 to 20.
    * 
    * - The tag key cannot start with `aliyun` or `acs:`. 
    * - The tag key cannot contain `http://` or `https://`.
@@ -57,7 +57,7 @@ export class DescribeBackupClientsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the backup vault. Valid values of N: 1 to 20.
+   * The tag value of the vault. Valid values of N: 1 to 20.
    * 
    * - The tag value cannot start with `aliyun` or `acs:`. 
    * - The tag value cannot contain `http://` or `https://`.
@@ -93,7 +93,7 @@ export class DescribeBackupClientsRequestTag extends $dara.Model {
 export class DescribeBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of backup client IDs.
+   * The IDs of the backup clients.
    * 
    * @example
    * ["c-*********************"]
@@ -102,9 +102,9 @@ export class DescribeBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the backup client. Valid values:
-   * - **ECS_CLIENT**: ECS File Backup client.
+   * - **ECS_CLIENT**: ECS file backup client.
    * - **CONTAINER_CLIENT**: container backup client.
-   * - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
+   * - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
    * 
    * This parameter is required.
    * 
@@ -130,8 +130,8 @@ export class DescribeBackupClientsRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * The type of cross-account backup. Valid values: 
-   * - SELF_ACCOUNT: backup within the current account. 
+   * The cross-account backup type. Valid values: 
+   * - SELF_ACCOUNT: same-account backup. 
    * - CROSS_ACCOUNT: cross-account backup.
    * 
    * @example
@@ -153,7 +153,7 @@ export class DescribeBackupClientsRequest extends $dara.Model {
   filters?: DescribeBackupClientsRequestFilters[];
   /**
    * @remarks
-   * The list of ECS instance IDs.
+   * The ECS instance IDs.
    * 
    * @example
    * ["i-*********************"]
@@ -169,7 +169,7 @@ export class DescribeBackupClientsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 10
@@ -177,7 +177,7 @@ export class DescribeBackupClientsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The tag information to return.
+   * The tag information.
    * 
    * @example
    * 33738719#

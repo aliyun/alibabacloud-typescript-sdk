@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUdmEcsInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteUdmEcsInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The response message. successful is returned if the request is successful, and an error message is returned if an error occurs.
    * 
    * @example
    * successful
@@ -29,10 +29,9 @@ export class DeleteUdmEcsInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true
-   * *   false
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

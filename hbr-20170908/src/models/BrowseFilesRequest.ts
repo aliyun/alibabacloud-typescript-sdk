@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BrowseFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The absolute path of the directory. Specify `/` to browse the root directory of the backup.
+   * The path of the directory. Use / to browse the root directory of the backup.
    * 
    * @example
    * /data/
@@ -13,7 +13,7 @@ export class BrowseFilesRequest extends $dara.Model {
   absolutePath?: string;
   /**
    * @remarks
-   * The backup client ID.
+   * The ID of the backup client.
    * 
    * @example
    * c-000***o48
@@ -21,11 +21,9 @@ export class BrowseFilesRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The Cloud Backup edition. Valid values:
-   * 
+   * The edition of Cloud Backup. Valid values:
    * - **STANDARD**: Standard Edition. This is the default value.
-   * 
-   * - **BASIC**: Basic Edition. Only ECS file backup is supported in Basic Edition.
+   * - **BASIC**: Essential Edition. Only ECS File Backup Essential Edition is supported.
    * 
    * @example
    * STANDARD
@@ -33,7 +31,7 @@ export class BrowseFilesRequest extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * The maximum number of results to return per request.
+   * The number of results returned per query.
    * 
    * Valid values: 10 to 100. Default value: 10.
    * 
@@ -43,7 +41,7 @@ export class BrowseFilesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is required to retrieve the next page of results. If this parameter is not specified, the first page of results is returned.
+   * The token used to retrieve the next page of results.
    * 
    * @example
    * eyJ***Q==
@@ -51,7 +49,7 @@ export class BrowseFilesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Deprecated. Use MaxResults and NextToken for pagination instead.
+   * **[Deprecated]** Use the MaxResults and NextToken parameters for pagination.
    * 
    * @example
    * 1
@@ -59,7 +57,7 @@ export class BrowseFilesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Deprecated. Use MaxResults and NextToken for pagination instead.
+   * **[Deprecated]** Use the MaxResults and NextToken parameters for pagination.
    * 
    * @example
    * 10
@@ -75,7 +73,7 @@ export class BrowseFilesRequest extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * r-000***oy9
@@ -84,7 +82,7 @@ export class BrowseFilesRequest extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * The hash value of the backup snapshot.
+   * The hash value of the backup point.
    * 
    * @example
    * 971***e9d
@@ -93,9 +91,7 @@ export class BrowseFilesRequest extends $dara.Model {
   /**
    * @remarks
    * The storage class of the backup data. Valid values:
-   * 
    * - **STANDARD**: Standard.
-   * 
    * - **ARCHIVE**: Archive.
    * 
    * @example
@@ -104,7 +100,7 @@ export class BrowseFilesRequest extends $dara.Model {
   storageClass?: string;
   /**
    * @remarks
-   * Deprecated. Do not use.
+   * **[Deprecated]** Do not specify this parameter.
    * 
    * @example
    * ***
@@ -112,7 +108,7 @@ export class BrowseFilesRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The backup vault ID.
+   * The ID of the backup vault.
    * 
    * @example
    * v-000***jtz

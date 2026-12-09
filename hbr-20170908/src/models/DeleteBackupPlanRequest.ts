@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The edition type. Valid values are BASIC and STANDARD. The default value is STANDARD.
+   * The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
    * 
    * @example
    * STANDARD
@@ -23,7 +23,7 @@ export class DeleteBackupPlanRequest extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * Specifies whether to prevent the deletion of the backup plan if backup jobs are running.
+   * Specifies whether to require that no jobs are running.
    * 
    * @example
    * false
@@ -31,17 +31,13 @@ export class DeleteBackupPlanRequest extends $dara.Model {
   requireNoRunningJobs?: boolean;
   /**
    * @remarks
-   * The type of the data source. Valid values:
+   * The data source type. Valid values:
    * 
-   * - **ECS_FILE**: Backs up Elastic Compute Service (ECS) files.
-   * 
-   * - **OSS**: Backs up Object Storage Service (OSS) buckets.
-   * 
-   * - **NAS**: Backs up Network Attached Storage (NAS) file systems.
-   * 
-   * - **UDM_ECS**: Backs up entire ECS instances.
-   * 
-   * - **OTS**: Backs up Tablestore instances.
+   * - **ECS_FILE**: ECS files.
+   * - **OSS**: Alibaba Cloud OSS.
+   * - **NAS**: Alibaba Cloud NAS.
+   * - **UDM_ECS**: ECS instances.
+   * - **OTS**: Alibaba Cloud Tablestore.
    * 
    * @example
    * ECS_FILE
@@ -49,7 +45,7 @@ export class DeleteBackupPlanRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The ID of the backup vault. This parameter is required if the SourceType parameter is not set to UDM_ECS.
+   * The ID of the backup vault. This parameter is required when SourceType is not set to UDM_ECS.
    * 
    * @example
    * v-*********************

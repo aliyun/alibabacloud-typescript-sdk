@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePolicyV2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class CreatePolicyV2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+   * The return message. Generally, "successful" is returned for a successful request, and an error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -37,10 +37,9 @@ export class CreatePolicyV2ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true
-   * - false
+   * Indicates whether the request is successful. Valid values:
+   * - true: successful.
+   * - false: failed.
    * 
    * @example
    * true

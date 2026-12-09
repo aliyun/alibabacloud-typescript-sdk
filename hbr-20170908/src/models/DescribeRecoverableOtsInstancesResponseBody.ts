@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecoverableOtsInstancesResponseBodyOtsInstances extends $dara.Model {
   /**
    * @remarks
-   * The name of the Tablestore instance that can be restored.
+   * The name of the recoverable Tablestore instance.
    * 
    * @example
    * instancename
@@ -13,7 +13,7 @@ export class DescribeRecoverableOtsInstancesResponseBodyOtsInstances extends $da
   instanceName?: string;
   /**
    * @remarks
-   * The names of the tables in the Tablestore instance.
+   * The list of recoverable Tablestore tables.
    */
   tableNames?: string[];
   static names(): { [key: string]: string } {
@@ -45,7 +45,7 @@ export class DescribeRecoverableOtsInstancesResponseBodyOtsInstances extends $da
 export class DescribeRecoverableOtsInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class DescribeRecoverableOtsInstancesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The return message. A value of successful indicates success, and an error message is returned when an error occurs.
    * 
    * @example
    * successful
@@ -61,7 +61,7 @@ export class DescribeRecoverableOtsInstancesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The list of Tablestore instances that can be restored and the tables in the instances.
+   * The list of recoverable Tablestore instances and tables.
    */
   otsInstances?: DescribeRecoverableOtsInstancesResponseBodyOtsInstances[];
   /**
@@ -74,10 +74,9 @@ export class DescribeRecoverableOtsInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true
-   * *   false
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

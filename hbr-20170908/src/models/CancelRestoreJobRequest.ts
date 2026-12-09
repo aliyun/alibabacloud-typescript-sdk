@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelRestoreJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+   * The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
    * 
    * @example
    * STANDARD
@@ -23,7 +23,7 @@ export class CancelRestoreJobRequest extends $dara.Model {
   restoreId?: string;
   /**
    * @remarks
-   * The ID of the backup repository.
+   * The ID of the backup vault.
    * 
    * @example
    * v-*********************

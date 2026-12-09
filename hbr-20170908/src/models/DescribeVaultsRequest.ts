@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVaultsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * key1
@@ -13,7 +13,7 @@ export class DescribeVaultsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * value1
@@ -45,7 +45,7 @@ export class DescribeVaultsRequestTag extends $dara.Model {
 export class DescribeVaultsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DescribeVaultsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 10
@@ -78,10 +78,10 @@ export class DescribeVaultsRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the backup vault. Valid values:
-   * - **UNKNOWN**: unknown
-   * - **INITIALIZING**: initializing
-   * - **CREATED**: created
-   * - **ERROR**: error
+   * - **UNKNOWN**: Unknown.
+   * - **INITIALIZING**: Initializing.
+   * - **CREATED**: Created.
+   * - **ERROR**: Error.
    * 
    * @example
    * CREATED
@@ -89,7 +89,7 @@ export class DescribeVaultsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tag information. A maximum of 20 tags are supported.
+   * The tags. You can specify up to 20 tags.
    * 
    * @example
    * 6a745bceffb042959b3b5206d6f12ad1
@@ -113,7 +113,7 @@ export class DescribeVaultsRequest extends $dara.Model {
   vaultName?: string;
   /**
    * @remarks
-   * The ID of the account to which the backup vault belongs.
+   * The ID of the Alibaba Cloud account to which the backup vault belongs.
    * 
    * @example
    * 144******732
@@ -121,7 +121,7 @@ export class DescribeVaultsRequest extends $dara.Model {
   vaultOwnerId?: number;
   /**
    * @remarks
-   * The ID of the region to which the backup vault belongs.
+   * The ID of the region where the backup vault resides.
    * 
    * @example
    * cn-shanghai
@@ -130,8 +130,8 @@ export class DescribeVaultsRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the backup vault. Valid values:
-   * - **STANDARD**: A standard vault. It can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.
-   * - **OTS_BACKUP**: A Tablestore vault. It can only be used for Tablestore backup. Tablestore requires this type of vault.
+   * - **STANDARD**: standard vault, which can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.
+   * - **OTS_BACKUP**: Tablestore vault, which can only be used for Tablestore backup. Tablestore requires this type of vault.
    * 
    * @example
    * STANDARD

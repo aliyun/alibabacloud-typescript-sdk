@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UninstallClientRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the HBR client.
+   * The ID of the backup client.
    * 
    * This parameter is required.
    * 

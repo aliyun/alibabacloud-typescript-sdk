@@ -24,7 +24,7 @@ export class ListProtectedResourcesResponseBodyProtectedResources extends $dara.
   /**
    * @remarks
    * The protected data volume, in bytes. This parameter is supported only for ECS File Backup Essential Edition.
-   * - **SourceType=ECS_FILE**: the storage capacity of the backed-up block storage.
+   * - **SourceType=ECS_FILE**: the backed-up block storage capacity.
    * 
    * @example
    * 107374182400
@@ -40,13 +40,14 @@ export class ListProtectedResourcesResponseBodyProtectedResources extends $dara.
   protectedResourceId?: string;
   /**
    * @remarks
-   * The resource ID. The meaning of this parameter varies based on the value of SourceType:
+   * The resource ID.
    * - **SourceType=ECS_FILE**: the ECS instance ID.
    * - **SourceType=COMMON_FILE_SYSTEM**: the CPFS data source ID.
    * - **SourceType=COMMON_NAS**: the on-premises NAS data source ID.
    * - **SourceType=File**: the on-premises server client ID.
    * - **SourceType=NAS**: the Alibaba Cloud NAS file system ID.
    * - **SourceType=OSS**: the OSS bucket.
+   * - **SourceType=CPFS**: the CPFS file system ID.
    * 
    * @example
    * i-wz95************7zrd
@@ -80,11 +81,12 @@ export class ListProtectedResourcesResponseBodyProtectedResources extends $dara.
    * @remarks
    * The type of backup feature. Valid values:
    * - **ECS_FILE**: ECS file backup.
-   * - **COMMON_FILE_SYSTEM**: CPFS backup.
+   * - **COMMON_FILE_SYSTEM**: CPFS backup with agent.
    * - **COMMON_NAS**: On-premises NAS backup.
    * - **File**: On-premises file backup.
    * - **NAS**: Alibaba Cloud NAS backup.
    * - **OSS**: OSS backup.
+   * - **CPFS**: CPFS agentless backup.
    * 
    * @example
    * ECS_FILE
@@ -148,7 +150,7 @@ export class ListProtectedResourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+   * The response message. successful is returned for a successful request. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -156,7 +158,7 @@ export class ListProtectedResourcesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination token for the next page. If NextToken is empty, no next page exists.
+   * The pagination token for the next page. If NextToken is empty, no more pages are available.
    * 
    * @example
    * eyJJ************MX0=

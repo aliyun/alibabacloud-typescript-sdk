@@ -13,7 +13,7 @@ export class CreatePolicyBindingsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. "successful" is returned on success. An error message is returned on failure.
+   * The return message. A value of successful is returned for a successful request, and an error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -29,10 +29,10 @@ export class CreatePolicyBindingsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

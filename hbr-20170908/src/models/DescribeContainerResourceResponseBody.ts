@@ -29,7 +29,7 @@ export class DescribeContainerResourceResponseBodyResources extends $dara.Model 
   resourceId?: string;
   /**
    * @remarks
-   * Resource details.
+   * The resource details.
    * 
    * @example
    * {"pv_name":"nas-a9ab843d-****-****-8e46-1d67a82128a7","pv_size":"1000Gi","storage_class":"opk8s-nas","pvc_name":"**-pvc","namespace":"default"}
@@ -83,7 +83,7 @@ export class DescribeContainerResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message. Returns "successful" on success or an error message on failure.
+   * The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -99,7 +99,7 @@ export class DescribeContainerResourceResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries per page in the paging Settings for a paged query.
    * 
    * @example
    * 10
@@ -120,11 +120,10 @@ export class DescribeContainerResourceResponseBody extends $dara.Model {
   resources?: DescribeContainerResourceResponseBodyResources[];
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: succeeded
-   * 
-   * - false: failed
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true
@@ -132,7 +131,7 @@ export class DescribeContainerResourceResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 8

@@ -8,7 +8,7 @@ export class UpdatePolicyV2ShrinkRequest extends $dara.Model {
    * The policy description.
    * 
    * @example
-   * Back up once every day at 10:00 AM, with cross-region backup to Shanghai.
+   * Perform a backup once every day at 10:00 AM, and configure a cross-region backup to Shanghai.
    */
   policyDescription?: string;
   /**
@@ -24,7 +24,7 @@ export class UpdatePolicyV2ShrinkRequest extends $dara.Model {
    * The policy name.
    * 
    * @example
-   * Daily backup + geo-redundancy
+   * Daily backup + cross-region backup
    */
   policyName?: string;
   /**

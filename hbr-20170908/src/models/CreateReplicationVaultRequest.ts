@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateReplicationVaultRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the backup vault. The description must be 0 to 255 characters in length.
+   * The description of the backup vault. The description can be 0 to 255 characters in length.
    * 
    * @example
    * description
@@ -13,9 +13,10 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The encryption type of the replication target vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup repository. Valid values:
-   * - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in secret key encryption method of the backup service is used.
-   * - **KMS**: uses a custom key from Alibaba Cloud Key Management Service (KMS) for encryption.
+   * The encryption type of the replication target backup vault. This parameter is valid only when VaultType is set to STANDARD. The encryption type must be the same as that of the source backup vault. Valid values:
+   * 
+   * - **HBR_PRIVATE**: fully managed by Cloud Backup. The built-in encryption method of Cloud Backup is used.
+   * - **KMS**: uses a custom key from Alibaba Cloud KMS for encryption.
    * 
    * @example
    * HBR_PRIVATE
@@ -23,7 +24,7 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   encryptType?: string;
   /**
    * @remarks
-   * The custom key or alias from Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
+   * The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
    * 
    * @example
    * alias/test
@@ -31,10 +32,10 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   kmsKeyId?: string;
   /**
    * @remarks
-   * The data redundancy storage method of the backup vault. Valid values:
+   * The data redundancy type of the backup vault. Valid values:
    * 
-   * - LRS: locally redundant storage (LRS). The data redundancy storage mechanism is used to store redundant copies of each object on multiple devices across multiple facilities within the same zone, ensuring data durability and availability in the event of hardware failure.
-   * - ZRS: zone-redundant storage (ZRS). The multi-zone mechanism is used to distribute user data across three zones in the same region. If one zone becomes unavailable, the data can still be accessed normally.
+   * - LRS: locally redundant storage. This mechanism stores multiple replicas of each object across multiple devices in multiple facilities within the same zone to ensure data durability and availability in case of hardware failures.
+   * - ZRS: zone-redundant storage. This mechanism distributes your data across three zones in the same region. If one zone becomes unavailable, your data remains accessible.
    * 
    * @example
    * LRS
@@ -42,7 +43,7 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   redundancyType?: string;
   /**
    * @remarks
-   * The region ID of the source vault.
+   * The ID of the region where the source vault resides.
    * 
    * This parameter is required.
    * 
@@ -72,7 +73,7 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   vaultName?: string;
   /**
    * @remarks
-   * The region ID of the backup vault.
+   * The ID of the region where the backup vault resides.
    * 
    * This parameter is required.
    * 
@@ -82,7 +83,7 @@ export class CreateReplicationVaultRequest extends $dara.Model {
   vaultRegionId?: string;
   /**
    * @remarks
-   * The storage class of the backup vault. The value can only be **STANDARD**, which indicates standard storage.
+   * The storage class of the backup vault. Valid value: **STANDARD**, which indicates standard storage.
    * 
    * @example
    * STANDARD

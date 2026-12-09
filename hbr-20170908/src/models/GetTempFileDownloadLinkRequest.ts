@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTempFileDownloadLinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The key that is used to download a file.
+   * The key of the file to download.
    * 
    * This parameter is required.
    * 

@@ -499,7 +499,7 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   backupPlans?: DescribeBackupPlansResponseBodyBackupPlans;
   /**
    * @remarks
-   * The return code. A value of 200 indicates success.
+   * The response code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -507,7 +507,7 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, the corresponding error message is returned.
+   * The response message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -515,7 +515,7 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The number of the page to return. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -523,7 +523,7 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -539,7 +539,10 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
+   * 
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true
@@ -547,7 +550,7 @@ export class DescribeBackupPlansResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of backup plans that meet the specified conditions.
+   * The total number of backup plans that meet the query conditions.
    * 
    * @example
    * 8

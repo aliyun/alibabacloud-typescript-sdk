@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUdmEcsInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The ECS instance ID.
    * 
    * This parameter is required.
    * 

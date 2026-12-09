@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   /**
    * @remarks
-   * The status of the client. Valid values:
-   * 
-   * - **MISS**: The client is disconnected.
-   * 
-   * - **UNKNOWN**: The client is in an unknown state.
-   * 
-   * - **READY**: The client is ready.
+   * The client status. Valid values:
+   * - **MISS**: Disconnected.
+   * - **UNKNOWN**: Unknown.
+   * - **READY**: Ready.
    * 
    * @example
    * READY
@@ -19,7 +16,7 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   agentStatus?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * cl-0006gwppd0jtttpmb0ri
@@ -27,7 +24,7 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The type of the cluster. Valid value: ACK, which indicates ACK clusters.
+   * The cluster type. Only ACK is supported, which indicates a container cluster in Container Service for Kubernetes.
    * 
    * @example
    * ACK
@@ -43,7 +40,7 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The identifier of the cluster.
+   * The cluster identifier.
    * 
    * @example
    * c5bbd0931a30947f4ab85efd19380a72d
@@ -59,11 +56,9 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network type of the cluster. Valid values:
-   * 
-   * - **CLASSIC**: the classic network
-   * 
-   * - **VPC**: virtual private cloud (VPC)
+   * The network type. Valid values:
+   * * **CLASSIC**: Classic network.
+   * * **VPC**: VPC.
    * 
    * @example
    * VPC
@@ -71,7 +66,7 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
   networkType?: string;
   /**
    * @remarks
-   * The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+   * The cluster token, which is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
    * 
    * @example
    * eyJhY2Nvd******A/VnZpgXQC5A==
@@ -115,12 +110,12 @@ export class DescribeContainerClusterResponseBodyClusters extends $dara.Model {
 export class DescribeContainerClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information of clusters.
+   * The list of clusters.
    */
   clusters?: DescribeContainerClusterResponseBodyClusters[];
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the call is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -128,7 +123,7 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+   * The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -136,7 +131,7 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number of the returned page. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -144,7 +139,7 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned on each page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 100
@@ -152,7 +147,7 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * CC94B755-C3C2-5B9D-BD77-E0FE819A4DB2
@@ -160,11 +155,9 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * 
-   * - true: The call is successful.
-   * 
-   * - false: The call fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -172,7 +165,7 @@ export class DescribeContainerClusterResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of entries.
    * 
    * @example
    * 8

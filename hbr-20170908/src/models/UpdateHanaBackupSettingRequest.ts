@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateHanaBackupSettingRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration file for catalog backup.
+   * The catalog backup configuration file.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -13,10 +13,10 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   catalogBackupParameterFile?: string;
   /**
    * @remarks
-   * Specifies whether to use Backint to back up catalogs. Valid values:
+   * Specifies whether to use Backint for catalog backup.
    * 
-   * *   true: Backint is used to back up catalogs.
-   * *   false: Backint is not used to back up catalogs.
+   * - true: uses Backint for catalog backup.
+   * - false: does not use Backint for catalog backup.
    * 
    * This parameter is required.
    * 
@@ -26,7 +26,7 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   catalogBackupUsingBackint?: boolean;
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The SAP HANA instance ID.
    * 
    * This parameter is required.
    * 
@@ -36,7 +36,7 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The configuration file for data backup.
+   * The data backup configuration file.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -54,10 +54,9 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic log backup. Valid values:
-   * 
-   * *   **true**: enables automatic log backup.
-   * *   **false**: disables automatic log backup.
+   * Specifies whether to enable automatic log backup.
+   * - **true**: enables automatic log backup.
+   * - **false**: disables automatic log backup.
    * 
    * This parameter is required.
    * 
@@ -67,7 +66,7 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   enableAutoLogBackup?: boolean;
   /**
    * @remarks
-   * The configuration file for log backup.
+   * The log backup configuration file.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -75,7 +74,7 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   logBackupParameterFile?: string;
   /**
    * @remarks
-   * The interval at which logs are backed up. Unit: seconds.
+   * The log backup interval, in seconds.
    * 
    * @example
    * 900
@@ -83,10 +82,10 @@ export class UpdateHanaBackupSettingRequest extends $dara.Model {
   logBackupTimeout?: number;
   /**
    * @remarks
-   * Specifies whether to use Backint to back up logs. Valid values:
+   * Specifies whether to back up logs to Backint.
    * 
-   * *   true: Backint is used to back up logs.
-   * *   false: Backint is not used to back up logs.
+   * - true: backs up logs to Backint.
+   * - false: does not back up logs to Backint.
    * 
    * This parameter is required.
    * 

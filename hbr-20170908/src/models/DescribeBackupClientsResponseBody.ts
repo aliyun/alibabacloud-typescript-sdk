@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.
+   * Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
    * 
    * @example
    * false
@@ -13,11 +13,11 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
   alertOnPartialComplete?: boolean;
   /**
    * @remarks
-   * The type of the data plane endpoint. Valid values:
+   * The type of the data plane access point. Valid values:
    * 
-   * - **PUBLIC**: public network.
-   * - **VPC**: VPC network.
-   * - **CLASSIC**: classic network.
+   * - **PUBLIC**: public network
+   * - **VPC**: VPC
+   * - **CLASSIC**: classic network
    * 
    * @example
    * VPC
@@ -25,11 +25,11 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
   dataNetworkType?: string;
   /**
    * @remarks
-   * The data plane proxy setting. Valid values:
+   * The data plane proxy settings. Valid values:
    * 
-   * - **DISABLE**: No proxy is used.
-   * - **USE_CONTROL_PROXY** (default): The same configuration as the control plane is used.
-   * - **CUSTOM**: A custom configuration is used (HTTP protocol).
+   * - **DISABLE**: no proxy
+   * - **USE_CONTROL_PROXY** (default): same as the control plane configuration
+   * - **CUSTOM**: custom configuration (HTTP protocol)
    * 
    * @example
    * USE_CONTROL_PROXY
@@ -45,7 +45,7 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
   maxCpuCore?: string;
   /**
    * @remarks
-   * The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.
+   * The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.
    * 
    * @example
    * 0
@@ -93,10 +93,9 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
   proxyUser?: string;
   /**
    * @remarks
-   * Indicates whether HTTPS is used to transmit data plane data.
-   * 
-   * - true: HTTPS is used for transmission.
-   * - false: HTTP is used for transmission.
+   * Indicates whether to use HTTPS to transmit data plane data. Valid values:
+   * - true: HTTPS is used.
+   * - false: HTTP is used.
    * 
    * @example
    * false
@@ -146,7 +145,7 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
 export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the backup vault. Valid values of N: 1 to 20.
+   * The tag key of the vault. Valid values of N: 1 to 20.
    * 
    * - The tag key cannot start with `aliyun` or `acs:`. 
    * - The tag key cannot contain `http://` or `https://`.
@@ -158,7 +157,7 @@ export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the backup vault. Valid values of N: 1 to 20.
+   * The tag value of the vault. Valid values of N: 1 to 20.
    * 
    * - The tag value cannot start with `aliyun` or `acs:`. 
    * - The tag value cannot contain `http://` or `https://`.
@@ -194,10 +193,9 @@ export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
 export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the client is a hardware monitoring appliance client.
-   * 
-   * - true: The client is a hardware monitoring appliance client.
-   * - false: The client is not a hardware monitoring appliance client.
+   * Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
+   * - true: The client is a hardware monitoring all-in-one client.
+   * - false: The client is not a hardware monitoring all-in-one client.
    * 
    * @example
    * false
@@ -205,7 +203,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   appliance?: boolean;
   /**
    * @remarks
-   * This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The system architecture of the backup client. Valid values:
+   * The system architecture of the backup client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
    * * **amd64**
    * * **386**
    * 
@@ -216,8 +214,8 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   /**
    * @remarks
    * The protection status of the backup client. Valid values:
-   * * **UNPROTECTED**: The server is not protected.
-   * * **PROTECTED**: The server is protected.
+   * * **UNPROTECTED**: unprotected
+   * * **PROTECTED**: protected
    * 
    * @example
    * PROTECTED
@@ -233,7 +231,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The type of the backup client. The value **ECS_CLIENT** indicates an ECS File Backup client.
+   * The type of the backup client. A value of **ECS_CLIENT** indicates an ECS file backup client.
    * 
    * @example
    * ECS_CLIENT
@@ -249,7 +247,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   clientVersion?: string;
   /**
    * @remarks
-   * The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.
+   * The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1554347313
@@ -257,7 +255,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The hostname of the backup client.
+   * The hostname of the host where the backup client resides.
    * 
    * @example
    * hostname
@@ -267,7 +265,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
    * @remarks
    * The instance ID.
    * 
-   * - If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.
+   * - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
    * - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
    * 
    * @example
@@ -276,7 +274,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The name of the ECS instance.
+   * The name of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
    * 
    * @example
    * instancename
@@ -284,7 +282,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.
+   * The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1554347313
@@ -300,7 +298,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   maxClientVersion?: string;
   /**
    * @remarks
-   * This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The operating system type of the client. Valid values:
+   * The operating system type of the client. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. Valid values:
    * * **windows**
    * * **linux**
    * 
@@ -310,7 +308,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The internal IP address of the ECS instance.
+   * The internal IP address of the ECS instance. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
    * 
    * @example
    * 192.168.1.1
@@ -324,18 +322,18 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   /**
    * @remarks
    * The status of the backup client. Valid values:
-   * * **REGISTERED**: The client is registered.
-   * * **ACTIVATED**: The client is activated.
-   * * **DEACTIVATED**: The client activation has expired.
-   * * **INSTALLING**: The client is being installed.
-   * * **INSTALL_FAILED**: The client installation failed.
-   * * **NOT_INSTALLED**: The client is not installed.
-   * * **UPGRADING**: The client is being upgraded.
-   * * **UPGRADE_FAILED**: The client upgrade failed.
-   * * **UNINSTALLING**: The client is being uninstalled.
-   * * **UNINSTALL_FAILED**: The client uninstallation failed.
-   * * **STOPPED**: The client service is stopped.
-   * * **UNKNOWN**: The client is disconnected.
+   * * **REGISTERED**: registered
+   * * **ACTIVATED**: activated
+   * * **DEACTIVATED**: deactivated
+   * * **INSTALLING**: installing
+   * * **INSTALL_FAILED**: installation failed
+   * * **NOT_INSTALLED**: not installed
+   * * **UPGRADING**: upgrading
+   * * **UPGRADE_FAILED**: upgrade failed
+   * * **UNINSTALLING**: uninstalling
+   * * **UNINSTALL_FAILED**: uninstallation failed
+   * * **STOPPED**: client service stopped
+   * * **UNKNOWN**: client disconnected
    * 
    * @example
    * ACTIVATED
@@ -348,7 +346,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   tags?: DescribeBackupClientsResponseBodyClientsTags[];
   /**
    * @remarks
-   * The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.
+   * The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1554347313
@@ -356,7 +354,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   updatedTime?: number;
   /**
    * @remarks
-   * This parameter is valid only when **ClientType** is set to **ECS_CLIENT**. The zone ID.
+   * The region. This parameter is valid only when **ClientType** is set to **ECS_CLIENT**.
    * 
    * @example
    * cn-hangzhou-f
@@ -428,15 +426,15 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
 export class DescribeBackupClientsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of backup clients.
+   * The backup clients.
    * 
    * @example
-   * {\\"Client\\": []}
+   * {\"Client\": []}
    */
   clients?: DescribeBackupClientsResponseBodyClients[];
   /**
    * @remarks
-   * The response code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -444,7 +442,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+   * The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -460,7 +458,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 10
@@ -476,10 +474,9 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
-   * 
-   * - true: The request was successful.
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -487,7 +484,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of backup clients that meet the specified conditions.
+   * The total number of backup clients that meet the query conditions.
    * 
    * @example
    * 8

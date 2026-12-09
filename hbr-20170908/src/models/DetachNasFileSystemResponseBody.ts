@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DetachNasFileSystemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the request is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DetachNasFileSystemResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+   * The returned message. successful indicates success. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -29,10 +29,8 @@ export class DetachNasFileSystemResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
-   * 
+   * Indicates whether the request is successful. Valid values:
    * - true: The request is successful.
-   * 
    * - false: The request fails.
    * 
    * @example
@@ -41,7 +39,7 @@ export class DetachNasFileSystemResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of the asynchronous job.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
    * 
    * @example
    * t-*********************

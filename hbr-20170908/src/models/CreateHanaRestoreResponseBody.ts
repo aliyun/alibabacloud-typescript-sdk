@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateHanaRestoreResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the call is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class CreateHanaRestoreResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+   * The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class CreateHanaRestoreResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * EEC65C22-2152-5E31-8AD6-D6CBF1BFF49F
@@ -37,10 +37,9 @@ export class CreateHanaRestoreResponseBody extends $dara.Model {
   restoreId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * 
-   * *   true: The call is successful.
-   * *   false: The call fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

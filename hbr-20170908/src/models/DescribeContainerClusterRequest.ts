@@ -13,7 +13,7 @@ export class DescribeContainerClusterRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The identifier of the container cluster. For a Container Service for Kubernetes (ACK) cluster, specify the cluster ID.
+   * The identity of the container cluster. For an Alibaba Cloud container service for Kubernetes cluster, this parameter specifies the ID of the Kubernetes cluster.
    * 
    * @example
    * cca***************************87a
@@ -21,7 +21,7 @@ export class DescribeContainerClusterRequest extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The number of the page to return. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeContainerClusterRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
    * 
    * @example
    * 10

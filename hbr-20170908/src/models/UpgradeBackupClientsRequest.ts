@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of Cloud Backup clients. The total number of Cloud Backup client IDs and ECS instance IDs cannot exceed 100.
+   * The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.
    * 
    * @example
    * ["i-0xi5wj******3j3bh2gj5"]
@@ -13,7 +13,7 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   clientIds?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The name of the role created in the RAM of the source account for cross-account backup.
    * 
    * @example
    * hbrcrossrole
@@ -21,10 +21,9 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
-   * 
-   * *   SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.
-   * *   CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.
+   * The cross-account backup type. Valid values: 
+   * - SELF_ACCOUNT: backup within the current account
+   * - CROSS_ACCOUNT: cross-account backup
    * 
    * @example
    * CROSS_ACCOUNT
@@ -32,7 +31,7 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The ID of the source account used for the cross-account backup feature.
    * 
    * @example
    * 1283948272xxxxx
@@ -40,7 +39,7 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   crossAccountUserId?: number;
   /**
    * @remarks
-   * The IDs of Elastic Compute Service (ECS) instances. The total number of ECS instance IDs and Cloud Backup client IDs cannot exceed 100.
+   * The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.
    * 
    * @example
    * ["c-*********************"]

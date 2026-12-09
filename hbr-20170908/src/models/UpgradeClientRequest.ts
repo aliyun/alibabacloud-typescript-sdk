@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeClientRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Cloud Backup client.
+   * The ID of the backup client.
    * 
    * @example
    * c-000boklw******63a9

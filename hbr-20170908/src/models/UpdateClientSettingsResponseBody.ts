@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateClientSettingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class UpdateClientSettingsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message. "successful" is returned for success. An error message is returned for failure.
+   * The return message. The value successful is returned for successful requests, and an error message is returned for failed requests.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class UpdateClientSettingsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -29,10 +29,9 @@ export class UpdateClientSettingsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
-   * 
-   * - true: The request was successful.
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

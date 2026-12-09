@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetBasicStatisticsResponseBodyGlobalStatistics extends $dara.Model {
   /**
    * @remarks
-   * The backed-up data size, in bytes.
-   * 
-   * - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+   * The size of backed-up data. Unit: bytes.
+   * - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
    * 
    * @example
    * 42949672960
@@ -15,9 +14,8 @@ export class GetBasicStatisticsResponseBodyGlobalStatistics extends $dara.Model 
   protectedDataSize?: number;
   /**
    * @remarks
-   * The number of backed-up resources.
-   * 
-   * - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+   * The backup resource count.
+   * - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
    * 
    * @example
    * 5
@@ -49,9 +47,8 @@ export class GetBasicStatisticsResponseBodyGlobalStatistics extends $dara.Model 
 export class GetBasicStatisticsResponseBodyRegionStatistics extends $dara.Model {
   /**
    * @remarks
-   * The backed-up data size, in bytes.
-   * 
-   * - When `SourceType` is set to `ECS_FILE`, this parameter represents the total capacity of backed-up Cloud Disks.
+   * The size of backed-up data. Unit: bytes.
+   * - If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.
    * 
    * @example
    * 42949672960
@@ -59,9 +56,8 @@ export class GetBasicStatisticsResponseBodyRegionStatistics extends $dara.Model 
   protectedDataSize?: number;
   /**
    * @remarks
-   * The number of backed-up resources.
-   * 
-   * - When `SourceType` is set to `ECS_FILE`, this parameter represents the number of backed-up ECS instances.
+   * The backup resource count.
+   * - If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.
    * 
    * @example
    * 5
@@ -69,7 +65,7 @@ export class GetBasicStatisticsResponseBodyRegionStatistics extends $dara.Model 
   protectedResourceCount?: number;
   /**
    * @remarks
-   * The Region ID.
+   * The region ID.
    * 
    * @example
    * cn-shenzhen
@@ -103,7 +99,7 @@ export class GetBasicStatisticsResponseBodyRegionStatistics extends $dara.Model 
 export class GetBasicStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -111,12 +107,12 @@ export class GetBasicStatisticsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The Backup statistics for all regions.
+   * The backup statistics across all regions.
    */
   globalStatistics?: GetBasicStatisticsResponseBodyGlobalStatistics;
   /**
    * @remarks
-   * The response message. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+   * The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -124,12 +120,12 @@ export class GetBasicStatisticsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The Backup statistics for each region.
+   * The backup statistics for each region.
    */
   regionStatistics?: GetBasicStatisticsResponseBodyRegionStatistics[];
   /**
    * @remarks
-   * The Request ID.
+   * The request ID.
    * 
    * @example
    * EB526A5D-1FE2-51C1-B790-1732C1DBA969
@@ -137,9 +133,8 @@ export class GetBasicStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The data source type. The valid value is:
-   * 
-   * - **ECS_FILE**: ECS File Backup.
+   * The backup type. Valid values:
+   * * **ECS_FILE**: ECS file backup.
    * 
    * @example
    * ECS_FILE
@@ -147,10 +142,9 @@ export class GetBasicStatisticsResponseBody extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
-   * - true: The request was successful.
-   * 
+   * - true: The request is successful.
    * - false: The request failed.
    * 
    * @example

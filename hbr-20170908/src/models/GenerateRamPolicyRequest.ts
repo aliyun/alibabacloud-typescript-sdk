@@ -5,23 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateRamPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of policy that you want to generate. Valid values:
+   * The type of access policy Settings. Valid values:
    * 
-   * *   BACKUP: the permission to back up data to a backup vault
-   * *   RESTORE: the permission to restore data from a backup vault
+   * - BACKUP: The permissions to back up data to a backup vault.
+   * - RESTORE: The permissions to recover data from a backup vault.
    * 
    * This parameter is required.
    * 
    * @example
-   * system
+   * BACKUP
    */
   actionType?: string;
   /**
    * @remarks
-   * Specifies whether to generate the policy based on an existing instance-specific rule. Valid values:
+   * Specifies whether the policy is based on existing instance rules. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: Yes.
+   * - false: No.
    * 
    * @example
    * true

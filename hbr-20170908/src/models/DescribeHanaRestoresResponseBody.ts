@@ -138,7 +138,7 @@ export class DescribeHanaRestoresResponseBodyHanaRestore extends $dara.Model {
 export class DescribeHanaRestoresResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -147,7 +147,7 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   hanaRestore?: DescribeHanaRestoresResponseBodyHanaRestore;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -155,7 +155,7 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -163,7 +163,7 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -171,7 +171,7 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7DEFC897-8F05-5C05-912C-C9A9510FBFF1
@@ -179,10 +179,9 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true
-   * *   false
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true
@@ -190,7 +189,7 @@ export class DescribeHanaRestoresResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 19

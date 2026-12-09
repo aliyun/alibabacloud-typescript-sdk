@@ -21,7 +21,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   actualItems?: number;
   /**
    * @remarks
-   * The archive time.
+   * The time when the data is archived.
    * 
    * @example
    * 1640334062
@@ -37,7 +37,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   backupType?: string;
   /**
    * @remarks
-   * The amount of backed up data, in bytes.
+   * The amount of data backed up, in bytes.
    * 
    * @example
    * 800
@@ -69,7 +69,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   completeTime?: number;
   /**
    * @remarks
-   * The creation time of the backup point, in seconds.
+   * The time when the backup point was created, in seconds.
    * 
    * @example
    * 1607436917
@@ -77,7 +77,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The backup creation time.
+   * The time when the backup was created.
    * 
    * @example
    * 1642496679
@@ -96,7 +96,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
    * The source paths excluded from the backup job.
    * 
    * @example
-   * [\\"/test/example_cn-hangzhou_7.txt\\", \\"/test/example_cn-hangzhou_1.txt\\", \\"/test/example_cn-hangzhou_3.txt\\", \\"/test/example_cn-hangzhou_9.txt\\", \\"/test/example_cn-hangzhou_6.txt\\"]
+   * [\"/test/example_cn-hangzhou_7.txt\", \"/test/example_cn-hangzhou_1.txt\", \"/test/example_cn-hangzhou_3.txt\", \"/test/example_cn-hangzhou_9.txt\", \"/test/example_cn-hangzhou_6.txt\"]
    */
   exclude?: string;
   /**
@@ -112,7 +112,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
    * The source paths included in the backup job.
    * 
    * @example
-   * [\\"/test/example_cn-huhehaote_3.txt\\", \\"/test/example_cn-huhehaote_9.txt\\", \\"/test/example_cn-huhehaote_5.txt\\", \\"/test/example_cn-huhehaote_1.txt\\", \\"/test/example_cn-huhehaote_7.txt\\"]
+   * [\"/test/example_cn-huhehaote_3.txt\", \"/test/example_cn-huhehaote_9.txt\", \"/test/example_cn-huhehaote_5.txt\", \"/test/example_cn-huhehaote_1.txt\", \"/test/example_cn-huhehaote_7.txt\"]
    */
   include?: string;
   /**
@@ -133,7 +133,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The number of backed up items.
+   * The number of items backed up.
    * 
    * @example
    * 8
@@ -178,7 +178,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   planId?: string;
   /**
    * @remarks
-   * The size of the protected source data, in bytes. When the value of SourceType is ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
+   * The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
    * 
    * @example
    * 42949672960
@@ -228,14 +228,15 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
    * @remarks
    * The data source type. Valid values:
    * 
-   * - **ECS_FILE**: ECS file backup
-   * - **File**: on-premises file backup
-   * - **OSS**: OSS backup
-   * - **NAS**: Alibaba Cloud NAS backup
-   * - **COMMON_NAS**: on-premises NAS backup
-   * - **CONTAINER**: container backup
-   * - **OTS_TABLE**: Tablestore backup
-   * - **COMMON_FILE_SYSTEM**: CPFS backup
+   * - **ECS_FILE**: ECS file backup.
+   * - **File**: On-premises file backup.
+   * - **OSS**: OSS backup.
+   * - **NAS**: Alibaba Cloud NAS backup.
+   * - **COMMON_NAS**: On-premises NAS backup.
+   * - **CONTAINER**: Container backup.
+   * - **OTS_TABLE**: Tablestore backup.
+   * - **COMMON_FILE_SYSTEM**: Agent-based CPFS backup.
+   * - **CPFS**: Agentless CPFS backup.
    * 
    * @example
    * ECS_FILE
@@ -243,7 +244,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The status of the backup point. Valid values:
+   * The status of the backup point.
    * 
    * @example
    * COMPLETE
@@ -251,7 +252,7 @@ export class ListSnapshotsResponseBodySnapshots extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The storage class. Valid values:
+   * The storage class.
    * 
    * @example
    * STANDARD
@@ -380,7 +381,7 @@ export class ListSnapshotsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+   * The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful

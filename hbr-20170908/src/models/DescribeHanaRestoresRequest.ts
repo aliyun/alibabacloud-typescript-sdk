@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHanaRestoresRequest extends $dara.Model {
   /**
    * @remarks
-   * The backup ID.
+   * The ID of the backup.
    * 
    * @example
    * 1632754800158
@@ -13,7 +13,7 @@ export class DescribeHanaRestoresRequest extends $dara.Model {
   backupId?: number;
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The instance ID of the SAP HANA instance.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeHanaRestoresRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * SYSTEMDB
@@ -31,7 +31,7 @@ export class DescribeHanaRestoresRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class DescribeHanaRestoresRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.\\`
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -64,13 +64,12 @@ export class DescribeHanaRestoresRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the restore job. Valid values:
-   * 
-   * *   **RUNNING**: The job is running.
-   * *   **COMPLETE**: The job is completed.
-   * *   **PARTIAL_COMPLETE**: The job is partially completed.
-   * *   **FAILED**: The job failed.
-   * *   **CANCELED**: The job is canceled.
-   * *   **EXPIRED**: The job timed out.
+   *   - **RUNNING**: The restore job is running.
+   *   - **COMPLETE**: The restore job is successful.
+   *   - **PARTIAL_COMPLETE**: The restore job is partially successful.
+   *   - **FAILED**: The restore job failed.
+   *   - **CANCELED**: The restore job is canceled.
+   *   - **EXPIRED**: The restore job has expired.
    * 
    * @example
    * COMPLETE

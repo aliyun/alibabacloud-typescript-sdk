@@ -21,7 +21,7 @@ export class ExecuteBackupPlanResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+   * The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
    * 
    * @example
    * successful
@@ -37,10 +37,9 @@ export class ExecuteBackupPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
    * - true: successful
-   * 
    * - false: failed
    * 
    * @example

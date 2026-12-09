@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVaultReplicationRegionsRequest extends $dara.Model {
   /**
    * @remarks
-   * This parameter is deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * 01W3ZZOQ
@@ -13,7 +13,7 @@ export class DescribeVaultReplicationRegionsRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * This parameter is deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * v-00030j3c******sn

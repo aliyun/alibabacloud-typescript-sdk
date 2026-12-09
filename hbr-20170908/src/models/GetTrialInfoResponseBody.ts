@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetTrialInfoResponseBodyTrialInfo extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the service is converted to pay-as-you-go after the free trial expires.
+   * Specifies whether to switch to the pay-as-you-go billing method after the free trial ends.
    */
   keepAfterTrialExpiration?: boolean;
   /**
    * @remarks
-   * The remaining number of free trial backup plans that can be created. The value 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, the value 0 is returned.
+   * The number of free trial backup plans that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, 0 is returned.
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class GetTrialInfoResponseBodyTrialInfo extends $dara.Model {
   trialBackupPlanQuota?: number;
   /**
    * @remarks
-   * The expiration time of the free trial. UNIX timestamp, in seconds.
+   * The expiration time of the free trial. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1584597600
@@ -26,7 +26,7 @@ export class GetTrialInfoResponseBodyTrialInfo extends $dara.Model {
   trialExpireTime?: number;
   /**
    * @remarks
-   * The start time of the free trial. UNIX timestamp, in seconds.
+   * The start time of the free trial. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1579413159
@@ -34,7 +34,7 @@ export class GetTrialInfoResponseBodyTrialInfo extends $dara.Model {
   trialStartTime?: number;
   /**
    * @remarks
-   * The remaining number of free trial backup vaults that can be created. The value 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, the value 0 is returned.
+   * The number of free trial backup vaults that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, 0 is returned.
    * 
    * @example
    * 1
@@ -42,7 +42,7 @@ export class GetTrialInfoResponseBodyTrialInfo extends $dara.Model {
   trialVaultQuota?: number;
   /**
    * @remarks
-   * The release time of the free trial backup vault. UNIX timestamp, in seconds.
+   * The release time of the free trial backup vault. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1594965600
@@ -90,7 +90,7 @@ export class GetTrialInfoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned on success. An error message is returned on failure.
+   * The return message. successful is returned for a successful request, and an error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -106,9 +106,9 @@ export class GetTrialInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Specifies whether the request is successful.
    * 
-   * - true: The request was successful.
+   * - true: The request is successful.
    * - false: The request failed.
    */
   success?: boolean;

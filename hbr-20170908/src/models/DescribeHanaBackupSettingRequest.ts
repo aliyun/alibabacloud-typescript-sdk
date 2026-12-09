@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHanaBackupSettingRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The SAP HANA instance ID.
    * 
    * This parameter is required.
    * 

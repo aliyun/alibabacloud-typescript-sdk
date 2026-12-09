@@ -3,11 +3,22 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePoliciesV2ShrinkRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The scope of accounts to which the policy applies.
+   * 
+   * @example
+   * SPECIFIED_ACCOUNT
+   */
   accountScope?: string;
+  /**
+   * @remarks
+   * The list of account information specified when querying policies.
+   */
   accountsShrink?: string;
   /**
    * @remarks
-   * The number of results per query.
+   * The maximum number of entries to return for a single request.
    * 
    * Valid values: 10 to 100. Default value: 10.
    * 
@@ -17,7 +28,7 @@ export class DescribePoliciesV2ShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token required to retrieve the next page of policies.
+   * The token used to retrieve the next page of policies.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a
@@ -25,12 +36,19 @@ export class DescribePoliciesV2ShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The policy ID.
+   * The ID of the policy.
    * 
    * @example
    * po-000************2l6
    */
   policyId?: string;
+  /**
+   * @remarks
+   * The scope used to filter rules when querying policies.
+   * 
+   * @example
+   * BACKUP
+   */
   ruleScope?: string;
   static names(): { [key: string]: string } {
     return {

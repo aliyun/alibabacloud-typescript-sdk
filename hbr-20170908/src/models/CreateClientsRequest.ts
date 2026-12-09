@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The alert settings. Valid value: INHERITED, which indicates that the HBR client sends alert notifications by using the same method configured for the backup vault.
+   * The alert settings. A value of INHERITED specifies that the alerting method is the same as that of the backup vault.
    * 
    * @example
    * INHERITED
@@ -13,7 +13,7 @@ export class CreateClientsRequest extends $dara.Model {
   alertSetting?: string;
   /**
    * @remarks
-   * The installation information of the HBR clients.
+   * The client installation information.
    * 
    * @example
    * [  {    "instanceId": "i-bp116lr******te9q2",    "accessKeyId": "",    "accessKeySecret": "",    "clusterId": "cl-000csy09q******9rfz9",    "sourceTypes": [      "HANA"    ]  },  {    "instanceId": "i-bp116lrux******hte9q4",    "accessKeyId": "",    "accessKeySecret": "",    "clusterId": "cl-000csy09q5094vw9rfz9",    "sourceTypes": [      "HANA"    ]  }]
@@ -21,7 +21,7 @@ export class CreateClientsRequest extends $dara.Model {
   clientInfo?: string;
   /**
    * @remarks
-   * The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The name of the RAM role created in the source account for cross-account backup managed by the current account.
    * 
    * @example
    * hbrcrossrole
@@ -29,10 +29,9 @@ export class CreateClientsRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * The backup type. Valid values:
-   * 
-   * - **SELF_ACCOUNT**: Data is backed up within the same Alibaba Cloud account.
-   * - **CROSS_ACCOUNT**: Data is backed up across Alibaba Cloud accounts.
+   * The cross-account backup type. Valid values:
+   * - **SELF_ACCOUNT**: Backs up data within the current account.
+   * - **CROSS_ACCOUNT**: Backs up data across accounts.
    * 
    * @example
    * CROSS_ACCOUNT
@@ -40,7 +39,7 @@ export class CreateClientsRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The ID of the source account for cross-account backup managed by the current account.
    * 
    * @example
    * 158975xxxxx4625
@@ -56,10 +55,9 @@ export class CreateClientsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Specifies whether to transmit data over HTTPS. Valid values:
-   * 
-   * *   true: transmits data over HTTPS.
-   * *   false: transmits data over HTTP.
+   * Specifies whether to use HTTPS to transmit data. Valid values:
+   * - true: Uses HTTPS.
+   * - false: Uses HTTP.
    * 
    * @example
    * false

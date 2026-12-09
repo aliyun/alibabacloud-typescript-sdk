@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVaultReplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteVaultReplicationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+   * The returned message. Generally, successful is returned for a successful request, and the corresponding error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -29,11 +29,9 @@ export class DeleteVaultReplicationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
-   * 
-   * - true: The request is successful.
-   * 
-   * - false: The request fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

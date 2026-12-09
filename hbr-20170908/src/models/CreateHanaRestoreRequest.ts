@@ -23,7 +23,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   backupPrefix?: string;
   /**
    * @remarks
-   * Specifies whether to validate the differential backup and log backup. Valid values: true and false. If you set the value to true, HBR checks whether the required differential backup and log backup are available before the restore job starts. If the differential backup or log backup is unavailable, HBR does not start the restore job.
+   * Specifies whether to check the availability of differential and log backups. If you enable this option, the system checks whether the required differential and log backups are available at the beginning of the restore job. If a differential or log backup is missing, the restore job stops before any data is changed.
    * 
    * @example
    * false
@@ -31,7 +31,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   checkAccess?: boolean;
   /**
    * @remarks
-   * Specifies whether to delete all log entries from the log area after the log entries are restored. Valid values: true and false. If you set the value to false, all log entries are deleted from the log area after the log entries are restored.
+   * Specifies whether to initialize the log area. If you do not want to restore the log segments that reside in the log area, set this parameter to false. After the restore job is complete, log entries are deleted from the log area.
    * 
    * @example
    * false
@@ -39,7 +39,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   clearLog?: boolean;
   /**
    * @remarks
-   * The ID of the SAP HANA instance that you want to restore.
+   * The instance ID of the SAP HANA instance to be recovered.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The name of the database that you want to restore.
+   * The name of the database to be restored.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The log position to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+   * The log position. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
    * 
    * @example
    * 0
@@ -67,7 +67,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   logPosition?: number;
   /**
    * @remarks
-   * The ID of the client where the primary node of the SAP HANA resides.
+   * The client ID of the primary HANA node.
    * 
    * @example
    * c-000ii8tzv**********
@@ -75,12 +75,11 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   masterClientId?: string;
   /**
    * @remarks
-   * The recovery mode. Valid values:
-   * 
-   * *   **RECOVERY_TO_MOST_RECENT**: restores the database to the recently available state to which the database has been backed up.
-   * *   **RECOVERY_TO_POINT_IN_TIME**: restores the database to a specified point in time.
-   * *   **RECOVERY_TO_SPECIFIC_BACKUP**: restores the database to a specified backup.
-   * *   **RECOVERY_TO_LOG_POSITION**: restores the database to a specified log position.
+   * The restore mode. Valid values:
+   * - **RECOVERY_TO_MOST_RECENT**: Most recent time. Restores the database to the most recent available state from backups.
+   * - **RECOVERY_TO_POINT_IN_TIME**: Point in time. Restores the database to a specific point in time.
+   * - **RECOVERY_TO_SPECIFIC_BACKUP**: Specific backup. Restores the database to a specific database backup.
+   * - **RECOVERY_TO_LOG_POSITION**: Log position. Restores the database to a specific log position.
    * 
    * This parameter is required.
    * 
@@ -90,7 +89,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The point in time to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_POINT_IN_TIME**. HBR restores the database to a state closest to the specified point in time.
+   * The point in time to which you want to restore the database. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_POINT_IN_TIME**. The system restores the database to the state closest to this time.
    * 
    * @example
    * 1635315505
@@ -98,7 +97,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   recoveryPointInTime?: number;
   /**
    * @remarks
-   * The SID admin account that is created by SAP HANA.
+   * The SIDAdmin account, which is a system account created by SAP HANA.
    * 
    * @example
    * DB
@@ -106,7 +105,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   sidAdmin?: string;
   /**
    * @remarks
-   * The name of the source system. This parameter specifies the name of the source database that you want to restore. You must set the parameter in the `<Source database name>@SID` format.
+   * The name of the source system. This parameter specifies the name of the source database to be restored. The format is `Source database name@SID`.
    * 
    * @example
    * HNP@HNP
@@ -114,7 +113,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the source SAP HANA instance.
+   * The source SAP HANA instance ID.
    * 
    * @example
    * cl-000ii8tzv******xm0t
@@ -122,7 +121,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   sourceClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to restore the database to a different instance.
+   * Specifies whether to perform a cross-instance restore.
    * 
    * @example
    * false
@@ -130,7 +129,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   systemCopy?: boolean;
   /**
    * @remarks
-   * Specifies whether to use a catalog backup to restore the database. This parameter is required only if you set the Mode parameter to **RECOVERY_TO_SPECIFIC_BACKUP**. If you turn off Use Catalog, you must specify the prefix of a backup file. Then, Cloud Backup finds the backup file based on the specified prefix and restores the backup file.
+   * Specifies whether to search for backups from the catalog. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_SPECIFIC_BACKUP**. If you do not use the catalog, you must specify a backup prefix. Cloud Backup restores the database based on the backup prefix.
    * 
    * @example
    * false
@@ -138,7 +137,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   useCatalog?: boolean;
   /**
    * @remarks
-   * Specifies whether to use a differential backup or an incremental backup to restore the database. Valid values: true and false. If you want to use a differential backup or an incremental backup to restore the database, set the value to true. If you set the value to false, HBR uses a log backup to restore the database.
+   * Specifies whether to use differential backups. Select this option if you want to use differential or incremental backups for the restore job. If you choose to perform the restore job without using differential or incremental backups, log backups are used.
    * 
    * @example
    * true
@@ -154,7 +153,7 @@ export class CreateHanaRestoreRequest extends $dara.Model {
   vaultId?: string;
   /**
    * @remarks
-   * The ID of the volume that you want to restore. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+   * The ID of the volume to be restored. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
    * 
    * @example
    * 0

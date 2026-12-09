@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the RAM role created in the account whose resources need to be backed up.
+   * 
+   * @example
+   * hbrcrossrole
+   */
   crossAccountRoleName?: string;
+  /**
+   * @remarks
+   * The account association type, which is used to distinguish between the current account and cross-account scenarios.
+   * 
+   * @example
+   * CROSS_ACCOUNT_BY_RD
+   */
   crossAccountType?: string;
+  /**
+   * @remarks
+   * The Alibaba Cloud account ID of the account whose resources need to be backed up.
+   * 
+   * @example
+   * 1234567890123456
+   */
   crossAccountUserId?: number;
   static names(): { [key: string]: string } {
     return {
@@ -32,11 +53,22 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccount
 }
 
 export class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters extends $dara.Model {
+  /**
+   * @remarks
+   * The scope of accounts to which the policy applies.
+   * 
+   * @example
+   * SPECIFIED_ACCOUNT
+   */
   accountScope?: string;
+  /**
+   * @remarks
+   * The list of account information in the data source filtering conditions.
+   */
   accounts?: DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts[];
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @deprecated
    */
@@ -44,11 +76,12 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters extend
   /**
    * @remarks
    * The data source type. Valid values:
-   * - **UDM_ECS**: ECS instance backup.
-   * - **OSS**: OSS backup.
-   * - **NAS**: Alibaba Cloud NAS backup.
-   * - **ECS_FILE**: ECS File Backup Essential Edition.
-   * - **OTS**: Tablestore backup.
+   * - **UDM_ECS**: ECS instance backup
+   * - **OSS**: OSS backup
+   * - **NAS**: NAS backup
+   * - **ECS_FILE**: ECS File Backup Standard Edition
+   * - **OTS**: Tablestore backup
+   * - **CPFS**: agentless CPFS backup
    * 
    * @example
    * UDM_ECS
@@ -91,9 +124,9 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules extends $
   /**
    * @remarks
    * The type of the special retention rule. Valid values:
-   * - **WEEKLY**: weekly backup.
-   * - **MONTHLY**: monthly backup.
-   * - **YEARLY**: yearly backup.
+   * - **WEEKLY**: weekly backup
+   * - **MONTHLY**: monthly backup
+   * - **YEARLY**: yearly backup
    * 
    * @example
    * YEARLY
@@ -101,7 +134,7 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules extends $
   advancedRetentionType?: string;
   /**
    * @remarks
-   * The special retention period of the backup. Minimum value: 1. Unit: days.
+   * The special retention period for the backup. The minimum value is 1, in days.
    * 
    * @example
    * 730
@@ -109,7 +142,7 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules extends $
   retention?: number;
   /**
    * @remarks
-   * The backup to which the rule applies. Currently, only the first backup is supported. The value is 1.
+   * The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
    * 
    * @example
    * 1
@@ -152,8 +185,8 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters extends $dara
   /**
    * @remarks
    * The tag matching rule. Valid values:
-   * - **EQUAL**: matches both the tag key and the tag value.
-   * - **NOT**: matches the tag key but not the tag value.
+   * - **EQUAL**: matches both the tag key and the tag value
+   * - **NOT**: matches the tag key but not the tag value
    * 
    * @example
    * EQUAL
@@ -195,7 +228,7 @@ export class DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters extends $dara
 export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which the backup is converted to archive storage. Unit: days.
+   * The period after which backups are archived. This parameter is required only when **RuleType** is set to **TRANSITION**. Unit: days.
    * 
    * @example
    * 30
@@ -203,7 +236,7 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   archiveDays?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **BACKUP**. The backup type. The value is **COMPLETE**, which indicates a full backup.
+   * The backup type. This parameter is required only when **RuleType** is set to **BACKUP**. Set the value to **COMPLETE**, which indicates full backup.
    * 
    * @example
    * COMPLETE
@@ -211,12 +244,12 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   backupType?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TAG**. The data source filter rules.
+   * The data source filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
    */
   dataSourceFilters?: DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters[];
   /**
    * @remarks
-   * This parameter is valid only when **PolicyType** is set to **UDM_ECS_ONLY**. Specifies whether to enable backup locking.
+   * Specifies whether to enable backup locking. This field is valid only when **PolicyType** is set to **UDM_ECS_ONLY**.
    * 
    * @example
    * true
@@ -225,8 +258,8 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to retain at least one backup version. Valid values:
-   * - **0**: Do not retain.
-   * - **1**: Retain.
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 1
@@ -234,7 +267,7 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   keepLatestSnapshots?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **REPLICATION**. The destination region ID for replication.
+   * The ID of the destination region for replication. This parameter is required only when **RuleType** is set to **REPLICATION**.
    * 
    * @example
    * cn-shanghai
@@ -242,9 +275,9 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   replicationRegionId?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TRANSITION** or **REPLICATION**.
-   * - **RuleType** is set to **TRANSITION**: the retention period of the backup. Minimum value: 1. Unit: days.
-   * - **RuleType** is set to **REPLICATION**: the retention period of the geo-redundancy backup. Minimum value: 1. Unit: days.
+   * The retention period. This parameter is required only when **RuleType** is set to **TRANSITION** or **REPLICATION**.
+   * - If **RuleType** is set to **TRANSITION**, this parameter specifies the backup retention period. The minimum value is 1, in days.
+   * - If **RuleType** is set to **REPLICATION**, this parameter specifies the geo-redundancy retention period. The minimum value is 1, in days.
    * 
    * @example
    * 7
@@ -252,12 +285,12 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TRANSITION**. The list of special retention rules.
+   * The list of special retention rules. This parameter is required only when **RuleType** is set to **TRANSITION**.
    */
   retentionRules?: DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules[];
   /**
    * @remarks
-   * The rule ID.
+   * The ID of the rule.
    * 
    * @example
    * rule-000************f1e
@@ -265,10 +298,10 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * The rule type. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
-   * - **BACKUP**: backup rule.
-   * - **TRANSITION**: lifecycle rule.
-   * - **REPLICATION**: replication rule.
+   * The type of the rule. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
+   * - **BACKUP**: backup rule
+   * - **TRANSITION**: lifecycle rule
+   * - **REPLICATION**: replication rule
    * 
    * @example
    * BACKUP
@@ -276,10 +309,10 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **BACKUP**. The backup schedule. Optional format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at every {interval} starting from {startTime}. Backup jobs for past time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed once a day starting from 2021-09-15 14:00:00.
+   * The backup schedule. This parameter is required only when **RuleType** is set to **BACKUP**. Format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at an interval of {interval} starting from {startTime}. Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed every day starting from 14:00:00 on September 15, 2021.
    * 
-   * * startTime: the start time of the backup. UNIX timestamp, in seconds.
-   * * interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour. P1D indicates an interval of one day.
+   * * startTime: the start time of the backup. The value is a UNIX timestamp in seconds.
+   * * interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
    * 
    * @example
    * I|1648647166|P1D
@@ -287,12 +320,12 @@ export class DescribePoliciesV2ResponseBodyPoliciesRules extends $dara.Model {
   schedule?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TAG**. The resource tag filter rules.
+   * The resource tag filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
    */
   tagFilters?: DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters[];
   /**
    * @remarks
-   * This parameter is required only when RuleType is set to BACKUP. The backup vault ID.
+   * The ID of the backup vault. This parameter is required only when RuleType is set to BACKUP.
    * 
    * @example
    * v-000**************kgm
@@ -363,7 +396,7 @@ export class DescribePoliciesV2ResponseBodyPolicies extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The creation time. UNIX timestamp, in seconds.
+   * The creation time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1650248136
@@ -379,15 +412,15 @@ export class DescribePoliciesV2ResponseBodyPolicies extends $dara.Model {
   policyBindingCount?: number;
   /**
    * @remarks
-   * The policy description.
+   * The description of the policy.
    * 
    * @example
-   * Back up every day at 10:00 AM and replicate to Shanghai
+   * Back up data at 10:00 AM every day and replicate it to Shanghai
    */
   policyDescription?: string;
   /**
    * @remarks
-   * The policy ID.
+   * The ID of the policy.
    * 
    * @example
    * po-000************bkz
@@ -395,17 +428,17 @@ export class DescribePoliciesV2ResponseBodyPolicies extends $dara.Model {
   policyId?: string;
   /**
    * @remarks
-   * The policy name.
+   * The Policy Name.
    * 
    * @example
-   * Daily backup + geo-redundancy backup
+   * Daily backup + geo-redundancy
    */
   policyName?: string;
   /**
    * @remarks
    * The policy type. Valid values:
-   * - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instance backup.
-   * - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+   * - **STANDARD**: general backup policy, which supports backing up data sources other than ECS instances
+   * - **UDM_ECS_ONLY**: ECS instance backup policy, which supports backing up only ECS instances
    * 
    * @example
    * STANDARD
@@ -418,7 +451,7 @@ export class DescribePoliciesV2ResponseBodyPolicies extends $dara.Model {
   rules?: DescribePoliciesV2ResponseBodyPoliciesRules[];
   /**
    * @remarks
-   * The update time. UNIX timestamp, in seconds.
+   * The update time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1662080404
@@ -467,7 +500,7 @@ export class DescribePoliciesV2ResponseBodyPolicies extends $dara.Model {
 export class DescribePoliciesV2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -475,7 +508,7 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of results per query.
+   * The maximum number of entries to return for a single request.
    * 
    * Valid values: 10 to 100. Default value: 10.
    * 
@@ -485,7 +518,7 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+   * The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -493,7 +526,7 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token required to retrieve the next page of policies.
+   * The token used to retrieve the next page of policies.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a
@@ -506,7 +539,7 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   policies?: DescribePoliciesV2ResponseBodyPolicies[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -514,10 +547,10 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: successful
+   * - false: failed
    * 
    * @example
    * true
@@ -525,7 +558,7 @@ export class DescribePoliciesV2ResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 12

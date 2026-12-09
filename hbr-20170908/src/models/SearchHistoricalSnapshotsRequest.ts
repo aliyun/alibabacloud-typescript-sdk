@@ -13,8 +13,7 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * The maximum number of results to return for this query.
-   * If you only want to obtain the row count without actual data, set `limit=0` to return no rows.
+   * The maximum number of entries to return for this query. If you only want to obtain the total number of entries without retrieving specific data, set Limit to 0. In this case, no entries are returned.
    * 
    * @example
    * 10
@@ -22,7 +21,7 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The token required to retrieve the next page of snapshots.
+   * The token that is used to retrieve the next page of snapshots.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -30,7 +29,7 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The sort order. Default value: ASC.
+   * The sort order. Default value: ASC. Valid values:
    * - ASC: ascending order.
    * - DESC: descending order.
    * 
@@ -40,7 +39,7 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The query conditions. Example of Query:
+   * The query conditions. The following code provides an example of the Query parameter:
    * 
    * ```
    * [
@@ -70,11 +69,11 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
    * - Supported fields:
    * 
    *     - VaultId: required. The vault ID.
-   *     - InstanceId: required only when SourceType=ECS_FILE. The ECS instance ID.
-   *     - Bucket: required only when SourceType=OSS. The OSS bucket name.
-   *     - FileSystemId: required only when SourceType=NAS. The NAS file system ID.
-   *     - CreateTime: required only when SourceType=NAS. The creation time of the NAS file system.
-   *     - CompleteTime: the time when the snapshot is completed.
+   *     - InstanceId: required only when SourceType is set to ECS_FILE. The ECS instance ID.
+   *     - Bucket: required only when SourceType is set to OSS. The OSS bucket name.
+   *     - FileSystemId: required only when SourceType is set to NAS. The NAS file system ID.
+   *     - CreateTime: required only when SourceType is set to NAS. The time when the NAS file system was created.
+   *     - CompleteTime: the time when the snapshot was completed.
    *     - PlanId: the backup plan ID.
    * 
    * - Supported operations:
@@ -84,9 +83,9 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
    *     - GREATER_THAN_OR_EQUAL: greater than or equal to.
    *     - LESS_THAN: less than.
    *     - LESS_THAN_OR_EQUAL: less than or equal to.
-   *     - BETWEEN: range. The value is a JSON array `[lower bound, upper bound]`.
-   *     - IN: in the set. The value is an array.
-   *     - NOT_IN: not in the set. The value is an array.
+   *     - BETWEEN: range. The value is a JSON array in the format of `[lower bound, upper bound]`.
+   *     - IN: in a set. The value is an array.
+   *     - NOT_IN: not in a set. The value is an array.
    * 
    * @example
    * [   {     "field": "VaultId",     "value": "v-0003rf9m17pap3ltpqx5",     "operation": "MATCH_TERM"   },   {     "field": "InstanceId",     "value": "i-bp1i20zq2wuzdie9368m",     "operation": "MATCH_TERM"   },   {     "field": "PlanId",     "value": "plan-0005vkqhpesqgkd1iu4f",     "operation": "MATCH_TERM"   },   {     "field": "CompleteTime",     "value": 1626769913,     "operation": "GREATER_THAN_OR_EQUAL"   } ]
@@ -102,10 +101,10 @@ export class SearchHistoricalSnapshotsRequest extends $dara.Model {
   sortBy?: string;
   /**
    * @remarks
-   * The type of the data source. Valid values:
-   * * **ECS_FILE**: backup snapshots of ECS files.
-   * * **OSS**: backup snapshots of Alibaba Cloud OSS.
-   * * **NAS**: backup snapshots of Alibaba Cloud NAS.
+   * The data source type. Valid values:
+   * * **ECS_FILE**: ECS file backup snapshots.
+   * * **OSS**: Alibaba Cloud OSS backup snapshots.
+   * * **NAS**: Alibaba Cloud NAS backup snapshots.
    * 
    * @example
    * ECS_FILE

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteClientResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteClientResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+   * The returned message. successful is returned if the request is successful, and an error message is returned if the request fails.
    * 
    * @example
    * successful
@@ -29,10 +29,8 @@ export class DeleteClientResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
-   * 
-   * - true: The request was successful.
-   * 
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
    * - false: The request failed.
    * 
    * @example

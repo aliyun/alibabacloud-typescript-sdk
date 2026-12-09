@@ -403,7 +403,7 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   backupJobs?: DescribeBackupJobs2ResponseBodyBackupJobs;
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -411,7 +411,7 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the request was successful, successful is returned. If the request failed, an error message is returned.
+   * The return message. "successful" is returned for successful requests, and an error message is returned for failed requests.
    * 
    * @example
    * successful
@@ -419,7 +419,7 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. The default value is 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -427,7 +427,7 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. The default value is 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -443,11 +443,10 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: successful
+   * - false: failed
    * 
    * @example
    * true
@@ -455,7 +454,7 @@ export class DescribeBackupJobs2ResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of backup jobs that meet the specified criteria.
+   * The total number of backup jobs that meet the specified conditions.
    * 
    * @example
    * 8

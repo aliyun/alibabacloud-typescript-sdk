@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteContainerClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteContainerClusterResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class DeleteContainerClusterResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EB526A5D-1FE2-51C1-B790-1732C1DBA969
@@ -29,11 +29,9 @@ export class DeleteContainerClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
-   * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Success.
+   * - false: Failure.
    * 
    * @example
    * true

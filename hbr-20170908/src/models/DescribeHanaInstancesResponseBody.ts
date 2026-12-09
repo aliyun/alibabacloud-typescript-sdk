@@ -154,7 +154,7 @@ export class DescribeHanaInstancesResponseBodyHanas extends $dara.Model {
 export class DescribeHanaInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -163,7 +163,7 @@ export class DescribeHanaInstancesResponseBody extends $dara.Model {
   hanas?: DescribeHanaInstancesResponseBodyHanas;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The returned message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -171,7 +171,7 @@ export class DescribeHanaInstancesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -187,7 +187,7 @@ export class DescribeHanaInstancesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 4003DD68-3C3C-5071-B4FC-631A6C1BAC1C
@@ -195,10 +195,10 @@ export class DescribeHanaInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -206,7 +206,7 @@ export class DescribeHanaInstancesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 21

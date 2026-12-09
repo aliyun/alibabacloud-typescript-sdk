@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBackupJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class CreateBackupJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The returned message. A value of successful is returned for a successful request, and a specific error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -37,10 +37,10 @@ export class CreateBackupJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: The request is successful.
+   * - false: The request failed.
    * 
    * @example
    * true

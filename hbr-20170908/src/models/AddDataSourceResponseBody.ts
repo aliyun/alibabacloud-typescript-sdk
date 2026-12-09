@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddDataSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The error code.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class AddDataSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * ds-000*******xzj
@@ -21,7 +21,7 @@ export class AddDataSourceResponseBody extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The response message.
+   * The message returned when the data source is added.
    * 
    * @example
    * successful

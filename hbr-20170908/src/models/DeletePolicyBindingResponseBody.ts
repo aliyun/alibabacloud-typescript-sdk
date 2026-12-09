@@ -13,7 +13,7 @@ export class DeletePolicyBindingResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+   * The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -29,7 +29,7 @@ export class DeletePolicyBindingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
    * - true: Successful.
    * - false: Failed.

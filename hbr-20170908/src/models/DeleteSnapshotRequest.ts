@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSnapshotRequest extends $dara.Model {
   /**
    * @remarks
-   * The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **InstanceId**.
+   * The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **InstanceId**.
    * 
    * @example
    * c-*********************
@@ -23,7 +23,7 @@ export class DeleteSnapshotRequest extends $dara.Model {
   force?: boolean;
   /**
    * @remarks
-   * The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **ClientId**.
+   * The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **ClientId**.
    * 
    * @example
    * i-*********************
@@ -31,7 +31,7 @@ export class DeleteSnapshotRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The backup snapshot ID.
+   * The ID of the backup snapshot.
    * 
    * This parameter is required.
    * 
@@ -42,11 +42,10 @@ export class DeleteSnapshotRequest extends $dara.Model {
   /**
    * @remarks
    * The backup source type. Valid values:
-   * 
-   * * **ECS_FILE**: backup snapshot of ECS File Backup Essential Edition.
-   * * **OSS**: backup snapshot of Alibaba Cloud OSS.
-   * * **NAS**: backup snapshot of Alibaba Cloud NAS.
-   * * **UDM_ECS**: backup snapshot of an entire ECS instance.
+   * * **ECS_FILE**: backup snapshots of ECS File Backup Standard Edition.
+   * * **OSS**: backup snapshots of Alibaba Cloud OSS.
+   * * **NAS**: backup snapshots of Alibaba Cloud NAS.
+   * * **UDM_ECS**: backup snapshots of entire ECS instances.
    * 
    * @example
    * ECS_FILE
@@ -54,7 +53,7 @@ export class DeleteSnapshotRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The token for the deletion.
+   * The deletion token.
    * 
    * @example
    * 02WJDOE7
@@ -62,7 +61,7 @@ export class DeleteSnapshotRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The backup vault ID.
+   * The ID of the backup vault.
    * 
    * @example
    * v-*********************

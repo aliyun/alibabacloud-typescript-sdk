@@ -57,7 +57,7 @@ export class CreateClientsResponseBodyInstanceStatuses extends $dara.Model {
 export class CreateClientsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the call is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -66,7 +66,7 @@ export class CreateClientsResponseBody extends $dara.Model {
   instanceStatuses?: CreateClientsResponseBodyInstanceStatuses;
   /**
    * @remarks
-   * The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+   * The returned message. A value of successful indicates success, and an error message is returned if an error occurs.
    * 
    * @example
    * successful
@@ -74,7 +74,7 @@ export class CreateClientsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 4A8A9AE4-F798-5E6D-853E-10F9F5A1BD4E
@@ -82,10 +82,9 @@ export class CreateClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * 
-   * *   true: The call is successful.
-   * *   false: The call fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -93,7 +92,7 @@ export class CreateClientsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
    * 
    * @example
    * t-000h9x5t02vhyksf1x7k

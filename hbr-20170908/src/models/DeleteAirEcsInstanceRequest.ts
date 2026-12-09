@@ -13,7 +13,7 @@ export class DeleteAirEcsInstanceRequest extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The list of data sources for which the client needs to be uninstalled.
+   * The list of data sources from which to uninstall the client.
    */
   uninstallClientSourceTypes?: string[];
   static names(): { [key: string]: string } {

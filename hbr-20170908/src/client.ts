@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "hbr";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'ap-northeast-2-pop': "hbr.aliyuncs.com",
@@ -63,7 +67,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a Container Service for Kubernetes (ACK) cluster.
+   * Registers a container cluster.
    * 
    * @param request - AddContainerClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -110,7 +114,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Registers a Container Service for Kubernetes (ACK) cluster.
+   * Registers a container cluster.
    * 
    * @param request - AddContainerClusterRequest
    * @returns AddContainerClusterResponse
@@ -121,7 +125,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a cross-account management relationship.
+   * Adds a cross-account management relationship.
    * 
    * @param request - AddCrossAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -164,7 +168,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a cross-account management relationship.
+   * Adds a cross-account management relationship.
    * 
    * @param request - AddCrossAccountRequest
    * @returns AddCrossAccountResponse
@@ -178,9 +182,9 @@ export default class Client extends OpenApi {
    * Creates a data source.
    * 
    * @remarks
-   * - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
-   * - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
-   * - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+   * - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
+   * - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
+   * - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
    * 
    * @param request - AddDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -258,9 +262,9 @@ export default class Client extends OpenApi {
    * Creates a data source.
    * 
    * @remarks
-   * - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
-   * - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
-   * - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+   * - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
+   * - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
+   * - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
    * 
    * @param request - AddDataSourceRequest
    * @returns AddDataSourceResponse
@@ -271,7 +275,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Browses the list of backup files in a specified backup snapshot.
+   * Browses the backup file list.
    * 
    * @param request - BrowseFilesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -354,7 +358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Browses the list of backup files in a specified backup snapshot.
+   * Browses the backup file list.
    * 
    * @param request - BrowseFilesRequest
    * @returns BrowseFilesResponse
@@ -465,12 +469,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group to which an instance belongs.
+   * Modifies the resource group of an instance.
    * 
    * @remarks
-   *   In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
-   * *   A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
-   * *   You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+   * - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
+   * - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
+   * - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
    * 
    * @param request - ChangeResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -509,12 +513,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the resource group to which an instance belongs.
+   * Modifies the resource group of an instance.
    * 
    * @remarks
-   *   In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
-   * *   A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
-   * *   You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+   * - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
+   * - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
+   * - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
    * 
    * @param request - ChangeResourceGroupRequest
    * @returns ChangeResourceGroupResponse
@@ -525,7 +529,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether the current user has permissions to access a specific resource or page.
+   * Checks whether the user has permissions to access the current resource or page.
    * 
    * @param request - CheckRoleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -564,7 +568,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether the current user has permissions to access a specific resource or page.
+   * Checks whether the user has permissions to access the current resource or page.
    * 
    * @param request - CheckRoleRequest
    * @returns CheckRoleResponse
@@ -575,7 +579,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a backup job.
+   * Creates a manual backup job.
    * 
    * @param tmpReq - CreateBackupJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -680,7 +684,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a backup job.
+   * Creates a manual backup job.
    * 
    * @param request - CreateBackupJobRequest
    * @returns CreateBackupJobResponse
@@ -897,10 +901,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs one or more Cloud Backup clients on specified instances.
+   * Installs one or more Cloud Backup clients on a specified instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+   * Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
    * 
    * @param request - CreateClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -959,10 +963,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs one or more Cloud Backup clients on specified instances.
+   * Installs one or more Cloud Backup clients on a specified instance.
    * 
    * @remarks
-   * Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+   * Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
    * 
    * @param request - CreateClientsRequest
    * @returns CreateClientsResponse
@@ -973,13 +977,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a backup plan for an SAP HANA instance.
+   * Creates an SAP HANA backup plan.
    * 
    * @remarks
-   *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-   * *   You can specify only one type of data source in a backup plan.
-   * *   You can specify only one interval as a backup cycle in a backup plan.
-   * *   Each backup plan allows you to back up data to only one backup vault.
+   * - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+   * - A backup plan supports only one data source.
+   * - A backup plan supports only a single backup cycle policy with a fixed time interval.
+   * - A backup plan can back up data to only one backup vault.
    * 
    * @param request - CreateHanaBackupPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1038,13 +1042,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a backup plan for an SAP HANA instance.
+   * Creates an SAP HANA backup plan.
    * 
    * @remarks
-   *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-   * *   You can specify only one type of data source in a backup plan.
-   * *   You can specify only one interval as a backup cycle in a backup plan.
-   * *   Each backup plan allows you to back up data to only one backup vault.
+   * - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+   * - A backup plan supports only one data source.
+   * - A backup plan supports only a single backup cycle policy with a fixed time interval.
+   * - A backup plan can back up data to only one backup vault.
    * 
    * @param request - CreateHanaBackupPlanRequest
    * @returns CreateHanaBackupPlanResponse
@@ -1058,7 +1062,7 @@ export default class Client extends OpenApi {
    * Registers an SAP HANA instance.
    * 
    * @remarks
-   * To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+   * Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
    * 
    * @param request - CreateHanaInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1148,7 +1152,7 @@ export default class Client extends OpenApi {
    * Registers an SAP HANA instance.
    * 
    * @remarks
-   * To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+   * Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
    * 
    * @param request - CreateHanaInstanceRequest
    * @returns CreateHanaInstanceResponse
@@ -1162,7 +1166,7 @@ export default class Client extends OpenApi {
    * Creates a restore job for an SAP HANA database.
    * 
    * @remarks
-   * If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+   * Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
    * 
    * @param request - CreateHanaRestoreRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1264,7 +1268,7 @@ export default class Client extends OpenApi {
    * Creates a restore job for an SAP HANA database.
    * 
    * @remarks
-   * If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+   * Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
    * 
    * @param request - CreateHanaRestoreRequest
    * @returns CreateHanaRestoreResponse
@@ -1278,8 +1282,8 @@ export default class Client extends OpenApi {
    * Binds one or more data sources to a policy.
    * 
    * @remarks
-   * - Each call supports binding only data sources of the same type to a single policy.
-   * - ECS instances (full server backup) can be bound to only one policy.
+   * - Each call supports binding only data sources of the same type to the same policy.
+   * - An ECS instance can be bound to only one policy.
    * 
    * @param tmpReq - CreatePolicyBindingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1325,8 +1329,8 @@ export default class Client extends OpenApi {
    * Binds one or more data sources to a policy.
    * 
    * @remarks
-   * - Each call supports binding only data sources of the same type to a single policy.
-   * - ECS instances (full server backup) can be bound to only one policy.
+   * - Each call supports binding only data sources of the same type to the same policy.
+   * - An ECS instance can be bound to only one policy.
    * 
    * @param request - CreatePolicyBindingsRequest
    * @returns CreatePolicyBindingsResponse
@@ -1340,8 +1344,8 @@ export default class Client extends OpenApi {
    * Creates a policy.
    * 
    * @remarks
-   * A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
-   * - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+   * A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+   * - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
    * - A backup policy supports only a single backup cycle policy with a fixed interval.
    * - A backup policy can back up data to only one backup vault.
    * 
@@ -1395,8 +1399,8 @@ export default class Client extends OpenApi {
    * Creates a policy.
    * 
    * @remarks
-   * A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
-   * - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+   * A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+   * - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
    * - A backup policy supports only a single backup cycle policy with a fixed interval.
    * - A backup policy can back up data to only one backup vault.
    * 
@@ -1409,11 +1413,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+   * *[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
    * 
    * @remarks
    * After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-   * Call this operation in the region where the replication target vault resides (VaultRegionId).
+   * Call this operation in the region where the replication target vault is located (VaultRegionId).
    * 
    * @param request - CreateReplicationVaultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1476,11 +1480,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * *[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+   * *[Deprecated]** Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
    * 
    * @remarks
    * After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-   * Call this operation in the region where the replication target vault resides (VaultRegionId).
+   * Call this operation in the region where the replication target vault is located (VaultRegionId).
    * 
    * @param request - CreateReplicationVaultRequest
    * @returns CreateReplicationVaultResponse
@@ -1495,7 +1499,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Creates a restore job based on the selected snapshot and restore destination.
-   * - The data source type and the restore destination data source type must be the same.
+   * - The data source type must match the data source type of the restore destination.
    * 
    * @param tmpReq - CreateRestoreJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1654,7 +1658,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Creates a restore job based on the selected snapshot and restore destination.
-   * - The data source type and the restore destination data source type must be the same.
+   * - The data source type must match the data source type of the restore destination.
    * 
    * @param request - CreateRestoreJobRequest
    * @returns CreateRestoreJobResponse
@@ -1668,9 +1672,9 @@ export default class Client extends OpenApi {
    * Generates the parameters and signature required for a file upload URL.
    * 
    * @remarks
-   * 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
-   * 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
-   * 3.  The system periodically deletes files that are uploaded to OSS.
+   * 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. 
+   * 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
+   * 3. The service periodically purges files uploaded to OSS.
    * 
    * @param request - CreateTempFileUploadUrlRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1704,9 +1708,9 @@ export default class Client extends OpenApi {
    * Generates the parameters and signature required for a file upload URL.
    * 
    * @remarks
-   * 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
-   * 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
-   * 3.  The system periodically deletes files that are uploaded to OSS.
+   * 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. 
+   * 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
+   * 3. The service periodically purges files uploaded to OSS.
    * 
    * @param request - CreateTempFileUploadUrlRequest
    * @returns CreateTempFileUploadUrlResponse
@@ -1720,10 +1724,9 @@ export default class Client extends OpenApi {
    * Creates a backup vault.
    * 
    * @remarks
-   * - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
-   * - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
-   *   >Notice: 
-   *   Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+   * - Each Alibaba Cloud account can create up to 100 backup vaults.
+   * - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
+   * >Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
    * 
    * @param request - CreateVaultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1789,10 +1792,9 @@ export default class Client extends OpenApi {
    * Creates a backup vault.
    * 
    * @remarks
-   * - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
-   * - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
-   *   >Notice: 
-   *   Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+   * - Each Alibaba Cloud account can create up to 100 backup vaults.
+   * - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
+   * >Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
    * 
    * @param request - CreateVaultRequest
    * @returns CreateVaultResponse
@@ -1806,7 +1808,8 @@ export default class Client extends OpenApi {
    * Configures backup vault replication.
    * 
    * @remarks
-   * Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+   * Call this operation in the region where the replication target vault is located.
+   * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
    * 
    * @param request - CreateVaultReplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1848,7 +1851,8 @@ export default class Client extends OpenApi {
    * Configures backup vault replication.
    * 
    * @remarks
-   * Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+   * Call this operation in the region where the replication target vault is located.
+   * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
    * 
    * @param request - CreateVaultReplicationRequest
    * @returns CreateVaultReplicationResponse
@@ -1916,14 +1920,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a Cloud Backup client.
+   * Deletes a backup client.
    * 
    * @remarks
-   * - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
-   * - When you perform this operation, resources that are associated with the client are also deleted, including:
-   *   - Backup plans
-   *   - Backup jobs
-   *   - Snapshots
+   * - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
+   * - This operation cascade deletes resources associated with the client, including:
+   *     - Backup plans
+   *     - Backup jobs
+   *     - Snapshots
    * 
    * @param request - DeleteBackupClientRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1954,14 +1958,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a Cloud Backup client.
+   * Deletes a backup client.
    * 
    * @remarks
-   * - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
-   * - When you perform this operation, resources that are associated with the client are also deleted, including:
-   *   - Backup plans
-   *   - Backup jobs
-   *   - Snapshots
+   * - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
+   * - This operation cascade deletes resources associated with the client, including:
+   *     - Backup plans
+   *     - Backup jobs
+   *     - Snapshots
    * 
    * @param request - DeleteBackupClientRequest
    * @returns DeleteBackupClientResponse
@@ -1972,10 +1976,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the resources of a backup client.
+   * Deletes the resources associated with a backup client.
    * 
    * @remarks
-   * This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+   * Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
    * 
    * @param tmpReq - DeleteBackupClientResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2012,10 +2016,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the resources of a backup client.
+   * Deletes the resources associated with a backup client.
    * 
    * @remarks
-   * This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+   * Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
    * 
    * @param request - DeleteBackupClientResourceRequest
    * @returns DeleteBackupClientResourceResponse
@@ -2029,8 +2033,8 @@ export default class Client extends OpenApi {
    * Deletes a backup plan.
    * 
    * @remarks
-   * - Deleting a backup plan also deletes the associated backup jobs.
-   * - Deleting a backup plan does not delete existing snapshots.
+   * - Deleting a backup plan performs a cascade delete on the associated backup jobs.
+   * - Deleting a backup plan does not delete existing snapshot files.
    * 
    * @param request - DeleteBackupPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2080,8 +2084,8 @@ export default class Client extends OpenApi {
    * Deletes a backup plan.
    * 
    * @remarks
-   * - Deleting a backup plan also deletes the associated backup jobs.
-   * - Deleting a backup plan does not delete existing snapshots.
+   * - Deleting a backup plan performs a cascade delete on the associated backup jobs.
+   * - Deleting a backup plan does not delete existing snapshot files.
    * 
    * @param request - DeleteBackupPlanRequest
    * @returns DeleteBackupPlanResponse
@@ -2142,7 +2146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+   * Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
    * 
    * @param request - DeleteContainerClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2177,7 +2181,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+   * Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
    * 
    * @param request - DeleteContainerClusterRequest
    * @returns DeleteContainerClusterResponse
@@ -2240,6 +2244,9 @@ export default class Client extends OpenApi {
   /**
    * Deletes an SAP HANA backup plan.
    * 
+   * @remarks
+   * 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+   * 
    * @param request - DeleteHanaBackupPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteHanaBackupPlanResponse
@@ -2283,6 +2290,9 @@ export default class Client extends OpenApi {
   /**
    * Deletes an SAP HANA backup plan.
    * 
+   * @remarks
+   * 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+   * 
    * @param request - DeleteHanaBackupPlanRequest
    * @returns DeleteHanaBackupPlanResponse
    */
@@ -2295,7 +2305,7 @@ export default class Client extends OpenApi {
    * Deletes an SAP HANA instance.
    * 
    * @remarks
-   * If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+   * Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
    * 
    * @param request - DeleteHanaInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2341,7 +2351,7 @@ export default class Client extends OpenApi {
    * Deletes an SAP HANA instance.
    * 
    * @remarks
-   * If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+   * Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
    * 
    * @param request - DeleteHanaInstanceRequest
    * @returns DeleteHanaInstanceResponse
@@ -2413,7 +2423,7 @@ export default class Client extends OpenApi {
    * Deletes a policy.
    * 
    * @remarks
-   * When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+   * Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
    * 
    * @param request - DeletePolicyV2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2447,7 +2457,7 @@ export default class Client extends OpenApi {
    * Deletes a policy.
    * 
    * @remarks
-   * When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+   * Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
    * 
    * @param request - DeletePolicyV2Request
    * @returns DeletePolicyV2Response
@@ -2566,7 +2576,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops protection for Elastic Compute Service (ECS) instance backup.
+   * Cancels protection for an ECS instance backup.
    * 
    * @param request - DeleteUdmEcsInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2597,7 +2607,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops protection for Elastic Compute Service (ECS) instance backup.
+   * Cancels protection for an ECS instance backup.
    * 
    * @param request - DeleteUdmEcsInstanceRequest
    * @returns DeleteUdmEcsInstanceResponse
@@ -2611,8 +2621,8 @@ export default class Client extends OpenApi {
    * Deletes a backup vault.
    * 
    * @remarks
-   *   You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
-   * *   After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+   * - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
+   * - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
    * 
    * @param request - DeleteVaultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2654,8 +2664,8 @@ export default class Client extends OpenApi {
    * Deletes a backup vault.
    * 
    * @remarks
-   *   You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
-   * *   After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+   * - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
+   * - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
    * 
    * @param request - DeleteVaultRequest
    * @returns DeleteVaultResponse
@@ -2669,7 +2679,7 @@ export default class Client extends OpenApi {
    * Stops backup vault replication.
    * 
    * @remarks
-   * You can call this method in the region of the destination backup vault.
+   * Call this operation in the region where the replication target vault is located.
    * 
    * @param request - DeleteVaultReplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2711,7 +2721,7 @@ export default class Client extends OpenApi {
    * Stops backup vault replication.
    * 
    * @remarks
-   * You can call this method in the region of the destination backup vault.
+   * Call this operation in the region where the replication target vault is located.
    * 
    * @param request - DeleteVaultReplicationRequest
    * @returns DeleteVaultReplicationResponse
@@ -2722,7 +2732,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about one or more backup clients that meet the specified conditions.
+   * Queries the details of one or more backup clients that meet the specified conditions.
    * 
    * @param tmpReq - DescribeBackupClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2805,7 +2815,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about one or more backup clients that meet the specified conditions.
+   * Queries the details of one or more backup clients that meet the specified conditions.
    * 
    * @param request - DescribeBackupClientsRequest
    * @returns DescribeBackupClientsResponse
@@ -2816,7 +2826,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries backup jobs that meet the specified criteria.
+   * Queries one or more backup jobs that meet the specified conditions.
    * 
    * @param request - DescribeBackupJobs2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2867,7 +2877,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries backup jobs that meet the specified criteria.
+   * Queries one or more backup jobs that meet the specified conditions.
    * 
    * @param request - DescribeBackupJobs2Request
    * @returns DescribeBackupJobs2Response
@@ -2878,7 +2888,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves one or more backup plans that meet the specified conditions.
+   * Queries one or more backup plans that meet the specified conditions.
    * 
    * @param request - DescribeBackupPlansRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2925,7 +2935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves one or more backup plans that meet the specified conditions.
+   * Queries one or more backup plans that meet the specified conditions.
    * 
    * @param request - DescribeBackupPlansRequest
    * @returns DescribeBackupPlansResponse
@@ -3015,7 +3025,7 @@ export default class Client extends OpenApi {
    * Queries one or more container clusters that meet the specified conditions.
    * 
    * @remarks
-   * Supported only for Container Service for Kubernetes (ACK) integration.
+   * Used only for integration with Container Service for Kubernetes (ACK).
    * 
    * @param request - DescribeContainerClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3061,7 +3071,7 @@ export default class Client extends OpenApi {
    * Queries one or more container clusters that meet the specified conditions.
    * 
    * @remarks
-   * Supported only for Container Service for Kubernetes (ACK) integration.
+   * Used only for integration with Container Service for Kubernetes (ACK).
    * 
    * @param request - DescribeContainerClusterRequest
    * @returns DescribeContainerClusterResponse
@@ -3072,7 +3082,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of container cluster resources.
+   * Queries the resources in a container cluster.
    * 
    * @param request - DescribeContainerResourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3119,7 +3129,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of container cluster resources.
+   * Queries the resources in a container cluster.
    * 
    * @param request - DescribeContainerResourceRequest
    * @returns DescribeContainerResourceResponse
@@ -3176,7 +3186,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+   * Queries the list of data sources.
    * 
    * @param request - DescribeDataSourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3227,7 +3237,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+   * Queries the list of data sources.
    * 
    * @param request - DescribeDataSourcesRequest
    * @returns DescribeDataSourcesResponse
@@ -3238,7 +3248,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+   * Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
    * 
    * @param request - DescribeFeatureTrialInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3269,7 +3279,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+   * Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
    * 
    * @param request - DescribeFeatureTrialInfoRequest
    * @returns DescribeFeatureTrialInfoResponse
@@ -3345,7 +3355,7 @@ export default class Client extends OpenApi {
    * Queries the backup parameters of an SAP HANA database.
    * 
    * @remarks
-   * If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+   * To query the backup retention period of a database, call DescribeHanaRetentionSetting.
    * 
    * @param request - DescribeHanaBackupSettingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3387,7 +3397,7 @@ export default class Client extends OpenApi {
    * Queries the backup parameters of an SAP HANA database.
    * 
    * @remarks
-   * If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+   * To query the backup retention period of a database, call DescribeHanaRetentionSetting.
    * 
    * @param request - DescribeHanaBackupSettingRequest
    * @returns DescribeHanaBackupSettingResponse
@@ -3401,7 +3411,7 @@ export default class Client extends OpenApi {
    * Queries one or more SAP HANA backups that meet the specified conditions.
    * 
    * @remarks
-   * After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+   * After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
    * 
    * @param request - DescribeHanaBackupsAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3499,7 +3509,7 @@ export default class Client extends OpenApi {
    * Queries one or more SAP HANA backups that meet the specified conditions.
    * 
    * @remarks
-   * After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+   * After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
    * 
    * @param request - DescribeHanaBackupsAsyncRequest
    * @returns DescribeHanaBackupsAsyncResponse
@@ -3510,10 +3520,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about SAP HANA databases.
+   * Queries SAP HANA database information.
    * 
    * @remarks
-   * After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+   * After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
    * 
    * @param request - DescribeHanaDatabasesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3560,10 +3570,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about SAP HANA databases.
+   * Queries SAP HANA database information.
    * 
    * @remarks
-   * After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+   * After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
    * 
    * @param request - DescribeHanaDatabasesRequest
    * @returns DescribeHanaDatabasesResponse
@@ -3638,7 +3648,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries one or more SAP HANA restore jobs that meet the specified conditions.
+   * Queries SAP HANA restore jobs that meet the specified conditions.
    * 
    * @param request - DescribeHanaRestoresRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3701,7 +3711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries one or more SAP HANA restore jobs that meet the specified conditions.
+   * Queries SAP HANA restore jobs that meet the specified conditions.
    * 
    * @param request - DescribeHanaRestoresRequest
    * @returns DescribeHanaRestoresResponse
@@ -3712,11 +3722,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the backup retention period of an SAP HANA database.
+   * Queries the retention period of a database.
    * 
    * @remarks
-   *   If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
-   * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+   * - To query the backup parameters of a database, call DescribeHanaBackupSetting.
+   * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
    * 
    * @param request - DescribeHanaRetentionSettingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3755,11 +3765,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the backup retention period of an SAP HANA database.
+   * Queries the retention period of a database.
    * 
    * @remarks
-   *   If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
-   * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+   * - To query the backup parameters of a database, call DescribeHanaBackupSetting.
+   * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
    * 
    * @param request - DescribeHanaRetentionSettingRequest
    * @returns DescribeHanaRetentionSettingResponse
@@ -3989,7 +3999,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tables of a restorable Tablestore instance.
+   * Queries the tables of recoverable Tablestore instances.
    * 
    * @param request - DescribeRecoverableOtsInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4028,7 +4038,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tables of a restorable Tablestore instance.
+   * Queries the tables of recoverable Tablestore instances.
    * 
    * @param request - DescribeRecoverableOtsInstancesRequest
    * @returns DescribeRecoverableOtsInstancesResponse
@@ -4039,7 +4049,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available regions.
+   * Queries the available regions.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DescribeRegionsResponse
@@ -4061,7 +4071,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries available regions.
+   * Queries the available regions.
    * @returns DescribeRegionsResponse
    */
   async describeRegions(): Promise<$_model.DescribeRegionsResponse> {
@@ -4070,7 +4080,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries restore jobs that match specified criteria.
+   * Queries one or more restore jobs that match the specified conditions.
    * 
    * @param request - DescribeRestoreJobs2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4117,7 +4127,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries restore jobs that match specified criteria.
+   * Queries one or more restore jobs that match the specified conditions.
    * 
    * @param request - DescribeRestoreJobs2Request
    * @returns DescribeRestoreJobs2Response
@@ -4256,7 +4266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions that support cross-region replication.
+   * Queries the regions available for cross-region replication of a backup vault.
    * 
    * @param request - DescribeVaultReplicationRegionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4291,7 +4301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions that support cross-region replication.
+   * Queries the regions available for cross-region replication of a backup vault.
    * 
    * @param request - DescribeVaultReplicationRegionsRequest
    * @returns DescribeVaultReplicationRegionsResponse
@@ -4302,7 +4312,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more backup vaults that meet the specified conditions.
+   * Queries the details of one or more backup vaults that meet specific conditions.
    * 
    * @param request - DescribeVaultsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4375,7 +4385,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more backup vaults that meet the specified conditions.
+   * Queries the details of one or more backup vaults that meet specific conditions.
    * 
    * @param request - DescribeVaultsRequest
    * @returns DescribeVaultsResponse
@@ -4386,11 +4396,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an internal mount target created by Cloud Backup.
+   * Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
    * 
    * @remarks
-   * - If the request is successful, the mount target is deleted.
-   * - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status** column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+   * - A successful response indicates that the internal mount point has been deleted.
+   * - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status** of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
+   * 
+   * @deprecated OpenAPI DetachNasFileSystem is deprecated
    * 
    * @param request - DetachNasFileSystemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4437,15 +4449,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an internal mount target created by Cloud Backup.
+   * Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
    * 
    * @remarks
-   * - If the request is successful, the mount target is deleted.
-   * - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status** column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+   * - A successful response indicates that the internal mount point has been deleted.
+   * - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status** of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
+   * 
+   * @deprecated OpenAPI DetachNasFileSystem is deprecated
    * 
    * @param request - DetachNasFileSystemRequest
    * @returns DetachNasFileSystemResponse
    */
+  // Deprecated
   async detachNasFileSystem(request: $_model.DetachNasFileSystemRequest): Promise<$_model.DetachNasFileSystemResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.detachNasFileSystemWithOptions(request, runtime);
@@ -4632,10 +4647,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables an SAP HANA backup plan.
+   * Starts the specified SAP HANA backup plan.
    * 
    * @remarks
-   * To disable the backup plan again, call the DisableHanaBackupPlan operation.
+   * To pause a backup plan, call DisableHanaBackupPlan.
    * 
    * @param request - EnableHanaBackupPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4678,10 +4693,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables an SAP HANA backup plan.
+   * Starts the specified SAP HANA backup plan.
    * 
    * @remarks
-   * To disable the backup plan again, call the DisableHanaBackupPlan operation.
+   * To pause a backup plan, call DisableHanaBackupPlan.
    * 
    * @param request - EnableHanaBackupPlanRequest
    * @returns EnableHanaBackupPlanResponse
@@ -4750,7 +4765,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Execute a policy for one or all bound data sources.
+   * Executes a policy for one or all associated data sources.
    * 
    * @param request - ExecutePolicyV2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4759,6 +4774,10 @@ export default class Client extends OpenApi {
   async executePolicyV2WithOptions(request: $_model.ExecutePolicyV2Request, runtime: $dara.RuntimeOptions): Promise<$_model.ExecutePolicyV2Response> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.all)) {
+      query["All"] = request.all;
+    }
+
     if (!$dara.isNull(request.ruleId)) {
       query["RuleId"] = request.ruleId;
     }
@@ -4795,7 +4814,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Execute a policy for one or all bound data sources.
+   * Executes a policy for one or all associated data sources.
    * 
    * @param request - ExecutePolicyV2Request
    * @returns ExecutePolicyV2Response
@@ -4806,7 +4825,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a Resource Access Management (RAM) policy.
+   * Generates a RAM policy.
    * 
    * @param request - GenerateRamPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4849,7 +4868,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a Resource Access Management (RAM) policy.
+   * Generates a RAM policy.
    * 
    * @param request - GenerateRamPolicyRequest
    * @returns GenerateRamPolicyResponse
@@ -4860,7 +4879,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves basic statistics for Backup.
+   * Retrieves statistics for Backup Essential Edition.
    * 
    * @param request - GetBasicStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4891,7 +4910,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves basic statistics for Backup.
+   * Retrieves statistics for Backup Essential Edition.
    * 
    * @param request - GetBasicStatisticsRequest
    * @returns GetBasicStatisticsResponse
@@ -4902,7 +4921,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains download links of files such as job reports.
+   * Retrieves the download links for files such as task reports.
    * 
    * @param request - GetTempFileDownloadLinkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4933,7 +4952,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains download links of files such as job reports.
+   * Retrieves the download links for files such as task reports.
    * 
    * @param request - GetTempFileDownloadLinkRequest
    * @returns GetTempFileDownloadLinkResponse
@@ -4998,12 +5017,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs backup clients on one or more ECS instances.
+   * Installs the backup client on one or more ECS instances.
    * 
    * @remarks
-   * - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
-   * - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
-   * - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
+   * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+   * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
    * 
    * @param tmpReq - InstallBackupClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5052,12 +5071,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs backup clients on one or more ECS instances.
+   * Installs the backup client on one or more ECS instances.
    * 
    * @remarks
-   * - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
-   * - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
-   * - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
+   * - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+   * - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
    * 
    * @param request - InstallBackupClientsRequest
    * @returns InstallBackupClientsResponse
@@ -5242,8 +5261,7 @@ export default class Client extends OpenApi {
    * Deletes a data source.
    * 
    * @remarks
-   * >Warning: 
-   * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+   * >Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
    * 
    * @param request - RemoveDataSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5277,8 +5295,7 @@ export default class Client extends OpenApi {
    * Deletes a data source.
    * 
    * @remarks
-   * >Warning: 
-   * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+   * >Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
    * 
    * @param request - RemoveDataSourceRequest
    * @returns RemoveDataSourceResponse
@@ -5361,10 +5378,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an SAP HANA database.
+   * Starts the database.
    * 
    * @remarks
-   * To stop the database again, call the StopHanaDatabaseAsync operation.
+   * To stop the database, call StopHanaDatabaseAsync.
    * 
    * @param request - StartHanaDatabaseAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5403,10 +5420,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an SAP HANA database.
+   * Starts the database.
    * 
    * @remarks
-   * To stop the database again, call the StopHanaDatabaseAsync operation.
+   * To stop the database, call StopHanaDatabaseAsync.
    * 
    * @param request - StartHanaDatabaseAsyncRequest
    * @returns StartHanaDatabaseAsyncResponse
@@ -5420,7 +5437,7 @@ export default class Client extends OpenApi {
    * Stops an SAP HANA database.
    * 
    * @remarks
-   * To start the database again, call the StartHanaDatabaseAsync operation.
+   * To start the database, call StartHanaDatabaseAsync.
    * 
    * @param request - StopHanaDatabaseAsyncRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5462,7 +5479,7 @@ export default class Client extends OpenApi {
    * Stops an SAP HANA database.
    * 
    * @remarks
-   * To start the database again, call the StartHanaDatabaseAsync operation.
+   * To start the database, call StartHanaDatabaseAsync.
    * 
    * @param request - StopHanaDatabaseAsyncRequest
    * @returns StopHanaDatabaseAsyncResponse
@@ -5473,12 +5490,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+   * Uninstalls the backup client from one or more ECS instances.
    * 
    * @remarks
-   *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
-   * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-   * *   The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
+   * - You can call the DescribeTask operation to obtain the task result.
+   * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
    * 
    * @param tmpReq - UninstallBackupClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5535,12 +5552,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+   * Uninstalls the backup client from one or more ECS instances.
    * 
    * @remarks
-   *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
-   * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-   * *   The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
+   * - You can call the DescribeTask operation to obtain the task result.
+   * - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
    * 
    * @param request - UninstallBackupClientsRequest
    * @returns UninstallBackupClientsResponse
@@ -5551,10 +5568,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls an HBR client.
+   * Uninstalls an HBR backup client.
    * 
    * @remarks
-   * If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+   * Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
    * 
    * @param request - UninstallClientRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5593,10 +5610,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls an HBR client.
+   * Uninstalls an HBR backup client.
    * 
    * @remarks
-   * If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+   * Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
    * 
    * @param request - UninstallClientRequest
    * @returns UninstallClientResponse
@@ -5736,7 +5753,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a backup client.
    * 
    * @remarks
-   * Applies to updating both legacy and new clients.
+   * Applies to both legacy and new clients.
    * 
    * @param request - UpdateClientSettingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5822,7 +5839,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a backup client.
    * 
    * @remarks
-   * Applies to updating both legacy and new clients.
+   * Applies to both legacy and new clients.
    * 
    * @param request - UpdateClientSettingsRequest
    * @returns UpdateClientSettingsResponse
@@ -5980,10 +5997,10 @@ export default class Client extends OpenApi {
    * Updates an SAP HANA backup plan.
    * 
    * @remarks
-   *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-   * *   You can specify only one type of data source in a backup plan.
-   * *   You can specify only one interval as a backup cycle in a backup plan.
-   * *   Each backup plan allows you to back up data to only one backup vault.
+   * - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. 
+   * - A backup plan supports only one data source. 
+   * - A backup plan supports only a single backup cycle policy with a fixed interval.
+   * - A backup plan can back up data to only one backup vault.
    * 
    * @param request - UpdateHanaBackupPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6041,10 +6058,10 @@ export default class Client extends OpenApi {
    * Updates an SAP HANA backup plan.
    * 
    * @remarks
-   *   A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
-   * *   You can specify only one type of data source in a backup plan.
-   * *   You can specify only one interval as a backup cycle in a backup plan.
-   * *   Each backup plan allows you to back up data to only one backup vault.
+   * - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. 
+   * - A backup plan supports only one data source. 
+   * - A backup plan supports only a single backup cycle policy with a fixed interval.
+   * - A backup plan can back up data to only one backup vault.
    * 
    * @param request - UpdateHanaBackupPlanRequest
    * @returns UpdateHanaBackupPlanResponse
@@ -6058,7 +6075,7 @@ export default class Client extends OpenApi {
    * Updates the backup parameters of an SAP HANA database.
    * 
    * @remarks
-   * You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+   * To update the retention period for database backups, call UpdateHanaRetentionSetting.
    * 
    * @param request - UpdateHanaBackupSettingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6128,7 +6145,7 @@ export default class Client extends OpenApi {
    * Updates the backup parameters of an SAP HANA database.
    * 
    * @remarks
-   * You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+   * To update the retention period for database backups, call UpdateHanaRetentionSetting.
    * 
    * @param request - UpdateHanaBackupSettingRequest
    * @returns UpdateHanaBackupSettingResponse
@@ -6224,8 +6241,8 @@ export default class Client extends OpenApi {
    * Updates the backup retention period of an SAP HANA database.
    * 
    * @remarks
-   *   If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
-   * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+   * - To update the backup parameters of a database, call UpdateHanaBackupSetting.
+   * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
    * 
    * @param request - UpdateHanaRetentionSettingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6279,8 +6296,8 @@ export default class Client extends OpenApi {
    * Updates the backup retention period of an SAP HANA database.
    * 
    * @remarks
-   *   If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
-   * *   Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+   * - To update the backup parameters of a database, call UpdateHanaBackupSetting.
+   * - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
    * 
    * @param request - UpdateHanaRetentionSettingRequest
    * @returns UpdateHanaRetentionSettingResponse
@@ -6443,7 +6460,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration information about the backup vault.
+   * Updates the configurations of a backup vault.
    * 
    * @param request - UpdateVaultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6490,7 +6507,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration information about the backup vault.
+   * Updates the configurations of a backup vault.
    * 
    * @param request - UpdateVaultRequest
    * @returns UpdateVaultResponse
@@ -6501,12 +6518,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+   * Upgrades the backup client for one or more ECS instances.
    * 
    * @remarks
-   *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
-   * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-   * *   The timeout period of an asynchronous job is 15 minutes.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
+   * - You can call DescribeTask to obtain the task result.
+   * - The task timeout period is 15 minutes.
    * 
    * @param tmpReq - UpgradeBackupClientsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6563,12 +6580,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+   * Upgrades the backup client for one or more ECS instances.
    * 
    * @remarks
-   *   This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
-   * *   You can call the DescribeTask operation to query the execution result of an asynchronous job.
-   * *   The timeout period of an asynchronous job is 15 minutes.
+   * - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
+   * - You can call DescribeTask to obtain the task result.
+   * - The task timeout period is 15 minutes.
    * 
    * @param request - UpgradeBackupClientsRequest
    * @returns UpgradeBackupClientsResponse
@@ -6579,10 +6596,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades the Cloud Backup client.
+   * Upgrades an HBR backup client.
    * 
    * @remarks
-   * Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+   * This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
    * 
    * @param request - UpgradeClientRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6621,10 +6638,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades the Cloud Backup client.
+   * Upgrades an HBR backup client.
    * 
    * @remarks
-   * Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+   * This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
    * 
    * @param request - UpgradeClientRequest
    * @returns UpgradeClientResponse

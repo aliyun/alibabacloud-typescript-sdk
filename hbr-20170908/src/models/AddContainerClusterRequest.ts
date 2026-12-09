@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddContainerClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.
+   * The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AddContainerClusterRequest extends $dara.Model {
   clusterType?: string;
   /**
    * @remarks
-   * The description of the cluster.
+   * The description.
    * 
    * @example
    * description ack pv backup
@@ -23,7 +23,7 @@ export class AddContainerClusterRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the cluster that you want to register.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class AddContainerClusterRequest extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * ack_pv_backup_location
@@ -41,10 +41,9 @@ export class AddContainerClusterRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The network type of the cluster. Valid values:
-   * 
-   * *   **CLASSIC**: the classic network
-   * *   **VPC**: a virtual private cloud (VPC)
+   * The network type. Valid values:
+   * * **CLASSIC**: classic network.
+   * * **VPC**: VPC.
    * 
    * This parameter is required.
    * 

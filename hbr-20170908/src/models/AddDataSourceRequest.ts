@@ -13,26 +13,23 @@ export class AddDataSourceRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The connection information for the data source. Examples:
-   * 
-   * - Local NAS data source:
-   *   {
-   *   "dataServerAddresses": [
-   *   {
-   *   "host": "123.123.123.123",
-   *   "port": "8080"
-   *   }
-   *   ],
-   *   "sharePath": "/share",
-   *   "mountOptions": "vers=3",
-   *   "fileSystemType": "nfs"
-   *   }
-   * 
-   * - CPFS AI-Computing Edition data source:
-   *   {"vpcMountTarget":"cpfs-010wn\\*\\*\\*wy-vpc-ta\\*\\*\\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
-   * 
+   * The connection information of the data source, which describes how to access the data source. Examples:
+   * - On-premises NAS data source:
+   * {
+   *     "dataServerAddresses": [
+   *         {
+   *             "host": "123.123.123.123",
+   *             "port": "8080"
+   *         }
+   *     ],
+   *     "sharePath": "/share",
+   *     "mountOptions": "vers=3",
+   *     "fileSystemType": "nfs"
+   * }
+   * - CPFS for AI data source:
+   * {"vpcMountTarget":"cpfs-010wn\*\*\*wy-vpc-ta\*\*\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
    * - Other large-scale file system data source:
-   *   {"path":"/mnt"}
+   * {"path":"/mnt"}
    * 
    * @example
    * {
@@ -50,19 +47,17 @@ export class AddDataSourceRequest extends $dara.Model {
   connectionInfo?: string;
   /**
    * @remarks
-   * The access credential for the data source. This parameter is required for local NAS (SMB) data sources and for OSS- or S3-compatible data sources. Examples:
-   * 
-   * - Local NAS data source (SMB protocol):
-   *   {
-   *   "mountUsername": "\\*\\*\\*\\*\\*",
-   *   "mountPassword": "\\*\\*\\*\\*\\*"
-   *   }
-   * 
-   * - OSS-compatible or S3-compatible data source:
-   *   {
-   *   "accessKeyId": "\\*\\*\\*\\*\\*",
-   *   "accessKeySecret": "\\*\\*\\*\\*\\*"
-   *   }
+   * The access credential for the data source. This parameter is required for on-premises NAS data sources that use the SMB protocol, OSS protocol-compatible data sources, and S3 protocol-compatible data sources. Examples:
+   * - On-premises NAS data source (SMB protocol):
+   * {
+   *     "mountUsername": "\*\*\*\*\*",
+   *     "mountPassword": "\*\*\*\*\*"
+   * }
+   * - OSS protocol-compatible data source or S3 protocol-compatible data source:
+   * {
+   *     "accessKeyId": "\*\*\*\*\*",
+   *     "accessKeySecret": "\*\*\*\*\*"
+   * }
    * 
    * @example
    * {
@@ -93,7 +88,7 @@ export class AddDataSourceRequest extends $dara.Model {
   dataSourceType?: string;
   /**
    * @remarks
-   * A filter that specifies the files to exclude. This parameter applies only to data source analysis with the archive feature.
+   * The filter that specifies the files to be excluded. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.
    * 
    * @example
    * ["/home/alice/log"]
@@ -101,7 +96,7 @@ export class AddDataSourceRequest extends $dara.Model {
   exclude?: string;
   /**
    * @remarks
-   * A filter that specifies the files to include. This parameter applies only to data source analysis with the archive feature.
+   * The filter that specifies the files to be included. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.
    * 
    * @example
    * ["/home/alice", "/home/bob"]
@@ -109,13 +104,10 @@ export class AddDataSourceRequest extends $dara.Model {
   include?: string;
   /**
    * @remarks
-   * The index level. This parameter applies only to data source analysis with the archive feature.
-   * 
-   * - `OFF`: No index is created.
-   * 
-   * - `META`: A metadata index is created.
-   * 
-   * - `ALL`: A full-text index is created. (Deprecated)
+   * The index level. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios. Valid values:
+   * - OFF: No index is created.
+   * - META: metadata index
+   * - ALL: full-text index (deprecated)
    * 
    * @example
    * META
@@ -123,7 +115,7 @@ export class AddDataSourceRequest extends $dara.Model {
   indexLevel?: string;
   /**
    * @remarks
-   * The options for data source analysis. This parameter applies only to data source analysis with the archive feature.
+   * The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.
    * 
    * @example
    * {}
@@ -131,12 +123,12 @@ export class AddDataSourceRequest extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * A list of paths for data source analysis. This parameter applies only to data source analysis with the archive feature.
+   * The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.
    */
   path?: string[];
   /**
    * @remarks
-   * The execution schedule. This parameter applies only to data source analysis with the archive feature. The format `I|{startTime}|{interval}` specifies a task that runs at a defined interval starting from `{startTime}`. `{interval}` is an ISO 8601 duration. For example, `PT1H` specifies a one-hour interval, and `P1D` specifies a one-day interval.
+   * The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed at an interval of {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
    * 
    * @example
    * I|1729493847|P1D
@@ -144,7 +136,7 @@ export class AddDataSourceRequest extends $dara.Model {
   schedule?: string;
   /**
    * @remarks
-   * The rate limiting settings. This parameter applies only to data source analysis with the archive feature.
+   * The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.
    * 
    * @example
    * 6:21:10240

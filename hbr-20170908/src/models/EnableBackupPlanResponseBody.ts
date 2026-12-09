@@ -13,7 +13,7 @@ export class EnableBackupPlanResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+   * The response message. If the call is successful, \`successful\` is returned. If the call fails, an error message is returned.
    * 
    * @example
    * successful

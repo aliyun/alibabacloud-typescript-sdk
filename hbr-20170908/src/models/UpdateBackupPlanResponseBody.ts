@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBackupPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class UpdateBackupPlanResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+   * The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class UpdateBackupPlanResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -29,11 +29,10 @@ export class UpdateBackupPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

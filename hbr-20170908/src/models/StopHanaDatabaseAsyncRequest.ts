@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StopHanaDatabaseAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The SAP HANA instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class StopHanaDatabaseAsyncRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * This parameter is required.
    * 

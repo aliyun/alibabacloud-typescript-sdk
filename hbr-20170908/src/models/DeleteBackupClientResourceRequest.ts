@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupClientResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of client IDs. The list can contain up to 100 client IDs.
+   * The list of client IDs. You can specify up to 100 client IDs.
    * 
    * This parameter is required.
    * 
    * @example
-   * ["c-*********************"]
+   * [\"c-********\"]
    */
   clientIds?: { [key: string]: any };
   static names(): { [key: string]: string } {

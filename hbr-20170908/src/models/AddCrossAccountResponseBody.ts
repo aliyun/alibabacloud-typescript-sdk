@@ -13,7 +13,7 @@ export class AddCrossAccountResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+   * The response message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
    * 
    * @example
    * successful
@@ -29,11 +29,10 @@ export class AddCrossAccountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -40,9 +40,6 @@ export class DescribeUdmSnapshotsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The list of snapshot IDs.
-   * 
-   * @example
-   * [\\"s-000e3vhhu62xsm6v92r0\\"]
    */
   snapshotIdsShrink?: string;
   /**

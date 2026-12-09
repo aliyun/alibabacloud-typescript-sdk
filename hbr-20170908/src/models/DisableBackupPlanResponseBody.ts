@@ -13,7 +13,7 @@ export class DisableBackupPlanResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. \\`successful\\` is returned if the request is successful. An error message is returned if the request fails.
+   * The returned message. \`successful\` is returned if the request is successful. An error message is returned if the request fails.
    * 
    * @example
    * successful

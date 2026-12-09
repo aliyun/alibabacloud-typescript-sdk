@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteBackupPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.
+   * The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
    * 
    * @example
    * STANDARD
@@ -31,12 +31,10 @@ export class ExecuteBackupPlanRequest extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * The type of the data source. Valid values:
+   * The data source type. Valid values:
    * 
    * - **ECS_FILE**: Backs up ECS files.
-   * 
    * - **OSS**: Backs up Alibaba Cloud OSS.
-   * 
    * - **NAS**: Backs up Alibaba Cloud NAS.
    * 
    * @example

@@ -13,7 +13,7 @@ export class DeleteAirEcsInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+   * The return message. successful is returned for a successful request, and an error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -29,10 +29,10 @@ export class DeleteAirEcsInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * - false: The request failed.
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -40,7 +40,7 @@ export class DeleteAirEcsInstanceResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The asynchronous task ID. You can call DescribeTask to obtain the task result.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.
    * 
    * @example
    * t-*********************

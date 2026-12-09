@@ -5,25 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRestoreJobs2RequestFilters extends $dara.Model {
   /**
    * @remarks
-   * The filter key. Valid values:
-   * 
-   * - **RegionId**: region ID
-   * 
-   * - **PlanId**: backup plan ID
-   * 
-   * - **JobId**: backup job ID
-   * 
-   * - **VaultId**: vault ID
-   * 
-   * - **InstanceId**: ECS instance ID
-   * 
-   * - **Bucket**: OSS bucket name
-   * 
-   * - **FileSystemId**: file system ID
-   * 
-   * - **Status**: job status
-   * 
-   * - **CompleteTime**: completion time
+   * The key in the query filter. Valid values:
+   *   - **RegionId**: The region ID.
+   *   - **PlanId**: Instance ID of the backup plan.
+   *   - **JobId**: Instance ID of the backup job.
+   *   - **VaultId**: Instance ID of the backup vault.
+   *   - **InstanceId**: Instance ID of the ECS instance.
+   *   - **Bucket**: The name of the OSS bucket.
+   *   - **FileSystemId**: Instance ID of the file system.
+   *   - **Status**: The status of the job.
+   *   - **CompleteTime**: The end time of the job.
    * 
    * @example
    * VaultId
@@ -31,25 +22,17 @@ export class DescribeRestoreJobs2RequestFilters extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The matching method. The default value is IN. Valid values:
+   * The matching operator. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
+   *   - **EQUAL**: Equal to.
+   *   - **NOT_EQUAL**: Not equal to.
+   *   - **GREATER_THAN**: Greater than.
+   *   - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
+   *   - **LESS_THAN**: Less than.
+   *   - **LESS_THAN_OR_EQUAL**: Less than or equal to.
+   *   - **BETWEEN**: Between. The value is a JSON array in the format of `[lower_bound,upper_bound]`.
+   *   - **IN**: In. The value is an array.
    * 
-   * - **EQUAL**: Equal to
-   * 
-   * - **NOT_EQUAL**: Not equal to
-   * 
-   * - **GREATER_THAN**: Greater than
-   * 
-   * - **GREATER_THAN_OR_EQUAL**: Greater than or equal to
-   * 
-   * - **LESS_THAN**: Less than
-   * 
-   * - **LESS_THAN_OR_EQUAL**: Less than or equal to
-   * 
-   * - **BETWEEN**: The value is within a specified range. The `Values` parameter must be a JSON array in the `[min, max]` format.
-   * 
-   * - **IN**: The value is in a specified set. The `Values` parameter must be an array.
-   * 
-   * > The IN operator is not supported when `Key` is **CompleteTime**.
+   * > When you use **CompleteTime** as the key, the IN operator is not supported.
    * 
    * @example
    * IN
@@ -57,7 +40,7 @@ export class DescribeRestoreJobs2RequestFilters extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * An array of values for the specified filter key.
+   * The values to match in the query filter.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -91,7 +74,7 @@ export class DescribeRestoreJobs2RequestFilters extends $dara.Model {
 export class DescribeRestoreJobs2Request extends $dara.Model {
   /**
    * @remarks
-   * The edition. Valid values: `BASIC` and `STANDARD`. Default value: `STANDARD`.
+   * The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
    * 
    * @example
    * STANDARD
@@ -99,7 +82,7 @@ export class DescribeRestoreJobs2Request extends $dara.Model {
   edition?: string;
   /**
    * @remarks
-   * The filter conditions.
+   * The key-value pairs in the query filter.
    */
   filters?: DescribeRestoreJobs2RequestFilters[];
   /**
@@ -112,7 +95,7 @@ export class DescribeRestoreJobs2Request extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -120,19 +103,14 @@ export class DescribeRestoreJobs2Request extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The data source type. Valid values:
-   * 
-   * - **ECS_FILE**: Restores ECS files.
-   * 
-   * - **OSS**: Restores OSS objects.
-   * 
-   * - **NAS**: Restores NAS files.
-   * 
-   * - **COMMON_FILE_SYSTEM**: Restores data to a CPFS file system.
-   * 
-   * - **OTS_TABLE**: Restores an OTS table.
-   * 
-   * - **UDM_ECS_ROLLBACK**: Restores an entire ECS instance.
+   * The type of the restore job. Valid values:
+   *   - **ECS_FILE**: Restores data to ECS files.
+   *   - **OSS**: Restores data to Alibaba Cloud OSS.
+   *   - **NAS**: Restores data to Alibaba Cloud NAS.
+   *   - **COMMON_FILE_SYSTEM**: Restores data to Cloud Paralleled File System (CPFS) with an agent.
+   *   - **OTS_TABLE**: Restores data to Alibaba Cloud Tablestore.
+   *   - **UDM_ECS_ROLLBACK**: Restores data to an Alibaba Cloud ECS instance.
+   *   - **CPFS**: Restores data to CPFS agentless.
    * 
    * @example
    * ECS_FILE

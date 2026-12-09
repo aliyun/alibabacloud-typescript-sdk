@@ -207,7 +207,7 @@ export class SearchHistoricalSnapshotsResponseBodySnapshots extends $dara.Model 
 export class SearchHistoricalSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. A value of 200 indicates success.
+   * The return code. 200 indicates success.
    * 
    * @example
    * 200
@@ -223,7 +223,7 @@ export class SearchHistoricalSnapshotsResponseBody extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+   * The return message. successful is returned for successful requests, and an error message is returned for failed requests.
    * 
    * @example
    * successful
@@ -231,7 +231,7 @@ export class SearchHistoricalSnapshotsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token required to retrieve the next page of snapshots.
+   * The token that is used to retrieve the next page of snapshots.
    * 
    * @example
    * BE
@@ -248,7 +248,7 @@ export class SearchHistoricalSnapshotsResponseBody extends $dara.Model {
   snapshots?: SearchHistoricalSnapshotsResponseBodySnapshots;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request was successful. Valid values:
    * 
    * - true: The request was successful.
    * - false: The request failed.

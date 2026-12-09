@@ -13,7 +13,7 @@ export class DeleteSnapshotResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. The value "successful" is returned for a success response. An error message is returned for a failure response.
+   * The returned message. Generally, successful is returned for a successful request, and a specific error message is returned for a failed request.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class DeleteSnapshotResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -29,9 +29,9 @@ export class DeleteSnapshotResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
+   * - true: The request is successful.
    * - false: The request failed.
    * 
    * @example

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dara.Model {
   /**
    * @remarks
-   * The configuration file for catalog backup.
+   * The configuration file for catalog backups.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -13,10 +13,9 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   catalogBackupParameterFile?: string;
   /**
    * @remarks
-   * Indicates whether Backint is used to back up catalogs. Valid values:
-   * 
-   * *   true: Backint is used to back up catalogs.
-   * *   false: Backint is not used to back up catalogs.
+   * Indicates whether Backint is used for catalog backups. Valid values:
+   * - true: Backint is used.
+   * - false: Backint is not used.
    * 
    * @example
    * false
@@ -24,7 +23,7 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   catalogBackupUsingBackint?: boolean;
   /**
    * @remarks
-   * The configuration file for data backup.
+   * The configuration file for data backups.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -41,9 +40,8 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   /**
    * @remarks
    * Indicates whether automatic log backup is enabled. Valid values:
-   * 
-   * *   **true**: Automatic log backup is enabled.
-   * *   **false**: Automatic log backup is disabled.
+   * - **true**: Automatic log backup is enabled.
+   * - **false**: Automatic log backup is not enabled.
    * 
    * @example
    * true
@@ -51,7 +49,7 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   enableAutoLogBackup?: boolean;
   /**
    * @remarks
-   * The configuration file for log backup.
+   * The configuration file for log backups.
    * 
    * @example
    * /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
@@ -59,7 +57,7 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   logBackupParameterFile?: string;
   /**
    * @remarks
-   * The interval at which logs are backed up. Unit: seconds.
+   * The log backup time interval, in seconds.
    * 
    * @example
    * 900
@@ -67,10 +65,9 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
   logBackupTimeout?: number;
   /**
    * @remarks
-   * Indicates whether Backint is used to back up logs. Valid values:
-   * 
-   * *   true: Backint is used to back up logs.
-   * *   false: Backint is not used to back up logs.
+   * Indicates whether log backups are stored in Backint. Valid values:
+   * - true: Log backups are stored in Backint.
+   * - false: Log backups are not stored in Backint.
    * 
    * @example
    * true
@@ -114,7 +111,7 @@ export class DescribeHanaBackupSettingResponseBodyHanaBackupSetting extends $dar
 export class DescribeHanaBackupSettingResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the call is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -127,7 +124,7 @@ export class DescribeHanaBackupSettingResponseBody extends $dara.Model {
   hanaBackupSetting?: DescribeHanaBackupSettingResponseBodyHanaBackupSetting;
   /**
    * @remarks
-   * The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+   * The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -143,10 +140,9 @@ export class DescribeHanaBackupSettingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
-   * 
-   * *   true: The call is successful.
-   * *   false: The call fails.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

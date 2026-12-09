@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExecutePolicyV2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Return code, 200 indicates success.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class ExecutePolicyV2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Backup job ID.
+   * The backup job ID.
    * 
    * @example
    * job-*********************
@@ -21,7 +21,7 @@ export class ExecutePolicyV2ResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * Description of the return message, usually returns \\"successful\\" on success, and corresponding error messages on failure.
+   * The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -29,7 +29,7 @@ export class ExecutePolicyV2ResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * F4EEB401-DD21-588D-AE3B-1E835C7655E1
@@ -37,10 +37,10 @@ export class ExecutePolicyV2ResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: Success
-   * - false: Failure
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

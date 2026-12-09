@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVaultReplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the source region. If you leave this parameter empty, the region where you call the API is used.
+   * The region ID of the replication source. If this parameter is not specified, the default value is the region where the API operation is called.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class DeleteVaultReplicationRequest extends $dara.Model {
   replicationSourceRegionId?: string;
   /**
    * @remarks
-   * The ID of the source backup vault.
+   * The ID of the replication source vault.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DeleteVaultReplicationRequest extends $dara.Model {
   replicationSourceVaultId?: string;
   /**
    * @remarks
-   * The ID of the destination backup vault.
+   * The ID of the replication target vault.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHanaDatabasesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The SAP HANA instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeHanaDatabasesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1

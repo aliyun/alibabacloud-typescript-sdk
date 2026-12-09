@@ -13,7 +13,7 @@ export class DescribeContainerResourceRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number for paged queries. Pages start from 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -30,8 +30,7 @@ export class DescribeContainerResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The resource ID.
-   * 
-   * - **ResourceType=PV**: The persistent volume ID.
+   * - If **ResourceType** is set to **PV**, the value indicates the persistent volume ID.
    * 
    * @example
    * a9ab843d-****-****-8e46-1d67a82128a7
@@ -39,9 +38,9 @@ export class DescribeContainerResourceRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource type. Valid value:
+   * The resource type. Valid values:
    * 
-   * - **PV**: persistent volume (PV).
+   * - **PV**: persistent volume.
    * 
    * @example
    * PV

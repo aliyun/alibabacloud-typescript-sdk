@@ -272,7 +272,7 @@ export class DescribeRestoreJobs2ResponseBodyRestoreJobs extends $dara.Model {
 export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the request was successful.
+   * The HTTP status code. A status code of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -280,7 +280,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message. If the request is successful, "successful" is returned. Otherwise, an error message is returned.
+   * The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -288,7 +288,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number of the returned page. Pages start from 1. Default: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -296,7 +296,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 1
@@ -304,24 +304,22 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
    */
   requestId?: string;
   /**
-   * @remarks
-   * A container for the restore job details.
+   * @example
+   * {\"RestoreJob\": []}
    */
   restoreJobs?: DescribeRestoreJobs2ResponseBodyRestoreJobs;
   /**
    * @remarks
-   * Indicates whether the request was successful.
-   * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -329,7 +327,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of entries returned.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecoverableOtsInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The name of the RAM role created for the source account for cross-account backup.
    * 
    * @example
    * hbrcrossrole
@@ -13,10 +13,9 @@ export class DescribeRecoverableOtsInstancesRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
-   * 
-   * *   SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.
-   * *   CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.
+   * The cross-account backup type. Valid values: 
+   * - SELF_ACCOUNT: Same-account backup. 
+   * - CROSS_ACCOUNT: Cross-account backup.
    * 
    * @example
    * CROSS_ACCOUNT
@@ -24,7 +23,7 @@ export class DescribeRecoverableOtsInstancesRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+   * The Alibaba Cloud UID of the source account used for cross-account backup.
    * 
    * @example
    * 1440155109798732

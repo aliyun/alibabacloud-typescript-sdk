@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateClientSettingsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local File Backup and ECS File Backup Essential Edition.
+   * Specifies whether to send alerts for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   alertOnPartialComplete?: boolean;
   /**
    * @remarks
-   * The backup client ID.
+   * The ID of the backup client.
    * 
    * This parameter is required.
    * 
@@ -23,9 +23,9 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The data plane access point type. Valid values:
+   * The type of the data plane access point. Valid values:
    * * **PUBLIC**: public network
-   * * **VPC**: VPC network
+   * * **VPC**: VPC
    * * **CLASSIC**: classic network
    * 
    * @example
@@ -34,10 +34,10 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   dataNetworkType?: string;
   /**
    * @remarks
-   * The data plane proxy setting. Valid values:
-   * * **DISABLE**: does not use a proxy.
-   * * **USE_CONTROL_PROXY** (default): uses the same configuration as the control plane.
-   * * **CUSTOM**: uses a custom configuration (HTTP protocol).
+   * The data plane proxy settings. Valid values:
+   * * **DISABLE**: Disables the proxy.
+   * * **USE_CONTROL_PROXY** (default): Uses the same configuration as the control plane.
+   * * **CUSTOM**: Uses a custom configuration (HTTP protocol).
    * 
    * @example
    * USE_CONTROL_PROXY
@@ -53,7 +53,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   maxCpuCore?: number;
   /**
    * @remarks
-   * The maximum memory that the client can use, in bytes. Only version 2.13.0 and later are supported.
+   * The maximum memory that the client can use, in bytes. This parameter is supported only in version 2.13.0 and later.
    * 
    * @example
    * 4096
@@ -69,7 +69,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   maxWorker?: number;
   /**
    * @remarks
-   * The IP address of the custom data plane proxy server host.
+   * The IP address of the custom data plane proxy server.
    * 
    * @example
    * 192.168.11.100
@@ -80,12 +80,12 @@ export class UpdateClientSettingsRequest extends $dara.Model {
    * The password of the custom data plane proxy server.
    * 
    * @example
-   * ******
+   * Abc******xyz
    */
   proxyPassword?: string;
   /**
    * @remarks
-   * The port of the custom data plane proxy server host.
+   * The port of the custom data plane proxy server.
    * 
    * @example
    * 3128
@@ -101,7 +101,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   proxyUser?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-*********************
@@ -109,8 +109,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Specifies whether to use HTTPS to transmit data plane data.
-   * 
+   * Specifies whether to use HTTPS to transmit data plane data. Valid values:
    * - true: Uses HTTPS for transmission.
    * - false: Uses HTTP for transmission.
    * 
@@ -120,7 +119,7 @@ export class UpdateClientSettingsRequest extends $dara.Model {
   useHttps?: boolean;
   /**
    * @remarks
-   * The backup vault ID. This parameter is required for legacy clients.
+   * The ID of the backup vault. This parameter is required for legacy clients.
    * 
    * @example
    * v-*********************

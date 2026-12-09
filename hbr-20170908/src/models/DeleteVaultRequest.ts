@@ -13,7 +13,7 @@ export class DeleteVaultRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The token.
+   * The token content.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a*

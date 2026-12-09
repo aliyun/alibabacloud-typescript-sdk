@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartHanaDatabaseAsyncResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class StartHanaDatabaseAsyncResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The returned message. If the call is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class StartHanaDatabaseAsyncResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -29,10 +29,9 @@ export class StartHanaDatabaseAsyncResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   true
-   * *   false
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true
@@ -40,7 +39,7 @@ export class StartHanaDatabaseAsyncResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the job that is used to initialize the backup vault. You can call the DescribeTask operation to query the job status.
+   * The ID of the backup vault initialization task. You can call the DescribeTask operation to query the task status.
    * 
    * @example
    * t-000bjt479yefheij1o0x

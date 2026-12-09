@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddCrossAccountRequest extends $dara.Model {
   /**
    * @remarks
-   * The alias. The maximum length is 32 characters. This parameter is not required for cross-account backups that are configured based on a resource directory.
+   * The alias, which can be up to 32 characters in length. This parameter is not required when cross-account backup is configured based on a resource directory.
    * 
    * @example
    * Source account 1
@@ -13,7 +13,7 @@ export class AddCrossAccountRequest extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The name of the RAM role for the account to back up. This parameter is used when you configure a cross-account backup by assuming a RAM role.
+   * The name of the RAM role of the account to be backed up when cross-account backup is configured based on RAM role assumption.
    * 
    * @example
    * hbrcrossrole
@@ -21,11 +21,9 @@ export class AddCrossAccountRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * The type of cross-account backup. Valid values:
-   * 
-   * - **CROSS_ACCOUNT**: Configures a cross-account backup by assuming a RAM role.
-   * 
-   * - **CROSS_ACCOUNT_BY_RD**: Configures a cross-account backup based on a resource directory.
+   * The cross-account backup type. Valid values:
+   * - **CROSS_ACCOUNT**: Cross-account backup based on RAM role assumption.
+   * - **CROSS_ACCOUNT_BY_RD**: Cross-account backup based on a resource directory.
    * 
    * @example
    * CROSS_ACCOUNT
@@ -33,7 +31,7 @@ export class AddCrossAccountRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The UID of the account to back up.
+   * The UID of the account to be backed up.
    * 
    * @example
    * 1589753xxxxxx625

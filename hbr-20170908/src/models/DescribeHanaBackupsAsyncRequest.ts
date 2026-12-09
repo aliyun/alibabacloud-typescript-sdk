@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The SAP HANA instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * BPD
@@ -23,10 +23,9 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * Specifies whether to include differential backups in the query results. Valid values:
-   * 
-   * *   true: includes differential backups.
-   * *   false: excludes differential backups.
+   * Specifies whether to include differential backups. Valid values:
+   * - true: Includes differential backups.
+   * - false: Does not include differential backups.
    * 
    * @example
    * false
@@ -34,10 +33,9 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   includeDifferential?: boolean;
   /**
    * @remarks
-   * Specifies whether to include incremental backups in the query results. Valid values:
-   * 
-   * *   true: includes incremental backups.
-   * *   false: excludes incremental backups.
+   * Specifies whether to include incremental backups. Valid values:
+   * - true: Includes incremental backups.
+   * - false: Does not include incremental backups.
    * 
    * @example
    * true
@@ -45,10 +43,9 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   includeIncremental?: boolean;
   /**
    * @remarks
-   * Specifies whether to include log backups in the query results. Valid values:
-   * 
-   * *   true: includes log backups.
-   * *   false: excludes log backups.
+   * Specifies whether to include log backups. Valid values:
+   * - true: Includes log backups.
+   * - false: Does not include log backups.
    * 
    * @example
    * true
@@ -56,7 +53,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   includeLog?: boolean;
   /**
    * @remarks
-   * The log position to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+   * The log position. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
    * 
    * @example
    * 0
@@ -65,11 +62,10 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   /**
    * @remarks
    * The recovery mode. Valid values:
-   * 
-   * *   **RECOVERY_TO_MOST_RECENT**: restores the database to the recently available state to which the database has been backed up.
-   * *   **RECOVERY_TO_POINT_IN_TIME**: restores the database to a specified point in time.
-   * *   **RECOVERY_TO_SPECIFIC_BACKUP**: restores the database to a specified backup.
-   * *   **RECOVERY_TO_LOG_POSITION**: restores the database to a specified log position.
+   * - **RECOVERY_TO_MOST_RECENT**: Most recent time. Restores the database to the most recent available state from backups.
+   * - **RECOVERY_TO_POINT_IN_TIME**: Point in time. Restores the database to a specific point in time.
+   * - **RECOVERY_TO_SPECIFIC_BACKUP**: Specific backup. Restores the database to a specified database backup.
+   * - **RECOVERY_TO_LOG_POSITION**: Log position. Restores the database to a specified log position.
    * 
    * @example
    * RECOVERY_TO_SPECIFIC_BACKUP
@@ -77,7 +73,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -85,7 +81,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -93,7 +89,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The point in time to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_POINT_IN_TIME**. Cloud Backup restores the database to a state closest to the specified point in time.
+   * The point in time to which you want to restore the database. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_POINT_IN_TIME**. The system restores the database to the state closest to this point in time.
    * 
    * @example
    * 1649851200
@@ -109,7 +105,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The name of the source system. This parameter specifies the name of the source database that you want to restore. You must set the parameter in the `<Source database name>@SID` format.
+   * The name of the source system. This parameter specifies the name of the source database to restore. Format: `Source database name@SID`.
    * 
    * @example
    * P01@HP1
@@ -117,7 +113,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the source SAP HANA instance.
+   * The source SAP HANA instance ID.
    * 
    * @example
    * cl-0000g3m******5cj
@@ -125,10 +121,9 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   sourceClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to restore the database to a different instance.
-   * 
-   * *   true: restores the database to a different instance.
-   * *   false: restores the database within the same instance.
+   * Specifies whether to perform cross-instance recovery. Valid values:
+   * - true: Performs cross-instance recovery.
+   * - false: Does not perform cross-instance recovery.
    * 
    * @example
    * true
@@ -136,10 +131,9 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   systemCopy?: boolean;
   /**
    * @remarks
-   * Specifies whether Backint is used. Valid values:
-   * 
-   * *   true: Backint is used.
-   * *   false: Backint is not used.
+   * Specifies whether to use Backint. Valid values:
+   * - true: Uses Backint.
+   * - false: Does not use Backint.
    * 
    * @example
    * false
@@ -155,7 +149,7 @@ export class DescribeHanaBackupsAsyncRequest extends $dara.Model {
   vaultId?: string;
   /**
    * @remarks
-   * The ID of the volume that you want to restore. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+   * The ID of the volume to restore. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
    * 
    * @example
    * 0

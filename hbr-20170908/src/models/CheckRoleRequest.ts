@@ -6,16 +6,16 @@ export class CheckRoleRequest extends $dara.Model {
   /**
    * @remarks
    * The role type. Valid values:
-   * - EcsRole: access permissions for ECS resources
-   * - CsgRole: permissions to back up Cloud Storage Gateway resources
-   * - NasRole: permissions to back up NAS resources
-   * - OssRole: permissions to back up OSS resources
-   * - UdmRole: permissions to back up entire ECS instances
-   * - VMwareLocalRole: permissions to back up on-premises VMware virtual machines
-   * - VMwareCloudRole: permissions to back up cloud-based VMware virtual machines
-   * - EcsBackupRole: permissions for ECS backup
-   * - OtsRole: permissions to back up OTS resources
-   * - CrossAccountRole: permissions for cross-account backup
+   * - EcsRole: ECS resource access permissions.
+   * - CsgRole: Cloud Storage Gateway backup permissions.
+   * - NasRole: NAS backup permissions.
+   * - OssRole: OSS backup permissions.
+   * - UdmRole: ECS instance backup permissions.
+   * - VMwareLocalRole: on-premises VMware virtual machine backup permissions.
+   * - VMwareCloudRole: cloud VMware virtual machine backup permissions.
+   * - EcsBackupRole: ECS backup permissions.
+   * - OtsRole: OTS backup permissions.
+   * - CrossAccountRole: cross-account backup permissions.
    * 
    * @example
    * OssRole
@@ -23,7 +23,7 @@ export class CheckRoleRequest extends $dara.Model {
   checkRoleType?: string;
   /**
    * @remarks
-   * The name of the RAM role created in the source account for cross-account backup managed by the current account.
+   * The name of the role created in the RAM of the source account for cross-account backups managed by the current account.
    * 
    * @example
    * BackupRole
@@ -31,7 +31,7 @@ export class CheckRoleRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * The ID of the source account for cross-account backup managed by the current account.
+   * The ID of the source account for cross-account backups managed by the current account.
    * 
    * @example
    * 158975xxxxx4625

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateVaultRequest extends $dara.Model {
   /**
    * @remarks
-   * The description of the backup vault. The description must be 0 to 255 characters in length.
+   * The description of the vault. The description must be 0 to 255 characters in length.
    * 
    * @example
    * vault description
@@ -39,7 +39,7 @@ export class UpdateVaultRequest extends $dara.Model {
   vaultName?: string;
   /**
    * @remarks
-   * Specifies whether to enable the immutable backup feature for storage vaults. After the immutable backup feature is enabled, backup vaults and all backup data cannot be deleted until the retention period expires. The immutable backup feature cannot be disabled after it is enabled. Only standard backup vaults and archive vaults support the immutable backup feature.
+   * Specifies whether to enable the backup lock feature for the vault. After the backup lock feature is enabled, the backup vault and all backup data in the vault cannot be deleted before they automatically expire. After the backup lock feature is enabled, it cannot be disabled. The backup lock feature applies only to standard backup vaults and archive vaults.
    * 
    * @example
    * true

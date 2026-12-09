@@ -13,7 +13,7 @@ export class GetTrialInfoRequest extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * This parameter is required only when **SourceType** is set to **NAS**. The time when the file system was created. UNIX timestamp, in seconds.
+   * This parameter is required only when **SourceType** is set to **NAS**. The creation time of the file system. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1607436917
@@ -29,7 +29,7 @@ export class GetTrialInfoRequest extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * The data source type. Only free trial information of OSS backup and NAS backup can be queried.
+   * The data source type. Only free trial information for OSS backups and NAS backups is supported.
    * 
    * This parameter is required.
    * 

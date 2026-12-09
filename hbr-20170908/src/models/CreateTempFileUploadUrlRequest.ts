@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTempFileUploadUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the file to be uploaded.
+   * The name of the file to upload.
    * 
    * This parameter is required.
    * 

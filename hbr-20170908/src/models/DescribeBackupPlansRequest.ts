@@ -7,6 +7,14 @@ export class DescribeBackupPlansRequestFilters extends $dara.Model {
    * @remarks
    * The key of the query filter. Valid values:
    * 
+   * - **regionId**: The region ID.
+   * - **planId**: The plan ID.
+   * - **sourceType**: The backup source type.
+   * - **vaultId**: The vault ID.
+   * - **instanceName**: The instance name.
+   * - **instanceId**: The instance ID.
+   * - **planName**: The plan name.
+   * 
    * @example
    * vaultId
    */
@@ -61,7 +69,7 @@ export class DescribeBackupPlansRequest extends $dara.Model {
   filters?: DescribeBackupPlansRequestFilters[];
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The number of the page to return. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -69,7 +77,7 @@ export class DescribeBackupPlansRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+   * The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -77,7 +85,14 @@ export class DescribeBackupPlansRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type of the data source. Valid values:
+   * The data source type. Valid values:
+   * 
+   * - **ECS_FILE**: ECS files.
+   * - **OSS**: Alibaba Cloud OSS.
+   * - **NAS**: Alibaba Cloud NAS.
+   * - **OTS**: Alibaba Cloud Tablestore.
+   * - **UDM_ECS**: Alibaba Cloud ECS instances.
+   * - **SYNC**: Data synchronization.
    * 
    * @example
    * ECS_FILE

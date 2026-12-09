@@ -33,7 +33,7 @@ export class ListProtectedResourcesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page. If NextToken is empty, no next page exists.
+   * The pagination token for the next page. If NextToken is empty, no more pages are available.
    * 
    * @example
    * aWQj********MCMy
@@ -41,13 +41,14 @@ export class ListProtectedResourcesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The resource ID. The meaning of this parameter varies based on the value of SourceType:
+   * The resource ID.
    * - **SourceType=ECS_FILE**: the ECS instance ID.
    * - **SourceType=COMMON_FILE_SYSTEM**: the CPFS data source ID.
    * - **SourceType=COMMON_NAS**: the on-premises NAS data source ID.
    * - **SourceType=File**: the on-premises server client ID.
    * - **SourceType=NAS**: the Alibaba Cloud NAS file system ID.
    * - **SourceType=OSS**: the OSS bucket.
+   * - **SourceType=CPFS**: the CPFS file system ID.
    * 
    * @example
    * i-wz95************7zrd
@@ -55,8 +56,7 @@ export class ListProtectedResourcesRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The number of entries to skip for a paged query.
-   * If the number of skipped entries exceeds the total number of matched entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.
+   * The number of entries to skip for a paged query. If the number of skipped entries exceeds the total number of matched entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.
    * 
    * @example
    * 10
@@ -66,11 +66,12 @@ export class ListProtectedResourcesRequest extends $dara.Model {
    * @remarks
    * The type of backup feature. Valid values:
    * - **ECS_FILE**: ECS file backup.
-   * - **COMMON_FILE_SYSTEM**: CPFS backup.
+   * - **COMMON_FILE_SYSTEM**: CPFS backup with agent.
    * - **COMMON_NAS**: On-premises NAS backup.
    * - **File**: On-premises file backup.
    * - **NAS**: Alibaba Cloud NAS backup.
    * - **OSS**: OSS backup.
+   * - **CPFS**: CPFS agentless backup.
    * 
    * @example
    * ECS_FILE

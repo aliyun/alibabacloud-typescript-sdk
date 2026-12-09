@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeClientResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class UpgradeClientResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+   * The return message. A value of successful indicates a successful request. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class UpgradeClientResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 22D97921-16BD-547C-B175-1DC25B1DCD73
@@ -29,11 +29,10 @@ export class UpgradeClientResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true
-   * 
-   * - false
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true
@@ -41,7 +40,7 @@ export class UpgradeClientResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
    * 
    * @example
    * t-000i97jujk0z58a2ignf

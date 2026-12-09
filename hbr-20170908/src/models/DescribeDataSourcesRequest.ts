@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataSourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The client group ID used to access the data source.
+   * The ID of the client group used to access the data source.
    * 
    * @example
    * cl-0003jyv******fsku5m
@@ -13,7 +13,7 @@ export class DescribeDataSourcesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * ds-000******2nqeo
@@ -21,7 +21,7 @@ export class DescribeDataSourcesRequest extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The data source name.
+   * The name of the data source.
    * 
    * @example
    * MyLocalNas
@@ -29,7 +29,7 @@ export class DescribeDataSourcesRequest extends $dara.Model {
   dataSourceName?: string;
   /**
    * @remarks
-   * The data source type.
+   * The type of the data source.
    * 
    * @example
    * COMMON_NAS
@@ -37,7 +37,7 @@ export class DescribeDataSourcesRequest extends $dara.Model {
   dataSourceType?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DescribeDataSourcesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of data sources to return on each page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10

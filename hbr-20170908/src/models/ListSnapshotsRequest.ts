@@ -21,7 +21,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   completeTimeStart?: number;
   /**
    * @remarks
-   * The maximum number of results to return for a paged query. Default value: 10. The value must be greater than 1.
+   * The maximum number of entries to return for a paged query. Default value: 10. The value must be greater than 1.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the backup plan. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.
+   * The plan ID. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.
    * 
    * @example
    * po-0000****123
@@ -63,7 +63,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   skip?: number;
   /**
    * @remarks
-   * The data source type. It must be the same as the data source type of the protected resource specified by ProtectedResourceId. Valid values:
+   * The data source type. The value must be the same as the data source type of the protected resource specified by ProtectedResourceId. The supported data source types are described in the valid values.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class ListSnapshotsRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The ID of the vault. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.
+   * The vault ID. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.
    * 
    * @example
    * v-00030j3c******sn

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveDataSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class RemoveDataSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned. If the request was successful, `successful` is returned. Otherwise, an error message is returned.
+   * The return message. successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
    * 
    * @example
    * successful
@@ -29,11 +29,10 @@ export class RemoveDataSourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true
-   * 
-   * - false
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ExecutePolicyV2Request extends $dara.Model {
   /**
    * @remarks
-   * Data source ID.
+   * Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.
+   * 
+   * @example
+   * false
+   */
+  all?: boolean;
+  /**
+   * @remarks
+   * The data source ID.
    * 
    * @example
    * i-bp1************dtv
@@ -13,7 +21,7 @@ export class ExecutePolicyV2Request extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * Policy ID.
+   * The policy ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +31,7 @@ export class ExecutePolicyV2Request extends $dara.Model {
   policyId?: string;
   /**
    * @remarks
-   * Rule ID, limited to executing rules of **RuleType** **BACKUP**.
+   * The rule ID. Only rules with a **RuleType** of **BACKUP** can be executed.
    * 
    * This parameter is required.
    * 
@@ -33,9 +41,10 @@ export class ExecutePolicyV2Request extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * Data source type, with the value range as follows:
+   * The data source type. Valid values:
    * 
-   * - **UDM_ECS**: Represents ECS full machine backup.
+   * - **UDM_ECS**: ECS full backup.
+   * - **CPFS**: CPFS agentless backup.
    * 
    * @example
    * UDM_ECS
@@ -43,6 +52,7 @@ export class ExecutePolicyV2Request extends $dara.Model {
   sourceType?: string;
   static names(): { [key: string]: string } {
     return {
+      all: 'All',
       dataSourceId: 'DataSourceId',
       policyId: 'PolicyId',
       ruleId: 'RuleId',
@@ -52,6 +62,7 @@ export class ExecutePolicyV2Request extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      all: 'boolean',
       dataSourceId: 'string',
       policyId: 'string',
       ruleId: 'string',

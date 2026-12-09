@@ -3,8 +3,29 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class CreatePolicyV2RequestRulesDataSourceFiltersAccounts extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the RAM role created in the account that owns the resources to be backed up.
+   * 
+   * @example
+   * hbrcrossrole
+   */
   crossAccountRoleName?: string;
+  /**
+   * @remarks
+   * The account association type, which is used to distinguish between the current account and cross-account.
+   * 
+   * @example
+   * CROSS_ACCOUNT_BY_RD
+   */
   crossAccountType?: string;
+  /**
+   * @remarks
+   * The Alibaba Cloud account ID of the account that owns the resources to be backed up.
+   * 
+   * @example
+   * 1234567890123456
+   */
   crossAccountUserId?: number;
   static names(): { [key: string]: string } {
     return {
@@ -32,11 +53,22 @@ export class CreatePolicyV2RequestRulesDataSourceFiltersAccounts extends $dara.M
 }
 
 export class CreatePolicyV2RequestRulesDataSourceFilters extends $dara.Model {
+  /**
+   * @remarks
+   * The account scope to which the policy applies.
+   * 
+   * @example
+   * SPECIFIED_ACCOUNT
+   */
   accountScope?: string;
+  /**
+   * @remarks
+   * The list of account information in the data source filtering conditions.
+   */
   accounts?: CreatePolicyV2RequestRulesDataSourceFiltersAccounts[];
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @deprecated
    */
@@ -44,11 +76,12 @@ export class CreatePolicyV2RequestRulesDataSourceFilters extends $dara.Model {
   /**
    * @remarks
    * The data source type. Valid values:
-   * - **UDM_ECS**: ECS instance backup. This data source type is supported only when **PolicyType** is set to **UDM_ECS_ONLY**.
-   * - **OSS**: OSS backup. This data source type is supported only when **PolicyType** is set to **STANDARD**.
-   * - **NAS**: Alibaba Cloud NAS backup. This data source type is supported only when **PolicyType** is set to **STANDARD**.
-   * - **ECS_FILE**: ECS File Backup Essential Edition. This data source type is supported only when **PolicyType** is set to **STANDARD**.
-   * - **OTS**: Tablestore backup. This data source type is supported only when **PolicyType** is set to **STANDARD**.
+   * - **UDM_ECS**: ECS instance backup, supported only when **PolicyType** is set to **UDM_ECS_ONLY**.
+   * - **OSS**: OSS backup, supported only when **PolicyType** is set to **STANDARD**.
+   * - **NAS**: NAS backup, supported only when **PolicyType** is set to **STANDARD**.
+   * - **ECS_FILE**: ECS File Backup Standard Edition, supported only when **PolicyType** is set to **STANDARD**.
+   * - **OTS**: Tablestore backup, supported only when **PolicyType** is set to **STANDARD**.
+   * - **CPFS**: agentless CPFS backup, supported only when **PolicyType** is set to **STANDARD**.
    * 
    * @example
    * UDM_ECS
@@ -110,7 +143,7 @@ export class CreatePolicyV2RequestRulesRetentionRules extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * The backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
+   * The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
    * 
    * @example
    * 1
@@ -153,7 +186,7 @@ export class CreatePolicyV2RequestRulesTagFilters extends $dara.Model {
   /**
    * @remarks
    * The tag matching rule. Valid values:
-   * - **EQUAL**: matches both the tag key and tag value.
+   * - **EQUAL**: matches the tag key and tag value.
    * - **NOT**: matches the tag key but not the tag value.
    * 
    * @example
@@ -196,7 +229,7 @@ export class CreatePolicyV2RequestRulesTagFilters extends $dara.Model {
 export class CreatePolicyV2RequestRules extends $dara.Model {
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TRANSITION**. The number of days after which a backup is automatically moved to the archive tier. Backups must be retained in the standard tier for at least 30 days and in the archive tier for at least 60 days. Unit: days.
+   * The number of days after a backup is completed before it is automatically transitioned to the archive tier. This parameter is required only when **RuleType** is set to **TRANSITION**. The backup must be retained in the standard tier for at least 30 days and in the archive tier for at least 60 days after the transition. Unit: days.
    * 
    * @example
    * 90
@@ -204,7 +237,7 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   archiveDays?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **BACKUP**. The backup type. Set the value to **COMPLETE**, which specifies full backup.
+   * The backup type. This parameter is required only when **RuleType** is set to **BACKUP**. A value of **COMPLETE** indicates a full backup.
    * 
    * @example
    * COMPLETE
@@ -212,12 +245,12 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   backupType?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TAG**. The data source filter rules.
+   * The data source filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
    */
   dataSourceFilters?: CreatePolicyV2RequestRulesDataSourceFilters[];
   /**
    * @remarks
-   * This parameter is required only when **PolicyType** is set to **UDM_ECS_ONLY** and **RuleType** is set to **SECURITY**. Specifies whether to enable backup locking.
+   * Specifies whether to enable backup locking. This parameter is required only when **PolicyType** is set to **UDM_ECS_ONLY** and **RuleType** is set to **SECURITY**.
    * 
    * @example
    * true
@@ -235,7 +268,7 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   keepLatestSnapshots?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **REPLICATION**. The ID of the destination region for replication.
+   * The ID of the destination region for replication. This parameter is required only when **RuleType** is set to **REPLICATION**.
    * 
    * @example
    * cn-shanghai
@@ -243,10 +276,10 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   replicationRegionId?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **BACKUP**, **TRANSITION**, or **REPLICATION**.
-   * - If **RuleType** is set to **BACKUP**: the retention period of backups. The priority of this parameter is lower than the Retention parameter of the rule whose **RuleType** is **TRANSITION**. Minimum value: 1. Maximum value: 364635. Unit: days.
-   * - If **RuleType** is set to **TRANSITION**: the retention period of backups. Minimum value: 1. Maximum value: 364635. Unit: days.
-   * - If **RuleType** is set to **REPLICATION**: the retention period of cross-region backups. Minimum value: 1. Maximum value: 364635. Unit: days.
+   * The retention period. This parameter is required only when **RuleType** is set to **BACKUP**, **TRANSITION**, or **REPLICATION**.
+   * - If **RuleType** is set to **BACKUP**: the retention period of the backup. The priority is lower than the Retention parameter of the rule where **RuleType** is set to **TRANSITION**. Minimum value: 1. Maximum value: 364635. Unit: days.
+   * - If **RuleType** is set to **TRANSITION**: the retention period of the backup. Minimum value: 1. Maximum value: 364635. Unit: days.
+   * - If **RuleType** is set to **REPLICATION**: the retention period for cross-region backup. Minimum value: 1. Maximum value: 364635. Unit: days.
    * 
    * @example
    * 7
@@ -254,12 +287,12 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TRANSITION**. The special retention rules.
+   * The special retention rules. This parameter is required only when **RuleType** is set to **TRANSITION**.
    */
   retentionRules?: CreatePolicyV2RequestRulesRetentionRules[];
   /**
    * @remarks
-   * The rule type. Each policy must have at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
+   * The rule type. Each policy must contain at least one **BACKUP** rule and exactly one **TRANSITION** rule. Valid values:
    * - **BACKUP**: backup rule.
    * - **TRANSITION**: lifecycle rule.
    * - **REPLICATION**: replication rule.
@@ -273,16 +306,16 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **BACKUP**. The backup schedule settings. Supported formats:
-   * - `I|{startTime}|{interval}`: specifies that a backup job is executed at the specified interval starting from {startTime}. For example, `I|1631685600|P1D` specifies that a backup job is executed once a day starting from 2021-09-15 14:00:00.
+   * The backup schedule. This parameter is required only when **RuleType** is set to **BACKUP**. Valid formats:
+   * - `I|{startTime}|{interval}`: executes a backup job at an interval of {interval} starting from {startTime}. For example, `I|1631685600|P1D` indicates that a backup is performed every day starting from 14:00:00 on September 15, 2021.
    * 
-   *   * startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.
-   *   * interval: the ISO 8601 time interval. For example, `PT1H` specifies an interval of one hour. `P1D` specifies an interval of one day.
-   * - `C|{startTime}|{crontab}`: specifies that a backup job is executed based on the {crontab} expression starting from {startTime}. For example, `C|1631685600|0 0 2 ? * 3,5,7` specifies that a backup job is executed at 02:00:00 every Tuesday, Thursday, and Saturday starting from 2021-09-15 14:00:00.
-   *   * startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.
-   *   * crontab: the crontab expression. For example, `0 0 2 ? * 3,5,7` specifies every Tuesday, Thursday, and Saturday at 02:00:00.
+   *   * startTime: the start time of the backup. The value is a UNIX timestamp in seconds.
+   *   * interval: the ISO 8601 time interval. For example, `PT1H` indicates an interval of one hour, and `P1D` indicates an interval of one day.
+   * - `C|{startTime}|{crontab}`: executes a backup job based on the {crontab} expression starting from {startTime}. For example, `C|1631685600|0 0 2 ? * 3,5,7` indicates that a backup is performed at 02:00:00 every Tuesday, Thursday, and Saturday starting from 14:00:00 on September 15, 2021.
+   *   * startTime: the start time of the backup. The value is a UNIX timestamp in seconds.
+   *   * crontab: the crontab expression. For example, `0 0 2 ? * 3,5,7` indicates 02:00:00 every Tuesday, Thursday, and Saturday.
    * 
-   * Backup jobs that are missed are not compensated. If the previous backup job is not complete, the next backup job is not triggered.
+   * Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered.
    * 
    * @example
    * I|1648647166|P1D
@@ -290,12 +323,12 @@ export class CreatePolicyV2RequestRules extends $dara.Model {
   schedule?: string;
   /**
    * @remarks
-   * This parameter is required only when **RuleType** is set to **TAG**. The resource tag filter rules.
+   * The resource tag filtering rules. This parameter is required only when **RuleType** is set to **TAG**.
    */
   tagFilters?: CreatePolicyV2RequestRulesTagFilters[];
   /**
    * @remarks
-   * This parameter is required only when RuleType is set to BACKUP. The backup vault ID.
+   * The ID of the backup vault. This parameter is required only when **RuleType** is set to **BACKUP**.
    * 
    * @example
    * v-0001************aseg
@@ -359,7 +392,7 @@ export class CreatePolicyV2Request extends $dara.Model {
    * The policy description.
    * 
    * @example
-   * Backup once every day at 10:00 AM, with cross-region backup to Shanghai.
+   * Back up once every day at 10:00 AM, and perform cross-region backup to Shanghai.
    */
   policyDescription?: string;
   /**
@@ -367,18 +400,18 @@ export class CreatePolicyV2Request extends $dara.Model {
    * The policy name.
    * 
    * @example
-   * Daily local backup + geo-redundancy
+   * Daily local backup + cross-region backup
    */
   policyName?: string;
   /**
    * @remarks
    * The policy type. Valid values:
-   * - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instances.
-   * - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+   * - **STANDARD**: general backup policy that supports backing up data sources other than ECS instances.
+   * - **UDM_ECS_ONLY**: ECS instance backup policy that supports backing up only ECS instances.
    * 
    * If you do not specify the policy type, Cloud Backup automatically sets the policy type based on whether a backup vault is specified in the policy rules:
-   * - A backup vault is specified in the policy rules: **STANDARD**
-   * - No backup vault is specified in the policy rules: **UDM_ECS_ONLY**
+   * - If a backup vault is specified in the policy rules: **STANDARD**.
+   * - If no backup vault is specified in the policy rules: **UDM_ECS_ONLY**.
    * 
    * @example
    * STANDARD

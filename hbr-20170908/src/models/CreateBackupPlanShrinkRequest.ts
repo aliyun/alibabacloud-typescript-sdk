@@ -185,7 +185,7 @@ export class CreateBackupPlanShrinkRequest extends $dara.Model {
    * The details of the destination data source. This parameter is required only for data synchronization.
    * 
    * @example
-   * {\\"prefix\\":\\"/\\"}
+   * {\"prefix\":\"/\"}
    */
   destDataSourceDetailShrink?: string;
   /**
@@ -214,7 +214,7 @@ export class CreateBackupPlanShrinkRequest extends $dara.Model {
    * * postScriptPath: the path of the post-thaw script.
    * 
    * @example
-   * {\\"EnableFsFreeze\\":true,\\"appConsistent\\":false,\\"postScriptPath\\":\\"\\",\\"preScriptPath\\":\\"\\",\\"snapshotGroup\\":true,\\"timeoutInSeconds\\":60}
+   * {\"EnableFsFreeze\":true,\"appConsistent\":false,\"postScriptPath\":\"\",\"preScriptPath\":\"\",\"snapshotGroup\":true,\"timeoutInSeconds\":60}
    */
   detailShrink?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePolicyBindingsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of policy bindings.
+   * The policy binding list.
    */
   policyBindingListShrink?: string;
   /**

@@ -45,7 +45,7 @@ export class DescribeHanaInstancesRequestTag extends $dara.Model {
 export class DescribeHanaInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the SAP HANA instance.
+   * The instance ID of the SAP HANA instance.
    * 
    * @example
    * cl-0001zfc******50pr3
@@ -53,7 +53,7 @@ export class DescribeHanaInstancesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class DescribeHanaInstancesRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The tags of the SAP HANA instance.
+   * The instance tag labels of the SAP HANA instance.
    */
   tag?: DescribeHanaInstancesRequestTag[];
   /**

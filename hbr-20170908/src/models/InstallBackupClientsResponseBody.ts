@@ -5,15 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class InstallBackupClientsResponseBodyInstanceStatuses extends $dara.Model {
   /**
    * @remarks
-   * The error code. Valid values:
-   * 
-   * - An empty value indicates that the operation is successful.
-   * 
+   * The error code returned. Valid values:
+   * - Empty: The request is successful.
    * - **InstanceNotExists**: The ECS instance does not exist.
-   * 
    * - **InstanceNotRunning**: The ECS instance is not in the Running state.
-   * 
-   * - **CloudAssistNotRunningOnInstance**: Cloud Assistant is not available.
+   * - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
    * 
    * @example
    * InstanceNotExists
@@ -21,7 +17,7 @@ export class InstallBackupClientsResponseBodyInstanceStatuses extends $dara.Mode
   errorCode?: string;
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The ECS instance ID.
    * 
    * @example
    * i-0xi5w***v3j3bh2gj5
@@ -29,10 +25,8 @@ export class InstallBackupClientsResponseBodyInstanceStatuses extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * Indicates whether a backup client can be installed on the ECS instance.
-   * 
+   * Indicates whether the backup client can be installed on the ECS instance. Valid values:
    * - true: The backup client can be installed.
-   * 
    * - false: The backup client cannot be installed.
    * 
    * @example
@@ -67,7 +61,7 @@ export class InstallBackupClientsResponseBodyInstanceStatuses extends $dara.Mode
 export class InstallBackupClientsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. A value of 200 indicates that the operation is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -75,12 +69,12 @@ export class InstallBackupClientsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The status of the ECS instances.
+   * The ECS instance status.
    */
   instanceStatuses?: InstallBackupClientsResponseBodyInstanceStatuses[];
   /**
    * @remarks
-   * The message that is returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+   * The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
    * 
    * @example
    * successful
@@ -96,11 +90,9 @@ export class InstallBackupClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
-   * 
+   * Indicates whether the request is successful. Valid values:
    * - true: The request is successful.
-   * 
-   * - false: The request failed.
+   * - false: The request fails.
    * 
    * @example
    * true
@@ -108,7 +100,7 @@ export class InstallBackupClientsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous task. Call the DescribeTask operation to query the task result.
+   * The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
    * 
    * @example
    * t-*********************

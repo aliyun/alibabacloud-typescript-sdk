@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InstallBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the RAM role that is created in the source account for cross-account backup.
+   * The name of the RAM role created in the source account for cross-account backup.
    * 
    * @example
    * BackupRole
@@ -13,11 +13,9 @@ export class InstallBackupClientsRequest extends $dara.Model {
   crossAccountRoleName?: string;
   /**
    * @remarks
-   * The type of cross-account backup. Valid values:
-   * 
-   * - SELF_ACCOUNT: Backs up data within the current account.
-   * 
-   * - CROSS_ACCOUNT: Backs up data across accounts.
+   * The cross-account backup type. Valid values: 
+   * - SELF_ACCOUNT: backup within the current account 
+   * - CROSS_ACCOUNT: cross-account backup
    * 
    * @example
    * CROSS_ACCOUNT
@@ -25,7 +23,7 @@ export class InstallBackupClientsRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The ID of the source account that is used for cross-account backup.
+   * The ID of the source account used for cross-account backup.
    * 
    * @example
    * 16392782xxxxxx
@@ -33,7 +31,7 @@ export class InstallBackupClientsRequest extends $dara.Model {
   crossAccountUserId?: number;
   /**
    * @remarks
-   * The IDs of the ECS instances. You can specify a maximum of 20 instance IDs.
+   * The IDs of the ECS instances. Up to 20 instance IDs are supported.
    * 
    * This parameter is required.
    * 

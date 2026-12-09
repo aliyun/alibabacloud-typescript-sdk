@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTempFileDownloadLinkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. The status code 200 indicates that the request is successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class GetTempFileDownloadLinkResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+   * The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class GetTempFileDownloadLinkResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -29,10 +29,10 @@ export class GetTempFileDownloadLinkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * *   true: The request is successful.
-   * *   false: The request fails.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true
@@ -40,7 +40,7 @@ export class GetTempFileDownloadLinkResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The download URL of the file.
+   * The download URL.
    * 
    * @example
    * https://a-hbr-temp-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/job-0007yg2i0m6705wdhgb6_0.csv?Expires=1649406469&OSSAccessKeyId=LTAI************&Signature=26%2BgjegCrRmMDCpS5jzyG4ivKU8%3D
