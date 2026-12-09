@@ -15799,6 +15799,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Obtains the on-device network redirection credential.
+   * 
+   * @param request - GetP2PTokenRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetP2PTokenResponse
+   */
+  async getP2PTokenWithOptions(request: $_model.GetP2PTokenRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetP2PTokenResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.desktopId)) {
+      query["DesktopId"] = request.desktopId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetP2PToken",
+      version: "2020-09-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetP2PTokenResponse>(await this.callApi(params, req, runtime), new $_model.GetP2PTokenResponse({}));
+  }
+
+  /**
+   * Obtains the on-device network redirection credential.
+   * 
+   * @param request - GetP2PTokenRequest
+   * @returns GetP2PTokenResponse
+   */
+  async getP2PToken(request: $_model.GetP2PTokenRequest): Promise<$_model.GetP2PTokenResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getP2PTokenWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the enabling status of peripheral drivers based on the driver ownership type.
    * 
    * @param request - GetPeripheralDriverSwitchStatusRequest

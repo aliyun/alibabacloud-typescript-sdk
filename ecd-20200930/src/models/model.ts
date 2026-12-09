@@ -989,6 +989,9 @@ export { GetExportTransferFileRecordsResultResponse } from './GetExportTransferF
 export { GetOfficeSiteSsoStatusRequest } from './GetOfficeSiteSsoStatusRequest';
 export { GetOfficeSiteSsoStatusResponseBody } from './GetOfficeSiteSsoStatusResponseBody';
 export { GetOfficeSiteSsoStatusResponse } from './GetOfficeSiteSsoStatusResponse';
+export { GetP2PTokenRequest } from './GetP2ptokenRequest';
+export { GetP2PTokenResponseBody } from './GetP2ptokenResponseBody';
+export { GetP2PTokenResponse } from './GetP2ptokenResponse';
 export { GetPeripheralDriverSwitchStatusRequest } from './GetPeripheralDriverSwitchStatusRequest';
 export { GetPeripheralDriverSwitchStatusResponseBody } from './GetPeripheralDriverSwitchStatusResponseBody';
 export { GetPeripheralDriverSwitchStatusResponse } from './GetPeripheralDriverSwitchStatusResponse';
