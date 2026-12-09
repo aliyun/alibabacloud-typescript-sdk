@@ -297,6 +297,7 @@ export { DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig } 
 export { DescribeRCInstanceIpAddressResponseBodyRCInstanceList } from './DescribeRcinstanceIpAddressResponseBody';
 export { DescribeRCInstanceTypeFamiliesResponseBodyInstanceTypeFamiliesInstanceTypeFamily } from './DescribeRcinstanceTypeFamiliesResponseBody';
 export { DescribeRCInstanceTypeFamiliesResponseBodyInstanceTypeFamilies } from './DescribeRcinstanceTypeFamiliesResponseBody';
+export { DescribeRCInstanceTypesResponseBodyInstanceTypesInstanceTypeSupportedBootModes } from './DescribeRcinstanceTypesResponseBody';
 export { DescribeRCInstanceTypesResponseBodyInstanceTypesInstanceType } from './DescribeRcinstanceTypesResponseBody';
 export { DescribeRCInstanceTypesResponseBodyInstanceTypes } from './DescribeRcinstanceTypesResponseBody';
 export { DescribeRCInstancesResponseBodyRCInstancesTagResources } from './DescribeRcinstancesResponseBody';
