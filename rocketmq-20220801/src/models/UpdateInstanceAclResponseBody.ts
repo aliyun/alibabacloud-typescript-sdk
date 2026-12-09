@@ -8,7 +8,7 @@ export class UpdateInstanceAclResponseBody extends $dara.Model {
    * The details about the access denial. This parameter is returned only if the access is denied because the Resource Access Management (RAM) user does not have the required permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:UpdateInstanceAcl","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**

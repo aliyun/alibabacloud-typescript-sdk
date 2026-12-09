@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInstanceRequestAclInfo extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable authentication-free access for VPC endpoints when the intelligent identity recognition type is used. Valid values:
-   * - true: Enable authentication-free access.
-   * - false: Disable authentication-free access.
+   * Specifies whether to enable password-free access for VPC connections under the intelligent identity recognition type.
+   * - true: Enables password-free access.
+   * - false: Disables password-free access.
    * 
    * @example
    * false
@@ -37,9 +37,9 @@ export class CreateInstanceRequestAclInfo extends $dara.Model {
 export class CreateInstanceRequestNetworkInfoInternetInfo extends $dara.Model {
   /**
    * @remarks
-   * The Internet bandwidth specification. Unit: Mb/s.
+   * The Internet bandwidth. Unit: Mbit/s.
    * 
-   * This parameter is required only when the Internet billing type is set to fixed bandwidth billing.
+   * This parameter is required only when the Internet billing method is pay-by-bandwidth.
    * 
    * Valid values: 1 to 1000.
    * 
@@ -49,7 +49,7 @@ export class CreateInstanceRequestNetworkInfoInternetInfo extends $dara.Model {
   flowOutBandwidth?: number;
   /**
    * @remarks
-   * The Internet billing type.
+   * The Internet billing method.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class CreateInstanceRequestNetworkInfoInternetInfo extends $dara.Model {
    * @remarks
    * Specifies whether to enable public network access.
    * 
-   * By default, instances support VPC access. If you enable public network access, ApsaraMQ for RocketMQ charges fees for public network downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+   * By default, instances support VPC access. If public network access is enabled, ApsaraMQ for RocketMQ (MSMQ) queue charges for public network downstream bandwidth. For billing details, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
    * 
    * This parameter is required.
    * 
@@ -71,10 +71,10 @@ export class CreateInstanceRequestNetworkInfoInternetInfo extends $dara.Model {
   internetSpec?: string;
   /**
    * @remarks
-   * The public network access IP whitelist. Only public endpoints support IP whitelist configuration. VPC endpoints do not support this feature.
+   * The IP address whitelist for public network access. Only public network endpoints support IP address whitelists. VPC endpoints do not support this feature.
    * 
-   * - If no IP whitelist is configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ server over the Internet by default.
-   * - If an IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ server over the Internet.
+   * - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network by default.
+   * - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network.
    * 
    * @deprecated
    */
@@ -112,7 +112,7 @@ export class CreateInstanceRequestNetworkInfoInternetInfo extends $dara.Model {
 export class CreateInstanceRequestNetworkInfoVpcInfoVSwitches extends $dara.Model {
   /**
    * @remarks
-   * The ID of the vSwitch associated with the instance.
+   * The ID of the vSwitch to which the instance is associated.
    * 
    * @example
    * vsw-uf6gwtbn6etadpv*******
@@ -142,7 +142,7 @@ export class CreateInstanceRequestNetworkInfoVpcInfoVSwitches extends $dara.Mode
 export class CreateInstanceRequestNetworkInfoVpcInfo extends $dara.Model {
   /**
    * @remarks
-   * The security group ID.
+   * The IDs of the security groups.
    * 
    * @example
    * sg-bp17hpmgz96tvnsdy6so
@@ -150,11 +150,11 @@ export class CreateInstanceRequestNetworkInfoVpcInfo extends $dara.Model {
   securityGroupIds?: string;
   /**
    * @remarks
-   * The ID of the vSwitch associated with the instance. If multiple vSwitches exist, separate them with vertical bars (|).
+   * The ID of the vSwitch to which the instance is associated. If multiple vSwitches are specified, separate the IDs with vertical bars (|).
    * 
-   * > After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+   * > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
    * 
-   * <notice>This field is not recommended. Use the vSwitches field instead.</notice>
+   * <notice>This field is deprecated. Use the vSwitches field instead.</notice>
    * 
    * @example
    * vsw-uf6gwtbn6etadpv*******
@@ -166,16 +166,16 @@ export class CreateInstanceRequestNetworkInfoVpcInfo extends $dara.Model {
    * @remarks
    * The list of vSwitches.
    * 
-   * > After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+   * > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
    * 
-   * <notice>This is a required field. Because the vSwitchId field is no longer recommended, use this field to configure vSwitches.</notice>
+   * <notice>Required field. Because the vSwitchId field is deprecated, use this field to configure the vSwitch Settings.</notice>
    */
   vSwitches?: CreateInstanceRequestNetworkInfoVpcInfoVSwitches[];
   /**
    * @remarks
-   * The ID of the VPC to associate with the instance.
+   * The ID of the VPC to which the instance to be created is associated.
    * 
-   * > After an ApsaraMQ for RocketMQ instance is created, the selected VPC cannot be changed. To modify the associated VPC, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.
+   * > After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected VPC cannot be changed. To change the associated VPC, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.
    * 
    * This parameter is required.
    * 
@@ -216,7 +216,7 @@ export class CreateInstanceRequestNetworkInfoVpcInfo extends $dara.Model {
 export class CreateInstanceRequestNetworkInfo extends $dara.Model {
   /**
    * @remarks
-   * The Internet configuration information.
+   * The public network configuration information.
    * 
    * This parameter is required.
    */
@@ -260,17 +260,16 @@ export class CreateInstanceRequestNetworkInfo extends $dara.Model {
 export class CreateInstanceRequestProductInfo extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable adaptive elasticity. A value of true indicates that adaptive elasticity is enabled. A value of false indicates that adaptive elasticity is shutdown.
+   * Specifies whether to enable the adaptive elasticity capability. A value of true indicates that the capability is enabled, and a value of false indicates that the capability is disabled.
    */
   adaptiveElasticity?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable burstable elastic capacity beyond the specification.
+   * Specifies is the burstable elastic capability beyond the base specification enabled.
    * 
-   * After burstable elastic capacity is enabled, MSMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. The portion that exceeds the base specification incurs additional elastic specification fees. For more information about billing, see [Computing fees](https://help.aliyun.com/document_detail/427237.html).
+   * After you enable the burstable elastic capability, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. You are charged additional fees for the burstable specification that exceeds the base specification. For more information about billing, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
    * 
-   * 
-   * > Only instances of certain specifications support burstable elastic capacity. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * > Only instances of specific specifications support the burstable elastic specification capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * true
@@ -278,7 +277,7 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   autoScaling?: boolean;
   /**
    * @remarks
-   * The capacity pattern.
+   * The capacity mode.
    * 
    * @example
    * provisioned
@@ -286,7 +285,15 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   capacityType?: string;
   /**
    * @remarks
-   * The cross-region replication pattern.
+   * The CPU architecture. This parameter is supported only by non-Serverless instances (subscription and pay-as-you-go instances). Among them, only Professional Edition and Platinum Edition instances support Hygon.
+   * 
+   * @example
+   * general
+   */
+  chipType?: string;
+  /**
+   * @remarks
+   * The cross-region replication mode.
    * 
    * @example
    * async_cross_az
@@ -296,9 +303,9 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
    * @remarks
    * The message retention period. Unit: hours.
    * 
-   * For the valid value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message Retention Period.
+   * For more information about the valid values, see the limit value for the message retention period in Resource quotas in [Limits](https://help.aliyun.com/document_detail/440347.html).
    * 
-   * The log broker in MSMQ for RocketMQ is fully serverless and elastic. Fees are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+   * The log broker in ApsaraMQ for RocketMQ is fully serverless and elastic, and you are charged based on the actual storage space used. You can control the storage capacity of messages by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
    * 
    * @example
    * 72
@@ -306,7 +313,7 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   messageRetentionTime?: number;
   /**
    * @remarks
-   * The message sending and receiving computing specification. For more information about the TPS upper limit for message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * The computing specification for sending and receiving messages. For more information about the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * rmq.s2.2xlarge
@@ -322,11 +329,11 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   provisionedCapacity?: number;
   /**
    * @remarks
-   * The ratio of message sending TPS to the total message sending and accepting TPS of the instance.
+   * The ratio of the message sending TPS to the total message sending and receiving TPS of the instance.
    * 
-   * For example, if the TPS upper limit for message sending and accepting of the instance is 1000 per second and the message sending ratio is 0.8, the TPS upper limit for message sending is 800 per second and the TPS upper limit for message accepting is 200 per second.
+   * For example, if the maximum message sending and receiving TPS of the instance is 1,000 messages per second and the message sending ratio is 0.8, the maximum message sending TPS is 800 messages per second, and the maximum message receiving TPS is 200 messages per second.
    * 
-   * Valid values: [0.05, 0.95]. Default value: 0.5.
+   * Valid values: 0.05 to 0.95. Default value: 0.5.
    * 
    * @example
    * 0.5
@@ -334,7 +341,7 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   sendReceiveRatio?: number;
   /**
    * @remarks
-   * Indicates whether storage encryption is enabled.
+   * Specifies whether to enable storage encryption.
    * 
    * @example
    * false
@@ -342,19 +349,15 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
   storageEncryption?: boolean;
   /**
    * @remarks
-   * The key for storage encryption.
+   * The storage encryption key.
    * 
    * @example
-   * xxxxx
+   * key-abcdefgh12345678ijkl
    */
   storageSecretKey?: string;
   /**
    * @remarks
-   * Specifies whether to enable the message trace feature.
-   * 
-   * true: Enable the message trace feature.
-   * false: Shutdown the message trace feature.
-   * This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see the Serverless billing description. For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.
+   * Specifies whether to enable the message trace feature. Valid values: true: enables the message trace feature. false: disables the message trace feature. This parameter takes effect only for Serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see the Serverless billing documentation. For pay-as-you-go and subscription instances, this parameter does not take effect, and the message trace feature is enabled by default regardless of the parameter value.
    * 
    * @example
    * true
@@ -365,6 +368,7 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
       adaptiveElasticity: 'adaptiveElasticity',
       autoScaling: 'autoScaling',
       capacityType: 'capacityType',
+      chipType: 'chipType',
       drReplicationMode: 'drReplicationMode',
       messageRetentionTime: 'messageRetentionTime',
       msgProcessSpec: 'msgProcessSpec',
@@ -381,6 +385,7 @@ export class CreateInstanceRequestProductInfo extends $dara.Model {
       adaptiveElasticity: 'boolean',
       autoScaling: 'boolean',
       capacityType: 'string',
+      chipType: 'string',
       drReplicationMode: 'string',
       messageRetentionTime: 'number',
       msgProcessSpec: 'string',
@@ -457,11 +462,11 @@ export class CreateInstanceRequest extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The Unified Auto Renewal Cycle. This parameter takes effect only when auto-renewal is enabled. Unit: months.
+   * The auto-renewal epoch. This parameter takes effect only when auto-renewal is enabled. Unit: months.
    * 
    * Valid values:
    * 
-   * - Monthly renewal: 1, 2, 3, 6, 12
+   * - By month: 1, 2, 3, 6, and 12.
    * 
    * @example
    * 3
@@ -471,17 +476,17 @@ export class CreateInstanceRequest extends $dara.Model {
    * @remarks
    * The commodity code.
    * 
-   * <props="china">- ons_rmqsub_public_cn: subscription instance.
+   * <props="china">- ons_rmqsub_public_cn: Subscription instance
    * 
-   * <props="china">- ons_rmqpost_public_cn: pay-as-you-go instance.
+   * <props="china">- ons_rmqpost_public_cn: Pay-as-you-go instance
    * 
-   * <props="china">- ons_rmqsrvlesspost_public_cn: serverless instance.
+   * <props="china">- ons_rmqsrvlesspost_public_cn: Serverless instance
    * 
-   * <props="intl">- ons_rmqpost_public_intl: pay-as-you-go.
+   * <props="intl">- ons_rmqpost_public_intl: Pay-as-you-go
    * 
-   * <props="intl">- ons_rmqsub_public_intl: subscription.
-   * <props="intl">- ons_rmqsrvlesspost_public_intl: serverless instance.
-   * This parameter is required for serverless instances.
+   * <props="intl">- ons_rmqsub_public_intl: Subscription
+   * <props="intl">- ons_rmqsrvlesspost_public_intl: Serverless instance
+   * This parameter is required for Serverless instances.
    * 
    * @example
    * ons_ rmqpost_public_cn
@@ -524,9 +529,9 @@ export class CreateInstanceRequest extends $dara.Model {
    * 
    * Valid values:
    * 
-   * - Monthly subscription: 1, 2, 3, 4, 5, 6
+   * - By month: 1, 2, 3, 4, 5, and 6.
    * 
-   * - Yearly subscription: 1, 2, 3
+   * - By year: 1, 2, and 3.
    * 
    * @example
    * 3
@@ -534,7 +539,7 @@ export class CreateInstanceRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The minimum epoch unit of the subscription duration.
+   * The minimum unit of the subscription duration.
    * 
    * @example
    * Month
@@ -542,7 +547,7 @@ export class CreateInstanceRequest extends $dara.Model {
   periodUnit?: string;
   /**
    * @remarks
-   * The instance specification information.
+   * The specification information of the instance.
    */
   productInfo?: CreateInstanceRequestProductInfo;
   /**
@@ -555,7 +560,7 @@ export class CreateInstanceRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aekzy6pist7uuna
@@ -563,7 +568,7 @@ export class CreateInstanceRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The primary series encoding of the instance. For more information about the differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+   * The primary series code of the instance. For more information about the differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
    * 
    * This parameter is required.
    * 
@@ -573,7 +578,7 @@ export class CreateInstanceRequest extends $dara.Model {
   seriesCode?: string;
   /**
    * @remarks
-   * The service encoding of the instance. The service encoding for MSMQ for RocketMQ is rmq.
+   * The service code of the service to which the instance belongs. The service code for ApsaraMQ for RocketMQ is rmq.
    * 
    * This parameter is required.
    * 
@@ -583,10 +588,10 @@ export class CreateInstanceRequest extends $dara.Model {
   serviceCode?: string;
   /**
    * @remarks
-   * The sub-series encoding of the instance. For more information about the differences between sub-series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+   * The subseries code of the instance. For more information about the differences between subseries, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
    * 
-   * If the primary series is set to ultimate (Platinum Edition), the sub-series can only be set to cluster_ha (Cluster High Availability Edition).
-   * >Notice: After the instance is created, the sub-series cannot be changed.
+   * If the primary series is set to ultimate (Platinum Edition), the subseries can only be set to cluster_ha (Cluster High-availability Edition).
+   * >Notice: After the instance is created, the subseries cannot be changed.
    * 
    * This parameter is required.
    * 
@@ -601,7 +606,7 @@ export class CreateInstanceRequest extends $dara.Model {
   tags?: CreateInstanceRequestTags[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. The client generates the value of this parameter, which must be unique among different requests. The token can be up to 64 ASCII characters in length.
+   * Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.
    * 
    * @example
    * c2c5d1274a8d4317a13bc5b0d4******

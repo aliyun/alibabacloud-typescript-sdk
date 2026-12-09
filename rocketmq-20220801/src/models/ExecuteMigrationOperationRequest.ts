@@ -5,22 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteMigrationOperationRequestOperationParam extends $dara.Model {
   /**
    * @remarks
-   * The parameter information. The parameter type is a JSON string. See the examples below.
+   * The parameter information. The parameter type is a JSON string. Refer to the examples.
    * 
-   * The valid values for the action field are as follows:
-   * - MIGRATE_FORWARD (migrate forward)
-   * - MIGRATE_BACKWARD (migrate backward)
+   * Valid values for the action field:
+   * - MIGRATE_FORWARD: Migrate forward.
+   * - MIGRATE_BACKWARD: Migrate backward.
    * 
-   * The valid values for the targetStage field are as follows:
-   *   - MIGRATE_WAIT (read from and write to the source cluster)
-   *   - DOUBLE_READ (write to the source cluster with redundant reads)
-   *   - SWITCH_WRITE (write to the destination cluster with redundant reads)
-   *   - MIGRATE_FINISH (read from and write to the destination cluster)
+   * Valid values for the targetStage field:
+   *   - MIGRATE_WAIT: Read and write the source cluster.
+   *   - DOUBLE_READ: Write to the source cluster with redundant reads.
+   *   - SWITCH_WRITE: Write to the destination cluster with redundant reads.
+   *   - MIGRATE_FINISH: Read and write the destination cluster.
    * 
    * 
    * > 
-   * > - For migration forward, you can only advance one stage at a time in order.
-   * > - For migration rollback, you can roll back to any previous stage.
+   * > - For forward migration, you can only advance to the next stage sequentially.
+   * > - For rollback, you can roll back to any previous stage.
    * 
    * @example
    * Migrate forward: {"action":"MIGRATE_FORWARD","targetStage":"MIGRATE_FINISH"}
@@ -52,7 +52,7 @@ export class ExecuteMigrationOperationRequestOperationParam extends $dara.Model 
 export class ExecuteMigrationOperationRequest extends $dara.Model {
   /**
    * @remarks
-   * The operation parameter.
+   * The operation parameters.
    */
   operationParam?: ExecuteMigrationOperationRequestOperationParam;
   /**

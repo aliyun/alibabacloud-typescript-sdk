@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteConsumerGroupSubscriptionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+   * The access denial details. This parameter is returned only when access is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:DeleteConsumerGroupSubscription","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -21,7 +21,7 @@ export class DeleteConsumerGroupSubscriptionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    * 
    * @example
    * true

@@ -10,7 +10,7 @@ export class CreateInstanceAccountRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * Demo@123456
    */
   password?: string;
   /**
@@ -28,7 +28,7 @@ export class CreateInstanceAccountRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * xxx
+   * demouser
    */
   username?: string;
   static names(): { [key: string]: string } {

@@ -16,7 +16,7 @@ export class GetInstanceAccountResponseBodyData extends $dara.Model {
    * The account password.
    * 
    * @example
-   * *************
+   * Demo@123456
    */
   password?: string;
   /**
@@ -32,7 +32,7 @@ export class GetInstanceAccountResponseBodyData extends $dara.Model {
    * The username.
    * 
    * @example
-   * xxx
+   * demouser
    */
   username?: string;
   static names(): { [key: string]: string } {

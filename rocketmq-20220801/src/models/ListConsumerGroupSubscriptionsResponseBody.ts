@@ -28,7 +28,7 @@ export class ListConsumerGroupSubscriptionsResponseBodyData extends $dara.Model 
    * The filter expression.
    * 
    * @example
-   * *
+   * a > 10 AND b = \"abc\"
    */
   filterExpression?: string;
   /**

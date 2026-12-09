@@ -40,7 +40,7 @@ export class VerifySendMessageRequest extends $dara.Model {
    * The business key.
    * 
    * @example
-   * xx
+   * demo-key
    */
   messageKey?: string;
   /**
@@ -48,7 +48,7 @@ export class VerifySendMessageRequest extends $dara.Model {
    * The message tag.
    * 
    * @example
-   * xx
+   * demo-tag
    */
   messageTag?: string;
   /**

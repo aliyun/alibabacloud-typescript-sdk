@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTraceResponseBodyDataBrokerInfoOperations extends $dara.Model {
   /**
    * @remarks
-   * The operation time, in YYYY-MM-DD HH:mm:ss format.
+   * The operation time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -45,7 +45,7 @@ export class GetTraceResponseBodyDataBrokerInfoOperations extends $dara.Model {
 export class GetTraceResponseBodyDataBrokerInfo extends $dara.Model {
   /**
    * @remarks
-   * The scheduled message status.
+   * The scheduled status.
    * 
    * @example
    * SUCCESS
@@ -58,7 +58,7 @@ export class GetTraceResponseBodyDataBrokerInfo extends $dara.Model {
   operations?: GetTraceResponseBodyDataBrokerInfoOperations[];
   /**
    * @remarks
-   * The preset delivery time, in YYYY-MM-DD HH:mm:ss format.
+   * The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -66,7 +66,7 @@ export class GetTraceResponseBodyDataBrokerInfo extends $dara.Model {
   presetDelayTime?: string;
   /**
    * @remarks
-   * The recall result. This field is non-empty when a recall record exists.
+   * The recall result. This field is not empty when a recall record exists.
    * 
    * @example
    * RECALL_OK | RECALL_FAIL
@@ -113,7 +113,7 @@ export class GetTraceResponseBodyDataConsumerInfosDeadLetterInfo extends $dara.M
   messageId?: string;
   /**
    * @remarks
-   * The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -163,7 +163,7 @@ export class GetTraceResponseBodyDataConsumerInfosRecordsOperations extends $dar
   deadMessage?: boolean;
   /**
    * @remarks
-   * The invisible time, in milliseconds.
+   * The invisibility duration in milliseconds.
    * 
    * @example
    * 100
@@ -171,7 +171,7 @@ export class GetTraceResponseBodyDataConsumerInfosRecordsOperations extends $dar
   invisibleTime?: number;
   /**
    * @remarks
-   * The operation time, in YYYY-MM-DD HH:mm:ss format.
+   * The operation time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -311,7 +311,7 @@ export class GetTraceResponseBodyDataConsumerInfos extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The dead-letter message information.
+   * The dead-letter information.
    */
   deadLetterInfo?: GetTraceResponseBodyDataConsumerInfosDeadLetterInfo;
   /**
@@ -373,7 +373,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * The origin of the message.
+   * The host that generated the message.
    * 
    * @example
    * x.x.x.x
@@ -381,7 +381,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
   bornHost?: string;
   /**
    * @remarks
-   * The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -405,10 +405,10 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
   liteTopicName?: string;
   /**
    * @remarks
-   * The previous sharding key. This field is exclusive to ordered messages.
+   * The message group. This field was previously known as the sharding key and is specific to ordered messages.
    * 
    * @example
-   * xx
+   * demo-group
    */
   messageGroup?: string;
   /**
@@ -429,7 +429,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
    * The list of tags.
    * 
    * @example
-   * xx
+   * demo-tag
    */
   messageTag?: string;
   /**
@@ -450,7 +450,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The log broker address where the message is stored.
+   * The log broker where the message is stored.
    * 
    * @example
    * x.x.x.x
@@ -458,7 +458,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
   storeHost?: string;
   /**
    * @remarks
-   * The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -477,7 +477,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
    * The transaction ID.
    * 
    * @example
-   * xx
+   * c1a5b3n9i2o9a***
    */
   transactionId?: string;
   /**
@@ -545,7 +545,7 @@ export class GetTraceResponseBodyDataMessageInfo extends $dara.Model {
 export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
   /**
    * @remarks
-   * The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.
+   * The arrival time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -561,7 +561,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
   clientHost?: string;
   /**
    * @remarks
-   * The dead-letter queue message ID.
+   * The message ID in the dead-letter queue.
    * 
    * @example
    * 0A79275A00207A4F0F2916C92F9A0B94
@@ -585,7 +585,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
   messageSource?: string;
   /**
    * @remarks
-   * The time taken to send the message.
+   * The send duration.
    * 
    * @example
    * 100
@@ -601,7 +601,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
   produceStatus?: string;
   /**
    * @remarks
-   * The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -609,7 +609,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
   produceTime?: string;
   /**
    * @remarks
-   * The time when the recall request was initiated. This field is non-empty when messageSource is "recall".
+   * The time when the recall request was initiated. This field is not empty when the messageSource is recall.
    * 
    * @example
    * 2023-03-22 12:17:08
@@ -620,7 +620,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
    * The producer name.
    * 
    * @example
-   * xxx
+   * demo-producer
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -665,7 +665,7 @@ export class GetTraceResponseBodyDataProducerInfoRecords extends $dara.Model {
 export class GetTraceResponseBodyDataProducerInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of producer records.
+   * The list of production records.
    */
   records?: GetTraceResponseBodyDataProducerInfoRecords[];
   static names(): { [key: string]: string } {
@@ -695,12 +695,12 @@ export class GetTraceResponseBodyDataProducerInfo extends $dara.Model {
 export class GetTraceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The broker message trace information.
+   * The broker trace information.
    */
   brokerInfo?: GetTraceResponseBodyDataBrokerInfo;
   /**
    * @remarks
-   * The consumer message trace information.
+   * The consumer trace information.
    */
   consumerInfos?: GetTraceResponseBodyDataConsumerInfos[];
   /**
@@ -718,7 +718,7 @@ export class GetTraceResponseBodyData extends $dara.Model {
   messageInfo?: GetTraceResponseBodyDataMessageInfo;
   /**
    * @remarks
-   * The producer message trace information.
+   * The producer trace information.
    */
   producerInfo?: GetTraceResponseBodyDataProducerInfo;
   /**
@@ -793,7 +793,7 @@ export class GetTraceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    */
   data?: GetTraceResponseBodyData;
   /**
@@ -830,7 +830,7 @@ export class GetTraceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID that you can use to troubleshoot issues.
+   * The request ID. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * 7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49
@@ -838,7 +838,7 @@ export class GetTraceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the call failed.
+   * The error code.
    * 
    * @example
    * MissingInstanceId
@@ -13,7 +13,7 @@ export class DeleteInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class DeleteInstanceResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code.
    * 
    * @example
    * 400
@@ -53,7 +53,7 @@ export class DeleteInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request. Each request has a unique ID. You can use this ID to troubleshoot issues.
+   * The request ID. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * 048242AA-BADA-5F29-B2CD-ED9FA344467F
@@ -61,7 +61,7 @@ export class DeleteInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

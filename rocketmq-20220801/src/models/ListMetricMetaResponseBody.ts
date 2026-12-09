@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMetricMetaResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * Monitoring item tag
+   * The tag of the monitoring metric.
    * 
    * @example
    * Bug
@@ -13,7 +13,7 @@ export class ListMetricMetaResponseBodyDataList extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * Monitoring item description
+   * The description of the monitoring metric.
    * 
    * @example
    * Using Serverless Devs to deploy the infrastructure of project:get-userinfo-v1-infrastructure-as-template-project
@@ -21,7 +21,7 @@ export class ListMetricMetaResponseBodyDataList extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Monitoring item name
+   * The name of the monitoring metric.
    * 
    * @example
    * SendMessageCountPerInstance
@@ -55,12 +55,12 @@ export class ListMetricMetaResponseBodyDataList extends $dara.Model {
 export class ListMetricMetaResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Paged data
+   * The paged data.
    */
   list?: ListMetricMetaResponseBodyDataList[];
   /**
    * @remarks
-   * Current page number
+   * The current page number.
    * 
    * @example
    * 1
@@ -68,7 +68,7 @@ export class ListMetricMetaResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Page size
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -76,7 +76,7 @@ export class ListMetricMetaResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Total record count
+   * The total number of entries.
    * 
    * @example
    * 1
@@ -115,7 +115,7 @@ export class ListMetricMetaResponseBodyData extends $dara.Model {
 export class ListMetricMetaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Error code
+   * The error code.
    * 
    * @example
    * Topic.NotFound
@@ -123,15 +123,15 @@ export class ListMetricMetaResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Return result
+   * The returned data.
    */
   data?: ListMetricMetaResponseBodyData;
   /**
    * @remarks
-   * Dynamic error code
+   * The dynamic error code.
    * 
    * @example
-   * xxx
+   * InstanceId
    */
   dynamicCode?: string;
   /**
@@ -139,12 +139,12 @@ export class ListMetricMetaResponseBody extends $dara.Model {
    * The dynamic error message.
    * 
    * @example
-   * xxx
+   * instanceId
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * HTTP status code
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -152,7 +152,7 @@ export class ListMetricMetaResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Error message
+   * The error message.
    * 
    * @example
    * The topic already exists.
@@ -160,7 +160,7 @@ export class ListMetricMetaResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID
+   * The request ID.
    * 
    * @example
    * 8B459455-4A35-5796-BA9D-98EF1AB9A931
@@ -168,7 +168,7 @@ export class ListMetricMetaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the operation was successful
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

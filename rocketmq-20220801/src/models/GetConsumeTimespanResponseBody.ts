@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetConsumeTimespanResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The last time the consumer group consumed a message from this topic.
+   * The latest time when the current group consumed messages from the topic.
    * 
    * @example
    * 1570761026400
@@ -21,7 +21,7 @@ export class GetConsumeTimespanResponseBodyData extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * rmq-cn-7e22ody****
@@ -29,7 +29,7 @@ export class GetConsumeTimespanResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The production time of the latest message in the topic.
+   * The production time of the latest message currently stored in the topic.
    * 
    * @example
    * 1570761026833
@@ -37,7 +37,7 @@ export class GetConsumeTimespanResponseBodyData extends $dara.Model {
   maxTimestamp?: number;
   /**
    * @remarks
-   * The production time of the earliest message in the topic.
+   * The production time of the earliest message currently stored in the topic.
    * 
    * @example
    * 1570761026222
@@ -45,7 +45,7 @@ export class GetConsumeTimespanResponseBodyData extends $dara.Model {
   minTimestamp?: number;
   /**
    * @remarks
-   * The topic to which the consumer group subscribes.
+   * The topic to which the specified consumer group subscribes.
    * 
    * @example
    * topic_test
@@ -93,7 +93,7 @@ export class GetConsumeTimespanResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data returned.
+   * The returned data.
    */
   data?: GetConsumeTimespanResponseBodyData;
   /**
@@ -101,7 +101,7 @@ export class GetConsumeTimespanResponseBody extends $dara.Model {
    * The dynamic error code.
    * 
    * @example
-   * xxx
+   * InstanceId
    */
   dynamicCode?: string;
   /**
@@ -109,7 +109,7 @@ export class GetConsumeTimespanResponseBody extends $dara.Model {
    * The dynamic error message.
    * 
    * @example
-   * xxx
+   * Sample error: The request parameters are invalid
    */
   dynamicMessage?: string;
   /**
@@ -130,7 +130,7 @@ export class GetConsumeTimespanResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique ID of the request. Use this ID to troubleshoot issues.
+   * The request ID. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * C115601B-8736-5BBF-AC99-7FEAE1245A80

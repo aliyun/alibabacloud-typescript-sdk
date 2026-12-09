@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddDisasterRecoveryItemRequestTopics extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.
+   * The ID of the consumer group. Required for active-active bidirectional backup.
    * 
    * @example
    * GID_xxx
@@ -17,9 +17,9 @@ export class AddDisasterRecoveryItemRequestTopics extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The delivery order of messages to the target instance. Valid values for the parameter:
-   * - Concurrently: concurrent delivery
-   * - Orderly: ordered delivery
+   * The order in which messages are delivered to the target instance. Valid values for the parameter:
+   * - Concurrently: Concurrent delivery.
+   * - Orderly: Ordered delivery.
    * 
    * @example
    * Concurrently
@@ -36,8 +36,8 @@ export class AddDisasterRecoveryItemRequestTopics extends $dara.Model {
   /**
    * @remarks
    * The instance type. Valid values:
-   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-   *   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+   * - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   * - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ

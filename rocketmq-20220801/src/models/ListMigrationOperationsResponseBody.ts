@@ -74,7 +74,7 @@ export class ListMigrationOperationsResponseBodyDataListOperationResult extends 
 export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The operation business status.
+   * The business status of the operation.
    * 
    * @example
    * DOUBLE_READ
@@ -82,7 +82,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 00:00:00
@@ -110,7 +110,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
    * 
    * 
    * > 
-   * > - During the message migration stage, the operation object is the topic name.
+   * > - In the message migration stage, the operation object is the topic name.
    * 
    * @example
    * normal-topic-1
@@ -118,7 +118,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   operationKey?: string;
   /**
    * @remarks
-   * The operation parameter.
+   * The operation parameters.
    */
   operationParam?: ListMigrationOperationsResponseBodyDataListOperationParam;
   /**
@@ -152,7 +152,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   stageType?: string;
   /**
    * @remarks
-   * The update time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -276,7 +276,7 @@ export class ListMigrationOperationsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: ListMigrationOperationsResponseBodyData;
   /**
@@ -321,7 +321,7 @@ export class ListMigrationOperationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

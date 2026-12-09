@@ -8,7 +8,7 @@ export class CreateInstanceAccountResponseBody extends $dara.Model {
    * The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:CreateInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -21,7 +21,7 @@ export class CreateInstanceAccountResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned result.
    * 
    * @example
    * true

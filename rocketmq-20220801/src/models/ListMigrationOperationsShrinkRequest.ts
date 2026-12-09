@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListMigrationOperationsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The operation business status.
+   * The business status of the operation.
    */
   businessStatusShrink?: string;
   /**
    * @remarks
-   * The filter condition for the query.
+   * The filter conditions for the query.
    * 
    * >
-   * > - Supports filtering by operationKey, which is the topic name.
+   * > - Supports filtering based on the operationKey, which is the topic name.
    * 
    * @example
    * xx
@@ -44,7 +44,7 @@ export class ListMigrationOperationsShrinkRequest extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The page number of the results to return.
+   * The page number.
    * 
    * This parameter is required.
    * 
@@ -54,7 +54,7 @@ export class ListMigrationOperationsShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size, which specifies the maximum number of results to return per page.
+   * The number of entries per page.
    * 
    * This parameter is required.
    * 

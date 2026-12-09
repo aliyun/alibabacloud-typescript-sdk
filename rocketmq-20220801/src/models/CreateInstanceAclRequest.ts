@@ -5,16 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInstanceAclRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the authorized operation.
+   * The authorized operation types.
    * 
-   * Valid operations vary by resource type:
-   * - Topic: Pub, Sub, and Pub|Sub
-   * - Consumer group: Sub
+   * The following operation types are supported for different resource types:
+   * - Topic: Pub, Sub, and Pub|Sub.
+   * - Consumer group: Sub.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * Pub
    */
   actions?: string[];
   /**
@@ -44,7 +41,7 @@ export class CreateInstanceAclRequest extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The type of the authorized resource.
+   * The authorized resource type.
    * 
    * This parameter is required.
    * 

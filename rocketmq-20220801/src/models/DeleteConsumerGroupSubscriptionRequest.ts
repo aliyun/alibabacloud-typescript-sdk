@@ -10,14 +10,14 @@ export class DeleteConsumerGroupSubscriptionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * *
+   * TagA
    */
   filterExpression?: string;
   /**
    * @remarks
-   * The type of the filter expression. Valid values:
-   * - SQL: SQL filtering
-   * - TAG: tag filtering
+   * The filter expression type. Valid values:
+   * - SQL: SQL filtering.
+   * - TAG: Tag filtering.
    * 
    * This parameter is required.
    * 

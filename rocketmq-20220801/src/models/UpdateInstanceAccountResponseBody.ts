@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateInstanceAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details. This field is returned only when user access is denied due to lack of RAM permissions.
+   * The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:UpdateInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**

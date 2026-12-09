@@ -14,9 +14,9 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
   /**
    * @remarks
    * The stage status. Valid values:
-   *  - INIT: Not started.
-   *  - DOING: In progress.
-   *  - DONE: Completed.
+   *  - INIT: not started
+   *  - DOING: in progress
+   *  - DONE: completed
    * 
    * @example
    * DOING
@@ -25,10 +25,10 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
   /**
    * @remarks
    * The stage type. Valid values:
-   *  - CONNECT_NETWORK: Network connection.
-   *  - MIGRATE_METADATA: Metadata migration.
-   *  - REPLACE_ENDPOINT: Endpoint replacement.
-   *  - MIGRATE_MESSAGE: Message migration.
+   *  - CONNECT_NETWORK: network connection
+   *  - MIGRATE_METADATA: metadata migration
+   *  - REPLACE_ENDPOINT: endpoint replacement
+   *  - MIGRATE_MESSAGE: message migration
    * 
    * @example
    * MIGRATE_METADATA
@@ -62,7 +62,7 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
 export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Model {
   /**
    * @remarks
-   * The migration source data.
+   * The source data.
    * 
    * @example
    * {
@@ -76,9 +76,9 @@ export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Mod
   sourceData?: any;
   /**
    * @remarks
-   * The migration source type. Valid values:
-   *  - EXTERNAL_INSTANCE: External instance.
-   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+   * The source type. Valid values:
+   *  - EXTERNAL_INSTANCE: external instance
+   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
    * 
    * @example
    * EXTERNAL_INSTANCE
@@ -110,7 +110,7 @@ export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Mod
 export class ListMigrationsResponseBodyDataListMigrationTarget extends $dara.Model {
   /**
    * @remarks
-   * The migration target data.
+   * The target data.
    * 
    * @example
    * {
@@ -122,8 +122,8 @@ export class ListMigrationsResponseBodyDataListMigrationTarget extends $dara.Mod
   targetData?: any;
   /**
    * @remarks
-   * The migration target type. Valid values:
-   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+   * The target type. Valid values:
+   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
    * 
    * @example
    * INTERNAL_INSTANCE
@@ -155,7 +155,7 @@ export class ListMigrationsResponseBodyDataListMigrationTarget extends $dara.Mod
 export class ListMigrationsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 00:00:00
@@ -179,7 +179,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
    * The migration name.
    * 
    * @example
-   * xxx
+   * demo-migration
    */
   migrationName?: string;
   /**
@@ -190,10 +190,10 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The migration status. Valid values:
-   *  - CREATED: Created.
-   *  - MIGRATING: Migrating.
-   *  - COMPLETED: Completed.
-   *  - CANCELLED: Cancelled.
+   *  - CREATED: created
+   *  - MIGRATING: migrating
+   *  - COMPLETED: completed
+   *  - CANCELLED: canceled
    * 
    * @example
    * MIGRATING
@@ -207,7 +207,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The migration type. Valid values:
-   *  - INSTANCE_MIGRATION: instance migration
+   * - INSTANCE_MIGRATION: instance migration
    * 
    * @example
    * INSTANCE_MIGRATION
@@ -215,7 +215,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   migrationType?: string;
   /**
    * @remarks
-   * The modification time, in YYYY-MM-DD HH:mm:ss format.
+   * The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -280,7 +280,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
 export class ListMigrationsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The paged data.
+   * The paginated data.
    */
   list?: ListMigrationsResponseBodyDataList[];
   /**
@@ -293,7 +293,7 @@ export class ListMigrationsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 3
@@ -393,7 +393,7 @@ export class ListMigrationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

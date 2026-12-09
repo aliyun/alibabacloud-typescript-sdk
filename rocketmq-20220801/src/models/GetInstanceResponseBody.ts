@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceResponseBodyDataAccountInfo extends $dara.Model {
   /**
    * @remarks
-   * The username of the instance. When you use public network access, you must configure the username and password of the instance in the SDK code for identity verification.
+   * The username of the instance. When using public network access, you must configure the username and password of the instance in the SDK code to authenticate.
    * 
    * @example
    * 6W0xz2uPfiwp****
@@ -35,7 +35,7 @@ export class GetInstanceResponseBodyDataAccountInfo extends $dara.Model {
 export class GetInstanceResponseBodyDataAclInfo extends $dara.Model {
   /**
    * @remarks
-   * The authentication type of the instance. This parameter is deprecated. Use the aclTypes parameter instead.
+   * The authentication type of the instance. **[Deprecated]** We recommend that you use the aclTypes field.
    * 
    * @example
    * default
@@ -45,12 +45,12 @@ export class GetInstanceResponseBodyDataAclInfo extends $dara.Model {
   aclType?: string;
   /**
    * @remarks
-   * The authentication types of the instance.
+   * The list of authentication types for the instance.
    */
   aclTypes?: string[];
   /**
    * @remarks
-   * Indicates whether the authentication-free in VPC feature is enabled.
+   * Specifies whether authentication-free access over the internal network is enabled.
    * 
    * @example
    * true
@@ -95,9 +95,9 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   aclType?: string;
   /**
    * @remarks
-   * Indicates whether burstable elastic capacity beyond the base specification is enabled.
+   * Specifies whether to enable the burstable elastic capability beyond the instance specifications.
    * 
-   * This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+   * This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
    * 
    * @example
    * true
@@ -105,7 +105,7 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   autoScaling?: boolean;
   /**
    * @remarks
-   * The Internet bandwidth specification. Unit: Mbit/s.
+   * The Internet bandwidth. Unit: Mbit/s.
    * 
    * @example
    * 10
@@ -113,7 +113,7 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   flowOutBandwidth?: number;
   /**
    * @remarks
-   * The billing type for public network usage.
+   * The Internet billing method.
    * 
    * @example
    * payByBandwidth
@@ -121,9 +121,9 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   flowOutType?: string;
   /**
    * @remarks
-   * Indicates whether public network access is enabled.
+   * Specifies whether public network access is enabled.
    * 
-   * The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+   * By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
    * 
    * @example
    * enable
@@ -133,9 +133,9 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
    * @remarks
    * The message retention period. Unit: hours.
    * 
-   * For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+   * For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
    * 
-   * The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+   * The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
    * 
    * @example
    * 72
@@ -143,7 +143,7 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   messageRetentionTime?: number;
   /**
    * @remarks
-   * The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * rmq.s2.2xlarge
@@ -151,7 +151,7 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   msgProcessSpec?: string;
   /**
    * @remarks
-   * The ratio of message sending to message receiving.
+   * The ratio of sent messages to received messages.
    * 
    * @example
    * 0.5
@@ -159,11 +159,11 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
   sendReceiveRatio?: number;
   /**
    * @remarks
-   * Indicates whether the instance supports enabling burstable elastic capacity beyond the base specification.
+   * Indicates whether the instance is capable of enabling the burstable elastic capability beyond the base specifications.
    * 
-   * After burstable elastic capacity is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing fees](https://help.aliyun.com/document_detail/427237.html).
+   * After you enable the burstable elastic capability, the message queue allows the instance to exceed the base TPS limit within a certain range. You are charged additional fees for the TPS that exceeds the base specifications. For billing information, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
    * 
-   * > Only instances of specific specifications support burstable elastic capacity. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * > Only instances of specific specifications support the burstable elastic capability. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * true
@@ -209,7 +209,7 @@ export class GetInstanceResponseBodyDataExtConfig extends $dara.Model {
 export class GetInstanceResponseBodyDataInstanceQuotas extends $dara.Model {
   /**
    * @remarks
-   * The free quota. Unit: count.
+   * The free quota.
    * 
    * @example
    * 20
@@ -217,7 +217,7 @@ export class GetInstanceResponseBodyDataInstanceQuotas extends $dara.Model {
   freeCount?: number;
   /**
    * @remarks
-   * The quota name of the instance.
+   * The name of the instance quota.
    * 
    * @example
    * TOPIC_COUNT
@@ -225,7 +225,7 @@ export class GetInstanceResponseBodyDataInstanceQuotas extends $dara.Model {
   quotaName?: string;
   /**
    * @remarks
-   * The total quota. Unit: count.
+   * The total quota.
    * 
    * @example
    * 100
@@ -233,7 +233,7 @@ export class GetInstanceResponseBodyDataInstanceQuotas extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The used quota. Unit: count.
+   * The used amount.
    * 
    * @example
    * 10
@@ -293,15 +293,12 @@ export class GetInstanceResponseBodyDataNetworkInfoEndpoints extends $dara.Model
   endpointUrl?: string;
   /**
    * @remarks
-   * The IP whitelist for public network access. IP whitelists are supported only for Internet endpoints and are not supported for VPC endpoints.
+   * The IP address whitelist for public network access. Only Internet endpoints support IP address whitelists. VPC endpoints do not support this feature.
    * 
-   * - If no IP whitelist is configured, all IP address ranges are allowed to access the MSMQ for RocketMQ queue broker over the Internet by default.
-   * - If an IP whitelist is configured, only IP addresses in the whitelist are allowed to access the MSMQ for RocketMQ queue broker over the Internet.
+   * - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the MSMQ message queue for RocketMQ server over the Internet by default.
+   * - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the MSMQ message queue for RocketMQ server over the Internet.
    * 
-   * This field is no longer recommended. Use the internetInfo.ipWhitelist field instead.
-   * 
-   * @example
-   * 192.168.x.x/24
+   * This field is deprecated. Use the internetInfo.ipWhitelist field instead.
    */
   ipWhitelist?: string[];
   static names(): { [key: string]: string } {
@@ -337,7 +334,7 @@ export class GetInstanceResponseBodyDataNetworkInfoEndpoints extends $dara.Model
 export class GetInstanceResponseBodyDataNetworkInfoInternetInfo extends $dara.Model {
   /**
    * @remarks
-   * The Internet bandwidth specification. Unit: Mbit/s.
+   * The Internet bandwidth. Unit: Mbit/s.
    * 
    * @example
    * 1
@@ -345,7 +342,7 @@ export class GetInstanceResponseBodyDataNetworkInfoInternetInfo extends $dara.Mo
   flowOutBandwidth?: number;
   /**
    * @remarks
-   * The billing type for public network usage.
+   * The Internet billing method.
    * 
    * @example
    * payByBandwidth
@@ -353,9 +350,9 @@ export class GetInstanceResponseBodyDataNetworkInfoInternetInfo extends $dara.Mo
   flowOutType?: string;
   /**
    * @remarks
-   * Indicates whether public network access is enabled.
+   * Specifies whether public network access is enabled.
    * 
-   * The instance supports VPC access by default. If public network access is enabled, ApsaraMQ for RocketMQ charges fees for public downstream bandwidth. For more information about billing, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
+   * By default, the instance supports VPC access. If public network access is enabled, the message queue charges fees for public network downstream bandwidth. For billing information, see [Public network access fees](https://help.aliyun.com/document_detail/427240.html).
    * 
    * @example
    * enable
@@ -363,10 +360,10 @@ export class GetInstanceResponseBodyDataNetworkInfoInternetInfo extends $dara.Mo
   internetSpec?: string;
   /**
    * @remarks
-   * The IP whitelist for public network access.
+   * The IP address whitelist for public network access.
    * 
-   * - If the IP whitelist is not configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ broker over the public network by default.
-   * - If the IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ broker over the public network.
+   * - If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the message queue server over the public network by default.
+   * - If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the message queue server over the public network.
    */
   ipWhitelist?: string[];
   static names(): { [key: string]: string } {
@@ -442,7 +439,7 @@ export class GetInstanceResponseBodyDataNetworkInfoVpcInfoVSwitches extends $dar
 export class GetInstanceResponseBodyDataNetworkInfoVpcInfo extends $dara.Model {
   /**
    * @remarks
-   * The security group ID.
+   * The security group IDs.
    * 
    * @example
    * sg-hp35r2hc3a3sv8q2sb16
@@ -450,9 +447,9 @@ export class GetInstanceResponseBodyDataNetworkInfoVpcInfo extends $dara.Model {
   securityGroupIds?: string;
   /**
    * @remarks
-   * The ID of the vSwitch associated with the instance.
+   * The ID of the vSwitch with which the instance is associated.
    * 
-   * <notice>This field is not recommended. Use the vSwitches field instead. For compatibility, this field currently returns only one vSwitch.</notice>
+   * <notice>This field is deprecated. Use the vSwitches field instead. For compatibility purposes, this field currently returns only one vSwitch.</notice>
    * 
    * @example
    * vsw-uf6gwtbn6etadpvz7****
@@ -467,7 +464,7 @@ export class GetInstanceResponseBodyDataNetworkInfoVpcInfo extends $dara.Model {
   vSwitches?: GetInstanceResponseBodyDataNetworkInfoVpcInfoVSwitches[];
   /**
    * @remarks
-   * The ID of the VPC associated with the instance.
+   * The ID of the VPC with which the instance is associated.
    * 
    * @example
    * vpc-uf6of9452b2pba82c****
@@ -564,9 +561,9 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
   adaptiveElasticity?: boolean;
   /**
    * @remarks
-   * Indicates whether burstable elastic capacity beyond the base specification is enabled for seamless scaling.
+   * Specifies whether to enable the lossless burstable elastic capability beyond the instance specifications.
    * 
-   * This parameter takes effect only when the value of supportAutoScaling is enable, which means the instance supports enabling elastic capacity.
+   * This parameter takes effect only when the supportAutoScaling parameter is set to enable, which indicates that the instance supports the elastic capability.
    * 
    * @example
    * true
@@ -580,6 +577,14 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
    * provisioned
    */
   capacityType?: string;
+  /**
+   * @remarks
+   * The CPU architecture. This parameter is supported only by non-serverless instances, including subscription and pay-as-you-go instances. Among them, only Professional Edition and Platinum Edition instances support Hygon.
+   * 
+   * @example
+   * general
+   */
+  chipType?: string;
   /**
    * @remarks
    * The cross-region replication mode.
@@ -600,9 +605,9 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
    * @remarks
    * The message retention period. Unit: hours.
    * 
-   * For the value range, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource Quotas > Message retention period.
+   * For the valid values, see [Limits](https://help.aliyun.com/document_detail/440347.html) > Resource quotas > Message retention period.
    * 
-   * The message storage of ApsaraMQ for RocketMQ is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
+   * The log broker of the message queue is fully serverless and elastic. You are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see [Storage fees](https://help.aliyun.com/document_detail/427238.html).
    * 
    * @example
    * 72
@@ -610,7 +615,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
   messageRetentionTime?: number;
   /**
    * @remarks
-   * The message processing specification. For the TPS upper limit of message sending and receiving, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * The message processing specification. For the maximum TPS for sending and receiving messages, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * rmq.s2.2xlarge
@@ -626,7 +631,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
   provisionedCapacity?: number;
   /**
    * @remarks
-   * The ratio of message sending to message receiving.
+   * The ratio of sent messages to received messages.
    * 
    * @example
    * 0.5
@@ -634,7 +639,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
   sendReceiveRatio?: number;
   /**
    * @remarks
-   * Indicates whether storage encryption is enabled.
+   * Specifies whether storage encryption is enabled.
    * 
    * @example
    * false
@@ -645,18 +650,16 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
    * The storage encryption key.
    * 
    * @example
-   * xxxxx
+   * key-abcdefgh12345678ijkl
    */
   storageSecretKey?: string;
   /**
    * @remarks
-   * Indicates whether the burstable elastic capability beyond the base specification is enabled.
+   * Specifies whether burstable elasticity beyond the defined specifications is supported.
    * 
+   * After you enable the burstable elasticity feature, Message Queue for Apache RocketMQ allows the instance to exceed the TPS limit of the basic specifications within a specific range. You are charged extra fees for the elastic specifications that exceed the basic specifications. For more information about billing, see [Computing power fees](https://help.aliyun.com/document_detail/427237.html).
    * 
-   * After the burstable elastic capability is enabled, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. Additional elastic specification fees are charged for the portion that exceeds the base specification. For more information about billing, see [Computing capability fees](https://help.aliyun.com/document_detail/427237.html).
-   * 
-   * 
-   * > Only instances of specific specifications support the burstable elastic capability. For more information about supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
+   * > Only instances of specific specifications support the burstable elastic specification feature. For more information about the supported instances, see [Instance specifications](https://help.aliyun.com/document_detail/444715.html).
    * 
    * @example
    * true
@@ -664,14 +667,14 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
   supportAutoScaling?: boolean;
   /**
    * @remarks
-   * Indicates whether the message trace feature is enabled.
+   * Specifies whether the message trace feature is enabled. Valid values:
    * - true: The message trace feature is enabled.
    * - false: The message trace feature is disabled.
    * 
-   * <props="intl">This parameter does not take effect. Instances support the message trace feature by default regardless of whether this parameter is enabled.
-   * <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
+   * <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of whether this parameter is enabled.
+   * <props="china">This parameter takes effect only for serverless instances. If you enable the message trace feature, you are charged message trace fees. For more information about billing, see [Billing of serverless instances](https://help.aliyun.com/document_detail/2586280.html).
    * 
-   * <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.
+   * <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. The instances support the message trace feature by default regardless of whether this parameter is enabled.
    * 
    * @example
    * true
@@ -682,6 +685,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
       adaptiveElasticity: 'adaptiveElasticity',
       autoScaling: 'autoScaling',
       capacityType: 'capacityType',
+      chipType: 'chipType',
       drReplicationMode: 'drReplicationMode',
       maxDelayTime: 'maxDelayTime',
       messageRetentionTime: 'messageRetentionTime',
@@ -700,6 +704,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
       adaptiveElasticity: 'boolean',
       autoScaling: 'boolean',
       capacityType: 'string',
+      chipType: 'string',
       drReplicationMode: 'string',
       maxDelayTime: 'number',
       messageRetentionTime: 'number',
@@ -725,7 +730,7 @@ export class GetInstanceResponseBodyDataProductInfo extends $dara.Model {
 export class GetInstanceResponseBodyDataSoftware extends $dara.Model {
   /**
    * @remarks
-   * The upgrade time window, in the format of HH:mm-HH:mm.
+   * The upgrade time window. Format: HH:mm-HH:mm.
    * 
    * @example
    * 02:00-06:00
@@ -827,7 +832,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   aclInfo?: GetInstanceResponseBodyDataAclInfo;
   /**
    * @remarks
-   * Indicates whether auto-renewal is enabled.
+   * Specifies whether auto-renewal is enabled.
    * 
    * @example
    * false
@@ -835,15 +840,15 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * Indicates whether auto-renewal is enabled.
+   * Specifies whether auto-renewal is enabled.
    * 
    * @example
-   * false
+   * 1
    */
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * The BID of the sales channel for the commodity.
+   * The business ID (BID) of the sales channel for the commodity.
    * 
    * @example
    * 26842
@@ -851,7 +856,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   bid?: string;
   /**
    * @remarks
-   * The commodity code of an MSMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+   * The commodity code of the instance. For example, the commodity code of an MSMQ message queue for RocketMQ 5.x series instance is similar to ons_rmqsub_public_cn.
    * 
    * @example
    * ons_rmqsub_public_cn
@@ -859,7 +864,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The time when the instance was created. The value is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 00:00:00
@@ -867,7 +872,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
+   * The expiration time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-09-01 00:00:00
@@ -875,7 +880,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * **[Deprecated]** The extended configuration. This field is no longer recommended. Use the productInfo, internetInfo, and aclInfo fields instead.
+   * The extended configuration. This field is deprecated. Use fields such as productInfo, internetInfo, and aclInfo instead.
    * 
    * @deprecated
    */
@@ -916,7 +921,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   networkInfo?: GetInstanceResponseBodyDataNetworkInfo;
   /**
    * @remarks
-   * The payment type of the instance.
+   * The billing method of the instance.
    * 
    * @example
    * Subscription
@@ -937,7 +942,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The time when the instance was released. The format is YYYY-MM-DD HH:mm:ss.
+   * The release time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-09-07 00:00:00
@@ -945,7 +950,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   releaseTime?: string;
   /**
    * @remarks
-   * The remarks for the instance.
+   * The remarks of the instance.
    * 
    * @example
    * This is remark for instance.
@@ -953,7 +958,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfm3tmjruyribi
@@ -961,7 +966,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The primary series code of the instance. For differences between primary series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+   * The primary series code of the instance. For more information about the differences between primary series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
    * 
    * @example
    * standard
@@ -969,7 +974,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   seriesCode?: string;
   /**
    * @remarks
-   * The service code of the instance. The service code for MSMQ for RocketMQ is rmq.
+   * The service encoding of the instance. The service encoding of MSMQ message queue for RocketMQ is rmq.
    * 
    * @example
    * rmq
@@ -982,7 +987,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   software?: GetInstanceResponseBodyDataSoftware;
   /**
    * @remarks
-   * The time when the instance was started. The format is YYYY-MM-DD HH:mm:ss.
+   * The start time of the instance. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 00:00:00
@@ -998,7 +1003,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-series code of the instance. For differences between sub-series, see [Product selection](https://help.aliyun.com/document_detail/444722.html).
+   * The sub-series code of the instance. For more information about the differences between sub-series, see [Select an edition](https://help.aliyun.com/document_detail/444722.html).
    * 
    * @example
    * cluster_ha
@@ -1006,7 +1011,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   subSeriesCode?: string;
   /**
    * @remarks
-   * The resource tags.
+   * The list of resource tags.
    */
   tags?: GetInstanceResponseBodyDataTags[];
   /**
@@ -1019,7 +1024,7 @@ export class GetInstanceResponseBodyData extends $dara.Model {
   topicCount?: number;
   /**
    * @remarks
-   * The time when the instance was last modified. The value is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-02 00:00:00
@@ -1147,7 +1152,7 @@ export class GetInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response result.
+   * The response data.
    */
   data?: GetInstanceResponseBodyData;
   /**
@@ -1184,7 +1189,7 @@ export class GetInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID, which you can use to troubleshoot and locate issues.
+   * The request ID. Each request has a unique ID that can be used for troubleshooting.
    * 
    * @example
    * 05AB7FBD-F1D3-5D87-BF78-BD782249****
@@ -1192,7 +1197,7 @@ export class GetInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
+   * Indicates whether the execution is successful.
    * 
    * @example
    * true

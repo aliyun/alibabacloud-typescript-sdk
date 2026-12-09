@@ -35,7 +35,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgressPr
 export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress extends $dara.Model {
   /**
    * @remarks
-   * The consumer group ID.
+   * The ID of the consumer group.
    * 
    * @example
    * GID_TEST
@@ -51,9 +51,9 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress e
   instanceId?: string;
   /**
    * @remarks
-   * The instance type. Valid values:
-   * - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-   * - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+   * The instance type.
+   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   *   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -61,7 +61,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress e
   instanceType?: string;
   /**
    * @remarks
-   * The most recent fetch time. The value is a UNIX timestamp in milliseconds.
+   * The last fetch time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1740724080343
@@ -82,7 +82,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress e
   regionId?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * TOPIC_TEST
@@ -157,7 +157,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgressPr
 export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress extends $dara.Model {
   /**
    * @remarks
-   * The consumer group ID.
+   * The ID of the consumer group.
    * 
    * @example
    * GID_TEST
@@ -173,9 +173,9 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress e
   instanceId?: string;
   /**
    * @remarks
-   * The instance type. Valid values:
-   * - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-   * - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+   * The instance type.
+   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   *   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -204,7 +204,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress e
   regionId?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * TOPIC_TEST
@@ -249,7 +249,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress e
 export class ListDisasterRecoveryCheckpointsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The consumer offset checkpoint ID.
+   * The ID of the consumer offset.
    * 
    * @example
    * 10000000xx
@@ -265,7 +265,7 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataList extends $dara.M
   itemId?: number;
   /**
    * @remarks
-   * The most recent synchronization time. The value is a UNIX timestamp in milliseconds.
+   * The last synchronization time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1740724080343
@@ -397,7 +397,7 @@ export class ListDisasterRecoveryCheckpointsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListDisasterRecoveryCheckpointsResponseBodyData;
   /**
@@ -434,7 +434,7 @@ export class ListDisasterRecoveryCheckpointsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * AF9A8B10-C426-530F-A0DD-96320B39****

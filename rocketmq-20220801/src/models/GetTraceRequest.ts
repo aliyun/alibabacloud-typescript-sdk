@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTraceRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time, in YYYY-MM-DD HH:mm:ss format.
+   * The end time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-09-09 09:00:00
@@ -13,7 +13,7 @@ export class GetTraceRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The start time, in YYYY-MM-DD HH:mm:ss format.
+   * The start time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-05-10 10:42:11

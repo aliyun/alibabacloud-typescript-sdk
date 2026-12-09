@@ -14,7 +14,7 @@ export class ListMigrationsRequest extends $dara.Model {
   /**
    * @remarks
    * The migration type. Valid values:
-   *  - INSTANCE_MIGRATION: instance migration
+   * - INSTANCE_MIGRATION: instance migration
    * 
    * This parameter is required.
    * 
@@ -24,7 +24,7 @@ export class ListMigrationsRequest extends $dara.Model {
   migrationType?: string;
   /**
    * @remarks
-   * The page number of the page to return.
+   * The page number.
    * 
    * This parameter is required.
    * 
@@ -34,7 +34,7 @@ export class ListMigrationsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
    * This parameter is required.
    * 
@@ -44,7 +44,7 @@ export class ListMigrationsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfm4goe2ckfiva

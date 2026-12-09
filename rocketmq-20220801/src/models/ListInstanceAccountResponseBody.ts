@@ -148,7 +148,7 @@ export class ListInstanceAccountResponseBody extends $dara.Model {
    * The details of the access denial. This parameter is returned only if the request is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:ListInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**

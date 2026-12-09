@@ -71,7 +71,7 @@ export class ExecuteMigrationOperationResponseBodyDataOperationResult extends $d
 export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The operation business status.
+   * The business status of the operation.
    * 
    * @example
    * MIGRATE_WAIT
@@ -79,7 +79,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
   businessStatus?: string;
   /**
    * @remarks
-   * The creation time, in YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -111,7 +111,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
   operationKey?: string;
   /**
    * @remarks
-   * The operation parameter.
+   * The operation parameters.
    */
   operationParam?: ExecuteMigrationOperationResponseBodyDataOperationParam;
   /**
@@ -145,7 +145,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
   stageType?: string;
   /**
    * @remarks
-   * The modification time, in YYYY-MM-DD HH:mm:ss format.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -209,7 +209,7 @@ export class ExecuteMigrationOperationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return result.
+   * The response data.
    */
   data?: ExecuteMigrationOperationResponseBodyData;
   /**
@@ -254,7 +254,7 @@ export class ExecuteMigrationOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

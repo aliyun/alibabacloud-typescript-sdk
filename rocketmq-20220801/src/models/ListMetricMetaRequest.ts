@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMetricMetaRequest extends $dara.Model {
   /**
    * @remarks
-   * Page number, indicating which page of the results to return.
+   * The page number of the returned results.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListMetricMetaRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Page size, indicating the maximum number of results per page.
+   * The number of entries to return on each page.
    * 
    * This parameter is required.
    * 

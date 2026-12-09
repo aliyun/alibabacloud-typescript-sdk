@@ -53,7 +53,7 @@ export class CreateInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request ID is unique and can be used to troubleshoot issues.
+   * The request ID. Each request ID is unique and can be used to troubleshoot and locate issues.
    * 
    * @example
    * AF9A8B10-C426-530F-A0DD-96320B39****
@@ -61,7 +61,7 @@ export class CreateInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

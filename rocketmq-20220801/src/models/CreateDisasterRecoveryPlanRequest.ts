@@ -46,8 +46,8 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
   /**
    * @remarks
    * The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:
-   *   - NO_AUTH: no authentication
-   *   - ACL_AUTH: ACL authentication
+   *   - NO_AUTH: No authentication.
+   *   - ACL_AUTH: ACL authentication.
    * 
    * @example
    * ACL_AUTH
@@ -55,7 +55,7 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The ID of the consumer group, which is used to pull messages from the source instance.
+   * The ID of the consumer group used to pull messages from the source instance.
    * <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice>
    * 
    * @example
@@ -67,7 +67,7 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
    * The endpoint URL. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ.
    * 
    * @example
-   * xxx
+   * rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080
    */
   endpointUrl?: string;
   /**
@@ -81,8 +81,8 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
   /**
    * @remarks
    * The role of the instance. Valid values:
-   *   - ACTIVE: primary
-   *   - PASSIVE: secondary
+   *   - ACTIVE: Primary.
+   *   - PASSIVE: Secondary.
    * 
    * @example
    * PASSIVE
@@ -91,8 +91,8 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
   /**
    * @remarks
    * The type of the instance. Valid values:
-   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
-   *   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   *   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -106,8 +106,8 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
   /**
    * @remarks
    * The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:
-   *   - TCP_INTERNET: TCP over the Internet
-   *   - TCP_VPC: TCP over a VPC
+   *   - TCP_INTERNET: TCP over the Internet.
+   *   - TCP_VPC: TCP over a VPC.
    * 
    * @example
    * TCP_INTERNET
@@ -118,7 +118,7 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
    * The password for authentication. This parameter is required if authType is set to ACL_AUTH. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ.
    * 
    * @example
-   * xxx
+   * Demo@123456
    */
   password?: string;
   /**
@@ -142,7 +142,7 @@ export class CreateDisasterRecoveryPlanRequestInstances extends $dara.Model {
    * The username for authentication. This parameter is required if authType is set to ACL_AUTH.
    * 
    * @example
-   * xxx
+   * demouser
    */
   username?: string;
   /**
@@ -229,25 +229,26 @@ export class CreateDisasterRecoveryPlanRequest extends $dara.Model {
   instances?: CreateDisasterRecoveryPlanRequestInstances[];
   /**
    * @remarks
-   * The description of the plan.
+   * The description of the backup plan.
    * 
    * @example
-   * xxx
+   * Disaster recovery plan for demonstration purposes
    */
   planDesc?: string;
   /**
    * @remarks
-   * The name of the plan. This parameter is required.
+   * The name of the backup plan. This parameter is required.
    * 
    * @example
-   * xxx
+   * Sample disaster recovery plan
    */
   planName?: string;
   /**
    * @remarks
-   * The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html). Valid values:
-   *   - ACTIVE_PASSIVE: one-way backup
-   *   - ACTIVE_ACTIVE: two-way backup
+   * The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html).
+   * Valid values:
+   *   - ACTIVE_PASSIVE: One-way backup.
+   *   - ACTIVE_ACTIVE: Two-way backup.
    * 
    * @example
    * ACTIVE_ACTIVE

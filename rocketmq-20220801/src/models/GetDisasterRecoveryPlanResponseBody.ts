@@ -8,7 +8,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty ext
    * The property key.
    * 
    * @example
-   * xxx
+   * aaa
    */
   propertyKey?: string;
   /**
@@ -16,7 +16,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty ext
    * The property value.
    * 
    * @example
-   * xxx
+   * bbb
    */
   propertyValue?: string;
   static names(): { [key: string]: string } {
@@ -53,7 +53,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   authType?: string;
   /**
    * @remarks
-   * The consumer group ID used to pull messages from the source instance.
+   * The ID of the consumer group, which is used to pull messages from the source instance.
    * 
    * @example
    * GID_DS_XXX_YYY
@@ -61,10 +61,10 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   consumerGroupId?: string;
   /**
    * @remarks
-   * The endpoint address.
+   * The endpoint.
    * 
    * @example
-   * xxx
+   * rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080
    */
   endpointUrl?: string;
   /**
@@ -77,7 +77,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * The instance role.
+   * The role of the instance.
    * 
    * @example
    * ACTIVE
@@ -85,7 +85,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   instanceRole?: string;
   /**
    * @remarks
-   * The instance type.
+   * The type of the instance.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -106,15 +106,15 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   networkType?: string;
   /**
    * @remarks
-   * The authentication password.
+   * The password for authentication.
    * 
    * @example
-   * xxx
+   * Demo@123456
    */
   password?: string;
   /**
    * @remarks
-   * The region where the instance resides.
+   * The region where the instance is deployed.
    * 
    * @example
    * cn-shanghai
@@ -122,7 +122,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The security group ID.
+   * The ID of the security group.
    * 
    * @example
    * sg-bp17hpmgz9******
@@ -130,15 +130,15 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   securityGroupId?: string;
   /**
    * @remarks
-   * The authentication username.
+   * The username for authentication.
    * 
    * @example
-   * xxx
+   * demouser
    */
   username?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-uf6gwtbn6etadpv******
@@ -205,9 +205,9 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
 export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic consumer automatic synchronization is enabled.
+   * Specifies whether automatic synchronization of consumer offsets is enabled.
    * 
-   * > This field is valid only when consumer automatic synchronization is enabled, that is, when the `syncCheckpointEnabled` field is set to true.
+   * > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
    * 
    * @example
    * true
@@ -215,7 +215,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   autoSyncCheckpoint?: boolean;
   /**
    * @remarks
-   * The creation time, in YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -228,20 +228,20 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   extInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The instances participating in the backup plan.
+   * The instances that participate in the backup plan.
    */
   instances?: GetDisasterRecoveryPlanResponseBodyDataInstances[];
   /**
    * @remarks
-   * The plan description.
+   * The description of the plan.
    * 
    * @example
-   * xxxx
+   * This is a sample plan
    */
   planDesc?: string;
   /**
    * @remarks
-   * The plan ID.
+   * The ID of the plan.
    * 
    * @example
    * 1300000016
@@ -249,18 +249,18 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   planId?: number;
   /**
    * @remarks
-   * The plan name.
+   * The name of the plan.
    * 
    * @example
-   * xxx
+   * demo-plan
    */
   planName?: string;
   /**
    * @remarks
-   * The plan status. Valid values:
-   *   - CREATED: created.
-   *   - RUNNING: running.
-   *   - DELETED: deleted.
+   * The status of the plan. Valid values:
+   * - CREATED: Created.
+   * - RUNNING: Running.
+   * - DELETED: Deleted.
    * 
    * @example
    * RUNNING
@@ -268,9 +268,9 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   planStatus?: string;
   /**
    * @remarks
-   * The plan type. Valid values:
-   *   - ACTIVE_PASSIVE: one-way backup.
-   *   - ACTIVE_ACTIVE: two-way backup.
+   * The type of the plan. Valid values:
+   * - ACTIVE_PASSIVE: One-way backup.
+   * - ACTIVE_ACTIVE: Two-way backup.
    * 
    * @example
    * ACTIVE_PASSIVE
@@ -286,7 +286,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   syncCheckpointEnabled?: boolean;
   /**
    * @remarks
-   * The modification time, in YYYY-MM-DD HH:mm:ss format.
+   * The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
@@ -342,10 +342,10 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
 export class GetDisasterRecoveryPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details. This field is returned only when the request is denied because the RAM user does not have the required permissions.
+   * The details of the access denial. This parameter is returned only when user access is denied due to lack of RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:GetDisasterRecoveryPlan","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -390,7 +390,7 @@ export class GetDisasterRecoveryPlanResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * xxx
+   * Sample error: Access denied
    */
   message?: string;
   /**
@@ -403,7 +403,7 @@ export class GetDisasterRecoveryPlanResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

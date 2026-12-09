@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInstanceIpWhitelistResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This field is returned only when access is denied due to insufficient RAM permissions.
+   * The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:CreateInstanceIpWhitelist","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -21,7 +21,7 @@ export class CreateInstanceIpWhitelistResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    * 
    * @example
    * true

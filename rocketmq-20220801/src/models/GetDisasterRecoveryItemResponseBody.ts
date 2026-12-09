@@ -15,9 +15,7 @@ export class GetDisasterRecoveryItemResponseBodyDataTopics extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The ordering of message delivery to the target instance.
-   * 
-   * The parameter has the following valid values:
+   * The order in which messages are delivered to the target instance. Valid values for this parameter:
    * - Concurrently: Concurrent delivery.
    * - Orderly: Ordered delivery.
    * 
@@ -91,7 +89,7 @@ export class GetDisasterRecoveryItemResponseBodyDataTopics extends $dara.Model {
 export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-06-24 02:57:31
@@ -112,12 +110,12 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
   itemId?: number;
   /**
    * @remarks
-   * The status of the backup mapping. Valid values:
-   * - CREATING: Being created.
-   * - CHANGING: Being modified.
-   * - RUNNING: Running.
-   * - MANUAL_STOPPED: Manually stopped.
-   * - OVERDUE_STOPPED: Stopped due to overdue payment.
+   * The backup mapping status. Valid values:
+   * - CREATING: The mapping is being created.
+   * - CHANGING: The mapping is being changed.
+   * - RUNNING: The mapping is running.
+   * - MANUAL_STOPPED: The mapping is manually stopped.
+   * - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
    * 
    * @example
    * RUNNING
@@ -138,7 +136,7 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
   topics?: GetDisasterRecoveryItemResponseBodyDataTopics[];
   /**
    * @remarks
-   * The update time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2024-09-26 02:13:10
@@ -186,10 +184,10 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
 export class GetDisasterRecoveryItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+   * The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:GetDisasterRecoveryItem","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -234,7 +232,7 @@ export class GetDisasterRecoveryItemResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * xxx
+   * Sample error: Access denied
    */
   message?: string;
   /**
@@ -247,7 +245,7 @@ export class GetDisasterRecoveryItemResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

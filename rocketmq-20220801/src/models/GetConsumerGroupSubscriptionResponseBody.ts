@@ -13,7 +13,7 @@ export class GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO extends $
   clientId?: string;
   /**
    * @remarks
-   * The public IP address of the host.
+   * The IP address of the host or the Internet egress IP address.
    * 
    * @example
    * xx.xx.xx.xx
@@ -21,7 +21,7 @@ export class GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO extends $
   egressIp?: string;
   /**
    * @remarks
-   * The host name.
+   * The hostname.
    * 
    * @example
    * nginx
@@ -29,7 +29,7 @@ export class GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO extends $
   hostname?: string;
   /**
    * @remarks
-   * The language used by the client.
+   * The client language.
    * 
    * @example
    * zh
@@ -38,9 +38,8 @@ export class GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO extends $
   /**
    * @remarks
    * The consumption mode of the consumer group. Valid values:
-   * 
-   * *   BROADCASTING: broadcasting consumption
-   * *   CLUSTERING: clustering consumption
+   * - BROADCASTING: Broadcasting consumption.
+   * - CLUSTERING: Clustering consumption.
    * 
    * @example
    * BROADCASTING
@@ -99,15 +98,14 @@ export class GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO extends
    * The filter expression.
    * 
    * @example
-   * *
+   * TagA
    */
   filterExpression?: string;
   /**
    * @remarks
-   * The type of the filter expression. Valid values:
-   * 
-   * *   SQL: filters messages by using SQL expressions.
-   * *   TAG: filters messages by using tags.
+   * The filter expression type. Valid values:
+   * - SQL: SQL filtering.
+   * - TAG: Tag filtering.
    * 
    * @example
    * UNSPECIFIED
@@ -116,9 +114,8 @@ export class GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO extends
   /**
    * @remarks
    * The consumption mode of the consumer group. Valid values:
-   * 
-   * *   BROADCASTING: broadcasting consumption
-   * *   CLUSTERING: clustering consumption
+   * - BROADCASTING: Broadcasting consumption.
+   * - CLUSTERING: Clustering consumption.
    * 
    * @example
    * BROADCASTING
@@ -127,9 +124,8 @@ export class GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO extends
   /**
    * @remarks
    * The subscription status. Valid values:
-   * 
-   * *   ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.
-   * *   OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.
+   * - ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.
+   * - OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.
    * 
    * @example
    * ONLINE
@@ -137,7 +133,7 @@ export class GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO extends
   subscriptionStatus?: string;
   /**
    * @remarks
-   * The topic to which the consumer group subscribes.
+   * The subscribed topic.
    * 
    * @example
    * Topic_normal_inspector
@@ -182,7 +178,7 @@ export class GetConsumerGroupSubscriptionResponseBodyData extends $dara.Model {
   connectionDTO?: GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO;
   /**
    * @remarks
-   * The subscription details.
+   * The subscription information.
    */
   subscriptionDTO?: GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO;
   static names(): { [key: string]: string } {
@@ -225,7 +221,7 @@ export class GetConsumerGroupSubscriptionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    */
   data?: GetConsumerGroupSubscriptionResponseBodyData[];
   /**
@@ -246,7 +242,7 @@ export class GetConsumerGroupSubscriptionResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The response code.
+   * The HTTP status code.
    * 
    * @example
    * 200

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDisasterRecoveryPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This field is returned only when access is denied due to insufficient RAM permissions.
+   * The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:DeleteDisasterRecoveryPlan","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateInstanceAclResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details. This field is returned only when access is denied because the user lacks RAM permissions.
+   * The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:CreateInstanceAcl","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**

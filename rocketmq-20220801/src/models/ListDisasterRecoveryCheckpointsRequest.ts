@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryCheckpointsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter condition.
+   * The filter conditions.
    * 
    * @example
    * topic_test
@@ -13,7 +13,7 @@ export class ListDisasterRecoveryCheckpointsRequest extends $dara.Model {
   filter?: string;
   /**
    * @remarks
-   * The instance ID of the source instance.
+   * The source instance ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListDisasterRecoveryCheckpointsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The current page number, starting from 1.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListDisasterRecoveryCheckpointsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size. The maximum number of results to return per page.
+   * The page size, which specifies the maximum number of entries to return per page.
    * 
    * @example
    * 10
