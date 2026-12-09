@@ -13,8 +13,8 @@ export class ListDataAgentSessionResponseBodyDataSessionConfig extends $dara.Mod
   customAgentId?: string;
   /**
    * @remarks
-   * The stage of the custom agent. Valid values:
-   * - **debug**: Debug stage.
+   * The usage stage of the custom agent. Valid values:
+   * - **debug**: Debugging stage.
    * - **prod**: Production stage.
    * 
    * @example
@@ -23,7 +23,7 @@ export class ListDataAgentSessionResponseBodyDataSessionConfig extends $dara.Mod
   customAgentStage?: string;
   /**
    * @remarks
-   * Specifies whether to enable web search.
+   * Specifies whether web search is enabled.
    * 
    * @example
    * true
@@ -42,7 +42,7 @@ export class ListDataAgentSessionResponseBodyDataSessionConfig extends $dara.Mod
   /**
    * @remarks
    * The mode. Valid values:
-   * - **ASK_DATA**: Ask data mode.
+   * - **ASK_DATA**: Data query mode.
    * - **ANALYSIS**: Analysis mode.
    * - **INSIGHT**: Insight mode.
    * 
@@ -52,9 +52,7 @@ export class ListDataAgentSessionResponseBodyDataSessionConfig extends $dara.Mod
   mode?: string;
   /**
    * @remarks
-   * The name of the user OSS bucket.
-   * 
-   * Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
+   * The name of the user\"s OSS bucket. Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
    * 
    * @example
    * user-oss-bucket
@@ -118,7 +116,7 @@ export class ListDataAgentSessionResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Indicates whether the session is favorited by the current logged-in user in the workspace.
+   * Specifies whether the session is favorited by the current logged-on user in the workspace.
    * 
    * @example
    * true
@@ -134,7 +132,7 @@ export class ListDataAgentSessionResponseBodyData extends $dara.Model {
   file?: string;
   /**
    * @remarks
-   * Indicates whether the session is favorited by the current logged-in user.
+   * Specifies whether the session is favorited by the current logged-on user.
    * 
    * @example
    * true
@@ -142,7 +140,7 @@ export class ListDataAgentSessionResponseBodyData extends $dara.Model {
   saved?: boolean;
   /**
    * @remarks
-   * The session configuration item.
+   * The session configurations.
    */
   sessionConfig?: ListDataAgentSessionResponseBodyDataSessionConfig;
   /**
@@ -229,7 +227,7 @@ export class ListDataAgentSessionResponseBody extends $dara.Model {
   data?: ListDataAgentSessionResponseBodyData[];
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error code returned when a request exception occurs.
    * 
    * @example
    * success
@@ -269,10 +267,10 @@ export class ListDataAgentSessionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The request was successful.
-   * - **false**: The request failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -280,7 +278,7 @@ export class ListDataAgentSessionResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 3

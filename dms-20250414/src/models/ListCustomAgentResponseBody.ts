@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomAgentResponseBodyDataContentCallbackConfig extends $dara.Model {
   /**
    * @remarks
-   * The parameters to invoke the callback tool calling.
+   * The callback tool invocation parameters.
    * 
    * @example
    * {"ID":"test"}
@@ -13,7 +13,7 @@ export class ListCustomAgentResponseBodyDataContentCallbackConfig extends $dara.
   callbackArgs?: string;
   /**
    * @remarks
-   * The prompt for generating parameters to invoke the callback tool calling.
+   * The prompt for generating callback tool invocation parameters.
    * 
    * @example
    * send report to 123456@163.com
@@ -21,7 +21,7 @@ export class ListCustomAgentResponseBodyDataContentCallbackConfig extends $dara.
   callbackPrompt?: string;
   /**
    * @remarks
-   * The timing to invoke the callback tool calling.
+   * The callback tool invocation timing.
    * 
    * @example
    * 0
@@ -75,13 +75,13 @@ export class ListCustomAgentResponseBodyDataContentCallbackConfig extends $dara.
 export class ListCustomAgentResponseBodyDataContentExecutionConfig extends $dara.Model {
   /**
    * @remarks
-   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
-   * The following are descriptions of some tendency values:
-   * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
-   * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
-   * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
-   * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+   * The tendency of the agent to ask clarifying questions. This parameter takes effect only when **SkipAskHuman=false** and **SkipPlan=false**. Valid values: [0, 1].
+   * The following are some typical values:
+   * - 0.0: Do not ask questions at all. The agent does not ask the user any questions and executes directly after generating the plan without confirmation.
+   * - 0.1: Confirm plan only. The agent only asks for confirmation of the generated plan without additional questions about requirements or details.
+   * - 0.4: Ask questions when the task is blocked. The agent handles tasks autonomously by default and only asks questions when the task cannot proceed or be completed.
+   * - 0.7: Ask questions when key definitions are ambiguous. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business definitions, or acceptance criteria.
+   * - 1.0: Full-process alignment. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or alternative approaches.
    * 
    * @example
    * 1.0
@@ -97,7 +97,7 @@ export class ListCustomAgentResponseBodyDataContentExecutionConfig extends $dara
   forbiddenAppendDataSource?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable user inquiries during the process.
+   * Specifies whether to prohibit user inquiries during the process.
    * 
    * @example
    * false
@@ -121,7 +121,7 @@ export class ListCustomAgentResponseBodyDataContentExecutionConfig extends $dara
   skipSqlConfirm?: boolean;
   /**
    * @remarks
-   * Specifies whether to skip the confirmation for generating the web report.
+   * Specifies whether to skip the web report confirmation.
    * 
    * @example
    * false
@@ -161,9 +161,9 @@ export class ListCustomAgentResponseBodyDataContentExecutionConfig extends $dara
 export class ListCustomAgentResponseBodyDataContentKnowledgeConfigList extends $dara.Model {
   /**
    * @remarks
-   * The access type. Valid values:
-   * - mcp: Access through MCP.
-   * - dms_kb: Access through DMS knowledge base.
+   * The access type.
+   * - mcp: Access via MCP.
+   * - dms_kb: Access via DMS knowledge base.
    * 
    * @example
    * mcp
@@ -179,7 +179,7 @@ export class ListCustomAgentResponseBodyDataContentKnowledgeConfigList extends $
   kbUuid?: string;
   /**
    * @remarks
-   * The ID of the MCP server.
+   * The MCP server ID.
    * 
    * @example
    * nhdpt9adf6ac**********ca
@@ -237,7 +237,7 @@ export class ListCustomAgentResponseBodyDataContentKnowledgeSemanticConfigList e
   knowledgeUuid?: string;
   /**
    * @remarks
-   * The knowledge semantic type. Valid values:
+   * The knowledge semantic type.
    * - sql_template: SQL template.
    * - ossie_model: Ossie semantic view.
    * 
@@ -272,10 +272,60 @@ export class ListCustomAgentResponseBodyDataContentKnowledgeSemanticConfigList e
   }
 }
 
+export class ListCustomAgentResponseBodyDataContentOntologyConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The ontology business space ID.
+   * 
+   * @example
+   * sp_43bd****9ef
+   */
+  businessSpaceId?: string;
+  /**
+   * @remarks
+   * The ontology instance ID.
+   * 
+   * @example
+   * 4z9dcgqhz*******t2bgu
+   */
+  instanceUuid?: string;
+  /**
+   * @remarks
+   * The ontology knowledge space ID.
+   * 
+   * @example
+   * sp_d2bbf****986
+   */
+  knowledgeSpaceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      businessSpaceId: 'BusinessSpaceId',
+      instanceUuid: 'InstanceUuid',
+      knowledgeSpaceId: 'KnowledgeSpaceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      businessSpaceId: 'string',
+      instanceUuid: 'string',
+      knowledgeSpaceId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListCustomAgentResponseBodyDataContentScheduleTaskConfig extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for time-based scheduling.
+   * The cron expression for scheduled execution.
    * 
    * @example
    * 0 0 0 ? * 1-7
@@ -283,15 +333,15 @@ export class ListCustomAgentResponseBodyDataContentScheduleTaskConfig extends $d
   cronExpression?: string;
   /**
    * @remarks
-   * The question for the scheduled task.
+   * The query for the scheduled task.
    * 
    * @example
-   * Analyze this data and provide a brief report
+   * 分析一下这份数据，给出简报
    */
   query?: string;
   /**
    * @remarks
-   * The ID of the referenced historical session.
+   * The referenced historical session ID.
    * 
    * @example
    * 4m24*****mg7j2v
@@ -325,8 +375,8 @@ export class ListCustomAgentResponseBodyDataContentScheduleTaskConfig extends $d
 export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   /**
    * @remarks
-   * The type of the custom agent. Valid values:
-   * - Default: System-built-in custom agent.
+   * The custom agent type.
+   * - Default: System built-in custom agent.
    * - Common: Regular custom agent.
    * 
    * @example
@@ -335,7 +385,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The Alibaba Cloud parent account ID.
+   * The Alibaba Cloud primary account ID.
    * 
    * @example
    * 16738266********
@@ -399,7 +449,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   dataJson?: string;
   /**
    * @remarks
-   * Specifies whether the agent is displayed by default.
+   * Indicates whether this is the default agent to display.
    * 
    * @example
    * 1
@@ -444,18 +494,18 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The instructions.
+   * The instruction.
    * 
    * @example
-   * Analysis framework:
-   * 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.
-   * 2. Segment data by new and returning customers, channels, and regions to identify growth drivers and weaknesses.
-   * 3. Conduct funnel analysis based on the user behavior path (browse -> add to cart -> pay) to locate churn points
+   * 分析框架：
+   * 1、需按日、周、月维度监控核心指标（GMV、订单量、UV、转化率），分析趋势变化及同比/环比波动；
+   * 2、划分新老客、渠道、地域进行拆解，识别增长来源与短板；
+   * 3、结合用户行为路径（浏览→加购→支付）开展漏斗分析，定位流失环节；
    */
   instruction?: string;
   /**
    * @remarks
-   * Specifies whether a scheduled task is configured.
+   * Indicates whether a scheduled task is configured.
    * 
    * @example
    * true
@@ -466,11 +516,11 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
    * The knowledge.
    * 
    * @example
-   * Core metric definitions:
-   * 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
-   * 2. Order volume refers to the number of valid orders placed per day.
-   * 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
-   * 4. Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency
+   * 核心指标定义：
+   * 1、GMV（成交总额）指订单金额总和，含已支付及未支付成功订单；
+   * 2、订单量为每日有效下单笔数；
+   * 3、UV（独立访客）指访问网站或APP的去重用户数；
+   * 4、转化率=支付订单数 / UV，反映流量转化效率；
    */
   knowledge?: string;
   /**
@@ -480,7 +530,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   knowledgeConfigList?: ListCustomAgentResponseBodyDataContentKnowledgeConfigList[];
   /**
    * @remarks
-   * The list of knowledge semantic configurations.
+   * The knowledge semantic configuration list.
    */
   knowledgeSemanticConfigList?: ListCustomAgentResponseBodyDataContentKnowledgeSemanticConfigList[];
   /**
@@ -504,7 +554,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
    * The name of the custom agent.
    * 
    * @example
-   * Sample agent name
+   * Agent测试名称
    */
   name?: string;
   /**
@@ -525,8 +575,13 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
   offlineTime?: string;
   /**
    * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigList?: ListCustomAgentResponseBodyDataContentOntologyConfigList[];
+  /**
+   * @remarks
    * The list of recommended questions.
-   * - You can configure up to 10 recommended questions.
+   * - Up to 10 recommended questions can be configured.
    */
   recommendQuestionList?: string[];
   /**
@@ -571,7 +626,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
    * The text report format.
    * 
    * @example
-   * The text report requires all numbers to be written in Chinese characters instead of Arabic numerals
+   * 文字报告要求所有数字不使用阿拉伯数字，全部转为中文数字
    */
   textReportConfig?: string;
   /**
@@ -584,12 +639,12 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
    * The web report format.
    * 
    * @example
-   * The web report requires all numbers to be written in Chinese characters instead of Arabic numerals
+   * 网页报告要求所有数字不使用阿拉伯数字，全部转为中文数字
    */
   webReportConfig?: string;
   /**
    * @remarks
-   * The web report theme. Valid values:
+   * The web report theme.
    * - default: Default.
    * - journal: Journal.
    * - legacy: Legacy.
@@ -634,6 +689,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
       name: 'Name',
       nextRuntime: 'NextRuntime',
       offlineTime: 'OfflineTime',
+      ontologyConfigList: 'OntologyConfigList',
       recommendQuestionList: 'RecommendQuestionList',
       region: 'Region',
       relatedSessionId: 'RelatedSessionId',
@@ -674,6 +730,7 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
       name: 'string',
       nextRuntime: 'number',
       offlineTime: 'string',
+      ontologyConfigList: { 'type': 'array', 'itemType': ListCustomAgentResponseBodyDataContentOntologyConfigList },
       recommendQuestionList: { 'type': 'array', 'itemType': 'string' },
       region: 'string',
       relatedSessionId: 'string',
@@ -700,6 +757,9 @@ export class ListCustomAgentResponseBodyDataContent extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeSemanticConfigList)) {
       $dara.Model.validateArray(this.knowledgeSemanticConfigList);
+    }
+    if(Array.isArray(this.ontologyConfigList)) {
+      $dara.Model.validateArray(this.ontologyConfigList);
     }
     if(Array.isArray(this.recommendQuestionList)) {
       $dara.Model.validateArray(this.recommendQuestionList);
@@ -742,7 +802,7 @@ export class ListCustomAgentResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 5
@@ -791,7 +851,7 @@ export class ListCustomAgentResponseBodyData extends $dara.Model {
 export class ListCustomAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned struct.
+   * The returned data.
    */
   data?: ListCustomAgentResponseBodyData;
   /**
@@ -820,10 +880,10 @@ export class ListCustomAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.                                 
-   * - **false**: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomAgentRequestCallbackConfig extends $dara.Model {
   /**
    * @remarks
-   * The parameters to invoke the callback tool.
+   * The callback tool invocation parameters.
    * 
    * @example
    * {"ID":"test"}
@@ -13,7 +13,7 @@ export class CreateCustomAgentRequestCallbackConfig extends $dara.Model {
   callbackArgs?: string;
   /**
    * @remarks
-   * The prompt for generating parameters to invoke the callback tool.
+   * The prompt for generating callback tool invocation parameters.
    * 
    * @example
    * send web report to 123456@163.com
@@ -21,7 +21,7 @@ export class CreateCustomAgentRequestCallbackConfig extends $dara.Model {
   callbackPrompt?: string;
   /**
    * @remarks
-   * The timing to invoke the callback tool.
+   * The invocation timing for the callback tool.
    * 
    * @example
    * 0
@@ -75,13 +75,13 @@ export class CreateCustomAgentRequestCallbackConfig extends $dara.Model {
 export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
   /**
    * @remarks
-   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.** Valid values: [0, 1].
    * 
    * The following are descriptions of some tendency values:
    * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
    * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
    * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
    * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
    * 
    * @example
@@ -98,7 +98,7 @@ export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
   forbiddenAppendDataSource?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable user inquiries during the process.
+   * Specifies whether to prohibit user inquiries during the process.
    * 
    * @example
    * true
@@ -162,9 +162,9 @@ export class CreateCustomAgentRequestExecutionConfig extends $dara.Model {
 export class CreateCustomAgentRequestKnowledgeConfigList extends $dara.Model {
   /**
    * @remarks
-   * The access type. If you do not specify this parameter, the default value is mcp. Valid values:
-   * - mcp: access by using MCP. You must pass the McpServerId parameter.
-   * - dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.
+   * The access type. If this parameter is not specified, the default value is mcp. Valid values:
+   * - mcp: Access by using MCP. The McpServerId parameter must be passed.
+   * - dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.
    * 
    * @example
    * mcp
@@ -273,10 +273,60 @@ export class CreateCustomAgentRequestKnowledgeSemanticConfigList extends $dara.M
   }
 }
 
+export class CreateCustomAgentRequestOntologyConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The ontology business space ID.
+   * 
+   * @example
+   * sp_43bd****9ef
+   */
+  businessSpaceId?: string;
+  /**
+   * @remarks
+   * The ontology instance ID.
+   * 
+   * @example
+   * 4z9dcgqhz*******t2bgu
+   */
+  instanceUuid?: string;
+  /**
+   * @remarks
+   * The ontology knowledge space ID.
+   * 
+   * @example
+   * sp_d2bbf****986
+   */
+  knowledgeSpaceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      businessSpaceId: 'BusinessSpaceId',
+      instanceUuid: 'InstanceUuid',
+      knowledgeSpaceId: 'KnowledgeSpaceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      businessSpaceId: 'string',
+      instanceUuid: 'string',
+      knowledgeSpaceId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateCustomAgentRequestScheduleTaskConfig extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for periodic scheduling.
+   * The cron expression for time-based scheduling.
    * 
    * @example
    * 0 0 0 ? * 1-7
@@ -284,7 +334,7 @@ export class CreateCustomAgentRequestScheduleTaskConfig extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * The query for the periodic task.
+   * The question for the scheduled task.
    * 
    * @example
    * Analyze this data and provide a brief report
@@ -327,8 +377,8 @@ export class CreateCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the custom agent. Valid values:
-   * - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-   * - Common: a common custom agent.
+   * - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
+   * - Common: A regular custom agent.
    * 
    * @example
    * Common
@@ -342,8 +392,8 @@ export class CreateCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
    * The creation source. Valid values:
-   * - Default (leave empty): created by using a form.
-   * - SmartNew: intelligent development.
+   * - Default: Created by using a form. This is the default value if the parameter is left empty.
+   * - SmartNew: Created by using intelligent development.
    * 
    * @example
    * SmartNew
@@ -359,19 +409,19 @@ export class CreateCustomAgentRequest extends $dara.Model {
   DMSUnit?: string;
   /**
    * @remarks
-   * The specified data scope in **JSON string format**.
-   * - General parameter description:
+   * The specified data scope in **JSON character string format**.
+   * - Common parameter descriptions:
    *   - tableFlag: true indicates that the data scope is specified.
-   *   - scope: personal is a fixed value.
-   *   - personal: the parameters passed for file and database types.
+   *   - scope: personal, which is a fixed value.
+   *   - personal: The parameters passed for file and database types.
    * 
    * **File type**. Pass parameters in the following format:
-   * - DataSourceType: remote_data_center is a fixed value.
-   * - FileId: the file ID.
-   * - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
-   * - Tables: the table names returned by the ListDataCenterTable operation.
-   * - TableIds: the table IDs returned by the ListDataCenterTable operation.
-   * - RegionId: the current region.
+   * - DataSourceType: remote_data_center, which is a fixed value.
+   * - FileId: The file ID.
+   * - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
+   * - Tables: The table names returned by the ListDataCenterTable operation.
+   * - TableIds: The table IDs returned by the ListDataCenterTable operation.
+   * - RegionId: The current region.
    * ```
    * {
    *   "tableFlag": true,
@@ -392,16 +442,16 @@ export class CreateCustomAgentRequest extends $dara.Model {
    * ```
    * 
    * **Database type**. Pass parameters in the following format:
-   * - DataSourceType: database is a fixed value.
-   * - DmsInstanceId: the DMS instance ID returned by the data center operation.
-   * - DmsDatabaseId: the DMS database ID returned by the data center operation.
-   * - FileId: the instance name. (Deprecated)
-   * - DbName: the database name returned by the data center operation.
-   * - Database: the database name returned by the data center operation.
-   * - Tables: the table names returned by the data center operation.
-   * - TableIds: the table IDs returned by the data center operation.
-   * - Engine: the engine type (mysql or postgresql).
-   * - RegionId: the current region.
+   * - DataSourceType: database, which is a fixed value.
+   * - DmsInstanceId: The DMS instance ID returned by the data center operation.
+   * - DmsDatabaseId: The DMS database ID returned by the data center operation.
+   * - FileId: The instance name. **[Deprecated]**
+   * - DbName: The database name returned by the data center operation.
+   * - Database: The database name returned by the data center operation.
+   * - Tables: The table names returned by the data center operation.
+   * - TableIds: The table IDs returned by the data center operation.
+   * - Engine: The engine type, such as mysql or postgresql.
+   * - RegionId: The current region.
    * ```
    * {
    *   "tableFlag": true,
@@ -455,13 +505,13 @@ export class CreateCustomAgentRequest extends $dara.Model {
   executionConfig?: CreateCustomAgentRequestExecutionConfig;
   /**
    * @remarks
-   * The instruction.
-   * - Input limit: up to 10,000 characters.
+   * The instructions.
+   * - Input limit: A maximum of 10,000 characters.
    * 
    * @example
    * Core metric definitions:
    * 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
-   * 2. Order volume is the number of valid orders placed per day.
+   * 2. Order volume refers to the number of valid orders placed per day.
    * 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
    * 4. Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency
    */
@@ -469,12 +519,12 @@ export class CreateCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
    * The knowledge.
-   * - Input limit: up to 10,000 characters.
+   * - Input limit: A maximum of 10,000 characters.
    * 
    * @example
    * Core metric definitions:
    * 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
-   * 2. Order volume is the number of valid orders placed per day.
+   * 2. Order volume refers to the number of valid orders placed per day.
    * 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
    * 4. Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency
    */
@@ -499,8 +549,13 @@ export class CreateCustomAgentRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigList?: CreateCustomAgentRequestOntologyConfigList[];
+  /**
+   * @remarks
    * The list of recommended questions.
-   * - You can configure up to 10 recommended questions.
+   * - You can configure a maximum of 10 recommended questions.
    */
   recommendQuestionList?: string[];
   /**
@@ -521,7 +576,7 @@ export class CreateCustomAgentRequest extends $dara.Model {
    * The text report format.
    * 
    * @example
-   * The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+   * The text report requires that all numbers be written in Chinese characters instead of Arabic numerals
    */
   textReportConfig?: string;
   /**
@@ -534,7 +589,7 @@ export class CreateCustomAgentRequest extends $dara.Model {
    * The web report format.
    * 
    * @example
-   * The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+   * The web report requires that all numbers be written in Chinese characters instead of Arabic numerals
    */
   webReportConfig?: string;
   /**
@@ -567,6 +622,7 @@ export class CreateCustomAgentRequest extends $dara.Model {
       knowledgeConfigList: 'KnowledgeConfigList',
       knowledgeSemanticConfigList: 'KnowledgeSemanticConfigList',
       name: 'Name',
+      ontologyConfigList: 'OntologyConfigList',
       recommendQuestionList: 'RecommendQuestionList',
       relatedSessionId: 'RelatedSessionId',
       scheduleTaskConfig: 'ScheduleTaskConfig',
@@ -592,6 +648,7 @@ export class CreateCustomAgentRequest extends $dara.Model {
       knowledgeConfigList: { 'type': 'array', 'itemType': CreateCustomAgentRequestKnowledgeConfigList },
       knowledgeSemanticConfigList: { 'type': 'array', 'itemType': CreateCustomAgentRequestKnowledgeSemanticConfigList },
       name: 'string',
+      ontologyConfigList: { 'type': 'array', 'itemType': CreateCustomAgentRequestOntologyConfigList },
       recommendQuestionList: { 'type': 'array', 'itemType': 'string' },
       relatedSessionId: 'string',
       scheduleTaskConfig: CreateCustomAgentRequestScheduleTaskConfig,
@@ -615,6 +672,9 @@ export class CreateCustomAgentRequest extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeSemanticConfigList)) {
       $dara.Model.validateArray(this.knowledgeSemanticConfigList);
+    }
+    if(Array.isArray(this.ontologyConfigList)) {
+      $dara.Model.validateArray(this.ontologyConfigList);
     }
     if(Array.isArray(this.recommendQuestionList)) {
       $dara.Model.validateArray(this.recommendQuestionList);

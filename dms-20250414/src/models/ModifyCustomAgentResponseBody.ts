@@ -13,7 +13,7 @@ export class ModifyCustomAgentResponseBodyDataCallbackConfig extends $dara.Model
   callbackArgs?: string;
   /**
    * @remarks
-   * The prompt for generating parameters to invoke callback tool calling.
+   * The prompt for generating callback tool calling parameters to invoke.
    * 
    * @example
    * send web report to 123456@163.com
@@ -75,13 +75,13 @@ export class ModifyCustomAgentResponseBodyDataCallbackConfig extends $dara.Model
 export class ModifyCustomAgentResponseBodyDataExecutionConfig extends $dara.Model {
   /**
    * @remarks
-   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.** Valid values: [0, 1].
+   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
    * 
-   * Descriptions of specific values:
+   * The following are descriptions of some tendency values:
    * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
    * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
    * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.
    * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
    * 
    * @example
@@ -90,7 +90,7 @@ export class ModifyCustomAgentResponseBodyDataExecutionConfig extends $dara.Mode
   clarificationTendency?: number;
   /**
    * @remarks
-   * Specifies whether to disable appending data sources during the session.
+   * Specifies whether to prohibit appending data sources in the session.
    * 
    * @example
    * true
@@ -163,8 +163,8 @@ export class ModifyCustomAgentResponseBodyDataKnowledgeConfigList extends $dara.
   /**
    * @remarks
    * The access type. Valid values:
-   * - mcp: access through MCP
-   * - dms_kb: access through the DMS knowledge base
+   * - mcp: Access through MCP.
+   * - dms_kb: Access through the DMS knowledge base.
    * 
    * @example
    * mcp
@@ -239,8 +239,8 @@ export class ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList extend
   /**
    * @remarks
    * The knowledge semantic type. Valid values:
-   * - sql_template: SQL template.
-   * - ossie_model: Ossie semantic view.
+   * - sql_template: SQL template
+   * - ossie_model: Ossie semantic view
    * 
    * @example
    * sql_template
@@ -261,6 +261,56 @@ export class ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList extend
       instanceId: 'string',
       knowledgeUuid: 'string',
       type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModifyCustomAgentResponseBodyDataOntologyConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The ontology business workspace ID.
+   * 
+   * @example
+   * sp_43bd****9ef
+   */
+  businessSpaceId?: string;
+  /**
+   * @remarks
+   * The ontology instance ID.
+   * 
+   * @example
+   * 4z9dcgqhz*******t2bgu
+   */
+  instanceUuid?: string;
+  /**
+   * @remarks
+   * The ontology knowledge space ID.
+   * 
+   * @example
+   * sp_d2bbf****986
+   */
+  knowledgeSpaceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      businessSpaceId: 'BusinessSpaceId',
+      instanceUuid: 'InstanceUuid',
+      knowledgeSpaceId: 'KnowledgeSpaceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      businessSpaceId: 'string',
+      instanceUuid: 'string',
+      knowledgeSpaceId: 'string',
     };
   }
 
@@ -327,8 +377,8 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The custom agent type. Valid values:
-   * - Default: The built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
-   * - Common: A regular custom agent.
+   * - Default: The system-built-in custom agent. Each workspace can have at most one Default agent, and it cannot be deleted.
+   * - Common: A common custom agent.
    * 
    * @example
    * Common
@@ -336,7 +386,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The main Alibaba Cloud account ID.
+   * The primary Alibaba Cloud account ID.
    * 
    * @example
    * 16738266********
@@ -365,7 +415,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
   creatorUserName?: string;
   /**
    * @remarks
-   * The ID of the custom agent.
+   * The custom agent ID.
    * 
    * @example
    * ca-4y3ca4khkcu**********ysf
@@ -442,7 +492,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
    * @example
    * Analysis framework:
    * 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
-   * 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+   * 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
    * 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
    */
   instruction?: string;
@@ -503,7 +553,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The next run time of the scheduled task.
-   * - Timestamp format.
+   * - UNIX timestamp format.
    * 
    * @example
    * 1767715200
@@ -517,6 +567,11 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
    * 2025-12-11T14:04:32.000+00:00
    */
   offlineTime?: string;
+  /**
+   * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigList?: ModifyCustomAgentResponseBodyDataOntologyConfigList[];
   /**
    * @remarks
    * The list of recommended questions.
@@ -554,7 +609,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
   scheduleTaskConfig?: ModifyCustomAgentResponseBodyDataScheduleTaskConfig;
   /**
    * @remarks
-   * The status of the custom agent.
+   * The custom agent status.
    * 
    * @example
    * RELEASED
@@ -565,7 +620,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
    * The text report format.
    * 
    * @example
-   * For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The text report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   textReportConfig?: string;
   /**
@@ -578,17 +633,17 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
    * The web report format.
    * 
    * @example
-   * For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The web report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   webReportConfig?: string;
   /**
    * @remarks
    * The web report theme. Valid values:
-   * - default: Default.
-   * - journal: Journal.
-   * - legacy: Legacy.
-   * - neobrutalism: Neobrutalism.
-   * - infographic: Infographic.
+   * - default: default
+   * - journal: journal
+   * - legacy: legacy
+   * - neobrutalism: neobrutalism
+   * - infographic: infographic
    * 
    * @example
    * default
@@ -627,6 +682,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
       name: 'Name',
       nextRuntime: 'NextRuntime',
       offlineTime: 'OfflineTime',
+      ontologyConfigList: 'OntologyConfigList',
       recommendQuestionList: 'RecommendQuestionList',
       region: 'Region',
       relatedSessionId: 'RelatedSessionId',
@@ -666,6 +722,7 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
       name: 'string',
       nextRuntime: 'number',
       offlineTime: 'string',
+      ontologyConfigList: { 'type': 'array', 'itemType': ModifyCustomAgentResponseBodyDataOntologyConfigList },
       recommendQuestionList: { 'type': 'array', 'itemType': 'string' },
       region: 'string',
       relatedSessionId: 'string',
@@ -692,6 +749,9 @@ export class ModifyCustomAgentResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeSemanticConfigList)) {
       $dara.Model.validateArray(this.knowledgeSemanticConfigList);
+    }
+    if(Array.isArray(this.ontologyConfigList)) {
+      $dara.Model.validateArray(this.ontologyConfigList);
     }
     if(Array.isArray(this.recommendQuestionList)) {
       $dara.Model.validateArray(this.recommendQuestionList);

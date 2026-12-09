@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCustomAgentRequestCallbackConfig extends $dara.Model {
   /**
    * @remarks
-   * The callback tool calling parameters used to invoke the callback tool.
+   * The parameters to invoke the callback tool.
    * 
    * @example
    * {"ID":"test"}
@@ -13,7 +13,7 @@ export class ModifyCustomAgentRequestCallbackConfig extends $dara.Model {
   callbackArgs?: string;
   /**
    * @remarks
-   * The prompt for generating callback tool calling parameters to invoke the callback tool.
+   * The prompt for generating parameters to invoke the callback tool.
    * 
    * @example
    * send web report to 123456@163.com
@@ -21,7 +21,7 @@ export class ModifyCustomAgentRequestCallbackConfig extends $dara.Model {
   callbackPrompt?: string;
   /**
    * @remarks
-   * The timing of callback tool calling to invoke the callback tool.
+   * The timing to invoke the callback tool.
    * 
    * @example
    * 0
@@ -75,13 +75,13 @@ export class ModifyCustomAgentRequestCallbackConfig extends $dara.Model {
 export class ModifyCustomAgentRequestExecutionConfig extends $dara.Model {
   /**
    * @remarks
-   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.** Valid values: [0, 1].
+   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
    * 
-   * Descriptions of specific values:
+   * The following are descriptions of some tendency values:
    * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
    * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
    * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.
    * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
    * 
    * @example
@@ -90,7 +90,7 @@ export class ModifyCustomAgentRequestExecutionConfig extends $dara.Model {
   clarificationTendency?: number;
   /**
    * @remarks
-   * Specifies whether to disable appending data sources during the session.
+   * Specifies whether to prohibit appending data sources in the session.
    * 
    * @example
    * true
@@ -163,8 +163,8 @@ export class ModifyCustomAgentRequestKnowledgeConfigList extends $dara.Model {
   /**
    * @remarks
    * The access type. If you do not specify this parameter, the default value is mcp. Valid values:
-   * - mcp: Access through MCP. You must specify the McpServerId parameter.
-   * - dms_kb: Access through DMS knowledge base. You must specify the KbUuid parameter.
+   * - mcp: Access through MCP. You must pass the McpServerId parameter.
+   * - dms_kb: Access through DMS knowledge base. You must pass the KbUuid parameter.
    * 
    * @example
    * mcp
@@ -239,8 +239,8 @@ export class ModifyCustomAgentRequestKnowledgeSemanticConfigList extends $dara.M
   /**
    * @remarks
    * The knowledge semantic type. Valid values:
-   * - sql_template: SQL template.
-   * - ossie_model: Ossie semantic view.
+   * - sql_template: SQL template
+   * - ossie_model: Ossie semantic view
    * 
    * @example
    * sql_template
@@ -261,6 +261,56 @@ export class ModifyCustomAgentRequestKnowledgeSemanticConfigList extends $dara.M
       instanceId: 'string',
       knowledgeUuid: 'string',
       type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ModifyCustomAgentRequestOntologyConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The business space ID.
+   * 
+   * @example
+   * sp_43bd****9ef
+   */
+  businessSpaceId?: string;
+  /**
+   * @remarks
+   * The ontology instance ID.
+   * 
+   * @example
+   * 4z9dcgqhz*******t2bgu
+   */
+  instanceUuid?: string;
+  /**
+   * @remarks
+   * The ontology knowledge space ID.
+   * 
+   * @example
+   * sp_d2bbf****986
+   */
+  knowledgeSpaceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      businessSpaceId: 'BusinessSpaceId',
+      instanceUuid: 'InstanceUuid',
+      knowledgeSpaceId: 'KnowledgeSpaceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      businessSpaceId: 'string',
+      instanceUuid: 'string',
+      knowledgeSpaceId: 'string',
     };
   }
 
@@ -331,7 +381,7 @@ export class ModifyCustomAgentRequest extends $dara.Model {
   callbackConfig?: ModifyCustomAgentRequestCallbackConfig;
   /**
    * @remarks
-   * The ID of the custom agent.
+   * The custom agent ID.
    * 
    * This parameter is required.
    * 
@@ -350,12 +400,12 @@ export class ModifyCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
    * The specified data scope in **JSON character string format**.
-   * - General metric descriptions
-   *   - tableFlag: true indicates that the data scope is specified.
+   * - General parameter description:
+   *   - tableFlag: true indicates a specified data scope.
    *   - scope: personal is a fixed value.
    *   - personal: parameters for file and database types.
    * 
-   * **File type**: Pass parameters in the following format:
+   * **File type**, pass parameters in the following format:
    * - DataSourceType: remote_data_center is a fixed value.
    * - FileId: the file ID.
    * - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
@@ -381,16 +431,16 @@ export class ModifyCustomAgentRequest extends $dara.Model {
    * }
    * ```
    * 
-   * **Database type**: Pass parameters in the following format:
+   * **Database type**, pass parameters in the following format:
    * - DataSourceType: database is a fixed value.
-   * - DmsInstanceId: the DMS instance ID returned by the data center API.
-   * - DmsDatabaseId: the DMS database ID returned by the data center API.
-   * - FileId: **[Deprecated]** The instance name.
-   * - DbName: the database name returned by the data center API.
-   * - Database: the database name returned by the data center API.
-   * - Tables: the table names returned by the data center API.
-   * - TableIds: the table IDs returned by the data center API.
-   * - Engine: the DPI engine type, such as mysql or postgresql.
+   * - DmsInstanceId: the DMS instance ID returned by the data center operation.
+   * - DmsDatabaseId: the DMS database ID returned by the data center operation.
+   * - FileId: the instance name (deprecated).
+   * - DbName: the database name returned by the data center operation.
+   * - Database: the database name returned by the data center operation.
+   * - Tables: the table names returned by the data center operation.
+   * - TableIds: the table IDs returned by the data center operation.
+   * - Engine: the engine type (mysql, postgresql).
    * - RegionId: the current region.
    * ```
    * {
@@ -451,7 +501,7 @@ export class ModifyCustomAgentRequest extends $dara.Model {
    * @example
    * Analysis framework:
    * 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
-   * 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+   * 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
    * 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
    */
   instruction?: string;
@@ -488,6 +538,11 @@ export class ModifyCustomAgentRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigList?: ModifyCustomAgentRequestOntologyConfigList[];
+  /**
+   * @remarks
    * The list of recommended questions.
    * - You can configure up to 10 recommended questions.
    */
@@ -508,10 +563,10 @@ export class ModifyCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
    * The text report format.
-   * - Input limit: up to 10,000 characters.
+   *  - Input limit: up to 10,000 characters.
    * 
    * @example
-   * For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The text report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   textReportConfig?: string;
   /**
@@ -525,17 +580,17 @@ export class ModifyCustomAgentRequest extends $dara.Model {
    * - Input limit: up to 50,000 characters.
    * 
    * @example
-   * For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The web report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   webReportConfig?: string;
   /**
    * @remarks
    * The web report theme. Valid values:
-   * - default: Default.
-   * - journal: Journal.
-   * - legacy: Legacy.
-   * - neobrutalism: Neobrutalism.
-   * - infographic: Infographic.
+   * - default: default
+   * - journal: journal
+   * - legacy: legacy
+   * - neobrutalism: neobrutalism
+   * - infographic: infographic
    * 
    * @example
    * default
@@ -562,6 +617,7 @@ export class ModifyCustomAgentRequest extends $dara.Model {
       knowledgeConfigList: 'KnowledgeConfigList',
       knowledgeSemanticConfigList: 'KnowledgeSemanticConfigList',
       name: 'Name',
+      ontologyConfigList: 'OntologyConfigList',
       recommendQuestionList: 'RecommendQuestionList',
       relatedSessionId: 'RelatedSessionId',
       scheduleTaskConfig: 'ScheduleTaskConfig',
@@ -586,6 +642,7 @@ export class ModifyCustomAgentRequest extends $dara.Model {
       knowledgeConfigList: { 'type': 'array', 'itemType': ModifyCustomAgentRequestKnowledgeConfigList },
       knowledgeSemanticConfigList: { 'type': 'array', 'itemType': ModifyCustomAgentRequestKnowledgeSemanticConfigList },
       name: 'string',
+      ontologyConfigList: { 'type': 'array', 'itemType': ModifyCustomAgentRequestOntologyConfigList },
       recommendQuestionList: { 'type': 'array', 'itemType': 'string' },
       relatedSessionId: 'string',
       scheduleTaskConfig: ModifyCustomAgentRequestScheduleTaskConfig,
@@ -609,6 +666,9 @@ export class ModifyCustomAgentRequest extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeSemanticConfigList)) {
       $dara.Model.validateArray(this.knowledgeSemanticConfigList);
+    }
+    if(Array.isArray(this.ontologyConfigList)) {
+      $dara.Model.validateArray(this.ontologyConfigList);
     }
     if(Array.isArray(this.recommendQuestionList)) {
       $dara.Model.validateArray(this.recommendQuestionList);

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDataAgentSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the session creation time range.
+   * The end time for session creation.
    * 
    * @example
    * 1770912000000
@@ -13,7 +13,7 @@ export class ListDataAgentSessionRequest extends $dara.Model {
   createEndTime?: number;
   /**
    * @remarks
-   * The start time of the session creation time range.
+   * The start time for session creation.
    * 
    * @example
    * 1770825600000
@@ -45,6 +45,14 @@ export class ListDataAgentSessionRequest extends $dara.Model {
   DMSUnit?: string;
   /**
    * @remarks
+   * The session types to exclude.
+   * 
+   * @example
+   * ["SDK"]
+   */
+  excludeSessionEntries?: string[];
+  /**
+   * @remarks
    * Specifies whether to retrieve only favorited sessions.
    * 
    * @example
@@ -53,9 +61,7 @@ export class ListDataAgentSessionRequest extends $dara.Model {
   isSaved?: boolean;
   /**
    * @remarks
-   * The mode. Valid values:
-   * - Analysis
-   * - Coding
+   * The mode. Valid values: Analysis, Coding.
    * 
    * @example
    * Analysis
@@ -71,7 +77,7 @@ export class ListDataAgentSessionRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -108,6 +114,7 @@ export class ListDataAgentSessionRequest extends $dara.Model {
       creatorId: 'CreatorId',
       customAgentId: 'CustomAgentId',
       DMSUnit: 'DMSUnit',
+      excludeSessionEntries: 'ExcludeSessionEntries',
       isSaved: 'IsSaved',
       mode: 'Mode',
       pageNumber: 'PageNumber',
@@ -125,6 +132,7 @@ export class ListDataAgentSessionRequest extends $dara.Model {
       creatorId: 'string',
       customAgentId: 'string',
       DMSUnit: 'string',
+      excludeSessionEntries: { 'type': 'array', 'itemType': 'string' },
       isSaved: 'boolean',
       mode: 'string',
       pageNumber: 'number',
@@ -136,6 +144,9 @@ export class ListDataAgentSessionRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.excludeSessionEntries)) {
+      $dara.Model.validateArray(this.excludeSessionEntries);
+    }
     super.validate();
   }
 

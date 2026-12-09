@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The custom agent type. Valid values:
-   * - Default: built-in custom agent
-   * - Common: regular custom agent
+   * The custom agent type.
+   * - Default: System built-in custom agent.
+   * - Common: Regular custom agent.
    * 
    * @example
    * Common
@@ -15,7 +15,7 @@ export class ListCustomAgentRequest extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number. Pages start from page 1.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListCustomAgentRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies whether to query all published custom agents. Default value: false.
+   * Specifies whether to query all custom agents in the released state. Default value: false.
    * 
    * @example
    * true
@@ -39,15 +39,15 @@ export class ListCustomAgentRequest extends $dara.Model {
   queryAllReleased?: boolean;
   /**
    * @remarks
-   * The search keyword. Supports fuzzy search for custom agent names and descriptions.
+   * The search keyword. Supports fuzzy search by custom agent name and description.
    * 
    * @example
-   * Test Agent
+   * 测试Agent
    */
   searchKey?: string;
   /**
    * @remarks
-   * The custom agent status.
+   * The status of the custom agent.
    * 
    * @example
    * RELEASED

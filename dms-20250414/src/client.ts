@@ -774,6 +774,10 @@ export default class Client extends OpenApi {
       request.knowledgeSemanticConfigListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
     }
 
+    if (!$dara.isNull(tmpReq.ontologyConfigList)) {
+      request.ontologyConfigListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json");
+    }
+
     if (!$dara.isNull(tmpReq.recommendQuestionList)) {
       request.recommendQuestionListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.recommendQuestionList, "RecommendQuestionList", "json");
     }
@@ -833,6 +837,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.name)) {
       query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.ontologyConfigListShrink)) {
+      query["OntologyConfigList"] = request.ontologyConfigListShrink;
     }
 
     if (!$dara.isNull(request.recommendQuestionListShrink)) {
@@ -2264,7 +2272,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a custom agent by custom agent ID.
+   * Retrieves the details of a custom agent by custom agent ID.
    * 
    * @param request - DescribeCustomAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2299,7 +2307,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a custom agent by custom agent ID.
+   * Retrieves the details of a custom agent by custom agent ID.
    * 
    * @param request - DescribeCustomAgentRequest
    * @returns DescribeCustomAgentResponse
@@ -4910,7 +4918,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all custom agents in personal and team workspaces.
+   * ListCustomAgent retrieves all custom agents in personal and workspace spaces
    * 
    * @param request - ListCustomAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4965,7 +4973,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists all custom agents in personal and team workspaces.
+   * ListCustomAgent retrieves all custom agents in personal and workspace spaces
    * 
    * @param request - ListCustomAgentRequest
    * @returns ListCustomAgentResponse
@@ -5410,14 +5418,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of historical session descriptions for Data Agent.
+   * Retrieves a list of historical Data Agent session descriptions.
    * 
-   * @param request - ListDataAgentSessionRequest
+   * @param tmpReq - ListDataAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListDataAgentSessionResponse
    */
-  async listDataAgentSessionWithOptions(request: $_model.ListDataAgentSessionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListDataAgentSessionResponse> {
-    request.validate();
+  async listDataAgentSessionWithOptions(tmpReq: $_model.ListDataAgentSessionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListDataAgentSessionResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListDataAgentSessionShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.excludeSessionEntries)) {
+      request.excludeSessionEntriesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.excludeSessionEntries, "ExcludeSessionEntries", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.createEndTime)) {
       query["CreateEndTime"] = request.createEndTime;
@@ -5437,6 +5451,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.DMSUnit)) {
       query["DMSUnit"] = request.DMSUnit;
+    }
+
+    if (!$dara.isNull(request.excludeSessionEntriesShrink)) {
+      query["ExcludeSessionEntries"] = request.excludeSessionEntriesShrink;
     }
 
     if (!$dara.isNull(request.isSaved)) {
@@ -5485,7 +5503,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of historical session descriptions for Data Agent.
+   * Retrieves a list of historical Data Agent session descriptions.
    * 
    * @param request - ListDataAgentSessionRequest
    * @returns ListDataAgentSessionResponse
@@ -6434,7 +6452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a custom agent in a personal or team workspace.
+   * Modifies a custom agent in a personal space or workspace.
    * 
    * @param tmpReq - ModifyCustomAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6458,6 +6476,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(tmpReq.knowledgeSemanticConfigList)) {
       request.knowledgeSemanticConfigListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.ontologyConfigList)) {
+      request.ontologyConfigListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json");
     }
 
     if (!$dara.isNull(tmpReq.recommendQuestionList)) {
@@ -6517,6 +6539,10 @@ export default class Client extends OpenApi {
       query["Name"] = request.name;
     }
 
+    if (!$dara.isNull(request.ontologyConfigListShrink)) {
+      query["OntologyConfigList"] = request.ontologyConfigListShrink;
+    }
+
     if (!$dara.isNull(request.recommendQuestionListShrink)) {
       query["RecommendQuestionList"] = request.recommendQuestionListShrink;
     }
@@ -6567,7 +6593,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a custom agent in a personal or team workspace.
+   * Modifies a custom agent in a personal space or workspace.
    * 
    * @param request - ModifyCustomAgentRequest
    * @returns ModifyCustomAgentResponse

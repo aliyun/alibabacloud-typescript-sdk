@@ -10,7 +10,7 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
   callbackConfigShrink?: string;
   /**
    * @remarks
-   * The ID of the custom agent.
+   * The custom agent ID.
    * 
    * This parameter is required.
    * 
@@ -29,12 +29,12 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The specified data scope in **JSON character string format**.
-   * - General metric descriptions
-   *   - tableFlag: true indicates that the data scope is specified.
+   * - General parameter description:
+   *   - tableFlag: true indicates a specified data scope.
    *   - scope: personal is a fixed value.
    *   - personal: parameters for file and database types.
    * 
-   * **File type**: Pass parameters in the following format:
+   * **File type**, pass parameters in the following format:
    * - DataSourceType: remote_data_center is a fixed value.
    * - FileId: the file ID.
    * - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
@@ -60,16 +60,16 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
    * }
    * ```
    * 
-   * **Database type**: Pass parameters in the following format:
+   * **Database type**, pass parameters in the following format:
    * - DataSourceType: database is a fixed value.
-   * - DmsInstanceId: the DMS instance ID returned by the data center API.
-   * - DmsDatabaseId: the DMS database ID returned by the data center API.
-   * - FileId: **[Deprecated]** The instance name.
-   * - DbName: the database name returned by the data center API.
-   * - Database: the database name returned by the data center API.
-   * - Tables: the table names returned by the data center API.
-   * - TableIds: the table IDs returned by the data center API.
-   * - Engine: the DPI engine type, such as mysql or postgresql.
+   * - DmsInstanceId: the DMS instance ID returned by the data center operation.
+   * - DmsDatabaseId: the DMS database ID returned by the data center operation.
+   * - FileId: the instance name (deprecated).
+   * - DbName: the database name returned by the data center operation.
+   * - Database: the database name returned by the data center operation.
+   * - Tables: the table names returned by the data center operation.
+   * - TableIds: the table IDs returned by the data center operation.
+   * - Engine: the engine type (mysql, postgresql).
    * - RegionId: the current region.
    * ```
    * {
@@ -130,7 +130,7 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
    * @example
    * Analysis framework:
    * 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
-   * 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+   * 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
    * 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
    */
   instruction?: string;
@@ -167,6 +167,11 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigListShrink?: string;
+  /**
+   * @remarks
    * The list of recommended questions.
    * - You can configure up to 10 recommended questions.
    */
@@ -187,10 +192,10 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The text report format.
-   * - Input limit: up to 10,000 characters.
+   *  - Input limit: up to 10,000 characters.
    * 
    * @example
-   * For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The text report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   textReportConfig?: string;
   /**
@@ -204,17 +209,17 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
    * - Input limit: up to 50,000 characters.
    * 
    * @example
-   * For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+   * The web report requires that all numbers be spelled out as words instead of using Arabic numerals
    */
   webReportConfig?: string;
   /**
    * @remarks
    * The web report theme. Valid values:
-   * - default: Default.
-   * - journal: Journal.
-   * - legacy: Legacy.
-   * - neobrutalism: Neobrutalism.
-   * - infographic: Infographic.
+   * - default: default
+   * - journal: journal
+   * - legacy: legacy
+   * - neobrutalism: neobrutalism
+   * - infographic: infographic
    * 
    * @example
    * default
@@ -241,6 +246,7 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
       knowledgeConfigListShrink: 'KnowledgeConfigList',
       knowledgeSemanticConfigListShrink: 'KnowledgeSemanticConfigList',
       name: 'Name',
+      ontologyConfigListShrink: 'OntologyConfigList',
       recommendQuestionListShrink: 'RecommendQuestionList',
       relatedSessionId: 'RelatedSessionId',
       scheduleTaskConfigShrink: 'ScheduleTaskConfig',
@@ -265,6 +271,7 @@ export class ModifyCustomAgentShrinkRequest extends $dara.Model {
       knowledgeConfigListShrink: 'string',
       knowledgeSemanticConfigListShrink: 'string',
       name: 'string',
+      ontologyConfigListShrink: 'string',
       recommendQuestionListShrink: 'string',
       relatedSessionId: 'string',
       scheduleTaskConfigShrink: 'string',

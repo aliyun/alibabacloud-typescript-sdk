@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomAgentResponseBodyDataCallbackConfig extends $dara.Model {
   /**
    * @remarks
-   * The parameters used to invoke the callback tool.
+   * The parameters to invoke the callback tool via tool calling.
    * 
    * @example
    * {"ID":"test"}
@@ -13,7 +13,7 @@ export class CreateCustomAgentResponseBodyDataCallbackConfig extends $dara.Model
   callbackArgs?: string;
   /**
    * @remarks
-   * The prompt used to generate parameters to invoke the callback tool.
+   * The prompt used to generate parameters to invoke the callback tool via tool calling.
    * 
    * @example
    * send web report to 123456@163.com
@@ -21,7 +21,7 @@ export class CreateCustomAgentResponseBodyDataCallbackConfig extends $dara.Model
   callbackPrompt?: string;
   /**
    * @remarks
-   * The timing to invoke the callback tool.
+   * The timing to invoke the callback tool via tool calling.
    * 
    * @example
    * 0
@@ -75,13 +75,13 @@ export class CreateCustomAgentResponseBodyDataCallbackConfig extends $dara.Model
 export class CreateCustomAgentResponseBodyDataExecutionConfig extends $dara.Model {
   /**
    * @remarks
-   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+   * The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.** Valid values: [0, 1].
    * 
    * The following are descriptions of some tendency values:
    * - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
    * - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
    * - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
-   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+   * - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
    * - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
    * 
    * @example
@@ -98,7 +98,7 @@ export class CreateCustomAgentResponseBodyDataExecutionConfig extends $dara.Mode
   forbiddenAppendDataSource?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable user inquiries during the process.
+   * Specifies whether to prohibit user inquiries during the process.
    * 
    * @example
    * true
@@ -163,8 +163,8 @@ export class CreateCustomAgentResponseBodyDataKnowledgeConfigList extends $dara.
   /**
    * @remarks
    * The access type. Valid values:
-   * - mcp: Accessed through MCP.
-   * - dms_kb: Accessed through the DMS knowledge base.
+   * - mcp: MCP access.
+   * - dms_kb: DMS knowledge base access.
    * 
    * @example
    * mcp
@@ -273,10 +273,60 @@ export class CreateCustomAgentResponseBodyDataKnowledgeSemanticConfigList extend
   }
 }
 
+export class CreateCustomAgentResponseBodyDataOntologyConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The ontology business space ID.
+   * 
+   * @example
+   * sp_43bd****9ef
+   */
+  businessSpaceId?: string;
+  /**
+   * @remarks
+   * The ontology instance ID.
+   * 
+   * @example
+   * 4z9dcgqhz*******t2bgu
+   */
+  instanceUuid?: string;
+  /**
+   * @remarks
+   * The ontology knowledge space ID.
+   * 
+   * @example
+   * sp_d2bbf****986
+   */
+  knowledgeSpaceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      businessSpaceId: 'BusinessSpaceId',
+      instanceUuid: 'InstanceUuid',
+      knowledgeSpaceId: 'KnowledgeSpaceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      businessSpaceId: 'string',
+      instanceUuid: 'string',
+      knowledgeSpaceId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateCustomAgentResponseBodyDataScheduleTaskConfig extends $dara.Model {
   /**
    * @remarks
-   * The cron expression for periodic scheduling.
+   * The cron expression for time-based scheduling.
    * 
    * @example
    * 0 0 0 ? * 1-7
@@ -284,7 +334,7 @@ export class CreateCustomAgentResponseBodyDataScheduleTaskConfig extends $dara.M
   cronExpression?: string;
   /**
    * @remarks
-   * The query for the periodic task.
+   * The question for the scheduled task.
    * 
    * @example
    * Analyze this data and provide a brief report
@@ -336,7 +386,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   agentType?: string;
   /**
    * @remarks
-   * The parent Alibaba Cloud account ID.
+   * The ID of the primary Alibaba Cloud account.
    * 
    * @example
    * 16738266********
@@ -441,14 +491,14 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
    * 
    * @example
    * Analysis framework:
-   * 1. Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
-   * 2. Segment data by new and existing customers, channels, and regions to identify growth sources and shortcomings.
+   * 1. Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.
+   * 2. Segment data by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
    * 3. Conduct funnel analysis based on the user behavior path (browse -> add to cart -> pay) to locate churn points
    */
   instruction?: string;
   /**
    * @remarks
-   * Indicates whether a scheduled task is configured.
+   * Specifies whether a scheduled task is configured.
    * 
    * @example
    * false
@@ -461,7 +511,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
    * @example
    * Core metric definitions:
    * 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
-   * 2. Order volume is the number of valid orders placed per day.
+   * 2. Order volume refers to the number of valid orders placed per day.
    * 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
    * 4. Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency
    */
@@ -519,8 +569,13 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   offlineTime?: string;
   /**
    * @remarks
+   * The ontology configuration list.
+   */
+  ontologyConfigList?: CreateCustomAgentResponseBodyDataOntologyConfigList[];
+  /**
+   * @remarks
    * The list of recommended questions.
-   * - You can configure up to 10 recommended questions.
+   * - You can configure a maximum of 10 recommended questions.
    */
   recommendQuestionList?: string[];
   /**
@@ -565,7 +620,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
    * The text report format.
    * 
    * @example
-   * The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+   * The text report requires that all numbers be written in Chinese characters instead of Arabic numerals
    */
   textReportConfig?: string;
   /**
@@ -578,7 +633,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
    * The web report format.
    * 
    * @example
-   * The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+   * The web report requires that all numbers be written in Chinese characters instead of Arabic numerals
    */
   webReportConfig?: string;
   /**
@@ -627,6 +682,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
       name: 'Name',
       nextRuntime: 'NextRuntime',
       offlineTime: 'OfflineTime',
+      ontologyConfigList: 'OntologyConfigList',
       recommendQuestionList: 'RecommendQuestionList',
       region: 'Region',
       relatedSessionId: 'RelatedSessionId',
@@ -666,6 +722,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
       name: 'string',
       nextRuntime: 'number',
       offlineTime: 'string',
+      ontologyConfigList: { 'type': 'array', 'itemType': CreateCustomAgentResponseBodyDataOntologyConfigList },
       recommendQuestionList: { 'type': 'array', 'itemType': 'string' },
       region: 'string',
       relatedSessionId: 'string',
@@ -692,6 +749,9 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
     }
     if(Array.isArray(this.knowledgeSemanticConfigList)) {
       $dara.Model.validateArray(this.knowledgeSemanticConfigList);
+    }
+    if(Array.isArray(this.ontologyConfigList)) {
+      $dara.Model.validateArray(this.ontologyConfigList);
     }
     if(Array.isArray(this.recommendQuestionList)) {
       $dara.Model.validateArray(this.recommendQuestionList);
