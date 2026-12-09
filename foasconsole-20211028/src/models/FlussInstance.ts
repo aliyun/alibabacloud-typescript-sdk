@@ -21,6 +21,9 @@ export class FlussInstance extends $dara.Model {
   /**
    * @remarks
    * The console access URL of the Fluss instance.
+   * 
+   * @example
+   * https://fluss.console.aliyun.com
    */
   consoleUrl?: string;
   /**
@@ -119,6 +122,9 @@ export class FlussInstance extends $dara.Model {
   /**
    * @remarks
    * The base compute resource count for the lake-stream synchronization service, in CUs.
+   * 
+   * @example
+   * 0
    */
   tieringPreCu?: number;
   /**

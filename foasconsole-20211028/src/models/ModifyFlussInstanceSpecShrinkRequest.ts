@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyFlussInstanceSpecShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The target resource specifications after the specification change, specified in the FlussResourceSpec structure. For example, you can specify the node specifications of TabletServer in the target specifications.
+   * The target resource specifications after the modification. Specify the value based on the `FlussResourceSpec` structure. For example, you can specify the node specifications for TabletServer in the target specifications.
    * 
    * This parameter is required.
    */
   flussResourceSpecShrink?: string;
   /**
    * @remarks
-   * The ID of the Fluss instance whose resource specifications you want to modify.
+   * The ID of the Apache Fluss instance whose resource specifications you want to modify.
    * 
    * This parameter is required.
    * 

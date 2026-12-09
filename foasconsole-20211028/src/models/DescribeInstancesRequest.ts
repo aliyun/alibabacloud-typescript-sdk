@@ -13,8 +13,7 @@ export class DescribeInstancesRequestTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value.
-   * The value can be up to 64 Unicode characters in length.
+   * The tag value. The value can be up to 64 Unicode characters in length.
    * 
    * @example
    * ys
@@ -102,7 +101,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in the paging Settings for a paged query. Maximum value: 100. Default value: 10.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 10

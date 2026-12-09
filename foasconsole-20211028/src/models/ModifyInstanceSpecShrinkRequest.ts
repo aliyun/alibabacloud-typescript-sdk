@@ -31,6 +31,10 @@ export class ModifyInstanceSpecShrinkRequest extends $dara.Model {
    * f-cn-wwo36qj4g06
    */
   instanceId?: string;
+  /**
+   * @example
+   * mock-promotion-code
+   */
   promotionCode?: string;
   /**
    * @remarks
@@ -49,6 +53,10 @@ export class ModifyInstanceSpecShrinkRequest extends $dara.Model {
    * This parameter is required.
    */
   resourceSpecShrink?: string;
+  /**
+   * @example
+   * true
+   */
   usePromotionCode?: boolean;
   static names(): { [key: string]: string } {
     return {

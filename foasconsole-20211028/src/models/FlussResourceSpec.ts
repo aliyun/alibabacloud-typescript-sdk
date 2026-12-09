@@ -38,6 +38,9 @@ export class FlussResourceSpec extends $dara.Model {
   /**
    * @remarks
    * The baseline resource count of the lake-stream synchronization service, in CUs.
+   * 
+   * @example
+   * 0
    */
   tieringPreCu?: number;
   static names(): { [key: string]: string } {

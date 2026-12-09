@@ -14,6 +14,9 @@ export class StageWithWeight extends $dara.Model {
   /**
    * @remarks
    * The name of the execution stage.
+   * 
+   * @example
+   * 开通监控服务
    */
   stepName?: string;
   /**

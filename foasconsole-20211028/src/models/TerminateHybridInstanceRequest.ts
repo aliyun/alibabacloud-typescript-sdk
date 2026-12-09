@@ -15,7 +15,7 @@ export class TerminateHybridInstanceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The region ID of the instance.
+   * The ID of the region where the instance resides.
    * 
    * This parameter is required.
    * 

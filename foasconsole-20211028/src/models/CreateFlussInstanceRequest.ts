@@ -24,7 +24,7 @@ export class CreateFlussInstanceRequest extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The resource specifications of the Fluss instance, including the specifications and quantity of TabletServers, the cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
+   * The resource specifications of the Fluss instance, including the specifications and number of TabletServers, cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
    * 
    * This parameter is required.
    */
@@ -49,7 +49,7 @@ export class CreateFlussInstanceRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The unit of the subscription duration. Only `Year` and `Month` are supported.
+   * The unit of the subscription duration. Valid values: `Year` and `Month`.
    * 
    * This parameter is required.
    * 

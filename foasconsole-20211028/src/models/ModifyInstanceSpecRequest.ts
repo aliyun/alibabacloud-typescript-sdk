@@ -118,6 +118,10 @@ export class ModifyInstanceSpecRequest extends $dara.Model {
    * f-cn-wwo36qj4g06
    */
   instanceId?: string;
+  /**
+   * @example
+   * mock-promotion-code
+   */
   promotionCode?: string;
   /**
    * @remarks
@@ -136,6 +140,10 @@ export class ModifyInstanceSpecRequest extends $dara.Model {
    * This parameter is required.
    */
   resourceSpec?: ModifyInstanceSpecRequestResourceSpec;
+  /**
+   * @example
+   * true
+   */
   usePromotionCode?: boolean;
   static names(): { [key: string]: string } {
     return {

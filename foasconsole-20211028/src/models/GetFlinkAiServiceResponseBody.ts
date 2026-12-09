@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether release protection is enabled.
+   * Indicates whether deletion protection is enabled.
    * 
    * @example
    * true
@@ -43,7 +43,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
   region?: string;
   /**
    * @remarks
-   * The time when the AI service was activated, in the millisecond timestamp format.
+   * The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1786934292
@@ -81,7 +81,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
 export class GetFlinkAiServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data transfer object for the Flink AI service.
+   * The data transfer object of the Flink AI service.
    */
   flinkAiServiceDTO?: GetFlinkAiServiceResponseBodyFlinkAiServiceDTO;
   /**

@@ -6,12 +6,12 @@ import { FlussInstance } from "./FlussInstance";
 export class DescribeFlussInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of Fluss instances returned in this request.
+   * The list of Fluss instances returned in this query.
    */
   instances?: FlussInstance[];
   /**
    * @remarks
-   * The page number returned in this request.
+   * The page number returned in this query.
    * 
    * @example
    * 1
@@ -35,12 +35,12 @@ export class DescribeFlussInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the query was successful. A value of `true` indicates success. A value of `false` indicates failure.
+   * Indicates whether the query was successful. A value of `true` indicates success, and a value of `false` indicates failure.
    */
   success?: boolean;
   /**
    * @remarks
-   * The total number of records that meet the query conditions. This parameter is optional and is not returned by default.
+   * The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.
    * 
    * @example
    * 15

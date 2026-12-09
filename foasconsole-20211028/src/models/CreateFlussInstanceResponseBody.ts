@@ -45,7 +45,7 @@ export class CreateFlussInstanceResponseBodyOrderInfo extends $dara.Model {
 export class CreateFlussInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order information returned after the instance is created, including the order ID and the instance ID.
+   * The order information returned after the instance is created, including the order ID and instance ID.
    */
   orderInfo?: CreateFlussInstanceResponseBodyOrderInfo;
   /**

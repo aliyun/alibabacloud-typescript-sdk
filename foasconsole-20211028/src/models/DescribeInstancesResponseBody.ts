@@ -191,7 +191,7 @@ export class DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto extend
   slbIp?: string;
   /**
    * @remarks
-   * The status of the load balancing instance.
+   * The instance status of the load balancing instance.
    * 
    * @example
    * active
@@ -294,7 +294,7 @@ export class DescribeInstancesResponseBodyInstancesClusterState extends $dara.Mo
   subStatus?: string;
   /**
    * @remarks
-   * The URLs related to the cluster.
+   * The cluster-related URLs.
    * 
    * @example
    * https://flink-cn-hongkong.data.aliyun.com
@@ -307,7 +307,7 @@ export class DescribeInstancesResponseBodyInstancesClusterState extends $dara.Mo
   userSlbDto?: DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto;
   /**
    * @remarks
-   * The CIDR block of the VPC where the cluster is located.
+   * The CIDR block of the VPC where the cluster is deployed.
    * 
    * @example
    * 10.0.0.0/16
@@ -381,7 +381,7 @@ export class DescribeInstancesResponseBodyInstancesClusterUsedResources extends 
   elasticUsedMemory?: number;
   /**
    * @remarks
-   * The number of elastic resources used.
+   * The resource count of elastic resources used.
    * 
    * @example
    * 0
@@ -405,7 +405,7 @@ export class DescribeInstancesResponseBodyInstancesClusterUsedResources extends 
   guaranteedUsedMemory?: number;
   /**
    * @remarks
-   * The number of guaranteed resources used.
+   * The resource count of guaranteed resources used.
    * 
    * @example
    * 0
@@ -429,7 +429,7 @@ export class DescribeInstancesResponseBodyInstancesClusterUsedResources extends 
   haUsedCpu?: number;
   /**
    * @remarks
-   * The amount of zone-disaster recovery memory used.
+   * The amount of active available memory used for zone-disaster recovery.
    * 
    * @example
    * 0
@@ -645,7 +645,7 @@ export class DescribeInstancesResponseBodyInstancesHaVSwitchInfo extends $dara.M
   availableIpAddressCount?: number;
   /**
    * @remarks
-   * The description of the VPC.
+   * The VPC description.
    * 
    * @example
    * “”
@@ -784,7 +784,7 @@ export class DescribeInstancesResponseBodyInstancesOssInfo extends $dara.Model {
    * The AccessKey ID for OSS.
    * 
    * @example
-   * XXXXXX
+   * ak***
    */
   accessId?: string;
   /**
@@ -792,7 +792,7 @@ export class DescribeInstancesResponseBodyInstancesOssInfo extends $dara.Model {
    * The AccessKey secret for OSS.
    * 
    * @example
-   * XXXXXXXX
+   * sk***
    */
   accessKey?: string;
   /**
@@ -921,9 +921,9 @@ export class DescribeInstancesResponseBodyInstancesStorageOss extends $dara.Mode
 export class DescribeInstancesResponseBodyInstancesStorage extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether fully managed storage is selected. Valid values:
-   * - true: Fully managed storage is used.
-   * - false: Fully managed storage is not used.
+   * Specifies whether fully managed storage is used. Valid values:
+   * - true: Used.
+   * - false: Not used.
    * 
    * @example
    * true
@@ -948,7 +948,7 @@ export class DescribeInstancesResponseBodyInstancesStorage extends $dara.Model {
   oss?: DescribeInstancesResponseBodyInstancesStorageOss;
   /**
    * @remarks
-   * Specifies whether fully managed storage can be created.
+   * Specifies whether the creation of fully managed storage is supported.
    * 
    * @example
    * true
@@ -1077,7 +1077,7 @@ export class DescribeInstancesResponseBodyInstancesVSwitchInfo extends $dara.Mod
   vSwitchId?: string;
   /**
    * @remarks
-   * The name of the vSwitch.
+   * The vSwitch name.
    * 
    * @example
    * “”
@@ -1341,7 +1341,7 @@ export class DescribeInstancesResponseBodyInstances extends $dara.Model {
   haVSwitchInfo?: DescribeInstancesResponseBodyInstancesHaVSwitchInfo[];
   /**
    * @remarks
-   * The secondary zone ID for zone-disaster recovery.
+   * The ID of the secondary zone for zone-disaster recovery.
    * 
    * @example
    * cn-hongkong-b
@@ -1380,7 +1380,7 @@ export class DescribeInstancesResponseBodyInstances extends $dara.Model {
   monitorType?: string;
   /**
    * @remarks
-   * The order status of the Realtime Compute for Apache Flink service. Valid values:
+   * The order status of the Flink compute service. Valid values:
    * - NOT_INIT: The order is placed but components are not deployed.
    * - NORMAL: Normal.
    * - CEASE: Expired.
@@ -1392,12 +1392,12 @@ export class DescribeInstancesResponseBodyInstances extends $dara.Model {
   orderState?: string;
   /**
    * @remarks
-   * The access configuration for OSS.
+   * The access configuration information for OSS storage.
    */
   ossInfo?: DescribeInstancesResponseBodyInstancesOssInfo;
   /**
    * @remarks
-   * The region to which the instance belongs.
+   * The region of the instance.
    * 
    * @example
    * cn-beijing
@@ -1465,7 +1465,7 @@ export class DescribeInstancesResponseBodyInstances extends $dara.Model {
   uid?: string;
   /**
    * @remarks
-   * The list of vSwitch IDs.
+   * The vSwitch IDs.
    */
   vSwitchIds?: string[];
   /**

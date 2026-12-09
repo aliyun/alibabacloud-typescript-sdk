@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFlussInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Fluss instance used to filter results.
+   * The Fluss instance ID used to filter results.
    * 
    * @example
    * fluss-cn-xxx
@@ -13,7 +13,7 @@ export class DescribeFlussInstancesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of instances to return in this request.
+   * The maximum number of instances to return in this query.
    * 
    * @example
    * 10
@@ -21,15 +21,15 @@ export class DescribeFlussInstancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The mark used to continue paging in a paged query.
+   * The token used to continue the paging query. This parameter is not currently supported.
    * 
    * @example
-   * xxxx
+   * placeholder
    */
   nextToken?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number to query. Pages start from 1.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class DescribeFlussInstancesRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The maximum number of records to return in this request.
+   * The maximum number of data records to read in this request.
    * 
    * @example
    * 10
