@@ -82,7 +82,7 @@ export class ListNacosHistoryConfigsRequest extends $dara.Model {
    * The extended request parameter in the JSON format.
    * 
    * @example
-   * {\\"appGroup\\":\\"aliyun-phecda-service-staging\\",\\"appName\\":\\"aliyun-phecda-service\\",\\"appStage\\":\\"DAILY\\",\\"appUnit\\":\\"center\\",\\"bucId\\":\\"250858\\",\\"bucName\\":\\" Alibaba Cloud\\",\\"provider\\":\\"aliyun\\"}
+   * {\"appGroup\":\"aliyun-phecda-service-staging\",\"appName\":\"aliyun-phecda-service\",\"appStage\":\"DAILY\",\"appUnit\":\"center\",\"bucId\":\"250858\",\"bucName\":\"阿里云\",\"provider\":\"aliyun\"}
    */
   requestPars?: string;
   static names(): { [key: string]: string } {

@@ -89,7 +89,7 @@ export class ListListenersByIpResponseBody extends $dara.Model {
    * Response message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

@@ -46,7 +46,7 @@ export class BindSentinelBlockFallbackDefinitionRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Interface Name: The resource to which the rule applies. It must match the interface name in the console\\"s interface details.
+   * Interface Name: The resource to which the rule applies. It must match the interface name in the console\"s interface details.
    * 
    * This parameter is required.
    * 

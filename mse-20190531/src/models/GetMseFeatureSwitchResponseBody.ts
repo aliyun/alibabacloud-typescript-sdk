@@ -32,7 +32,7 @@ export class GetMseFeatureSwitchResponseBody extends $dara.Model {
    * The response result.
    * 
    * @example
-   * {\\"nacos_config_encrypt\\": False}
+   * {\"nacos_config_encrypt\": False}
    */
   result?: { [key: string]: any };
   /**

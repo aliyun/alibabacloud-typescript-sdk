@@ -35,7 +35,7 @@ export class UpdateGatewayServiceVersionRequest extends $dara.Model {
    * The version of the service.
    * 
    * @example
-   * {\\"name\\":\\"v3\\",\\"labels\\":[{\\"key\\":\\"version\\",\\"value\\":\\"v3\\"}]}
+   * {\"name\":\"v3\",\"labels\":[{\"key\":\"version\",\"value\":\"v3\"}]}
    */
   serviceVersion?: string;
   static names(): { [key: string]: string } {

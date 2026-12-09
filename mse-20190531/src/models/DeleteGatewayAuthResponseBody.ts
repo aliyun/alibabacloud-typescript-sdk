@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The application ID registered for the service. This parameter is used for OIDC or IDaaS.
+   * The application ID registered in the service. This parameter is used for OIDC or IDaaS.
    * 
    * @example
    * example-app
@@ -13,10 +13,10 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The application secret registered for the service. This parameter is used for OIDC or IDaaS.
+   * The application secret registered in the service. This parameter is used for OIDC or IDaaS.
    * 
    * @example
-   * xxxxx
+   * example****secret
    */
   clientSecret?: string;
   /**
@@ -29,7 +29,7 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   cookieDomain?: string;
   /**
    * @remarks
-   * The gateway ID.
+   * The ID of the gateway.
    * 
    * @example
    * 399
@@ -69,9 +69,10 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The authorization blacklist and whitelist mode. Valid values:
-   * - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
-   * - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
+   * The authorization blacklists and whitelists pattern. Valid values:
+   * 
+   * - true: whitelist pattern. Hosts and paths in the list can be accessed without verification, while all other hosts and paths require verification.
+   * - false: blacklist pattern. Hosts and paths in the list require verification, while all other hosts and paths can be accessed directly.
    * 
    * @example
    * true
@@ -79,9 +80,10 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   isWhite?: boolean;
   /**
    * @remarks
-   * The issuer used when the authentication type is JWT or OIDC:
-   * - JWT: the iss (issuer) claim of the JWT, which represents the issuer.
-   * - OIDC: the iss (issuer) claim of the OIDC, which represents the issuer.
+   * This parameter is used when the authentication type is JWT or OIDC:
+   * 
+   * - JWT: the iss (issuer) claim of the JWT, which indicates the issuer.
+   * - OIDC: the iss (issuer) claim of the OIDC token, which indicates the issuer.
    * 
    * @example
    * https://example.com/auth
@@ -114,7 +116,7 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   loginUrl?: string;
   /**
    * @remarks
-   * The authentication name.
+   * The name of the authentication.
    * 
    * @example
    * test
@@ -136,8 +138,10 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The enabling status. Valid values:
-   * - true: enabled.
+   * 
    * - false: disabled.
+   * 
+   * - true: enabled.
    * 
    * @example
    * true
@@ -145,7 +149,7 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: `Authorization: Bearer token`.
+   * The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Authorization
@@ -170,8 +174,10 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The position of the JWT token. Valid values:
-   * - HEADER: transmitted through the header.
-   * The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: `Authorization: Bearer token`.
+   * 
+   * - HEADER: The token is transmitted in the header.
+   * 
+   * The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
    * 
    * @example
    * HEADER
@@ -180,10 +186,11 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The authentication type. Valid values:
+   * 
    * - JWT
    * - OIDC
    * - IDaaS
-   * - ExternalAuthZ: custom authentication service.
+   * - ExternalAuthZ: a self-managed authentication service.
    * 
    * @example
    * JWT
@@ -256,7 +263,7 @@ export class DeleteGatewayAuthResponseBodyData extends $dara.Model {
 export class DeleteGatewayAuthResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The code returned in synchronization with the Success parameter. When Success is true, the value is 200.
+   * The status code that is synchronized with the Success parameter. If Success is true, the value of Code is 200.
    * 
    * @example
    * 200
@@ -294,8 +301,9 @@ export class DeleteGatewayAuthResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * 
+   * - `true`: The request is successful.                                
+   * - `false`: The request fails.
    * 
    * @example
    * true

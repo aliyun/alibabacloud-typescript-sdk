@@ -16,7 +16,7 @@ export class QuerySwimmingLaneByIdResponseBodyDataEntryRulesRestItems extends $d
    * The number.
    * 
    * @example
-   * x
+   * gray
    */
   datum?: string;
   /**
@@ -364,7 +364,7 @@ export class QuerySwimmingLaneByIdResponseBody extends $dara.Model {
    * The message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

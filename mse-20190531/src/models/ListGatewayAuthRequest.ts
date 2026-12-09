@@ -75,7 +75,7 @@ export class ListGatewayAuthRequestFilterParams extends $dara.Model {
 export class ListGatewayAuthRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values: zh (default): Chinese, en: English.
+   * The language of the returned results. Valid values: zh (default): Chinese. en: English.
    * 
    * @example
    * zh
@@ -112,7 +112,7 @@ export class ListGatewayAuthRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of items per page.
+   * The number of entries per page.
    * 
    * @example
    * 10

@@ -16,7 +16,7 @@ export class QueryAllSwimmingLaneResponseBodyDataEntryRulesRestItems extends $da
    * The value.
    * 
    * @example
-   * x
+   * gray
    */
   datum?: string;
   /**
@@ -440,7 +440,7 @@ export class QueryAllSwimmingLaneResponseBodyData extends $dara.Model {
    * The information about the gateway. This parameter is used when an MSE cloud-native gateway or a cloud-native API Gateway instance is used as the ingress.
    * 
    * @example
-   * {\\"GatewayUniqueId\\":\\"gw-cf815503e0a8441b8956d8e349fa8fb5\\",\\"Percentage\\":0,\\"RouteIdList\\":[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\\"CanaryModel\\":1,\\"Conditions\\":[]}
+   * {\"GatewayUniqueId\":\"gw-cf815503e0a8441b8956d8e349fa8fb5\",\"Percentage\":0,\"RouteIdList\":[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\"CanaryModel\":1,\"Conditions\":[]}
    */
   gatewaySwimmingLaneRouteJson?: string;
   /**

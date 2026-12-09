@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryNacosGrayConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
    * @example
    * spring-cloud-a
@@ -13,7 +13,7 @@ export class QueryNacosGrayConfigResponseBodyData extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The configuration content.
+   * The content of the configuration.
    * 
    * @example
    * text
@@ -21,7 +21,7 @@ export class QueryNacosGrayConfigResponseBodyData extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The DataId of the configuration.
+   * The data ID of the configuration.
    * 
    * @example
    * test.yaml
@@ -53,7 +53,7 @@ export class QueryNacosGrayConfigResponseBodyData extends $dara.Model {
   grayRulePriority?: string;
   /**
    * @remarks
-   * The canary release type. Valid values: Beta or Tag.
+   * The type of the canary release. Valid values: Beta, Tag.
    * 
    * @example
    * Tags
@@ -69,7 +69,7 @@ export class QueryNacosGrayConfigResponseBodyData extends $dara.Model {
   group?: string;
   /**
    * @remarks
-   * The last modification time of the configuration.
+   * The time when the configuration was last modified.
    * 
    * @example
    * 1742277568000

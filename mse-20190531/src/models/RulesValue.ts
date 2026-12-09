@@ -13,7 +13,7 @@ export class RulesValueRulesSpringcloudRestItems extends $dara.Model {
   datum?: string;
   /**
    * @remarks
-   * The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
    * 
    * @example
    * rawvalue
@@ -50,7 +50,7 @@ export class RulesValueRulesSpringcloudRestItems extends $dara.Model {
   remainder?: number;
   /**
    * @remarks
-   * The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+   * The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
    * 
    * @example
    * 20
@@ -125,7 +125,7 @@ export class RulesValueRulesSpringcloudRestItems extends $dara.Model {
 export class RulesValueRulesSpringcloud extends $dara.Model {
   /**
    * @remarks
-   * The logical operator used between the following items. Valid values: AND and OR.
+   * The logical operator for the items. Valid values: AND and OR.
    * 
    * @example
    * AND
@@ -133,7 +133,7 @@ export class RulesValueRulesSpringcloud extends $dara.Model {
   condition?: string;
   /**
    * @remarks
-   * The list of matching conditions for REST requests.
+   * The list of REST request matching conditions.
    */
   restItems?: RulesValueRulesSpringcloudRestItems[];
   /**
@@ -235,7 +235,7 @@ export class RulesValueRulesSpringcloud extends $dara.Model {
 export class RulesValueRulesDubboArgumentItems extends $dara.Model {
   /**
    * @remarks
-   * The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
    * 
    * @example
    * rawvalue
@@ -280,7 +280,7 @@ export class RulesValueRulesDubboArgumentItems extends $dara.Model {
   remainder?: number;
   /**
    * @remarks
-   * The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+   * The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
    * 
    * @example
    * 10
@@ -288,7 +288,7 @@ export class RulesValueRulesDubboArgumentItems extends $dara.Model {
   rate?: number;
   /**
    * @remarks
-   * The position of the parameter, starting from 0.
+   * The index of the parameter, starting from 0.
    * 
    * @example
    * 0
@@ -297,11 +297,14 @@ export class RulesValueRulesDubboArgumentItems extends $dara.Model {
   /**
    * @remarks
    * The expression. See other field descriptions for details.
+   * 
+   * @example
+   * .name
    */
   expr?: string;
   /**
    * @remarks
-   * The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
+   * The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
    * 
    * @example
    * 1,2,3
@@ -373,7 +376,7 @@ export class RulesValueRulesDubbo extends $dara.Model {
   triggerPolicy?: string;
   /**
    * @remarks
-   * The service name (interface).
+   * The name of the service (interface).
    * 
    * @example
    * HelloService
@@ -410,7 +413,7 @@ export class RulesValueRulesDubbo extends $dara.Model {
   paramTypes?: string[];
   /**
    * @remarks
-   * The logical operator used between the following items. Valid values: AND and OR.
+   * The logical operator for the items. Valid values: AND and OR.
    * 
    * @example
    * AND
@@ -418,7 +421,7 @@ export class RulesValueRulesDubbo extends $dara.Model {
   condition?: string;
   /**
    * @remarks
-   * The list of parameter content.
+   * The list of parameter contents.
    */
   argumentItems?: RulesValueRulesDubboArgumentItems[];
   static names(): { [key: string]: string } {

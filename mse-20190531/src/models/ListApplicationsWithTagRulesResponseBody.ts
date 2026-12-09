@@ -30,6 +30,9 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDu
   /**
    * @remarks
    * The expression. For more information, see the descriptions of other fields.
+   * 
+   * @example
+   * .name
    */
   expr?: string;
   /**
@@ -47,7 +50,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDu
   nameList?: string[];
   /**
    * @remarks
-   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
    * 
    * @example
    * rawvalue
@@ -55,7 +58,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDu
   operator?: string;
   /**
    * @remarks
-   * The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+   * The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
    * 
    * @example
    * 10
@@ -130,12 +133,12 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDu
   appId?: string;
   /**
    * @remarks
-   * The list of parameter arguments.
+   * The list of parameter content.
    */
   argumentItems?: ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubboArgumentItems[];
   /**
    * @remarks
-   * The logical relationship among the following items. Valid values: AND and OR.
+   * The logical operation relationship among the following items. Valid values: AND and OR.
    * 
    * @example
    * AND
@@ -279,7 +282,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSp
   nameList?: string[];
   /**
    * @remarks
-   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+   * The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
    * 
    * @example
    * rawvalue
@@ -287,7 +290,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSp
   operator?: string;
   /**
    * @remarks
-   * The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+   * The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
    * 
    * @example
    * 20
@@ -370,7 +373,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSp
   appId?: string;
   /**
    * @remarks
-   * The logical relationship among the following items. Valid values: AND and OR.
+   * The logical operation relationship among the following items. Valid values: AND and OR.
    * 
    * @example
    * AND
@@ -469,12 +472,12 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSp
 export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRules extends $dara.Model {
   /**
    * @remarks
-   * The Dubbo rule.
+   * The Dubbo rules.
    */
   dubbo?: ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubbo[];
   /**
    * @remarks
-   * The Spring Cloud rule.
+   * The Spring Cloud rules.
    */
   springcloud?: ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringcloud[];
   static names(): { [key: string]: string } {
@@ -544,7 +547,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRules extend
   name?: string;
   /**
    * @remarks
-   * The proportion.
+   * The percentage.
    * 
    * @example
    * 10
@@ -552,7 +555,7 @@ export class ListApplicationsWithTagRulesResponseBodyDataResultRouteRules extend
   rate?: number;
   /**
    * @remarks
-   * The applicable routes of the rule.
+   * The applicable routes for the rule.
    * 
    * @example
    * {
@@ -712,7 +715,7 @@ export class ListApplicationsWithTagRulesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -799,7 +802,7 @@ export class ListApplicationsWithTagRulesResponseBody extends $dara.Model {
    * Indicates whether the request is successful. Valid values:
    * 
    * - `true`: The request is successful.
-   * - `false`: The request fails.
+   * - `false`: The request failed.
    * 
    * @example
    * true

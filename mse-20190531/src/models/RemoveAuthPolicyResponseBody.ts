@@ -32,7 +32,7 @@ export class RemoveAuthPolicyResponseBody extends $dara.Model {
    * Return message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

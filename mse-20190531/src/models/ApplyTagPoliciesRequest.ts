@@ -70,6 +70,9 @@ export class ApplyTagPoliciesRequest extends $dara.Model {
   /**
    * @remarks
    * The routing rules.
+   * 
+   * @example
+   * {"gray":{"Enable":true,"Name":"gray","Rate":10}}
    */
   rules?: { [key: string]: RulesValue };
   static names(): { [key: string]: string } {

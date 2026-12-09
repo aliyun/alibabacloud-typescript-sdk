@@ -65,17 +65,17 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZService extends $
 export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Model {
   /**
    * @remarks
-   * The names of the allowed request headers.
+   * The names of allowed request headers.
    */
   allowRequestHeaders?: string[];
   /**
    * @remarks
-   * The names of the allowed response headers.
+   * The names of allowed response headers.
    */
   allowUpstreamHeaders?: string[];
   /**
    * @remarks
-   * The maximum number of bytes for the request body.
+   * The maximum number of bytes for the body.
    * 
    * @example
    * 1024
@@ -83,9 +83,9 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Mo
   bodyMaxBytes?: number;
   /**
    * @remarks
-   * The custom authentication mode. Valid values:
-   * - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway rejects the client request.
-   * - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway allows the client request.
+   * The custom authentication mode:
+   * - true: Strict mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway rejects the client request.
+   * - false: Loose mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway allows the client request.
    * 
    * @example
    * true
@@ -106,7 +106,7 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Mo
   service?: ListGatewayAuthResponseBodyDataResultExternalAuthZService;
   /**
    * @remarks
-   * The ID of the authentication service.
+   * The authentication service ID.
    * 
    * @example
    * 45186
@@ -114,7 +114,7 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Mo
   serviceId?: number;
   /**
    * @remarks
-   * The timeout period of the authentication service. Unit: seconds.
+   * The timeout period of the authentication service, in seconds.
    * 
    * @example
    * 30
@@ -138,7 +138,7 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Mo
   withRematchRoute?: boolean;
   /**
    * @remarks
-   * Specifies whether to include the request body.
+   * Specifies whether to allow carrying the body.
    * 
    * @example
    * true
@@ -197,9 +197,9 @@ export class ListGatewayAuthResponseBodyDataResultExternalAuthZ extends $dara.Mo
 export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   /**
    * @remarks
-   * The authorization resource mode. Valid values:
-   * - 0: simple mode.
-   * - 1: complex mode.
+   * The authorization resource mode:
+   * - 0: Simple mode.
+   * - 1: Complex mode.
    * 
    * @example
    * 0
@@ -207,7 +207,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   authResourceMode?: number;
   /**
    * @remarks
-   * The application ID registered in the service. This parameter is used for OIDC or IDaaS.
+   * The application ID registered for the service. This is used for OIDC or IDaaS.
    * 
    * @example
    * app_mnvxaavggw7hcdcnr6usi6***
@@ -215,7 +215,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The application secret registered in the service. This parameter is used for OIDC or IDaaS.
+   * The application secret registered for the service. This is used for OIDC or IDaaS.
    * 
    * @example
    * CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****
@@ -223,7 +223,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   clientSecret?: string;
   /**
    * @remarks
-   * The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon status. This parameter is used for OIDC or IDaaS.
+   * The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state. This is used for OIDC or IDaaS.
    * 
    * @example
    * test.com
@@ -276,9 +276,9 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The authorization blacklists and whitelists mode. Valid values:
-   * - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
-   * - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
+   * The authorization blacklist and whitelist mode:
+   * - true: Whitelist mode. Hosts and paths in the list can be accessed without authentication, while all others require authentication.
+   * - false: Blacklist mode. Hosts and paths in the list require authentication, while all others can be accessed directly.
    * 
    * @example
    * true
@@ -287,8 +287,8 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   /**
    * @remarks
    * Used when the authentication type is JWT or OIDC:
-   * - JWT: the iss (issuer) claim in the JWT, which represents the issuer.
-   * - OIDC: the iss (issuer) claim in the OIDC token, which represents the issuer.
+   * - JWT: Indicates the iss (issuer) claim in JWT, which is the issuer.
+   * - OIDC: Indicates the iss (issuer) claim in OIDC, which is the issuer.
    * 
    * @example
    * https://example.com/auth
@@ -299,12 +299,12 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
    * The JWT public key in JSON format.
    * 
    * @example
-   * {\\"keys\\":[{\\"kty\\":\\"oct\\",\\"k\\":\\"9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A\\",\\"alg\\":\\"HS256\\"}]}
+   * {\"keys\":[{\"kty\":\"oct\",\"k\":\"9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A\",\"alg\":\"HS256\"}]}
    */
   jwks?: string;
   /**
    * @remarks
-   * The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
+   * The URL of the user logon page for the IDaaS instance. This is used for IDaaS.
    * 
    * @example
    * https://daxxxxcn.aliyunidaas.com/
@@ -320,7 +320,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
+   * The redirect URL after successful authorization. This is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
    * 
    * @example
    * http://test.com/oauth2/callback
@@ -328,7 +328,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   redirectUrl?: string;
   /**
    * @remarks
-   * The OIDC authorization scopes. This parameter is used for OIDC.
+   * The OIDC authorization scopes. This is used for OIDC.
    * 
    * @example
    * ["openid"]
@@ -336,9 +336,9 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   scopesList?: string;
   /**
    * @remarks
-   * The enabling status. Valid values:
-   * - false: disabled.
-   * - true: enabled.
+   * The enabling status:
+   * - false: Disabled.
+   * - true: Enabled.
    * 
    * @example
    * true
@@ -346,7 +346,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * Used when the authentication type is JWT. The sub (subject) claim in the JWT, which represents the subject.
+   * Used when the authentication type is JWT. Indicates the sub (subject) claim in JWT, which is the subject.
    * 
    * @example
    * example-app
@@ -356,7 +356,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
    * @remarks
    * The location where the JWT token is stored.
    * 
-   * By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
+   * The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Authorization
@@ -366,7 +366,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
    * @remarks
    * The prefix of the JWT token.
    * 
-   * By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
+   * The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Bearer
@@ -382,10 +382,10 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
   tokenPass?: boolean;
   /**
    * @remarks
-   * The JWT token position. Valid values:
-   * - HEADER: transmitted through the header.
+   * The JWT token type:
+   * - HEADER: Transmitted through the header.
    * 
-   * By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
+   * The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
    * 
    * @example
    * HEADER
@@ -397,7 +397,7 @@ export class ListGatewayAuthResponseBodyDataResult extends $dara.Model {
    * - JWT
    * - OIDC
    * - IDaaS
-   * - ExternalAuthZ: self-managed authentication service
+   * - ExternalAuthZ: Custom authentication service.
    * 
    * @example
    * JWT
@@ -573,9 +573,9 @@ export class ListGatewayAuthResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * The request result. Valid values:
+   * - `true`: The request is successful.
+   * - `false`: The request fails.
    * 
    * @example
    * true

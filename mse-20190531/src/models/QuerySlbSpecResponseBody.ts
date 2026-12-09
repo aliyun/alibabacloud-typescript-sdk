@@ -24,7 +24,7 @@ export class QuerySlbSpecResponseBodyData extends $dara.Model {
    * The name of the instance.
    * 
    * @example
-   * Standard I
+   * 标准型I
    */
   name?: string;
   /**
@@ -109,7 +109,7 @@ export class QuerySlbSpecResponseBody extends $dara.Model {
    * The message returned. If the request is successful, a success message is returned. If the request fails, an error message is returned.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

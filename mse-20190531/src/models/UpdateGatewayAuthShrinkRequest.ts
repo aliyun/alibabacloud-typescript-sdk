@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values: zh (default): Chinese. en: English.
+   * The language of the returned result. Valid values:
+   * - zh: Chinese. This is the default value.
+   * - en: English.
    * 
    * @example
    * zh
@@ -13,21 +15,20 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The YAML configuration for complex mode.
+   * The YAML configuration for the complex mode.
    * 
    * @example
-   * \\"\\"
+   * \"\"
    */
   authResourceConfig?: string;
   /**
    * @remarks
-   * The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.
+   * The list of authorization rules for authentication. Multiple rule conditions have an "OR" relationship, and multiple matching items within a rule condition have an "AND" relationship.
    */
   authResourceListShrink?: string;
   /**
    * @remarks
    * The authorization resource mode. Valid values:
-   * 
    * - 0: simple mode.
    * - 1: complex mode.
    * 
@@ -37,7 +38,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   authResourceMode?: number;
   /**
    * @remarks
-   * The application ID registered with the service. This parameter is used for OIDC/IDaaS.
+   * The application ID registered in the service. This parameter is used for OIDC or IDaaS.
    * 
    * @example
    * app_mnvxaavggw7hcdcnr6usi6***
@@ -45,7 +46,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The application secret registered with the OIDC authentication service.
+   * The application secret registered in the OIDC authentication service.
    * 
    * @example
    * CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****
@@ -53,9 +54,9 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   clientSecret?: string;
   /**
    * @remarks
-   * The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.
+   * The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.
    * 
-   * Example: If you set `Cookie-domain=a.example.com`, the cookie is sent to the domain name `a.example.com`. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
+   * For example, if you set `Cookie-domain=a.example.com`, the cookie is sent to the `a.example.com` domain name. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
    * 
    * @example
    * test.com
@@ -63,7 +64,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   cookieDomain?: string;
   /**
    * @remarks
-   * The list of resource record IDs to delete.
+   * The list of IDs of the deleted resource records.
    */
   deleteResourceIdListShrink?: string;
   /**
@@ -81,7 +82,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The authentication rule ID.
+   * The ID of the authentication rule.
    * 
    * @example
    * 719
@@ -89,10 +90,9 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The authorization blacklist/whitelist mode. Valid values:
-   * 
-   * - true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.
-   * - false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.
+   * The authorization blacklist and whitelist mode. Valid values:
+   * - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+   * - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
    * 
    * @example
    * true
@@ -100,10 +100,9 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   isWhite?: boolean;
   /**
    * @remarks
-   * Used when the authentication type is JWT or OIDC:
-   * 
-   * - JWT: the iss (issuer) in JWT claims, which specifies the token issuer.
-   * - OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.
+   * The issuer. This parameter is used when the authentication type is JWT or OIDC.
+   * - JWT: specifies the `iss` (issuer) claim in the JWT.
+   * - OIDC: specifies the `iss` (issuer) claim in the OIDC token.
    * 
    * @example
    * test
@@ -119,7 +118,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   jwks?: string;
   /**
    * @remarks
-   * The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.
+   * The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
    * 
    * @example
    * https://daxxxxcn.aliyunidaas.com/
@@ -135,7 +134,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.
+   * The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
    * 
    * @example
    * https://test-.com/oauth2/callback
@@ -148,8 +147,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   scopesListShrink?: string;
   /**
    * @remarks
-   * The enabled status. Valid values:
-   * 
+   * The enabling status. Valid values:
    * - false: disabled.
    * - true: enabled.
    * 
@@ -159,7 +157,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.
+   * The subject. This parameter is used when the authentication type is JWT. It specifies the `sub` (subject) claim in the JWT. Make sure that the value of the `sub` field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.
    * 
    * @example
    * example-app
@@ -167,9 +165,9 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   sub?: string;
   /**
    * @remarks
-   * The location where the JWT token is stored.
+   * The name of the JWT token.
    * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Authorization
@@ -179,7 +177,7 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
    * @remarks
    * The prefix of the JWT token.
    * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Bearer
@@ -195,11 +193,10 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   tokenPass?: boolean;
   /**
    * @remarks
-   * The JWT token type. Valid values:
+   * The JWT token position. Valid values:
+   * - HEADER: transmitted through the HTTP header.
    * 
-   * - HEADER: transmitted through a header.
-   * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * HEADER
@@ -208,11 +205,10 @@ export class UpdateGatewayAuthShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The authentication type. Valid values:
-   * 
    * - JWT
    * - OIDC
    * - IDaaS
-   * - ExternalAuthZ: a self-managed authentication service.
+   * - ExternalAuthZ: self-managed authentication service
    * 
    * @example
    * ExternalAuthZ

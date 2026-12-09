@@ -38,7 +38,7 @@ export class GatewayService extends $dara.Model {
    * The metadata of the service.
    * 
    * @example
-   * [\\"192.168.0.xxx:80\\"]
+   * [\"192.168.0.xxx:80\"]
    */
   metaInfo?: string;
   /**

@@ -64,7 +64,7 @@ export class DeleteGatewayRouteResponseBodyData extends $dara.Model {
    * The matching rules.
    * 
    * @example
-   * {\\"PathPredicates\\":{\\"Path\\":\\"/metas\\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":false}}
+   * {\"PathPredicates\":{\"Path\":\"/metas\",\"Type\":\"PRE\",\"IgnoreCase\":false}}
    */
   predicates?: string;
   /**

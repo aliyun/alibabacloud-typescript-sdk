@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBlackWhiteListRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values: zh (default): Chinese, en: English.
+   * The language of the response. Valid values:
+   * - zh: Chinese. This is the default value.
+   * - en: English.
    * 
    * @example
    * zh
@@ -29,7 +31,7 @@ export class DeleteBlackWhiteListRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The ID of the blacklists and whitelists entry.
+   * The ID of the blacklists and whitelists.
    * 
    * @example
    * 120

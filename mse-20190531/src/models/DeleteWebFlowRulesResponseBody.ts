@@ -14,6 +14,9 @@ export class DeleteWebFlowRulesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned data.
+   * 
+   * @example
+   * [1,2,3]
    */
   data?: number[];
   /**

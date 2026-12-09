@@ -7,6 +7,9 @@ export class ListAppBySwimmingLaneGroupTagsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The data returned in the response.
+   * 
+   * @example
+   * {"gray":[{"AppId":"123456abcde@12345abcde","AppName":"example-app-name","Namespace":"default","RegionId":"cn-hangzhou","UserId":"12345"}]}
    */
   data?: { [key: string]: DataValue[] };
   /**

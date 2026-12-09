@@ -40,7 +40,7 @@ export class ListFlowRulesResponseBodyDataResult extends $dara.Model {
    * The fallback behavior.
    * 
    * @example
-   * "{\\"appName\\":\\"spring-cloud-a\\",\\"fallbackBehavior\\":{\\"webFallbackMode\\":0,\\"webRespContentType\\":0,\\"webRespMessage\\":\\"Blocked\\",\\"webRespStatusCode\\":429},\\"id\\":977,\\"name\\":\\"Fallback\\",\\"namespace\\":\\"default\\",\\"resourceClassification\\":1}"
+   * "{\"appName\":\"spring-cloud-a\",\"fallbackBehavior\":{\"webFallbackMode\":0,\"webRespContentType\":0,\"webRespMessage\":\"Blocked\",\"webRespStatusCode\":429},\"id\":977,\"name\":\"Fallback\",\"namespace\":\"default\",\"resourceClassification\":1}"
    */
   fallbackObject?: string;
   /**
@@ -120,7 +120,7 @@ export class ListFlowRulesResponseBodyDataResult extends $dara.Model {
    * The reserved field.
    * 
    * @example
-   * {\\"origin\\":\\"default\\"}
+   * {\"origin\":\"default\"}
    */
   trafficTags?: { [key: string]: any };
   static names(): { [key: string]: string } {

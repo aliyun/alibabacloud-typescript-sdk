@@ -77,7 +77,7 @@ export class CreateNacosInstanceRequest extends $dara.Model {
    * The node metadata of the instance.
    * 
    * @example
-   * {\\"grayversion\\":\\"1.0\\",\\"preserved.register.source\\":\\"SPRING_CLOUD\\",\\"management.context-path\\":\\"\\"}
+   * {\"grayversion\":\"1.0\",\"preserved.register.source\":\"SPRING_CLOUD\",\"management.context-path\":\"\"}
    */
   metadata?: string;
   /**

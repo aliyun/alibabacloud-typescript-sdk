@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ImportServicesRequestServiceList extends $dara.Model {
   /**
    * @remarks
-   * The list of DNS servers (for DNS domain name services only).
+   * The list of DNS servers. This parameter is only applicable to DNS domain services.
    */
   dnsServerList?: string[];
   /**
    * @remarks
-   * The group name.
+   * The group.
    * 
    * @example
    * test
@@ -23,7 +23,7 @@ export class ImportServicesRequestServiceList extends $dara.Model {
   ips?: string[];
   /**
    * @remarks
-   * The service name.
+   * The name of the service.
    * 
    * @example
    * test
@@ -39,7 +39,7 @@ export class ImportServicesRequestServiceList extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The SAE application ID.
+   * The ID of the SAE application.
    * 
    * @example
    * 7171a6ca-d1cd-4928-8642-7d5cfe69****
@@ -47,7 +47,7 @@ export class ImportServicesRequestServiceList extends $dara.Model {
   saeAppId?: string;
   /**
    * @remarks
-   * The service port.
+   * The port of the service.
    * 
    * @example
    * 8080
@@ -55,7 +55,7 @@ export class ImportServicesRequestServiceList extends $dara.Model {
   servicePort?: number;
   /**
    * @remarks
-   * The service protocol version.
+   * The protocol version of the service.
    * 
    * @example
    * GRPC, HTTP
@@ -107,8 +107,10 @@ export class ImportServicesRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh: Chinese.
-   * - en: English.
+   * - zh: Chinese
+   * - en: English
+   * 
+   * Default value: zh.
    * 
    * @example
    * zh
@@ -116,7 +118,7 @@ export class ImportServicesRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The Function Compute service alias. This parameter is required when the service source is Function Compute.
+   * The alias of the FC service. This parameter is required when the service source is FC.
    * 
    * @example
    * test-alias
@@ -124,7 +126,7 @@ export class ImportServicesRequest extends $dara.Model {
   fcAlias?: string;
   /**
    * @remarks
-   * The Function Compute service name. This parameter is required when the service source is Function Compute.
+   * The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
    * 
    * @example
    * guide
@@ -132,7 +134,7 @@ export class ImportServicesRequest extends $dara.Model {
   fcServiceName?: string;
   /**
    * @remarks
-   * The Function Compute service version. This parameter is required when the service source is Function Compute.
+   * The version of the FC service. This parameter is required when the service source is FC.
    * 
    * @example
    * LATEST
@@ -148,15 +150,12 @@ export class ImportServicesRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The service list.
-   * 
-   * @example
-   * DNS
+   * The list of services.
    */
   serviceList?: ImportServicesRequestServiceList[];
   /**
    * @remarks
-   * The service source ID. This parameter is used when you add a service from a specified source.
+   * The ID of the service source. This parameter is used when you add services from a specified source.
    * 
    * @example
    * 100
@@ -164,12 +163,12 @@ export class ImportServicesRequest extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The service source. Valid values:
+   * The source of the service. Valid values:
    * 
-   * - MSE: Microservices Engine (MSE Nacos).
-   * - K8s: Container Service for Kubernetes (ACK).
-   * - VIP: Fixed address.
-   * - DNS: DNS domain name.
+   * - MSE: Microservices Engine (MSE Nacos)
+   * - K8s: Container Service for Kubernetes (ACK)
+   * - VIP: Fixed address
+   * - DNS: DNS domain name
    * 
    * @example
    * DNS

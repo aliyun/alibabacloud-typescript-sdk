@@ -16,7 +16,7 @@ export class CreateNamespaceShrinkRequest extends $dara.Model {
    * The description of the namespace that you want to create for Microservices Governance.
    * 
    * @example
-   * Test namespace 1.
+   * 测试命名空间1。
    */
   describe?: string;
   /**

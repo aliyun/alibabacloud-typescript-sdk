@@ -32,7 +32,7 @@ export class UpdateAuthPolicyResponseBody extends $dara.Model {
    * The message that is returned for the request.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

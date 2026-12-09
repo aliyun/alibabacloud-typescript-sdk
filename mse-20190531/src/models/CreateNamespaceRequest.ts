@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNamespaceRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\\:// or https\\://.
+   * The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\:// or https\://.
    * 
    * @example
    * namespaceTagKey
@@ -56,7 +56,7 @@ export class CreateNamespaceRequest extends $dara.Model {
    * The description of the namespace that you want to create for Microservices Governance.
    * 
    * @example
-   * Test namespace 1.
+   * 测试命名空间1。
    */
   describe?: string;
   /**

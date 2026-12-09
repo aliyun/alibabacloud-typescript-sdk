@@ -27,7 +27,7 @@ export class GetGatewayOptionResponseBody extends $dara.Model {
    * - **EnableWaf**: Indicates whether Web Application Firewall (WAF) is enabled.
    * 
    * @example
-   * {\\"LogConfigDetails\\": {\\"LogEnabled\\": False}, \\"TraceDetails\\": {\\"TraceEnabled\\": False}}
+   * {\"LogConfigDetails\": {\"LogEnabled\": False}, \"TraceDetails\": {\"TraceEnabled\": False}}
    */
   data?: GatewayOption;
   /**

@@ -148,7 +148,7 @@ export class ListAnsServiceClustersResponseBodyDataClusters extends $dara.Model 
    * The metadata of the cluster.
    * 
    * @example
-   * 111
+   * {"env":"test"}
    */
   metadata?: { [key: string]: any };
   /**
@@ -247,7 +247,7 @@ export class ListAnsServiceClustersResponseBodyData extends $dara.Model {
    * The metadata of the service.
    * 
    * @example
-   * 111
+   * {"env":"test"}
    */
   metadata?: { [key: string]: any };
   /**

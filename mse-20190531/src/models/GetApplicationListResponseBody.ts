@@ -206,7 +206,7 @@ export class GetApplicationListResponseBody extends $dara.Model {
    * The message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

@@ -45,7 +45,7 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The ID of the blacklists and whitelists entry.
+   * The ID of the blacklists and whitelists.
    * 
    * @example
    * 120
@@ -53,7 +53,7 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Indicates whether the entry is a whitelist.
+   * Indicates whether the list is a whitelist.
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
   isWhite?: boolean;
   /**
    * @remarks
-   * Deprecated.
+   * **[Deprecated]**
    * 
    * @example
    * 1
@@ -69,13 +69,10 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
   resourceId?: number;
   /**
    * @remarks
-   * The granularity at which the blacklist or whitelist takes effect. Valid values:
-   * 
-   * - GATEWAY: gateway-wide
-   * 
-   * - DOMAIN: domain name
-   * 
-   * - ROUTE: route
+   * The effective granularity. Valid values:
+   * - GATEWAY: The gateway level.
+   * - DOMAIN: The domain name level.
+   * - ROUTE: The route level.
    * 
    * @example
    * GATEWAY
@@ -84,18 +81,16 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The enabling status. Valid values:
-   * 
-   * - 0: disabled
-   * 
-   * - 1: enabled
+   * - 0: Disabled.
+   * - 1: Enabled.
    * 
    * @example
-   * 1
+   * true
    */
   status?: boolean;
   /**
    * @remarks
-   * Deprecated. A fixed value.
+   * **[Deprecated]** The fixed value.
    * 
    * @example
    * IP
@@ -145,7 +140,7 @@ export class DeleteBlackWhiteListResponseBodyData extends $dara.Model {
 export class DeleteBlackWhiteListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.
+   * The code used only to synchronize with the success status.
    * 
    * @example
    * 200
@@ -182,9 +177,9 @@ export class DeleteBlackWhiteListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - `true`: The request was successful.
-   * - `false`: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

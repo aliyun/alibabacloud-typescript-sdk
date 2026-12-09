@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteGatewayAuthRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
-   * - zh: Chinese. This is the default value.
-   * - en: English.
+   * The language of the response. Valid values: zh (Chinese, default) and en (English).
    * 
    * @example
    * zh

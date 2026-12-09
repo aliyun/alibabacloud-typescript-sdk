@@ -40,7 +40,7 @@ export class UpdateGatewayRouteCORSRequestCorsJSON extends $dara.Model {
    * The response headers allowed.
    * 
    * @example
-   * *
+   * ioecr
    */
   exposeHeaders?: string;
   /**

@@ -24,7 +24,7 @@ export class UpdateAuthPolicyRequest extends $dara.Model {
    * The content of the service authentication rule.
    * 
    * @example
-   * [{\\"all\\":true,\\"appIds\\":[\\"f6xqzbao96@4adfaf3c92c947a\\"],\\"black\\":false}]
+   * [{\"all\":true,\"appIds\":[\"f6xqzbao96@4adfaf3c92c947a\"],\"black\":false}]
    */
   authRule?: string;
   /**

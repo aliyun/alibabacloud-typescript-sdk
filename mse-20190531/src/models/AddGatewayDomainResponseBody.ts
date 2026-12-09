@@ -32,7 +32,7 @@ export class AddGatewayDomainResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * Request processed successfully
+   * The request is processed successfully
    */
   message?: string;
   /**

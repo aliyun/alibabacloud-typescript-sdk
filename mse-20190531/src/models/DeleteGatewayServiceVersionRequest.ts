@@ -35,7 +35,7 @@ export class DeleteGatewayServiceVersionRequest extends $dara.Model {
    * The version of the service.
    * 
    * @example
-   * {\\"name\\":\\"app\\",\\"labels\\":[{\\"key\\":\\"app\\",\\"value\\":\\"demo-server\\"}]}
+   * {\"name\":\"app\",\"labels\":[{\"key\":\"app\",\"value\":\"demo-server\"}]}
    */
   serviceVersion?: string;
   static names(): { [key: string]: string } {

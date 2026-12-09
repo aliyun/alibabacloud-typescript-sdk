@@ -24,7 +24,7 @@ export class DeleteNamespaceResponseBody extends $dara.Model {
    * Request information for troubleshooting.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

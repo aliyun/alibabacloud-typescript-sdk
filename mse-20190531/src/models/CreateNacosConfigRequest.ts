@@ -35,7 +35,7 @@ export class CreateNacosConfigRequest extends $dara.Model {
    * The content of the configuration.
    * 
    * @example
-   * text
+   * asdf
    */
   content?: string;
   /**

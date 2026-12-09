@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataToolSpecToolsMetaValue extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the tool is enabled.
+   * Specifies whether the tool is enabled.
    * 
    * @example
    * true
@@ -14,6 +14,9 @@ export class DataToolSpecToolsMetaValue extends $dara.Model {
   /**
    * @remarks
    * The protocol conversion template configuration.
+   * 
+   * @example
+   * {"http": {"requestTemplate": {"url": "https://api.example.com/endpoint/{{.args.NewArg1}}", "method": "GET", "headers": [{"key": "Authorization", "value": "Bearer {{.security.token}}"}]}, "responseTemplate": {"body": "{{.}}"}, "argsPosition": {"NewArg1": "path"}}}
    */
   templates?: { [key: string]: any };
   static names(): { [key: string]: string } {

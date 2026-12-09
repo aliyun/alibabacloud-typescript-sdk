@@ -6,6 +6,9 @@ export class ExportZookeeperDataResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The task content.
+   * 
+   * @example
+   * {"oss":"zookeeperData/export/example/backup.tar.gz"}
    */
   contentMap?: { [key: string]: any };
   /**

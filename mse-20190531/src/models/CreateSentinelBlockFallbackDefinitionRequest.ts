@@ -72,8 +72,7 @@ export class CreateSentinelBlockFallbackDefinitionRequest extends $dara.Model {
    * The target resource type.
    * 
    * @example
-   * 1 Web
-   * 2 Rpc
+   * 1
    */
   resourceClassification?: number;
   /**

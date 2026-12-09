@@ -32,7 +32,7 @@ export class CreateApplicationResponseBodyData extends $dara.Model {
    * The extra information.
    * 
    * @example
-   * {\\"rpcTypes\\":[\\"dubbo\\",\\"springCloud\\"]}
+   * {\"rpcTypes\":[\"dubbo\",\"springCloud\"]}
    */
   extraInfo?: string;
   /**
@@ -167,9 +167,6 @@ export class CreateApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
    * The data.
-   * 
-   * @example
-   * data
    */
   data?: CreateApplicationResponseBodyData;
   /**

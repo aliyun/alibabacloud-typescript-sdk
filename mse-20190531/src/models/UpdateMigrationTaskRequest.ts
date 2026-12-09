@@ -50,7 +50,7 @@ export class UpdateMigrationTaskRequest extends $dara.Model {
    * The name of the source instance.
    * 
    * @example
-   * Source cluster
+   * 来源集群
    */
   originInstanceName?: string;
   /**
@@ -66,7 +66,7 @@ export class UpdateMigrationTaskRequest extends $dara.Model {
    * The description of the task.
    * 
    * @example
-   * This is a description.
+   * 这是一段描述
    */
   projectDesc?: string;
   /**
@@ -90,7 +90,7 @@ export class UpdateMigrationTaskRequest extends $dara.Model {
    * The name of the destination instance.
    * 
    * @example
-   * Target cluster
+   * 目标集群
    */
   targetClusterName?: string;
   /**

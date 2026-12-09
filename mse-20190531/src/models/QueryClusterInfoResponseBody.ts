@@ -449,6 +449,9 @@ export class QueryClusterInfoResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The tags.
+   * 
+   * @example
+   * {"env":"test"}
    */
   tags?: { [key: string]: any };
   /**

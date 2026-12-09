@@ -16,7 +16,7 @@ export class ListNamespacesResponseBodyDataResult extends $dara.Model {
    * Creation time.
    * 
    * @example
-   * 2024-09-02T09:49:48.000+0000
+   * 1725270588000
    */
   createTime?: number;
   /**
@@ -64,7 +64,7 @@ export class ListNamespacesResponseBodyDataResult extends $dara.Model {
    * Update time.
    * 
    * @example
-   * 2024-09-02T09:49:48.000+0000
+   * 1725270588000
    */
   updateTime?: number;
   /**
@@ -139,7 +139,7 @@ export class ListNamespacesResponseBodyDataResults extends $dara.Model {
    * Creation time.
    * 
    * @example
-   * 2024-09-02T09:49:48.000+0000
+   * 1725270588000
    */
   createTime?: number;
   /**
@@ -179,7 +179,7 @@ export class ListNamespacesResponseBodyDataResults extends $dara.Model {
    * Update time.
    * 
    * @example
-   * 2024-09-02T09:49:48.000+0000
+   * 1725270588000
    */
   updateTime?: number;
   /**

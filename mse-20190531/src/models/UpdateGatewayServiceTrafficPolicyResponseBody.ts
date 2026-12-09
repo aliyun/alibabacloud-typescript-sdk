@@ -17,7 +17,7 @@ export class UpdateGatewayServiceTrafficPolicyResponseBody extends $dara.Model {
    * The details of the data.
    * 
    * @example
-   * {\\"GatewayUniqueId\\": \\"gw-2b8ebd75dc554c37a4279ba9917379f2\\", \\"Id\\": 417, \\"GatewayTrafficPolicy\\": {\\"LoadBalancerSettings\\": {\\"LoadbalancerType\\": \\"ROUND_ROBIN\\"}, \\"TlsSetting\\": {\\"TlsMode\\": \\"DISABLE\\"}}}
+   * {\"GatewayUniqueId\": \"gw-2b8ebd75dc554c37a4279ba9917379f2\", \"Id\": 417, \"GatewayTrafficPolicy\": {\"LoadBalancerSettings\": {\"LoadbalancerType\": \"ROUND_ROBIN\"}, \"TlsSetting\": {\"TlsMode\": \"DISABLE\"}}}
    */
   data?: GatewayService;
   /**

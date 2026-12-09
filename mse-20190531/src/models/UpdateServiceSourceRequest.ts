@@ -21,7 +21,7 @@ export class UpdateServiceSourceRequestIngressOptionsRequest extends $dara.Model
   enableStatus?: boolean;
   /**
    * @remarks
-   * Specifies whether to monitor Ingress classes.
+   * The Ingress class for the listener.
    * 
    * @example
    * com.test.xxx
@@ -29,7 +29,7 @@ export class UpdateServiceSourceRequestIngressOptionsRequest extends $dara.Model
   ingressClass?: string;
   /**
    * @remarks
-   * The namespace whose resources you want to monitor.
+   * The target namespace to watch.
    * 
    * @example
    * default
@@ -65,10 +65,9 @@ export class UpdateServiceSourceRequestIngressOptionsRequest extends $dara.Model
 export class UpdateServiceSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
-   * 
-   * *   zh: Chinese.
-   * *   en: English.
+   * The language of the returned information. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -84,7 +83,7 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The ID of the gateway.
+   * The gateway ID.
    * 
    * @example
    * 429
@@ -92,7 +91,7 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   gatewayId?: number;
   /**
    * @remarks
-   * The unique ID of the gateway.
+   * The unique ID of the gateway. Note: This parameter is actually required.
    * 
    * @example
    * gw-cdd1bb9bfb8341e9805f931a3ba1f4c6
@@ -100,7 +99,7 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The ID of the service source.
+   * The service source ID.
    * 
    * @example
    * 63
@@ -108,10 +107,7 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The configurations of Ingress resources.
-   * 
-   * @example
-   * zh
+   * The Ingress configurations.
    */
   ingressOptionsRequest?: UpdateServiceSourceRequestIngressOptionsRequest;
   /**
@@ -124,15 +120,15 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * An array of service root paths.
+   * The array of service root paths.
    */
   pathList?: string[];
   /**
    * @remarks
-   * The service source. Valid values:
-   * 
-   * *   K8s: ACK cluster.
-   * *   MSE: Nacos instance.
+   * The source. Valid values:
+   * - K8s: container service.
+   * - MSE: Nacos.
+   * Note: This parameter is actually required.
    * 
    * @example
    * K8s
@@ -140,10 +136,10 @@ export class UpdateServiceSourceRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The type of the service source. Valid values:
-   * 
-   * *   K8s: ACK cluster.
-   * *   NACOS: Nacos instance.
+   * The type. Valid values:
+   * - K8s: container service.
+   * - NACOS: Nacos.
+   * Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.
    * 
    * @example
    * K8s

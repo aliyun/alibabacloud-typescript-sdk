@@ -69,6 +69,9 @@ export class ApplyTagPoliciesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The routing rules.
+   * 
+   * @example
+   * {"gray":{"Enable":true,"Name":"gray","Rate":10}}
    */
   rulesShrink?: string;
   static names(): { [key: string]: string } {

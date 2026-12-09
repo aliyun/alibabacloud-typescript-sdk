@@ -644,7 +644,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds an associated domain to a gateway.
+   * Adds an associated domain name to a gateway.
    * 
    * @param tmpReq - AddGatewayDomainRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -725,7 +725,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds an associated domain to a gateway.
+   * Adds an associated domain name to a gateway.
    * 
    * @param request - AddGatewayDomainRequest
    * @returns AddGatewayDomainResponse
@@ -3055,6 +3055,78 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a draft version of a skill.
+   * 
+   * @remarks
+   * Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+   * 
+   * @param request - CreateNacosSkillDraftRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateNacosSkillDraftResponse
+   */
+  async createNacosSkillDraftWithOptions(request: $_model.CreateNacosSkillDraftRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateNacosSkillDraftResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.basedOnVersion)) {
+      query["BasedOnVersion"] = request.basedOnVersion;
+    }
+
+    if (!$dara.isNull(request.commitMsg)) {
+      query["CommitMsg"] = request.commitMsg;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillCard)) {
+      query["SkillCard"] = request.skillCard;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.targetVersion)) {
+      query["TargetVersion"] = request.targetVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateNacosSkillDraft",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateNacosSkillDraftResponse>(await this.callApi(params, req, runtime), new $_model.CreateNacosSkillDraftResponse({}));
+  }
+
+  /**
+   * Creates a draft version of a skill.
+   * 
+   * @remarks
+   * Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+   * 
+   * @param request - CreateNacosSkillDraftRequest
+   * @returns CreateNacosSkillDraftResponse
+   */
+  async createNacosSkillDraft(request: $_model.CreateNacosSkillDraftRequest): Promise<$_model.CreateNacosSkillDraftResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createNacosSkillDraftWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a namespace for Microservices Governance.
    * 
    * @param tmpReq - CreateNamespaceRequest
@@ -3687,7 +3759,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a blacklists and whitelists entry.
+   * Deletes blacklists and whitelists.
    * 
    * @param request - DeleteBlackWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3730,7 +3802,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a blacklists and whitelists entry.
+   * Deletes blacklists and whitelists.
    * 
    * @param request - DeleteBlackWhiteListRequest
    * @returns DeleteBlackWhiteListResponse
@@ -4913,6 +4985,11 @@ export default class Client extends OpenApi {
   /**
    * Deletes an MCP Server.
    * 
+   * @remarks
+   * 删除 Nacos MCP Server。
+   * ## 前提条件
+   * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
+   * 
    * @param request - DeleteNacosMcpServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteNacosMcpServerResponse
@@ -4955,6 +5032,11 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes an MCP Server.
+   * 
+   * @remarks
+   * 删除 Nacos MCP Server。
+   * ## 前提条件
+   * 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
    * 
    * @param request - DeleteNacosMcpServerRequest
    * @returns DeleteNacosMcpServerResponse
@@ -5029,6 +5111,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a skill.
+   * 
+   * @remarks
+   * Deletes a specified skill in the target Nacos instance and namespace.
+   * 
+   * @param request - DeleteNacosSkillRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteNacosSkillResponse
+   */
+  async deleteNacosSkillWithOptions(request: $_model.DeleteNacosSkillRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteNacosSkillResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteNacosSkill",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteNacosSkillResponse>(await this.callApi(params, req, runtime), new $_model.DeleteNacosSkillResponse({}));
+  }
+
+  /**
+   * Deletes a skill.
+   * 
+   * @remarks
+   * Deletes a specified skill in the target Nacos instance and namespace.
+   * 
+   * @param request - DeleteNacosSkillRequest
+   * @returns DeleteNacosSkillResponse
+   */
+  async deleteNacosSkill(request: $_model.DeleteNacosSkillRequest): Promise<$_model.DeleteNacosSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteNacosSkillWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes an MSE namespace.
    * 
    * @param request - DeleteNamespaceRequest
@@ -5081,6 +5219,11 @@ export default class Client extends OpenApi {
   /**
    * Deletes a plug-in configuration.
    * 
+   * @remarks
+   * 删除网关插件配置。
+   * ## 适用范围
+   * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
+   * 
    * @param request - DeletePluginConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeletePluginConfigResponse
@@ -5119,6 +5262,11 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a plug-in configuration.
+   * 
+   * @remarks
+   * 删除网关插件配置。
+   * ## 适用范围
+   * 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
    * 
    * @param request - DeletePluginConfigRequest
    * @returns DeletePluginConfigResponse
@@ -5339,6 +5487,11 @@ export default class Client extends OpenApi {
   /**
    * Deletes hot spot parameter protection rules for HTTP requests.
    * 
+   * @remarks
+   * 删除热点参数防护规则（HTTP 请求）。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+   * 
    * @param request - DeleteWebFlowRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DeleteWebFlowRulesResponse
@@ -5382,6 +5535,11 @@ export default class Client extends OpenApi {
   /**
    * Deletes hot spot parameter protection rules for HTTP requests.
    * 
+   * @remarks
+   * 删除热点参数防护规则（HTTP 请求）。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+   * 
    * @param request - DeleteWebFlowRulesRequest
    * @returns DeleteWebFlowRulesResponse
    */
@@ -5392,6 +5550,11 @@ export default class Client extends OpenApi {
 
   /**
    * Deletes a ZooKeeper data node.
+   * 
+   * @remarks
+   * 释放 ZooKeeper 数据节点。
+   * ## 前提条件
+   * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
    * 
    * @param request - DeleteZnodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5436,6 +5599,11 @@ export default class Client extends OpenApi {
   /**
    * Deletes a ZooKeeper data node.
    * 
+   * @remarks
+   * 释放 ZooKeeper 数据节点。
+   * ## 前提条件
+   * 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
+   * 
    * @param request - DeleteZnodeRequest
    * @returns DeleteZnodeResponse
    */
@@ -5446,6 +5614,10 @@ export default class Client extends OpenApi {
 
   /**
    * Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+   * 
+   * @remarks
+   * 开启或关闭 HTTP/2。
+   * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
    * 
    * @param request - EnableHttp2Request
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5485,6 +5657,10 @@ export default class Client extends OpenApi {
 
   /**
    * Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+   * 
+   * @remarks
+   * 开启或关闭 HTTP/2。
+   * **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
    * 
    * @param request - EnableHttp2Request
    * @returns EnableHttp2Response
@@ -5754,6 +5930,70 @@ export default class Client extends OpenApi {
   async fetchLosslessRuleList(request: $_model.FetchLosslessRuleListRequest): Promise<$_model.FetchLosslessRuleListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.fetchLosslessRuleListWithOptions(request, runtime);
+  }
+
+  /**
+   * Forcibly publishes a version.
+   * 
+   * @remarks
+   * Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+   * 
+   * @param request - ForcePublishNacosSkillVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ForcePublishNacosSkillVersionResponse
+   */
+  async forcePublishNacosSkillVersionWithOptions(request: $_model.ForcePublishNacosSkillVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ForcePublishNacosSkillVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    if (!$dara.isNull(request.updateLatestLabel)) {
+      query["UpdateLatestLabel"] = request.updateLatestLabel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ForcePublishNacosSkillVersion",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ForcePublishNacosSkillVersionResponse>(await this.callApi(params, req, runtime), new $_model.ForcePublishNacosSkillVersionResponse({}));
+  }
+
+  /**
+   * Forcibly publishes a version.
+   * 
+   * @remarks
+   * Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+   * 
+   * @param request - ForcePublishNacosSkillVersionRequest
+   * @returns ForcePublishNacosSkillVersionResponse
+   */
+  async forcePublishNacosSkillVersion(request: $_model.ForcePublishNacosSkillVersionRequest): Promise<$_model.ForcePublishNacosSkillVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.forcePublishNacosSkillVersionWithOptions(request, runtime);
   }
 
   /**
@@ -6314,6 +6554,10 @@ export default class Client extends OpenApi {
   /**
    * Retrieves the parameter settings of a gateway.
    * 
+   * @remarks
+   * 获取网关配置。
+   * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
+   * 
    * @param request - GetGatewayConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns GetGatewayConfigResponse
@@ -6348,6 +6592,10 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves the parameter settings of a gateway.
+   * 
+   * @remarks
+   * 获取网关配置。
+   * **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
    * 
    * @param request - GetGatewayConfigRequest
    * @returns GetGatewayConfigResponse
@@ -7184,6 +7432,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the details of a skill.
+   * 
+   * @remarks
+   * Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+   * 
+   * @param request - GetNacosSkillDetailRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetNacosSkillDetailResponse
+   */
+  async getNacosSkillDetailWithOptions(request: $_model.GetNacosSkillDetailRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetNacosSkillDetailResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetNacosSkillDetail",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetNacosSkillDetailResponse>(await this.callApi(params, req, runtime), new $_model.GetNacosSkillDetailResponse({}));
+  }
+
+  /**
+   * Retrieves the details of a skill.
+   * 
+   * @remarks
+   * Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+   * 
+   * @param request - GetNacosSkillDetailRequest
+   * @returns GetNacosSkillDetailResponse
+   */
+  async getNacosSkillDetail(request: $_model.GetNacosSkillDetailRequest): Promise<$_model.GetNacosSkillDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getNacosSkillDetailWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the Query Governance overview information.
    * 
    * @remarks
@@ -7836,7 +8140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Subscribes to the services imported to the gateway.
+   * Subscribes to and imports services for a gateway.
    * 
    * @param tmpReq - ImportServicesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7905,7 +8209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Subscribes to the services imported to the gateway.
+   * Subscribes to and imports services for a gateway.
    * 
    * @param request - ImportServicesRequest
    * @returns ImportServicesResponse
@@ -8409,7 +8713,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the routing rules of an application.
+   * Retrieves the routing rules of an application.
    * 
    * @param request - ListApplicationsWithTagRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8436,7 +8740,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the routing rules of an application.
+   * Retrieves the routing rules of an application.
    * 
    * @param request - ListApplicationsWithTagRulesRequest
    * @returns ListApplicationsWithTagRulesResponse
@@ -9011,6 +9315,11 @@ export default class Client extends OpenApi {
   /**
    * Queries Eureka instances.
    * 
+   * @remarks
+   * 查询 Eureka 实例列表。
+   * ## 前提条件
+   * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
+   * 
    * @param request - ListEurekaInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListEurekaInstancesResponse
@@ -9037,6 +9346,11 @@ export default class Client extends OpenApi {
 
   /**
    * Queries Eureka instances.
+   * 
+   * @remarks
+   * 查询 Eureka 实例列表。
+   * ## 前提条件
+   * 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
    * 
    * @param request - ListEurekaInstancesRequest
    * @returns ListEurekaInstancesResponse
@@ -9277,7 +9591,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of gateway authentication rules.
+   * Retrieves the list of gateway authentication rules.
    * 
    * @param tmpReq - ListGatewayAuthRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9334,7 +9648,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of gateway authentication rules.
+   * Retrieves the list of gateway authentication rules.
    * 
    * @param request - ListGatewayAuthRequest
    * @returns ListGatewayAuthResponse
@@ -10003,6 +10317,11 @@ export default class Client extends OpenApi {
   /**
    * Query isolation rules.
    * 
+   * @remarks
+   * 查询隔离规则列表。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
+   * 
    * @param request - ListIsolationRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListIsolationRulesResponse
@@ -10061,6 +10380,11 @@ export default class Client extends OpenApi {
 
   /**
    * Query isolation rules.
+   * 
+   * @remarks
+   * 查询隔离规则列表。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
    * 
    * @param request - ListIsolationRulesRequest
    * @returns ListIsolationRulesResponse
@@ -10274,7 +10598,7 @@ export default class Client extends OpenApi {
    * Queries the list of Nacos configurations.
    * 
    * @remarks
-   * > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+   * > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
    * 
    * @param request - ListNacosConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10348,7 +10672,7 @@ export default class Client extends OpenApi {
    * Queries the list of Nacos configurations.
    * 
    * @remarks
-   * > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+   * > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
    * 
    * @param request - ListNacosConfigsRequest
    * @returns ListNacosConfigsResponse
@@ -10441,6 +10765,11 @@ export default class Client extends OpenApi {
   /**
    * Retrieves a list of MCP servers.
    * 
+   * @remarks
+   * 查询 Nacos MCP Server 列表。
+   * ## 前提条件
+   * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+   * 
    * @param request - ListNacosMcpServersRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListNacosMcpServersResponse
@@ -10496,12 +10825,105 @@ export default class Client extends OpenApi {
   /**
    * Retrieves a list of MCP servers.
    * 
+   * @remarks
+   * 查询 Nacos MCP Server 列表。
+   * ## 前提条件
+   * 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+   * 
    * @param request - ListNacosMcpServersRequest
    * @returns ListNacosMcpServersResponse
    */
   async listNacosMcpServers(request: $_model.ListNacosMcpServersRequest): Promise<$_model.ListNacosMcpServersResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listNacosMcpServersWithOptions(request, runtime);
+  }
+
+  /**
+   * Lists skills.
+   * 
+   * @remarks
+   * Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+   * 
+   * @param request - ListNacosSkillsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListNacosSkillsResponse
+   */
+  async listNacosSkillsWithOptions(request: $_model.ListNacosSkillsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListNacosSkillsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.orderBy)) {
+      query["OrderBy"] = request.orderBy;
+    }
+
+    if (!$dara.isNull(request.owner)) {
+      query["Owner"] = request.owner;
+    }
+
+    if (!$dara.isNull(request.pageNo)) {
+      query["PageNo"] = request.pageNo;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.scope)) {
+      query["Scope"] = request.scope;
+    }
+
+    if (!$dara.isNull(request.search)) {
+      query["Search"] = request.search;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListNacosSkills",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListNacosSkillsResponse>(await this.callApi(params, req, runtime), new $_model.ListNacosSkillsResponse({}));
+  }
+
+  /**
+   * Lists skills.
+   * 
+   * @remarks
+   * Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+   * 
+   * @param request - ListNacosSkillsRequest
+   * @returns ListNacosSkillsResponse
+   */
+  async listNacosSkills(request: $_model.ListNacosSkillsRequest): Promise<$_model.ListNacosSkillsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listNacosSkillsWithOptions(request, runtime);
   }
 
   /**
@@ -10755,6 +11177,11 @@ export default class Client extends OpenApi {
   /**
    * Obtains the custom behavior of traffic protection.
    * 
+   * @remarks
+   * 查询流量防护行为列表。
+   * ## 前提条件
+   * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
+   * 
    * @param tmpReq - ListSentinelBlockFallbackDefinitionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListSentinelBlockFallbackDefinitionsResponse
@@ -10803,6 +11230,11 @@ export default class Client extends OpenApi {
 
   /**
    * Obtains the custom behavior of traffic protection.
+   * 
+   * @remarks
+   * 查询流量防护行为列表。
+   * ## 前提条件
+   * 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
    * 
    * @param request - ListSentinelBlockFallbackDefinitionsRequest
    * @returns ListSentinelBlockFallbackDefinitionsResponse
@@ -10927,6 +11359,11 @@ export default class Client extends OpenApi {
   /**
    * Queries hot parameter protection rules for HTTP requests.
    * 
+   * @remarks
+   * 查询热点参数防护规则（HTTP 请求）。
+   * ## 前提条件
+   * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
+   * 
    * @param request - ListWebFlowRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListWebFlowRulesResponse
@@ -10985,6 +11422,11 @@ export default class Client extends OpenApi {
 
   /**
    * Queries hot parameter protection rules for HTTP requests.
+   * 
+   * @remarks
+   * 查询热点参数防护规则（HTTP 请求）。
+   * ## 前提条件
+   * 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
    * 
    * @param request - ListWebFlowRulesRequest
    * @returns ListWebFlowRulesResponse
@@ -11171,6 +11613,11 @@ export default class Client extends OpenApi {
   /**
    * Modifies the information about a cluster for which Microservice Governance is enabled.
    * 
+   * @remarks
+   * 修改接入 MSE 治理中心的 Kubernetes 集群。
+   * ## 前提条件
+   * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
+   * 
    * @param tmpReq - ModifyGovernanceKubernetesClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ModifyGovernanceKubernetesClusterResponse
@@ -11221,6 +11668,11 @@ export default class Client extends OpenApi {
 
   /**
    * Modifies the information about a cluster for which Microservice Governance is enabled.
+   * 
+   * @remarks
+   * 修改接入 MSE 治理中心的 Kubernetes 集群。
+   * ## 前提条件
+   * 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
    * 
    * @param request - ModifyGovernanceKubernetesClusterRequest
    * @returns ModifyGovernanceKubernetesClusterResponse
@@ -11371,6 +11823,134 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Takes a specified version offline.
+   * 
+   * @remarks
+   * Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+   * 
+   * @param request - OfflineNacosSkillRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OfflineNacosSkillResponse
+   */
+  async offlineNacosSkillWithOptions(request: $_model.OfflineNacosSkillRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OfflineNacosSkillResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.scope)) {
+      query["Scope"] = request.scope;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OfflineNacosSkill",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OfflineNacosSkillResponse>(await this.callApi(params, req, runtime), new $_model.OfflineNacosSkillResponse({}));
+  }
+
+  /**
+   * Takes a specified version offline.
+   * 
+   * @remarks
+   * Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+   * 
+   * @param request - OfflineNacosSkillRequest
+   * @returns OfflineNacosSkillResponse
+   */
+  async offlineNacosSkill(request: $_model.OfflineNacosSkillRequest): Promise<$_model.OfflineNacosSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.offlineNacosSkillWithOptions(request, runtime);
+  }
+
+  /**
+   * Publishes a skill.
+   * 
+   * @remarks
+   * Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+   * 
+   * @param request - OnlineNacosSkillRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OnlineNacosSkillResponse
+   */
+  async onlineNacosSkillWithOptions(request: $_model.OnlineNacosSkillRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OnlineNacosSkillResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.scope)) {
+      query["Scope"] = request.scope;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OnlineNacosSkill",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OnlineNacosSkillResponse>(await this.callApi(params, req, runtime), new $_model.OnlineNacosSkillResponse({}));
+  }
+
+  /**
+   * Publishes a skill.
+   * 
+   * @remarks
+   * Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+   * 
+   * @param request - OnlineNacosSkillRequest
+   * @returns OnlineNacosSkillResponse
+   */
+  async onlineNacosSkill(request: $_model.OnlineNacosSkillRequest): Promise<$_model.OnlineNacosSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.onlineNacosSkillWithOptions(request, runtime);
+  }
+
+  /**
    * Subscribes to the notification feature if a risk is detected during a health check.
    * 
    * @param request - OrderClusterHealthCheckRiskNoticeRequest
@@ -11484,6 +12064,70 @@ export default class Client extends OpenApi {
   async preserveHeaderFormat(request: $_model.PreserveHeaderFormatRequest): Promise<$_model.PreserveHeaderFormatResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.preserveHeaderFormatWithOptions(request, runtime);
+  }
+
+  /**
+   * Publishes a skill version.
+   * 
+   * @remarks
+   * Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+   * 
+   * @param request - PublishNacosSkillVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PublishNacosSkillVersionResponse
+   */
+  async publishNacosSkillVersionWithOptions(request: $_model.PublishNacosSkillVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.PublishNacosSkillVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    if (!$dara.isNull(request.updateLatestLabel)) {
+      query["UpdateLatestLabel"] = request.updateLatestLabel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PublishNacosSkillVersion",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PublishNacosSkillVersionResponse>(await this.callApi(params, req, runtime), new $_model.PublishNacosSkillVersionResponse({}));
+  }
+
+  /**
+   * Publishes a skill version.
+   * 
+   * @remarks
+   * Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+   * 
+   * @param request - PublishNacosSkillVersionRequest
+   * @returns PublishNacosSkillVersionResponse
+   */
+  async publishNacosSkillVersion(request: $_model.PublishNacosSkillVersionRequest): Promise<$_model.PublishNacosSkillVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.publishNacosSkillVersionWithOptions(request, runtime);
   }
 
   /**
@@ -11641,7 +12285,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all lane groups.
+   * Queries all swimlane groups.
    * 
    * @param request - QueryAllSwimmingLaneGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11676,7 +12320,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries all lane groups.
+   * Queries all swimlane groups.
    * 
    * @param request - QueryAllSwimmingLaneGroupRequest
    * @returns QueryAllSwimmingLaneGroupResponse
@@ -11941,7 +12585,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a cluster.
+   * Queries the cluster configuration information.
    * 
    * @param request - QueryConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11992,7 +12636,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of a cluster.
+   * Queries the cluster configuration information.
    * 
    * @param request - QueryConfigRequest
    * @returns QueryConfigResponse
@@ -12273,7 +12917,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the grayscale configuration of a Nacos canary release environment.
+   * Queries the Nacos grayscale configuration.
+   * 
+   * @remarks
+   * 查询 Nacos 灰度配置。
+   * ## 前提条件
+   * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
    * 
    * @param request - QueryNacosGrayConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12332,7 +12981,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the grayscale configuration of a Nacos canary release environment.
+   * Queries the Nacos grayscale configuration.
+   * 
+   * @remarks
+   * 查询 Nacos 灰度配置。
+   * ## 前提条件
+   * InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
    * 
    * @param request - QueryNacosGrayConfigRequest
    * @returns QueryNacosGrayConfigResponse
@@ -12539,6 +13193,66 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Re-edits a version.
+   * 
+   * @remarks
+   * Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+   * 
+   * @param request - RedraftNacosSkillVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RedraftNacosSkillVersionResponse
+   */
+  async redraftNacosSkillVersionWithOptions(request: $_model.RedraftNacosSkillVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RedraftNacosSkillVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RedraftNacosSkillVersion",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RedraftNacosSkillVersionResponse>(await this.callApi(params, req, runtime), new $_model.RedraftNacosSkillVersionResponse({}));
+  }
+
+  /**
+   * Re-edits a version.
+   * 
+   * @remarks
+   * Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+   * 
+   * @param request - RedraftNacosSkillVersionRequest
+   * @returns RedraftNacosSkillVersionResponse
+   */
+  async redraftNacosSkillVersion(request: $_model.RedraftNacosSkillVersionRequest): Promise<$_model.RedraftNacosSkillVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.redraftNacosSkillVersionWithOptions(request, runtime);
+  }
+
+  /**
    * Deletes a single application.
    * 
    * @param request - RemoveApplicationRequest
@@ -12705,6 +13419,10 @@ export default class Client extends OpenApi {
   /**
    * Restarts a registry.
    * 
+   * @remarks
+   * 重启注册配置中心集群。
+   * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
+   * 
    * @param request - RestartClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns RestartClusterResponse
@@ -12751,6 +13469,10 @@ export default class Client extends OpenApi {
 
   /**
    * Restarts a registry.
+   * 
+   * @remarks
+   * 重启注册配置中心集群。
+   * **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
    * 
    * @param request - RestartClusterRequest
    * @returns RestartClusterResponse
@@ -12862,6 +13584,66 @@ export default class Client extends OpenApi {
   async selectGatewaySlb(request: $_model.SelectGatewaySlbRequest): Promise<$_model.SelectGatewaySlbResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.selectGatewaySlbWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits a skill draft for review.
+   * 
+   * @remarks
+   * Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+   * 
+   * @param request - SubmitNacosSkillVersionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitNacosSkillVersionResponse
+   */
+  async submitNacosSkillVersionWithOptions(request: $_model.SubmitNacosSkillVersionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitNacosSkillVersionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    if (!$dara.isNull(request.skillVersion)) {
+      query["SkillVersion"] = request.skillVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitNacosSkillVersion",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitNacosSkillVersionResponse>(await this.callApi(params, req, runtime), new $_model.SubmitNacosSkillVersionResponse({}));
+  }
+
+  /**
+   * Submits a skill draft for review.
+   * 
+   * @remarks
+   * Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+   * 
+   * @param request - SubmitNacosSkillVersionRequest
+   * @returns SubmitNacosSkillVersionResponse
+   */
+  async submitNacosSkillVersion(request: $_model.SubmitNacosSkillVersionRequest): Promise<$_model.SubmitNacosSkillVersionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitNacosSkillVersionWithOptions(request, runtime);
   }
 
   /**
@@ -13119,6 +13901,10 @@ export default class Client extends OpenApi {
   /**
    * Updates the blacklists and whitelists of a gateway.
    * 
+   * @remarks
+   * 更新网关黑白名单。
+   * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
+   * 
    * @param request - UpdateBlackWhiteListRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateBlackWhiteListResponse
@@ -13189,6 +13975,10 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the blacklists and whitelists of a gateway.
+   * 
+   * @remarks
+   * 更新网关黑白名单。
+   * **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
    * 
    * @param request - UpdateBlackWhiteListRequest
    * @returns UpdateBlackWhiteListResponse
@@ -13433,6 +14223,10 @@ export default class Client extends OpenApi {
   /**
    * Updates the configurations of an instance.
    * 
+   * @remarks
+   * 更新 Nacos 配置。
+   * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+   * 
    * @param request - UpdateConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateConfigResponse
@@ -13574,6 +14368,10 @@ export default class Client extends OpenApi {
   /**
    * Updates the configurations of an instance.
    * 
+   * @remarks
+   * 更新 Nacos 配置。
+   * **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+   * 
    * @param request - UpdateConfigRequest
    * @returns UpdateConfigResponse
    */
@@ -13651,6 +14449,11 @@ export default class Client extends OpenApi {
   /**
    * Updates a throttling rule.
    * 
+   * @remarks
+   * 更新流控规则。
+   * ## 前提条件
+   * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+   * 
    * @param request - UpdateFlowRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateFlowRuleResponse
@@ -13718,6 +14521,11 @@ export default class Client extends OpenApi {
   /**
    * Updates a throttling rule.
    * 
+   * @remarks
+   * 更新流控规则。
+   * ## 前提条件
+   * 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+   * 
    * @param request - UpdateFlowRuleRequest
    * @returns UpdateFlowRuleResponse
    */
@@ -13727,7 +14535,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates gateway authentication.
+   * Updates the gateway authentication.
    * 
    * @param tmpReq - UpdateGatewayAuthRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13872,7 +14680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates gateway authentication.
+   * Updates the gateway authentication.
    * 
    * @param request - UpdateGatewayAuthRequest
    * @returns UpdateGatewayAuthResponse
@@ -14631,7 +15439,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configurations of a gateway.
+   * Updates gateway parameters.
    * 
    * @param tmpReq - UpdateGatewayOptionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14680,7 +15488,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configurations of a gateway.
+   * Updates gateway parameters.
    * 
    * @param request - UpdateGatewayOptionRequest
    * @returns UpdateGatewayOptionResponse
@@ -15651,6 +16459,11 @@ export default class Client extends OpenApi {
   /**
    * Updates an isolation rule.
    * 
+   * @remarks
+   * 更新隔离规则。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
+   * 
    * @param request - UpdateIsolationRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateIsolationRuleResponse
@@ -15709,6 +16522,11 @@ export default class Client extends OpenApi {
 
   /**
    * Updates an isolation rule.
+   * 
+   * @remarks
+   * 更新隔离规则。
+   * ## 前提条件
+   * 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
    * 
    * @param request - UpdateIsolationRuleRequest
    * @returns UpdateIsolationRuleResponse
@@ -16399,6 +17217,250 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the business tags.
+   * 
+   * @remarks
+   * Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+   * 
+   * @param request - UpdateNacosSkillBizTagsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNacosSkillBizTagsResponse
+   */
+  async updateNacosSkillBizTagsWithOptions(request: $_model.UpdateNacosSkillBizTagsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNacosSkillBizTagsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizTags)) {
+      query["BizTags"] = request.bizTags;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNacosSkillBizTags",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNacosSkillBizTagsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNacosSkillBizTagsResponse({}));
+  }
+
+  /**
+   * Updates the business tags.
+   * 
+   * @remarks
+   * Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+   * 
+   * @param request - UpdateNacosSkillBizTagsRequest
+   * @returns UpdateNacosSkillBizTagsResponse
+   */
+  async updateNacosSkillBizTags(request: $_model.UpdateNacosSkillBizTagsRequest): Promise<$_model.UpdateNacosSkillBizTagsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNacosSkillBizTagsWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a draft.
+   * 
+   * @remarks
+   * Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+   * 
+   * @param request - UpdateNacosSkillDraftRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNacosSkillDraftResponse
+   */
+  async updateNacosSkillDraftWithOptions(request: $_model.UpdateNacosSkillDraftRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNacosSkillDraftResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.commitMsg)) {
+      query["CommitMsg"] = request.commitMsg;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillCard)) {
+      query["SkillCard"] = request.skillCard;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNacosSkillDraft",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNacosSkillDraftResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNacosSkillDraftResponse({}));
+  }
+
+  /**
+   * Updates a draft.
+   * 
+   * @remarks
+   * Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+   * 
+   * @param request - UpdateNacosSkillDraftRequest
+   * @returns UpdateNacosSkillDraftResponse
+   */
+  async updateNacosSkillDraft(request: $_model.UpdateNacosSkillDraftRequest): Promise<$_model.UpdateNacosSkillDraftResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNacosSkillDraftWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the version labels.
+   * 
+   * @remarks
+   * Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+   * 
+   * @param request - UpdateNacosSkillLabelsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNacosSkillLabelsResponse
+   */
+  async updateNacosSkillLabelsWithOptions(request: $_model.UpdateNacosSkillLabelsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNacosSkillLabelsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.labels)) {
+      query["Labels"] = request.labels;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNacosSkillLabels",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNacosSkillLabelsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNacosSkillLabelsResponse({}));
+  }
+
+  /**
+   * Updates the version labels.
+   * 
+   * @remarks
+   * Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+   * 
+   * @param request - UpdateNacosSkillLabelsRequest
+   * @returns UpdateNacosSkillLabelsResponse
+   */
+  async updateNacosSkillLabels(request: $_model.UpdateNacosSkillLabelsRequest): Promise<$_model.UpdateNacosSkillLabelsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNacosSkillLabelsWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the visibility.
+   * 
+   * @remarks
+   * Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+   * 
+   * @param request - UpdateNacosSkillScopeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateNacosSkillScopeResponse
+   */
+  async updateNacosSkillScopeWithOptions(request: $_model.UpdateNacosSkillScopeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateNacosSkillScopeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.scope)) {
+      query["Scope"] = request.scope;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      query["SkillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateNacosSkillScope",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateNacosSkillScopeResponse>(await this.callApi(params, req, runtime), new $_model.UpdateNacosSkillScopeResponse({}));
+  }
+
+  /**
+   * Updates the visibility.
+   * 
+   * @remarks
+   * Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+   * 
+   * @param request - UpdateNacosSkillScopeRequest
+   * @returns UpdateNacosSkillScopeResponse
+   */
+  async updateNacosSkillScope(request: $_model.UpdateNacosSkillScopeRequest): Promise<$_model.UpdateNacosSkillScopeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateNacosSkillScopeWithOptions(request, runtime);
+  }
+
+  /**
    * Updates the configuration of a plug-in.
    * 
    * @param tmpReq - UpdatePluginConfigRequest
@@ -16491,6 +17553,11 @@ export default class Client extends OpenApi {
   /**
    * Updates a certificate.
    * 
+   * @remarks
+   * 更新域名证书。
+   * ## 前提条件
+   * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+   * 
    * @param request - UpdateSSLCertRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateSSLCertResponse
@@ -16534,6 +17601,11 @@ export default class Client extends OpenApi {
   /**
    * Updates a certificate.
    * 
+   * @remarks
+   * 更新域名证书。
+   * ## 前提条件
+   * 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+   * 
    * @param request - UpdateSSLCertRequest
    * @returns UpdateSSLCertResponse
    */
@@ -16543,7 +17615,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+   * Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
    * 
    * @param tmpReq - UpdateServiceSourceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16620,7 +17692,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+   * Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
    * 
    * @param request - UpdateServiceSourceRequest
    * @returns UpdateServiceSourceResponse
@@ -16898,6 +17970,74 @@ export default class Client extends OpenApi {
   async upgradeCluster(request: $_model.UpgradeClusterRequest): Promise<$_model.UpgradeClusterResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.upgradeClusterWithOptions(request, runtime);
+  }
+
+  /**
+   * Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+   * 
+   * @remarks
+   * Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+   * 
+   * @param request - UploadNacosSkillViaOssRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UploadNacosSkillViaOssResponse
+   */
+  async uploadNacosSkillViaOssWithOptions(request: $_model.UploadNacosSkillViaOssRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UploadNacosSkillViaOssResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.commitMsg)) {
+      query["CommitMsg"] = request.commitMsg;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.namespaceId)) {
+      query["NamespaceId"] = request.namespaceId;
+    }
+
+    if (!$dara.isNull(request.ossObjectName)) {
+      query["OssObjectName"] = request.ossObjectName;
+    }
+
+    if (!$dara.isNull(request.overwrite)) {
+      query["Overwrite"] = request.overwrite;
+    }
+
+    if (!$dara.isNull(request.targetVersion)) {
+      query["TargetVersion"] = request.targetVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UploadNacosSkillViaOss",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UploadNacosSkillViaOssResponse>(await this.callApi(params, req, runtime), new $_model.UploadNacosSkillViaOssResponse({}));
+  }
+
+  /**
+   * Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+   * 
+   * @remarks
+   * Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+   * 
+   * @param request - UploadNacosSkillViaOssRequest
+   * @returns UploadNacosSkillViaOssResponse
+   */
+  async uploadNacosSkillViaOss(request: $_model.UploadNacosSkillViaOssRequest): Promise<$_model.UploadNacosSkillViaOssResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.uploadNacosSkillViaOssWithOptions(request, runtime);
   }
 
 }

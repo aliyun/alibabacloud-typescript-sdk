@@ -21,7 +21,7 @@ export class AddMockRuleRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{\\"appName\\":\\"provide\\",\\"appId\\":\\"bst8l6o735@f6d8aaf6e56e67d\\"}]
+   * [{\"appName\":\"provide\",\"appId\":\"bst8l6o735@f6d8aaf6e56e67d\"}]
    */
   consumerAppIds?: string;
   /**

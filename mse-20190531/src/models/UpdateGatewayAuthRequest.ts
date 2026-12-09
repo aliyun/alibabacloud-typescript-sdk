@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList extends $dara.Model {
   /**
    * @remarks
-   * The request header name.
+   * The name of the request header.
    * 
    * @example
    * x-req
@@ -14,13 +14,12 @@ export class UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList exte
   /**
    * @remarks
    * The matching condition. Valid values:
-   * 
    * - EQUAL: equal to.
    * - NOT_EQUAL: not equal to.
    * - EXIST: exists.
    * - NOT_EXIST: does not exist.
-   * - INCLUDE: contains.
-   * - EXCLUDE: does not contain.
+   * - INCLUDE: includes.
+   * - EXCLUDE: excludes.
    * - PREFIX: prefix.
    * - SUFFIX: suffix.
    * - REGREX: regular expression.
@@ -65,7 +64,7 @@ export class UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList exte
 export class UpdateGatewayAuthRequestAuthResourceList extends $dara.Model {
   /**
    * @remarks
-   * The request headers of the rule. Currently only used for custom authentication.
+   * The request headers of the rule. This parameter is currently only used for custom authentication.
    */
   authResourceHeaderList?: UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList[];
   /**
@@ -78,7 +77,7 @@ export class UpdateGatewayAuthRequestAuthResourceList extends $dara.Model {
   domainId?: number;
   /**
    * @remarks
-   * The resource record ID.
+   * The ID of the resource record.
    * 
    * @example
    * 1
@@ -86,16 +85,14 @@ export class UpdateGatewayAuthRequestAuthResourceList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:
-   * 
-   * - true: case sensitivity is enabled.
-   * - false: case sensitivity is disabled.
+   * Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:
+   * - true: case-sensitive.
+   * - false: case-insensitive.
    */
   ignoreCase?: boolean;
   /**
    * @remarks
-   * The matching type for the request path. Valid values:
-   * 
+   * The matching type of the request path. Valid values:
    * - EQUAL: exact match.
    * - PRE: prefix match.
    * - ERGULAR: regular expression match.
@@ -149,17 +146,17 @@ export class UpdateGatewayAuthRequestAuthResourceList extends $dara.Model {
 export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   /**
    * @remarks
-   * The allowed request header names.
+   * The names of the allowed request headers.
    */
   allowRequestHeaders?: string[];
   /**
    * @remarks
-   * The allowed response header names.
+   * The names of the allowed response headers.
    */
   allowUpstreamHeaders?: string[];
   /**
    * @remarks
-   * The maximum number of bytes for the body.
+   * The maximum number of bytes for the request body.
    * 
    * @example
    * 4000000
@@ -168,9 +165,8 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   /**
    * @remarks
    * The custom authentication mode. Valid values:
-   * 
-   * - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.
-   * - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.
+   * - true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.
+   * - false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.
    * 
    * @example
    * true
@@ -178,7 +174,7 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   isRestrict?: boolean;
   /**
    * @remarks
-   * The path of the authentication API provided by the authentication service. The API path must use prefix matching.
+   * The path of the authentication API provided by the authentication service. The API path must be prefix-matched.
    * 
    * @example
    * /auth
@@ -186,7 +182,7 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   prefixPath?: string;
   /**
    * @remarks
-   * The authentication service ID.
+   * The ID of the authentication service.
    * 
    * @example
    * 37396
@@ -202,7 +198,7 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The header in which the token is located in the request message. Common values include Authorization and Cookie.
+   * The header in the request message that contains the token. Common headers include Authorization and Cookie.
    * 
    * @example
    * Authorization
@@ -210,7 +206,7 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   tokenKey?: string;
   /**
    * @remarks
-   * Specifies whether to re-match routes after authentication is complete.
+   * Specifies whether to rematch the route after authentication is completed.
    * 
    * @example
    * true
@@ -218,7 +214,7 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
   withRematchRoute?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow carrying the body.
+   * Specifies whether to allow the request body.
    * 
    * @example
    * true
@@ -272,7 +268,9 @@ export class UpdateGatewayAuthRequestExternalAuthZJSON extends $dara.Model {
 export class UpdateGatewayAuthRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values: zh (default): Chinese. en: English.
+   * The language of the returned result. Valid values:
+   * - zh: Chinese. This is the default value.
+   * - en: English.
    * 
    * @example
    * zh
@@ -280,21 +278,20 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The YAML configuration for complex mode.
+   * The YAML configuration for the complex mode.
    * 
    * @example
-   * \\"\\"
+   * \"\"
    */
   authResourceConfig?: string;
   /**
    * @remarks
-   * The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.
+   * The list of authorization rules for authentication. Multiple rule conditions have an "OR" relationship, and multiple matching items within a rule condition have an "AND" relationship.
    */
   authResourceList?: UpdateGatewayAuthRequestAuthResourceList[];
   /**
    * @remarks
    * The authorization resource mode. Valid values:
-   * 
    * - 0: simple mode.
    * - 1: complex mode.
    * 
@@ -304,7 +301,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   authResourceMode?: number;
   /**
    * @remarks
-   * The application ID registered with the service. This parameter is used for OIDC/IDaaS.
+   * The application ID registered in the service. This parameter is used for OIDC or IDaaS.
    * 
    * @example
    * app_mnvxaavggw7hcdcnr6usi6***
@@ -312,7 +309,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The application secret registered with the OIDC authentication service.
+   * The application secret registered in the OIDC authentication service.
    * 
    * @example
    * CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****
@@ -320,9 +317,9 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   clientSecret?: string;
   /**
    * @remarks
-   * The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.
+   * The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.
    * 
-   * Example: If you set `Cookie-domain=a.example.com`, the cookie is sent to the domain name `a.example.com`. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
+   * For example, if you set `Cookie-domain=a.example.com`, the cookie is sent to the `a.example.com` domain name. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
    * 
    * @example
    * test.com
@@ -330,7 +327,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   cookieDomain?: string;
   /**
    * @remarks
-   * The list of resource record IDs to delete.
+   * The list of IDs of the deleted resource records.
    */
   deleteResourceIdList?: number[];
   /**
@@ -348,7 +345,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The authentication rule ID.
+   * The ID of the authentication rule.
    * 
    * @example
    * 719
@@ -356,10 +353,9 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The authorization blacklist/whitelist mode. Valid values:
-   * 
-   * - true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.
-   * - false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.
+   * The authorization blacklist and whitelist mode. Valid values:
+   * - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+   * - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
    * 
    * @example
    * true
@@ -367,10 +363,9 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   isWhite?: boolean;
   /**
    * @remarks
-   * Used when the authentication type is JWT or OIDC:
-   * 
-   * - JWT: the iss (issuer) in JWT claims, which specifies the token issuer.
-   * - OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.
+   * The issuer. This parameter is used when the authentication type is JWT or OIDC.
+   * - JWT: specifies the `iss` (issuer) claim in the JWT.
+   * - OIDC: specifies the `iss` (issuer) claim in the OIDC token.
    * 
    * @example
    * test
@@ -386,7 +381,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   jwks?: string;
   /**
    * @remarks
-   * The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.
+   * The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
    * 
    * @example
    * https://daxxxxcn.aliyunidaas.com/
@@ -402,7 +397,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.
+   * The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
    * 
    * @example
    * https://test-.com/oauth2/callback
@@ -415,8 +410,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   scopesList?: string[];
   /**
    * @remarks
-   * The enabled status. Valid values:
-   * 
+   * The enabling status. Valid values:
    * - false: disabled.
    * - true: enabled.
    * 
@@ -426,7 +420,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.
+   * The subject. This parameter is used when the authentication type is JWT. It specifies the `sub` (subject) claim in the JWT. Make sure that the value of the `sub` field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.
    * 
    * @example
    * example-app
@@ -434,9 +428,9 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   sub?: string;
   /**
    * @remarks
-   * The location where the JWT token is stored.
+   * The name of the JWT token.
    * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Authorization
@@ -446,7 +440,7 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
    * @remarks
    * The prefix of the JWT token.
    * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * Bearer
@@ -462,11 +456,10 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   tokenPass?: boolean;
   /**
    * @remarks
-   * The JWT token type. Valid values:
+   * The JWT token position. Valid values:
+   * - HEADER: transmitted through the HTTP header.
    * 
-   * - HEADER: transmitted through a header.
-   * 
-   * The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.
+   * The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
    * 
    * @example
    * HEADER
@@ -475,11 +468,10 @@ export class UpdateGatewayAuthRequest extends $dara.Model {
   /**
    * @remarks
    * The authentication type. Valid values:
-   * 
    * - JWT
    * - OIDC
    * - IDaaS
-   * - ExternalAuthZ: a self-managed authentication service.
+   * - ExternalAuthZ: self-managed authentication service
    * 
    * @example
    * ExternalAuthZ

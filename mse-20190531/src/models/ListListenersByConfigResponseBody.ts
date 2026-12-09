@@ -14,6 +14,9 @@ export class ListListenersByConfigResponseBodyListeners extends $dara.Model {
   /**
    * @remarks
    * The labels of the listener.
+   * 
+   * @example
+   * {"env":"test"}
    */
   labels?: { [key: string]: string };
   /**

@@ -35,7 +35,7 @@ export class UpdateGatewayRouteHeaderOpRequest extends $dara.Model {
    * The description of user header settings.
    * 
    * @example
-   * {\\"status\\":\\"on\\",\\"headerOpItems\\":[{\\"directionType\\":\\"Request\\",\\"opType\\":\\"Update\\",\\"key\\":\\"hosts\\",\\"value\\":\\"test.com\\"}]}
+   * {\"status\":\"on\",\"headerOpItems\":[{\"directionType\":\"Request\",\"opType\":\"Update\",\"key\":\"hosts\",\"value\":\"test.com\"}]}
    */
   headerOpJSON?: string;
   /**

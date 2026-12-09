@@ -24,7 +24,7 @@ export class CloneNacosConfigResponseBodyDataFailData extends $dara.Model {
    * The error reason.
    * 
    * @example
-   * The current import configuration format is invalid.
+   * The format of the imported configuration is invalid.
    */
   reason?: string;
   static names(): { [key: string]: string } {

@@ -47,8 +47,8 @@ export class CreateClusterRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh: Chinese.
-   * - en: English.
+   * - zh: Chinese
+   * - en: English
    * 
    * @example
    * zh
@@ -56,7 +56,9 @@ export class CreateClusterRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go). This parameter is ignored for Serverless Edition.
+   * The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go).
+   * 
+   * This parameter is ignored for the Serverless Edition.
    * 
    * @example
    * POSTPAY
@@ -65,6 +67,23 @@ export class CreateClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The engine specifications. Valid values:
+   * 
+   * [Professional edition]
+   * 
+   * - `MSE_SC_2_4_60_c`: 2 vCPUs and 4 GiB of memory
+   * - `MSE_SC_1_2_60_c`: 1 vCPU and 2 GiB of memory
+   * - `MSE_SC_4_8_60_c`: 4 vCPUs and 8 GiB of memory
+   * - `MSE_SC_8_16_60_c`: 8 vCPUs and 16 GiB of memory
+   * - `MSE_SC_16_32_60_c`: 16 vCPUs and 32 GiB of memory
+   * 
+   * [Developer edition]
+   * 
+   * - `MSE_SC_1_2_60_c`: 1 vCPU and 2 GiB of memory
+   * - `MSE_SC_2_4_60_c`: 2 vCPUs and 4 GiB of memory
+   * 
+   * [Serverless edition]
+   * 
+   * Ignore this parameter. You can also set this parameter to `MSE_SC_SERVERLESS`.
    * 
    * This parameter is required.
    * 
@@ -86,6 +105,21 @@ export class CreateClusterRequest extends $dara.Model {
    * @remarks
    * The cluster version. Valid values:
    * 
+   * [Professional edition]
+   * 
+   * - `NACOS_2_0_0`: indicates Nacos 2.x.x.
+   * - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+   * 
+   * [Developer edition]
+   * 
+   * - `NACOS_2_0_0`: indicates Nacos 2.x.
+   * - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+   * 
+   * [Serverless edition]
+   * 
+   * - `NACOS_2_0_0`: indicates Nacos 2.x.
+   * - `ZooKeeper_3_8_0`: indicates ZooKeeper 3.8.x.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -94,7 +128,7 @@ export class CreateClusterRequest extends $dara.Model {
   clusterVersion?: string;
   /**
    * @remarks
-   * The network access type. Valid values: `slb` and `single_eni`. In some regions, Developer Edition supports only `single_eni`.
+   * The network access type. Valid values: `slb` and `single_eni`. In some regions, the Developer Edition supports only `single_eni`.
    * 
    * @example
    * slb
@@ -123,15 +157,15 @@ export class CreateClusterRequest extends $dara.Model {
    * The number of nodes in the instance. Valid values: 1 to 9.
    * [Professional Edition] 
    * 
-   * -  `NACOS_2_0_0`: Nacos 2.x.x.
+   * - `NACOS_2_0_0`: Nacos 2.x.x.
    * - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
    * [Developer Edition] 
    * 
-   * -  `NACOS_2_0_0`: Nacos 2.x.
+   * - `NACOS_2_0_0`: Nacos 2.x.
    * - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
    * [Serverless Edition]
    * 
-   * -  `NACOS_2_0_0`: Nacos 2.x.
+   * - `NACOS_2_0_0`: Nacos 2.x.
    * - `ZooKeeper_3_8_0`: ZooKeeper 3.8.x.
    * 
    * This parameter is required.
@@ -150,7 +184,7 @@ export class CreateClusterRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The instance edition. This parameter is required unless otherwise specified. Valid values:
+   * The edition of the instance. This parameter is required unless otherwise specified. Valid values:
    * 
    * - `mse_pro`: Professional Edition.
    * - `mse_dev`: Developer Edition.
@@ -184,7 +218,7 @@ export class CreateClusterRequest extends $dara.Model {
   privateSlbSpecification?: string;
   /**
    * @remarks
-   * The bandwidth of the Internet-facing Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to `slb`. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 1 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.
+   * The public network bandwidth of the Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to `slb`. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 0 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.
    * 
    * @example
    * 0
@@ -223,7 +257,7 @@ export class CreateClusterRequest extends $dara.Model {
   requestPars?: string;
   /**
    * @remarks
-   * The resource group ID. For more information, see [View the basic information of a resource group](https://help.aliyun.com/document_detail/457230.html).
+   * The resource group ID. For more information, see [Basic information of a resource group](https://help.aliyun.com/document_detail/457230.html).
    * 
    * @example
    * rg-aekzcqmoay3dlyq
@@ -231,7 +265,7 @@ export class CreateClusterRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to `single_eni`. Valid values:
+   * The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to `single_eni`.
    * 
    * @example
    * enterprise

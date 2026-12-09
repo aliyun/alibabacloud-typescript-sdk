@@ -61,7 +61,7 @@ export class CreateNamespaceResponseBody extends $dara.Model {
    * The error message returned.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功。
    */
   message?: string;
   /**

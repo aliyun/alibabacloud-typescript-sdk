@@ -35,7 +35,7 @@ export class UpdateNacosConfigRequest extends $dara.Model {
    * The content of the configuration.
    * 
    * @example
-   * test
+   * attribute1=1221111\r\nattribute2=Chinese\r\nattribute3=abc11\r\nattribute4=1.00111
    */
   content?: string;
   /**

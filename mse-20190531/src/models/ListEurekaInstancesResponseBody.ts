@@ -13,7 +13,7 @@ export class ListEurekaInstancesResponseBodyData extends $dara.Model {
   app?: string;
   /**
    * @remarks
-   * The timeout period of the instance.\\
+   * The timeout period of the instance.\
    * After the specified timeout period expires, the service is unavailable by default and is deleted.
    * 
    * @example
@@ -86,7 +86,7 @@ export class ListEurekaInstancesResponseBodyData extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The maximum interval between two heartbeat checks after a heartbeat check times out.\\
+   * The maximum interval between two heartbeat checks after a heartbeat check times out.\
    * Default value: 10.
    * 
    * @example

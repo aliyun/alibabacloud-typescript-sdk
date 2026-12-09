@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImportServicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The return code.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class ImportServicesResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The returned data.
+   * The returned result.
    * 
    * @example
    * true
@@ -45,10 +45,10 @@ export class ImportServicesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - `true`: The request is successful.
-   * - `false`: The request fails.
+   * - `true`: The request was successful.
+   * - `false`: The request failed.
    * 
    * @example
    * true

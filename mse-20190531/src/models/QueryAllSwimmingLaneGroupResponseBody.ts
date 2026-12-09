@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The application IDs.
+   * The list of application IDs.
    * 
    * @example
    * abcde@abcde,abcde@abcde
@@ -13,11 +13,11 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   appIds?: string;
   /**
    * @remarks
-   * The routing mode for end-to-end canary release:
+   * The end-to-end canary release mode. Valid values:
    * 
-   * - 0: routing based on request content
+   * - 0: Route by request content.
    * 
-   * - 1: routing based on percentages
+   * - 1: Route by proportion.
    * 
    * @example
    * 0
@@ -25,7 +25,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   canaryModel?: number;
   /**
    * @remarks
-   * The type of the ingress application and the ID of the ingress application.
+   * The type and ID of the entry application.
    * 
    * @example
    * mse:abcde@abcde
@@ -33,7 +33,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   entryApp?: string;
   /**
    * @remarks
-   * The ID of the lane group.
+   * The ID of the swimlane group.
    * 
    * @example
    * 123
@@ -41,7 +41,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The side at which canary release for messaging is enabled.
+   * The side where message canary release is enabled.
    * 
    * @example
    * Client
@@ -49,7 +49,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   messageQueueFilterSide?: string;
   /**
    * @remarks
-   * Indicates whether canary release for messaging is enabled.
+   * Specifies whether message canary release is enabled.
    * 
    * @example
    * true
@@ -57,7 +57,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   messageQueueGrayEnable?: boolean;
   /**
    * @remarks
-   * The name of a lane group.
+   * The name of the swimlane group.
    * 
    * @example
    * swimmingGroup
@@ -65,7 +65,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The MSE namespace to which the lane belongs.
+   * The MSE namespace to which the swimlane belongs.
    * 
    * @example
    * default
@@ -73,7 +73,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * This parameter is deprecated
+   * **[Deprecated]**
    * 
    * @example
    * ["/a"]
@@ -81,7 +81,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   paths?: string;
   /**
    * @remarks
-   * Indicates whether to record the request details (metrics of end-to-end canary release).
+   * Specifies whether to record request details for end-to-end canary release observability.
    * 
    * @example
    * false
@@ -89,7 +89,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   recordCanaryDetail?: boolean;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -97,7 +97,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The canary version. Valid values: 0 and 2. Recommended value: 2.
+   * The end-to-end canary release version. Valid values: 0 and 2 (recommended).
    * 
    * @example
    * 2
@@ -105,7 +105,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
   swimVersion?: number;
   /**
    * @remarks
-   * The ID of the user to which the lane belongs.
+   * The ID of the user to which the swimlane belongs.
    * 
    * @example
    * 12345
@@ -159,7 +159,7 @@ export class QueryAllSwimmingLaneGroupResponseBodyData extends $dara.Model {
 export class QueryAllSwimmingLaneGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The code is used only to synchronize with success.
+   * The code, which is used only to synchronize with the success status.
    * 
    * @example
    * 200
@@ -167,15 +167,12 @@ export class QueryAllSwimmingLaneGroupResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data returned.
-   * 
-   * @example
-   * [{id:100,name:"test"}]
+   * The data overview.
    */
   data?: QueryAllSwimmingLaneGroupResponseBodyData[];
   /**
    * @remarks
-   * The dynamic part in the error message.
+   * The placeholder in the dynamic error message.
    * 
    * @example
    * The specified parameter is invalid.
@@ -199,14 +196,13 @@ export class QueryAllSwimmingLaneGroupResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message that is returned for the request.
+   * The returned message.
    * 
    * - If the request is successful, a success message is returned.
-   * 
    * - If the request fails, an error message is returned.
    * 
    * @example
-   * The request is processed successfully.
+   * The request is processed successfully
    */
   message?: string;
   /**
@@ -219,11 +215,9 @@ export class QueryAllSwimmingLaneGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - `true`: The request was successful.
-   * 
-   * - `false`: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

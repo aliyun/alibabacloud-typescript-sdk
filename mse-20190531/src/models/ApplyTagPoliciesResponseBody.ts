@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyTagPoliciesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether it is a primary key.
+   * Indicates whether the item is a primary key.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class ApplyTagPoliciesResponseBodyData extends $dara.Model {
   carryData?: boolean;
   /**
    * @remarks
-   * Indicates whether the feature is enabled. Valid values:
+   * Specifies whether the feature is enabled. Valid values:
    * 
    * - `true`: Enabled.
    * - `false`: Disabled.
@@ -64,7 +64,7 @@ export class ApplyTagPoliciesResponseBodyData extends $dara.Model {
    * The tag rules.
    * 
    * @example
-   * {\\"_base\\": {\\"rate\\": 100, \\"remove\\": true}, \\"blue\\": {\\"rate\\": 0}}
+   * {\"_base\": {\"rate\": 100, \"remove\": true}, \"blue\": {\"rate\": 0}}
    */
   rules?: string;
   /**

@@ -205,6 +205,9 @@ export class GetNacosMcpServerResponseBodyDataToolSpecTools extends $dara.Model 
   /**
    * @remarks
    * The input schema of the tool.
+   * 
+   * @example
+   * {"type":"object","properties":{"name":{"type":"string","description":"name"}}}
    */
   inputSchema?: { [key: string]: any };
   /**
@@ -247,6 +250,9 @@ export class GetNacosMcpServerResponseBodyDataToolSpec extends $dara.Model {
   /**
    * @remarks
    * The list of security authentication schemes in the MCP tool definition.
+   * 
+   * @example
+   * []
    */
   securitySchemes?: any;
   /**
@@ -272,7 +278,10 @@ export class GetNacosMcpServerResponseBodyDataToolSpec extends $dara.Model {
   tools?: GetNacosMcpServerResponseBodyDataToolSpecTools[];
   /**
    * @remarks
-   * The tool metadata map.
+   * The metadata map of the tool.
+   * 
+   * @example
+   * {"example-tool": {"Enabled": true, "Templates": {"http": {"requestTemplate": {"url": "https://api.example.com/endpoint/{{.args.NewArg1}}", "method": "GET", "headers": [{"key": "Authorization", "value": "Bearer {{.security.token}}"}]}, "responseTemplate": {"body": "{{.}}"}, "argsPosition": {"NewArg1": "path"}}}}}
    */
   toolsMeta?: { [key: string]: DataToolSpecToolsMetaValue };
   static names(): { [key: string]: string } {
@@ -386,7 +395,7 @@ export class GetNacosMcpServerResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the gateway is enabled.
+   * Specifies whether the gateway is enabled.
    * 
    * - true: Enabled.
    * 
@@ -398,7 +407,7 @@ export class GetNacosMcpServerResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The exposed protocol type.
+   * The externally exposed protocol type.
    * 
    * @example
    * mcp-sse
@@ -415,6 +424,27 @@ export class GetNacosMcpServerResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The local MCP server configuration.
+   * 
+   * @example
+   * {
+   *     "mcpServers":
+   *     {
+   *         "amap-mcp-server":
+   *         {
+   *             "description": "Amap map service",
+   *             "command": "npx",
+   *             "args":
+   *             [
+   *                 "-y",
+   *                 "@amap/amap-maps-mcp-server"
+   *             ],
+   *             "env":
+   *             {
+   *                 "AMAP_MAPS_API_KEY": "<API_KEY>"
+   *             }
+   *         }
+   *     }
+   * }
    */
   localServerConfig?: { [key: string]: any };
   /**
@@ -538,7 +568,7 @@ export class GetNacosMcpServerResponseBodyData extends $dara.Model {
 export class GetNacosMcpServerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: GetNacosMcpServerResponseBodyData;
   /**

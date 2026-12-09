@@ -187,6 +187,9 @@ export class ListClustersResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The tags bound to the instance.
+   * 
+   * @example
+   * {"env":"test"}
    */
   tags?: { [key: string]: any };
   /**

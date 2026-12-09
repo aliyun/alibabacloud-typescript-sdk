@@ -8,8 +8,9 @@ export class UpdateGatewayOptionRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * *   zh: Chinese
-   * *   en: English
+   * - zh: Chinese.
+   * 
+   * - en: English.
    * 
    * @example
    * zh
@@ -17,7 +18,7 @@ export class UpdateGatewayOptionRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The ID of the gateway.
+   * The gateway ID.
    * 
    * @example
    * 421
@@ -25,13 +26,19 @@ export class UpdateGatewayOptionRequest extends $dara.Model {
   gatewayId?: number;
   /**
    * @remarks
-   * The detailed configurations of the gateway.
+   * The details of the gateway options.
    * 
-   * *   **TraceDetails**: the sampling description of Managed Service for OpenTelemetry. Content: TraceEnabled indicates whether Managed Service for OpenTelemetry is activated. Sample indicates the sampling rate of Managed Service for OpenTelemetry.
-   * *   **LogConfigDetails**: the description of Simple Log Service. Content: LogEnabled indicates whether Simple Log Service is activated. ProjectName indicates the Simple Log Service project to which logs are delivered. LogStoreName indicates the name of the Logstore.
-   * *   **EnableHardwareAcceleration**: indicates whether hardware acceleration is enabled.
-   * *   **DisableHttp2Alpn**: indicates whether the HTTP/2 protocol is disabled.
-   * *   **EnableWaf**: indicates whether Web Application Firewall (WAF) is enabled.
+   * - **TraceDetails**: the XTrace sampling description. Content: TraceEnabled specifies whether XTrace is enabled, and Sample specifies the sampling rate of XTrace.
+   * 
+   * - **LogConfigDetails**: the log delivery service description. Content: LogEnabled specifies whether log delivery to Simple Log Service (SLS) is enabled, ProjectName specifies the destination project for log delivery, and LogStoreName specifies the name of the Logstore.
+   * 
+   * - **EnableHardwareAcceleration**: specifies whether to enable hardware acceleration.
+   * 
+   * - **DisableHttp2Alpn**: specifies whether to disable the HTTP/2 protocol.
+   * 
+   * - **EnableWaf**: specifies whether to enable Web Application Firewall (WAF).
+   * 
+   * Note: When this parameter is provided, it must include both the TraceDetails and LogConfigDetails sub-objects. Sub-fields such as TraceDetails.TraceEnable are required. If they are missing, InvalidParameter is returned.
    */
   gatewayOption?: GatewayOption;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNacosConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
+   * The language of the returned information. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -78,7 +78,7 @@ export class ListNacosConfigsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.
+   * The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).
    * 
    * @example
    * cn-hangzhou
@@ -89,7 +89,7 @@ export class ListNacosConfigsRequest extends $dara.Model {
    * The extended request parameters. JSON format is supported.
    * 
    * @example
-   * {\\"appGroup\\":\\"sm_zk_asi_na610\\",\\"appName\\":\\"sm-zk\\",\\"appStage\\":\\"PUBLISH\\",\\"appUnit\\":\\"center\\",\\"bucId\\":\\"193554\\",\\"bucName\\":\\"Alibaba Mobile Business Group-UC\\",\\"provider\\":\\"aliyun\\"}
+   * {\"appGroup\":\"sm_zk_asi_na610\",\"appName\":\"sm-zk\",\"appStage\":\"PUBLISH\",\"appUnit\":\"center\",\"bucId\":\"193554\",\"bucName\":\"Alibaba Mobile Business Group-UC\",\"provider\":\"aliyun\"}
    */
   requestPars?: string;
   /**

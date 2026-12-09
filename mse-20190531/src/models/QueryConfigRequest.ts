@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class QueryConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response. Valid values:
-   * 
-   * - zh: Chinese
-   * 
-   * - en: English
+   * The language of the returned information. Valid values:
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -17,7 +15,7 @@ export class QueryConfigRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * mse-09k1q11****
@@ -25,7 +23,7 @@ export class QueryConfigRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
    * @example
    * null
@@ -33,7 +31,7 @@ export class QueryConfigRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The instance ID.
    * 
    * @example
    * mse_prepaid_public_cn-st2212****
@@ -41,7 +39,7 @@ export class QueryConfigRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether to query the runtime configuration.
+   * Specifies whether runtime configuration is required.
    * 
    * @example
    * true
@@ -49,7 +47,7 @@ export class QueryConfigRequest extends $dara.Model {
   needRunningConf?: boolean;
   /**
    * @remarks
-   * The extended request parameters in the JSON format.
+   * The extended request parameters in JSON format.
    * 
    * @example
    * {}

@@ -13,7 +13,7 @@ export class ListNacosConfigsResponseBodyConfigurations extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The tags of the configuration. Multiple tags are separated by commas.
+   * The tags of the configuration. Separate multiple tags with commas (,).
    * 
    * @example
    * tag1,tag2
@@ -117,7 +117,7 @@ export class ListNacosConfigsResponseBody extends $dara.Model {
    * The returned message.
    * 
    * @example
-   * Request processed successfully
+   * The request is processed successfully
    */
   message?: string;
   /**
@@ -146,8 +146,8 @@ export class ListNacosConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - `true`: The request is successful.
+   * The request result. Valid values:
+   * - `true`: The request succeeds.
    * - `false`: The request fails.
    * 
    * @example

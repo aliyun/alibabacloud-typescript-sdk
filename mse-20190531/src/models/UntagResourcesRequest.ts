@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the response information:
+   * The language of the response. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -16,8 +16,7 @@ export class UntagResourcesRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: 
-   * 
+   * Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:
    * - true
    * - false
    * 
@@ -48,9 +47,9 @@ export class UntagResourcesRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - CLUSTER: registration and configuration center.
+   * - CLUSTER: Registration configuration center.
    * 
-   * - GATEWAY: cloud-native gateway.
+   * - GATEWAY: Cloud-native gateway.
    * 
    * This parameter is required.
    * 

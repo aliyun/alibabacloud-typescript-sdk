@@ -13,7 +13,7 @@ export class QueryNacosGrayConfigRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * The DataId of the configuration.
+   * The data ID of the configuration.
    * 
    * This parameter is required.
    * 
@@ -57,7 +57,7 @@ export class QueryNacosGrayConfigRequest extends $dara.Model {
   namespaceId?: string;
   /**
    * @remarks
-   * The region where the cluster resides.
+   * The region where the cluster is located.
    * 
    * @example
    * cn-hangzhou
@@ -65,7 +65,7 @@ export class QueryNacosGrayConfigRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * This field is deprecated.
+   * **[Deprecated]** This field is deprecated.
    * 
    * @example
    * {}

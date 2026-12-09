@@ -8,7 +8,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * The description.
    * 
    * @example
-   * {"desc":"The engine version is outdated and many features are missing. Upgrade to the latest version at the earliest opportunity."}
+   * {\"desc\":\"引擎版本过低，有大量功能缺失，请尽快升级至最新版本！\"}
    */
   description?: string;
   /**
@@ -52,7 +52,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * Redundant field.
    * 
    * @example
-   * null
+   * false
    */
   noticeFeature?: boolean;
   /**
@@ -90,7 +90,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * The risk name.
    * 
    * @example
-   * Engine version too low
+   * 引擎版本过低
    */
   riskName?: string;
   /**
@@ -106,7 +106,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * The type of the risk.
    * 
    * @example
-   * Version risk
+   * 版本风险
    */
   riskType?: string;
   /**
@@ -114,7 +114,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * The current situation.
    * 
    * @example
-   * {"desc":"The current engine version is too low with many missing features","links":[{"type":"url","value":"https://xxxx"","desc":"Version notes"}]}
+   * {\"desc\":\"当前引擎版本过低，有大量功能缺失\",\"links\":[{\"type\":\"url\",\"value\":\"https://xxxx"\",\"desc\":\"版本说明\"}]}
    */
   situation?: string;
   /**
@@ -130,7 +130,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * The suggestion.
    * 
    * @example
-   * {"desc": "Upgrade to the latest version at the earliest opportunity.", "links":[{"type":"upgrade","desc":"Click to upgrade"}]}
+   * {\"desc\":\"请尽快升级至最新版本\",\"links\":[{\"type\":\"upgrade\",\"desc\":\"点击升级\"}]}
    */
   suggestion?: string;
   /**
@@ -154,7 +154,7 @@ export class ListClusterHealthCheckTaskResponseBodyDataResultRiskList extends $d
    * Redundant field.
    * 
    * @example
-   * null
+   * 1
    */
   type?: number;
   /**
@@ -506,7 +506,7 @@ export class ListClusterHealthCheckTaskResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message used to replace \\*\\*%s\\*\\* in the **ErrMessage** parameter.
+   * The dynamic error message used to replace \*\*%s\*\* in the **ErrMessage** parameter.
    * 
    * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid**, and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
    * 
@@ -539,7 +539,7 @@ export class ListClusterHealthCheckTaskResponseBody extends $dara.Model {
    * The returned message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

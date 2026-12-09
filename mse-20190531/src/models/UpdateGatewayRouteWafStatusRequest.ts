@@ -7,8 +7,8 @@ export class UpdateGatewayRouteWafStatusRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * *   zh: Chinese
-   * *   en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -16,7 +16,7 @@ export class UpdateGatewayRouteWafStatusRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * Specifies whether to activate Web Application Firewall (WAF).
+   * Specifies whether to enable WAF.
    * 
    * @example
    * true
@@ -32,7 +32,7 @@ export class UpdateGatewayRouteWafStatusRequest extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The ID of the route.
+   * The route entry ID.
    * 
    * @example
    * 645

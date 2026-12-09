@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayAuthResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. The value is synchronized with the success parameter.
+   * The code. This field is used only to synchronize with the success field.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class UpdateGatewayAuthResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The authentication rule ID.
+   * The ID of the authentication rule.
    * 
    * @example
    * 719
@@ -45,10 +45,9 @@ export class UpdateGatewayAuthResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - `true`: The request was successful.                                
-   * - `false`: The request failed.
+   * The request result. Valid values:
+   * - `true`: The request is successful.
+   * - `false`: The request fails.
    * 
    * @example
    * true

@@ -3,9 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class QueryConfigResponseBodyDataNacosRunningEnvFencePolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The list of modules for which security protection is enabled.
+   */
   enabledModules?: string[];
+  /**
+   * @remarks
+   * The interception policy mapping for security protection.
+   */
   interceptPolicy?: { [key: string]: string };
   /**
+   * @remarks
+   * The service name for security protection.
+   * 
    * @example
    * query_security_check
    */
@@ -44,15 +55,30 @@ export class QueryConfigResponseBodyDataNacosRunningEnvFencePolicy extends $dara
 export class QueryConfigResponseBodyDataNacosRunningEnv extends $dara.Model {
   /**
    * @remarks
-   * The switch for push-empty protection.
+   * Specifies whether empty push protection is enabled.
    * 
    * @example
    * true
    */
   emptyProtect?: boolean;
+  /**
+   * @remarks
+   * Specifies whether Nacos security protection is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
+   */
   fenceEnabled?: boolean;
+  /**
+   * @remarks
+   * The Nacos security protection policy.
+   */
   fencePolicy?: QueryConfigResponseBodyDataNacosRunningEnvFencePolicy;
   /**
+   * @remarks
+   * Specifies whether Nacos canary authentication is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
+   * 
    * @example
    * false
    */
@@ -90,7 +116,7 @@ export class QueryConfigResponseBodyDataNacosRunningEnv extends $dara.Model {
 export class QueryConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The switch for ZooKeeper SASL-based forced identity authentication.
+   * The ZooKeeper SASL forced authentication switch.
    * 
    * @example
    * true
@@ -98,7 +124,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   authEnabled?: boolean;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
    * @example
    * none
@@ -106,7 +132,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   autopurgePurgeInterval?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
    * @example
    * none
@@ -114,7 +140,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   autopurgeSnapRetainCount?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * name
@@ -122,11 +148,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the configuration center. Valid values:
-   * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * The Nacos configuration. Specifies whether RAM authentication is enabled for the configuration center. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -134,11 +158,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   configAuthEnabled?: boolean;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether the configuration center of the current cluster supports RAM authentication. Valid values:
-   * 
-   * - `true`: supported
-   * 
-   * - `false`: not supported
+   * The Nacos configuration. Specifies whether the configuration center of the current cluster supports Resource Access Management (RAM) authentication. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -146,7 +168,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   configAuthSupported?: boolean;
   /**
    * @remarks
-   * The maximum size of the content of a single configuration. Unit: KB.
+   * The maximum content size for a single configuration, in KB.
    * 
    * @example
    * 100
@@ -154,11 +176,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   configContentLimit?: number;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether configuration encryption is enabled for the cluster. Valid values:
-   * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * The Nacos configuration. Specifies whether configuration encryption is enabled in the configuration center of the current cluster. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -166,11 +186,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   configSecretEnabled?: boolean;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether the cluster supports configuration encryption. Valid values:
-   * 
-   * - `true`: supported
-   * 
-   * - `false`: not supported
+   * The Nacos configuration. Specifies whether the current cluster supports configuration encryption in the configuration center. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -178,7 +196,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   configSecretSupported?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the Nacos open source console.
+   * Specifies whether the Nacos open source console is enabled.
    * 
    * @example
    * true
@@ -186,7 +204,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   consoleUIEnabled?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the four-letter words command.
+   * Specifies whether four-letter-word commands are enabled.
    * 
    * @example
    * true
@@ -194,7 +212,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   enable4lw?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable port 8761 for access to the Eureka protocol. If you disable this port, applications cannot use the Eureka protocol for service registration and discovery.
+   * Specifies whether to open port 8761 for Eureka protocol access. If this port is closed, applications cannot use the Eureka protocol for service registration and discovery.
    * 
    * @example
    * true
@@ -202,7 +220,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   eurekaSupported?: boolean;
   /**
    * @remarks
-   * The ZooKeeper parameter that specifies whether to enable the TTL configuration.
+   * The ZooKeeper parameter. Specifies whether TTL configuration is enabled.
    * 
    * @example
    * true
@@ -210,7 +228,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   extendedTypesEnable?: boolean;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the maximum connection duration of an instance. Unit: seconds.
+   * The ZooKeeper configuration. The maximum connection time for the instance, in seconds.
    * 
    * @example
    * 100
@@ -218,7 +236,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   initLimit?: string;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the maximum data size of each node. Unit: bytes.
+   * The ZooKeeper configuration. The maximum amount of data for each node, in bytes.
    * 
    * @example
    * 1
@@ -226,7 +244,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   juteMaxbuffer?: string;
   /**
    * @remarks
-   * A reserved field.
+   * The reserved field.
    * 
    * @example
    * none
@@ -234,11 +252,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   jvmFlagsCustom?: string;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether Mesh Configuration Protocol (MCP) is enabled. Valid values:
-   * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * The Nacos configuration. Specifies whether MCP is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -246,11 +262,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   MCPEnabled?: boolean;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether MCP is supported. Valid values:
-   * 
-   * - `true`: supported
-   * 
-   * - `false`: not supported
+   * The Nacos configuration. Specifies whether MCP is supported. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -258,8 +272,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   MCPSupported?: boolean;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the number of connections between a client and a server.<br>
-   * If this parameter is set to 0, no limit is imposed.<br>
+   * The ZooKeeper configuration. The maximum number of connections between a single client and a single server. If this parameter is set to 0, no limit is imposed.
    * 
    * @example
    * 0
@@ -267,7 +280,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   maxClientCnxns?: string;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the maximum timeout duration.
+   * The ZooKeeper configuration. The maximum timeout period.
    * 
    * @example
    * -1
@@ -275,7 +288,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   maxSessionTimeout?: string;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the minimum timeout duration.
+   * The ZooKeeper configuration. The minimum timeout period.
    * 
    * @example
    * -1
@@ -283,16 +296,14 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   minSessionTimeout?: string;
   /**
    * @remarks
-   * The runtime configuration of Nacos.
+   * The Nacos runtime configuration.
    */
   nacosRunningEnv?: QueryConfigResponseBodyDataNacosRunningEnv;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the service registry. Valid values:
-   * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * The Nacos configuration. Specifies whether RAM authentication is enabled for the registry center. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * false
@@ -300,11 +311,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   namingAuthEnabled?: boolean;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether the cluster supports RAM authentication for services. Valid values:
-   * 
-   * - `true`: supported
-   * 
-   * - `false`: not supported
+   * The Nacos configuration. Specifies whether the current cluster supports RAM authentication for services. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -312,11 +321,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   namingAuthSupported?: boolean;
   /**
    * @remarks
-   * The Nacos configuration. This parameter indicates whether the cluster supports service creation. Valid values:
-   * 
-   * - `true`: supported
-   * 
-   * - `false`: not supported
+   * The Nacos configuration. Specifies whether the current cluster supports service creation. Valid values:
+   * - true: Supported.
+   * - false: Not supported.
    * 
    * @example
    * true
@@ -324,11 +331,9 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   namingCreateServiceSupported?: boolean;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates whether the super permission is enabled. Valid values:
-   * 
-   * - `true`: enabled
-   * 
-   * - `false`: disabled
+   * The ZooKeeper configuration. Specifies whether super permissions are enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -336,24 +341,27 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   openSuperAcl?: boolean;
   /**
    * @remarks
-   * The password. This parameter is returned only when OpenSuperAcl is set to true.
+   * The user password. This value is displayed when OpenSuperAcl is set to true.
    * 
    * @example
    * password
    */
   passWord?: string;
   /**
+   * @remarks
+   * Specifies whether the Prometheus service discovery protocol is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
+   * 
    * @example
    * true
    */
   prometheusSdProtocolEnabled?: string;
   /**
    * @remarks
-   * Indicates whether the cluster is restarted and the new configuration is applied. Valid values:
-   * 
-   * - `true`: The cluster is restarted.
-   * 
-   * - `false`: The cluster fails to be restarted.
+   * Specifies whether the current cluster has been restarted and the new configuration is applied. Valid values:
+   * - true: The restart succeeded.
+   * - false: The restart failed.
    * 
    * @example
    * true
@@ -361,7 +369,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   restartFlag?: boolean;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the frequency of generating snapshots.
+   * The ZooKeeper configuration. The frequency of generating snapshots.
    * 
    * @example
    * 100000
@@ -369,7 +377,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   snapshotCount?: string;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates the connection timeout duration of an instance. Unit: seconds.
+   * The ZooKeeper configuration. The connection timeout period for the instance, in seconds.
    * 
    * @example
    * 10
@@ -377,7 +385,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   syncLimit?: string;
   /**
    * @remarks
-   * MSE Nacos instances of version 2.1.2.1 or later support Transport Layer Security (TLS) encryption. The version of the Nacos client must be 2.2.1 or later. After you enable TLS, the performance may decrease by about 10%. You must evaluate the system capacity. For more information about the operations, see Nacos TLS transport encryption.
+   * MSE Nacos supports TLS encryption in transit starting from version 2.1.2.1. You must upgrade nacos-client to version 2.2.1 or later. After TLS is enabled, performance decreases by about 10%. Evaluate the system capacity properly. For operation guidelines, refer to Nacos TLS encryption in transit.
    * 
    * @example
    * true
@@ -385,7 +393,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   TLSEnabled?: boolean;
   /**
    * @remarks
-   * The ZooKeeper configuration. This parameter indicates a unit of time in the engine. The default value is 2000. Unit: milliseconds.
+   * The ZooKeeper configuration. A time unit in the engine. The default value is 2000 milliseconds.
    * 
    * @example
    * 2000
@@ -393,7 +401,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
   tickTime?: string;
   /**
    * @remarks
-   * The username. This parameter is returned only when OpenSuperAcl is set to true.
+   * The username. This value is displayed when OpenSuperAcl is set to true.
    * 
    * @example
    * name
@@ -492,7 +500,7 @@ export class QueryConfigResponseBodyData extends $dara.Model {
 export class QueryConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code returned.
+   * The result code.
    * 
    * @example
    * 200
@@ -513,15 +521,15 @@ export class QueryConfigResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned.
+   * The message.
    * 
    * @example
-   * The request is processed successfully.
+   * Request processed successfully
    */
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 8BD1E58D-0755-42AC-A599-E6B55112EC53
@@ -529,11 +537,9 @@ export class QueryConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - `true`: The request was successful.
-   * 
-   * - `false`: The request failed.
+   * The request result. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

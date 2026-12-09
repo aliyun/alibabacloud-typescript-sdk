@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayRouteWafStatusResponseBodyDataCors extends $dara.Model {
   /**
    * @remarks
-   * The credentials allowed.
+   * Specifies whether to allow credentials.
    * 
    * @example
    * true
@@ -13,15 +13,15 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataCors extends $dara.Model
   allowCredentials?: boolean;
   /**
    * @remarks
-   * The headers allowed.
+   * The allowed headers.
    * 
    * @example
-   * *
+   * content-type
    */
   allowHeaders?: string;
   /**
    * @remarks
-   * The methods allowed.
+   * The allowed methods.
    * 
    * @example
    * GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH
@@ -29,15 +29,15 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataCors extends $dara.Model
   allowMethods?: string;
   /**
    * @remarks
-   * The origins allowed.
+   * The allowed origins.
    * 
    * @example
-   * *
+   * https://example.com
    */
   allowOrigins?: string;
   /**
    * @remarks
-   * The response headers.
+   * The exposed headers.
    * 
    * @example
    * *
@@ -61,7 +61,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataCors extends $dara.Model
   timeUnit?: string;
   /**
    * @remarks
-   * The unit number.
+   * The time value.
    * 
    * @example
    * 1
@@ -108,7 +108,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataDirectResponse extends $
    * The mock return value.
    * 
    * @example
-   * [{\\"key\\":\\"h68d13466.sqa.eu95\\",\\"dims\\":\\"groupName=All}]
+   * [{\"key\":\"h68d13466.sqa.eu95\",\"dims\":\"groupName=All}]
    */
   body?: string;
   /**
@@ -153,7 +153,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite extends $dar
   host?: string;
   /**
    * @remarks
-   * The HTTP request path.
+   * The path of the HTTP request.
    * 
    * @example
    * /test/client
@@ -161,7 +161,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite extends $dar
   path?: string;
   /**
    * @remarks
-   * The path type of the HTTP request.
+   * The type of the HTTP request path.
    * 
    * @example
    * PRE
@@ -185,7 +185,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite extends $dar
   status?: string;
   /**
    * @remarks
-   * The replacement.
+   * The substitution.
    * 
    * @example
    * test
@@ -225,7 +225,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite extends $dar
 export class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems extends $dara.Model {
   /**
    * @remarks
-   * The request or response.
+   * The direction type.
    * 
    * @example
    * Response
@@ -249,7 +249,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems ex
   opType?: string;
   /**
    * @remarks
-   * The header value.
+   * The configured value.
    * 
    * @example
    * test
@@ -285,7 +285,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems ex
 export class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp extends $dara.Model {
   /**
    * @remarks
-   * The policy.
+   * The operation policies.
    */
   headerOpItems?: UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems[];
   /**
@@ -325,7 +325,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp extends $dara.M
 export class UpdateGatewayRouteWafStatusResponseBodyDataRedirect extends $dara.Model {
   /**
    * @remarks
-   * The response code returned.
+   * The response code.
    * 
    * @example
    * 200
@@ -333,7 +333,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRedirect extends $dara.M
   code?: number;
   /**
    * @remarks
-   * The hostname.
+   * The host.
    * 
    * @example
    * ww.al.c
@@ -375,7 +375,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRedirect extends $dara.M
 export class UpdateGatewayRouteWafStatusResponseBodyDataRetry extends $dara.Model {
   /**
    * @remarks
-   * The number of retries allowed for a request.
+   * The maximum number of retries allowed for a given request.
    * 
    * @example
    * 1
@@ -388,7 +388,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRetry extends $dara.Mode
   httpCodes?: string[];
   /**
    * @remarks
-   * The retry condition.
+   * The retry conditions.
    */
   retryOn?: string[];
   /**
@@ -435,7 +435,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRetry extends $dara.Mode
 export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates extends $dara.Model {
   /**
    * @remarks
-   * The key of the request header.
+   * The request header key.
    * 
    * @example
    * alibo
@@ -443,7 +443,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPre
   key?: string;
   /**
    * @remarks
-   * The matching type.
+   * The match type.
    * 
    * @example
    * PRE
@@ -451,7 +451,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPre
   type?: string;
   /**
    * @remarks
-   * The value of the request header.
+   * The value.
    * 
    * @example
    * 200
@@ -485,7 +485,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPre
 export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether case sensitivity is ignored.
+   * Specifies whether to ignore case.
    * 
    * @example
    * true
@@ -501,7 +501,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredi
   path?: string;
   /**
    * @remarks
-   * The matching type.
+   * The match type.
    * 
    * @example
    * PRE
@@ -535,7 +535,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredi
 export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates extends $dara.Model {
   /**
    * @remarks
-   * The name of the parameter.
+   * The parameter name.
    * 
    * @example
    * instanceId
@@ -551,7 +551,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPred
   type?: string;
   /**
    * @remarks
-   * The value of the parameter.
+   * The match value.
    * 
    * @example
    * test
@@ -585,17 +585,17 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPred
 export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates extends $dara.Model {
   /**
    * @remarks
-   * The information about matching based on request headers.
+   * The request header matching rules.
    */
   headerPredicates?: UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates[];
   /**
    * @remarks
-   * The information about method matching.
+   * The matching methods.
    */
   methodPredicates?: string[];
   /**
    * @remarks
-   * The information about route matching.
+   * The route predicates.
    */
   pathPredicates?: UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates;
   /**
@@ -645,7 +645,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates extends 
 export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $dara.Model {
   /**
    * @remarks
-   * The name of the group to which the service belongs.
+   * The service group name.
    * 
    * @example
    * DEFAULT_GROUP
@@ -653,7 +653,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $d
   groupName?: string;
   /**
    * @remarks
-   * The name of the service.
+   * The service name.
    * 
    * @example
    * test-aixue-gray
@@ -677,7 +677,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $d
   percent?: number;
   /**
    * @remarks
-   * The ID of the service.
+   * The service ID.
    * 
    * @example
    * 547
@@ -685,7 +685,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $d
   serviceId?: number;
   /**
    * @remarks
-   * The name of the service.
+   * The service name.
    * 
    * @example
    * b-service
@@ -693,7 +693,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $d
   serviceName?: string;
   /**
    * @remarks
-   * The source type of the service.
+   * The service source.
    * 
    * @example
    * K8s
@@ -701,7 +701,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends $d
   sourceType?: string;
   /**
    * @remarks
-   * The version of the service.
+   * The service version.
    * 
    * @example
    * v1
@@ -761,7 +761,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataTimeout extends $dara.Mo
   timeUnit?: string;
   /**
    * @remarks
-   * The unit number.
+   * The time value.
    * 
    * @example
    * 10
@@ -795,7 +795,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyDataTimeout extends $dara.Mo
 export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The configuration for cross-origin resource sharing (CORS).
+   * The CORS configuration.
    */
   cors?: UpdateGatewayRouteWafStatusResponseBodyDataCors;
   /**
@@ -824,12 +824,12 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   destinationType?: string;
   /**
    * @remarks
-   * The information about service mocking.
+   * The mock information.
    */
   directResponse?: UpdateGatewayRouteWafStatusResponseBodyDataDirectResponse;
   /**
    * @remarks
-   * The domain ID.
+   * The domain name ID.
    * 
    * @example
    * 235
@@ -837,7 +837,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   domainId?: number;
   /**
    * @remarks
-   * The list of domain IDs.
+   * The list of domain name IDs.
    */
   domainIdList?: number[];
   /**
@@ -850,20 +850,20 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The domain names.
+   * The list of domain names.
    */
   domainNameList?: string[];
   /**
    * @remarks
-   * Indicates whether WAF is activated.
+   * Specifies whether to enable WAF.
    * 
    * @example
-   * 0
+   * false
    */
   enableWaf?: boolean;
   /**
    * @remarks
-   * The ID of the gateway.
+   * The gateway ID.
    * 
    * @example
    * 102
@@ -895,17 +895,17 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The information about the rewrite policy.
+   * The rewrite policy information.
    */
   HTTPRewrite?: UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite;
   /**
    * @remarks
-   * The header settings.
+   * The header operation information.
    */
   headerOp?: UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp;
   /**
    * @remarks
-   * The ID of the route.
+   * The route ID.
    * 
    * @example
    * 12
@@ -913,7 +913,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the route.
+   * The message route name.
    * 
    * @example
    * test
@@ -921,15 +921,15 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The matching rule.
+   * The matching rules.
    * 
    * @example
-   * {\\"PathPredicates\\":{\\"Path\\":\\"/metas\\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":false}}
+   * {\"PathPredicates\":{\"Path\":\"/metas\",\"Type\":\"PRE\",\"IgnoreCase\":false}}
    */
   predicates?: string;
   /**
    * @remarks
-   * The configuration of the redirection.
+   * The redirect configuration.
    */
   redirect?: UpdateGatewayRouteWafStatusResponseBodyDataRedirect;
   /**
@@ -939,7 +939,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   retry?: UpdateGatewayRouteWafStatusResponseBodyDataRetry;
   /**
    * @remarks
-   * The sequence number of the route.
+   * The route order.
    * 
    * @example
    * 1
@@ -947,25 +947,25 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
   routeOrder?: number;
   /**
    * @remarks
-   * The information about route matching.
+   * The route predicates.
    */
   routePredicates?: UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates;
   /**
    * @remarks
-   * The information about services.
+   * The services.
    */
   routeServices?: UpdateGatewayRouteWafStatusResponseBodyDataRouteServices[];
   /**
    * @remarks
-   * The information about services.
+   * The services.
    * 
    * @example
-   * [{\\"Percent\\":100,\\"ServiceId\\":126}]
+   * [{\"Percent\":100,\"ServiceId\":126}]
    */
   services?: string;
   /**
    * @remarks
-   * The status of the route.
+   * The route status.
    * 
    * @example
    * 1
@@ -1085,7 +1085,7 @@ export class UpdateGatewayRouteWafStatusResponseBodyData extends $dara.Model {
 export class UpdateGatewayRouteWafStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned. A value of 200 indicates that the request is successful.
+   * The status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -1098,7 +1098,7 @@ export class UpdateGatewayRouteWafStatusResponseBody extends $dara.Model {
   data?: UpdateGatewayRouteWafStatusResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -1106,7 +1106,7 @@ export class UpdateGatewayRouteWafStatusResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned.
+   * The response message.
    * 
    * @example
    * success
@@ -1122,10 +1122,9 @@ export class UpdateGatewayRouteWafStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   `true`: The request was successful.
-   * *   `false`: The request failed.
+   * The request result. Valid values:
+   * - `true`: The request is successful.
+   * - `false`: The request failed.
    * 
    * @example
    * true

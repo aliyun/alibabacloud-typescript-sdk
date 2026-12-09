@@ -1431,12 +1431,12 @@ export class GetGatewayRouteDetailResponseBodyData extends $dara.Model {
    * 
    * @example
    * {
-   *       "CORS": "{\\"allowMethods\\":\\"GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH\\",\\"allowHeaders\\":\\"*\\",\\"exposeHeaders\\":\\"*\\",\\"unitNum\\":12,\\"allowCredentials\\":true,\\"status\\":\\"off\\",\\"allowOrigins\\":\\"*\\",\\"timeUnit\\":\\"h\\"}",
-   *       "Timeout": "{\\"unitNum\\":10,\\"timeUnit\\":\\"s\\",\\"status\\":\\"off\\"}",
-   *       "Retry": "{\\"attempts\\":2,\\"retryOn\\":[\\"5xx\\"],\\"status\\":\\"off\\"}",
-   *       "HTTPRewrite": "{\\"pathType\\":\\"EQUAL\\",\\"path\\":\\"/o\\",\\"status\\":\\"off\\"}",
-   *       "Waf": "{\\"enabled\\":false}",
-   *       "HeaderOp": "{\\"status\\":\\"off\\",\\"headerOpItems\\":[{\\"directionType\\":\\"Request\\",\\"opType\\":\\"Add\\",\\"key\\":\\"kkk\\",\\"value\\":\\"ll\\"}]}"
+   *       "CORS": "{\"allowMethods\":\"GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH\",\"allowHeaders\":\"*\",\"exposeHeaders\":\"*\",\"unitNum\":12,\"allowCredentials\":true,\"status\":\"off\",\"allowOrigins\":\"*\",\"timeUnit\":\"h\"}",
+   *       "Timeout": "{\"unitNum\":10,\"timeUnit\":\"s\",\"status\":\"off\"}",
+   *       "Retry": "{\"attempts\":2,\"retryOn\":[\"5xx\"],\"status\":\"off\"}",
+   *       "HTTPRewrite": "{\"pathType\":\"EQUAL\",\"path\":\"/o\",\"status\":\"off\"}",
+   *       "Waf": "{\"enabled\":false}",
+   *       "HeaderOp": "{\"status\":\"off\",\"headerOpItems\":[{\"directionType\":\"Request\",\"opType\":\"Add\",\"key\":\"kkk\",\"value\":\"ll\"}]}"
    * }
    */
   policies?: string;
@@ -1481,7 +1481,7 @@ export class GetGatewayRouteDetailResponseBodyData extends $dara.Model {
    * Service configuration information.
    * 
    * @example
-   * [{\\"Percent\\":100,\\"ServiceId\\":126}]
+   * [{\"Percent\":100,\"ServiceId\":126}]
    */
   services?: string;
   /**

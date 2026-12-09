@@ -970,7 +970,7 @@ export class ListGatewayRouteResponseBodyDataResult extends $dara.Model {
    * Matching rules
    * 
    * @example
-   * {\\"PathPredicates\\":{\\"Path\\":\\"/rpc/compute \\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":true}}
+   * {\"PathPredicates\":{\"Path\":\"/rpc/compute \",\"Type\":\"PRE\",\"IgnoreCase\":true}}
    */
   predicates?: string;
   /**

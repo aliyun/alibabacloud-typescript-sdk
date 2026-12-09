@@ -32,7 +32,7 @@ export class ListNacosHistoryConfigsResponseBodyHistoryItems extends $dara.Model
    * The configuration ID.
    * 
    * @example
-   * 23fdsf
+   * 123
    */
   id?: number;
   /**
@@ -119,7 +119,7 @@ export class ListNacosHistoryConfigsResponseBody extends $dara.Model {
    * The message that is returned for the request.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**

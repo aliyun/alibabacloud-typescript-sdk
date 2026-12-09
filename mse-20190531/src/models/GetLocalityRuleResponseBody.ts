@@ -45,7 +45,7 @@ export class GetLocalityRuleResponseBody extends $dara.Model {
    * The returned message.
    * 
    * @example
-   * The request is processed successfully.
+   * 请求处理成功
    */
   message?: string;
   /**
