@@ -45,7 +45,7 @@ export class DescribeContext0InfoResponseBodyAccessDeniedDetail extends $dara.Mo
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the access denial.
+   * The no-permission type.
    * 
    * @example
    * ImplicitDeny
@@ -53,7 +53,7 @@ export class DescribeContext0InfoResponseBodyAccessDeniedDetail extends $dara.Mo
   noPermissionType?: string;
   /**
    * @remarks
-   * The type of the policy.
+   * The policy type.
    * 
    * @example
    * PRIORITY
@@ -103,7 +103,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceConnAddrs extends $dara
   connectionString?: string;
   /**
    * @remarks
-   * The type of the target node: service or dashboard.
+   * The target node type. Valid values: service, dashboard.
    * 
    * @example
    * service
@@ -111,7 +111,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceConnAddrs extends $dara
   nodeType?: string;
   /**
    * @remarks
-   * The port number.
+   * The port.
    * 
    * @example
    * 3306
@@ -119,7 +119,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceConnAddrs extends $dara
   port?: number;
   /**
    * @remarks
-   * The type of the endpoint.
+   * The endpoint type.
    * 
    * @example
    * VPC
@@ -143,7 +143,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceConnAddrs extends $dara
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC-connected instance ID.
+   * The VPC instance ID.
    * 
    * @example
    * pxc-spsil01pww4hfzjayd-cn-20251013180429
@@ -193,7 +193,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs ex
   connectionString?: string;
   /**
    * @remarks
-   * The type of the target node: service or dashboard.
+   * The target node type. Valid values: service, dashboard.
    * 
    * @example
    * service
@@ -201,7 +201,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs ex
   nodeType?: string;
   /**
    * @remarks
-   * The port number.
+   * The port.
    * 
    * @example
    * 3306
@@ -211,8 +211,8 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs ex
    * @remarks
    * The instance type. Valid values:
    * 
-   * - **ReadWrite**: primary instance.
-   * - **ReadOnly**: read-only instance.
+   * - **ReadWrite**: Primary instance.
+   * - **ReadOnly**: Read-only instance.
    * 
    * @example
    * RemoveHeader
@@ -236,7 +236,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs ex
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC-connected instance ID.
+   * The VPC instance ID.
    * 
    * @example
    * vpc-8vbdw66evguopfcfvieoi
@@ -315,7 +315,7 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSets extends $da
   nodeCount?: number;
   /**
    * @remarks
-   * The type of the target node: service or dashboard.
+   * The target node type. Valid values: service, dashboard.
    * 
    * @example
    * service
@@ -325,13 +325,13 @@ export class DescribeContext0InfoResponseBodyDataInstanceReplicaSets extends $da
    * @remarks
    * The node status. Valid values:
    * 
-   * - **0**: running.
-   * - **1**: creating.
-   * - **2**: abnormal.
-   * - **3**: expired.
-   * - **4**: releasing.
-   * - **5**: released.
-   * - **6**: locked.
+   * - **0**: Running.
+   * - **1**: Creating.
+   * - **2**: Abnormal.
+   * - **3**: Expired.
+   * - **4**: Releasing.
+   * - **5**: Released.
+   * - **6**: Locked.
    * 
    * @example
    * enabled
@@ -404,7 +404,7 @@ export class DescribeContext0InfoResponseBodyDataInstance extends $dara.Model {
   classCode?: string;
   /**
    * @remarks
-   * The list of endpoints.
+   * The endpoints.
    */
   connAddrs?: DescribeContext0InfoResponseBodyDataInstanceConnAddrs[];
   /**
@@ -433,7 +433,7 @@ export class DescribeContext0InfoResponseBodyDataInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.
+   * The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.
    * 
    * @example
    * polardb-2.6.0_release_contextdb-20261023
@@ -468,6 +468,11 @@ export class DescribeContext0InfoResponseBodyDataInstance extends $dara.Model {
    * The endpoints of the nodes.
    */
   replicaSets?: DescribeContext0InfoResponseBodyDataInstanceReplicaSets[];
+  /**
+   * @remarks
+   * The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.
+   */
+  SSLEnabled?: boolean;
   /**
    * @remarks
    * The instance status.
@@ -520,6 +525,7 @@ export class DescribeContext0InfoResponseBodyDataInstance extends $dara.Model {
       openSearchInstanceName: 'OpenSearchInstanceName',
       regionId: 'RegionId',
       replicaSets: 'ReplicaSets',
+      SSLEnabled: 'SSLEnabled',
       status: 'Status',
       storageType: 'StorageType',
       VPCId: 'VPCId',
@@ -540,6 +546,7 @@ export class DescribeContext0InfoResponseBodyDataInstance extends $dara.Model {
       openSearchInstanceName: 'string',
       regionId: 'string',
       replicaSets: { 'type': 'array', 'itemType': DescribeContext0InfoResponseBodyDataInstanceReplicaSets },
+      SSLEnabled: 'boolean',
       status: 'string',
       storageType: 'string',
       VPCId: 'string',
@@ -596,12 +603,12 @@ export class DescribeContext0InfoResponseBodyData extends $dara.Model {
 export class DescribeContext0InfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details.
+   * The details of the access denied error.
    */
   accessDeniedDetail?: DescribeContext0InfoResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The data details.
+   * The parameter details.
    */
   data?: DescribeContext0InfoResponseBodyData;
   /**
