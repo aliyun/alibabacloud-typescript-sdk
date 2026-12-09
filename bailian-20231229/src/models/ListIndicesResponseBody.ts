@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIndicesResponseBodyDataIndicesStructuredIndexConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether this field participates in model responses. A value of **true** indicates that the retrieval results of this column are used as input for the large language model to generate answers.
+   * Specifies whether the field participates in model responses. A value of **true** indicates that the retrieval results of this column are used as input information when the large language model generates responses.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class ListIndicesResponseBodyDataIndicesStructuredIndexConfig extends $da
   isRecall?: boolean;
   /**
    * @remarks
-   * Specifies whether this field participates in knowledge base retrieval. A value of **true** indicates that the knowledge base can search within the data of this column.
+   * Specifies whether the field participates in knowledge base retrieval. A value of **true** indicates that the knowledge base is allowed to search in the data of this column.
    * 
    * @example
    * true
@@ -65,7 +65,7 @@ export class ListIndicesResponseBodyDataIndicesStructuredIndexConfig extends $da
 export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   /**
    * @remarks
-   * The estimated chunk size. Valid value range: [1-2048].
+   * The estimated chunk length. Valid values: 1 to 2048.
    * 
    * @example
    * 5
@@ -73,9 +73,9 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   chunkSize?: number;
   /**
    * @remarks
-   * The configuration mode used by this knowledge base. Valid values:
-   * - recommend: recommended configuration.
-   * - user-defined: custom configuration.
+   * The configuration mode used by the knowledge base. Valid values:
+   * - recommend: recommended configuration
+   * - user-defined: custom configuration
    * 
    * @example
    * recommend
@@ -86,12 +86,12 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
    * The description of the knowledge base.
    * 
    * @example
-   * Products in this catalog are mainly for overseas customers
+   * The products in the list are mainly targeted at overseas customers
    */
   description?: string;
   /**
    * @remarks
-   * The list of file IDs.
+   * The list of document IDs.
    */
   documentIds?: string[];
   /**
@@ -100,15 +100,15 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
    * 
    * <props="china">
    * 
-   * - text-embedding-v4: text-embedding-v4 model.
-   * - text-embedding-v3: text-embedding-v3 model.
-   * - text-embedding-v2: text-embedding-v2 model.
+   * - text-embedding-v4: text-embedding-v4 model
+   * - text-embedding-v3: text-embedding-v3 model
+   * - text-embedding-v2: text-embedding-v2 model
    * 
    * 
    * 
    * <props="intl">
    * 
-   * - text-embedding-v2: text-embedding-v2 model.
+   * - text-embedding-v2: text-embedding-v2 model
    * 
    * @example
    * text-embedding-v2
@@ -116,9 +116,9 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   embeddingModelName?: string;
   /**
    * @remarks
-   * Indicates whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for this knowledge base. Valid values:
-   * - true: Enabled.
-   * - false: Disabled.
+   * Specifies whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for the knowledge base. Valid values:
+   * - true: enabled
+   * - false: disabled
    * 
    * @example
    * false
@@ -126,7 +126,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   enableRewrite?: boolean;
   /**
    * @remarks
-   * The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex** operation.
+   * The ID of the knowledge base, which is the `Data.Id` value returned by the **CreateIndex** operation.
    * 
    * @example
    * lecxr5xxxx
@@ -137,12 +137,12 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
    * The name of the knowledge base.
    * 
    * @example
-   * Product Catalog
+   * XXXX product list
    */
   name?: string;
   /**
    * @remarks
-   * The chunk overlap size. Valid value range: [0-1024].
+   * The chunk overlap length. Valid values: 0 to 1024.
    * 
    * @example
    * 10
@@ -150,7 +150,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   overlapSize?: number;
   /**
    * @remarks
-   * The compute unit (CU) specification of the commercial knowledge base. This parameter is valid only for Enterprise Edition.
+   * The commercial knowledge base CU specification, which is valid only for the Enterprise Edition.
    * 
    * @example
    * 1
@@ -158,7 +158,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   pipelineCommercialCu?: number;
   /**
    * @remarks
-   * The commercial knowledge base edition.
+   * The commercial knowledge base type specification.
    * 
    * @example
    * standard
@@ -166,7 +166,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   pipelineCommercialType?: string;
   /**
    * @remarks
-   * The storage usage of the knowledge base. Unit: GB.
+   * The storage usage of the knowledge base, in GB.
    * 
    * @example
    * 0.03
@@ -174,7 +174,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   pipelineStorageUsage?: number;
   /**
    * @remarks
-   * The similarity threshold. Valid value range: [0.01-1.00].
+   * The similarity threshold. Valid values: 0.01 to 1.00.
    * 
    * @example
    * 0.01
@@ -186,17 +186,17 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
    * 
    * <props="china">
    * 
-   * - qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.
-   * - qwen3-rerank: qwen3-rerank reranking.
-   * - gte-rerank-hybrid: gte-rerank (hybrid) reranking.
-   * - gte-rerank: gte-rerank reranking.
+   * - qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking
+   * - qwen3-rerank: qwen3-rerank ranking
+   * - gte-rerank-hybrid: gte-rerank (hybrid) ranking
+   * - gte-rerank: gte-rerank ranking
    * 
    * 
    * 
    * <props="intl">
    * 
-   * - gte-rerank-hybrid: official reranking.
-   * - gte-rerank: gte-rerank reranking.
+   * - gte-rerank-hybrid: official ranking
+   * - gte-rerank: gte-rerank ranking
    * 
    * @example
    * gte-rerank-hybrid
@@ -204,8 +204,8 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   rerankModelName?: string;
   /**
    * @remarks
-   * The sentence separator. If multiple separators are used, they are separated by |. Valid values:
-   * - \
+   * The sentence separators. If multiple separators are used, separate them with a vertical bar (|). Valid values:
+   * - 
    * : line break
    * - ，: Chinese comma
    * - ,: English comma
@@ -241,9 +241,9 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   /**
    * @remarks
    * The vector storage type of the knowledge base. Valid values:
-   * - ES: built-in vector database.
-   * - BUILT_IN: built-in vector database.
-   * - ADB: AnalyticDB for PostgreSQL database.
+   * - ES: built-in vector database
+   * - BUILT_IN: built-in vector database
+   * - ADB: AnalyticDB for PostgreSQL database
    * 
    * @example
    * BUILT_IN
@@ -251,15 +251,15 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   sinkType?: string;
   /**
    * @remarks
-   * The data type in Alibaba Cloud Model Studio <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+   * The data type of <props="china">[application data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[application data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center) in Alibaba Cloud Model Studio.
    * 
    * 
    * For document search<props="china">/audio and video search knowledge bases, valid values:
-   * - DATA_CENTER_CATEGORY: category type.
-   * - DATA_CENTER_FILE: file type.
+   * - DATA_CENTER_CATEGORY: category
+   * - DATA_CENTER_FILE: file
    * 
    * For data query/image Q&A knowledge bases, valid values:
-   * - DATA_CENTER_STRUCTURED_TABLE: data table type.
+   * - DATA_CENTER_STRUCTURED_TABLE: data table
    * 
    * @example
    * DATA_CENTER_FILE
@@ -277,7 +277,7 @@ export class ListIndicesResponseBodyDataIndices extends $dara.Model {
   structureType?: string;
   /**
    * @remarks
-   * The index configuration for data query or image Q&A knowledge bases.
+   * The index configuration information in a data query or image Q&A knowledge base.
    */
   structuredIndexConfig?: ListIndicesResponseBodyDataIndicesStructuredIndexConfig[];
   static names(): { [key: string]: string } {
@@ -355,7 +355,7 @@ export class ListIndicesResponseBodyData extends $dara.Model {
   indices?: ListIndicesResponseBodyDataIndices[];
   /**
    * @remarks
-   * The page number returned.
+   * The returned page number.
    * 
    * @example
    * 1
@@ -363,7 +363,7 @@ export class ListIndicesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page returned.
+   * The returned number of entries per page.
    * 
    * @example
    * 10
@@ -371,7 +371,7 @@ export class ListIndicesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 48
@@ -410,7 +410,7 @@ export class ListIndicesResponseBodyData extends $dara.Model {
 export class ListIndicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error status code.
+   * The error code.
    * 
    * @example
    * Index.InvalidParameter
@@ -447,9 +447,9 @@ export class ListIndicesResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * Specifies whether the operation is successful. Valid values:
+   * - true: successful
+   * - false: failed
    * 
    * @example
    * true

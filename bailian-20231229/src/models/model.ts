@@ -260,6 +260,7 @@ export { ListIndexDocumentsRequest } from './ListIndexDocumentsRequest';
 export { ListIndexDocumentsResponseBody } from './ListIndexDocumentsResponseBody';
 export { ListIndexDocumentsResponse } from './ListIndexDocumentsResponse';
 export { ListIndexFileDetailsRequest } from './ListIndexFileDetailsRequest';
+export { ListIndexFileDetailsShrinkRequest } from './ListIndexFileDetailsShrinkRequest';
 export { ListIndexFileDetailsResponseBody } from './ListIndexFileDetailsResponseBody';
 export { ListIndexFileDetailsResponse } from './ListIndexFileDetailsResponse';
 export { ListIndicesRequest } from './ListIndicesRequest';

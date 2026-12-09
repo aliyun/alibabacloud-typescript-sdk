@@ -5,9 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ListIndicesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the knowledge base. You can use this parameter to search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain characters classified as letters in Unicode (including English letters, Chinese characters, and digits). The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+   * The ID of the knowledge base, which is the `Data.Id` value returned by the CreateIndex operation.
    * 
-   * Default value: empty, which queries all knowledge bases in the specified workspace.
+   * @example
+   * otoru9xxxx
+   */
+  indexId?: string;
+  /**
+   * @remarks
+   * The name of the knowledge base. You can search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+   * 
+   * Default value: empty. An empty value indicates that all knowledge bases in the specified workspace are queried.
    * 
    * @example
    * idx_status_score
@@ -15,7 +23,7 @@ export class ListIndicesRequest extends $dara.Model {
   indexName?: string;
   /**
    * @remarks
-   * The page number. Minimum value: 1. Default value: 1.
+   * The page number to query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -23,7 +31,7 @@ export class ListIndicesRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of knowledge bases to display per page in a paging query. No maximum limit.
+   * The number of knowledge bases to return on each page in a paged query. There is no maximum limit for paging.
    * Default value: 10.
    * 
    * @example
@@ -32,6 +40,7 @@ export class ListIndicesRequest extends $dara.Model {
   pageSize?: string;
   static names(): { [key: string]: string } {
     return {
+      indexId: 'IndexId',
       indexName: 'IndexName',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
@@ -40,6 +49,7 @@ export class ListIndicesRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      indexId: 'string',
       indexName: 'string',
       pageNumber: 'string',
       pageSize: 'string',

@@ -2699,7 +2699,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of Model Studio connector instances.
+   * Retrieves a list of connection instances for Model Studio connectors.
    * 
    * @param request - ListConnector2InstanceRequest
    * @param headers - map
@@ -2736,7 +2736,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of Model Studio connector instances.
+   * Retrieves a list of connection instances for Model Studio connectors.
    * 
    * @param request - ListConnector2InstanceRequest
    * @returns ListConnector2InstanceResponse
@@ -2908,20 +2908,26 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves files and their details from a specified knowledge base.
+   * Retrieves the files and their details in a specified knowledge base.
    * 
    * @remarks
-   * - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ListIndexFiles permission), before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Invoke this operation through the latest <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
-   * - Before invoking this operation, make sure your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
-   * - This operation has idempotence.
+   * - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy is required, which includes the sfm:ListIndexFiles permission) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+   * - Before calling this operation, ensure that your knowledge base is created and not deleted. Specifically, the knowledge base ID (IndexId) must be valid.
+   * - This operation is idempotent.
    * 
-   * @param request - ListIndexFileDetailsRequest
+   * @param tmpReq - ListIndexFileDetailsRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListIndexFileDetailsResponse
    */
-  async listIndexFileDetailsWithOptions(WorkspaceId: string, request: $_model.ListIndexFileDetailsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListIndexFileDetailsResponse> {
-    request.validate();
+  async listIndexFileDetailsWithOptions(WorkspaceId: string, tmpReq: $_model.ListIndexFileDetailsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListIndexFileDetailsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListIndexFileDetailsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.fileIds)) {
+      request.fileIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.fileIds, "FileIds", "json");
+    }
+
     let query : {[key: string ]: any} = { };
     if (!$dara.isNull(request.documentName)) {
       query["DocumentName"] = request.documentName;
@@ -2933,6 +2939,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.enableNameLike)) {
       query["EnableNameLike"] = request.enableNameLike;
+    }
+
+    if (!$dara.isNull(request.fileIdsShrink)) {
+      query["FileIds"] = request.fileIdsShrink;
     }
 
     if (!$dara.isNull(request.indexId)) {
@@ -2966,12 +2976,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves files and their details from a specified knowledge base.
+   * Retrieves the files and their details in a specified knowledge base.
    * 
    * @remarks
-   * - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ListIndexFiles permission), before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Invoke this operation through the latest <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
-   * - Before invoking this operation, make sure your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
-   * - This operation has idempotence.
+   * - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy is required, which includes the sfm:ListIndexFiles permission) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+   * - Before calling this operation, ensure that your knowledge base is created and not deleted. Specifically, the knowledge base ID (IndexId) must be valid.
+   * - This operation is idempotent.
    * 
    * @param request - ListIndexFileDetailsRequest
    * @returns ListIndexFileDetailsResponse
@@ -2983,13 +2993,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of knowledge bases in a specified workspace.
+   * Queries the list of knowledge bases in a specified workspace.
    * 
    * @remarks
-   * - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ListIndex permission). Alibaba Cloud accounts can invoke this operation directly without authorization. Invoke this operation by using the latest <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
+   * - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:ListIndex` permission) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
    * - This operation has idempotence.
-   * **Throttling:**
-   * This operation is subject to throttling. Do not exceed 10 calls per second. If you are throttled, retry later.
+   * **Rate limit:**
+   * Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
    * 
    * @param request - ListIndicesRequest
    * @param headers - map
@@ -2999,6 +3009,10 @@ export default class Client extends OpenApi {
   async listIndicesWithOptions(WorkspaceId: string, request: $_model.ListIndicesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListIndicesResponse> {
     request.validate();
     let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.indexId)) {
+      query["IndexId"] = request.indexId;
+    }
+
     if (!$dara.isNull(request.indexName)) {
       query["IndexName"] = request.indexName;
     }
@@ -3030,13 +3044,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of knowledge bases in a specified workspace.
+   * Queries the list of knowledge bases in a specified workspace.
    * 
    * @remarks
-   * - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ListIndex permission). Alibaba Cloud accounts can invoke this operation directly without authorization. Invoke this operation by using the latest <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
+   * - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:ListIndex` permission) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
    * - This operation has idempotence.
-   * **Throttling:**
-   * This operation is subject to throttling. Do not exceed 10 calls per second. If you are throttled, retry later.
+   * **Rate limit:**
+   * Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
    * 
    * @param request - ListIndicesRequest
    * @returns ListIndicesResponse

@@ -13,7 +13,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
   chunkMode?: string;
   /**
    * @remarks
-   * The chunk length, which is the number of characters in a text chunk.
+   * The chunk size, which is the number of characters in a text chunk.
    * 
    * @example
    * 600
@@ -21,7 +21,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
   chunkSize?: string;
   /**
    * @remarks
-   * The file import error status code.
+   * The error code for the file import.
    * 
    * @example
    * 110002
@@ -29,7 +29,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.
+   * The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.
    * 
    * @example
    * pdf
@@ -37,7 +37,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
   documentType?: string;
   /**
    * @remarks
-   * Indicates whether Excel file headers support concatenation.
+   * Specifies whether header assembly is supported for Excel files.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
   enableHeaders?: string;
   /**
    * @remarks
-   * The time when the file was imported to the knowledge base, in UNIX timestamp format.
+   * The time when the file was imported to the knowledge base. The value is a UNIX timestamp.
    * 
    * @example
    * 1744856423000
@@ -83,12 +83,12 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
    * The file name.
    * 
    * @example
-   * TranslationPlatformO&MDocument.
+   * Translation platform O&M document
    */
   name?: string;
   /**
    * @remarks
-   * The chunk overlap length.
+   * The chunk overlap size.
    * 
    * @example
    * 100
@@ -114,10 +114,10 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
    * @remarks
    * The file import status. Valid values:
    * 
-   * - INSERT_ERROR: File import failed.
-   * - RUNNING: File import in progress.
-   * - DELETED: File deleted.
-   * - FINISH: File import succeeded.
+   * - INSERT_ERROR: The file import failed.
+   * - RUNNING: The file is being imported.
+   * - DELETED: The file is deleted.
+   * - FINISH: The file is imported.
    * 
    * @example
    * RUNNING
@@ -183,7 +183,7 @@ export class ListIndexFileDetailsResponseBodyDataDocuments extends $dara.Model {
 export class ListIndexFileDetailsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).
+   * The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.
    */
   documents?: ListIndexFileDetailsResponseBodyDataDocuments[];
   /**
@@ -196,7 +196,7 @@ export class ListIndexFileDetailsResponseBodyData extends $dara.Model {
   indexId?: string;
   /**
    * @remarks
-   * The returned page number.
+   * The page number returned.
    * 
    * @example
    * 1
@@ -204,7 +204,7 @@ export class ListIndexFileDetailsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The returned number of items per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -212,7 +212,7 @@ export class ListIndexFileDetailsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of returned results.
+   * The total number of returned entries.
    * 
    * @example
    * 2437
@@ -253,7 +253,7 @@ export class ListIndexFileDetailsResponseBodyData extends $dara.Model {
 export class ListIndexFileDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error status code.
+   * The error code.
    * 
    * @example
    * InvalidParameter
@@ -261,7 +261,7 @@ export class ListIndexFileDetailsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business data field of the operation.
+   * The business data field.
    */
   data?: ListIndexFileDetailsResponseBodyData;
   /**
@@ -282,7 +282,7 @@ export class ListIndexFileDetailsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code returned by the operation.
+   * The status code returned.
    * 
    * @example
    * 200
@@ -290,10 +290,10 @@ export class ListIndexFileDetailsResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The call was successful.
+   * - false: The call failed.
    * 
    * @example
    * true

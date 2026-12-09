@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListConnector2InstanceResponseBodyDataInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The description of the connector instance.
+   * The description of the connector connection instance.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class ListConnector2InstanceResponseBodyDataInstanceList extends $dara.Mo
   instanceId?: string;
   /**
    * @remarks
-   * The name of the connector instance.
+   * The name of the connection instance.
    * 
    * @example
    * test-instance-1772219375
@@ -85,7 +85,7 @@ export class ListConnector2InstanceResponseBodyDataInstanceList extends $dara.Mo
 export class ListConnector2InstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether a next page is available.
    * 
    * @example
    * True
@@ -98,7 +98,7 @@ export class ListConnector2InstanceResponseBodyData extends $dara.Model {
   instanceList?: ListConnector2InstanceResponseBodyDataInstanceList[];
   /**
    * @remarks
-   * The maximum number of returned entries.
+   * The maximum number of entries to return.
    * 
    * @example
    * 20
@@ -106,7 +106,7 @@ export class ListConnector2InstanceResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. To retrieve the next page, pass this token in the subsequent request.
+   * The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.
    * 
    * @example
    * 4a05405025964b51bf6686230332dc30
@@ -156,12 +156,26 @@ export class ListConnector2InstanceResponseBody extends $dara.Model {
    * The returned data.
    * 
    * @example
-   * None
+   * {
+   *   "instanceList": [
+   *     {
+   *       "instanceId": "inst_7127ac2ea3b3xxxxxxxxadfdd9_13673xxx",
+   *       "instanceName": "test-instance-1772219375",
+   *       "description": "123",
+   *       "toolkitName": "yuque",
+   *       "toolkitCode": "YUQUE",
+   *       "toolkitDescription": "123"
+   *     }
+   *   ],
+   *   "hasNext": true,
+   *   "maxResults": 20,
+   *   "nextToken": "4a05405025964b51bf6686230332dc30"
+   * }
    */
   data?: ListConnector2InstanceResponseBodyData;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The message about the request result.
    * 
    * @example
    * Requests throttling triggered.
