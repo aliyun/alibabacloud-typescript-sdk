@@ -13,7 +13,10 @@ export class DescribeDynamicSettingsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Id of the request
+   * The dynamic configurations of the instance, including the persistent and transient configuration items.
+   * 
+   * @example
+   * {"persistent":{"action.auto_create_index":"true"},"transient":{}}
    */
   result?: string;
   static names(): { [key: string]: string } {

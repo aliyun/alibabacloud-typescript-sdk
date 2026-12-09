@@ -8,7 +8,7 @@ export class GetSuggestShrinkableNodesResponseBodyResult extends $dara.Model {
    * The IP address of the node.
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   host?: string;
   /**

@@ -8,7 +8,7 @@ export class DescribeIndexTemplateResponseBodyResultTemplate extends $dara.Model
    * The aliases.
    * 
    * @example
-   * {\\"mydata\\":{}}
+   * {\"mydata\":{}}
    */
   aliases?: string;
   /**
@@ -16,7 +16,7 @@ export class DescribeIndexTemplateResponseBodyResultTemplate extends $dara.Model
    * The mappings.
    * 
    * @example
-   * {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+   * {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
    */
   mappings?: string;
   /**
@@ -24,7 +24,7 @@ export class DescribeIndexTemplateResponseBodyResultTemplate extends $dara.Model
    * The settings.
    * 
    * @example
-   * {\\"index.refresh_interval\\":\\"1s\\"}
+   * {\"index.refresh_interval\":\"1s\"}
    */
   settings?: string;
   static names(): { [key: string]: string } {
@@ -59,7 +59,7 @@ export class DescribeIndexTemplateResponseBodyResult extends $dara.Model {
    * 
    * - true: Enabled.
    * 
-   * - false: Not enabled.
+   * - false: Disabled.
    * 
    * Default value: false.
    * 
@@ -69,7 +69,7 @@ export class DescribeIndexTemplateResponseBodyResult extends $dara.Model {
   dataStream?: boolean;
   /**
    * @remarks
-   * The life epoch Policy Name.
+   * The epoch policy name.
    * 
    * @example
    * cube_default_ilm_policy

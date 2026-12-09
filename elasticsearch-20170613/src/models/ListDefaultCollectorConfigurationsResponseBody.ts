@@ -8,7 +8,7 @@ export class ListDefaultCollectorConfigurationsResponseBodyResult extends $dara.
    * The content of the configuration file.
    * 
    * @example
-   * - key: log\\n  title: Log file content\\n  description: >\\n    Contains log file lines.\\n  fields:\\n ......
+   * - key: log\n  title: Log file content\n  description: >\n    Contains log file lines.\n  fields:\n ......
    */
   content?: string;
   /**

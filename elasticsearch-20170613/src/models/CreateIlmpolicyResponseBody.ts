@@ -13,7 +13,7 @@ export class CreateILMPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The name of the created lifecycle policy returned in the response.
+   * The name of the created index lifecycle policy.
    * 
    * @example
    * my-policy

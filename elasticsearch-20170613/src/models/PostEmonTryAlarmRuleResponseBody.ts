@@ -29,7 +29,9 @@ export class PostEmonTryAlarmRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the alert message was sent successfully. Valid values: true (sent successfully) and false (failed to send).
+   * Indicates whether the alert message was sent successfully. Valid values:
+   * - true: The message was sent successfully.
+   * - false: The message failed to be sent.
    * 
    * @example
    * true

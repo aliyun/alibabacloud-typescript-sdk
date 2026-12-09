@@ -34,7 +34,7 @@ export class GetElastictaskResponseBodyResultElasticExpansionTask extends $dara.
   targetIndices?: string[];
   /**
    * @remarks
-   * The Cause. Currently, only **crontab** is supported, which indicates scheduled triggering.
+   * The trigger type. Currently, only **crontab** is supported, which indicates scheduled triggering.
    * 
    * @example
    * crontab
@@ -104,7 +104,7 @@ export class GetElastictaskResponseBodyResultElasticShrinkTask extends $dara.Mod
   targetIndices?: string[];
   /**
    * @remarks
-   * The Cause. Currently, only crontab is supported, which indicates scheduled triggering.
+   * The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.
    * 
    * @example
    * crontab

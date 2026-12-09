@@ -38,7 +38,7 @@ export class ListCollectorsResponseBodyResultConfigs extends $dara.Model {
    * The file content.
    * 
    * @example
-   * - key: log\\n title: Log file content\\n description: >\\n Contains log file lines.\\n ....
+   * - key: log\n title: Log file content\n description: >\n Contains log file lines.\n ....
    */
   content?: string;
   /**

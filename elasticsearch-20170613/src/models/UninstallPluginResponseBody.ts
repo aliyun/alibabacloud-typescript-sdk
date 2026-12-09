@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UninstallPluginResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F99407AB-2FA9-489E-A259-40CF6DCC****
@@ -13,7 +13,7 @@ export class UninstallPluginResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The names of the Elasticsearch plug-ins uninstalled by this request.
+   * The names of the Elasticsearch plugins uninstalled in the current request.
    */
   result?: string[];
   static names(): { [key: string]: string } {

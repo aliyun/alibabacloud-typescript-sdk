@@ -14,6 +14,9 @@ export class UpdateILMPolicyRequest extends $dara.Model {
   /**
    * @remarks
    * The name and phase configurations of the index lifecycle policy to be updated.
+   * 
+   * @example
+   * {"name":"my-policy","phases":{"delete":{"minAge":"30d","actions":{"delete":{}}}}}
    */
   body?: string;
   static names(): { [key: string]: string } {

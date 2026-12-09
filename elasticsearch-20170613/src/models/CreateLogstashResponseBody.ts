@@ -6,7 +6,7 @@ import { Logstash } from "./Logstash";
 export class CreateLogstashResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE*****

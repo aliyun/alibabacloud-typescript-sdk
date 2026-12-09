@@ -83,7 +83,7 @@ export class PluginAnalysisResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result.
+   * The result.
    */
   result?: PluginAnalysisResponseBodyResult[];
   static names(): { [key: string]: string } {

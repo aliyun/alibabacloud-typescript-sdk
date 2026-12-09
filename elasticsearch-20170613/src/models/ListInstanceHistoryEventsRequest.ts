@@ -5,9 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceHistoryEventsRequestBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to sort the results in descending order. Valid values:
-   * - true: Sorts the results in descending order. This is the default value.
-   * - false: Sorts the results in ascending order.
+   * Specifies whether to sort in descending order. Valid values:
+   * 
+   * - true (default): yes
+   * - false: no
    * 
    * @example
    * true
@@ -15,13 +16,14 @@ export class ListInstanceHistoryEventsRequestBody extends $dara.Model {
   desc?: boolean;
   /**
    * @remarks
-   * The field by which to sort the returned results. Valid values:
-   * - event_time: the creation time of the event
-   * - event_execute_start_time: the execution time of the event
-   * - event_execute_finish_time: the completion time of the event
+   * The sort field for the returned results. Valid values:
+   * 
+   * - eventCreateTime: the event creation time
+   * - eventExecuteTime: the event execution time
+   * - eventFinishTime: the event completion time
    * 
    * @example
-   * event_time
+   * eventCreateTime
    */
   sortField?: string;
   static names(): { [key: string]: string } {
@@ -71,7 +73,7 @@ export class ListInstanceHistoryEventsRequest extends $dara.Model {
   eventCreateStartTime?: string;
   /**
    * @remarks
-   * The lifecycle status object of the event.
+   * The lifecycle status of the event.
    */
   eventCycleStatus?: string[];
   /**

@@ -13,10 +13,10 @@ export class UpdateReadWritePolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result of the operation. Valid values:
+   * The returned result. Valid values:
    * 
-   * - true: The write high-availability feature was enabled or disabled.
-   * - false: The write high-availability feature failed to be enabled or disabled.
+   * - true: The write high availability feature is enabled or disabled.
+   * - false: The write high availability feature fails to be enabled or disabled.
    * 
    * @example
    * true

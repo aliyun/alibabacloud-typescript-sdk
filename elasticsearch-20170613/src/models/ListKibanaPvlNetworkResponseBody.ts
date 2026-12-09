@@ -70,8 +70,10 @@ export class ListKibanaPvlNetworkResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The endpoint status. Valid values:
-   * - Disconnected: Not connected.
-   * - Connected: Connected.
+   * 
+   * - Disconnected: not connected
+   * 
+   * - Connected: connected
    * 
    * @example
    * Connected
@@ -79,7 +81,7 @@ export class ListKibanaPvlNetworkResponseBodyResult extends $dara.Model {
   endpointStatus?: string;
   /**
    * @remarks
-   * Indicates whether the security group is a managed security group.
+   * Specifies whether the security group is a managed security group.
    */
   managedSecurityGroup?: boolean;
   /**
@@ -92,7 +94,7 @@ export class ListKibanaPvlNetworkResponseBodyResult extends $dara.Model {
   pvlId?: string;
   /**
    * @remarks
-   * The security groups.
+   * The list of security groups.
    */
   securityGroups?: string[];
   /**
@@ -162,7 +164,7 @@ export class ListKibanaPvlNetworkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The array of result objects.
+   * The array of returned result objects.
    */
   result?: ListKibanaPvlNetworkResponseBodyResult[];
   static names(): { [key: string]: string } {

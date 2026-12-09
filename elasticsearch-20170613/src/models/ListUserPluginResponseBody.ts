@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   /**
    * @remarks
-   * The plug-in description.
+   * The plugin description.
    * 
    * @example
    * The plugin***
@@ -13,7 +13,7 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The Elasticsearch version of the plug-in.
+   * The Elasticsearch version of the plugin.
    * 
    * @example
    * 8.17.0
@@ -21,7 +21,7 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   elasticsearchVersion?: string;
   /**
    * @remarks
-   * The unique identifier of the plug-in.
+   * The unique identifier of the plugin.
    * 
    * @example
    * CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***
@@ -29,7 +29,7 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   fileVersion?: string;
   /**
    * @remarks
-   * The plug-in name.
+   * The plugin name.
    * 
    * @example
    * dynamic-name
@@ -37,10 +37,10 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The plug-in source. Valid values:
+   * The source of the plugin. Valid values:
    * 
-   * - USER: custom plug-in.
-   * - SYSTEM: system preset plug-in.
+   * - USER: custom plugin
+   * - SYSTEM: system preset plugin
    * 
    * @example
    * USER
@@ -48,7 +48,7 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The plug-in status. Valid values: 
+   * The state of the plugin. Valid values: 
    * 
    * - INSTALLED
    * - UNINSTALLED
@@ -65,7 +65,7 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The plug-in version.
+   * The plugin version.
    * 
    * @example
    * 8.17.0
@@ -107,12 +107,12 @@ export class ListUserPluginResponseBodyResultBingoPlugins extends $dara.Model {
 export class ListUserPluginResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The list of plug-ins with the same name.
+   * The list of plugins with the same name.
    */
   bingoPlugins?: ListUserPluginResponseBodyResultBingoPlugins[];
   /**
    * @remarks
-   * The plug-in name.
+   * The plugin name.
    * 
    * @example
    * ct-test
@@ -120,7 +120,7 @@ export class ListUserPluginResponseBodyResult extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The plug-in source.
+   * The source of the plugin.
    * 
    * @example
    * USER
@@ -128,7 +128,7 @@ export class ListUserPluginResponseBodyResult extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The plug-in status.
+   * The state of the plugin.
    * 
    * @example
    * UNINSTALLED
@@ -136,7 +136,7 @@ export class ListUserPluginResponseBodyResult extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The plug-in version.
+   * The plugin version.
    * 
    * @example
    * 8.17.0
@@ -180,7 +180,7 @@ export class ListUserPluginResponseBody extends $dara.Model {
    * The response headers.
    * 
    * @example
-   * {\\"totalCount\\": 1, \\"X-Total-Count\\": 1}
+   * {"totalCount":1,"X-Total-Count":1}
    */
   headers?: { [key: string]: any };
   /**

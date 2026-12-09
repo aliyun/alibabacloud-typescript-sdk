@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance name. Fuzzy search is supported. For example, if you search for **abc**, instances such as **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
+   * The instance name. Fuzzy match is supported. For example, if you search for **abc**, instances named **abc**, **abcde**, **xyabc**, and **xabcy** may be returned.
    * 
    * @example
    * aliyunes_test1
@@ -43,7 +43,7 @@ export class ListInstanceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number of the instance list. Minimum value: **1**. Default value: **1**.
+   * The page number. Starting value: **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class ListInstanceRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **10**.
+   * The number of entries per page. Maximum value: **100**. Default value: **10**.
    * 
    * @example
    * 10
@@ -79,7 +79,7 @@ export class ListInstanceRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The instance status used for filtering. Valid values: active, activating, inactive, invalid, and unknown.
+   * The instance status. Valid values: active, activating, inactive, invalid, and unknown.
    * 
    * @example
    * active
@@ -87,7 +87,7 @@ export class ListInstanceRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The instance tags.
+   * The instance labels.
    * 
    * @example
    * [{"tagKey":"key1","tagValue":"value1"}]
@@ -103,7 +103,7 @@ export class ListInstanceRequest extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the zone to which the instance belongs.
+   * The ID of the zone where the instance resides.
    * 
    * @example
    * cn-hangzhou-i

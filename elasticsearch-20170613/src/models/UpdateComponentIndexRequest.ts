@@ -72,7 +72,7 @@ export class UpdateComponentIndexRequest extends $dara.Model {
   meta?: { [key: string]: any };
   /**
    * @remarks
-   * The composite template information.
+   * The composable template information.
    */
   template?: UpdateComponentIndexRequestTemplate;
   static names(): { [key: string]: string } {

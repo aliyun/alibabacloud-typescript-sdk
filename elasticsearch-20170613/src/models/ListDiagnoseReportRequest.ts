@@ -13,9 +13,9 @@ export class ListDiagnoseReportRequest extends $dara.Model {
   detail?: boolean;
   /**
    * @remarks
-   * The end timestamp for the query. Unit: milliseconds.
-   * - Minimum value: 1000000000000
-   * - Maximum value: 2000000000000
+   * The end timestamp of the query. Unit: milliseconds.
+   * - Minimum value: 1000000000000.
+   * - Maximum value: 2000000000000.
    * 
    * This parameter is required.
    * 
@@ -25,13 +25,13 @@ export class ListDiagnoseReportRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The language of the reports to retrieve. Default value: the browser language. Valid values:
+   * The language of the retrieved reports. Default value: the browser language. Valid values:
    * 
-   * - en: English
-   * - zh: Simplified Chinese
-   * - zt: Traditional Chinese
-   * - es: Spanish
-   * - fr: French
+   * - en: English.
+   * - zh: Simplified Chinese.
+   * - zt: Traditional Chinese.
+   * - es: Spanish.
+   * - fr: French.
    * 
    * @example
    * es
@@ -55,10 +55,10 @@ export class ListDiagnoseReportRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The start timestamp for the query. Unit: milliseconds.
+   * The start timestamp of the query. Unit: milliseconds.
    * 
-   * - Minimum value: 1000000000000
-   * - Maximum value: 2000000000000
+   * - Minimum value: 1000000000000.
+   * - Maximum value: 2000000000000.
    * 
    * This parameter is required.
    * 
@@ -68,11 +68,11 @@ export class ListDiagnoseReportRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The trigger method for health diagnostics. Valid values:
+   * The trigger method for the health diagnosis. Valid values:
    * 
-   * - SYSTEM (default): automatically triggered by the system
-   * - INNER: internally triggered
-   * - USER: manually triggered by the user
+   * - SYSTEM (default): Automatically triggered by the system.
+   * - INNER: Internally triggered.
+   * - USER: Manually triggered by the user.
    * 
    * @example
    * SYSTEM

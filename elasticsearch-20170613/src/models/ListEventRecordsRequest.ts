@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEventRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The start time for the event query. Specify a UNIX timestamp in milliseconds.
+   * The start time of the event query. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1746516590000
@@ -13,7 +13,7 @@ export class ListEventRecordsRequest extends $dara.Model {
   beginTime?: string;
   /**
    * @remarks
-   * The end time for the event query. Specify a UNIX timestamp in milliseconds.
+   * The end time of the event query. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1746775790000
@@ -21,7 +21,7 @@ export class ListEventRecordsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The page number in the paging Settings.
+   * The settings for the page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListEventRecordsRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries per page in the paging Settings.
+   * The settings for the number of entries per page for paging in a paged query.
    * 
    * @example
    * 10
@@ -37,15 +37,15 @@ export class ListEventRecordsRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The content of the object to filter. If this parameter is empty, event records for all instances are returned. Note: Specify the corresponding value based on the filter type.
+   * The content of the filter object. If this parameter is left empty, event records of all instances are returned. Note: Specify the corresponding value based on the filter type.
    * 
    * @example
-   * **
+   * es-cn-1234567890abc****
    */
   termContent?: string;
   /**
    * @remarks
-   * The object type to filter. If this parameter is empty, event records of all types are returned.
+   * The object type for filtering. If this parameter is left empty, event records of all types are returned.
    * 
    * @example
    * InstanceId

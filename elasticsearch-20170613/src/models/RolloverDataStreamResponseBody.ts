@@ -15,9 +15,9 @@ export class RolloverDataStreamResponseBody extends $dara.Model {
    * @remarks
    * The returned result. Valid values:
    * 
-   * - true: The rollover was successful.
+   * - true: The roll-over succeeded.
    * 
-   * - false: The rollover failed.
+   * - false: The roll-over failed.
    * 
    * @example
    * true

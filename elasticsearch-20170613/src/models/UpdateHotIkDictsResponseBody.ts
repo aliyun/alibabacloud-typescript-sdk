@@ -23,7 +23,7 @@ export class UpdateHotIkDictsResponseBodyResult extends $dara.Model {
    * @remarks
    * The source type of the dictionary file. Valid values:
    * 
-   * - OSS: uses OSS open storage.
+   * - OSS: uses OSS object storage.
    * - ORIGIN: retains the previously uploaded dictionary.
    * 
    * @example

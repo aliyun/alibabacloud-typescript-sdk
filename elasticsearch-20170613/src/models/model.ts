@@ -54,6 +54,7 @@ export { DescribeInstanceResponseBodyResultMasterConfiguration } from './Describ
 export { DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList } from './DescribeInstanceResponseBody';
 export { DescribeInstanceResponseBodyResultNetworkConfig } from './DescribeInstanceResponseBody';
 export { DescribeInstanceResponseBodyResultNodeSpec } from './DescribeInstanceResponseBody';
+export { DescribeInstanceResponseBodyResultNodeSpread } from './DescribeInstanceResponseBody';
 export { DescribeInstanceResponseBodyResultSynonymsDicts } from './DescribeInstanceResponseBody';
 export { DescribeInstanceResponseBodyResultTags } from './DescribeInstanceResponseBody';
 export { DescribeInstanceResponseBodyResultWarmNodeConfiguration } from './DescribeInstanceResponseBody';

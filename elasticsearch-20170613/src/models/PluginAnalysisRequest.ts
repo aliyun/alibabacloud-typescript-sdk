@@ -7,12 +7,12 @@ export class PluginAnalysisRequest extends $dara.Model {
    * @remarks
    * The request body parameters.
    * 
-   * ```
+   * ```json
    * [
    *   {
-   *     "name": "plugin_name.zip", // plugin name
+   *     "name": "plugin_name.zip",// plugin name
    *     "ossObject": {
-   *       "bucketName": "bucketName", // OSS bucket name
+   *       "bucketName": "bucketName",// OSS bucket name
    *       "key": "my_plugin_dir/plugin_name.zip" // OSS file name 
    *     }
    *   }
@@ -32,8 +32,9 @@ export class PluginAnalysisRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform a pre-upgrade check. Valid values:
-   * - true: performs only the check.
-   * - false: uploads the plugin directly.
+   * 
+   * - true: Perform the check only.
+   * - false: Upload the plugin directly.
    * 
    * @example
    * false

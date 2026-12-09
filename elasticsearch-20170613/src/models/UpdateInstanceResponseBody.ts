@@ -21,7 +21,7 @@ export class UpdateInstanceResponseBodyResultIndexNodeConfiguration extends $dar
   disk?: number;
   /**
    * @remarks
-   * The disk type, such as cloud_essd.
+   * The cloud disk type, such as cloud_essd.
    * 
    * @example
    * cloud_essd
@@ -29,7 +29,7 @@ export class UpdateInstanceResponseBodyResultIndexNodeConfiguration extends $dar
   diskType?: string;
   /**
    * @remarks
-   * The disk performance level (PL), such as PL0.
+   * The cloud disk performance level (PL), such as PL0.
    * 
    * @example
    * PL0
@@ -83,7 +83,7 @@ export class UpdateInstanceResponseBodyResultKibanaConfiguration extends $dara.M
   amount?: number;
   /**
    * @remarks
-   * The storage space size of the node.
+   * The storage capacity of the node.
    * 
    * @example
    * 20
@@ -143,7 +143,7 @@ export class UpdateInstanceResponseBodyResultMasterConfiguration extends $dara.M
   amount?: number;
   /**
    * @remarks
-   * The storage space size of the node. Unit: GB.
+   * The storage capacity of the node. Unit: GB.
    * 
    * @example
    * 20
@@ -195,7 +195,7 @@ export class UpdateInstanceResponseBodyResultMasterConfiguration extends $dara.M
 export class UpdateInstanceResponseBodyResultNodeSpec extends $dara.Model {
   /**
    * @remarks
-   * The storage space size of the node. Unit: GB.
+   * The storage capacity of the node. Unit: GB.
    * 
    * @example
    * 40
@@ -264,7 +264,7 @@ export class UpdateInstanceResponseBodyResultSearchNodeConfiguration extends $da
   disk?: number;
   /**
    * @remarks
-   * The disk type, such as cloud_essd.
+   * The cloud disk type, such as cloud_essd.
    * 
    * @example
    * cloud_essd
@@ -272,7 +272,7 @@ export class UpdateInstanceResponseBodyResultSearchNodeConfiguration extends $da
   diskType?: string;
   /**
    * @remarks
-   * The disk performance level (PL), such as PL0.
+   * The cloud disk performance level (PL), such as PL0.
    * 
    * @example
    * PL0
@@ -318,7 +318,7 @@ export class UpdateInstanceResponseBodyResultSearchNodeConfiguration extends $da
 export class UpdateInstanceResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.
+   * The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.
    * 
    * @example
    * 2018-07-13T03:58:07.253Z
@@ -334,7 +334,7 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The internal-facing access domain name of the instance on the private network.
+   * The domain name for internal-facing access to the instance over a private network.
    * 
    * @example
    * es-cn-abc.elasticsearch.aliyuncs.com
@@ -342,7 +342,7 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The instance version.
+   * The version of the instance.
    * 
    * @example
    * 5.5.3_with_X-Pack
@@ -350,7 +350,7 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
   esVersion?: string;
   /**
    * @remarks
-   * The index node configuration. This parameter is supported only by AI engine instances.
+   * The index node configuration. This configuration is supported only by AI engine instances.
    */
   indexNodeConfiguration?: UpdateInstanceResponseBodyResultIndexNodeConfiguration;
   /**
@@ -368,7 +368,7 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
   kibanaConfiguration?: UpdateInstanceResponseBodyResultKibanaConfiguration;
   /**
    * @remarks
-   * The master node configuration.
+   * The dedicated master node configuration.
    */
   masterConfiguration?: UpdateInstanceResponseBodyResultMasterConfiguration;
   /**
@@ -397,17 +397,17 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The search node configuration. This parameter is supported only by AI engine instances.
+   * The search node configuration. This configuration is supported only by AI engine instances.
    */
   searchNodeConfiguration?: UpdateInstanceResponseBodyResultSearchNodeConfiguration;
   /**
    * @remarks
-   * The status of the instance. Valid values:
+   * The instance status. Valid values:
    * 
-   * - active: Normal.
-   * - activating: Activating.
-   * - inactive: Inactive.
-   * - invalid: Invalid.
+   * - active: normal.
+   * - activating: activating.
+   * - inactive: frozen.
+   * - invalid: invalid.
    * 
    * @example
    * active
@@ -476,7 +476,7 @@ export class UpdateInstanceResponseBodyResult extends $dara.Model {
 export class UpdateInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. This parameter is returned only when an exception occurs.
+   * The error code. Returned only when an error occurs.
    * 
    * @example
    * InstanceNotFound
@@ -484,7 +484,7 @@ export class UpdateInstanceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error message. This parameter is returned only when an exception occurs.
+   * The error message. Returned only when an error occurs.
    * 
    * @example
    * The specified cluster does not exist. Check the cluster status and try again.

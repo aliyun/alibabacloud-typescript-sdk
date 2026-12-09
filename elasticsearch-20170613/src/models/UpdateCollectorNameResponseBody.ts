@@ -8,7 +8,7 @@ export class UpdateCollectorNameResponseBodyResultConfigs extends $dara.Model {
    * The content of the file.
    * 
    * @example
-   * - key: log\\n title: Log file content\\n description: >\\n Contains log file lines.\\n ....
+   * - key: log\n title: Log file content\n description: >\n Contains log file lines.\n ....
    */
   content?: string;
   /**
@@ -45,7 +45,7 @@ export class UpdateCollectorNameResponseBodyResultConfigs extends $dara.Model {
 export class UpdateCollectorNameResponseBodyResultExtendConfigsMachines extends $dara.Model {
   /**
    * @remarks
-   * The status of each collector on the ECS instance. Valid values: **heartOk** (heartbeat normal), **heartLost** (heartbeat abnormal), **uninstalled** (not installed), and **failed** (installation failed).
+   * The status of each collector on the ECS instance. Valid values: **heartOk** (normal heartbeat), **heartLost** (abnormal heartbeat), **uninstalled** (not installed), and **failed** (installation failed).
    * 
    * @example
    * heartOk
@@ -97,10 +97,10 @@ export class UpdateCollectorNameResponseBodyResultExtendConfigs extends $dara.Mo
   configType?: string;
   /**
    * @remarks
-   * Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
+   * Specifies whether to enable Monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
    * 
-   * - true: enables monitoring.
-   * - false: disables monitoring.
+   * - true: Enables Monitoring.
+   * - false: Disables Monitoring.
    * 
    * @example
    * true
@@ -116,7 +116,7 @@ export class UpdateCollectorNameResponseBodyResultExtendConfigs extends $dara.Mo
   groupId?: string;
   /**
    * @remarks
-   * The internal-facing access address of Kibana on the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+   * The address for internal-facing access to Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
    * 
    * @example
    * es-cn-4591jumei000u****-kibana.internal.elasticsearch.aliyuncs.com:5601
@@ -145,7 +145,7 @@ export class UpdateCollectorNameResponseBodyResultExtendConfigs extends $dara.Mo
   instanceType?: string;
   /**
    * @remarks
-   * The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+   * The address for public network access to Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
    * 
    * @example
    * https://es-cn-4591jumei000u****.kibana.elasticsearch.aliyuncs.com:5601
@@ -185,7 +185,7 @@ export class UpdateCollectorNameResponseBodyResultExtendConfigs extends $dara.Mo
    * The type of the machine where the collector is deployed. This parameter is displayed when **configType** is set to **collectorDeployMachine**. Valid values:
    * 
    * - ECSInstanceId: ECS instance
-   * - ACKCluster: Container Service for Kubernetes (ACK) cluster
+   * - ACKCluster: ACK cluster
    * 
    * @example
    * ECSInstanceId
@@ -265,10 +265,10 @@ export class UpdateCollectorNameResponseBodyResult extends $dara.Model {
   configs?: UpdateCollectorNameResponseBodyResultConfigs[];
   /**
    * @remarks
-   * Specifies whether to verify and update the collector. Valid values:
+   * Specifies whether to perform a dry run. Valid values:
    * 
-   * - true: only verifies the request without updating the collector.
-   * - false: verifies and updates the collector.
+   * - true: Performs only a check and does not update the collector.
+   * - false: Performs a check and updates the collector.
    * 
    * @example
    * false
@@ -281,7 +281,7 @@ export class UpdateCollectorNameResponseBodyResult extends $dara.Model {
   extendConfigs?: UpdateCollectorNameResponseBodyResultExtendConfigs[];
   /**
    * @remarks
-   * The time when the collector was created. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+   * The time when the collector was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
    * 
    * @example
    * 2020-06-20T07:26:47.000+0000
@@ -289,7 +289,7 @@ export class UpdateCollectorNameResponseBodyResult extends $dara.Model {
   gmtCreatedTime?: string;
   /**
    * @remarks
-   * The time when the collector was updated. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+   * The time when the collector was updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
    * 
    * @example
    * 2020-06-20T07:26:47.000+0000
@@ -329,7 +329,7 @@ export class UpdateCollectorNameResponseBodyResult extends $dara.Model {
   resType?: string;
   /**
    * @remarks
-   * The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed. Valid values:
+   * The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed:
    * 
    * - ECS: 6.8.5_with_community
    * - ACK: 6.8.13_with_community
@@ -340,7 +340,7 @@ export class UpdateCollectorNameResponseBodyResult extends $dara.Model {
   resVersion?: string;
   /**
    * @remarks
-   * The status of the collector. Valid values: activing (activating) and active (activated).
+   * The status of the collector. Valid values: activing (taking effect) and active (effective).
    * 
    * @example
    * active

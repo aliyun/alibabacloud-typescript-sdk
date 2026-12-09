@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListEventRecordsResponseBodyResultResultShowContentActionSuggest extends $dara.Model {
   /**
    * @remarks
-   * The recommended actions.
+   * The operation suggestions.
    */
   suggestActions?: string[];
   /**
    * @remarks
-   * The text of the recommended action.
+   * The text of the operation suggestion.
    * 
    * @example
    * “”
@@ -18,7 +18,7 @@ export class ListEventRecordsResponseBodyResultResultShowContentActionSuggest ex
   suggestText?: string;
   /**
    * @remarks
-   * The type of the recommended action.
+   * The type of the operation suggestion.
    * 
    * @example
    * promptText
@@ -55,7 +55,7 @@ export class ListEventRecordsResponseBodyResultResultShowContentActionSuggest ex
 export class ListEventRecordsResponseBodyResultResultShowContent extends $dara.Model {
   /**
    * @remarks
-   * The recommended actions.
+   * The operation suggestions.
    */
   actionSuggest?: ListEventRecordsResponseBodyResultResultShowContentActionSuggest;
   /**
@@ -84,7 +84,7 @@ export class ListEventRecordsResponseBodyResultResultShowContent extends $dara.M
   eventTime?: string;
   /**
    * @remarks
-   * The end time of the O&M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The end time of the event O&M execution. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2025-05-08 18:41:01
@@ -92,7 +92,7 @@ export class ListEventRecordsResponseBodyResultResultShowContent extends $dara.M
   executeFinishTime?: string;
   /**
    * @remarks
-   * The start time of the O&M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The start time of the event O&M execution. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2025-05-08 18:31:00
@@ -155,7 +155,7 @@ export class ListEventRecordsResponseBodyResultResultShowContent extends $dara.M
 export class ListEventRecordsResponseBodyResultResult extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic alerting is triggered.
+   * Indicates whether automatic alerting is enabled.
    * 
    * @example
    * false
@@ -211,7 +211,7 @@ export class ListEventRecordsResponseBodyResultResult extends $dara.Model {
   scheduleExecuteTime?: string;
   /**
    * @remarks
-   * The scheduled end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The scheduled end time. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2025-05-08 18:41:01
@@ -295,7 +295,7 @@ export class ListEventRecordsResponseBodyResultResult extends $dara.Model {
 export class ListEventRecordsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The response content.
+   * The returned content.
    */
   result?: ListEventRecordsResponseBodyResultResult[];
   /**

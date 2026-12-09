@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListActionRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters records by the name of the change operation. Separate multiple names with commas.
+   * Filters records by the names of change operations. Separate multiple names with commas.
    * 
    * @example
    * RestartInstance
@@ -13,7 +13,10 @@ export class ListActionRecordsRequest extends $dara.Model {
   actionNames?: string;
   /**
    * @remarks
-   * The upper bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.
+   * The upper bound of the change start time for the query. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.
+   * 
+   * @example
+   * 1767312000000
    */
   endTime?: number;
   /**
@@ -26,7 +29,7 @@ export class ListActionRecordsRequest extends $dara.Model {
   filter?: string;
   /**
    * @remarks
-   * The page number of the returned results.
+   * The page number.
    * 
    * @example
    * 1
@@ -50,7 +53,10 @@ export class ListActionRecordsRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The lower bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds.
+   * The lower bound of the change start time for the query. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225600000
    */
   startTime?: number;
   /**

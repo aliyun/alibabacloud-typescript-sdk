@@ -14,6 +14,9 @@ export class DiagnoseInstanceResponseBodyResultItems extends $dara.Model {
   /**
    * @remarks
    * The diagnostic details. This parameter is empty if details are not required.
+   * 
+   * @example
+   * {"cluster_name":"es-cn-n6w1o1x0w001c****","status":"green"}
    */
   detail?: { [key: string]: any };
   /**
@@ -101,7 +104,7 @@ export class DiagnoseInstanceResponseBodyResult extends $dara.Model {
   diagnosisMode?: string;
   /**
    * @remarks
-   * The instance ID of the diagnosed instance.
+   * The instance ID.
    * 
    * @example
    * es-cn-n6w1o1x0w001c****

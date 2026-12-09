@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateLogstashRequestNetworkConfig extends $dara.Model {
   /**
    * @remarks
-   * The network type. Only virtual private clouds (VPCs) are supported.
+   * The network type. Only virtual private cloud (VPC) is supported.
    * 
    * @example
    * vpc
@@ -23,7 +23,7 @@ export class CreateLogstashRequestNetworkConfig extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The zone where the instance resides.
+   * The zone where the instance is deployed.
    * 
    * This parameter is required.
    * 
@@ -71,7 +71,7 @@ export class CreateLogstashRequestNetworkConfig extends $dara.Model {
 export class CreateLogstashRequestNodeSpec extends $dara.Model {
   /**
    * @remarks
-   * The disk size of each node. Unit: GB.
+   * The disk size of the node. Unit: GB.
    * 
    * @example
    * 50
@@ -79,7 +79,7 @@ export class CreateLogstashRequestNodeSpec extends $dara.Model {
   disk?: number;
   /**
    * @remarks
-   * The disk type of each node. Valid values:
+   * The disk type of the node. Valid values:
    * 
    * - cloud_ssd
    * - cloud_efficiency
@@ -90,7 +90,7 @@ export class CreateLogstashRequestNodeSpec extends $dara.Model {
   diskType?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The specifications of the node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * This parameter is required.
    * 
@@ -126,7 +126,7 @@ export class CreateLogstashRequestNodeSpec extends $dara.Model {
 export class CreateLogstashRequestPaymentInfo extends $dara.Model {
   /**
    * @remarks
-   * The auto-renewal epoch. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
+   * The auto-renewal duration. Unit: months. This parameter is required when **isAutoRenew** is set to **true**. The valid values are the same as those on the buy page.
    * 
    * @example
    * 3
@@ -134,7 +134,7 @@ export class CreateLogstashRequestPaymentInfo extends $dara.Model {
   autoRenewDuration?: number;
   /**
    * @remarks
-   * The subscription duration. You can subscribe to the instance on a monthly or yearly basis. Valid values: 1 to 9 for months, and 1 to 3 for years.
+   * The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.
    * 
    * @example
    * 1
@@ -144,8 +144,8 @@ export class CreateLogstashRequestPaymentInfo extends $dara.Model {
    * @remarks
    * Specifies whether to enable auto-renewal. Valid values:
    * 
-   * - true: yes
-   * - false: no
+   * - true: Yes.
+   * - false: No.
    * 
    * @example
    * false
@@ -155,8 +155,8 @@ export class CreateLogstashRequestPaymentInfo extends $dara.Model {
    * @remarks
    * The unit of the subscription duration. Valid values:
    * 
-   * - Year: year
-   * - Month: month
+   * - Year
+   * - Month
    * 
    * @example
    * Month
@@ -217,7 +217,7 @@ export class CreateLogstashRequest extends $dara.Model {
   nodeAmount?: number;
   /**
    * @remarks
-   * The configuration of data nodes.
+   * The configuration of the data node.
    * 
    * This parameter is required.
    */

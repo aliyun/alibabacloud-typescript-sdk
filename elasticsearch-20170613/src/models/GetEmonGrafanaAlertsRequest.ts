@@ -6,6 +6,9 @@ export class GetEmonGrafanaAlertsRequest extends $dara.Model {
   /**
    * @remarks
    * This GET operation does not require a request body.
+   * 
+   * @example
+   * None
    */
   body?: string;
   static names(): { [key: string]: string } {

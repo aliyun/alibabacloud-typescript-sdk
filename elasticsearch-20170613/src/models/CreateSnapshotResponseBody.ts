@@ -13,7 +13,7 @@ export class CreateSnapshotResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result. Valid values:
+   * Indicates whether the manual snapshot backup succeeded. Valid values:
    * 
    * - true: The manual snapshot backup succeeded.
    * - false: The manual snapshot backup failed.

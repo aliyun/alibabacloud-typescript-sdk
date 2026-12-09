@@ -64,7 +64,7 @@ export class DescribeComponentIndexResponseBodyResultTemplate extends $dara.Mode
 export class DescribeComponentIndexResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The metadata, which is used to store remarks and other information.
+   * The metadata, which is used to store information such as remarks.
    * 
    * @example
    * { "description": "set number of shards to one" }

@@ -13,7 +13,7 @@ export class EnableKibanaPvlNetworkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether private network access to Kibana is successfully created. Valid values:
+   * Indicates whether private network access for Kibana is successfully created. Valid values:
    * - true: Succeeded.
    * - false: Failed.
    * 

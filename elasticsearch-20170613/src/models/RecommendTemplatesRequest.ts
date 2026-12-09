@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RecommendTemplatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The scenario-specific templatetype used by the cluster. Valid values:
+   * The scenario-specific template type used by the cluster. Valid values:
    * 
    * - general: general-purpose scenario
    * - analysisVisualization: data analytics scenario

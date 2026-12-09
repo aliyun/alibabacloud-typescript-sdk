@@ -15,8 +15,8 @@ export class UpdatePipelineManagementConfigResponseBody extends $dara.Model {
    * @remarks
    * The return result. Valid values:
    * 
-   * - true: The update succeeded.
-   * - false: The update failed.
+   * - true: Update succeeded.
+   * - false: Update failed.
    * 
    * @example
    * true

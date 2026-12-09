@@ -7,7 +7,7 @@ export class ZoneInfo extends $dara.Model {
    * @remarks
    * The zone status. Valid values:
    * 
-   * - ISOLATION: offline
+   * - ISOLATION: Offline.
    * - NORMAL: Normal.
    * 
    * @example

@@ -8,7 +8,7 @@ export class ListIndexTemplatesResponseBodyResultTemplate extends $dara.Model {
    * The aliases configuration.
    * 
    * @example
-   * {\\"index.number_of_shards\\":\\"1\\"}
+   * {\"index.number_of_shards\":\"1\"}
    */
   aliases?: string;
   /**
@@ -16,7 +16,7 @@ export class ListIndexTemplatesResponseBodyResultTemplate extends $dara.Model {
    * The mappings configuration.
    * 
    * @example
-   * {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+   * {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
    */
   mappings?: string;
   /**
@@ -24,7 +24,7 @@ export class ListIndexTemplatesResponseBodyResultTemplate extends $dara.Model {
    * The settings configuration.
    * 
    * @example
-   * {\\"mydata\\":{}}
+   * {\"mydata\":{}}
    */
   settings?: string;
   static names(): { [key: string]: string } {

@@ -19,7 +19,7 @@ export class ListVpcEndpointsResponseBodyResult extends $dara.Model {
    * 
    * - Deleting: Deleting.
    * 
-   * - ServiceDeleted: The service corresponding to the endpoint is deleted.
+   * - ServiceDeleted: The endpoint service associated with the endpoint is deleted.
    * 
    * @example
    * Disconnected
@@ -27,7 +27,7 @@ export class ListVpcEndpointsResponseBodyResult extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.
+   * The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2021-07-22T01:19:24Z
@@ -73,13 +73,13 @@ export class ListVpcEndpointsResponseBodyResult extends $dara.Model {
    * @remarks
    * The status of the endpoint. Valid values:
    * 
-   * - Creating: The endpoint is being created.
+   * - Creating: Creating.
    * 
-   * - Active: The endpoint is available.
+   * - Active: Active.
    * 
-   * - Pending: The endpoint is being modified.
+   * - Pending: Modifying.
    * 
-   * - Deleting: The endpoint is being deleted.
+   * - Deleting: Deleting.
    * 
    * @example
    * Active
@@ -149,7 +149,7 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The endpoint information.
+   * The endpoint details.
    */
   result?: ListVpcEndpointsResponseBodyResult[];
   static names(): { [key: string]: string } {

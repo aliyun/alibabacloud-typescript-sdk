@@ -13,8 +13,8 @@ export class DeleteCollectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result of the operation. Valid values:
-   * - true: The deletion was successful.
+   * The returned result. Valid values:
+   * - true: The deletion succeeded.
    * - false: The deletion failed.
    * 
    * @example

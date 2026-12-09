@@ -13,7 +13,7 @@ export class UpdateReadWritePolicyRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The write high-availability configuration to be updated, represented as a JSON string.
+   * The write high availability configuration to be updated, represented as a JSON string.
    * 
    * @example
    * {"writeHa":true,"autoGeneratePk":true}

@@ -15,7 +15,10 @@ export class CreateSnapshotRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * No request body is required. This operation creates a snapshot by using the instance ID in the path.
+   * This operation creates a snapshot based on the instance ID in the path and does not require a request body.
+   * 
+   * @example
+   * None
    */
   body?: string;
   static names(): { [key: string]: string } {

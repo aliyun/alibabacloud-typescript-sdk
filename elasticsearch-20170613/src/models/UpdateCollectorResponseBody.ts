@@ -94,7 +94,7 @@ export class UpdateCollectorResponseBodyResultExtendConfigs extends $dara.Model 
    * 
    * - collectorTargetInstance: the output of the collector.
    * - collectorDeployMachine: the machine on which the collector is deployed.
-   * - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.
+   * - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.
    * 
    * @example
    * collectorDeployMachine
@@ -102,9 +102,7 @@ export class UpdateCollectorResponseBodyResultExtendConfigs extends $dara.Model 
   configType?: string;
   /**
    * @remarks
-   * Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values:
-   * - true: Enables monitoring.
-   * - false: Disables monitoring.
+   * Specifies whether to enable monitoring. This parameter is displayed when **configType** is set to **collectorTargetInstance** and **instanceType** is set to **elasticsearch**. Valid values: true (enables monitoring) and false (disables monitoring).
    * 
    * @example
    * true
@@ -120,7 +118,7 @@ export class UpdateCollectorResponseBodyResultExtendConfigs extends $dara.Model 
   groupId?: string;
   /**
    * @remarks
-   * The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+   * The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
    * 
    * @example
    * es-cn-n6w1o1x0w001c****-kibana.internal.elasticsearch.aliyuncs.com:5601
@@ -149,7 +147,7 @@ export class UpdateCollectorResponseBodyResultExtendConfigs extends $dara.Model 
   instanceType?: string;
   /**
    * @remarks
-   * The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
+   * The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when **configType** is set to **collectorElasticsearchForKibana**.
    * 
    * @example
    * https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601
@@ -157,7 +155,7 @@ export class UpdateCollectorResponseBodyResultExtendConfigs extends $dara.Model 
   kibanaHost?: string;
   /**
    * @remarks
-   * Specific to the collectorDeployMachine type:
+   * Applicable only to the collectorDeployMachine type:
    * 
    * The information about the ECS instances or ACK cluster on which the collector is deployed.
    */
@@ -274,7 +272,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
    * @remarks
    * Specifies whether to verify and create the collector. Valid values:
    * 
-   * - true: Only verifies the configuration and does not create the collector.
+   * - true: Verifies the configuration without creating the collector.
    * - false: Verifies the configuration and creates the collector.
    * 
    * @example
@@ -283,7 +281,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The extended parameter information.
+   * The extended configuration information.
    */
   extendConfigs?: UpdateCollectorResponseBodyResultExtendConfigs[];
   /**
@@ -312,7 +310,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the account.
+   * The account ID.
    * 
    * @example
    * 16852099488*****
@@ -320,7 +318,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The instance ID of the collector.
+   * The collector instance ID.
    * 
    * @example
    * ct-cn-0v3xj86085dvq****
@@ -346,9 +344,9 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
    * @remarks
    * The status of the collector. Valid values:
    * 
-   * - activing: taking effect
+   * - activing: Taking effect.
    * 
-   * - active: effective
+   * - active: Effective.
    * 
    * @example
    * active
@@ -356,7 +354,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the virtual private cloud (VPC) where the collector resides.
+   * The ID of the VPC where the collector is deployed.
    * 
    * @example
    * vpc-bp16k1dvzxtma*****
@@ -419,7 +417,7 @@ export class UpdateCollectorResponseBodyResult extends $dara.Model {
 export class UpdateCollectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***
@@ -427,7 +425,7 @@ export class UpdateCollectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result.
+   * The result.
    */
   result?: UpdateCollectorResponseBodyResult;
   static names(): { [key: string]: string } {

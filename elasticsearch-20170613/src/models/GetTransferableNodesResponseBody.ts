@@ -8,7 +8,7 @@ export class GetTransferableNodesResponseBodyResult extends $dara.Model {
    * The IP address of the node.
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   host?: string;
   /**
@@ -53,7 +53,7 @@ export class GetTransferableNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned results.
+   * The returned result.
    */
   result?: GetTransferableNodesResponseBodyResult[];
   static names(): { [key: string]: string } {

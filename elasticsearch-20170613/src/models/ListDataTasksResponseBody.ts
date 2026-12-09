@@ -114,7 +114,7 @@ export class ListDataTasksResponseBodyResultSourceCluster extends $dara.Model {
    * The Mapping configuration of the cluster.
    * 
    * @example
-   * {\\"_doc\\":{\\"properties\\":{\\"user\\":{\\"properties\\":{\\"last\\":{\\"type\\":\\"text\\",...}}}}}}
+   * {\"_doc\":{\"properties\":{\"user\":{\"properties\":{\"last\":{\"type\":\"text\",...}}}}}}
    */
   mapping?: string;
   /**
@@ -130,7 +130,7 @@ export class ListDataTasksResponseBodyResultSourceCluster extends $dara.Model {
    * The Settings configuration of the cluster.
    * 
    * @example
-   * {\\n  \\"index\\": {\\n    \\"replication\\": {\\n}.....}}
+   * {\n  \"index\": {\n    \"replication\": {\n}.....}}
    */
   settings?: string;
   /**

@@ -206,6 +206,7 @@ export class LogstashZoneInfos extends $dara.Model {
   /**
    * @remarks
    * The zone status. Valid values:
+   * 
    * - ISOLATION: offline
    * - NORMAL: normal
    * 
@@ -248,6 +249,9 @@ export class Logstash extends $dara.Model {
   /**
    * @remarks
    * The instance configuration.
+   * 
+   * @example
+   * {"slowlog.threshold.warn":"2s","slowlog.threshold.info":"1s","slowlog.threshold.debug":"500ms","slowlog.threshold.trace":"100ms"}
    */
   config?: { [key: string]: string };
   /**
@@ -260,7 +264,7 @@ export class Logstash extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Specifies whether to enable data nodes. This parameter must be set to true.
+   * Specifies whether the data node is enabled. This parameter must be set to true.
    * 
    * @example
    * true
@@ -316,6 +320,7 @@ export class Logstash extends $dara.Model {
   /**
    * @remarks
    * The billing method of the instance. Valid values:
+   * 
    * - prepaid: subscription
    * - postpaid: pay-as-you-go
    * 
@@ -342,6 +347,7 @@ export class Logstash extends $dara.Model {
   /**
    * @remarks
    * The zone status. Valid values:
+   * 
    * - ISOLATION: offline
    * - NORMAL: normal
    * 
@@ -365,6 +371,7 @@ export class Logstash extends $dara.Model {
   /**
    * @remarks
    * The instance version. Valid values:
+   * 
    * - 6.7.0_with_X-Pack
    * - 7.4.0_with_X-Pack
    * 

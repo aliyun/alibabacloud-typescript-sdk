@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeEngineVersionRequestPlugins extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to install or uninstall the plug-in. Valid values:
+   * Specifies whether to install the plug-in. Valid values:
    * 
-   * - true: Installs the plug-in.
-   * - false: Uninstalls the plug-in.
+   * - true: installs the plug-in.
+   * - false: uninstalls the plug-in.
    * 
    * @example
    * true
@@ -17,11 +17,17 @@ export class UpgradeEngineVersionRequestPlugins extends $dara.Model {
   /**
    * @remarks
    * The file version of the plug-in. For more information, see the response of ListUserPlugin.
+   * 
+   * @example
+   * CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***
    */
   fileVersion?: string;
   /**
    * @remarks
    * The name of the plug-in.
+   * 
+   * @example
+   * dynamic-name
    */
   name?: string;
   /**
@@ -62,15 +68,23 @@ export class UpgradeEngineVersionRequestPlugins extends $dara.Model {
 export class UpgradeEngineVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of plug-in configurations to install or uninstall during the version upgrade.
+   * The list of plug-in configurations to be installed or uninstalled during the version upgrade.
    */
   plugins?: UpgradeEngineVersionRequestPlugins[];
   /**
    * @remarks
+   * Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.
+   * 
+   * @example
+   * true
+   */
+  skipSnapshotCheck?: boolean;
+  /**
+   * @remarks
    * The upgrade type. Valid values:
    * 
-   * - engineVersion: Major engine version upgrade. This is the default value.
-   * - aliVersion: Kernel version upgrade.
+   * - engineVersion: major engine version upgrade. This is the default value.
+   * - aliVersion: kernel version upgrade.
    * 
    * @example
    * engineVersion
@@ -86,7 +100,7 @@ export class UpgradeEngineVersionRequest extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 5A2CFF0E-5718-45B5-9D4D-70B3FF****
@@ -96,10 +110,10 @@ export class UpgradeEngineVersionRequest extends $dara.Model {
    * @remarks
    * Specifies whether to perform a pre-upgrade check. Valid values:
    * 
-   * - true: Performs the check.
-   * - false: Does not perform the check. This is the default value.
+   * - true: performs a check.
+   * - false: does not perform a check. This is the default value.
    * 
-   * >Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.
+   * >Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.
    * 
    * @example
    * false
@@ -109,9 +123,9 @@ export class UpgradeEngineVersionRequest extends $dara.Model {
    * @remarks
    * The update strategy. Valid values:
    * 
-   * - blue_green: Blue-green deployment.
-   * - normal: In-place update.
-   * - intelligent: Intelligent update.
+   * - blue_green: blue-green deployment.
+   * - normal: in-place update.
+   * - intelligent: intelligent update.
    * 
    * @example
    * blue_green
@@ -120,6 +134,7 @@ export class UpgradeEngineVersionRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       plugins: 'plugins',
+      skipSnapshotCheck: 'skipSnapshotCheck',
       type: 'type',
       version: 'version',
       clientToken: 'clientToken',
@@ -131,6 +146,7 @@ export class UpgradeEngineVersionRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       plugins: { 'type': 'array', 'itemType': UpgradeEngineVersionRequestPlugins },
+      skipSnapshotCheck: 'boolean',
       type: 'string',
       version: 'string',
       clientToken: 'string',

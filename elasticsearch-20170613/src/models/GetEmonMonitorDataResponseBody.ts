@@ -21,7 +21,7 @@ export class GetEmonMonitorDataResponseBodyResult extends $dara.Model {
   integrity?: number;
   /**
    * @remarks
-   * The timestamp when the request reaches the server. This parameter is used for troubleshooting.
+   * The timestamp when the request reaches the server. This is used for troubleshooting.
    * 
    * @example
    * 1522127381471
@@ -37,7 +37,7 @@ export class GetEmonMonitorDataResponseBodyResult extends $dara.Model {
   metric?: string;
   /**
    * @remarks
-   * If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only the avg aggregation method is supported.
+   * If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only avg is supported for the aggregation method.
    * 
    * @example
    * 10
@@ -91,7 +91,7 @@ export class GetEmonMonitorDataResponseBodyResult extends $dara.Model {
 export class GetEmonMonitorDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
    * @example
    * 200

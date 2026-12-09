@@ -18,7 +18,7 @@ export class UpdateSnapshotSettingResponseBodyResult extends $dara.Model {
   indices?: string[];
   /**
    * @remarks
-   * The automatic backup start time.
+   * The start time for automatic backups.
    * 
    * @example
    * 0 0 01 ? * * *

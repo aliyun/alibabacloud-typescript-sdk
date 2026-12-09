@@ -150,7 +150,7 @@ export class ListDataStreamsResponseBodyResult extends $dara.Model {
   health?: string;
   /**
    * @remarks
-   * The life epoch Policy Name.
+   * The name of the lifecycle policy.
    * 
    * @example
    * rollver1

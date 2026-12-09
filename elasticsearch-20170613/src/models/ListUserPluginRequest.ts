@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserPluginRequest extends $dara.Model {
   /**
    * @remarks
-   * The plug-in name.
+   * The plugin name.
    * 
    * @example
    * my-plugin
@@ -13,7 +13,7 @@ export class ListUserPluginRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The page number of the plug-in list.
+   * The page number of the plugin list.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListUserPluginRequest extends $dara.Model {
   page?: string;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 50

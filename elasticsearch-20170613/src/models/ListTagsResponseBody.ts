@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The label key.
+   * The tag key.
    * 
    * @example
    * env
@@ -13,7 +13,7 @@ export class ListTagsResponseBodyResult extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The label value.
+   * The tag value.
    * 
    * @example
    * dev

@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceIndicesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to retrieve all indices. Valid values:
+   * Specifies whether to retrieve all indexes. Valid values:
    * 
-   * - true: returns a list of indices including system indices.
+   * - true: Returns the list of indexes, including system indexes.
    * 
-   * - false: returns a list of indices excluding system indices. Default value: false.
+   * - false: Returns the list of indexes, excluding system indexes. This is the default value.
    * 
    * @example
    * false
@@ -17,11 +17,11 @@ export class ListInstanceIndicesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * Specifies whether to view only managed indices. Valid values:
+   * Specifies whether to view only managed indexes. Valid values:
    * 
-   * - true: views only managed indices.
+   * - true: Views only managed indexes.
    * 
-   * - false: views all indices. Default value: false.
+   * - false: Views all indexes. This is the default value.
    * 
    * @example
    * false
@@ -29,11 +29,11 @@ export class ListInstanceIndicesRequest extends $dara.Model {
   isManaged?: boolean;
   /**
    * @remarks
-   * Specifies whether to view only OpenStore cold-phase indices. Valid values:
+   * Specifies whether to view only OpenStore cold-phase indexes. Valid values:
    * 
-   * - true: views only OpenStore cold-phase indices.
+   * - true: Views only OpenStore cold-phase indexes.
    * 
-   * - false: views all indices. Default value: false.
+   * - false: Views all indexes. This is the default value.
    * 
    * @example
    * false
@@ -41,7 +41,7 @@ export class ListInstanceIndicesRequest extends $dara.Model {
   isOpenstore?: boolean;
   /**
    * @remarks
-   * The index name. Fuzzy match is supported.
+   * The name of the index. Fuzzy matching is supported.
    * 
    * @example
    * log-0001
@@ -49,7 +49,7 @@ export class ListInstanceIndicesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The page number. Minimum value: 1. Default value: 1.
+   * The page number. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -57,7 +57,7 @@ export class ListInstanceIndicesRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
+   * The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 15

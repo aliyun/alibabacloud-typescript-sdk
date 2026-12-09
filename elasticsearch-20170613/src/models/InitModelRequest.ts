@@ -20,7 +20,7 @@ export class InitModelRequestModels extends $dara.Model {
   modelType?: string;
   /**
    * @remarks
-   * The service ID for the Search Open Platform.
+   * The service ID of the search open platform.
    * 
    * @example
    * ops-text-embedding-**
@@ -52,7 +52,7 @@ export class InitModelRequestModels extends $dara.Model {
 export class InitModelRequest extends $dara.Model {
   /**
    * @remarks
-   * The API key for the AI Search Open Platform.
+   * The API key for the AI search open platform.
    * 
    * This parameter is required.
    * 
@@ -62,7 +62,7 @@ export class InitModelRequest extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The service registration address for the AI Search Open Platform.
+   * The service registration address of the AI search open platform.
    * 
    * This parameter is required.
    * 

@@ -16,7 +16,7 @@ export class DeleteSnapshotRepoResponseBody extends $dara.Model {
    * The returned result. Valid values:
    * 
    * - true: The reference repository is deleted.
-   * - false: The reference repository failed to be deleted.
+   * - false: The reference repository fails to be deleted.
    * 
    * @example
    * true

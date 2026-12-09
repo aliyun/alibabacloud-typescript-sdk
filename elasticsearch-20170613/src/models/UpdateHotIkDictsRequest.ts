@@ -8,7 +8,7 @@ export class UpdateHotIkDictsRequest extends $dara.Model {
    * RequestBody
    * 
    * @example
-   * 请参见RequestBody中的示例
+   * Refer to the example in RequestBody.
    */
   body?: string;
   /**

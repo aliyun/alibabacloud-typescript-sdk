@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RestartCollectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 84B4038A-AF38-4BF4-9FAD-EA92A4FFF00A
@@ -13,9 +13,9 @@ export class RestartCollectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result. Valid values:
+   * The return result. Valid values:
    * 
-   * - true: The restart was successful.
+   * - true: The restart succeeded.
    * - false: The restart failed.
    * 
    * @example

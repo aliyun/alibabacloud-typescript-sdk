@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EstimatedRestartTimeRequest extends $dara.Model {
   /**
    * @remarks
-   * The restart parameters, such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.
+   * The restart parameters such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.
    * 
    * @example
    * {"restartType":"nodeIp","nodes":["172.16.xx.xx"],"blueGreenDep":true}
@@ -13,7 +13,7 @@ export class EstimatedRestartTimeRequest extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * Specifies whether to force a restart. Default value: false.
+   * Specifies whether the restart is forced. Default value: false.
    * 
    * @example
    * false

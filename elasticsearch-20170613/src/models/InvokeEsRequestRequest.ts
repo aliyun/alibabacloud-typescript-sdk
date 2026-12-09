@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InvokeEsRequestRequest extends $dara.Model {
   /**
    * @remarks
-   * The request body passed through to ES. Set this parameter based on the requirements of the target ES API. This parameter is not required for calls such as GET that do not have a request body.
+   * The request body passed through to Elasticsearch. Specify this parameter based on the requirements of the destination Elasticsearch API operation. This parameter is not required for API operations that do not have a request body, such as GET.
    * 
    * @example
    * {"query":{"match_all":{}}}
@@ -21,7 +21,7 @@ export class InvokeEsRequestRequest extends $dara.Model {
   credentialId?: string;
   /**
    * @remarks
-   * The HTTP method used to access ES. Default value: GET.
+   * The HTTP method used to access Elasticsearch. Default value: GET.
    * 
    * @example
    * GET
@@ -29,7 +29,7 @@ export class InvokeEsRequestRequest extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * The ES path to access. This parameter is required. The leading / can be omitted.
+   * The Elasticsearch path to access. This parameter is required. The leading slash (/) can be omitted.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class InvokeEsRequestRequest extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether to use the Alibaba Cloud ES system credential. Default value: false.
+   * Specifies whether to use the Alibaba Cloud Elasticsearch system credential. Default value: false.
    * 
    * @example
    * false

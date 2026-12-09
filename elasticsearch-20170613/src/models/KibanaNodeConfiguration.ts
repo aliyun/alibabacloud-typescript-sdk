@@ -8,12 +8,12 @@ export class KibanaNodeConfiguration extends $dara.Model {
    * The number of Kibana nodes.
    * 
    * @example
-   * 2
+   * 1
    */
   amount?: number;
   /**
    * @remarks
-   * The storage space of the Kibana node. Unit: GB.
+   * The storage capacity of the Kibana node. Unit: GB.
    * 
    * @example
    * 20

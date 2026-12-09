@@ -21,12 +21,12 @@ export class UpdateKibanaPvlNetworkRequest extends $dara.Model {
    * The client token that is used to ensure the idempotence of the request.
    * 
    * @example
-   * xxxx
+   * 12345678-1234-4321-8765-123456789abc
    */
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the Kibana private network connection.
+   * The Kibana private link ID.
    * 
    * @example
    * es-cn-vo93ngti8000a****-kibana-internal-internal

@@ -6,11 +6,17 @@ export class MigrationJobSourceCluster extends $dara.Model {
   /**
    * @remarks
    * instanceId
+   * 
+   * @example
+   * es-cn-1234567890abc****
    */
   instanceId?: string;
   /**
    * @remarks
    * type
+   * 
+   * @example
+   * CloudInstance
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -40,6 +46,9 @@ export class MigrationJobStatusResult extends $dara.Model {
   /**
    * @remarks
    * code
+   * 
+   * @example
+   * SOURCE_XPACK_CHECK
    */
   code?: string;
   /**
@@ -74,11 +83,17 @@ export class MigrationJobTargetCluster extends $dara.Model {
   /**
    * @remarks
    * type
+   * 
+   * @example
+   * es-cn-2345678901bcd****
    */
   instanceId?: string;
   /**
    * @remarks
    * type
+   * 
+   * @example
+   * CloudInstance
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -108,6 +123,9 @@ export class MigrationJob extends $dara.Model {
   /**
    * @remarks
    * currentState
+   * 
+   * @example
+   * FINAL
    */
   currentState?: string;
   /**
@@ -123,16 +141,25 @@ export class MigrationJob extends $dara.Model {
   /**
    * @remarks
    * endTime
+   * 
+   * @example
+   * 1767229200000
    */
   endTime?: number;
   /**
    * @remarks
    * migrationJobId
+   * 
+   * @example
+   * mj-cn-1234567890abc****
    */
   migrationJobId?: string;
   /**
    * @remarks
    * phase
+   * 
+   * @example
+   * FINISH
    */
   phase?: string;
   /**
@@ -143,6 +170,9 @@ export class MigrationJob extends $dara.Model {
   /**
    * @remarks
    * startTime
+   * 
+   * @example
+   * 1767225600000
    */
   startTime?: number;
   /**
@@ -158,6 +188,9 @@ export class MigrationJob extends $dara.Model {
   /**
    * @remarks
    * updateTime
+   * 
+   * @example
+   * 1767229200000
    */
   updateTime?: number;
   static names(): { [key: string]: string } {

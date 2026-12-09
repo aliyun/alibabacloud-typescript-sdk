@@ -14,8 +14,8 @@ export class UpdateLogstashRequestNodeSpec extends $dara.Model {
   /**
    * @remarks
    * The disk type. Valid values:
-   * - cloud_efficiency: ultra cloud disk
-   * - cloud_ssd: SSD cloud disk
+   * - cloud_efficiency: ultra disk
+   * - cloud_ssd: standard SSD
    * 
    * @example
    * cloud_efficiency

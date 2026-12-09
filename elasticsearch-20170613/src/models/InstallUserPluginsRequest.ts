@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InstallUserPluginsRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of custom plugins.
+   * The list of custom plugins to install.
    * 
    * @example
    * [
@@ -22,7 +22,7 @@ export class InstallUserPluginsRequest extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * Specifies whether to forcibly install custom user plugins. Default value: false. Instances with the legacy architecture do not support forced installation.
+   * Specifies whether to forcibly install the user-defined custom plugin. Default value: false. Instances with the legacy architecture do not support forced installation.
    */
   force?: boolean;
   static names(): { [key: string]: string } {

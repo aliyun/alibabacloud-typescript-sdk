@@ -31,8 +31,8 @@ export class GetEmonGrafanaDashboardsResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the list of Grafana dashboards is successfully retrieved. Valid values:
    * 
-   * - true: The retrieval succeeded.
-   * - false: The retrieval failed.
+   * - true: Succeeded.
+   * - false: Failed.
    * 
    * @example
    * true

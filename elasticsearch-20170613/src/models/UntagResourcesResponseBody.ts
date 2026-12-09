@@ -13,9 +13,9 @@ export class UntagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result:
+   * The returned result. Valid values:
    * 
-   * - true: The deletion was successful.
+   * - true: The deletion succeeded.
    * - false: The deletion failed.
    * 
    * @example

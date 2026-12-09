@@ -6,7 +6,7 @@ export class ListAllNodeResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The CPU usage.
-   * > When **extended** is set to **true** and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.
+   * > If **extended** is set to **true** and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.
    * 
    * @example
    * 4.2%
@@ -46,7 +46,7 @@ export class ListAllNodeResponseBodyResult extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The one-minute load average.
+   * The 1-minute load.
    * 
    * @example
    * 0.12
@@ -76,7 +76,15 @@ export class ListAllNodeResponseBodyResult extends $dara.Model {
   port?: number;
   /**
    * @remarks
-   * The zone where the node resides.
+   * The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.
+   * 
+   * @example
+   * spread
+   */
+  spreadState?: string;
+  /**
+   * @remarks
+   * The zone where the node is located.
    * 
    * @example
    * cn-hangzhou-i
@@ -92,6 +100,7 @@ export class ListAllNodeResponseBodyResult extends $dara.Model {
       loadOneM: 'loadOneM',
       nodeType: 'nodeType',
       port: 'port',
+      spreadState: 'spreadState',
       zoneId: 'zoneId',
     };
   }
@@ -106,6 +115,7 @@ export class ListAllNodeResponseBodyResult extends $dara.Model {
       loadOneM: 'string',
       nodeType: 'string',
       port: 'number',
+      spreadState: 'string',
       zoneId: 'string',
     };
   }
@@ -130,7 +140,7 @@ export class ListAllNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned results.
+   * The returned result.
    */
   result?: ListAllNodeResponseBodyResult[];
   static names(): { [key: string]: string } {

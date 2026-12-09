@@ -16,7 +16,7 @@ import { ZoneInfo } from "./ZoneInfo";
 export class ElasticsearchAdvancedSetting extends $dara.Model {
   /**
    * @remarks
-   * GC垃圾回收器名称。支持CMS和G1。
+   * The name of the garbage collector (GC). Valid values: CMS and G1.
    * 
    * @example
    * CMS

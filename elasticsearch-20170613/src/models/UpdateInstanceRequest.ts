@@ -23,12 +23,12 @@ export class UpdateInstanceRequest extends $dara.Model {
   elasticDataNodeConfiguration?: ElasticDataNodeConfiguration;
   /**
    * @remarks
-   * The index node configuration. This parameter is supported only by AI engine instances.
+   * The index node configuration. This configuration is supported only by AI engine instances.
    */
   indexNodeConfiguration?: IndexNodeConfiguration;
   /**
    * @remarks
-   * The edition type. Valid values:
+   * The edition. Valid values:
    * 
    * - x-pack: Commercial Edition.
    * - advanced: Advanced Edition.
@@ -65,14 +65,15 @@ export class UpdateInstanceRequest extends $dara.Model {
   nodeSpec?: NodeSpec;
   /**
    * @remarks
-   * The search node configuration. This parameter is supported only by AI engine instances.
+   * The search node configuration. This configuration is supported only by AI engine instances.
    */
   searchNodeConfiguration?: SearchNodeConfiguration;
   /**
    * @remarks
    * The update type. Valid values:
-   * - normal: In-place update.
-   * - blue_green: Blue-green update.
+   * 
+   * - normal: in-place update.
+   * - blue_green: blue-green update.
    * 
    * @example
    * blue_green
@@ -85,7 +86,7 @@ export class UpdateInstanceRequest extends $dara.Model {
   warmNodeConfiguration?: WarmNodeConfiguration;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 5A2CFF0E-5718-45B5-9D4D-70B3FF****
@@ -93,10 +94,10 @@ export class UpdateInstanceRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to force a restart. Valid values:
+   * Specifies whether to forcibly restart the cluster. Valid values:
    * 
-   * - true: Yes.
-   * - false: No. This is the default value.
+   * - true: yes.
+   * - false: no. Default value.
    * 
    * @example
    * false
@@ -106,8 +107,8 @@ export class UpdateInstanceRequest extends $dara.Model {
    * @remarks
    * The configuration change type. Valid values:
    * 
-   * - upgrade: Upgrades the configuration. This is the default value.
-   * - downgrade: Downgrades the configuration.
+   * - upgrade: upgrades the configuration. Default value.
+   * - downgrade: downgrades the configuration.
    * 
    * @example
    * upgrade

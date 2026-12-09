@@ -13,10 +13,9 @@ export class UpdateKibanaPvlNetworkResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result. Valid values:
-   * 
-   * - true: The operation is successful.
-   * - false: The operation fails.
+   * The execution result. Valid values:
+   * - true: The execution was successful.
+   * - false: The execution failed.
    * 
    * @example
    * true

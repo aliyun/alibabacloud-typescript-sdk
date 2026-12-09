@@ -8,7 +8,7 @@ export class UpdatePipelinesRequest extends $dara.Model {
    * The list of Logstash pipeline information to update.
    * 
    * @example
-   * [{"pipelineId":"test","config":"input {\\n\\n}\\nfilter {\\n\\n}\\noutput {\\n \\n}"}]
+   * [{"pipelineId":"test","config":"input {\n\n}\nfilter {\n\n}\noutput {\n \n}"}]
    */
   body?: string;
   /**

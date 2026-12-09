@@ -134,6 +134,9 @@ export class DescribeDiagnoseReportResponseBodyResultItems extends $dara.Model {
   /**
    * @remarks
    * The diagnostic details. This parameter is empty if details are not required.
+   * 
+   * @example
+   * {"result":"Everything is normal","name":"Cluster health","suggest":"","type":"TEXT","desc":"Check the cluster health status.","score":100,"state":"GREEN"}
    */
   detail?: { [key: string]: any };
   /**
@@ -165,7 +168,7 @@ export class DescribeDiagnoseReportResponseBodyResultItems extends $dara.Model {
    * The handling suggestion.
    * 
    * @example
-   * Pay attention to GC
+   * Monitor GC
    */
   suggest?: string;
   static names(): { [key: string]: string } {
@@ -218,7 +221,7 @@ export class DescribeDiagnoseReportResponseBodyResult extends $dara.Model {
   diagnoseItems?: DescribeDiagnoseReportResponseBodyResultDiagnoseItems[];
   /**
    * @remarks
-   * The diagnosis mode. Valid values: RULE and AGENT.
+   * The diagnostic mode. Valid values: RULE and AGENT.
    * 
    * @example
    * RULE
@@ -234,7 +237,7 @@ export class DescribeDiagnoseReportResponseBodyResult extends $dara.Model {
   health?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The instance ID of the diagnosed instance.
    * 
    * @example
    * es-cn-abc
@@ -255,7 +258,7 @@ export class DescribeDiagnoseReportResponseBodyResult extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The diagnosis status. Valid values: SUCCESS, FAILED, and RUNNING.
+   * The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.
    * 
    * @example
    * SUCCESS
@@ -263,7 +266,7 @@ export class DescribeDiagnoseReportResponseBodyResult extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The trigger method of the health diagnosis. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
+   * The trigger method for health diagnostics. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
    * 
    * @example
    * SYSTEM

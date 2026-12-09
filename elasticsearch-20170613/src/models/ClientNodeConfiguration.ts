@@ -25,7 +25,7 @@ export class ClientNodeConfiguration extends $dara.Model {
   disk?: number;
   /**
    * @remarks
-   * The storage type of the client node. Only cloud_efficiency (ultra cloud disk) is supported.
+   * The storage type of the client node. Only cloud_efficiency (ultra disk) is supported.
    * 
    * This parameter is required.
    * 

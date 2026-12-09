@@ -11,6 +11,9 @@ export class UpdateKeystoresRequest extends $dara.Model {
   /**
    * @remarks
    * Adds or updates the keystore.
+   * 
+   * @example
+   * {"xpack.security.authc.realms.ldap.ldap2.secure_bind_password":"ab3!51****!23D5ab"}
    */
   update?: { [key: string]: string };
   /**

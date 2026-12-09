@@ -15,7 +15,7 @@ import { WarmNodeConfiguration } from "./WarmNodeConfiguration";
 export class CreateInstanceRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the instance tag.
+   * The key of the tag.
    * 
    * @example
    * KeyTest
@@ -23,7 +23,7 @@ export class CreateInstanceRequestTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The value of the instance tag.
+   * The value of the tag.
    * 
    * @example
    * KeyValue
@@ -73,7 +73,7 @@ export class CreateInstanceRequest extends $dara.Model {
   elasticDataNodeConfiguration?: ElasticDataNodeConfiguration;
   /**
    * @remarks
-   * The access password of the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
+   * The access password of the instance. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
    * 
    * This parameter is required.
    * 
@@ -93,7 +93,7 @@ export class CreateInstanceRequest extends $dara.Model {
    * - 5.6_with_X-Pack
    * - 5.5.3_with_X-Pack
    * 
-   * > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actual supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
+   * > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actually supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
    * 
    * This parameter is required.
    * 
@@ -103,14 +103,14 @@ export class CreateInstanceRequest extends $dara.Model {
   esVersion?: string;
   /**
    * @remarks
-   * Only instances that use the AI engine support the configuration of index nodes.
+   * The configuration of the index node. This parameter is supported only for instances that use the AI engine.
    */
   indexNodeConfiguration?: IndexNodeConfiguration;
   /**
    * @remarks
    * The edition type. Valid values:
-   * - x-pack: Creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
-   * - IS: Creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
+   * - x-pack: creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
+   * - IS: creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
    * 
    * @example
    * advanced
@@ -120,20 +120,20 @@ export class CreateInstanceRequest extends $dara.Model {
    * @remarks
    * The configuration of the Kibana node.
    * 
-   * > You are strongly advised to enable the Kibana node.
+   * > We strongly recommend that you enable the Kibana node.
    */
   kibanaConfiguration?: KibanaNodeConfiguration;
   /**
    * @remarks
    * The configuration of the dedicated master node.
-   * > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+   * > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
    */
   masterConfiguration?: MasterNodeConfiguration;
   /**
    * @remarks
    * The network configuration.
    * 
-   * > You cannot specify an IP address whitelist when you create an instance.
+   * > You cannot specify an IP address whitelist when creating an instance.
    * 
    * This parameter is required.
    */
@@ -152,7 +152,7 @@ export class CreateInstanceRequest extends $dara.Model {
    * @remarks
    * The configuration of the data node.
    * 
-   * > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+   * > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
    */
   nodeSpec?: NodeSpec;
   /**
@@ -181,12 +181,12 @@ export class CreateInstanceRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * Only instances that use the AI engine support the configuration of query nodes.
+   * The configuration of the search node. This parameter is supported only for instances that use the AI engine.
    */
   searchNodeConfiguration?: SearchNodeConfiguration;
   /**
    * @remarks
-   * The instance tag labels.
+   * The instance label group.
    */
   tags?: CreateInstanceRequestTags[];
   /**
@@ -204,7 +204,7 @@ export class CreateInstanceRequest extends $dara.Model {
   zoneCount?: number;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.
    * 
    * @example
    * 5A2CFF0E-5718-45B5-9D4D-70B3FF****

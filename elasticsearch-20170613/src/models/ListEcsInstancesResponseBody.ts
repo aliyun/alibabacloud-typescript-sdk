@@ -38,7 +38,7 @@ export class ListEcsInstancesResponseBodyResultCollectorsConfigs extends $dara.M
    * The content of the file.
    * 
    * @example
-   * - key: log\\n title: Log file content\\n description: >\\n Contains log file lines.\\n ....
+   * - key: log\n title: Log file content\n description: >\n Contains log file lines.\n ....
    */
   content?: string;
   /**

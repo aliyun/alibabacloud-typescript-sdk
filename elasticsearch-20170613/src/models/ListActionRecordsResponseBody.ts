@@ -14,11 +14,17 @@ export class ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo extends 
   /**
    * @remarks
    * The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225650000
    */
   endTime?: number;
   /**
    * @remarks
-   * The exception information for the sub-phase.
+   * The exception information that occurred in the sub-phase.
+   * 
+   * @example
+   * Task execution timed out.
    */
   exception?: string;
   /**
@@ -48,11 +54,14 @@ export class ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo extends 
   /**
    * @remarks
    * The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225610000
    */
   startTime?: number;
   /**
    * @remarks
-   * The current state of the sub-phase.
+   * The current change status of the sub-phase.
    * 
    * @example
    * FINISHED
@@ -115,11 +124,17 @@ export class ListActionRecordsResponseBodyResultStatusInfo extends $dara.Model {
   /**
    * @remarks
    * The end time of the phase. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225660000
    */
   endTime?: number;
   /**
    * @remarks
-   * The exception information for the phase.
+   * The exception information that occurred in the phase.
+   * 
+   * @example
+   * Task execution timed out.
    */
   exception?: string;
   /**
@@ -149,11 +164,14 @@ export class ListActionRecordsResponseBodyResultStatusInfo extends $dara.Model {
   /**
    * @remarks
    * The start time of the phase. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225600000
    */
   startTime?: number;
   /**
    * @remarks
-   * The current state of the phase.
+   * The current change status of the phase.
    * 
    * @example
    * FINISHED
@@ -226,17 +244,27 @@ export class ListActionRecordsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The parameters used for the change.
+   * 
+   * @example
+   * {"force":"true"}
    */
   actionParams?: { [key: string]: any };
+  /**
+   * @remarks
+   * The list of internal processing paths used to obtain the final status of the change.
+   */
   actionResultAccessList?: string[];
   /**
    * @remarks
    * The end time of the change. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225660000
    */
   endTime?: number;
   /**
    * @remarks
-   * The ID of the Elasticsearch instance that was changed.
+   * The ID of the Elasticsearch instance where the change occurred.
    * 
    * @example
    * es-cn-nif24adwc0082****
@@ -277,8 +305,15 @@ export class ListActionRecordsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The field differences before and after the change.
+   * 
+   * @example
+   * {"nodeAmount":{"old":"2","now":"3"}}
    */
   recordDiff?: { [key: string]: any };
+  /**
+   * @remarks
+   * The list of associated asynchronous task or change order IDs for internal processing pipelines.
+   */
   recordIds?: string[];
   /**
    * @remarks
@@ -291,11 +326,14 @@ export class ListActionRecordsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The start time of the change. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1767225600000
    */
   startTime?: number;
   /**
    * @remarks
-   * The current state of the change.
+   * The current status of the change.
    * 
    * @example
    * FINISHED
@@ -314,6 +352,13 @@ export class ListActionRecordsResponseBodyResult extends $dara.Model {
    * user-123
    */
   userId?: string;
+  /**
+   * @remarks
+   * The additional user information for internal calls, represented as a JSON string.
+   * 
+   * @example
+   * {"innerapi":true}
+   */
   userInfo?: string;
   /**
    * @remarks

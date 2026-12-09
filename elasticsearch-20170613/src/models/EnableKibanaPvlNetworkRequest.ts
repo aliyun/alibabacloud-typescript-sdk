@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableKibanaPvlNetworkRequestVSwitchIdsZone extends $dara.Model {
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-bp194pz9iezj6h1n5****
@@ -13,7 +13,7 @@ export class EnableKibanaPvlNetworkRequestVSwitchIdsZone extends $dara.Model {
   vswitchId?: string;
   /**
    * @remarks
-   * The zone ID.
+   * The ID of the zone.
    * 
    * @example
    * cn-hangzhou-h
@@ -53,7 +53,7 @@ export class EnableKibanaPvlNetworkRequest extends $dara.Model {
   endpointName?: string;
   /**
    * @remarks
-   * Specifies whether to use a managed security group. If you use a managed security group, you do not need to specify the securityGroups parameter, and the system automatically creates a managed security group for you.
+   * Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.
    */
   managedSecurityGroup?: boolean;
   /**
@@ -68,7 +68,7 @@ export class EnableKibanaPvlNetworkRequest extends $dara.Model {
   vSwitchIdsZone?: EnableKibanaPvlNetworkRequestVSwitchIdsZone[];
   /**
    * @remarks
-   * The VPC instance ID.
+   * The VPC-connected instance ID.
    * 
    * @example
    * vpc-bp19ip2ocyv24w0e2****
@@ -79,7 +79,7 @@ export class EnableKibanaPvlNetworkRequest extends $dara.Model {
    * The client token that is used to ensure the idempotence of the request.
    * 
    * @example
-   * xxxxx
+   * 12345678-1234-4321-8765-123456789abc
    */
   clientToken?: string;
   static names(): { [key: string]: string } {

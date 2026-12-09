@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceIndicesResponseBodyHeaders extends $dara.Model {
   /**
    * @remarks
-   * The total number of indices in cloud-managed storage.
+   * The total number of indexes in cloud-managed storage.
    * 
    * @example
    * 15
@@ -13,7 +13,7 @@ export class ListInstanceIndicesResponseBodyHeaders extends $dara.Model {
   xManagedCount?: number;
   /**
    * @remarks
-   * The total size of indices in cloud-managed storage. Unit: bytes.
+   * The total size of indexes in cloud-managed storage. Unit: bytes.
    * 
    * @example
    * 18093942932
@@ -21,7 +21,7 @@ export class ListInstanceIndicesResponseBodyHeaders extends $dara.Model {
   xManagedStorageSize?: number;
   /**
    * @remarks
-   * The total number of OpenStore cold-phase indices.
+   * The total number of OpenStore cold-phase indexes.
    * 
    * @example
    * 5
@@ -29,7 +29,7 @@ export class ListInstanceIndicesResponseBodyHeaders extends $dara.Model {
   xOSSCount?: number;
   /**
    * @remarks
-   * The total size of OpenStore cold-phase indices for the instance. Unit: bytes.
+   * The total size of OpenStore cold-phase indexes for the instance. Unit: bytes.
    * 
    * @example
    * 9093942932
@@ -65,7 +65,7 @@ export class ListInstanceIndicesResponseBodyHeaders extends $dara.Model {
 export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the index, in ISO 8601 format and UTC time.
+   * The time when the index list was queried. The time is in UTC and follows the ISO 8601 standard.
    * 
    * @example
    * 2021-01-11T05:49:41.114Z
@@ -73,13 +73,13 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The health status of the index. Valid values:
+   * The running status of the index. Valid values:
    * 
-   * - green: healthy.
+   * - green: Healthy.
    * 
-   * - yellow: warning.
+   * - yellow: Warning.
    * 
-   * - red: unhealthy.
+   * - red: Abnormal.
    * 
    * @example
    * green
@@ -87,7 +87,7 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   health?: string;
   /**
    * @remarks
-   * The full lifecycle status of the index.
+   * The full lifecycle state of the current index.
    * 
    * @example
    * {    "indices": {         ".ds-console-2021.08.18-000002": {             "index": ".ds-console-2021.08.18-000002",             "managed": true,             "policy": "console",             "lifecycle_date_millis": 1629277498775,             "age": "2.64h",             "phase": "hot",             "phase_time_millis": 1629277450334,             "action": "complete",             "action_time_millis": 1629278605586,             "step": "complete",             "step_time_millis": 1629278605586,             "phase_execution": {                 "policy": "console",                 "phase_definition": {                     "min_age": "0s",                     "actions": {                         "rollover": {                             "max_size": "1gb",                             "max_age": "1d",                             "max_docs": 10000                         },                         "set_priority": {                             "priority": 1000                         }                     }                 },                 "version": 1,                 "modified_date_in_millis": 1629277370953             }         }     } }
@@ -103,13 +103,13 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   isManaged?: string;
   /**
    * @remarks
-   * The management status of the index. Valid values:
+   * The managed status of the index. Valid values:
    * 
-   * - following: managed.
+   * - following: The index is managed.
    * 
-   * - closing: unmanaging.
+   * - closing: The index is being unmanaged.
    * 
-   * - closed: unmanaged.
+   * - closed: The index is not managed.
    * 
    * @example
    * closing
@@ -117,7 +117,7 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   managedStatus?: string;
   /**
    * @remarks
-   * The index name.
+   * The name of the index.
    * 
    * @example
    * .kibana_task_manager_1
@@ -127,15 +127,15 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
    * @remarks
    * The current storage lifecycle phase. Valid values:
    * 
-   * - warm: the warm phase.
+   * - warm: The warm phase.
    * 
-   * - cold: the cold phase.
+   * - cold: The cold phase.
    * 
-   * - hot: the hot phase.
+   * - hot: The hot phase.
    * 
-   * - delete: the delete phase.
+   * - delete: The delete phase.
    * 
-   * An empty value indicates that the index is not managed by a lifecycle policy.
+   * > If this parameter is empty, the current index is not managed by a lifecycle policy.
    * 
    * @example
    * warm
@@ -143,7 +143,7 @@ export class ListInstanceIndicesResponseBodyResult extends $dara.Model {
   phase?: string;
   /**
    * @remarks
-   * The total storage space occupied by the index. Unit: bytes.
+   * The total storage space occupied by the current index. Unit: bytes.
    * 
    * @example
    * 49298589

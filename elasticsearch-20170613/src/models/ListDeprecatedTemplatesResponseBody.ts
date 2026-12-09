@@ -46,7 +46,7 @@ export class ListDeprecatedTemplatesResponseBodyResultTemplate extends $dara.Mod
    * The mappings configuration of the template.
    * 
    * @example
-   * "{\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}"
+   * "{\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}"
    */
   mappings?: string;
   /**
@@ -54,7 +54,7 @@ export class ListDeprecatedTemplatesResponseBodyResultTemplate extends $dara.Mod
    * The settings configuration of the template.
    * 
    * @example
-   * "{\\"index.number_of_shards\\":\\"1\\"}"
+   * "{\"index.number_of_shards\":\"1\"}"
    */
   settings?: string;
   static names(): { [key: string]: string } {

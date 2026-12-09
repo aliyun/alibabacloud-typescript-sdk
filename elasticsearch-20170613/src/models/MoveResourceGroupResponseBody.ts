@@ -34,9 +34,9 @@ export class MoveResourceGroupResponseBodyResultDictList extends $dara.Model {
    * @remarks
    * The dictionary type. Valid values:
    * 
-   * - STOP: Stopword dictionary.
-   * - MAIN: Main dictionary.
-   * - SYNONYMS: Synonym dictionary.
+   * - STOP: stopword dictionary.
+   * - MAIN: main dictionary.
+   * - SYNONYMS: synonym dictionary.
    * - ALI_WS: Alibaba Cloud dictionary.
    * 
    * @example
@@ -332,9 +332,9 @@ export class MoveResourceGroupResponseBodyResultSynonymsDicts extends $dara.Mode
    * @remarks
    * The dictionary type. Valid values:
    * 
-   * - STOP: Stopword dictionary.
-   * - MAIN: Main dictionary.
-   * - SYNONYMS: Synonym dictionary.
+   * - STOP: stopword dictionary.
+   * - MAIN: main dictionary.
+   * - SYNONYMS: synonym dictionary.
    * - ALI_WS: Alibaba Cloud dictionary.
    * 
    * @example
@@ -371,7 +371,7 @@ export class MoveResourceGroupResponseBodyResultSynonymsDicts extends $dara.Mode
 export class MoveResourceGroupResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+   * The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
    * 
    * @example
    * 2020-07-06T10:18:48.662Z
@@ -455,15 +455,15 @@ export class MoveResourceGroupResponseBodyResult extends $dara.Model {
   nodeAmount?: number;
   /**
    * @remarks
-   * The data node configurations.
+   * The configurations of data nodes.
    */
   nodeSpec?: MoveResourceGroupResponseBodyResultNodeSpec;
   /**
    * @remarks
    * The billing method of the instance. Valid values:
    * 
-   * - prepaid: Subscription.
-   * - postpaid: Pay-as-you-go.
+   * - prepaid: subscription.
+   * - postpaid: pay-as-you-go.
    * 
    * @example
    * postpaid
@@ -505,7 +505,7 @@ export class MoveResourceGroupResponseBodyResult extends $dara.Model {
   synonymsDicts?: MoveResourceGroupResponseBodyResultSynonymsDicts[];
   /**
    * @remarks
-   * The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+   * The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
    * 
    * @example
    * 2018-07-18T10:10:04.484Z
@@ -597,7 +597,7 @@ export class MoveResourceGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result.
+   * The returned result.
    */
   result?: MoveResourceGroupResponseBodyResult;
   static names(): { [key: string]: string } {

@@ -13,10 +13,10 @@ export class InvokeEsRequestResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The response content returned as-is from ES. The structure is determined by the ES API being called.
+   * The response content returned as-is by Elasticsearch. The structure is determined by the called Elasticsearch API operation.
    * 
    * @example
-   * {"esResult":{"took":5,"timed_out":false,"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"my-index","_id":"1","_score":1.0,"_source":{"title":"Wireless Bluetooth Headphones"}}]}}}
+   * {"esResult":{"took":5,"timed_out":false,"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"my-index","_id":"1","_score":1.0,"_source":{"title":"Wireless Bluetooth headphones"}}]}}}
    */
   result?: any;
   static names(): { [key: string]: string } {

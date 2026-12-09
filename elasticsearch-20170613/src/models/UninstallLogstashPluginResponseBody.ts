@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UninstallLogstashPluginResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response headers returned by this call.
+   * The response headers for this call.
+   * 
+   * @example
+   * {}
    */
   headers?: { [key: string]: any };
   /**
@@ -18,7 +21,7 @@ export class UninstallLogstashPluginResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The names of the Logstash plugins uninstalled by this request.
+   * The list of names of the Logstash plugins uninstalled in this request.
    */
   result?: string[];
   static names(): { [key: string]: string } {

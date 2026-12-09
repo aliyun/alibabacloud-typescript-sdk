@@ -69,9 +69,9 @@ export class ListDiagnoseReportResponseBodyResultDiagnoseItemsDetail extends $da
    * @remarks
    * The type of the diagnostic result. Valid values:
    * 
-   * - TEXT: text description
-   * - CONSOLE_API: triggered by the console
-   * - ES_API: triggered by the API
+   * - TEXT: Text description.
+   * - CONSOLE_API: Triggered by the console.
+   * - ES_API: Triggered by the API.
    * 
    * @example
    * ES_API
@@ -168,6 +168,9 @@ export class ListDiagnoseReportResponseBodyResultItems extends $dara.Model {
   /**
    * @remarks
    * The diagnostic details. This field is empty if details are not requested.
+   * 
+   * @example
+   * {"result":"Everything is normal","name":"Cluster health","suggest":"","type":"TEXT","desc":"Check the cluster health status.","score":100,"state":"GREEN"}
    */
   detail?: { [key: string]: any };
   /**
@@ -297,11 +300,11 @@ export class ListDiagnoseReportResponseBodyResult extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The trigger method for health diagnostics. Valid values:
+   * The trigger method for the health diagnosis. Valid values:
    * 
-   * - SYSTEM: automatically triggered by the system
-   * - INNER: internally triggered
-   * - USER: manually triggered by the user
+   * - SYSTEM: Automatically triggered by the system.
+   * - INNER: Internally triggered.
+   * - USER: Manually triggered by the user.
    * 
    * @example
    * USER

@@ -11,7 +11,6 @@ export class ReadWritePolicy extends $dara.Model {
    * - false: does not automatically generate a primary key.
    * 
    * >Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.
-   * .
    * 
    * @example
    * true

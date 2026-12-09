@@ -46,9 +46,8 @@ export class DescribeLogstashResponseBodyResultZoneInfos extends $dara.Model {
   /**
    * @remarks
    * The status of the zone. Valid values:
-   * 
-   * - ISOLATION: Offline.
-   * - NORMAL: Normal.
+   * - ISOLATION: The zone is offline.
+   * - NORMAL: The zone is running normally.
    * 
    * @example
    * NORMAL
@@ -91,7 +90,7 @@ export class DescribeLogstashResponseBodyResultEndpointList extends $dara.Model 
    * The IP address of the node.
    * 
    * @example
-   * ``172.16.**.**``
+   * `172.16.**.**`
    */
   host?: string;
   /**
@@ -138,7 +137,7 @@ export class DescribeLogstashResponseBodyResultEndpointList extends $dara.Model 
 export class DescribeLogstashResponseBodyResultNetworkConfig extends $dara.Model {
   /**
    * @remarks
-   * The network type. Only VPC is supported.
+   * The network type. Currently, only VPC is supported.
    * 
    * @example
    * vpc
@@ -206,10 +205,9 @@ export class DescribeLogstashResponseBodyResultNodeSpec extends $dara.Model {
   disk?: number;
   /**
    * @remarks
-   * Specifies whether cloud disk encryption is used. Valid values:
-   * 
-   * - true: Yes.
-   * - false: No.
+   * Specifies whether cloud disk encryption is enabled. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * true
@@ -261,7 +259,7 @@ export class DescribeLogstashResponseBodyResultNodeSpec extends $dara.Model {
 export class DescribeLogstashResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The extended configurations of the Logstash instance.
+   * The list of extended configurations for the Logstash instance.
    */
   extendConfigs?: { [key: string]: any }[];
   /**
@@ -348,9 +346,8 @@ export class DescribeLogstashResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The billing method of the instance. Valid values:
-   * 
-   * - prepaid: Subscription.
-   * - postpaid: Pay-as-you-go.
+   * - prepaid: subscription
+   * - postpaid: pay-as-you-go
    * 
    * @example
    * prepaid
@@ -359,11 +356,10 @@ export class DescribeLogstashResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The status of the instance. Valid values:
-   * 
-   * - active: Normal.
-   * - activating: Activating.
-   * - inactive: Frozen.
-   * - invalid: Invalid.
+   * - active: The instance is running normally.
+   * - activating: The instance is being activated.
+   * - inactive: The instance is frozen.
+   * - invalid: The instance is invalid.
    * 
    * @example
    * active

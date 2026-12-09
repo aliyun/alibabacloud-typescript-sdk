@@ -8,7 +8,7 @@ export class CreateIndexTemplateRequestTemplate extends $dara.Model {
    * The aliases.
    * 
    * @example
-   * {\\"mydata\\":{}}
+   * {\"mydata\":{}}
    */
   aliases?: string;
   /**
@@ -16,7 +16,7 @@ export class CreateIndexTemplateRequestTemplate extends $dara.Model {
    * The mappings.
    * 
    * @example
-   * {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+   * {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
    */
   mappings?: string;
   /**
@@ -24,7 +24,7 @@ export class CreateIndexTemplateRequestTemplate extends $dara.Model {
    * The settings.
    * 
    * @example
-   * {\\"index.number_of_shards\\":\\"1\\"}
+   * {\"index.number_of_shards\":\"1\"}
    */
   settings?: string;
   static names(): { [key: string]: string } {
@@ -76,7 +76,7 @@ export class CreateIndexTemplateRequest extends $dara.Model {
   dataStream?: boolean;
   /**
    * @remarks
-   * The life epoch Policy Name.
+   * The name of the lifecycle policy.
    * 
    * @example
    * policy-1

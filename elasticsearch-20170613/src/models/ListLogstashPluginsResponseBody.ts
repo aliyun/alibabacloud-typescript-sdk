@@ -37,7 +37,7 @@ export class ListLogstashPluginsResponseBodyResult extends $dara.Model {
   specificationUrl?: string;
   /**
    * @remarks
-   * Creation status of the plugin. Valid values:
+   * The plugin status. Valid values:
    * 
    * - INSTALLED: Installed.
    * - UNINSTALLED: Not installed.

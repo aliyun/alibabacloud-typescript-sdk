@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAckOperatorResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The Operator installation status. Valid values:
+   * The installation status of the Operator. Valid values:
    * 
    * - deployed: Installed.
    * - not-deploy: Not installed.
@@ -18,7 +18,7 @@ export class DescribeAckOperatorResponseBodyResult extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The Operator version.
+   * The version of the Operator.
    * 
    * @example
    * 1

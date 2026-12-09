@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListAllNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return monitoring information for nodes. Valid values:
+   * Specifies whether to return the monitoring information of the nodes. Valid values:
    * 
-   * - true (default): Returns monitoring information.
+   * - true: Returns the monitoring information. This is the default value.
    * 
-   * - false: Does not return monitoring information.
+   * - false: Does not return the monitoring information.
    * 
    * @example
    * false

@@ -65,7 +65,7 @@ export class ListStatsEventRecordsResponseBodyResultResult extends $dara.Model {
 export class ListStatsEventRecordsResponseBodyResult extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   result?: ListStatsEventRecordsResponseBodyResultResult[];
   /**
@@ -113,7 +113,7 @@ export class ListStatsEventRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   result?: ListStatsEventRecordsResponseBodyResult;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSearchLogRequest extends $dara.Model {
   /**
    * @remarks
-   * The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\\] are queried.
+   * The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\] are queried.
    * 
    * @example
    * 1531910852074
@@ -34,7 +34,7 @@ export class ListSearchLogRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * host:``172.16.**.**`` AND content:netty
+   * host:`172.16.**.**` AND content:netty
    */
   query?: string;
   /**

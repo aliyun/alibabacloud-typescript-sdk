@@ -2,12 +2,13 @@
 import * as $dara from '@darabonba/typescript';
 import { IndexNodeConfiguration } from "./IndexNodeConfiguration";
 import { SearchNodeConfiguration } from "./SearchNodeConfiguration";
+import { WarmNodeConfiguration } from "./WarmNodeConfiguration";
 
 
 export class ListInstanceResponseBodyHeaders extends $dara.Model {
   /**
    * @remarks
-   * The total number of instances.
+   * The total number of instance records.
    * 
    * @example
    * 10
@@ -61,7 +62,7 @@ export class ListInstanceResponseBodyResultClientNodeConfiguration extends $dara
   diskType?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * @example
    * elasticsearch.sn2ne.large
@@ -124,7 +125,9 @@ export class ListInstanceResponseBodyResultElasticDataNodeConfiguration extends 
   /**
    * @remarks
    * Indicates whether cloud disk encryption is enabled for the node. Valid values:
+   * 
    * - true: Enabled.
+   * 
    * - false: Disabled.
    * 
    * @example
@@ -134,8 +137,11 @@ export class ListInstanceResponseBodyResultElasticDataNodeConfiguration extends 
   /**
    * @remarks
    * The storage type of the node. Valid values:
+   * 
    * - cloud_ssd: Standard SSD.
+   * 
    * - cloud_essd: ESSD.
+   * 
    * - cloud_efficiency: Ultra disk.
    * 
    * @example
@@ -144,7 +150,7 @@ export class ListInstanceResponseBodyResultElasticDataNodeConfiguration extends 
   diskType?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * @example
    * elasticsearch.sn2ne.large
@@ -216,7 +222,7 @@ export class ListInstanceResponseBodyResultKibanaConfiguration extends $dara.Mod
   diskType?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * @example
    * elasticsearch.n4.small
@@ -286,7 +292,7 @@ export class ListInstanceResponseBodyResultMasterConfiguration extends $dara.Mod
   diskType?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * @example
    * elasticsearch.sn2ne.large
@@ -345,11 +351,7 @@ export class ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList extends
   ips?: string[];
   /**
    * @remarks
-   * The network type. Valid values:
-   * - PRIVATE_ES: Elasticsearch private network.
-   * - PUBLIC_KIBANA: Kibana public network.
-   * - PUBLIC_ES: Elasticsearch public network.
-   * - PRIVATE_KIBANA: Kibana private network.
+   * The network type. PRIVATE_ES: Elasticsearch internal network. PUBLIC_KIBANA: Kibana Internet. PUBLIC_ES: Elasticsearch Internet. PRIVATE_KIBANA: Kibana internal network.
    * 
    * @example
    * PUBLIC_KIBANA
@@ -386,7 +388,7 @@ export class ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList extends
 export class ListInstanceResponseBodyResultNetworkConfig extends $dara.Model {
   /**
    * @remarks
-   * The network type. Only virtual private clouds (VPCs) are supported.
+   * The network type. Only VPC is supported.
    * 
    * @example
    * vpc
@@ -394,7 +396,7 @@ export class ListInstanceResponseBodyResultNetworkConfig extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-abc
@@ -402,7 +404,7 @@ export class ListInstanceResponseBodyResultNetworkConfig extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * The zone where the instance resides.
+   * The zone where the instance is deployed.
    * 
    * @example
    * cn-hangzhou-e
@@ -410,7 +412,7 @@ export class ListInstanceResponseBodyResultNetworkConfig extends $dara.Model {
   vsArea?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-def
@@ -418,7 +420,7 @@ export class ListInstanceResponseBodyResultNetworkConfig extends $dara.Model {
   vswitchId?: string;
   /**
    * @remarks
-   * The public and private network whitelist group settings for the cluster.
+   * The whitelist group settings for the public and internal networks of the cluster.
    */
   whiteIpGroupList?: ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList[];
   static names(): { [key: string]: string } {
@@ -465,6 +467,7 @@ export class ListInstanceResponseBodyResultNodeSpec extends $dara.Model {
   /**
    * @remarks
    * Indicates whether disk encryption is enabled. Valid values:
+   * 
    * - true: Enabled.
    * - false: Disabled.
    * 
@@ -474,9 +477,9 @@ export class ListInstanceResponseBodyResultNodeSpec extends $dara.Model {
   diskEncryption?: boolean;
   /**
    * @remarks
-   * The storage preference. Default value: high_availability. Valid values:
+   * The storage preference settings. Default value: high_availability. Valid values:
    * - high_availability: High availability.
-   * - high_cost_performance: High cost-effectiveness.
+   * - high_cost_performance: High cost performance.
    * 
    * @example
    * high_availability
@@ -485,7 +488,9 @@ export class ListInstanceResponseBodyResultNodeSpec extends $dara.Model {
   /**
    * @remarks
    * The storage type of the node. Valid values:
+   * 
    * - cloud_ssd: Standard SSD.
+   * 
    * - cloud_efficiency: Ultra disk.
    * 
    * @example
@@ -494,7 +499,7 @@ export class ListInstanceResponseBodyResultNodeSpec extends $dara.Model {
   diskType?: string;
   /**
    * @remarks
-   * The performance level (PL) of the ESSD cloud disk. This parameter is required when diskType is set to cloud_essd, and does not apply to a standard SSD. Valid values: PL1, PL2, and PL3.
+   * The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.
    * 
    * @example
    * PL1
@@ -502,7 +507,7 @@ export class ListInstanceResponseBodyResultNodeSpec extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+   * The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
    * 
    * @example
    * elasticsearch.n4.small
@@ -592,9 +597,7 @@ export class ListInstanceResponseBodyResultTags extends $dara.Model {
 export class ListInstanceResponseBodyResultZoneInfos extends $dara.Model {
   /**
    * @remarks
-   * The status of the zone. Valid values:
-   * - NORMAL: Normal.
-   * - ISOLATION: Isolated.
+   * The zone status. Valid values: NORMAL: Normal. ISOLATION: Isolated.
    * 
    * @example
    * NORMAL
@@ -635,7 +638,9 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * Indicates whether dedicated master nodes are included. Valid values:
+   * 
    * - true: Included.
+   * 
    * - false: Not included.
    * 
    * @example
@@ -646,7 +651,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
    * @remarks
    * The deployment mode and architecture type. Valid values:
    * - exclusive: Basic management and control.
-   * - public: Cloud-native management and control.
+   * - public: Cloud-native new management and control.
    * 
    * @example
    * public
@@ -654,7 +659,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   archType?: string;
   /**
    * @remarks
-   * The client node configuration.
+   * The configuration of the client node.
    */
   clientNodeConfiguration?: ListInstanceResponseBodyResultClientNodeConfiguration;
   /**
@@ -668,7 +673,9 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * **[Deprecated]** Indicates whether dedicated master nodes are included. Valid values:
+   * 
    * - true: Included.
+   * 
    * - false: Not included.
    * 
    * @example
@@ -693,7 +700,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The elastic data node configuration.
+   * The configuration of elastic data nodes.
    */
   elasticDataNodeConfiguration?: ListInstanceResponseBodyResultElasticDataNodeConfiguration;
   /**
@@ -719,7 +726,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   extendConfigs?: { [key: string]: any }[];
   /**
    * @remarks
-   * The index node information. This is supported only by AI engine instances.
+   * The index node configuration. This is supported only by AI engine instances.
    */
   indexNodeConfiguration?: IndexNodeConfiguration;
   /**
@@ -740,22 +747,22 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   isNewDeployment?: string;
   /**
    * @remarks
-   * The Kibana node configuration.
+   * The configuration of the Kibana node.
    */
   kibanaConfiguration?: ListInstanceResponseBodyResultKibanaConfiguration;
   /**
    * @remarks
-   * The public network access whitelist for the Kibana node of the cluster.
+   * The public network access whitelist for Kibana nodes in the cluster.
    */
   kibanaIPWhitelist?: string[];
   /**
    * @remarks
-   * The private network access whitelist for the Kibana node of the cluster.
+   * The private network access whitelist for Kibana nodes in the cluster.
    */
   kibanaPrivateIPWhitelist?: string[];
   /**
    * @remarks
-   * The master node configuration.
+   * The configuration of the master node.
    */
   masterConfiguration?: ListInstanceResponseBodyResultMasterConfiguration;
   /**
@@ -773,13 +780,15 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   nodeAmount?: number;
   /**
    * @remarks
-   * The data node configurations.
+   * The configuration of data nodes.
    */
   nodeSpec?: ListInstanceResponseBodyResultNodeSpec;
   /**
    * @remarks
    * The billing method of the instance. Valid values:
+   * 
    * - **prepaid**: Subscription.
+   * 
    * - **postpaid**: Pay-as-you-go.
    * 
    * @example
@@ -797,9 +806,12 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The status of the pay-as-you-go service attached to a subscription instance. Valid values:
+   * The status of the pay-as-you-go service added to a subscription instance. Valid values:
+   * 
    * - **active**: Normal.
+   * 
    * - **closed**: Disabled.
+   * 
    * - **indebt**: Frozen due to overdue payments.
    * 
    * @example
@@ -821,12 +833,12 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The public access whitelist for the Elasticsearch cluster.
+   * The public network access whitelist for the Elasticsearch cluster.
    */
   publicIpWhitelist?: string[];
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aekzvowej3i****
@@ -848,10 +860,15 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   /**
    * @remarks
    * The status of the instance. Valid values:
+   * 
    * - active: Normal.
+   * 
    * - activating: Activating.
+   * 
    * - inactive: Frozen.
+   * 
    * - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
+   * 
    * - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
    * 
    * @example
@@ -860,7 +877,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The instance tags.
+   * The instance labels.
    */
   tags?: ListInstanceResponseBodyResultTags[];
   /**
@@ -873,12 +890,13 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-bp1uag5jj38c****
    */
   vpcInstanceId?: string;
+  warmNodeConfiguration?: WarmNodeConfiguration;
   /**
    * @remarks
    * The number of zones.
@@ -928,6 +946,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
       tags: 'tags',
       updatedAt: 'updatedAt',
       vpcInstanceId: 'vpcInstanceId',
+      warmNodeConfiguration: 'warmNodeConfiguration',
       zoneCount: 'zoneCount',
       zoneInfos: 'zoneInfos',
     };
@@ -969,6 +988,7 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
       tags: { 'type': 'array', 'itemType': ListInstanceResponseBodyResultTags },
       updatedAt: 'string',
       vpcInstanceId: 'string',
+      warmNodeConfiguration: WarmNodeConfiguration,
       zoneCount: 'number',
       zoneInfos: { 'type': 'array', 'itemType': ListInstanceResponseBodyResultZoneInfos },
     };
@@ -1016,6 +1036,9 @@ export class ListInstanceResponseBodyResult extends $dara.Model {
     }
     if(Array.isArray(this.tags)) {
       $dara.Model.validateArray(this.tags);
+    }
+    if(this.warmNodeConfiguration && typeof (this.warmNodeConfiguration as any).validate === 'function') {
+      (this.warmNodeConfiguration as any).validate();
     }
     if(Array.isArray(this.zoneInfos)) {
       $dara.Model.validateArray(this.zoneInfos);

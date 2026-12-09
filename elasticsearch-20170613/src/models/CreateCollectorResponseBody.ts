@@ -35,7 +35,7 @@ export class CreateCollectorResponseBodyResult extends $dara.Model {
 export class CreateCollectorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 8466BDFB-C513-4B8D-B4E3-5AB256AB****

@@ -48,7 +48,7 @@ export class UpdateInstanceChargeTypeRequestPaymentInfo extends $dara.Model {
 export class UpdateInstanceChargeTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The billing information of the instance after the conversion.
+   * The billing information of the instance after the conversion. This parameter is required only when the target billing method is subscription.
    */
   paymentInfo?: UpdateInstanceChargeTypeRequestPaymentInfo;
   /**

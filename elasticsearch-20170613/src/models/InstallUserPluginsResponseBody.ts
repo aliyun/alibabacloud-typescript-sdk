@@ -13,7 +13,7 @@ export class InstallUserPluginsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of custom user plugins submitted for installation.
+   * The list of user-defined custom plugins submitted for installation.
    */
   result?: string[];
   static names(): { [key: string]: string } {

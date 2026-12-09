@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSnapshotSettingRequest extends $dara.Model {
   /**
    * @remarks
-   * The data backup configuration, including the automatic backup start time and the scheduled backup switch.
+   * The data backup configuration, including the start time for automatic backups and the scheduled backup toggle.
    * 
    * @example
    * {

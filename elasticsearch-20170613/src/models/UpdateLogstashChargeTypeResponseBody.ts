@@ -13,7 +13,7 @@ export class UpdateLogstashChargeTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The return result. Valid values:
+   * The result. Valid values:
    * 
    * - true: The conversion succeeded.
    * - false: The conversion failed.

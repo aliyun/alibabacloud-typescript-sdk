@@ -35,7 +35,7 @@ export class ListComponentIndicesResponseBodyHeaders extends $dara.Model {
 export class ListComponentIndicesResponseBodyResultContentTemplateSettingsIndexLifecycle extends $dara.Model {
   /**
    * @remarks
-   * The Policy Name of the lifecycle epoch.
+   * The name of the lifecycle policy.
    * 
    * @example
    * synthetics

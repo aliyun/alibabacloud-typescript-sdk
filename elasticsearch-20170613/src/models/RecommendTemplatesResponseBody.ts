@@ -8,7 +8,7 @@ export class RecommendTemplatesResponseBodyResult extends $dara.Model {
    * The template configuration content.
    * 
    * @example
-   * {\\n\\t\\"persistent\\": {\\n\\t\\t\\"search\\": {\\n\\t\\t\\t\\"max_buckets\\": \\"10000\\"\\n\\t\\t}\\n\\t}\\n}
+   * {\n\t\"persistent\": {\n\t\t\"search\": {\n\t\t\t\"max_buckets\": \"10000\"\n\t\t}\n\t}\n}
    */
   content?: string;
   /**

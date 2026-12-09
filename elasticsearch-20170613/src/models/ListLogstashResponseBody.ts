@@ -161,7 +161,7 @@ export class ListLogstashResponseBodyResultNodeSpec extends $dara.Model {
   diskType?: string;
   /**
    * @remarks
-   * The instance type.
+   * The node specifications.
    * 
    * @example
    * logstash.n4.small
