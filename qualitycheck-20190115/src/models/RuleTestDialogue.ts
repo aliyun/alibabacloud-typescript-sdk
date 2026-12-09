@@ -149,7 +149,7 @@ export class RuleTestDialogue extends $dara.Model {
    * group
    * 
    * @example
-   * xx
+   * 123abc456
    */
   userGroup?: string;
   static names(): { [key: string]: string } {

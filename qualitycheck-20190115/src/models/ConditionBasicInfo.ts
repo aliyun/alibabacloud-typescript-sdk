@@ -237,7 +237,7 @@ export class ConditionBasicInfo extends $dara.Model {
    * User group
    * 
    * @example
-   * xxxx
+   * 1234abc56
    */
   userGroup?: string;
   static names(): { [key: string]: string } {

@@ -4,13 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetHttpEventConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The workspace ID.
+   * 
    * @example
    * 123456
    */
   baseMeAgentId?: number;
   /**
+   * @remarks
+   * The complete JSON string of the request parameters.
+   * 
    * @example
-   * {"id":"配置ID"}
+   * {"id":"Configuration ID"}
    */
   jsonStr?: string;
   static names(): { [key: string]: string } {

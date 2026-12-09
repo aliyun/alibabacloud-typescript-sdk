@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateHttpEventConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The workspace ID.
+   * 
    * @example
    * 123456
    */
   baseMeAgentId?: number;
   /**
+   * @remarks
+   * The request parameters as a complete JSON string.
+   * 
    * @example
    * {
    *     "switchFlag": true,

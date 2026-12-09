@@ -390,7 +390,7 @@ export class RuleCountInfo extends $dara.Model {
    * The user group.
    * 
    * @example
-   * xxxx
+   * 123abc456
    */
   userGroup?: string;
   static names(): { [key: string]: string } {

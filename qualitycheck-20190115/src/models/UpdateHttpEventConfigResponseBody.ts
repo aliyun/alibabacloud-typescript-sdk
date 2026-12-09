@@ -4,26 +4,41 @@ import * as $dara from '@darabonba/typescript';
 
 export class UpdateHttpEventConfigResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The result code. A value of 200 indicates success. Other values indicate failure and can be used to identify the cause.
+   * 
    * @example
    * 200
    */
   code?: string;
   /**
+   * @remarks
+   * The configuration ID.
+   * 
    * @example
    * 4
    */
   data?: string;
   /**
+   * @remarks
+   * The error details returned when the request fails. The value is successful when the request succeeds.
+   * 
    * @example
    * successful
    */
   message?: string;
   /**
+   * @remarks
+   * Id of the request
+   * 
    * @example
    * 9987D326-83D9-4A42-B9A5-0B27F9B40539
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful. A value of true indicates success. A value of false or null indicates failure.
+   * 
    * @example
    * true
    */

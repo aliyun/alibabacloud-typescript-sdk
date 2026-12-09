@@ -619,7 +619,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建HTTP回调事件配置
+   * Creates an HTTP callback event configuration.
    * 
    * @param request - CreateHttpEventConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -654,7 +654,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建HTTP回调事件配置
+   * Creates an HTTP callback event configuration.
    * 
    * @param request - CreateHttpEventConfigRequest
    * @returns CreateHttpEventConfigResponse
@@ -2348,7 +2348,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取HTTP回调事件配置
+   * Retrieves the HTTP callback event configuration.
    * 
    * @param request - GetHttpEventConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2383,7 +2383,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取HTTP回调事件配置
+   * Retrieves the HTTP callback event configuration.
    * 
    * @param request - GetHttpEventConfigRequest
    * @returns GetHttpEventConfigResponse
@@ -2532,7 +2532,9 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the next file details for manual verification.
+   * Retrieves the details of the next file for manual verification.
+   * 
+   * @deprecated OpenAPI GetNextResultToVerify is deprecated
    * 
    * @param request - GetNextResultToVerifyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2567,11 +2569,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the next file details for manual verification.
+   * Retrieves the details of the next file for manual verification.
+   * 
+   * @deprecated OpenAPI GetNextResultToVerify is deprecated
    * 
    * @param request - GetNextResultToVerifyRequest
    * @returns GetNextResultToVerifyResponse
    */
+  // Deprecated
   async getNextResultToVerify(request: $_model.GetNextResultToVerifyRequest): Promise<$_model.GetNextResultToVerifyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getNextResultToVerifyWithOptions(request, runtime);
@@ -4757,7 +4762,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 测试HTTP回调事件配置
+   * Tests the HTTP callback event configuration.
    * 
    * @param request - TestHttpEventConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4792,7 +4797,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 测试HTTP回调事件配置
+   * Tests the HTTP callback event configuration.
    * 
    * @param request - TestHttpEventConfigRequest
    * @returns TestHttpEventConfigResponse
@@ -4992,7 +4997,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改HTTP回调事件配置
+   * Updates the HTTP callback event configuration.
    * 
    * @param request - UpdateHttpEventConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5027,7 +5032,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改HTTP回调事件配置
+   * Updates the HTTP callback event configuration.
    * 
    * @param request - UpdateHttpEventConfigRequest
    * @returns UpdateHttpEventConfigResponse

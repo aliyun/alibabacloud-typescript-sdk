@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class TestHttpEventConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The workspace ID.
+   * 
    * @example
    * 123456
    */
   baseMeAgentId?: number;
   /**
+   * @remarks
+   * The complete JSON string of the request parameters.
+   * 
    * @example
    * {
    *     "callbackUrl": "http://123213.com",

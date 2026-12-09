@@ -657,6 +657,8 @@ export class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo
 export class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo extends $dara.Model {
   complainHistories?: GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfoComplainHistories;
   complainable?: boolean;
+  rid?: number;
+  ruleName?: string;
   scoreId?: number;
   scoreNum?: number;
   scoreSubId?: number;
@@ -665,6 +667,8 @@ export class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo
     return {
       complainHistories: 'ComplainHistories',
       complainable: 'Complainable',
+      rid: 'Rid',
+      ruleName: 'RuleName',
       scoreId: 'ScoreId',
       scoreNum: 'ScoreNum',
       scoreSubId: 'ScoreSubId',
@@ -676,6 +680,8 @@ export class GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo
     return {
       complainHistories: GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfoComplainHistories,
       complainable: 'boolean',
+      rid: 'number',
+      ruleName: 'string',
       scoreId: 'number',
       scoreNum: 'number',
       scoreSubId: 'number',
