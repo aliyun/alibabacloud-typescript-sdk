@@ -13,7 +13,7 @@ export class ListConsumeSummaryRequestCommonFilters extends $dara.Model {
   filterField?: string;
   /**
    * @remarks
-   * The operator. Default value: `IN`. `IN` indicates inclusion or exact match, `NOT` indicates exclusion, and `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
+   * The operator. Default value: `IN`. `IN` indicates inclusion or exact match. `NOT` indicates exclusion. `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
    * 
    * @example
    * IN
@@ -101,7 +101,9 @@ export class ListConsumeSummaryRequestEcIdAccountIds extends $dara.Model {
 export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   /**
    * @remarks
-   * The end time. For monthly queries, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`. For daily queries, this parameter is required and formatted as `yyyy-MM-dd`. The end date cannot be earlier than the start date, and both dates must be in the same month.
+   * The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`.
+   * 
+   * For a daily query, this parameter is required and formatted as `yyyy-MM-dd`. It cannot be earlier than the start date, and the start and end dates must be in the same month.
    * 
    * @example
    * 2026-10-07
@@ -109,9 +111,7 @@ export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The time granularity. Valid values:
-   * - `MONTHLY`: Aggregates data by month.
-   * - `DAILY`: Aggregates data by day.
+   * The time granularity. Valid values: `MONTHLY`: Summarizes by month. `DAILY`: Summarizes by day.
    * 
    * @example
    * DAILY
@@ -119,7 +119,9 @@ export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * The start time. The format is `yyyy-MM` for monthly queries and `yyyy-MM-dd` for daily queries.
+   * The start time. Format for monthly query: `yyyy-MM`.
+   * 
+   * Format for daily query: `yyyy-MM-dd`.
    * 
    * @example
    * 2026-10-01
@@ -161,11 +163,15 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   commonFilters?: ListConsumeSummaryRequestCommonFilters[];
   /**
    * @remarks
-   * The aggregation dimension. Valid values:
-   * - `BILLING_ITEM`: Aggregates data by billing item. This is the default value.
-   * - `RESOURCE`: Aggregates data by resource.
-   * - `PRODUCT`: Aggregates data by product.
-   * - `ACCOUNT`: Aggregates data by account.
+   * The summary dimension. Valid values:
+   * 
+   * `BILLING_ITEM`: Summarizes by billing item. This is the default value.
+   * 
+   * `RESOURCE`: Summarizes by resource.
+   * 
+   * `PRODUCT`: Summarizes by product.
+   * 
+   * `ACCOUNT`: Summarizes by account.
    * 
    * @example
    * BILLING_ITEM
@@ -173,7 +179,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   dimensionType?: string;
   /**
    * @remarks
-   * The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.
+   * The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
    * 
    * @example
    * [{"EcId":"123456","AccountIds":[1234567890123456]}]
@@ -181,7 +187,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   ecIdAccountIds?: ListConsumeSummaryRequestEcIdAccountIds[];
   /**
    * @remarks
-   * The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+   * The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
    * 
    * @example
    * 20
@@ -189,7 +195,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
+   * The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
    * 
    * @example
    * example-next-token

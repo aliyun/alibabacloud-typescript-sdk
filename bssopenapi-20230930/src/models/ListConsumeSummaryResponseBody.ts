@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, this value equals `AmountAfterPromotionDeduction - CouponAmount`.
+   * The amount after coupon deduction, which is the result of deducting coupons from the amount after discount. When all related fields are available, it equals AmountAfterPromotionDeduction - CouponAmount.
    * 
    * @example
    * 65
@@ -13,7 +13,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   amountAfterCouponDeduction?: string;
   /**
    * @remarks
-   * The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this stage. When all related fields are available, this value equals `AmountAfterSavingPlanDeduction - PromotionAmount`.
+   * The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
    * 
    * @example
    * 70
@@ -21,7 +21,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   amountAfterPromotionDeduction?: string;
   /**
    * @remarks
-   * The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, this value equals `ListPrice - SavingPlanDeductListPrice`.
+   * The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
    * 
    * @example
    * 80
@@ -29,7 +29,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   amountAfterSavingPlanDeduction?: string;
   /**
    * @remarks
-   * The billing date, which is the consumption date of the cloud product. The format is yyyy-MM-dd. This field has a value only when data is summarized by day.
+   * The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.
    * 
    * @example
    * 2026-10-01
@@ -61,7 +61,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingItemName?: string;
   /**
    * @remarks
-   * The billing month, which represents the billing month to which the fee belongs. The format is yyyy-MM.
+   * The billing month, which represents the billing month to which the fee belongs, in the format of yyyy-MM.
    * 
    * @example
    * 2026-10
@@ -69,7 +69,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingMonth?: string;
   /**
    * @remarks
-   * The usage that is ultimately used for fee calculation. If usage deduction is applied, this value is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
+   * The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
    * 
    * @example
    * 100
@@ -85,7 +85,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingQuantityUnit?: string;
   /**
    * @remarks
-   * The duration, which represents the purchase or usage duration involved in billing. This field has a value only when the billing formula involves time. If duration deduction is applied, this value is the duration before deduction minus the deducted duration.
+   * The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.
    * 
    * @example
    * 1
@@ -96,12 +96,12 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
    * The duration unit, used in conjunction with ChargeDuration.
    * 
    * @example
-   * Hour
+   * Hours
    */
   chargeDurationUnit?: string;
   /**
    * @remarks
-   * The billing method. Returns the display name, such as subscription or pay-as-you-go.
+   * The billing method. Returns the display name such as subscription or pay-as-you-go.
    * 
    * @example
    * Pay-as-you-go
@@ -149,7 +149,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The summary record identifier, used as an opaque string. This field can be empty.
+   * The summary record identifier, used as an opaque string. It can be empty.
    * 
    * @example
    * example-summary-key
@@ -157,7 +157,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   hashKey?: string;
   /**
    * @remarks
-   * The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud product generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.
+   * The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
    * 
    * @example
    * i-example001
@@ -165,7 +165,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The resource name, which is the name set by the user for the cloud resource. Whether this field is returned depends on whether the product supports querying and whether the resource information is available.
+   * The resource name, which is the name set by the user for the cloud resource. Whether it is returned depends on whether the product supports querying and whether the resource information is available.
    * 
    * @example
    * example-resource
@@ -181,7 +181,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   instanceSpec?: string;
   /**
    * @remarks
-   * The fee type, which describes the nature of the fee generation, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.
+   * The line item type, which describes the nature of the fee, such as subscription prepaid fee, subscription postpaid fee, subscription unsubscription fee, pay-as-you-go fee for cloud resources, adjustment fee, or rounding fee. Returns the display name.
    * 
    * @example
    * Pay-as-you-go fee for cloud resources
@@ -189,7 +189,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   lineItemType?: string;
   /**
    * @remarks
-   * The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this operation is the total amount. For the unit list price, see ListUnitPrice.
+   * The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.
    * 
    * @example
    * 100
@@ -253,7 +253,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   regionCode?: string;
   /**
    * @remarks
-   * The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.
+   * The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.
    * 
    * @example
    * China (Hangzhou)
@@ -261,7 +261,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   regionName?: string;
   /**
    * @remarks
-   * The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions are applied. In the new version of bills, this corresponds to the "Payable amount (tax-inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
+   * The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the "payable amount (tax inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
    * 
    * @example
    * 65
@@ -269,7 +269,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   requireAmount?: string;
   /**
    * @remarks
-   * The resource ID, used to uniquely identify a cloud resource in the corresponding cloud product or service.
+   * The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.
    * 
    * @example
    * i-example001
@@ -277,7 +277,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. This may differ from the purchasing account.
+   * The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
    * 
    * @example
    * 1234567890123456
@@ -285,7 +285,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountId?: string;
   /**
    * @remarks
-   * The resource ownership account, which is the name of the account that actually uses the cloud resource instance. This may differ from the purchasing account.
+   * The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
    * 
    * @example
    * owner@example.com
@@ -293,7 +293,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountName?: string;
   /**
    * @remarks
-   * The ID of the resource purchasing account, which is the ID of the account that placed the order for the cloud resource instance.
+   * The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.
    * 
    * @example
    * 1234567890123456
@@ -301,7 +301,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourcePurchaseAccountId?: string;
   /**
    * @remarks
-   * The resource purchasing account, which is the name of the account that placed the order for the cloud resource instance.
+   * The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.
    * 
    * @example
    * buyer@example.com
@@ -317,7 +317,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   savingPlanDeductAmount?: string;
   /**
    * @remarks
-   * The savings plan deduction list price, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
+   * The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
    * 
    * @example
    * 20
@@ -451,7 +451,7 @@ export class ListConsumeSummaryResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of query results. If a non-empty value is returned, pass it as is in the next request and keep other query conditions unchanged. If the value is not returned or is empty, pagination ends.
+   * The query token for the next page. If a non-empty value is returned, pass it as is to the next request and keep other query conditions unchanged. If it is not returned or is empty, pagination ends.
    * 
    * @example
    * example-next-token
