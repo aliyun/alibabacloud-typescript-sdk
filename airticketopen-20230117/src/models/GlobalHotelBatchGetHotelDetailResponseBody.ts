@@ -674,7 +674,7 @@ export class GlobalHotelBatchGetHotelDetailResponseBodyDataHotels extends $dara.
   address?: string;
   /**
    * @remarks
-   * The default check-in time in HH:mm format, based on the hotel\\"s local time zone.
+   * The default check-in time in HH:mm format, based on the hotel\"s local time zone.
    * 
    * @example
    * 14:00
@@ -682,7 +682,7 @@ export class GlobalHotelBatchGetHotelDetailResponseBodyDataHotels extends $dara.
   checkInTime?: string;
   /**
    * @remarks
-   * The default check-out time in HH:mm format, based on the hotel\\"s local time zone.
+   * The default check-out time in HH:mm format, based on the hotel\"s local time zone.
    * 
    * @example
    * 12:00

@@ -6,7 +6,7 @@ export class TicketingHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * access_token.
+   * access_token
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class TicketingHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * The language. The buyer account configuration is used by default.
+   * Specifies the language. By default, the language configuration of the buyer account is used.
    * 
    * @example
    * en_US

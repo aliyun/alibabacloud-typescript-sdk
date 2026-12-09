@@ -4,31 +4,49 @@ import * as $dara from '@darabonba/typescript';
 
 export class QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties extends $dara.Model {
   /**
+   * @remarks
+   * The currency code. This parameter has a value only when the penalty type is AMOUNT.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * The effective end time (UTC timestamp in milliseconds).
+   * 
    * @example
    * 1672617600000
    */
   end?: number;
   /**
+   * @remarks
+   * The penalty type.
+   * 
    * @example
    * PERCENTAGE
    */
   penaltyType?: string;
   /**
+   * @remarks
+   * The penalty value, which can be a percentage, an amount, or a number of nights.
+   * 
    * @example
    * 50
    */
   penaltyValue?: string;
   /**
+   * @remarks
+   * The effective start time (UTC timestamp in milliseconds).
+   * 
    * @example
    * 1672531200000
    */
   start?: number;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -65,13 +83,23 @@ export class QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties extends $da
 }
 
 export class QueryOrderResponseBodyDataItemInfoCancelPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The details of the cancellation and modification penalties.
+   */
   penalties?: QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties[];
   /**
+   * @remarks
+   * The type of the cancellation and modification policy.
+   * 
    * @example
    * FREE_CANCELLATION
    */
   policyType?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -106,16 +134,25 @@ export class QueryOrderResponseBodyDataItemInfoCancelPolicy extends $dara.Model 
 
 export class QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency extends $dara.Model {
   /**
+   * @remarks
+   * The currency code.
+   * 
    * @example
    * USD
    */
   currencyCode?: string;
   /**
+   * @remarks
+   * DefaultFractionDigits
+   * 
    * @example
    * 1
    */
   defaultFractionDigits?: number;
   /**
+   * @remarks
+   * NumericCode
+   * 
    * @example
    * 1
    */
@@ -147,10 +184,17 @@ export class QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency extends 
 
 export class QueryOrderResponseBodyDataItemInfoDailyPricesPrice extends $dara.Model {
   /**
+   * @remarks
+   * cent
+   * 
    * @example
    * 1
    */
   cent?: number;
+  /**
+   * @remarks
+   * The currency.
+   */
   currency?: QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency;
   static names(): { [key: string]: string } {
     return {
@@ -180,10 +224,17 @@ export class QueryOrderResponseBodyDataItemInfoDailyPricesPrice extends $dara.Mo
 
 export class QueryOrderResponseBodyDataItemInfoDailyPrices extends $dara.Model {
   /**
+   * @remarks
+   * The date.
+   * 
    * @example
    * LocalDate
    */
   date?: string;
+  /**
+   * @remarks
+   * The price.
+   */
   price?: QueryOrderResponseBodyDataItemInfoDailyPricesPrice;
   static names(): { [key: string]: string } {
     return {
@@ -213,16 +264,25 @@ export class QueryOrderResponseBodyDataItemInfoDailyPrices extends $dara.Model {
 
 export class QueryOrderResponseBodyDataItemInfoMeal extends $dara.Model {
   /**
+   * @remarks
+   * The description.
+   * 
    * @example
-   * 含早餐
+   * Breakfast included
    */
   description?: string;
   /**
+   * @remarks
+   * The meal type.
+   * 
    * @example
    * BREAKFAST
    */
   mealType?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -254,16 +314,25 @@ export class QueryOrderResponseBodyDataItemInfoMeal extends $dara.Model {
 
 export class QueryOrderResponseBodyDataItemInfoSellingTotalPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code based on ISO 4217.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TraceId
    */
@@ -294,29 +363,57 @@ export class QueryOrderResponseBodyDataItemInfoSellingTotalPrice extends $dara.M
 }
 
 export class QueryOrderResponseBodyDataItemInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The cancellation and modification policy.
+   */
   cancelPolicy?: QueryOrderResponseBodyDataItemInfoCancelPolicy;
   /**
+   * @remarks
+   * The check-in date in yyyy-MM-dd format.
+   * 
    * @example
    * 2026-07-01
    */
   checkIn?: string;
   /**
+   * @remarks
+   * The number of guests.
+   * 
    * @example
    * 2
    */
   checkInNumber?: number;
   /**
+   * @remarks
+   * The check-out date in yyyy-MM-dd format.
+   * 
    * @example
    * 2026-07-03
    */
   checkOut?: string;
+  /**
+   * @remarks
+   * The daily room rates.
+   */
   dailyPrices?: QueryOrderResponseBodyDataItemInfoDailyPrices[];
+  /**
+   * @remarks
+   * The meal information.
+   */
   meal?: QueryOrderResponseBodyDataItemInfoMeal;
   /**
+   * @remarks
+   * The number of rooms.
+   * 
    * @example
    * 1
    */
   roomCount?: number;
+  /**
+   * @remarks
+   * The total selling price.
+   */
   sellingTotalPrice?: QueryOrderResponseBodyDataItemInfoSellingTotalPrice;
   static names(): { [key: string]: string } {
     return {
@@ -367,16 +464,25 @@ export class QueryOrderResponseBodyDataItemInfo extends $dara.Model {
 
 export class QueryOrderResponseBodyDataPaymentAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code based on ISO 4217.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -407,18 +513,31 @@ export class QueryOrderResponseBodyDataPaymentAmount extends $dara.Model {
 }
 
 export class QueryOrderResponseBodyDataPayment extends $dara.Model {
+  /**
+   * @remarks
+   * The payment amount.
+   */
   amount?: QueryOrderResponseBodyDataPaymentAmount;
   /**
+   * @remarks
+   * The payment completion time (UTC timestamp in milliseconds).
+   * 
    * @example
    * 1672531200000
    */
   gmtPaid?: number;
   /**
+   * @remarks
+   * The payment method.
+   * 
    * @example
    * BALANCE
    */
   paymentMethod?: string;
   /**
+   * @remarks
+   * The payment transaction ID.
+   * 
    * @example
    * PAY202606290001
    */
@@ -455,16 +574,25 @@ export class QueryOrderResponseBodyDataPayment extends $dara.Model {
 
 export class QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code based on ISO 4217.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TraceId
    */
@@ -496,16 +624,25 @@ export class QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount extends $d
 
 export class QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code based on ISO 4217.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TraceId
    */
@@ -537,31 +674,54 @@ export class QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount extends $da
 
 export class QueryOrderResponseBodyDataRefundOrders extends $dara.Model {
   /**
+   * @remarks
+   * The creation time of the refund order. The value is a UTC timestamp in milliseconds.
+   * 
    * @example
    * 1672531200000
    */
   gmtCreate?: number;
   /**
+   * @remarks
+   * The refund transaction ID.
+   * 
    * @example
    * TXN001
    */
   refundTransactionId?: string;
   /**
+   * @remarks
+   * The rejection reason.
+   * 
    * @example
-   * 不符合条件
+   * Does not meet the conditions
    */
   rejectReason?: string;
   /**
+   * @remarks
+   * The external refund order number.
+   * 
    * @example
    * RF202606290001
    */
   sellRefundOrderNo?: string;
   /**
+   * @remarks
+   * The unified refund status.
+   * 
    * @example
    * REFUNDED
    */
   status?: string;
+  /**
+   * @remarks
+   * The total penalty amount on the sales side.
+   */
   totalPenaltyAmount?: QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount;
+  /**
+   * @remarks
+   * The actual refund amount.
+   */
   totalRefundAmount?: QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount;
   static names(): { [key: string]: string } {
     return {
@@ -604,16 +764,25 @@ export class QueryOrderResponseBodyDataRefundOrders extends $dara.Model {
 
 export class QueryOrderResponseBodyDataRoomStaysGuests extends $dara.Model {
   /**
+   * @remarks
+   * The first name.
+   * 
    * @example
    * John
    */
   firstName?: string;
   /**
+   * @remarks
+   * The last name.
+   * 
    * @example
    * Doe
    */
   lastName?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TracerId
    */
@@ -645,19 +814,32 @@ export class QueryOrderResponseBodyDataRoomStaysGuests extends $dara.Model {
 
 export class QueryOrderResponseBodyDataRoomStays extends $dara.Model {
   /**
+   * @remarks
+   * The room confirmation ID.
+   * 
    * @example
    * CONF001
    */
   confirmationId?: string;
+  /**
+   * @remarks
+   * The list of guests.
+   */
   guests?: QueryOrderResponseBodyDataRoomStaysGuests[];
   /**
+   * @remarks
+   * The room index, starting from 1.
+   * 
    * @example
    * 1
    */
   roomIndex?: number;
   /**
+   * @remarks
+   * The room name.
+   * 
    * @example
-   * 豪华大床房
+   * Deluxe king room
    */
   roomName?: string;
   static names(): { [key: string]: string } {
@@ -692,40 +874,77 @@ export class QueryOrderResponseBodyDataRoomStays extends $dara.Model {
 
 export class QueryOrderResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The buyer ID.
+   * 
    * @example
    * 123456
    */
   buyerId?: string;
   /**
+   * @remarks
+   * The external order number of the buyer.
+   * 
    * @example
    * EXT_ORDER_001
    */
   externalOrderNo?: string;
   /**
+   * @remarks
+   * The creation time (UTC timestamp in milliseconds).
+   * 
    * @example
    * 1672531200000
    */
   gmtCreate?: number;
+  /**
+   * @remarks
+   * The item information.
+   */
   itemInfo?: QueryOrderResponseBodyDataItemInfo;
   /**
+   * @remarks
+   * The order number.
+   * 
    * @example
    * SO202606290001
    */
   orderNo?: string;
+  /**
+   * @remarks
+   * The payment information.
+   */
   payment?: QueryOrderResponseBodyDataPayment;
+  /**
+   * @remarks
+   * The list of refund orders.
+   */
   refundOrders?: QueryOrderResponseBodyDataRefundOrders[];
+  /**
+   * @remarks
+   * The list of room stays.
+   */
   roomStays?: QueryOrderResponseBodyDataRoomStays[];
   /**
+   * @remarks
+   * The sales channel.
+   * 
    * @example
    * POP
    */
   salesChannel?: string;
   /**
+   * @remarks
+   * The unified order status.
+   * 
    * @example
    * CONFIRMED
    */
   status?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -784,28 +1003,47 @@ export class QueryOrderResponseBodyData extends $dara.Model {
 }
 
 export class QueryOrderResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: QueryOrderResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CreateOrderFailed
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 创建订单失败
+   * Failed to create order
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */

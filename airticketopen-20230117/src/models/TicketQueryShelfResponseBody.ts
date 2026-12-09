@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class TicketQueryShelfResponseBodyDataShelvesTabsCells extends $dara.Model {
   /**
+   * @remarks
+   * The standard product unit (SPU) ID of the charge item.
+   * 
    * @example
    * 3507
    */
   spuId?: number;
   /**
+   * @remarks
+   * The ticket type ID.
+   * 
    * @example
    * 60484007
    */
@@ -37,15 +43,25 @@ export class TicketQueryShelfResponseBodyDataShelvesTabsCells extends $dara.Mode
 }
 
 export class TicketQueryShelfResponseBodyDataShelvesTabs extends $dara.Model {
+  /**
+   * @remarks
+   * The shelf cells, which are combinations of SPUs and ticket types.
+   */
   cells?: TicketQueryShelfResponseBodyDataShelvesTabsCells[];
   /**
+   * @remarks
+   * The tab index.
+   * 
    * @example
    * 1
    */
   tabIndex?: number;
   /**
+   * @remarks
+   * The tab name.
+   * 
    * @example
-   * 景点门票
+   * Attraction ticket
    */
   tabName?: string;
   static names(): { [key: string]: string } {
@@ -78,20 +94,33 @@ export class TicketQueryShelfResponseBodyDataShelvesTabs extends $dara.Model {
 
 export class TicketQueryShelfResponseBodyDataShelves extends $dara.Model {
   /**
+   * @remarks
+   * The shelf ID.
+   * 
    * @example
    * 1951890
    */
   shelfId?: number;
   /**
+   * @remarks
+   * The shelf index.
+   * 
    * @example
    * 0
    */
   shelfIndex?: number;
   /**
+   * @remarks
+   * The shelf name.
+   * 
    * @example
-   * 1日门票
+   * 1-day ticket
    */
   shelfName?: string;
+  /**
+   * @remarks
+   * The shelf tabs.
+   */
   tabs?: TicketQueryShelfResponseBodyDataShelvesTabs[];
   static names(): { [key: string]: string } {
     return {
@@ -124,6 +153,10 @@ export class TicketQueryShelfResponseBodyDataShelves extends $dara.Model {
 }
 
 export class TicketQueryShelfResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The shelves.
+   */
   shelves?: TicketQueryShelfResponseBodyDataShelves[];
   static names(): { [key: string]: string } {
     return {
@@ -150,23 +183,39 @@ export class TicketQueryShelfResponseBodyData extends $dara.Model {
 }
 
 export class TicketQueryShelfResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The data.
+   */
   data?: TicketQueryShelfResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * ScenicIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * ScenicId不合法
+   * Invalid ScenicId
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SearchCityPageRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the reseller account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class SearchCityPageRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The number of items per page.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -20,16 +24,25 @@ export class SearchCityPageRequest extends $dara.Model {
    */
   count?: number;
   /**
+   * @remarks
+   * The country code based on ISO 3166-1 alpha-2.
+   * 
    * @example
    * CN
    */
   countryCode?: string;
   /**
+   * @remarks
+   * The pagination offset, starting from 0.
+   * 
    * @example
    * 0
    */
   start?: number;
   /**
+   * @remarks
+   * traceId
+   * 
    * @example
    * TraceId
    */

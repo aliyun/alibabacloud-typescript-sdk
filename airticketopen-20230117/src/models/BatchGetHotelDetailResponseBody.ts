@@ -4,18 +4,27 @@ import * as $dara from '@darabonba/typescript';
 
 export class BatchGetHotelDetailResponseBodyDataHotelsFacilities extends $dara.Model {
   /**
+   * @remarks
+   * The facility description.
+   * 
    * @example
-   * 室外恒温泳池
+   * Outdoor heated swimming pool
    */
   description?: string;
   /**
+   * @remarks
+   * The facility ID.
+   * 
    * @example
    * F001
    */
   facilityId?: string;
   /**
+   * @remarks
+   * The facility name.
+   * 
    * @example
-   * 游泳池
+   * Swimming pool
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -45,37 +54,62 @@ export class BatchGetHotelDetailResponseBodyDataHotelsFacilities extends $dara.M
 
 export class BatchGetHotelDetailResponseBodyDataHotelsPictures extends $dara.Model {
   /**
+   * @remarks
+   * The picture description.
+   * 
    * @example
-   * 酒店大堂
+   * Hotel lobby
    */
   description?: string;
   /**
+   * @remarks
+   * The level-1 category code.
+   * 
    * @example
    * HOTEL
    */
   firstCategoryCode?: string;
   /**
+   * @remarks
+   * The level-1 category name.
+   * 
    * @example
-   * 酒店
+   * Hotel
    */
   firstCategoryName?: string;
+  /**
+   * @remarks
+   * Indicates whether the picture is the cover image.
+   */
   isHeadPic?: boolean;
   /**
+   * @remarks
+   * The picture ID (based on the URL).
+   * 
    * @example
    * PIC001
    */
   pictureId?: string;
   /**
+   * @remarks
+   * The level-2 category code.
+   * 
    * @example
    * LOBBY
    */
   secondCategoryCode?: string;
   /**
+   * @remarks
+   * The level-2 category name.
+   * 
    * @example
-   * 大堂
+   * Lobby
    */
   secondCategoryName?: string;
   /**
+   * @remarks
+   * The picture URL.
+   * 
    * @example
    * https://img.example.com/1.jpg
    */
@@ -116,18 +150,31 @@ export class BatchGetHotelDetailResponseBodyDataHotelsPictures extends $dara.Mod
 }
 
 export class BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems extends $dara.Model {
+  /**
+   * @remarks
+   * The sub-item list.
+   */
   children?: any[];
   /**
+   * @remarks
+   * The item name.
+   * 
    * @example
-   * 入住时间
+   * Check-in time
    */
   itemName?: string;
   /**
+   * @remarks
+   * The item type ID.
+   * 
    * @example
    * CHECK_IN_TIME
    */
   itemTypeId?: string;
   /**
+   * @remarks
+   * The text value.
+   * 
    * @example
    * 14:00
    */
@@ -164,15 +211,25 @@ export class BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems extends $dar
 
 export class BatchGetHotelDetailResponseBodyDataHotelsPolicies extends $dara.Model {
   /**
+   * @remarks
+   * The group name.
+   * 
    * @example
-   * 入住政策
+   * Check-in policy
    */
   groupName?: string;
   /**
+   * @remarks
+   * The group type ID.
+   * 
    * @example
    * CHECK_IN
    */
   groupTypeId?: string;
+  /**
+   * @remarks
+   * The policy item list.
+   */
   items?: BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems[];
   static names(): { [key: string]: string } {
     return {
@@ -204,18 +261,27 @@ export class BatchGetHotelDetailResponseBodyDataHotelsPolicies extends $dara.Mod
 
 export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType extends $dara.Model {
   /**
+   * @remarks
+   * The number of beds.
+   * 
    * @example
    * 1
    */
   bedCount?: number;
   /**
+   * @remarks
+   * The bed width in meters.
+   * 
    * @example
    * 1.9
    */
   bedSize?: string;
   /**
+   * @remarks
+   * The bed type name.
+   * 
    * @example
-   * 大床
+   * King bed
    */
   bedType?: string;
   static names(): { [key: string]: string } {
@@ -245,37 +311,62 @@ export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType extends $
 
 export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures extends $dara.Model {
   /**
+   * @remarks
+   * The picture description.
+   * 
    * @example
-   * 酒店大堂
+   * Hotel lobby
    */
   description?: string;
   /**
+   * @remarks
+   * The level-1 category code.
+   * 
    * @example
    * HOTEL
    */
   firstCategoryCode?: string;
   /**
+   * @remarks
+   * The level-1 category name.
+   * 
    * @example
-   * 酒店
+   * Hotel
    */
   firstCategoryName?: string;
+  /**
+   * @remarks
+   * Indicates whether the picture is the cover image.
+   */
   isHeadPic?: boolean;
   /**
+   * @remarks
+   * The picture ID (based on the URL).
+   * 
    * @example
    * PIC001
    */
   pictureId?: string;
   /**
+   * @remarks
+   * The level-2 category code.
+   * 
    * @example
    * LOBBY
    */
   secondCategoryCode?: string;
   /**
+   * @remarks
+   * The level-2 category name.
+   * 
    * @example
-   * 大堂
+   * Lobby
    */
   secondCategoryName?: string;
   /**
+   * @remarks
+   * The picture URL.
+   * 
    * @example
    * https://img.example.com/1.jpg
    */
@@ -316,39 +407,68 @@ export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures extends 
 }
 
 export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypes extends $dara.Model {
+  /**
+   * @remarks
+   * The bed type list.
+   */
   bedType?: BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType[];
+  /**
+   * @remarks
+   * The room type image list.
+   */
   pictures?: BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures[];
   /**
+   * @remarks
+   * The room type name.
+   * 
    * @example
    * Deluxe King Room
    */
   roomName?: string;
   /**
+   * @remarks
+   * The Chinese room type name.
+   * 
    * @example
    * 豪华大床房
    */
   roomNameCn?: string;
   /**
+   * @remarks
+   * The room size.
+   * 
    * @example
    * 35.0
    */
   roomSize?: number;
   /**
+   * @remarks
+   * The area unit (SQM/SQFT).
+   * 
    * @example
    * SQM
    */
   roomSizeUnit?: string;
   /**
+   * @remarks
+   * The platform standard room type ID.
+   * 
    * @example
    * standardRoomId
    */
   standardRoomId?: string;
   /**
+   * @remarks
+   * The window type.
+   * 
    * @example
    * WINDOW
    */
   windowType?: string;
   /**
+   * @remarks
+   * The defect window type code.
+   * 
    * @example
    * SMALL_WINDOW
    */
@@ -398,110 +518,189 @@ export class BatchGetHotelDetailResponseBodyDataHotelsRoomTypes extends $dara.Mo
 
 export class BatchGetHotelDetailResponseBodyDataHotels extends $dara.Model {
   /**
+   * @remarks
+   * The address.
+   * 
    * @example
    * No.33 East Chang An Avenue
    */
   address?: string;
   /**
+   * @remarks
+   * The default check-in time.
+   * 
    * @example
    * 14:00
    */
   checkInTime?: string;
   /**
+   * @remarks
+   * The default check-out time.
+   * 
    * @example
    * 12:00
    */
   checkOutTime?: string;
   /**
+   * @remarks
+   * The city name.
+   * 
    * @example
    * Beijing
    */
   cityName?: string;
   /**
+   * @remarks
+   * The country name.
+   * 
    * @example
    * China
    */
   countryName?: string;
   /**
+   * @remarks
+   * The hotel description.
+   * 
    * @example
-   * 五星级豪华酒店
+   * Five-star luxury hotel
    */
   description?: string;
   /**
+   * @remarks
+   * The single hotel error code.
+   * 
    * @example
    * HOTEL_NOT_FOUND
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The single hotel error description.
+   * 
    * @example
-   * 酒店不存在
+   * Hotel does not exist
    */
   errorMessage?: string;
+  /**
+   * @remarks
+   * The list of facilities.
+   */
   facilities?: BatchGetHotelDetailResponseBodyDataHotelsFacilities[];
   /**
+   * @remarks
+   * The hotel name.
+   * 
    * @example
    * Beijing Hotel
    */
   hotelName?: string;
   /**
+   * @remarks
+   * The Chinese hotel name.
+   * 
    * @example
    * 北京饭店
    */
   hotelNameCn?: string;
   /**
+   * @remarks
+   * The hotel type (LUXURY/DELUXE/COMFORT).
+   * 
    * @example
    * LUXURY
    */
   hotelType?: string;
   /**
+   * @remarks
+   * The latitude.
+   * 
    * @example
    * 39.9042
    */
   latitude?: string;
   /**
+   * @remarks
+   * The longitude.
+   * 
    * @example
    * 116.4074
    */
   longitude?: string;
   /**
+   * @remarks
+   * The opening year.
+   * 
    * @example
    * 2018
    */
   openingTime?: number;
+  /**
+   * @remarks
+   * The list of pictures.
+   */
   pictures?: BatchGetHotelDetailResponseBodyDataHotelsPictures[];
+  /**
+   * @remarks
+   * The hotel policy information.
+   */
   policies?: BatchGetHotelDetailResponseBodyDataHotelsPolicies[];
   /**
+   * @remarks
+   * The source of the coordinates.
+   * 
    * @example
    * GOOGLE
    */
   positionType?: string;
   /**
+   * @remarks
+   * The renovation year.
+   * 
    * @example
    * 2021
    */
   renovationTime?: number;
+  /**
+   * @remarks
+   * The room type list.
+   */
   roomTypes?: BatchGetHotelDetailResponseBodyDataHotelsRoomTypes[];
   /**
+   * @remarks
+   * The standard hotel ID on the platform.
+   * 
    * @example
    * H001
    */
   standardHotelId?: string;
   /**
+   * @remarks
+   * The star rating.
+   * 
    * @example
    * 5
    */
   star?: string;
   /**
+   * @remarks
+   * The hotel status (ONLINE/OFFLINE).
+   * 
    * @example
    * ONLINE
    */
   status?: string;
   /**
+   * @remarks
+   * The contact number.
+   * 
    * @example
    * +86-10-65137766
    */
   tel?: string;
   /**
+   * @remarks
+   * The hotel time zone (IANA ID).
+   * 
    * @example
    * Asia/Shanghai
    */
@@ -588,6 +787,10 @@ export class BatchGetHotelDetailResponseBodyDataHotels extends $dara.Model {
 }
 
 export class BatchGetHotelDetailResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of hotel details.
+   */
   hotels?: BatchGetHotelDetailResponseBodyDataHotels[];
   static names(): { [key: string]: string } {
     return {
@@ -614,28 +817,47 @@ export class BatchGetHotelDetailResponseBodyData extends $dara.Model {
 }
 
 export class BatchGetHotelDetailResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: BatchGetHotelDetailResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CityCodeRequired
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 城市编码不能为空
+   * The city code cannot be empty
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

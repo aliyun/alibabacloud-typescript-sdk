@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -38,11 +44,17 @@ export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributio
 
 export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -72,11 +84,17 @@ export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice
 
 export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -106,17 +124,35 @@ export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPr
 
 export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocks extends $dara.Model {
   /**
+   * @remarks
+   * The date. Format: yyyy-MM-dd.
+   * 
    * @example
    * 2026-10-01
    */
   date?: string;
+  /**
+   * @remarks
+   * The distribution price.
+   */
   distributionPrice?: TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice;
+  /**
+   * @remarks
+   * The market price.
+   */
   marketPrice?: TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice;
   /**
+   * @remarks
+   * The inventory quantity.
+   * 
    * @example
    * 100
    */
   stock?: number;
+  /**
+   * @remarks
+   * The suggested retail price.
+   */
   suggestedPrice?: TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice;
   static names(): { [key: string]: string } {
     return {
@@ -158,11 +194,17 @@ export class TicketQueryPriceStockResponseBodyDataCalendarPriceStocks extends $d
 
 export class TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -192,11 +234,17 @@ export class TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPr
 
 export class TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -226,11 +274,17 @@ export class TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice ex
 
 export class TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -259,13 +313,28 @@ export class TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice
 }
 
 export class TicketQueryPriceStockResponseBodyDataNormalPriceStock extends $dara.Model {
+  /**
+   * @remarks
+   * The distribution price.
+   */
   distributionPrice?: TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice;
+  /**
+   * @remarks
+   * The market price.
+   */
   marketPrice?: TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice;
   /**
+   * @remarks
+   * The inventory quantity.
+   * 
    * @example
    * 100
    */
   stock?: number;
+  /**
+   * @remarks
+   * The suggested selling price.
+   */
   suggestedPrice?: TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice;
   static names(): { [key: string]: string } {
     return {
@@ -304,14 +373,28 @@ export class TicketQueryPriceStockResponseBodyDataNormalPriceStock extends $dara
 }
 
 export class TicketQueryPriceStockResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The calendar inventory pricing information.
+   */
   calendarPriceStocks?: TicketQueryPriceStockResponseBodyDataCalendarPriceStocks[];
+  /**
+   * @remarks
+   * The regular inventory pricing information.
+   */
   normalPriceStock?: TicketQueryPriceStockResponseBodyDataNormalPriceStock;
   /**
+   * @remarks
+   * The product ID.
+   * 
    * @example
    * 123456
    */
   productId?: string;
   /**
+   * @remarks
+   * The inventory type.
+   * 
    * @example
    * 1
    */
@@ -350,23 +433,39 @@ export class TicketQueryPriceStockResponseBodyData extends $dara.Model {
 }
 
 export class TicketQueryPriceStockResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The data.
+   */
   data?: TicketQueryPriceStockResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * ScenicIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * ScenicId不合法
+   * Invalid ScenicId
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

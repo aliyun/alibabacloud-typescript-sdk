@@ -4,21 +4,33 @@ import * as $dara from '@darabonba/typescript';
 
 export class BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo extends $dara.Model {
   /**
+   * @remarks
+   * The intended payment amount, which is the deduction price converted from the quotation price.
+   * 
    * @example
    * 14.2854
    */
   payIntendedAmount?: string;
   /**
+   * @remarks
+   * The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
+   * 
    * @example
    * CNY
    */
   payIntendedCurrencyCode?: string;
   /**
+   * @remarks
+   * The quotation currency code.
+   * 
    * @example
    * USD
    */
   quotationCurrencyCode?: string;
   /**
+   * @remarks
+   * The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
+   * 
    * @example
    * 7.1427
    */
@@ -51,6 +63,10 @@ export class BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo exten
 }
 
 export class BookResponseBodyDataOrderListOrderAttribute extends $dara.Model {
+  /**
+   * @remarks
+   * The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
+   */
   abaPayLockRateInfo?: BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo;
   static names(): { [key: string]: string } {
     return {
@@ -77,6 +93,10 @@ export class BookResponseBodyDataOrderListOrderAttribute extends $dara.Model {
 }
 
 export class BookResponseBodyDataOrderList extends $dara.Model {
+  /**
+   * @remarks
+   * The order attributes.
+   */
   orderAttribute?: BookResponseBodyDataOrderListOrderAttribute;
   /**
    * @remarks
@@ -144,21 +164,33 @@ export class BookResponseBodyData extends $dara.Model {
 
 export class BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo extends $dara.Model {
   /**
+   * @remarks
+   * The intended payment amount, which is the deduction price converted from the quotation price.
+   * 
    * @example
    * 14.2854
    */
   payIntendedAmount?: string;
   /**
+   * @remarks
+   * The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
+   * 
    * @example
    * CNY
    */
   payIntendedCurrencyCode?: string;
   /**
+   * @remarks
+   * The quotation currency code.
+   * 
    * @example
    * USD
    */
   quotationCurrencyCode?: string;
   /**
+   * @remarks
+   * The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
+   * 
    * @example
    * 7.1427
    */
@@ -191,6 +223,10 @@ export class BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo 
 }
 
 export class BookResponseBodyErrorDataOrderListOrderAttribute extends $dara.Model {
+  /**
+   * @remarks
+   * The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
+   */
   abaPayLockRateInfo?: BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo;
   static names(): { [key: string]: string } {
     return {
@@ -217,6 +253,10 @@ export class BookResponseBodyErrorDataOrderListOrderAttribute extends $dara.Mode
 }
 
 export class BookResponseBodyErrorDataOrderList extends $dara.Model {
+  /**
+   * @remarks
+   * The order attributes.
+   */
   orderAttribute?: BookResponseBodyErrorDataOrderListOrderAttribute;
   /**
    * @remarks
@@ -255,7 +295,7 @@ export class BookResponseBodyErrorDataOrderList extends $dara.Model {
 export class BookResponseBodyErrorData extends $dara.Model {
   /**
    * @remarks
-   * The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.
+   * The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.
    */
   orderList?: BookResponseBodyErrorDataOrderList[];
   static names(): { [key: string]: string } {
@@ -293,7 +333,7 @@ export class BookResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The data returned for a successful request.
+   * The data returned when the request is successfully processed.
    */
   data?: BookResponseBodyData;
   /**
@@ -306,7 +346,7 @@ export class BookResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The data returned with the error.
+   * The data carried in the error response.
    * 
    * @example
    * null
@@ -322,7 +362,7 @@ export class BookResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200 for successful HTTP requests.
+   * The HTTP request status. The value is always 200.
    * 
    * @example
    * 200

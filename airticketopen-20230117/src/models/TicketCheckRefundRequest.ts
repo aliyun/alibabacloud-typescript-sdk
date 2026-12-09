@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketCheckRefundRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account number.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class TicketCheckRefundRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The distributor order ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,15 +25,20 @@ export class TicketCheckRefundRequest extends $dara.Model {
   distributorOrderId?: string;
   /**
    * @remarks
+   * The reason for the refund.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 计划有变
+   * Change of plans
    */
   refundReason?: string;
   /**
+   * @remarks
+   * The remarks for the refund.
+   * 
    * @example
-   * 档期冲突
+   * Schedule conflict
    */
   refundRemark?: string;
   static names(): { [key: string]: string } {

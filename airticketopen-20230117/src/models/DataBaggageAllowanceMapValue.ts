@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataBaggageAllowanceMapValue extends $dara.Model {
   /**
    * @remarks
-   * 托运行李件数
+   * The number of checked baggage pieces.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageAmount?: number;
   /**
    * @remarks
-   * 托运行李重量
+   * The weight of checked baggage.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageWeight?: number;
   /**
    * @remarks
-   * 托运行李重量单位
+   * The unit of the weight of checked baggage.
    * 
    * @example
    * KG
@@ -29,7 +29,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageWeightUnit?: string;
   /**
    * @remarks
-   * 是否所有托运行李重量
+   * Indicates whether the weight applies to all checked baggage.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   isAllWeight?: boolean;
   /**
    * @remarks
-   * 手提行李件数
+   * The number of carry-on baggage pieces.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnAmount?: number;
   /**
    * @remarks
-   * 手提行李重量
+   * The weight of carry-on baggage.
    * 
    * @example
    * 5
@@ -53,7 +53,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnWeight?: number;
   /**
    * @remarks
-   * 手提行李重量单位
+   * The unit of the weight of carry-on baggage.
    * 
    * @example
    * KG
@@ -61,7 +61,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnWeightUnit?: string;
   /**
    * @remarks
-   * 是否所有手提行李重量
+   * Indicates whether the weight applies to all carry-on baggage.
    * 
    * @example
    * true

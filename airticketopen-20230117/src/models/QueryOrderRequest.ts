@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryOrderRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,16 +14,25 @@ export class QueryOrderRequest extends $dara.Model {
    */
   accountNo?: number;
   /**
+   * @remarks
+   * The external order number. You must specify at least one of OrderNo and ExternalOrderNo.
+   * 
    * @example
    * EXT_ORDER_001
    */
   externalOrderNo?: string;
   /**
+   * @remarks
+   * The sales order number. You must specify at least one of OrderNo and ExternalOrderNo.
+   * 
    * @example
    * SO202606290001
    */
   orderNo?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */

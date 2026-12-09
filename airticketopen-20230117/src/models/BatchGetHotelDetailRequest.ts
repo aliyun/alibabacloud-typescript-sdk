@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class BatchGetHotelDetailRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the distributor account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,12 +14,17 @@ export class BatchGetHotelDetailRequest extends $dara.Model {
    */
   accountNo?: number;
   /**
+   * @remarks
+   * The language, such as en or zh.
+   * 
    * @example
    * en
    */
   language?: string;
   /**
    * @remarks
+   * The list of standard hotel IDs. You can specify a maximum of 100 IDs.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -25,6 +32,9 @@ export class BatchGetHotelDetailRequest extends $dara.Model {
    */
   standardHotelIds?: string[];
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketPageQueryScenicRequest extends $dara.Model {
   /**
    * @remarks
+   * The reseller account number.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,11 +14,17 @@ export class TicketPageQueryScenicRequest extends $dara.Model {
    */
   accountNo?: number;
   /**
+   * @remarks
+   * The page number.
+   * 
    * @example
    * 1
    */
   pageNo?: number;
   /**
+   * @remarks
+   * The number of entries per page.
+   * 
    * @example
    * 10
    */

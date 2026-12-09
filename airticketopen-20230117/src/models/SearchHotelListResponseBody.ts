@@ -4,26 +4,41 @@ import * as $dara from '@darabonba/typescript';
 
 export class SearchHotelListResponseBodyDataHotels extends $dara.Model {
   /**
+   * @remarks
+   * The name of the city.
+   * 
    * @example
-   * 北京市
+   * Beijing
    */
   cityName?: string;
   /**
+   * @remarks
+   * The name of the country.
+   * 
    * @example
-   * 中国
+   * China
    */
   countryName?: string;
   /**
+   * @remarks
+   * The name of the hotel.
+   * 
    * @example
-   * 北京饭店
+   * Beijing Hotel
    */
   hotelName?: string;
   /**
+   * @remarks
+   * The standard hotel ID on the platform.
+   * 
    * @example
    * H001
    */
   standardHotelId?: string;
   /**
+   * @remarks
+   * The status of the hotel. Valid values: ONLINE and OFFLINE.
+   * 
    * @example
    * ONLINE
    */
@@ -58,8 +73,15 @@ export class SearchHotelListResponseBodyDataHotels extends $dara.Model {
 }
 
 export class SearchHotelListResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of hotels.
+   */
   hotels?: SearchHotelListResponseBodyDataHotels[];
   /**
+   * @remarks
+   * The total number of entries.
+   * 
    * @example
    * 100
    */
@@ -91,28 +113,47 @@ export class SearchHotelListResponseBodyData extends $dara.Model {
 }
 
 export class SearchHotelListResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: SearchHotelListResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CityCodeRequired
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 城市编码不能为空
+   * The city code cannot be empty
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The unique ID of the request.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * traceId
+   * 
    * @example
    * traceId
    */

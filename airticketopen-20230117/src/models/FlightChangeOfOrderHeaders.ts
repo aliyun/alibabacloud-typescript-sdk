@@ -6,7 +6,7 @@ export class FlightChangeOfOrderHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * access_token.
+   * access_token
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class FlightChangeOfOrderHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * The language setting. Defaults to the buyer account configuration.
+   * The multi-language setting. By default, the configuration of the buyer account is used.
    * 
    * @example
    * en_US

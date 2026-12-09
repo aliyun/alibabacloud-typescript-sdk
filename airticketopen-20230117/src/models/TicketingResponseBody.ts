@@ -12,13 +12,16 @@ export class TicketingResponseBodyData extends $dara.Model {
    */
   orderNum?: number;
   /**
+   * @remarks
+   * The payment time. The value is a 13-digit timestamp.
+   * 
    * @example
    * 1757404878000
    */
   payTime?: number;
   /**
    * @remarks
-   * The transaction number.
+   * The transaction serial number.
    * 
    * @example
    * hkduendkd-2023-dj0
@@ -73,7 +76,7 @@ export class TicketingResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The data returned for a failed request.
+   * The data returned when an error occurs.
    * 
    * @example
    * null
@@ -89,7 +92,7 @@ export class TicketingResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200 for successful requests.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200

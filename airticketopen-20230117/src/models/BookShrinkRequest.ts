@@ -22,19 +22,19 @@ export class BookShrinkRequest extends $dara.Model {
   outOrderNum?: string;
   /**
    * @remarks
-   * The mapping between passengers and ancillary purchases.
+   * The passenger-ancillary purchase relationship.
    */
   passengerAncillaryPurchaseMapListShrink?: string;
   /**
    * @remarks
-   * The list of passengers.
+   * The passenger list.
    * 
    * This parameter is required.
    */
   passengerListShrink?: string;
   /**
    * @remarks
-   * solution_id.
+   * solution_id
    * 
    * This parameter is required.
    * 

@@ -6,7 +6,7 @@ export class BookHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * access_token.
+   * access_token
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class BookHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * The language setting. Uses the buyer account configuration by default.
+   * The language. The default value is the language configured for the buyer account.
    * 
    * @example
    * en_US

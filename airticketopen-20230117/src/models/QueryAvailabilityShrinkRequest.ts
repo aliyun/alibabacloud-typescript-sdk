@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAvailabilityShrinkRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the distributor account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,12 +14,17 @@ export class QueryAvailabilityShrinkRequest extends $dara.Model {
    */
   accountNo?: number;
   /**
+   * @remarks
+   * The number of adults.
+   * 
    * @example
    * 2
    */
   adultCount?: number;
   /**
    * @remarks
+   * The check-in date in the yyyy-MM-dd format.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -26,6 +33,8 @@ export class QueryAvailabilityShrinkRequest extends $dara.Model {
   checkInDate?: string;
   /**
    * @remarks
+   * The check-out date in the yyyy-MM-dd format.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -33,22 +42,33 @@ export class QueryAvailabilityShrinkRequest extends $dara.Model {
    */
   checkOutDate?: string;
   /**
+   * @remarks
+   * The number of children.
+   * 
    * @example
    * 1
    */
   childCount?: number;
   /**
+   * @remarks
+   * The list of children\"s ages.
+   * 
    * @example
    * [8]
    */
   childrenAgesShrink?: string;
   /**
+   * @remarks
+   * The number of rooms.
+   * 
    * @example
    * 1
    */
   roomCount?: number;
   /**
    * @remarks
+   * The list of standard hotel IDs.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -56,6 +76,9 @@ export class QueryAvailabilityShrinkRequest extends $dara.Model {
    */
   standardHotelIdsShrink?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * string
    */

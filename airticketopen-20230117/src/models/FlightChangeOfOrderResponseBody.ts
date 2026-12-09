@@ -8,12 +8,12 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
    * The reason for the flight change.
    * 
    * @example
-   * 天气
+   * Weather
    */
   changeReason?: string;
   /**
    * @remarks
-   * The time of the flight change in string format (yyyy-MM-dd HH:mm:ss).
+   * The time when the flight change occurred in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-01 10:01:00
@@ -21,9 +21,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   changeTime?: string;
   /**
    * @remarks
-   * The type of the flight change. Valid values:
-   * - 1: cancellation
-   * - 2: schedule change.
+   * The type of the flight change. Valid values: 1: Canceled. 2: Changed.
    * 
    * @example
    * 1
@@ -31,7 +29,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   changeType?: number;
   /**
    * @remarks
-   * The three-letter IATA code of the new arrival airport (uppercase).
+   * The three-letter IATA code of the new arrival airport in uppercase.
    * 
    * @example
    * MFM
@@ -39,7 +37,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   newArrivalAirport?: string;
   /**
    * @remarks
-   * The arrival date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+   * The new arrival date and time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-01 15:01:00
@@ -47,7 +45,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   newArrivalTime?: string;
   /**
    * @remarks
-   * The three-letter IATA code of the new departure airport (uppercase).
+   * The three-letter IATA code of the new departure airport in uppercase.
    * 
    * @example
    * PVG
@@ -55,7 +53,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   newDepartureAirport?: string;
   /**
    * @remarks
-   * The departure date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).
+   * The new departure date and time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-01 13:01:00
@@ -71,7 +69,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   newFlightNo?: string;
   /**
    * @remarks
-   * The three-letter IATA code of the original arrival airport (uppercase).
+   * The three-letter IATA code of the original arrival airport in uppercase.
    * 
    * @example
    * MFM
@@ -79,7 +77,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   oldArrivalAirport?: string;
   /**
    * @remarks
-   * The arrival date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+   * The original arrival date and time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 023-02-01 14:01:00
@@ -87,7 +85,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   oldArrivalTime?: string;
   /**
    * @remarks
-   * The three-letter IATA code of the original departure airport (uppercase).
+   * The three-letter IATA code of the original departure airport in uppercase.
    * 
    * @example
    * PVG
@@ -95,7 +93,7 @@ export class FlightChangeOfOrderResponseBodyDataFlightChangeDetail extends $dara
   oldDepartureAirport?: string;
   /**
    * @remarks
-   * The departure date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).
+   * The original departure date and time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2023-02-01 12:01:00
@@ -196,13 +194,16 @@ export class FlightChangeOfOrderResponseBodyData extends $dara.Model {
 
 export class FlightChangeOfOrderResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
    * @remarks
-   * The data returned for a successful request.
+   * The response data returned when the request is successful.
    */
   data?: FlightChangeOfOrderResponseBodyData[];
   /**
@@ -215,7 +216,7 @@ export class FlightChangeOfOrderResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The data returned with the error.
+   * The data returned when an error occurs.
    * 
    * @example
    * null
@@ -231,7 +232,7 @@ export class FlightChangeOfOrderResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200 for successful requests.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200

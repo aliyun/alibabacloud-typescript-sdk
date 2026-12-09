@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateOrderResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The sales order number.
+   * 
    * @example
    * SO202606290001
    */
   orderNo?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */
@@ -37,28 +43,47 @@ export class CreateOrderResponseBodyData extends $dara.Model {
 }
 
 export class CreateOrderResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: CreateOrderResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CreateOrderFailed
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 创建订单失败
+   * Failed to create the order
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The unique ID of the request.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request was successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

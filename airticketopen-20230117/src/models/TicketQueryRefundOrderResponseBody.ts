@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class TicketQueryRefundOrderResponseBodyDataRefundOrders extends $dara.Model {
   /**
+   * @remarks
+   * The fund status. Valid values: 1: Not refunded. 2: Refunding. 3: Refunded. 4: Refund failed.
+   * 
    * @example
    * 1
    */
   fundStatus?: number;
   /**
+   * @remarks
+   * The order status. Valid values: 1: Pending review. 2: Pending refund. 3: Completed. 4: Rejected. 5: Canceled.
+   * 
    * @example
    * 1
    */
@@ -37,6 +43,10 @@ export class TicketQueryRefundOrderResponseBodyDataRefundOrders extends $dara.Mo
 }
 
 export class TicketQueryRefundOrderResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The list of refund orders.
+   */
   refundOrders?: TicketQueryRefundOrderResponseBodyDataRefundOrders[];
   static names(): { [key: string]: string } {
     return {
@@ -63,23 +73,39 @@ export class TicketQueryRefundOrderResponseBodyData extends $dara.Model {
 }
 
 export class TicketQueryRefundOrderResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The data.
+   */
   data?: TicketQueryRefundOrderResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * DistributorOrderIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 分销商订单号不合法
+   * The distributor order ID is invalid
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "airticketOpen";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("airticketopen", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -396,7 +400,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancel the change order.
+   * Cancels a change order.
    * 
    * @param request - ChangeCancelRequest
    * @param headers - ChangeCancelHeaders
@@ -442,7 +446,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancel the change order.
+   * Cancels a change order.
    * 
    * @param request - ChangeCancelRequest
    * @returns ChangeCancelResponse
@@ -454,7 +458,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a flight change order.
+   * Confirms a change order.
    * 
    * @param request - ChangeConfirmRequest
    * @param headers - ChangeConfirmHeaders
@@ -500,7 +504,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a flight change order.
+   * Confirms a change order.
    * 
    * @param request - ChangeConfirmRequest
    * @returns ChangeConfirmResponse
@@ -570,7 +574,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paging list of change order summaries by buyer account.
+   * Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
    * 
    * @param request - ChangeDetailListOfBuyerRequest
    * @param headers - ChangeDetailListOfBuyerHeaders
@@ -628,7 +632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a paging list of change order summaries by buyer account.
+   * Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
    * 
    * @param request - ChangeDetailListOfBuyerRequest
    * @returns ChangeDetailListOfBuyerResponse
@@ -1691,7 +1695,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 申请退款。
+   * Requests a refund.
    * 
    * @param request - TicketApplyRefundRequest
    * @param headers - map
@@ -1736,7 +1740,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 申请退款。
+   * Requests a refund.
    * 
    * @param request - TicketApplyRefundRequest
    * @returns TicketApplyRefundResponse
@@ -1748,7 +1752,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消订单。
+   * Cancels an order.
    * 
    * @param request - TicketCancelOrderRequest
    * @param headers - map
@@ -1785,7 +1789,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消订单。
+   * Cancels an order.
    * 
    * @param request - TicketCancelOrderRequest
    * @returns TicketCancelOrderResponse
@@ -1797,7 +1801,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 检查退款。
+   * Checks refund eligibility.
    * 
    * @param request - TicketCheckRefundRequest
    * @param headers - map
@@ -1842,7 +1846,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 检查退款。
+   * Checks refund eligibility.
    * 
    * @param request - TicketCheckRefundRequest
    * @returns TicketCheckRefundResponse
@@ -1854,7 +1858,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建订单。
+   * Creates an order.
    * 
    * @param tmpReq - TicketCreateOrderRequest
    * @param headers - map
@@ -1929,7 +1933,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建订单。
+   * Creates an order.
    * 
    * @param request - TicketCreateOrderRequest
    * @returns TicketCreateOrderResponse
@@ -1941,7 +1945,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询门票产品。
+   * Queries ticket products by paging.
    * 
    * @param request - TicketPageQueryProductRequest
    * @param headers - map
@@ -1986,7 +1990,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询门票产品。
+   * Queries ticket products by paging.
    * 
    * @param request - TicketPageQueryProductRequest
    * @returns TicketPageQueryProductResponse
@@ -1998,7 +2002,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询景区。
+   * Queries scenic spots with paging.
    * 
    * @param request - TicketPageQueryScenicRequest
    * @param headers - map
@@ -2039,7 +2043,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询景区。
+   * Queries scenic spots with paging.
    * 
    * @param request - TicketPageQueryScenicRequest
    * @returns TicketPageQueryScenicResponse
@@ -2051,7 +2055,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 支付订单。
+   * Pays an order.
    * 
    * @param request - TicketPayOrderRequest
    * @param headers - map
@@ -2088,7 +2092,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 支付订单。
+   * Pays an order.
    * 
    * @param request - TicketPayOrderRequest
    * @returns TicketPayOrderResponse
@@ -2100,7 +2104,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询订单。
+   * Queries an order.
    * 
    * @param request - TicketQueryOrderRequest
    * @param headers - map
@@ -2137,7 +2141,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询订单。
+   * Queries an order.
    * 
    * @param request - TicketQueryOrderRequest
    * @returns TicketQueryOrderResponse
@@ -2149,7 +2153,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票价库。
+   * Queries the ticket pricing inventory.
    * 
    * @param request - TicketQueryPriceStockRequest
    * @param headers - map
@@ -2194,7 +2198,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票价库。
+   * Queries the ticket pricing inventory.
    * 
    * @param request - TicketQueryPriceStockRequest
    * @returns TicketQueryPriceStockResponse
@@ -2206,7 +2210,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票产品。
+   * Queries ticket products.
    * 
    * @param request - TicketQueryProductRequest
    * @param headers - map
@@ -2243,7 +2247,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票产品。
+   * Queries ticket products.
    * 
    * @param request - TicketQueryProductRequest
    * @returns TicketQueryProductResponse
@@ -2255,7 +2259,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询退款单。
+   * Queries refund orders.
    * 
    * @param request - TicketQueryRefundOrderRequest
    * @param headers - map
@@ -2292,7 +2296,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询退款单。
+   * Queries refund orders.
    * 
    * @param request - TicketQueryRefundOrderRequest
    * @returns TicketQueryRefundOrderResponse
@@ -2304,7 +2308,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票景区。
+   * Queries scenic spots.
    * 
    * @param request - TicketQueryScenicRequest
    * @param headers - map
@@ -2341,7 +2345,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询门票景区。
+   * Queries scenic spots.
    * 
    * @param request - TicketQueryScenicRequest
    * @returns TicketQueryScenicResponse
@@ -2353,7 +2357,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询货架。
+   * Queries the shelves.
    * 
    * @param request - TicketQueryShelfRequest
    * @param headers - map
@@ -2390,7 +2394,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询货架。
+   * Queries the shelves.
    * 
    * @param request - TicketQueryShelfRequest
    * @returns TicketQueryShelfResponse
@@ -2402,7 +2406,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pays for and issues a ticket.
+   * Processes payment and issues tickets.
    * 
    * @param request - TicketingRequest
    * @param headers - TicketingHeaders
@@ -2448,7 +2452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pays for and issues a ticket.
+   * Processes payment and issues tickets.
    * 
    * @param request - TicketingRequest
    * @returns TicketingResponse
@@ -2594,7 +2598,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 申请退款
+   * Applies for a refund.
    * 
    * @param request - ApplyRefundRequest
    * @param headers - map
@@ -2639,7 +2643,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 申请退款
+   * Applies for a refund.
    * 
    * @param request - ApplyRefundRequest
    * @returns ApplyRefundResponse
@@ -2651,7 +2655,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量查询酒店详情
+   * Queries the details of hotels in batches.
    * 
    * @param tmpReq - BatchGetHotelDetailRequest
    * @param headers - map
@@ -2702,7 +2706,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量查询酒店详情
+   * Queries the details of hotels in batches.
    * 
    * @param request - BatchGetHotelDetailRequest
    * @returns BatchGetHotelDetailResponse
@@ -2714,7 +2718,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消或退款
+   * Cancels or refunds an order.
    * 
    * @param request - CancelOrRefundRequest
    * @param headers - map
@@ -2755,7 +2759,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消或退款
+   * Cancels or refunds an order.
    * 
    * @param request - CancelOrRefundRequest
    * @returns CancelOrRefundResponse
@@ -2767,7 +2771,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消订单
+   * Cancels an order.
    * 
    * @param request - CancelOrderRequest
    * @param headers - map
@@ -2808,7 +2812,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 取消订单
+   * Cancels an order.
    * 
    * @param request - CancelOrderRequest
    * @returns CancelOrderResponse
@@ -2820,7 +2824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创单并支付
+   * Creates an order and processes payment.
    * 
    * @param tmpReq - CreateAndPayRequest
    * @param headers - map
@@ -2887,7 +2891,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创单并支付
+   * Creates an order and processes payment.
    * 
    * @param request - CreateAndPayRequest
    * @returns CreateAndPayResponse
@@ -2899,7 +2903,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建订单
+   * Creates an order.
    * 
    * @param tmpReq - CreateOrderRequest
    * @param headers - map
@@ -2966,7 +2970,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 创建订单
+   * Creates an order.
    * 
    * @param request - CreateOrderRequest
    * @returns CreateOrderResponse
@@ -3843,7 +3847,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分销支付
+   * Processes a distribution payment.
    * 
    * @param request - PayRequest
    * @param headers - map
@@ -3884,7 +3888,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分销支付
+   * Processes a distribution payment.
    * 
    * @param request - PayRequest
    * @returns PayResponse
@@ -3896,7 +3900,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询酒店报价可用性
+   * Queries hotel rate availability.
    * 
    * @param tmpReq - QueryAvailabilityRequest
    * @param headers - map
@@ -3971,7 +3975,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询酒店报价可用性
+   * Queries hotel rate availability.
    * 
    * @param request - QueryAvailabilityRequest
    * @returns QueryAvailabilityResponse
@@ -3983,7 +3987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量日历报价查询
+   * Queries calendar rates in batches.
    * 
    * @param tmpReq - QueryCalendarAvailabilityRequest
    * @param headers - map
@@ -4058,7 +4062,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 批量日历报价查询
+   * Queries calendar rates in batches.
    * 
    * @param request - QueryCalendarAvailabilityRequest
    * @returns QueryCalendarAvailabilityResponse
@@ -4070,7 +4074,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询订单
+   * Queries an order.
    * 
    * @param request - QueryOrderRequest
    * @param headers - map
@@ -4115,7 +4119,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询订单
+   * Queries an order.
    * 
    * @param request - QueryOrderRequest
    * @returns QueryOrderResponse
@@ -4127,7 +4131,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询城市行政区划（中英文）
+   * Queries city administrative divisions in Chinese and English by using paging.
    * 
    * @param request - SearchCityPageRequest
    * @param headers - map
@@ -4176,7 +4180,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 分页查询城市行政区划（中英文）
+   * Queries city administrative divisions in Chinese and English by using paging.
    * 
    * @param request - SearchCityPageRequest
    * @returns SearchCityPageResponse
@@ -4188,7 +4192,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 按城市分页查询酒店列表
+   * Queries a list of hotels by city using paging.
    * 
    * @param request - SearchHotelListRequest
    * @param headers - map
@@ -4237,7 +4241,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 按城市分页查询酒店列表
+   * Queries a list of hotels by city using paging.
    * 
    * @param request - SearchHotelListRequest
    * @returns SearchHotelListResponse
@@ -4249,7 +4253,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验价
+   * Validates the price.
    * 
    * @param tmpReq - ValidatePriceRequest
    * @param headers - map
@@ -4312,7 +4316,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 验价
+   * Validates the price.
    * 
    * @param request - ValidatePriceRequest
    * @returns ValidatePriceResponse

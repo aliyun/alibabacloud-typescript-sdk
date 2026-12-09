@@ -33,7 +33,7 @@ export class GlobalHotelValidatePriceShrinkRequest extends $dara.Model {
   children?: number;
   /**
    * @remarks
-   * The list of children\\"s ages.
+   * The list of children\"s ages.
    * 
    * @example
    * [8]

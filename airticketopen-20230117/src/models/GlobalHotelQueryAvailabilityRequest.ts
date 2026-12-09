@@ -53,7 +53,7 @@ export class GlobalHotelQueryAvailabilityRequest extends $dara.Model {
   childCount?: number;
   /**
    * @remarks
-   * The list of children\\"s ages.
+   * The list of children\"s ages.
    * 
    * @example
    * [8]

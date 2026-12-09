@@ -13,7 +13,7 @@ export class ChangeDetailListOfBuyerRequest extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class ChangeDetailListOfBuyerRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time for change order creation. The value is a 13-digit UTC timestamp.
+   * The start time of change order creation, specified as a 13-digit UTC timestamp.
    * 
    * @example
    * 1677415276000
@@ -29,7 +29,7 @@ export class ChangeDetailListOfBuyerRequest extends $dara.Model {
   utcCreateBegin?: number;
   /**
    * @remarks
-   * The end time for change order creation. The value is a 13-digit UTC timestamp.
+   * The end time of change order creation, specified as a 13-digit UTC timestamp.
    * 
    * @example
    * 1677415279000

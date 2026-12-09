@@ -185,7 +185,7 @@ export class GlobalHotelValidatePriceResponseBodyDataDailyPricesPrice extends $d
 export class GlobalHotelValidatePriceResponseBodyDataDailyPrices extends $dara.Model {
   /**
    * @remarks
-   * The date in yyyy-MM-dd format, based on the hotel\\"s local time zone.
+   * The date in yyyy-MM-dd format, based on the hotel\"s local time zone.
    * 
    * @example
    * 2026-08-16

@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class ApplyRefundResponseBodyDataTotalPenaltyAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount expressed in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code in ISO 4217 format.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */
@@ -45,16 +54,25 @@ export class ApplyRefundResponseBodyDataTotalPenaltyAmount extends $dara.Model {
 
 export class ApplyRefundResponseBodyDataTotalRefundAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount expressed in the smallest currency unit.
+   * 
    * @example
    * 10000
    */
   amount?: string;
   /**
+   * @remarks
+   * The currency code in ISO 4217 format.
+   * 
    * @example
    * USD
    */
   currency?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */
@@ -86,13 +104,27 @@ export class ApplyRefundResponseBodyDataTotalRefundAmount extends $dara.Model {
 
 export class ApplyRefundResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the after-sales refund order.
+   * 
    * @example
    * 100001
    */
   sellRefundOrderId?: number;
+  /**
+   * @remarks
+   * The total penalty amount.
+   */
   totalPenaltyAmount?: ApplyRefundResponseBodyDataTotalPenaltyAmount;
+  /**
+   * @remarks
+   * The total refund amount.
+   */
   totalRefundAmount?: ApplyRefundResponseBodyDataTotalRefundAmount;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */
@@ -131,28 +163,47 @@ export class ApplyRefundResponseBodyData extends $dara.Model {
 }
 
 export class ApplyRefundResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: ApplyRefundResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CreateOrderFailed
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 创建订单失败
+   * Failed to create the order
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The unique identifier of the request.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request was successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

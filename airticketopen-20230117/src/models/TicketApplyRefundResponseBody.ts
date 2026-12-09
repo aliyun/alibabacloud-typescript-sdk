@@ -3,23 +3,39 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class TicketApplyRefundResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The data.
+   */
   data?: { [key: string]: any };
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * DistributorOrderIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 分销商订单号不合法
+   * The distributor order ID is invalid
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

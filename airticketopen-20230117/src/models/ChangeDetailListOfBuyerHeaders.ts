@@ -6,7 +6,7 @@ export class ChangeDetailListOfBuyerHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The access_token.
+   * access_token
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class ChangeDetailListOfBuyerHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * The language. Default value: the language configured for the buyer account.
+   * The language. By default, the language configured for the buyer account is used.
    * 
    * @example
    * en_US

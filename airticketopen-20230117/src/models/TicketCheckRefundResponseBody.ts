@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class TicketCheckRefundResponseBodyDataRefundAmount extends $dara.Model {
   /**
+   * @remarks
+   * The amount in the smallest unit of the currency.
+   * 
    * @example
    * 10000
    */
   amount?: number;
   /**
+   * @remarks
+   * The currency code, such as USD or CNY.
+   * 
    * @example
    * USD
    */
@@ -38,26 +44,41 @@ export class TicketCheckRefundResponseBodyDataRefundAmount extends $dara.Model {
 
 export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom extends $dara.Model {
   /**
+   * @remarks
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
+   * 
    * @example
    * 1
    */
   anchor?: number;
   /**
+   * @remarks
+   * The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
+   * 
    * @example
    * 2026-01-01
    */
   fixedTime?: string;
   /**
+   * @remarks
+   * The time of day on the offset date, in HH:MM format.
+   * 
    * @example
    * 18:00
    */
   offsetDayOfTime?: string;
   /**
+   * @remarks
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
+   * 
    * @example
    * 1
    */
   offsetUnit?: number;
   /**
+   * @remarks
+   * The offset value.
+   * 
    * @example
    * 1
    */
@@ -93,26 +114,41 @@ export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom ext
 
 export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo extends $dara.Model {
   /**
+   * @remarks
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
+   * 
    * @example
    * 1
    */
   anchor?: number;
   /**
+   * @remarks
+   * The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
+   * 
    * @example
    * 2026-01-01
    */
   fixedTime?: string;
   /**
+   * @remarks
+   * The time of day on the offset date, in HH:MM format.
+   * 
    * @example
    * 18:00
    */
   offsetDayOfTime?: string;
   /**
+   * @remarks
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
+   * 
    * @example
    * 1
    */
   offsetUnit?: number;
   /**
+   * @remarks
+   * The offset value.
+   * 
    * @example
    * 1
    */
@@ -148,21 +184,38 @@ export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo exten
 
 export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules extends $dara.Model {
   /**
+   * @remarks
+   * The service fee value. The meaning of this field depends on the value of feeType.
+   * 
    * @example
    * 10000
    */
   fee?: number;
   /**
+   * @remarks
+   * The billing basis. Valid values: 1: per ticket. 2: per order.
+   * 
    * @example
    * 1
    */
   feeBase?: number;
   /**
+   * @remarks
+   * The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.
+   * 
    * @example
    * 1
    */
   feeType?: number;
+  /**
+   * @remarks
+   * The start time of the tier. A null value indicates no restriction.
+   */
   from?: TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom;
+  /**
+   * @remarks
+   * The end time of the tier. A null value indicates no restriction.
+   */
   to?: TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo;
   static names(): { [key: string]: string } {
     return {
@@ -200,8 +253,15 @@ export class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules extends
 }
 
 export class TicketCheckRefundResponseBodyDataRefundRule extends $dara.Model {
+  /**
+   * @remarks
+   * The tiered refund rules.
+   */
   refundStageRules?: TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules[];
   /**
+   * @remarks
+   * The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.
+   * 
    * @example
    * 2
    */
@@ -234,11 +294,22 @@ export class TicketCheckRefundResponseBodyDataRefundRule extends $dara.Model {
 
 export class TicketCheckRefundResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * Indicates whether the order is eligible for a refund.
+   * 
    * @example
    * true
    */
   canRefund?: boolean;
+  /**
+   * @remarks
+   * The amount eligible for refund.
+   */
   refundAmount?: TicketCheckRefundResponseBodyDataRefundAmount;
+  /**
+   * @remarks
+   * The refund rule.
+   */
   refundRule?: TicketCheckRefundResponseBodyDataRefundRule;
   static names(): { [key: string]: string } {
     return {
@@ -272,23 +343,39 @@ export class TicketCheckRefundResponseBodyData extends $dara.Model {
 }
 
 export class TicketCheckRefundResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The response data.
+   */
   data?: TicketCheckRefundResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * DistributorOrderIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 分销商订单号不合法
+   * Invalid distributor order ID
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request was successful.
+   * 
    * @example
    * true
    */

@@ -6,7 +6,7 @@ export class ChangeConfirmHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * access_token.
+   * access_token
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class ChangeConfirmHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * The language. The buyer account configuration is used by default.
+   * The language. The default value is the language configured for the buyer account.
    * 
    * @example
    * en_US

@@ -4,46 +4,73 @@ import * as $dara from '@darabonba/typescript';
 
 export class SearchCityPageResponseBodyDataCities extends $dara.Model {
   /**
+   * @remarks
+   * The Chinese name.
+   * 
    * @example
    * 北京市
    */
   cnName?: string;
   /**
+   * @remarks
+   * The city code.
+   * 
    * @example
    * 110100
    */
   code?: number;
   /**
+   * @remarks
+   * The country code.
+   * 
    * @example
    * 156
    */
   country?: number;
   /**
+   * @remarks
+   * The country code based on ISO 3166-1 alpha-2.
+   * 
    * @example
    * CN
    */
   countryCode?: string;
   /**
+   * @remarks
+   * The English name.
+   * 
    * @example
    * Beijing
    */
   enName?: string;
   /**
+   * @remarks
+   * The administrative level.
+   * 
    * @example
    * 3
    */
   level?: number;
   /**
+   * @remarks
+   * The code of the parent city.
+   * 
    * @example
    * 110000
    */
   parentCode?: number;
   /**
+   * @remarks
+   * The region.
+   * 
    * @example
    * 1
    */
   region?: number;
   /**
+   * @remarks
+   * The type.
+   * 
    * @example
    * 1
    */
@@ -87,16 +114,25 @@ export class SearchCityPageResponseBodyDataCities extends $dara.Model {
 
 export class SearchCityPageResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The list of cities.
+   * 
    * @example
    * []
    */
   cities?: SearchCityPageResponseBodyDataCities[];
   /**
+   * @remarks
+   * Indicates whether a next page is available.
+   * 
    * @example
    * true
    */
   hasNext?: boolean;
   /**
+   * @remarks
+   * The total count.
+   * 
    * @example
    * 100
    */
@@ -130,28 +166,47 @@ export class SearchCityPageResponseBodyData extends $dara.Model {
 }
 
 export class SearchCityPageResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The business data.
+   */
   data?: SearchCityPageResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * CityCodeRequired
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 城市编码不能为空
+   * The city code cannot be empty
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The unique ID of the request.
+   * 
    * @example
    * 260E4F99-983D-1919-834C-5C42E98E5B2B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */
   success?: boolean;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

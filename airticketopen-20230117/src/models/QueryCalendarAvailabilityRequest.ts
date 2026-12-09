@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryCalendarAvailabilityRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The number of adults.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -21,6 +25,8 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
   adultCount?: number;
   /**
    * @remarks
+   * The end check-in date for the query (yyyy-MM-dd).
+   * 
    * This parameter is required.
    * 
    * @example
@@ -29,6 +35,8 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
   checkInDateEnd?: string;
   /**
    * @remarks
+   * The start check-in date for the query (yyyy-MM-dd).
+   * 
    * This parameter is required.
    * 
    * @example
@@ -36,17 +44,25 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
    */
   checkInDateStart?: string;
   /**
+   * @remarks
+   * The number of children.
+   * 
    * @example
    * 0
    */
   childCount?: number;
   /**
+   * @remarks
+   * The ages of the children.
+   * 
    * @example
    * []
    */
   childrenAges?: number[];
   /**
    * @remarks
+   * The number of rooms.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -55,6 +71,8 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
   roomCount?: number;
   /**
    * @remarks
+   * The standard hotel IDs.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -62,6 +80,9 @@ export class QueryCalendarAvailabilityRequest extends $dara.Model {
    */
   standardHotelIds?: string[];
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */

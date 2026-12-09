@@ -4,26 +4,41 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateAndPayRequestContact extends $dara.Model {
   /**
+   * @remarks
+   * The mailbox of the contact.
+   * 
    * @example
    * john@example.com
    */
   email?: string;
   /**
+   * @remarks
+   * The first name of the contact.
+   * 
    * @example
    * John
    */
   firstName?: string;
   /**
+   * @remarks
+   * The last name of the contact.
+   * 
    * @example
    * Doe
    */
   lastName?: string;
   /**
+   * @remarks
+   * The phone number of the contact.
+   * 
    * @example
    * +86-13800138000
    */
   phone?: string;
   /**
+   * @remarks
+   * TraceId
+   * 
    * @example
    * TraceId
    */
@@ -59,16 +74,25 @@ export class CreateAndPayRequestContact extends $dara.Model {
 
 export class CreateAndPayRequestGuests extends $dara.Model {
   /**
+   * @remarks
+   * The first name.
+   * 
    * @example
    * John
    */
   firstName?: string;
   /**
+   * @remarks
+   * The last name.
+   * 
    * @example
    * Doe
    */
   lastName?: string;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */
@@ -101,6 +125,8 @@ export class CreateAndPayRequestGuests extends $dara.Model {
 export class CreateAndPayRequest extends $dara.Model {
   /**
    * @remarks
+   * The reseller account ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -109,21 +135,30 @@ export class CreateAndPayRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The contact information.
+   * 
    * This parameter is required.
    */
   contact?: CreateAndPayRequestContact;
   /**
+   * @remarks
+   * The external order number.
+   * 
    * @example
    * EXT_ORDER_001
    */
   externalOrderNo?: string;
   /**
    * @remarks
+   * The guests, grouped by room.
+   * 
    * This parameter is required.
    */
   guests?: CreateAndPayRequestGuests[][];
   /**
    * @remarks
+   * The offer ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -132,6 +167,8 @@ export class CreateAndPayRequest extends $dara.Model {
   itemOfferId?: string;
   /**
    * @remarks
+   * The number of rooms.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -139,6 +176,9 @@ export class CreateAndPayRequest extends $dara.Model {
    */
   roomCount?: number;
   /**
+   * @remarks
+   * TracerId
+   * 
    * @example
    * TracerId
    */

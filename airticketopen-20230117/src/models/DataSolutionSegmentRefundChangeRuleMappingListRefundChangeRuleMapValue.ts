@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList extends $dara.Model {
   /**
    * @remarks
-   * 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+   * The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * 时间单位：day/hour
+   * The unit of time: day/hour.
    * 
    * @example
    * hour
@@ -21,7 +21,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 36
@@ -29,7 +29,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 12
@@ -37,7 +37,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可否退票
+   * Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canRefund?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 退票手续费
+   * The refund handling fee within X-Y hours (days) before departure.
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   refundFee?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 是否全额退税
+   * Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canReturnAllTax?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可部分退税金额
+   * The partially refundable tax amount within X-Y hours (days) before departure.
    * 
    * @example
    * 100
@@ -105,7 +105,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList extends $dara.Model {
   /**
    * @remarks
-   * 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+   * The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
    * 
    * @example
    * 0
@@ -113,7 +113,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * 时间单位：day/hour
+   * The unit of time: day/hour.
    * 
    * @example
    * hour
@@ -121,7 +121,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 36
@@ -129,7 +129,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 12
@@ -137,7 +137,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可否退票
+   * Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -145,7 +145,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canRefund?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 退票手续费
+   * The refund handling fee within X-Y hours (days) before departure.
    * 
    * @example
    * 200
@@ -153,7 +153,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   refundFee?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 是否全额退税
+   * Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -161,7 +161,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canReturnAllTax?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可部分退税金额
+   * The partially refundable tax amount within X-Y hours (days) before departure.
    * 
    * @example
    * 100
@@ -205,7 +205,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList extends $dara.Model {
   /**
    * @remarks
-   * 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+   * The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
    * 
    * @example
    * 2
@@ -213,7 +213,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * 时间单位：day/hour
+   * The unit of time: day/hour.
    * 
    * @example
    * hour
@@ -221,7 +221,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 36
@@ -229,7 +229,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 12
@@ -237,7 +237,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可否可以改签
+   * Indicates whether the ticket can be changed within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -245,7 +245,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canChange?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 改签费
+   * The change fee within X-Y hours (days) before departure.
    * 
    * @example
    * 100
@@ -285,7 +285,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList extends $dara.Model {
   /**
    * @remarks
-   * 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+   * The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
    * 
    * @example
    * 2
@@ -293,7 +293,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * 时间单位：day/hour
+   * The unit of time: day/hour.
    * 
    * @example
    * hour
@@ -301,7 +301,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 36
@@ -309,7 +309,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
    * 
    * @example
    * 12
@@ -317,7 +317,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 可否可以改签
+   * Indicates whether the ticket can be changed within X-Y hours (days) before departure.
    * 
    * @example
    * true
@@ -325,7 +325,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canChange?: boolean;
   /**
    * @remarks
-   * 起飞前X-Y小时(天) 改签费
+   * The change fee within X-Y hours (days) before departure.
    * 
    * @example
    * 100
@@ -365,22 +365,22 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue extends $dara.Model {
   /**
    * @remarks
-   * 全程未使用退票规则
+   * The refund rules for the entirely unused trip.
    */
   refundRuleAllUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList[];
   /**
    * @remarks
-   * 部分未使用退票规则
+   * The refund rules for the partially unused trip.
    */
   refundRulePartUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList[];
   /**
    * @remarks
-   * 回程未使用改签规则
+   * The change rules for the unused return trip.
    */
   changeRuleInUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList[];
   /**
    * @remarks
-   * 去程未使用改签规则
+   * The change rules for the unused outbound trip.
    */
   changeRuleOutUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList[];
   static names(): { [key: string]: string } {

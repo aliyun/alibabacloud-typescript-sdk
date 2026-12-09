@@ -5,20 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeConfirmResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The payment amount for the flight change.
+   * The payment amount for the change order.
    * 
    * @example
    * 30
    */
   payAmount?: number;
   /**
+   * @remarks
+   * The payment time for the change order. The value is a 13-digit timestamp.
+   * 
    * @example
    * 1756797933000
    */
   payTime?: number;
   /**
    * @remarks
-   * The payment transaction number for the flight change.
+   * The payment transaction number for the change order.
    * 
    * @example
    * hkduendkd-2023-dj0
@@ -51,13 +54,16 @@ export class ChangeConfirmResponseBodyData extends $dara.Model {
 
 export class ChangeConfirmResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
    * @remarks
-   * The data returned for a successful request.
+   * The data returned when the request is processed successfully.
    */
   data?: ChangeConfirmResponseBodyData;
   /**
@@ -70,7 +76,7 @@ export class ChangeConfirmResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The data returned for a failed request.
+   * The data returned when an error occurs.
    * 
    * @example
    * null
@@ -86,7 +92,7 @@ export class ChangeConfirmResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200 for successful requests.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200

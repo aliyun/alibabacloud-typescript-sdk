@@ -16,7 +16,7 @@ export class ChangeCancelHeaders extends $dara.Model {
   xAcsAirticketAccessToken?: string;
   /**
    * @remarks
-   * Language. Uses the buyer account configuration by default.
+   * The language. By default, the language configured for the buyer account is used.
    * 
    * @example
    * en_US

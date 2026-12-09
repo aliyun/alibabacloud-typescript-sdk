@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketQueryScenicRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class TicketQueryScenicRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The ID of the scenic spot.
+   * 
    * This parameter is required.
    * 
    * @example

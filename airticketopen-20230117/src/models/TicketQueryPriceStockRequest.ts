@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketQueryPriceStockRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -12,12 +14,17 @@ export class TicketQueryPriceStockRequest extends $dara.Model {
    */
   accountNo?: number;
   /**
+   * @remarks
+   * The end date of the query. Format: yyyy-MM-dd.
+   * 
    * @example
    * 2026-10-30
    */
   endDate?: string;
   /**
    * @remarks
+   * The product ID.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -25,6 +32,9 @@ export class TicketQueryPriceStockRequest extends $dara.Model {
    */
   productId?: string;
   /**
+   * @remarks
+   * The start date of the query. Format: yyyy-MM-dd.
+   * 
    * @example
    * 2026-10-01
    */

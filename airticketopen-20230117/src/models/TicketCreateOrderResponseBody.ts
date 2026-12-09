@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class TicketCreateOrderResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The Fliggy order ID.
+   * 
    * @example
    * 123456
    */
@@ -30,23 +33,39 @@ export class TicketCreateOrderResponseBodyData extends $dara.Model {
 }
 
 export class TicketCreateOrderResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The data.
+   */
   data?: TicketCreateOrderResponseBodyData;
   /**
+   * @remarks
+   * The error code.
+   * 
    * @example
    * DistributorOrderIdInvalid
    */
   errorCode?: string;
   /**
+   * @remarks
+   * The error message.
+   * 
    * @example
-   * 分销商订单号不合法
+   * Invalid distributor order number
    */
   errorMsg?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
+   * @remarks
+   * Indicates whether the request is successful.
+   * 
    * @example
    * true
    */

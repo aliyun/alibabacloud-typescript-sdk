@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketQueryOrderRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account number.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,6 +15,8 @@ export class TicketQueryOrderRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The distributor order ID.
+   * 
    * This parameter is required.
    * 
    * @example

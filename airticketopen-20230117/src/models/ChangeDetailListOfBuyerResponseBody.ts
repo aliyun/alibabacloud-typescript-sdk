@@ -21,12 +21,12 @@ export class ChangeDetailListOfBuyerResponseBodyDataList extends $dara.Model {
   orderNum?: number;
   /**
    * @remarks
-   * The application order status. Valid values:
+   * The status of the application. Valid values:
    * - 0: initial state
    * - 1: pending payment
    * - 2: payment successful
    * - 3: change successful
-   * - 4: change closed.
+   * - 4: change closed
    * 
    * @example
    * 2
@@ -40,7 +40,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataList extends $dara.Model {
    * - 2: payment successful
    * - 3: transaction successful
    * - 4: paid order closed successfully
-   * - 5: unpaid order closed successfully.
+   * - 5: unpaid order closed successfully
    * 
    * @example
    * 2
@@ -48,7 +48,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataList extends $dara.Model {
   payStatus?: number;
   /**
    * @remarks
-   * The transaction number.
+   * The transaction serial number.
    * 
    * @example
    * hkduendkd-2023-dj0
@@ -56,7 +56,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataList extends $dara.Model {
   transactionNo?: string;
   /**
    * @remarks
-   * The order creation time. The value is a UTC timestamp.
+   * The time when the order was created, specified as a UTC timestamp.
    * 
    * @example
    * 1677415274000
@@ -104,7 +104,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataPagination extends $dara.Mod
   currentPage?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -112,7 +112,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataPagination extends $dara.Mod
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 5
@@ -156,7 +156,7 @@ export class ChangeDetailListOfBuyerResponseBodyDataPagination extends $dara.Mod
 export class ChangeDetailListOfBuyerResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The data list.
+   * The list of data.
    */
   list?: ChangeDetailListOfBuyerResponseBodyDataList[];
   /**
@@ -195,13 +195,16 @@ export class ChangeDetailListOfBuyerResponseBodyData extends $dara.Model {
 
 export class ChangeDetailListOfBuyerResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */
   requestId?: string;
   /**
    * @remarks
-   * The data returned for a successful request.
+   * The data returned when the request is successful.
    */
   data?: ChangeDetailListOfBuyerResponseBodyData;
   /**
@@ -214,7 +217,7 @@ export class ChangeDetailListOfBuyerResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The data returned with the error.
+   * The data returned in the error response.
    * 
    * @example
    * null
@@ -230,7 +233,7 @@ export class ChangeDetailListOfBuyerResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is always 200 for successful HTTP requests.
+   * The HTTP status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200

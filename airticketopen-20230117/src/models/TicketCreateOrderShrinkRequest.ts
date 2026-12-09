@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class TicketCreateOrderShrinkRequest extends $dara.Model {
   /**
    * @remarks
+   * The distributor account.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -13,11 +15,15 @@ export class TicketCreateOrderShrinkRequest extends $dara.Model {
   accountNo?: number;
   /**
    * @remarks
+   * The contact person.
+   * 
    * This parameter is required.
    */
   contactShrink?: string;
   /**
    * @remarks
+   * The distributor order ID. This value must be unique.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -26,11 +32,15 @@ export class TicketCreateOrderShrinkRequest extends $dara.Model {
   distributorOrderId?: string;
   /**
    * @remarks
+   * The ticket product.
+   * 
    * This parameter is required.
    */
   orderProductShrink?: string;
   /**
    * @remarks
+   * The purchase quantity.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -39,9 +49,15 @@ export class TicketCreateOrderShrinkRequest extends $dara.Model {
   quantity?: number;
   /**
    * @remarks
+   * The total distribution price of the order.
+   * 
    * This parameter is required.
    */
   totalDistributionPriceShrink?: string;
+  /**
+   * @remarks
+   * The list of travelers.
+   */
   travelersShrink?: string;
   static names(): { [key: string]: string } {
     return {

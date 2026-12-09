@@ -75,7 +75,7 @@ export class BookRequestContact extends $dara.Model {
 export class BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem extends $dara.Model {
   /**
    * @remarks
-   * The ancillary product ID.
+   * The ID of the ancillary product.
    * 
    * @example
    * MDY2NTAxLCJleHAiOjE2NxNzM3MDEsIm5ix
@@ -83,7 +83,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem ex
   ancillaryId?: string;
   /**
    * @remarks
-   * The ancillary product type. Currently supported value: 4 (paid baggage). More types will be supported in the future.
+   * The type of the ancillary product. Currently, only 4 (paid baggage) is supported. More types will be supported in the future.
    * 
    * @example
    * 4
@@ -115,7 +115,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem ex
 export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential extends $dara.Model {
   /**
    * @remarks
-   * The place of issue. Use a two-letter country code.
+   * The two-letter code for the place of issue.
    * 
    * @example
    * CN
@@ -123,7 +123,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential
   certIssuePlace?: string;
   /**
    * @remarks
-   * The credential number.
+   * The document number.
    * 
    * @example
    * E1***5673
@@ -133,23 +133,23 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential
    * @remarks
    * The credential type. Valid values:
    * - 0: ID card
-   * - 1: passport
-   * - 2: student ID
-   * - 3: military ID
+   * - 1: Passport
+   * - 2: Student ID card
+   * - 3: Military ID card
    * - 4: Home Return Permit
-   * - 5: Taiwan Compatriot Permit
-   * - 6: Hong Kong and Macau Travel Permit
-   * - 7: international seafarer certificate
-   * - 8: foreigner permanent residence permit
-   * - 10: police officer certificate
-   * - 11: soldier certificate
-   * - 12: Taiwan Travel Permit
-   * - 13: Taiwan Entry Permit
-   * - 14: household register
-   * - 15: birth certificate
-   * - 16: driver license
-   * - 17: Hong Kong and Macau resident residence permit
-   * - 18: Taiwan resident residence permit.
+   * - 5: Mainland Travel Permit for Taiwan Residents
+   * - 6: Exit-Entry Permit for Hong Kong and Macao
+   * - 7: International seafarer
+   * - 8: Foreign permanent resident ID card
+   * - 10: Police officer ID card
+   * - 11: Soldier ID card
+   * - 12: Travel permit to Taiwan
+   * - 13: Entry permit for Taiwan
+   * - 14: Household register
+   * - 15: Birth certificate
+   * - 16: Driver\"s license
+   * - 17: Residence permit for Hong Kong and Macao residents
+   * - 18: Residence permit for Taiwan residents
    * 
    * @example
    * 1
@@ -157,7 +157,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential
   credentialType?: number;
   /**
    * @remarks
-   * The expiration date of the credential.
+   * The document expiration date.
    * 
    * @example
    * 20290102
@@ -193,7 +193,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential
 export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $dara.Model {
   /**
    * @remarks
-   * The date of birth in yyyyMMdd format.
+   * The birthday in yyyyMMdd format.
    * 
    * @example
    * 20020320
@@ -201,7 +201,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $
   birthday?: string;
   /**
    * @remarks
-   * The credential information.
+   * The identity document.
    */
   credential?: BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential;
   /**
@@ -216,9 +216,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $
   firstName?: string;
   /**
    * @remarks
-   * The gender. Valid values:
-   * - 0: MALE
-   * - 1: FEMALE.
+   * The gender. Valid values: 0: male; 1: female.
    * 
    * @example
    * 1
@@ -236,7 +234,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $
   lastName?: string;
   /**
    * @remarks
-   * The country calling code for the mobile phone number.
+   * The country calling code for the mobile phone.
    * 
    * This parameter is required.
    * 
@@ -264,10 +262,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $
   nationality?: string;
   /**
    * @remarks
-   * The passenger type. Valid values:
-   * - 0: adult
-   * - 1: child
-   * - 8: infant.
+   * The passenger type. Valid values: 0: adult; 1: child; 8: infant.
    * 
    * This parameter is required.
    * 
@@ -318,12 +313,12 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends $
 export class BookRequestPassengerAncillaryPurchaseMapList extends $dara.Model {
   /**
    * @remarks
-   * The ancillary product object for the booking request.
+   * The ancillary service object in the order creation request parameters.
    */
   bookAncillaryReqItem?: BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem;
   /**
    * @remarks
-   * The list of passengers who purchase the same ancillary product.
+   * The list of passengers purchasing the same ancillary service.
    */
   passengerList?: BookRequestPassengerAncillaryPurchaseMapListPassengerList[];
   static names(): { [key: string]: string } {
@@ -358,7 +353,7 @@ export class BookRequestPassengerAncillaryPurchaseMapList extends $dara.Model {
 export class BookRequestPassengerListCredential extends $dara.Model {
   /**
    * @remarks
-   * The place of issue. Use a two-letter country code.
+   * The two-letter code for the place of issue.
    * 
    * @example
    * CN
@@ -366,7 +361,7 @@ export class BookRequestPassengerListCredential extends $dara.Model {
   certIssuePlace?: string;
   /**
    * @remarks
-   * The credential number.
+   * The document number.
    * 
    * @example
    * E1***5674
@@ -374,14 +369,7 @@ export class BookRequestPassengerListCredential extends $dara.Model {
   credentialNum?: string;
   /**
    * @remarks
-   * The credential type. Valid values:
-   * - 0: ID card
-   * - 1: passport
-   * - 4: Home Return Permit
-   * - 5: Taiwan Compatriot Permit
-   * - 6: Hong Kong and Macau Travel Permit
-   * - 12: Taiwan Travel Permit
-   * - 19: no credential.
+   * The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.
    * 
    * @example
    * 1
@@ -389,7 +377,7 @@ export class BookRequestPassengerListCredential extends $dara.Model {
   credentialType?: number;
   /**
    * @remarks
-   * The expiration date of the credential.
+   * The document expiration date.
    * 
    * @example
    * 20290101
@@ -425,7 +413,7 @@ export class BookRequestPassengerListCredential extends $dara.Model {
 export class BookRequestPassengerList extends $dara.Model {
   /**
    * @remarks
-   * The date of birth in yyyyMMdd format.
+   * The birthday in yyyyMMdd format.
    * 
    * @example
    * 20200320
@@ -433,7 +421,7 @@ export class BookRequestPassengerList extends $dara.Model {
   birthday?: string;
   /**
    * @remarks
-   * The credential information.
+   * The identity document.
    */
   credential?: BookRequestPassengerListCredential;
   /**
@@ -448,9 +436,7 @@ export class BookRequestPassengerList extends $dara.Model {
   firstName?: string;
   /**
    * @remarks
-   * The gender. Valid values:
-   * - 0: MALE
-   * - 1: FEMALE.
+   * The gender. Valid values: 0: male; 1: female.
    * 
    * @example
    * 0
@@ -468,7 +454,7 @@ export class BookRequestPassengerList extends $dara.Model {
   lastName?: string;
   /**
    * @remarks
-   * The country calling code for the mobile phone number.
+   * The country calling code for the mobile phone.
    * 
    * This parameter is required.
    * 
@@ -488,7 +474,7 @@ export class BookRequestPassengerList extends $dara.Model {
   mobilePhoneNumber?: string;
   /**
    * @remarks
-   * The nationality. Use a two-letter country code.
+   * The two-letter nationality code.
    * 
    * @example
    * CN
@@ -496,10 +482,7 @@ export class BookRequestPassengerList extends $dara.Model {
   nationality?: string;
   /**
    * @remarks
-   * The passenger type. Valid values:
-   * - 0: adult
-   * - 1: child
-   * - 8: infant.
+   * The passenger type. Valid values: 0: adult; 1: child; 8: infant.
    * 
    * This parameter is required.
    * 
@@ -567,19 +550,19 @@ export class BookRequest extends $dara.Model {
   outOrderNum?: string;
   /**
    * @remarks
-   * The mapping between passengers and ancillary purchases.
+   * The passenger-ancillary purchase relationship.
    */
   passengerAncillaryPurchaseMapList?: BookRequestPassengerAncillaryPurchaseMapList[];
   /**
    * @remarks
-   * The list of passengers.
+   * The passenger list.
    * 
    * This parameter is required.
    */
   passengerList?: BookRequestPassengerList[];
   /**
    * @remarks
-   * solution_id.
+   * solution_id
    * 
    * This parameter is required.
    * 
