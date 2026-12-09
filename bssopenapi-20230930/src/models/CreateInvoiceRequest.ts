@@ -46,8 +46,8 @@ export class CreateInvoiceRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the invoice amount. Two decimal places are supported.
-   * - If left empty, the invoice is issued for the total invoiceable amount of all invoice candidate IDs.
-   * - If specified, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoice candidate IDs.
+   * - If you do not specify this parameter, the invoice is issued for the total invoiceable amount of all invoiceCandidateIds.
+   * - If you specify this parameter, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoiceCandidateIds.
    * 
    * @example
    * 0.01
@@ -67,10 +67,10 @@ export class CreateInvoiceRequest extends $dara.Model {
   invoiceCandidateIds?: string[];
   /**
    * @remarks
-   * The invoicing mode. Valid values:
+   * The invoice mode. Valid values:
    * - 0: Independent invoicing. The consumption of multiple accounts under an enterprise is invoiced independently for each account.
-   * - 1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is consolidated and invoiced based on the invoicing entity.
-   * If only one account is specified in the AccountIds request parameter, independent invoicing is applied.
+   * - 1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is invoiced in a consolidated manner based on the invoicing entity.
+   * If only one account is specified in the AccountIds parameter, independent invoicing is used.
    * 
    * This parameter is required.
    * 
@@ -83,14 +83,12 @@ export class CreateInvoiceRequest extends $dara.Model {
    * The invoice remark.
    * 
    * @example
-   * Remark information
+   * Remark
    */
   invoiceRemark?: string;
   /**
    * @remarks
-   * The invoice title ID.
-   * 
-   * - The ID returned by the ListInvoiceTitle operation for the current logon account.
+   * The invoice title ID. You can obtain the ID by calling the ListInvoiceTitle operation for the current logon account.
    * 
    * This parameter is required.
    * 
@@ -110,7 +108,7 @@ export class CreateInvoiceRequest extends $dara.Model {
   invoiceType?: number;
   /**
    * @remarks
-   * The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
+   * The level-1 sales site ID. If this parameter is left empty, the site ID of the current user is used by default.
    * 
    * @example
    * 2684201000001

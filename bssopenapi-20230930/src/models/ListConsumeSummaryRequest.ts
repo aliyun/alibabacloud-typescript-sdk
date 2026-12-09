@@ -21,7 +21,7 @@ export class ListConsumeSummaryRequestCommonFilters extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The filter values always use a string array, including single values, Boolean values, and account IDs.
+   * The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.
    * 
    * @example
    * ["ecs"]
@@ -101,9 +101,7 @@ export class ListConsumeSummaryRequestEcIdAccountIds extends $dara.Model {
 export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   /**
    * @remarks
-   * For monthly queries, only one month is supported at a time. The value must be the same as the start month, and the format is `yyyy-MM`.
-   * 
-   * For daily queries, this parameter is required. The format is `yyyy-MM-dd`. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.
+   * The end time. For monthly queries, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`. For daily queries, this parameter is required and formatted as `yyyy-MM-dd`. The end date cannot be earlier than the start date, and both dates must be in the same month.
    * 
    * @example
    * 2026-10-07
@@ -111,7 +109,9 @@ export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * `MONTHLY`: aggregates by month. `DAILY`: aggregates by day.
+   * The time granularity. Valid values:
+   * - `MONTHLY`: Aggregates data by month.
+   * - `DAILY`: Aggregates data by day.
    * 
    * @example
    * DAILY
@@ -119,9 +119,7 @@ export class ListConsumeSummaryRequestPeriod extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * For monthly queries, the format is `yyyy-MM`.
-   * 
-   * For daily queries, the format is `yyyy-MM-dd`.
+   * The start time. The format is `yyyy-MM` for monthly queries and `yyyy-MM-dd` for daily queries.
    * 
    * @example
    * 2026-10-01
@@ -163,15 +161,11 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   commonFilters?: ListConsumeSummaryRequestCommonFilters[];
   /**
    * @remarks
-   * The aggregation dimension.
-   * 
-   * `BILLING_ITEM`: aggregates by billing item. This is the default value.
-   * 
-   * `RESOURCE`: aggregates by resource.
-   * 
-   * `PRODUCT`: aggregates by product.
-   * 
-   * `ACCOUNT`: aggregates by account.
+   * The aggregation dimension. Valid values:
+   * - `BILLING_ITEM`: Aggregates data by billing item. This is the default value.
+   * - `RESOURCE`: Aggregates data by resource.
+   * - `PRODUCT`: Aggregates data by product.
+   * - `ACCOUNT`: Aggregates data by account.
    * 
    * @example
    * BILLING_ITEM
@@ -179,7 +173,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   dimensionType?: string;
   /**
    * @remarks
-   * The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. Only one enterprise object can be specified per request, and the actual scope is limited by permissions.
+   * The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.
    * 
    * @example
    * [{"EcId":"123456","AccountIds":[1234567890123456]}]
@@ -187,7 +181,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   ecIdAccountIds?: ListConsumeSummaryRequestEcIdAccountIds[];
   /**
    * @remarks
-   * The maximum number of records expected to be returned for a single query. Specify a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+   * The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
    * 
    * @example
    * 20
@@ -195,7 +189,7 @@ export class ListConsumeSummaryRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token for the next page. Do not specify this parameter for the first request. For subsequent requests, pass the value returned in the previous response.
+   * The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
    * 
    * @example
    * example-next-token

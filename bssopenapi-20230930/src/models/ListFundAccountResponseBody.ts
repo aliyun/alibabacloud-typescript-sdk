@@ -24,7 +24,7 @@ export class ListFundAccountResponseBodyData extends $dara.Model {
    * The username of the MA user corresponding to the account.
    * 
    * @example
-   * Yun\\"s account
+   * Yun\"s account
    */
   fundAccountAdminAccountName?: string;
   /**
@@ -40,7 +40,7 @@ export class ListFundAccountResponseBodyData extends $dara.Model {
    * The fund account name.
    * 
    * @example
-   * Yun\\"s account
+   * Yun\"s account
    */
   fundAccountName?: string;
   /**

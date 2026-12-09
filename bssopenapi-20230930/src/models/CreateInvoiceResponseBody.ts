@@ -29,7 +29,7 @@ export class CreateInvoiceResponseBodyData extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The invoicing entity.
+   * The invoice issuer.
    * 
    * @example
    * ALIYUN_SERVICE
@@ -40,7 +40,7 @@ export class CreateInvoiceResponseBodyData extends $dara.Model {
    * The error message.
    * 
    * @example
-   * Not invoiceable
+   * Cannot be invoiced
    */
   message?: string;
   static names(): { [key: string]: string } {
@@ -80,7 +80,7 @@ export class CreateInvoiceResponseBody extends $dara.Model {
   data?: CreateInvoiceResponseBodyData[];
   /**
    * @remarks
-   * The metadata of the response structure.
+   * The response structure metadata.
    * 
    * @example
    * {}

@@ -16,7 +16,7 @@ export class GetFundAccountCanRecycleAmountResponseBodyRecycleToFundAccountList 
    * The name of the reclaimable account.
    * 
    * @example
-   * Yun\\"s account
+   * Yun\"s account
    */
   fundAccountName?: string;
   /**

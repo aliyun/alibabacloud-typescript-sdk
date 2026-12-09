@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * AccountId of the user who pays with the account.
+   * The account ID of the user who uses the account for payment.
    * 
    * @example
    * 1501603440974415
@@ -13,7 +13,7 @@ export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * Name of the user who pays with the account.
+   * The name of the user who uses the account for payment.
    * 
    * @example
    * test@test.aliyunid.com
@@ -21,7 +21,7 @@ export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * Account ID.
+   * The fund account ID.
    * 
    * @example
    * 12332112
@@ -29,7 +29,7 @@ export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
   fundAccountId?: string;
   /**
    * @remarks
-   * Result code.
+   * The result code.
    * 
    * @example
    * Success
@@ -37,7 +37,7 @@ export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
   resultCode?: string;
   /**
    * @remarks
-   * Result message.
+   * The result message.
    * 
    * @example
    * Successful
@@ -75,12 +75,12 @@ export class CreateFundAccountPayRelationResponseBodyData extends $dara.Model {
 export class CreateFundAccountPayRelationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Data list.
+   * The data list.
    */
   data?: CreateFundAccountPayRelationResponseBodyData[];
   /**
    * @remarks
-   * Response metadata.
+   * The metadata of the response structure.
    * 
    * @example
    * {}
@@ -88,7 +88,7 @@ export class CreateFundAccountPayRelationResponseBody extends $dara.Model {
   metadata?: any;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 6000EE23-274B-4E07-A697-FF2E999

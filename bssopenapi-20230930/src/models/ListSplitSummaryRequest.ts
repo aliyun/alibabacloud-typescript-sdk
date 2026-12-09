@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSplitSummaryRequestCommonFilters extends $dara.Model {
   /**
    * @remarks
-   * The name of the filter field. It is required when setting conditions. For supported fields and matching rules, see the supplementary description of request parameters.
+   * The name of the filter field. This parameter is required when you set conditions. For supported fields and match rules, see the supplementary description of request parameters.
    * 
    * @example
    * SplitItemId
@@ -13,11 +13,7 @@ export class ListSplitSummaryRequestCommonFilters extends $dara.Model {
   filterField?: string;
   /**
    * @remarks
-   * The matching method. This parameter is case-insensitive and defaults to IN if it is not specified or is empty. Valid values:
-   * - IN: includes
-   * - NOT: excludes
-   * - PREFIX: literal prefix match
-   * For the supported scope of each field, refer to the supplementary description of the request parameters.
+   * The match method. Case-insensitive. If this parameter is not passed or is empty, the default value is IN. IN: includes. NOT: excludes. PREFIX: literal prefix match. For the supported scope of each field, see the supplementary description of request parameters.
    * 
    * @example
    * IN
@@ -25,7 +21,7 @@ export class ListSplitSummaryRequestCommonFilters extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The filter values. It is always an array of strings. Arrays are also used for single values, Boolean values, and account IDs.
+   * The filter values. This parameter is always a string array. Use an array even for a single value, a Boolean value, or an account ID.
    * 
    * @example
    * ["example-bucket"]
@@ -62,7 +58,7 @@ export class ListSplitSummaryRequestCommonFilters extends $dara.Model {
 export class ListSplitSummaryRequestCostCategoriesFilters extends $dara.Model {
   /**
    * @remarks
-   * The cost category name. It cannot be empty or a string of only whitespace characters.
+   * The cost category name. It cannot be empty or consist only of whitespace characters.
    * 
    * This parameter is required.
    * 
@@ -72,7 +68,7 @@ export class ListSplitSummaryRequestCostCategoriesFilters extends $dara.Model {
   costCategoriesKey?: string;
   /**
    * @remarks
-   * The list of cost category values. Matches any given value under the specified cost category. If this parameter is not passed or an empty array is passed, it only requires the existence of the cost category.
+   * The list of cost category values. Matches any given value under the specified cost category. If this parameter is not passed or an empty array is passed, only the existence of the cost category is required.
    * 
    * @example
    * ["commerce"]
@@ -107,7 +103,7 @@ export class ListSplitSummaryRequestCostCategoriesFilters extends $dara.Model {
 export class ListSplitSummaryRequestEcIdAccountIds extends $dara.Model {
   /**
    * @remarks
-   * The list of account IDs to access. If it is empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
+   * The list of account IDs to access. If this parameter is empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
    * 
    * @example
    * [1234567890123456]
@@ -150,7 +146,7 @@ export class ListSplitSummaryRequestEcIdAccountIds extends $dara.Model {
 export class ListSplitSummaryRequestPeriod extends $dara.Model {
   /**
    * @remarks
-   * The end time. It is inclusive. It is required for `DAILY` and the format is `yyyy-MM-dd`. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. It is optional for `MONTHLY`, but if passed, it must be the same as `StartTime`.
+   * The end time. This parameter is inclusive. Required when Granularity is `DAILY`. The format is `yyyy-MM-dd`. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. Optional when Granularity is `MONTHLY`. If passed, it must be the same as `StartTime`.
    * 
    * @example
    * 2026-09-07
@@ -158,9 +154,7 @@ export class ListSplitSummaryRequestPeriod extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The time granularity. This parameter is required for business logic and is case-insensitive. Valid values:
-   * - DAILY: aggregates by day
-   * - MONTHLY: aggregates by month
+   * The time granularity. This parameter is required. DAILY: aggregates by day. MONTHLY: aggregates by month. Case-insensitive.
    * 
    * @example
    * DAILY
@@ -168,7 +162,7 @@ export class ListSplitSummaryRequestPeriod extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * The start time. It is required for business logic and is inclusive. The format is yyyy-MM for MONTHLY and yyyy-MM-dd for DAILY.
+   * The start time. This parameter is required and is inclusive. The format is yyyy-MM when Granularity is MONTHLY, and yyyy-MM-dd when Granularity is DAILY.
    * 
    * @example
    * 2026-09-01
@@ -202,7 +196,7 @@ export class ListSplitSummaryRequestPeriod extends $dara.Model {
 export class ListSplitSummaryRequestTagFilters extends $dara.Model {
   /**
    * @remarks
-   * The tag key. It cannot be empty or a string of only whitespace characters.
+   * The tag key. It cannot be empty or consist only of whitespace characters.
    * 
    * This parameter is required.
    * 
@@ -212,7 +206,7 @@ export class ListSplitSummaryRequestTagFilters extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The list of tag values. Matches any given value under the specified tag key. If this parameter is not passed or an empty array is passed, it only requires the existence of the tag key.
+   * The list of tag values. Matches any given value under the specified tag key. If this parameter is not passed or an empty array is passed, only the existence of the tag key is required.
    * 
    * @example
    * ["prod"]
@@ -247,7 +241,7 @@ export class ListSplitSummaryRequestTagFilters extends $dara.Model {
 export class ListSplitSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by AND. Only one object can be passed for the same field. For more information, see the supplementary description of request parameters.
+   * The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, business unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
    * 
    * @example
    * [{"FilterField":"SplitItemId","Operation":"IN","Values":["example-bucket"]}]
@@ -255,7 +249,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   commonFilters?: ListSplitSummaryRequestCommonFilters[];
   /**
    * @remarks
-   * The cost category filter conditions. Different objects in the list and multiple values of the same cost category are matched by OR. The overall cost category filter is combined with the tag filter and CommonFilters by AND.
+   * The cost category filter conditions. Different objects in the list and multiple values of the same cost category are matched by using the OR operator. The cost category filters are combined with the tag filters and CommonFilters by using the AND operator.
    * 
    * @example
    * [{"CostCategoriesKey":"business","CostCategoriesValues":["commerce"]}]
@@ -263,7 +257,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   costCategoriesFilters?: ListSplitSummaryRequestCostCategoriesFilters[];
   /**
    * @remarks
-   * The query scope for enterprises and accounts. If not passed, the bill scope of the current account is queried. Only one enterprise object can be specified per request. The actual accessible scope is limited by permissions.
+   * The query scope for enterprises and accounts. If this parameter is not passed, the bill scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
    * 
    * @example
    * [{"EcId":"123456","AccountIds":[1234567890123456]}]
@@ -271,7 +265,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   ecIdAccountIds?: ListSplitSummaryRequestEcIdAccountIds[];
   /**
    * @remarks
-   * The maximum number of records expected to be returned per page. It is used in conjunction with `NextToken`. Pass a positive integer. We recommend that you explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
+   * The maximum number of records expected to return per page. Used in combination with `NextToken`. Pass a positive integer. We recommend that you explicitly set this parameter. Keep it unchanged during pagination. The actual number of returned records may be less than this value.
    * 
    * @example
    * 20
@@ -279,7 +273,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page of query results. Do not pass this parameter for the first query. For subsequent queries, pass the `NextToken` returned in the previous response as is. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
+   * The token for querying the next page. Do not pass this parameter for the first query. For subsequent queries, pass the `NextToken` value returned in the previous response as is. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
    * 
    * @example
    * opaque-token-example
@@ -287,7 +281,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The query time range. It is required for business logic and includes Granularity, StartTime, and EndTime. Only one billing month can be queried per request. If passed, it overrides the legacy flat time parameters.
+   * The query time range. This parameter is required and includes Granularity, StartTime, and EndTime. You can query only one billing month per request. If this parameter is passed, it overrides the legacy flat time parameters.
    * 
    * @example
    * {"Granularity":"DAILY","StartTime":"2026-09-01","EndTime":"2026-09-07"}
@@ -295,7 +289,7 @@ export class ListSplitSummaryRequest extends $dara.Model {
   period?: ListSplitSummaryRequestPeriod;
   /**
    * @remarks
-   * The resource tag filter conditions. Different objects in the list and multiple values of the same tag key are matched by OR. The overall tag filter is combined with the cost category filter and CommonFilters by AND.
+   * The resource tag filter conditions. Different objects in the list and multiple values of the same tag key are matched by using the OR operator. The tag filters are combined with the cost category filters and CommonFilters by using the AND operator.
    * 
    * @example
    * [{"TagKey":"env","TagValues":["prod"]}]

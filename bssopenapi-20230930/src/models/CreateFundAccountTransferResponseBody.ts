@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFundAccountTransferResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The metadata of the response struct.
+   * The metadata of the response structure.
    * 
    * @example
    * {}

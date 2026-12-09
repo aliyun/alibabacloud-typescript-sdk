@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOrdersRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The end of the time range during which the orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2016-05-23T12:00:00Z
@@ -13,7 +13,7 @@ export class GetOrdersRequest extends $dara.Model {
   createTimeEnd?: string;
   /**
    * @remarks
-   * The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The start of the time range during which the orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2016-05-23T13:00:00Z
@@ -21,7 +21,7 @@ export class GetOrdersRequest extends $dara.Model {
   createTimeStart?: string;
   /**
    * @remarks
-   * The UID of the member accounts in the enterprise multi-account architecture. Leave this parameter empty if this scenario does not apply.
+   * The UID of the member accounts in an enterprise multi-account architecture. If this scenario does not apply, you do not need to specify this parameter.
    * 
    * @example
    * 1779628988149763
@@ -30,18 +30,18 @@ export class GetOrdersRequest extends $dara.Model {
   /**
    * @remarks
    * The order type. Valid values:
-   * - New: new purchase
-   * - Renew: renewal
-   * - Upgrade: upgrade
-   * - TempUpgrade: temporary upgrade
-   * - Downgrade: downgrade
-   * - Refund: refund
-   * - Convert: billing method change
-   * - ResizeDisk: disk resizing
-   * - CompensatoryRenew: compensatory renewal
-   * - IncreaseUpgrade: bandwidth upgrade
-   * - Exchange: exchange
-   * - ChangeOperatingSystem: operating system replacement
+   * - New: New purchase.
+   * - Renew: Renewal.
+   * - Upgrade: Upgrade.
+   * - TempUpgrade: Temporary upgrade.
+   * - Downgrade: Downgrade.
+   * - Refund: Refund.
+   * - Convert: Billing method conversion.
+   * - ResizeDisk: Disk resizing.
+   * - CompensatoryRenew: Compensatory renewal.
+   * - IncreaseUpgrade: Bandwidth upgrade.
+   * - Exchange: Exchange.
+   * - ChangeOperatingSystem: Operating system replacement.
    * 
    * @example
    * New
@@ -67,11 +67,11 @@ export class GetOrdersRequest extends $dara.Model {
   /**
    * @remarks
    * The payment status. For non-refund orders, valid values:
-   * - Unpaid: unpaid
-   * - Paid: paid
-   * - Cancelled: cancelled
+   * - Unpaid: Unpaid.
+   * - Paid: Paid.
+   * - Cancelled: Cancelled.
    * 
-   * > For refund orders, this parameter can be NULL.
+   * > For refund orders, this parameter can be set to NULL.
    * 
    * @example
    * Paid
@@ -96,8 +96,8 @@ export class GetOrdersRequest extends $dara.Model {
   /**
    * @remarks
    * The subscription type. Valid values:
-   * - Subscription: subscription
-   * - PayAsYouGo: pay-as-you-go
+   * - Subscription: Subscription.
+   * - PayAsYouGo: Pay-as-you-go.
    * 
    * @example
    * Subscription

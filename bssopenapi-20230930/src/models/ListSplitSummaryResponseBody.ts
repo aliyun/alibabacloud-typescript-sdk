@@ -13,7 +13,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   amountAfterCouponDeduction?: string;
   /**
    * @remarks
-   * The amount after discount, which is the amount after official website discounts and contract discounts are applied, but before coupon deductions. When the savings plan deduction data is complete, this equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. When the savings plan deduction list price is unavailable, this is calculated as ListPrice minus PromotionAmount.
+   * The amount after discount, which is the amount after official discounts and contract discounts are applied, but before coupon deductions. When savings plan deduction data is complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount. When the savings plan deduction list price is unavailable, it is calculated as ListPrice minus PromotionAmount.
    * 
    * @example
    * 90
@@ -21,7 +21,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   amountAfterPromotionDeduction?: string;
   /**
    * @remarks
-   * The amount after savings plan deduction, which equals ListPrice minus SavingPlanDeductListPrice. This may be empty when there is no savings plan deduction data.
+   * The amount after savings plan deduction, which equals ListPrice minus SavingPlanDeductListPrice. This field may be empty if there is no data related to savings plan deduction.
    * 
    * @example
    * 100
@@ -29,7 +29,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   amountAfterSavingPlanDeduction?: string;
   /**
    * @remarks
-   * The billing date, which is the date when the user consumed the cloud service. The format is yyyy-MM-dd. This has a value only when the data is summarized by day.
+   * The billing date, which is the date when the user consumed the cloud product. Format: yyyy-MM-dd. This field has a value only when data is summarized by day.
    * 
    * @example
    * 2026-09-01
@@ -37,7 +37,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   billingDate?: string;
   /**
    * @remarks
-   * The billing item code, which is the billing item to which the cloud resource expense belongs. Whether this field has a value depends on the split bill records and summary data.
+   * The billing item code, which is the billing item to which the cloud resource cost belongs. Whether this field has a value depends on the split bill records and summary data.
    * 
    * @example
    * example_billing_item
@@ -53,7 +53,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   billingItemName?: string;
   /**
    * @remarks
-   * The billing month, which is the month to which the expense belongs. The format is yyyy-MM.
+   * The billing month, which is the month to which the cost belongs. Format: yyyy-MM.
    * 
    * @example
    * 2026-09
@@ -61,7 +61,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   billingMonth?: string;
   /**
    * @remarks
-   * The usage, which is the total usage that is ultimately billed. This must be understood in combination with the product, billing item, and unit. Do not directly add up the values if the units or billing rules are different.
+   * The usage, which is the total usage that is ultimately billed. This field must be understood in combination with the product, billing item, and unit. Do not directly add values if the units or billing rules are different.
    * 
    * @example
    * 100
@@ -69,7 +69,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   billingQuantity?: string;
   /**
    * @remarks
-   * The unit of usage, used in conjunction with BillingQuantity.
+   * The usage unit, used in conjunction with BillingQuantity.
    * 
    * @example
    * GB
@@ -77,7 +77,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   billingQuantityUnit?: string;
   /**
    * @remarks
-   * The total duration of purchasing or using cloud products. This field is used when the corresponding billing method includes a duration.
+   * The duration, which is the total duration of purchasing or using cloud products. This field is used when the corresponding billing methods include duration.
    * 
    * @example
    * 24
@@ -85,15 +85,15 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   chargeDuration?: string;
   /**
    * @remarks
-   * The unit of duration, used in conjunction with ChargeDuration.
+   * The duration unit, used in conjunction with ChargeDuration.
    * 
    * @example
-   * Hour
+   * Hours
    */
   chargeDurationUnit?: string;
   /**
    * @remarks
-   * The display name of the billing method, returned based on the request language, such as Subscription or Pay-as-you-go. Use Subscription or PayAsYouGo for filtering.
+   * The display name of the billing method, returned in the requested language, such as subscription or pay-as-you-go. Use Subscription or PayAsYouGo for filtering.
    * 
    * @example
    * Pay-as-you-go
@@ -101,7 +101,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The commodity code, which is the unique identifier of a specific commodity under a cloud service.
+   * The commodity code, which is the unique identifier of a specific commodity under a cloud product.
    * 
    * @example
    * oss
@@ -125,7 +125,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   consumeType?: string;
   /**
    * @remarks
-   * The cost category, which indicates the cost category and category value to which the record belongs. It is returned as a string. The specific content is subject to the bill record and can be empty.
+   * The cost categories, which indicate the cost category and category value to which the record belongs. This field is returned as a string. The specific content depends on the billing record and can be empty.
    * 
    * @example
    * {"business":"commerce"}
@@ -149,7 +149,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The name of the financial unit. A financial unit is a unit used to group or classify expenses and must be maintained by the user.
+   * The finance unit name. A finance unit is a unit used to group or classify expenses and must be maintained by the user.
    * 
    * @example
    * engineering
@@ -157,7 +157,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   financeUnitName?: string;
   /**
    * @remarks
-   * The identifier of the summary record, used as an opaque string. This can be empty. The identifier may change when summary dimensions such as resource groups and tags change.
+   * The identifier of the summary record, used as an opaque string. It can be empty. This identifier may change when summary dimensions such as resource groups or tags change.
    * 
    * @example
    * example-split-summary-key
@@ -165,7 +165,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   hashKey?: string;
   /**
    * @remarks
-   * The instance ID at the billing granularity, which is the dimension for expense statistics and summary when a cloud service generates a bill. This may be different from the resource ID.
+   * The instance ID at the billing granularity, which is the dimension for cost statistics and summary when a cloud product generates a bill. It may differ from the resource ID.
    * 
    * @example
    * oss-cn-hangzhou-example
@@ -181,7 +181,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The specification, which describes the specification of the resource or billing item associated with this record.
+   * The specifications, which describe the specifications of the resource or billing item associated with this record.
    * 
    * @example
    * example.spec
@@ -189,7 +189,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   instanceSpec?: string;
   /**
    * @remarks
-   * The public IP address. This is returned only when the product supports it and the relevant resource information can be obtained.
+   * The public IP address. This field is returned only when the product supports it and the relevant resource information can be obtained.
    * 
    * @example
    * 192.0.2.10
@@ -197,7 +197,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address. This is returned only when the product supports it and the relevant resource information can be obtained.
+   * The private IP address. This field is returned only when the product supports it and the relevant resource information can be obtained.
    * 
    * @example
    * 10.0.0.10
@@ -205,10 +205,10 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The display name of the expense type, which identifies the nature of the expense generated by the bill, such as subscription prepaid expense, subscription unsubscription expense, pay-as-you-go expense for cloud resources, adjustment expense, and round-down expense. Do not use the display name as the LineItemType filter code.
+   * The display name of the line item type, which identifies the nature of the cost generated by the bill, such as subscription prepaid fees, subscription unsubscription fees, pay-as-you-go fees for cloud resources, adjustment fees, and round-down fees. Do not use the display name as the LineItemType filter code.
    * 
    * @example
-   * Pay-as-you-go expense for cloud resources
+   * Pay-as-you-go fees for cloud resources
    */
   lineItemType?: string;
   /**
@@ -229,7 +229,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   listPriceUnit?: string;
   /**
    * @remarks
-   * The list price on the official website, which is the list unit price of the commodity. Whether this field has a value depends on the split bill and summary data. Do not multiply the total usage by a unit price to recalculate all bills.
+   * The official list price, which is the list unit price of the commodity. Whether this field has a value depends on the split bill and summary data. Do not multiply the total usage by a unit price to recalculate all bills.
    * 
    * @example
    * 1
@@ -237,7 +237,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   listUnitPrice?: string;
   /**
    * @remarks
-   * The product code, which is the unique identifier of a specific cloud service on Alibaba Cloud.
+   * The product code, which is the unique identifier of a specific cloud product on Alibaba Cloud.
    * 
    * @example
    * oss
@@ -253,7 +253,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   productName?: string;
   /**
    * @remarks
-   * The discount amount, which is the total discount amount on the bill, including official website discounts and contract discounts.
+   * The discount amount, which is the total discount applied to the bill, including official discounts and contract discounts.
    * 
    * @example
    * 10
@@ -261,7 +261,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   promotionAmount?: string;
   /**
    * @remarks
-   * The purchase configuration of the billing item, which describes the configurations related to the billing item.
+   * The billable item selection configuration, which describes the configurations related to the billable item.
    * 
    * @example
    * Sample configuration
@@ -280,12 +280,12 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
    * The region name, which indicates the region selected when the order was placed.
    * 
    * @example
-   * China (Hangzhou)
+   * China East 1 (Hangzhou)
    */
   regionName?: string;
   /**
    * @remarks
-   * The payable amount (tax-inclusive), which is the actual amount the user needs to pay after various discounts, savings plan deductions, and coupon deductions are applied. When all amount fields are complete, this equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field for expense verification. If other amount fields are missing, do not treat empty values as zero to calculate the payable amount.
+   * The payable amount (tax-inclusive), which is the actual amount the user needs to pay after various discounts, savings plan deductions, and coupon deductions are applied. When all amounts are complete, it equals ListPrice minus SavingPlanDeductListPrice minus PromotionAmount minus CouponAmount. Use this field for cost verification. If other amount fields are missing, do not treat null values as zero to calculate the payable amount.
    * 
    * @example
    * 85
@@ -293,7 +293,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   requireAmount?: string;
   /**
    * @remarks
-   * The resource group, which is the group where cloud resources are located as configured by the user in the Resource Management console.
+   * The resource group, which is the group of cloud resources configured by the user in the Resource Management console.
    * 
    * @example
    * production
@@ -301,7 +301,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The resource ID, which is the identifier used to uniquely identify a resource in a cloud service.
+   * The resource ID, which is the identifier used to uniquely identify a resource in a cloud product.
    * 
    * @example
    * example-bucket
@@ -309,7 +309,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The ID of the resource ownership account, which is the ID of the account that actually uses the resource and may differ from the purchasing account.
+   * The resource ownership account ID, which is the ID of the account that actually uses the resource. It may differ from the purchasing account.
    * 
    * @example
    * 1234567890123456
@@ -317,7 +317,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountId?: string;
   /**
    * @remarks
-   * The name of the resource ownership account.
+   * The resource ownership account name.
    * 
    * @example
    * owner@example.com
@@ -325,7 +325,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountName?: string;
   /**
    * @remarks
-   * The ID of the resource purchaser account, which is the ID of the account that purchases the resource.
+   * The resource purchasing account ID, which is the ID of the account that purchases the resource.
    * 
    * @example
    * 1234567890123456
@@ -333,7 +333,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourcePurchaseAccountId?: string;
   /**
    * @remarks
-   * The name of the resource purchaser account.
+   * The resource purchasing account name.
    * 
    * @example
    * buyer@example.com
@@ -341,7 +341,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourcePurchaseAccountName?: string;
   /**
    * @remarks
-   * The resource tag, which is the custom tag added by the user to Alibaba Cloud resources. It is returned as a string and can be empty.
+   * The resource tags, which are custom tags added by users to Alibaba Cloud resources. This field is returned as a string and can be empty.
    * 
    * @example
    * env prod
@@ -349,7 +349,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   resourceTag?: string;
   /**
    * @remarks
-   * The savings plan deduction amount, which is the committed amount consumed by the savings plan itself. This has a different meaning from SavingPlanDeductListPrice, cannot be used interchangeably, and should not be deducted from the payable amount again.
+   * The savings plan deduction amount, which is the committed spend consumed by the savings plan itself. This field differs in meaning from SavingPlanDeductListPrice. They are not interchangeable, and this amount must not be deducted from the payable amount again.
    * 
    * @example
    * 0
@@ -357,7 +357,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   savingPlanDeductAmount?: string;
   /**
    * @remarks
-   * The total list price deducted by the savings plan, which is the total list price of the pay-as-you-go cloud resources deducted when a savings plan is applied.
+   * The savings plan deduction list price, which is the total list price of the pay-as-you-go cloud resources deducted by the savings plan.
    * 
    * @example
    * 0
@@ -373,7 +373,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   serviceEntity?: string;
   /**
    * @remarks
-   * The split item ID, which is the code corresponding to the specific split granularity of the bill. For example, when OSS is split by bucket, this is the bucket code. This field may be empty for records that are not split.
+   * The split item ID, which is the code corresponding to the specific split granularity of the bill, such as the bucket code when OSS is split by bucket. This field may be empty for records that are not split.
    * 
    * @example
    * example-bucket
@@ -389,10 +389,10 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
   splitItemName?: string;
   /**
    * @remarks
-   * The zone. The display name may be returned.
+   * The zone. A display name may be returned.
    * 
    * @example
-   * China (Hangzhou) Zone I
+   * China East 1 (Hangzhou) Zone I
    */
   zone?: string;
   static names(): { [key: string]: string } {
@@ -515,7 +515,7 @@ export class ListSplitSummaryResponseBodyData extends $dara.Model {
 export class ListSplitSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The array of split bill summary records returned in this request. This array may be empty if no matching records are found.
+   * The array of split bill summary records returned in this request. It may be empty if no matching records are found.
    * 
    * @example
    * []
@@ -523,7 +523,7 @@ export class ListSplitSummaryResponseBody extends $dara.Model {
   data?: ListSplitSummaryResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of records per page used in this query.
+   * The maximum number of records per page used for this query.
    * 
    * @example
    * 20
@@ -531,7 +531,7 @@ export class ListSplitSummaryResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for querying the next page. If it is not empty, use it as the NextToken for the next request. If it is empty or not returned, the pagination ends. Even if the number of returned records is less than MaxResults or the current page is empty, you must continue to query as long as the token is not empty.
+   * The query token for the next page. If it is not empty, use it as the NextToken for the next request. If it is empty or not returned, the query ends. Even if the actual number of returned records is less than MaxResults or the current page is empty, continue querying as long as the token is not empty.
    * 
    * @example
    * opaque-token-example

@@ -48,7 +48,7 @@ export class GetFundAccountCanTransferAmountResponseBody extends $dara.Model {
    * The fund account name.
    * 
    * @example
-   * Yun\\"s account
+   * Yun\"s account
    */
   fundAccountName?: string;
   /**

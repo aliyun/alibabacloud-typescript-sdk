@@ -143,6 +143,9 @@ export class DescribeCouponRequest extends $dara.Model {
   /**
    * @remarks
    * The token used to start the next query. If this parameter is left empty, no more pages exist.
+   * 
+   * @example
+   * 1
    */
   nextToken?: string;
   /**
