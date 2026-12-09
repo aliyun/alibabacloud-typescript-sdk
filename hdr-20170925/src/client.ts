@@ -867,6 +867,10 @@ export default class Client extends OpenApi {
       body["GroupId"] = request.groupId;
     }
 
+    if (!$dara.isNull(request.sitePairId)) {
+      body["SitePairId"] = request.sitePairId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       body: OpenApiUtil.parseToMap(body),
     });
@@ -1170,7 +1174,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of disaster recovery site pairs.
+   * Queries the disaster recovery site pairs.
    * 
    * @param request - DescribeDrSitePairsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1217,7 +1221,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of disaster recovery site pairs.
+   * Queries the disaster recovery site pairs.
    * 
    * @param request - DescribeDrSitePairsRequest
    * @returns DescribeDrSitePairsResponse
@@ -1282,7 +1286,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries network mappings.
+   * Queries the network mappings.
    * 
    * @param request - DescribeNetworkMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1291,6 +1295,10 @@ export default class Client extends OpenApi {
   async describeNetworkMappingsWithOptions(request: $_model.DescribeNetworkMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeNetworkMappingsResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.networkMappingId)) {
+      body["NetworkMappingId"] = request.networkMappingId;
+    }
+
     if (!$dara.isNull(request.sitePairId)) {
       body["SitePairId"] = request.sitePairId;
     }
@@ -1321,7 +1329,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries network mappings.
+   * Queries the network mappings.
    * 
    * @param request - DescribeNetworkMappingsRequest
    * @returns DescribeNetworkMappingsResponse
@@ -1403,7 +1411,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries protection groups.
+   * Queries a list of protection groups.
    * 
    * @param request - DescribeProtectionGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1470,7 +1478,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries protection groups.
+   * Queries a list of protection groups.
    * 
    * @param request - DescribeProtectionGroupsRequest
    * @returns DescribeProtectionGroupsResponse
@@ -1811,7 +1819,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of security group mappings for a site pair.
+   * Queries the security group mappings of a site pair.
    * 
    * @param request - DescribeSitePairSecurityGroupMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1820,6 +1828,10 @@ export default class Client extends OpenApi {
   async describeSitePairSecurityGroupMappingsWithOptions(request: $_model.DescribeSitePairSecurityGroupMappingsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSitePairSecurityGroupMappingsResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.securityGroupMappingId)) {
+      body["SecurityGroupMappingId"] = request.securityGroupMappingId;
+    }
+
     if (!$dara.isNull(request.sitePairId)) {
       body["SitePairId"] = request.sitePairId;
     }
@@ -1846,7 +1858,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of security group mappings for a site pair.
+   * Queries the security group mappings of a site pair.
    * 
    * @param request - DescribeSitePairSecurityGroupMappingsRequest
    * @returns DescribeSitePairSecurityGroupMappingsResponse
@@ -2095,7 +2107,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the zone mapping list.
+   * Queries the list of zone mappings.
    * 
    * @param request - DescribeZoneMappingsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2106,6 +2118,14 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.sitePairId)) {
       body["SitePairId"] = request.sitePairId;
+    }
+
+    if (!$dara.isNull(request.siteScopeType)) {
+      body["SiteScopeType"] = request.siteScopeType;
+    }
+
+    if (!$dara.isNull(request.zoneMappingId)) {
+      body["ZoneMappingId"] = request.zoneMappingId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -2126,7 +2146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the zone mapping list.
+   * Queries the list of zone mappings.
    * 
    * @param request - DescribeZoneMappingsRequest
    * @returns DescribeZoneMappingsResponse
@@ -2697,7 +2717,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reverses the registration of a protected instance.
+   * Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
    * 
    * @param request - ReversedRegisterServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2780,7 +2800,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reverses the registration of a protected instance.
+   * Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
    * 
    * @param request - ReversedRegisterServerRequest
    * @returns ReversedRegisterServerResponse

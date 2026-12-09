@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO extends $dara.Model {
   /**
    * @remarks
-   * The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+   * The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
    * 
    * @example
    * pi-0007l1j3pd3vpljjlpv3
@@ -69,7 +69,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   recoveryPointId?: string;
   /**
    * @remarks
-   * The time of the recovery point, in seconds. The value is a UNIX timestamp in UTC.
+   * The time of the recovery point. The value is a UNIX timestamp in seconds (UTC).
    * 
    * @example
    * 1680016800
@@ -77,7 +77,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   recoveryPointTime?: number;
   /**
    * @remarks
-   * The content of the script executed after recovery. This field is empty if the script type is NONE.
+   * The content of the script to execute after recovery. This field is empty if the script type is NONE.
    * 
    * @example
    * #!/bin/sh
@@ -86,7 +86,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   recoveryPostScriptContent?: string;
   /**
    * @remarks
-   * The type of script executed after the ECS instance at the disaster recovery site is recovered. Valid values:
+   * The type of script to execute after the ECS instance at the disaster recovery site is recovered. Valid values:
    * - NONE: No script is executed.
    * - BAT: Windows batch script.
    * - POWERSHELL: PowerShell script.
@@ -114,7 +114,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   recoveryStorageSetPartitionNumber?: number;
   /**
    * @remarks
-   * Specifies whether to reuse the original production ECS instance for replication. Valid values:
+   * Specifies whether to reuse the original ECS instance at the production site for replication. Valid values:
    * - true: Reuses the original instance.
    * - false: Creates a new disaster recovery instance.
    */
@@ -169,7 +169,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
 export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents extends $dara.Model {
   /**
    * @remarks
-   * The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+   * The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
    * 
    * @example
    * hdr.replicaGroup.ReplicaGroupInInvalidStatus
@@ -335,12 +335,12 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   actualRpo?: number;
   /**
    * @remarks
-   * The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are enum names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced switch), commitFailover (commit switch), failback (failback), commitFailback (commit failback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
+   * The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are the enumeration names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced fault switch), commitFailover (commit fault switch), failback (fault switchback), commitFailback (commit fault switchback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
    */
   allowActions?: string[];
   /**
    * @remarks
-   * The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+   * The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication (hdr_ebs).
    */
   cdrExtendDTO?: DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO;
   /**
@@ -440,7 +440,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   entityId?: string;
   /**
    * @remarks
-   * The error code. This field is returned when the protection instance is in an abnormal state and is used to locate replication task faults.
+   * The error code. This field is returned when the protection instance is in an abnormal state and is used to locate faults in the replication task.
    * 
    * @example
    * hdr.replicaGroup.ReplicaGroupInInvalidStatus
@@ -461,7 +461,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   expectRpo?: number;
   /**
    * @remarks
-   * The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+   * The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
    */
   failoverStrategy?: DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityFailoverStrategy;
   /**
@@ -482,7 +482,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   fullSyncProgress?: number;
   /**
    * @remarks
-   * The start time of full replication, in seconds. The value is a UNIX timestamp in UTC. This field is returned only when the instance is in the full replication state.
+   * The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This field is returned only when the instance is in the full replication state.
    * 
    * @example
    * 1680016800
@@ -498,7 +498,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   fullSyncTotalSize?: number;
   /**
    * @remarks
-   * The protection group ID used for filtering.
+   * The protection group ID used to filter the results.
    * 
    * @example
    * pg-0006k0i2oc2uokiikou2
@@ -530,7 +530,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   productInstanceName?: string;
   /**
    * @remarks
-   * The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+   * The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
    * 
    * @example
    * pi-0007l1j3pd3vpljjlpv3
@@ -579,7 +579,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   replicationInstanceName?: string;
   /**
    * @remarks
-   * The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+   * The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
    */
   replicationStrategy?: DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityReplicationStrategy;
   /**
@@ -608,7 +608,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   sourceInstanceName?: string;
   /**
    * @remarks
-   * The time when protection was enabled, in seconds. The value is a UNIX timestamp in UTC.
+   * The time when protection was enabled. The value is a UNIX timestamp in seconds (UTC).
    * 
    * @example
    * 1680016800
@@ -618,7 +618,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
    * @remarks
    * The protection instance status. Valid values:
    * - preparing: Preparing.
-   * - agentInstalling: Agent installation in progress.
+   * - agentInstalling: Installing the agent.
    * - agentInstalled: Agent installed.
    * - agentInstallError: Agent installation failed.
    * - registering: Registering.
@@ -627,33 +627,33 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
    * - initialized: Initialized.
    * - enableReplicating: Starting replication.
    * - enableReplicatingError: Failed to start replication.
-   * - initialFullSync: Full replication in progress.
-   * - replicating: Incremental replication in progress.
+   * - initialFullSync: Performing full replication.
+   * - replicating: Performing incremental replication.
    * - replicatingError: Replication fault.
    * - disableReplicating: Stopping replication.
    * - disableReplicatingError: Failed to stop replication.
-   * - failovering: Switch in progress.
-   * - failovered: Switch completed.
-   * - failoverError: Switch failed.
+   * - failovering: Fault switch in progress.
+   * - failovered: Fault switch completed.
+   * - failoverError: Fault switch failed.
    * - committing: Committing.
    * - committed: Committed.
    * - commitError: Commit failed.
-   * - failbackCommitting: Failback commit in progress.
-   * - failbackCommitError: Failback commit failed.
-   * - reversedRegistering: Reverse registration in progress.
+   * - failbackCommitting: Committing fault switchback.
+   * - failbackCommitError: Fault switchback commit failed.
+   * - reversedRegistering: Performing reverse registration.
    * - reversedRegistered: Reverse registration completed.
    * - reversedRegisterError: Reverse registration failed.
    * - reversedInitialized: Reverse initialization completed.
    * - reversedEnableReplicating: Starting reverse replication.
    * - reversedEnableReplicatingError: Failed to start reverse replication.
-   * - reversedInitialFullSync: Reverse full replication in progress.
-   * - reversedReplicating: Reverse incremental replication in progress.
+   * - reversedInitialFullSync: Performing reverse full replication.
+   * - reversedReplicating: Performing reverse incremental replication.
    * - reversedReplicatingError: Reverse replication fault.
    * - reversedDisableReplicating: Stopping reverse replication.
    * - reversedDisableReplicatingError: Failed to stop reverse replication.
-   * - failbacking: Failback in progress.
-   * - failbacked: Failback completed.
-   * - failbackError: Failback failed.
+   * - failbacking: Performing fault switchback.
+   * - failbacked: Fault switchback completed.
+   * - failbackError: Fault switchback failed.
    * - unregistering: Unregistering.
    * - unregisterError: Unregistration failed.
    * - repairReplicating: Repairing replication.
@@ -665,7 +665,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionE
   status?: string;
   /**
    * @remarks
-   * The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+   * The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
    * 
    * @example
    * i-0007l1j3pd3vpljjlpv3
@@ -866,7 +866,7 @@ export class DescribeProtectionEntitiesResponseBodyProtectionEntities extends $d
 export class DescribeProtectionEntitiesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+   * The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
    * 
    * @example
    * hdr.replicaGroup.ReplicaGroupInInvalidStatus
@@ -882,7 +882,7 @@ export class DescribeProtectionEntitiesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The current page number for the paged query. Default value: 1.
+   * The current page number for paging in the paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -890,7 +890,7 @@ export class DescribeProtectionEntitiesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for the paged query. Default value: 10.
+   * The paging Settings for the number of entries per page in the paged query. Default value: 10.
    * 
    * @example
    * 10
@@ -911,7 +911,7 @@ export class DescribeProtectionEntitiesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
    */
   success?: boolean;
   /**

@@ -22,9 +22,9 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   /**
    * @remarks
    * The level of the event. Valid values:
-   * - CRITICAL: critical
-   * - WARNING: warning
-   * - INFO: info
+   * - CRITICAL: Critical.
+   * - WARNING: Warning.
+   * - INFO: Info.
    * 
    * @example
    * CRITICAL
@@ -32,7 +32,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   level?: string;
   /**
    * @remarks
-   * The detailed parameters of the event in JSON string format.
+   * The event detail parameters in JSON string format.
    * 
    * @example
    * {}
@@ -78,14 +78,22 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
 export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup extends $dara.Model {
   /**
    * @remarks
-   * The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
+   * The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
    */
   allowActions?: string[];
   /**
    * @remarks
+   * The creation time in ISO 8601 format.
+   * 
+   * @example
+   * 2026-10-15T03:37:11Z
+   */
+  createTime?: string;
+  /**
+   * @remarks
    * The current replication direction. Valid values:
-   * - FORWARD: forward replication
-   * - REVERSED: reverse replication
+   * - FORWARD: Forward replication.
+   * - REVERSED: Reverse replication.
    * 
    * @example
    * FORWARD
@@ -117,7 +125,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   drillGroupId?: string;
   /**
    * @remarks
-   * The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+   * The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
    * 
    * @example
    * hdr.replicaGroup.ReplicaGroupInInvalidStatus
@@ -138,7 +146,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   events?: DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents[];
   /**
    * @remarks
-   * The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.
+   * The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.
    * 
    * @example
    * 90
@@ -146,7 +154,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   fullSyncProgress?: number;
   /**
    * @remarks
-   * The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.
+   * The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.
    * 
    * @example
    * 22
@@ -170,7 +178,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   groupId?: string;
   /**
    * @remarks
-   * The actual recovery time objective (RTO) of the last failover or failback, in seconds.
+   * The actual recovery time objective (RTO) of the most recent failover or failback in seconds.
    * 
    * @example
    * 180
@@ -226,7 +234,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   productStorageSetName?: string;
   /**
    * @remarks
-   * The actual RPO of the protection group, in seconds. The minimum value is 5.
+   * The actual current RPO of the protection group in seconds. Minimum value: 5.
    * 
    * @example
    * 300
@@ -234,7 +242,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   realRpo?: number;
   /**
    * @remarks
-   * The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
+   * The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
    * 
    * @example
    * 640
@@ -242,7 +250,17 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   replicaBandwidth?: number;
   /**
    * @remarks
-   * The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
+   * Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:
+   * - false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.
+   * - true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.
+   * 
+   * @example
+   * true
+   */
+  replicationEnabled?: boolean;
+  /**
+   * @remarks
+   * The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
    * 
    * @example
    * 900
@@ -267,37 +285,37 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   /**
    * @remarks
    * The status of the protection group. Valid values:
-   * - initial: initializing
-   * - addingEntities: adding instances
-   * - addingEntitiesError: failed to add instances
-   * - removingEntities: removing instances
-   * - removingEntitiesError: failed to remove instances
-   * - enableReplicating: enabling replication
-   * - enableReplicatingError: failed to enable replication
-   * - disableReplicating: disabling replication
-   * - disableReplicatingError: failed to disable replication
-   * - fullReplicating: performing full replication
-   * - replicating: performing incremental replication
-   * - replicatingError: replication error
-   * - failovering: performing failover
-   * - failoverError: failover error
-   * - failovered: failover completed
-   * - committing: committing failover
-   * - commitError: failover commit error
-   * - committed: failover committed
-   * - reversedRegistering: performing reverse registration (continuous replication only)
-   * - reversedRegistered: reverse registration completed (continuous replication only)
-   * - reversedRegisterError: reverse registration error (continuous replication only)
-   * - reversedFullReplicating: performing reverse full replication
-   * - reversedReplicatingError: reverse replication error
-   * - reversedReplicating: performing reverse incremental replication
-   * - reversedEnableReplicating: enabling reverse replication
-   * - reversedEnableReplicatingError: failed to enable reverse replication
-   * - reversedDisableReplicating: disabling reverse replication
-   * - reversedDisableReplicatingError: failed to disable reverse replication
-   * - failbacking: performing failback
-   * - failbacked: failback completed
-   * - failbackError: failback failed
+   * - initial: Initializing.
+   * - addingEntities: Adding instances.
+   * - addingEntitiesError: Failed to add instances.
+   * - removingEntities: Removing instances.
+   * - removingEntitiesError: Failed to remove instances.
+   * - enableReplicating: Starting replication.
+   * - enableReplicatingError: Failed to start replication.
+   * - disableReplicating: Stopping replication.
+   * - disableReplicatingError: Failed to stop replication.
+   * - fullReplicating: Performing full replication.
+   * - replicating: Performing incremental replication.
+   * - replicatingError: Replication error.
+   * - failovering: Performing failover.
+   * - failoverError: Failover error.
+   * - failovered: Failover completed.
+   * - committing: Confirming failover.
+   * - commitError: Failover confirmation error.
+   * - committed: Failover confirmation completed.
+   * - reversedRegistering: Performing reverse registration (continuous replication only).
+   * - reversedRegistered: Reverse registration completed (continuous replication only).
+   * - reversedRegisterError: Reverse registration error (continuous replication only).
+   * - reversedFullReplicating: Performing reverse full replication.
+   * - reversedReplicatingError: Reverse replication error.
+   * - reversedReplicating: Performing reverse incremental replication.
+   * - reversedEnableReplicating: Starting reverse replication.
+   * - reversedEnableReplicatingError: Failed to start reverse replication.
+   * - reversedDisableReplicating: Stopping reverse replication.
+   * - reversedDisableReplicatingError: Failed to stop reverse replication.
+   * - failbacking: Performing failback.
+   * - failbacked: Failback completed.
+   * - failbackError: Failback failed.
    * 
    * @example
    * initial
@@ -322,6 +340,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   static names(): { [key: string]: string } {
     return {
       allowActions: 'AllowActions',
+      createTime: 'CreateTime',
       direction: 'Direction',
       drStorageSetId: 'DrStorageSetId',
       drStorageSetName: 'DrStorageSetName',
@@ -342,6 +361,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
       productStorageSetName: 'ProductStorageSetName',
       realRpo: 'RealRpo',
       replicaBandwidth: 'ReplicaBandwidth',
+      replicationEnabled: 'ReplicationEnabled',
       rpo: 'Rpo',
       secondaryZoneId: 'SecondaryZoneId',
       sitePairId: 'SitePairId',
@@ -354,6 +374,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
   static types(): { [key: string]: any } {
     return {
       allowActions: { 'type': 'array', 'itemType': 'string' },
+      createTime: 'string',
       direction: 'string',
       drStorageSetId: 'string',
       drStorageSetName: 'string',
@@ -374,6 +395,7 @@ export class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup
       productStorageSetName: 'string',
       realRpo: 'number',
       replicaBandwidth: 'number',
+      replicationEnabled: 'boolean',
       rpo: 'number',
       secondaryZoneId: 'string',
       sitePairId: 'string',
@@ -447,7 +469,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: 1.
+   * The page number of the current page in a paging query. Default value: 1.
    * 
    * @example
    * 1
@@ -455,7 +477,7 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in a paged query. Default value: 10.
+   * The Settings of the number of entries per page in a paging query. Default value: 10.
    * 
    * @example
    * 10
@@ -476,12 +498,12 @@ export class DescribeProtectionGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
    */
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that meet the query conditions.
+   * The total number of records that meet the query conditions.
    * 
    * @example
    * 21

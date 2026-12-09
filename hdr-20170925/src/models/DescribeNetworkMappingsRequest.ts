@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkMappingsRequest extends $dara.Model {
   /**
    * @remarks
+   * The vSwitch mapping ID.
+   * 
+   * @example
+   * nm-000000000001
+   */
+  networkMappingId?: string;
+  /**
+   * @remarks
    * The site pair ID.
    * 
    * This parameter is required.
@@ -35,6 +43,7 @@ export class DescribeNetworkMappingsRequest extends $dara.Model {
   zoneMappingId?: string;
   static names(): { [key: string]: string } {
     return {
+      networkMappingId: 'NetworkMappingId',
       sitePairId: 'SitePairId',
       siteScopeType: 'SiteScopeType',
       zoneMappingId: 'ZoneMappingId',
@@ -43,6 +52,7 @@ export class DescribeNetworkMappingsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      networkMappingId: 'string',
       sitePairId: 'string',
       siteScopeType: 'string',
       zoneMappingId: 'string',

@@ -13,7 +13,9 @@ export class AddProtectionEntitiesIntoGroupRequest extends $dara.Model {
   agentPort?: number;
   /**
    * @remarks
-   * Specifies whether to enable deletion protection.
+   * Specifies whether to enable deletion protection. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    */
   deletionProtection?: boolean;
   /**
@@ -36,7 +38,7 @@ export class AddProtectionEntitiesIntoGroupRequest extends $dara.Model {
   instanceIds?: string;
   /**
    * @remarks
-   * The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.
+   * The ID of the storage set. Specify the storage set to be used by drill cloud disks.
    * 
    * @example
    * ss-0000000000001

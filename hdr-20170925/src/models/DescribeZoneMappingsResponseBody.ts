@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $dara.Model {
   /**
    * @remarks
-   * The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+   * The creation time in ISO 8601 format.
+   * 
+   * @example
+   * 2026-10-15T03:37:11Z
+   */
+  createTime?: string;
+  /**
+   * @remarks
+   * The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-000ycsaug4umgcaacgmu
@@ -37,7 +45,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
   primaryZoneName?: string;
   /**
    * @remarks
-   * The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+   * The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.
    * 
    * @example
    * is-0005jzh1nb1tnjhhjnt1
@@ -69,7 +77,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
   secondaryZoneName?: string;
   /**
    * @remarks
-   * The site pair ID.
+   * The ID of the site pair.
    * 
    * @example
    * s-0007l1j3pd3vpljjlpv3
@@ -82,7 +90,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
   willCreate?: boolean;
   /**
    * @remarks
-   * The zone mapping ID.
+   * The ID of the zone mapping.
    * 
    * @example
    * zm-000zdtbvh5vnhdbbdhnv
@@ -90,6 +98,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
   zoneMappingId?: string;
   static names(): { [key: string]: string } {
     return {
+      createTime: 'CreateTime',
       primaryInfrastructureId: 'PrimaryInfrastructureId',
       primaryRegionId: 'PrimaryRegionId',
       primaryZoneId: 'PrimaryZoneId',
@@ -106,6 +115,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping extends $da
 
   static types(): { [key: string]: any } {
     return {
+      createTime: 'string',
       primaryInfrastructureId: 'string',
       primaryRegionId: 'string',
       primaryZoneId: 'string',
@@ -162,7 +172,7 @@ export class DescribeZoneMappingsResponseBodyZoneMappings extends $dara.Model {
 export class DescribeZoneMappingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+   * The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
    * 
    * @example
    * 200
@@ -170,7 +180,7 @@ export class DescribeZoneMappingsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful if the call is successful, or the error description if the call fails.
+   * The return message. The value is successful for a successful call, or the error description for a failed call.
    * 
    * @example
    * successful
@@ -178,7 +188,7 @@ export class DescribeZoneMappingsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+   * The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
    * 
    * @example
    * 01A20C92-85F8-8883-9741-74FFCEA51C9B

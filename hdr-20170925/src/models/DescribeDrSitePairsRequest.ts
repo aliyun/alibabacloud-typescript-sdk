@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDrSitePairsRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: 1.
+   * The current page number for a paging query. Default value: 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page in a paged query. Default value: 10.
+   * The number of entries per page for a paging query. Default value: 10.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.
+   * The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.
    * 
    * @example
    * s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a
@@ -29,11 +29,11 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   sitePairIds?: string;
   /**
    * @remarks
-   * Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:
-   * - zone2zone: cross-zone disaster recovery
-   * - cloud2cloud: cross-region disaster recovery
-   * - cross2cloud: cross-cloud disaster recovery
-   * - onpremise2cloud: on-premises to Alibaba Cloud
+   * Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:
+   * - zone2zone: Cross-zone disaster recovery.
+   * - cloud2cloud: Cross-region disaster recovery.
+   * - cross2cloud: Cross-cloud disaster recovery.
+   * - onpremise2cloud: On-premises to Alibaba Cloud.
    * 
    * @example
    * zone2zone
@@ -42,8 +42,8 @@ export class DescribeDrSitePairsRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to return statistics information. Valid values:
-   * - true: returns statistics information such as the number of protection groups
-   * - false: does not return statistics information
+   * - true: Returns statistics information such as the number of protection groups.
+   * - false: Does not return statistics information.
    */
   statistics?: boolean;
   static names(): { [key: string]: string } {

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping extends $dara.Model {
   /**
    * @remarks
-   * The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.
+   * The creation time in ISO 8601 format.
+   * 
+   * @example
+   * 2026-10-15T03:37:11Z
+   */
+  createTime?: string;
+  /**
+   * @remarks
+   * The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.
    * 
    * @example
    * hdr.networkMapping.primaryNetworkNotExist
@@ -13,7 +21,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   errorCode?: string;
   /**
    * @remarks
-   * The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.
+   * The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
    * 
    * @example
    * {"primaryNetworkName":"vsw-A"}
@@ -101,6 +109,16 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
   sitePairId?: string;
   /**
    * @remarks
+   * The resource mapping type. Valid values:
+   * - DR: Production to disaster recovery.
+   * - DRILL: Production to drill.
+   * 
+   * @example
+   * DR
+   */
+  siteScopeType?: string;
+  /**
+   * @remarks
    * The mapping consistency status. Valid values:
    * - compliant: Consistent.
    * - notcompliant: Inconsistent.
@@ -110,8 +128,17 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
    * compliant
    */
   status?: string;
+  /**
+   * @remarks
+   * The associated zone mapping ID.
+   * 
+   * @example
+   * zm-000000000001
+   */
+  zoneMappingId?: string;
   static names(): { [key: string]: string } {
     return {
+      createTime: 'CreateTime',
       errorCode: 'ErrorCode',
       errorParams: 'ErrorParams',
       networkMappingId: 'NetworkMappingId',
@@ -124,12 +151,15 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
       secondaryNetworkId: 'SecondaryNetworkId',
       secondaryNetworkName: 'SecondaryNetworkName',
       sitePairId: 'SitePairId',
+      siteScopeType: 'SiteScopeType',
       status: 'Status',
+      zoneMappingId: 'ZoneMappingId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      createTime: 'string',
       errorCode: 'string',
       errorParams: 'string',
       networkMappingId: 'string',
@@ -142,7 +172,9 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping ex
       secondaryNetworkId: 'string',
       secondaryNetworkName: 'string',
       sitePairId: 'string',
+      siteScopeType: 'string',
       status: 'string',
+      zoneMappingId: 'string',
     };
   }
 
@@ -188,7 +220,7 @@ export class DescribeNetworkMappingsResponseBodyNetworkMappings extends $dara.Mo
 export class DescribeNetworkMappingsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+   * The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
    * 
    * @example
    * 200
@@ -196,7 +228,7 @@ export class DescribeNetworkMappingsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful for a successful call, or the error description for a failed call.
+   * The return message. The value is successful if the call is successful, or the error description if the call fails.
    * 
    * @example
    * successful

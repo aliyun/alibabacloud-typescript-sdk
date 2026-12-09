@@ -53,7 +53,7 @@ export class DescribeProtectionEntitiesRequest extends $dara.Model {
   protectionInstanceId?: string;
   /**
    * @remarks
-   * The instance status of the protected instance. Refer to the output.
+   * The instance status of the protected instances. Refer to the output.
    * 
    * @example
    * replicating

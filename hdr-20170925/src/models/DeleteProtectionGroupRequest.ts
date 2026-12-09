@@ -13,15 +13,25 @@ export class DeleteProtectionGroupRequest extends $dara.Model {
    * pg-0006k0i2oc2uokiikou2
    */
   groupId?: string;
+  /**
+   * @remarks
+   * The ID of the site pair.
+   * 
+   * @example
+   * s-0000000000001
+   */
+  sitePairId?: string;
   static names(): { [key: string]: string } {
     return {
       groupId: 'GroupId',
+      sitePairId: 'SitePairId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       groupId: 'string',
+      sitePairId: 'string',
     };
   }
 

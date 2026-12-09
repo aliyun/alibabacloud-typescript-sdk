@@ -16,7 +16,7 @@ export class ReversedRegisterServerRequest extends $dara.Model {
    * The boot mode.
    * 
    * @example
-   * -
+   * bios
    */
   bootMode?: string;
   /**
@@ -32,7 +32,7 @@ export class ReversedRegisterServerRequest extends $dara.Model {
    * The disk information.
    * 
    * @example
-   * -
+   * [{"id":"/dev/vda","boot":true,"size":21474836480}]
    */
   disks?: string;
   /**
@@ -94,10 +94,10 @@ export class ReversedRegisterServerRequest extends $dara.Model {
   serverId?: string;
   /**
    * @remarks
-   * -
+   * The UID of the Alibaba Cloud account to which the protected instance belongs.
    * 
    * @example
-   * -
+   * 1234567890123456
    */
   userUid?: number;
   /**
@@ -105,7 +105,7 @@ export class ReversedRegisterServerRequest extends $dara.Model {
    * The data volume information.
    * 
    * @example
-   * -
+   * [{"capacity":21473787904,"fsType":"ext4","label":"","used":-1}]
    */
   volumes?: string;
   static names(): { [key: string]: string } {

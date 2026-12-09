@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
   /**
    * @remarks
-   * The site pair ID.
+   * The ID of the security group mapping.
+   * 
+   * @example
+   * nm-000000000001
+   */
+  securityGroupMappingId?: string;
+  /**
+   * @remarks
+   * The ID of the site pair.
    * 
    * This parameter is required.
    * 
@@ -15,11 +23,7 @@ export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
   sitePairId?: string;
   /**
    * @remarks
-   * The resource mapping type. Valid values:
-   * - DR: production to disaster recovery
-   * - DRILL: production to drill
-   * - PRODUCT: non-cloud to Alibaba Cloud
-   * Default value: DR.
+   * The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
    * 
    * @example
    * DR
@@ -27,6 +31,7 @@ export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
   siteScopeType?: string;
   static names(): { [key: string]: string } {
     return {
+      securityGroupMappingId: 'SecurityGroupMappingId',
       sitePairId: 'SitePairId',
       siteScopeType: 'SiteScopeType',
     };
@@ -34,6 +39,7 @@ export class DescribeSitePairSecurityGroupMappingsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      securityGroupMappingId: 'string',
       sitePairId: 'string',
       siteScopeType: 'string',
     };

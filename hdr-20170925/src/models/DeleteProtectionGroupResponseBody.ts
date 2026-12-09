@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteProtectionGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+   * The return code. The value is 200 for a successful call, or a numeric string that corresponds to the error code for a failed call.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteProtectionGroupResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. The value is successful if the call is successful, or the error description if the call fails.
+   * The return message. The value is successful for a successful call, or the error description for a failed call.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class DeleteProtectionGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+   * The request ID. It is generated and passed through by the POP gateway for troubleshooting.
    * 
    * @example
    * 01A20C92-85F8-8883-9741-74FFCEA51C9B
@@ -29,7 +29,7 @@ export class DeleteProtectionGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.
+   * Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on Code and Message.
    */
   success?: boolean;
   static names(): { [key: string]: string } {
