@@ -423,6 +423,62 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 地址核验
+   * 
+   * @remarks
+   * 基于设备相关信息判断当前设备是否位于允许的国家
+   * 
+   * @param request - AddressVerifyProRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddressVerifyProResponse
+   */
+  async addressVerifyProWithOptions(request: $_model.AddressVerifyProRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddressVerifyProResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.allowedCountry)) {
+      body["AllowedCountry"] = request.allowedCountry;
+    }
+
+    if (!$dara.isNull(request.deviceToken)) {
+      body["DeviceToken"] = request.deviceToken;
+    }
+
+    if (!$dara.isNull(request.productCode)) {
+      body["ProductCode"] = request.productCode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddressVerifyPro",
+      version: "2022-08-09",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddressVerifyProResponse>(await this.callApi(params, req, runtime), new $_model.AddressVerifyProResponse({}));
+  }
+
+  /**
+   * 地址核验
+   * 
+   * @remarks
+   * 基于设备相关信息判断当前设备是否位于允许的国家
+   * 
+   * @param request - AddressVerifyProRequest
+   * @returns AddressVerifyProResponse
+   */
+  async addressVerifyPro(request: $_model.AddressVerifyProRequest): Promise<$_model.AddressVerifyProResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addressVerifyProWithOptions(request, runtime);
+  }
+
+  /**
    * Verifies an address.
    * 
    * @param request - AddressVerifyV2IntlRequest
@@ -2829,7 +2885,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸属性检查
+   * Checks face attributes.
+   * 
+   * @remarks
+   * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
    * 
    * @param request - FaceAttributeCheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2872,7 +2931,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸属性检查
+   * Checks face attributes.
+   * 
+   * @remarks
+   * Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
    * 
    * @param request - FaceAttributeCheckRequest
    * @returns FaceAttributeCheckResponse
@@ -3724,7 +3786,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸质量检查
+   * Checks the quality of a face.
+   * 
+   * @remarks
+   * Submits a face image and returns the quality score and qualification result.
    * 
    * @param request - FaceQualityCheckRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3767,7 +3832,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸质量检查
+   * Checks the quality of a face.
+   * 
+   * @remarks
+   * Submits a face image and returns the quality score and qualification result.
    * 
    * @param request - FaceQualityCheckRequest
    * @returns FaceQualityCheckResponse
@@ -3864,7 +3932,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸检索
+   * Searches for a face.
+   * 
+   * @remarks
+   * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
    * 
    * @param request - FaceSearchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3919,7 +3990,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 人脸检索
+   * Searches for a face.
+   * 
+   * @remarks
+   * Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
    * 
    * @param request - FaceSearchRequest
    * @returns FaceSearchResponse

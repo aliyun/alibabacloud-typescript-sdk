@@ -4,26 +4,41 @@ import * as $dara from '@darabonba/typescript';
 
 export class FaceQualityCheckResponseBodyResultExtFaceInfo extends $dara.Model {
   /**
+   * @remarks
+   * The overall quality score.
+   * 
    * @example
    * 39.04
    */
   faceQualityScore?: number;
   /**
+   * @remarks
+   * The illumination score.
+   * 
    * @example
    * 0.02
    */
   illuminationScore?: number;
   /**
+   * @remarks
+   * The key area occlusion score.
+   * 
    * @example
    * 20
    */
   kaOcclusionScore?: number;
   /**
+   * @remarks
+   * The occlusion score.
+   * 
    * @example
    * 50.26
    */
   occlusionScore?: number;
   /**
+   * @remarks
+   * The sharpness score.
+   * 
    * @example
    * 86.47
    */
@@ -58,9 +73,45 @@ export class FaceQualityCheckResponseBodyResultExtFaceInfo extends $dara.Model {
 }
 
 export class FaceQualityCheckResponseBodyResult extends $dara.Model {
+  /**
+   * @remarks
+   * The related result information.
+   * 
+   * @example
+   * {
+   *   "FaceQualityScore": 76.69,
+   *   "SharpnessScore": 60.78,
+   *   "KaOcclusionScore": 100,
+   *   "OcclusionScore": 99.99,
+   *   "IlluminationScore": 97.43
+   * }
+   */
   extFaceInfo?: FaceQualityCheckResponseBodyResultExtFaceInfo;
+  /**
+   * @remarks
+   * Indicates whether the verification is passed. Valid values:
+   * - Y: Passed.
+   * - N: Failed.
+   * 
+   * @example
+   * Y
+   */
   passed?: string;
+  /**
+   * @remarks
+   * The description of the verification result.
+   * 
+   * @example
+   * 200
+   */
   subCode?: string;
+  /**
+   * @remarks
+   * The unique identifier of the verification request.
+   * 
+   * @example
+   * shsf35a86887d3c3e937a2fed304764e
+   */
   transactionId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -93,9 +144,37 @@ export class FaceQualityCheckResponseBodyResult extends $dara.Model {
 }
 
 export class FaceQualityCheckResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The return code.
+   * 
+   * @example
+   * Success
+   */
   code?: string;
+  /**
+   * @remarks
+   * The return message.
+   * 
+   * @example
+   * success
+   */
   message?: string;
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * 01A1E753-4906-5161-B1E5-80EB688D5920
+   */
   requestId?: string;
+  /**
+   * @remarks
+   * The return result.
+   * 
+   * @example
+   * {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+   */
   result?: FaceQualityCheckResponseBodyResult;
   static names(): { [key: string]: string } {
     return {

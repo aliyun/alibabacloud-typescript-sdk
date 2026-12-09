@@ -1,6 +1,7 @@
 export { AddFaceRecordResponseBodyResult } from './AddFaceRecordResponseBody';
 export { AddressCompareIntlResponseBodyResult } from './AddressCompareIntlResponseBody';
 export { AddressVerifyIntlResponseBodyResultObject } from './AddressVerifyIntlResponseBody';
+export { AddressVerifyProResponseBodyResult } from './AddressVerifyProResponseBody';
 export { AddressVerifyV2IntlResponseBodyResult } from './AddressVerifyV2intlResponseBody';
 export { BankMetaVerifyIntlResponseBodyResultObject } from './BankMetaVerifyIntlResponseBody';
 export { CardOcrResponseBodyResult } from './CardOcrResponseBody';
@@ -64,6 +65,9 @@ export { AddressCompareIntlResponse } from './AddressCompareIntlResponse';
 export { AddressVerifyIntlRequest } from './AddressVerifyIntlRequest';
 export { AddressVerifyIntlResponseBody } from './AddressVerifyIntlResponseBody';
 export { AddressVerifyIntlResponse } from './AddressVerifyIntlResponse';
+export { AddressVerifyProRequest } from './AddressVerifyProRequest';
+export { AddressVerifyProResponseBody } from './AddressVerifyProResponseBody';
+export { AddressVerifyProResponse } from './AddressVerifyProResponse';
 export { AddressVerifyV2IntlRequest } from './AddressVerifyV2intlRequest';
 export { AddressVerifyV2IntlResponseBody } from './AddressVerifyV2intlResponseBody';
 export { AddressVerifyV2IntlResponse } from './AddressVerifyV2intlResponse';
