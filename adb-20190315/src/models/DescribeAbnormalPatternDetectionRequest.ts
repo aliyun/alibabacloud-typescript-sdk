@@ -6,8 +6,7 @@ export class DescribeAbnormalPatternDetectionRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specific region, including the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +16,7 @@ export class DescribeAbnormalPatternDetectionRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+   * The end time of the query. Format: yyyy-MM-ddTHH:mmZ (UTC time).
    * 
    * @example
    * 2021-05-18T06:30Z
@@ -25,10 +24,9 @@ export class DescribeAbnormalPatternDetectionRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The language. Valid values:
-   * 
-   * *   **zh** (default): simplified Chinese.
-   * *   **en**: English.
+   * The language configuration. Valid values:
+   * - **zh**: Simplified Chinese (default).
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -39,8 +37,7 @@ export class DescribeAbnormalPatternDetectionRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
    * 
    * This parameter is required.
    * 
@@ -52,7 +49,7 @@ export class DescribeAbnormalPatternDetectionRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mmZ* format. The time must be in UTC.
+   * The start time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i> (UTC time).
    * 
    * @example
    * 2011-06-01T16:00Z

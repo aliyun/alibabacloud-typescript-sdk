@@ -85,7 +85,7 @@ export class DescribeConnectionCountRecordsResponseBodyUserRecords extends $dara
 export class DescribeConnectionCountRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The client IP information.
+   * The client IP address information.
    */
   accessIpRecords?: DescribeConnectionCountRecordsResponseBodyAccessIpRecords[];
   /**

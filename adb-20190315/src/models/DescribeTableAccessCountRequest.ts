@@ -6,8 +6,7 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specific region, including cluster IDs.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,23 +16,16 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The sorting rule for the query results. The value is a JSON string. Example: `[{"Field":"TableSchema","Type":"Asc"}]`. The JSON string contains the following fields:
+   * Sorts the query results by a specified field. The value is a JSON string. Example: `[{"Field":"TableSchema","Type":"Asc"}]`. where:
+   * - `Field`: the field by which to sort the results. Valid values:
+   *     - `TableSchema`: the name of the database to which the table belongs.
+   *     - `TableName`: the table name.
+   *     - `AccessCount`: the number of accesses to the table.
+   * - `Type`: the sort order. Valid values:
+   *     - `Asc`: ascending order.
+   *     - `Desc`: descending order.
    * 
-   * - `Field`: The field used for sorting. Valid values:
-   * 
-   *   - `TableSchema`: The name of the database.
-   * 
-   *   - `TableName`: The name of the table.
-   * 
-   *   - `AccessCount`: The number of times the table was accessed.
-   * 
-   * - `Type`: The sorting type. Valid values:
-   * 
-   *   - `Asc`: Ascending order.
-   * 
-   *   - `Desc`: Descending order.
-   * 
-   * > If you do not specify this parameter, the results are sorted in ascending order by the database name.
+   * > If you do not specify this parameter, the results are sorted in ascending order by the database to which the table belongs.
    * 
    * @example
    * [{"Field":"TableSchema","Type":"Asc"}]
@@ -41,7 +33,7 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer that is greater than 0. Default value: **1**.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -49,7 +41,7 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. The value must be a positive integer. Default value: **30**.
+   * The number of entries per page. The value must be a positive integer. Default value: **30**.
    * 
    * @example
    * 30
@@ -58,8 +50,7 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the available regions and zones of AnalyticDB for MySQL, including the region IDs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
    * 
    * This parameter is required.
    * 
@@ -69,9 +60,8 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The date to query. Use the *yyyy-MM-dd* format. The time is in UTC.
-   * 
-   * > You can query data from the last 30 days only.
+   * The date to be queried. The date must be in the <i>yyyy-MM-dd</i> format (UTC).
+   * > You can query only data within the last 30 days.
    * 
    * This parameter is required.
    * 
@@ -82,8 +72,7 @@ export class DescribeTableAccessCountRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the target table.
-   * 
-   * > If you leave this parameter empty, data on the access frequency of all tables in the cluster for the specified date is returned.
+   * > If this parameter is left empty, the access frequency data of all tables in the cluster on the specified date is returned.
    * 
    * @example
    * CUSTOMER

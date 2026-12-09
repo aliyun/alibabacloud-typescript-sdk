@@ -6,8 +6,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the Data Warehouse Edition cluster.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all Data Warehouse Edition clusters in the destination region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all Data Warehouse Edition clusters in the target region.
    * 
    * This parameter is required.
    * 
@@ -17,7 +16,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The name of the database on which the SQL statement was executed.
+   * The name of the database where the SQL statement is executed.
    * 
    * @example
    * adb_demo
@@ -25,11 +24,10 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end of the time range to query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+   * The end time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
    * 
    * > - The end time must be later than the start time.
-   * >
-   * > - The time range to query cannot exceed 24 hours.
+   * > - The interval between the start time and the end time cannot exceed 24 hours.
    * 
    * @example
    * 2022-01-23T22:18Z
@@ -37,7 +35,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The IP address and port number of the client that was used to execute the SQL statement.
+   * The IP address and port number of the client that executed the target SQL statement.
    * 
    * @example
    * 100.104.XX.XX:43908
@@ -45,29 +43,18 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   hostAddress?: string;
   /**
    * @remarks
-   * The sorting order of the query results. Specify the value as an ordered JSON array. The results are sorted based on the order of fields in the array. Each object in the array contains the \\`Field\\` and \\`Type\\` fields.
-   * 
-   * - Field specifies the field by which to sort the query results. Valid values:
-   * 
-   *   - HostAddress: the IP address of the client that connects to the database.
-   * 
-   *   - Succeed: specifies whether the SQL statement was successfully executed.
-   * 
-   *   - TotalTime: the total amount of time that is consumed to execute the SQL statement.
-   * 
-   *   - DBName: the name of the database on which the SQL statement was executed.
-   * 
-   *   - SQLType: the type of the SQL statement.
-   * 
-   *   - User: the username that was used to execute the SQL statement.
-   * 
-   *   - ExecuteTime: the start time of the SQL statement execution.
-   * 
-   * - Type specifies the sorting method. Valid values:
-   * 
-   *   - Desc: descending.
-   * 
-   *   - Asc: ascending.
+   * The sorting criteria based on specified fields. The value is a JSON array that defines a composite sort order based on the sequence of the input array. It contains the Field and Type fields.
+   * - Field: the name of the field to sort by. Valid values:
+   *     - HostAddress: the address of the client connected to the database.
+   *     - Succeed: whether the target SQL statement was executed successfully.
+   *     - TotalTime: the total execution duration of the target SQL statement.
+   *     - DBName: the name of the database where the target SQL statement is executed.
+   *     - SQLType: the SQL statement type.
+   *     - User: the username of the user who executed the target SQL statement.
+   *     - ExecuteTime: the start time of the target SQL statement execution.
+   * - Type: the sort order. Valid values:
+   *     - Desc: descending order.
+   *     - Asc: ascending order.
    * 
    * @example
    * [{"Field":"ExecuteTime","Type":"Desc"},{"Field":"HostAddress","Type":"Asc"}]
@@ -75,11 +62,9 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The order by which to sort the query results based on the execution time of the SQL statement. Valid values:
-   * 
-   * - **asc**: ascending.
-   * 
-   * - **desc**: descending.
+   * The sort order of SQL statements by execution time. Valid values:
+   * * **asc**: ascending order.
+   * * **desc**: descending order.
    * 
    * @example
    * asc
@@ -89,7 +74,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The value must be an integer that is greater than 0 and does not exceed the maximum value of the integer data type. Default value: **1**.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -97,26 +82,28 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values:
-   * 
+   * The number of entries per page. Valid values:
    * - **10**
-   * 
    * - **30**
-   * 
    * - **50**
-   * 
    * - **100**
-   * 
    * > If you do not specify this parameter, the default value is 10.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The process ID of the SQL query, used to filter audit logs for a specified process.
+   * 
+   * @example
+   * 20210608175202172016166249034536****
+   */
   processId?: string;
   /**
    * @remarks
-   * The keyword for the query. This keyword is used to filter SQL statements.
+   * The keyword used to query SQL statements that contain the specified keyword.
    * 
    * @example
    * adb
@@ -125,8 +112,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the regions and zones, including the region IDs, that are supported by AnalyticDB for MySQL.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
    * 
    * This parameter is required.
    * 
@@ -138,23 +124,17 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The type of the SQL statement. Valid values:
-   * 
+   * The SQL statement type. Valid values:
    * - **DELETE**
-   * 
    * - **SELECT**
-   * 
    * - **UPDATE**
-   * 
    * - **INSERT_INTO_SELECT**
-   * 
    * - **ALTER**
-   * 
    * - **DROP**
-   * 
    * - **CREATE**
    * 
-   * > You can query for only one type of SQL statement at a time. If you leave this parameter empty, all types of SQL statements are queried.
+   * 
+   * > Only one type can be specified per query. If this parameter is left empty, all types are queried by default.
    * 
    * @example
    * SELECT
@@ -162,9 +142,8 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The start of the time range to query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
-   * 
-   * > You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable and then re-enable SQL Audit, you can query only the logs generated after it was re-enabled.
+   * The start time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
+   * > SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If SQL audit is disabled and then re-enabled, only the logs generated after it is re-enabled can be queried.
    * 
    * @example
    * 2022-01-23T02:18Z
@@ -172,11 +151,9 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * Specifies whether the SQL statement was successfully executed. Valid values:
-   * 
-   * - **true**: The SQL statement was successfully executed.
-   * 
-   * - **false**: The SQL statement failed to be executed.
+   * Specifies whether the target SQL statement was executed successfully. Valid values:
+   * * **true**: The execution was successful.
+   * * **false**: The execution failed.
    * 
    * @example
    * true
@@ -184,7 +161,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   succeed?: string;
   /**
    * @remarks
-   * The username that was used to execute the SQL statement.
+   * The username of the user who executed the target SQL statement.
    * 
    * @example
    * test_user

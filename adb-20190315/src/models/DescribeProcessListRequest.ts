@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeProcessListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeProcessListRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The keyword in an SQL statement, which is used to filter queries. Set the value to **SELECT**.
+   * The filter keyword. Currently, only **SELECT** is supported.
    * 
    * @example
    * SELECT
@@ -23,10 +23,9 @@ export class DescribeProcessListRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The order in which queries are sorted based on the specified fields. Specify this parameter as an ordered JSON array in the `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]` format.
-   * 
-   * *   **Field** specifies the field used to sort queries. Valid values: Time, User, Host, and DB.
-   * *   **Type** specifies the sorting sequence. Valid values: **Desc** and **Asc**.
+   * The sorting rule in JSON format. Example: `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]`. Parameters:
+   * - **Field**: The name of the field by which to sort. Valid values: Time, User, Host, and DB.
+   * - **Type**: The sort order. **Desc** indicates descending order, and **Asc** indicates ascending order.
    * 
    * @example
    * [ { "Field":"Time","Type":"Desc" },  { "Field":"User", "Type":"Asc" }]
@@ -36,7 +35,7 @@ export class DescribeProcessListRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+   * The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -45,10 +44,9 @@ export class DescribeProcessListRequest extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
-   * *   **30** (default)
-   * *   **50**
-   * *   **100**
+   * - **30** (default)
+   * - **50**
+   * - **100**
    * 
    * @example
    * 30
@@ -58,7 +56,7 @@ export class DescribeProcessListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The execution duration used to filter queries. Queries that take a longer time than the specified execution duration are displayed. Unit: seconds.
+   * Filters queries by running time and displays queries whose running time is greater than the specified value. Unit: seconds.
    * 
    * @example
    * 5
@@ -66,12 +64,11 @@ export class DescribeProcessListRequest extends $dara.Model {
   runningTime?: number;
   /**
    * @remarks
-   * Specifies whether to show a complete SQL statement. Valid values:
+   * Specifies whether to display the complete SQL statement. Valid values:
+   * - **True**: Displays the complete SQL statement.
+   * - **False**: Displays only the first 100 characters of the SQL statement.
    * 
-   * *   **True**: shows a complete SQL statement.
-   * *   **False**: shows only the first 100 characters of an SQL statement.
-   * 
-   * >  The default value is False.
+   * > Default value: false.
    * 
    * @example
    * True
@@ -79,7 +76,7 @@ export class DescribeProcessListRequest extends $dara.Model {
   showFull?: boolean;
   /**
    * @remarks
-   * The name of the user used to filter queries.
+   * Filters queries by username.
    * 
    * @example
    * test

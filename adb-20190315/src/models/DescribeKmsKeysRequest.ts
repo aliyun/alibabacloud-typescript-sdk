@@ -8,8 +8,7 @@ export class DescribeKmsKeysRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612393.html) operation to query the region ID of the cluster.
    * 
    * This parameter is required.
    * 
@@ -22,8 +21,7 @@ export class DescribeKmsKeysRequest extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/129857.html) operation to query the most recent zone list.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the zone ID.
    * 
    * @example
    * cn-hangzhou-k

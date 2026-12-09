@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAdviceServiceEnabledResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned message.
-   * 
-   * *   If the request was successful, **Success** is returned.
-   * *   If the request failed, an error message is returned.
+   * The message about the call result. Valid values:
+   * - **Success**: The request is successful. 
+   * - Other values: The specific error message returned when an exception occurs.
    * 
    * @example
    * [Advisor] Advisor feature is not available for instance: am-2ze0vp0j6t3to****
@@ -24,10 +23,9 @@ export class DescribeAdviceServiceEnabledResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the suggestion feature is enabled. Valid values:
-   * 
-   * *   **True**
-   * *   **False**
+   * Indicates whether the advice service is enabled. Valid values:
+   * - **True**: Enabled. 
+   * - **False**: Disabled.
    * 
    * @example
    * False

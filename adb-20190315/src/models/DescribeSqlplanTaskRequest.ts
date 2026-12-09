@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQLPlanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeSQLPlanTaskRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the query task.
    * 
    * This parameter is required.
    * 
@@ -29,7 +29,7 @@ export class DescribeSQLPlanTaskRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The stage of the task.
+   * The stage to which the task belongs.
    * 
    * This parameter is required.
    * 

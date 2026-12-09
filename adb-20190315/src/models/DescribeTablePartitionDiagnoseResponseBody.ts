@@ -62,7 +62,7 @@ export class DescribeTablePartitionDiagnoseResponseBodyItems extends $dara.Model
    * The information about inappropriate partitions.
    * 
    * @example
-   * [20210110, 20210113,20210123]
+   * 202005,202006
    */
   partitionDetail?: string;
   /**
@@ -70,7 +70,7 @@ export class DescribeTablePartitionDiagnoseResponseBodyItems extends $dara.Model
    * The number of partitions.
    * 
    * @example
-   * 34
+   * 2
    */
   partitionNumber?: number;
   /**
@@ -96,7 +96,7 @@ export class DescribeTablePartitionDiagnoseResponseBodyItems extends $dara.Model
    * The name of the table.
    * 
    * @example
-   * user
+   * test_table
    */
   tableName?: string;
   /**
@@ -144,7 +144,7 @@ export class DescribeTablePartitionDiagnoseResponseBody extends $dara.Model {
    * The ID of the cluster.
    * 
    * @example
-   * rm-uf6wjk5xxxxxxxxxx
+   * am-bp1xxxxxxxx47
    */
   DBClusterId?: string;
   /**
@@ -162,7 +162,7 @@ export class DescribeTablePartitionDiagnoseResponseBody extends $dara.Model {
    * The page number of the returned page.
    * 
    * @example
-   * 34
+   * 1
    */
   pageNumber?: number;
   /**
@@ -170,7 +170,7 @@ export class DescribeTablePartitionDiagnoseResponseBody extends $dara.Model {
    * The number of entries returned per page.
    * 
    * @example
-   * 123
+   * 30
    */
   pageSize?: number;
   /**

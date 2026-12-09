@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLogStoreKeysRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the Logstore.
+   * The name of the Log Service LogStore.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeLogStoreKeysRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the log project.
    * 
    * This parameter is required.
    * 
@@ -28,8 +28,7 @@ export class DescribeLogStoreKeysRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 

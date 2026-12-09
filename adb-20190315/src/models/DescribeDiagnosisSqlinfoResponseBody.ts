@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model {
   /**
    * @remarks
-   * The total amount of input data in the stage. Unit: bytes.
+   * The total amount of input data for the stage, in bytes.
    * 
    * @example
    * 2341
@@ -13,7 +13,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   inputDataSize?: number;
   /**
    * @remarks
-   * The total number of input rows in the stage.
+   * The total number of input rows for the stage.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   inputRows?: number;
   /**
    * @remarks
-   * The total amount of time consumed by all operators in the stage. Unit: milliseconds.
+   * The cumulative execution duration of operators in the stage, in milliseconds.
    * 
    * @example
    * 2341
@@ -29,7 +29,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   operatorCost?: number;
   /**
    * @remarks
-   * The total amount of output data in the stage. Unit: bytes.
+   * The total amount of output data for the stage, in bytes.
    * 
    * @example
    * 12344
@@ -37,7 +37,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   outputDataSize?: number;
   /**
    * @remarks
-   * The total number of output rows in the stage.
+   * The total number of output rows for the stage.
    * 
    * @example
    * 231
@@ -45,7 +45,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   outputRows?: number;
   /**
    * @remarks
-   * The total peak memory of the stage. Unit: bytes.
+   * The peak memory usage for the stage, in bytes.
    * 
    * @example
    * 3421
@@ -61,7 +61,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   progress?: number;
   /**
    * @remarks
-   * The ID of the stage.
+   * The stage ID.
    * 
    * @example
    * Stage[26]
@@ -69,7 +69,7 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
   stageId?: string;
   /**
    * @remarks
-   * The state of the stage.
+   * The status of the stage.
    * 
    * @example
    * RUNNING
@@ -115,12 +115,12 @@ export class DescribeDiagnosisSQLInfoResponseBodyStageInfos extends $dara.Model 
 export class DescribeDiagnosisSQLInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.
+   * The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.
    */
   diagnosisSQLInfo?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1
@@ -128,7 +128,7 @@ export class DescribeDiagnosisSQLInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Execution details of the query by stage.
+   * The stage execution information of the query.
    */
   stageInfos?: DescribeDiagnosisSQLInfoResponseBodyStageInfos[];
   static names(): { [key: string]: string } {

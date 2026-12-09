@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLogHubAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+   * The ID of the Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeLogHubAttributeRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The name of the log shipping job.
+   * The delivery name.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class DescribeLogHubAttributeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the log project.
    * 
    * This parameter is required.
    * 

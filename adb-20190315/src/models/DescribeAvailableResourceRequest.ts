@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of query results. Valid values:
-   * 
-   * *   **zh-CN** (default): Chinese.
-   * *   **en-US**: English.
+   * The language of the response. Valid values:
+   * - **zh-CN** (default): Chinese
+   * - **en-US**: English
    * 
    * @example
    * zh-CN
@@ -17,9 +16,8 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * 
-   * *   **PrePaid**: subscription.
-   * *   **PostPaid**: pay-as-you-go.
+   * - **PrePaid**: subscription
+   * - **PostPaid**: pay-as-you-go
    * 
    * @example
    * PostPaid
@@ -27,7 +25,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The version of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+   * The cluster version of the Data Warehouse Edition.
    * 
    * @example
    * 3.0
@@ -38,8 +36,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query regions.
    * 
    * This parameter is required.
    * 
@@ -52,8 +49,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query zones.
    * 
    * @example
    * cn-hangzhou-k

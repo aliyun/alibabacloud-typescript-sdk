@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBClusterSpaceSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the target region.
    * 
    * This parameter is required.
    * 
@@ -17,9 +16,8 @@ export class DescribeDBClusterSpaceSummaryRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The region ID of the cluster.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * The region ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by the Data Warehouse Edition, including region IDs.
    * 
    * This parameter is required.
    * 

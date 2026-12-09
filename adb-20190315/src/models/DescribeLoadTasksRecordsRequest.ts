@@ -6,7 +6,7 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all Data Warehouse Edition clusters in a specified region, including cluster IDs.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region, including the cluster IDs.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The name of the database involved in the import or export task.
+   * The name of the database involved in the import and export task.
    * 
    * @example
    * adb_demo
@@ -24,7 +24,7 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format (UTC).
+   * The end time of the query, which must be later than the start time. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
    * 
    * This parameter is required.
    * 
@@ -34,10 +34,10 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Sorts tasks in ascending or descending order based on a specified field. The value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`
+   * Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
    * 
-   * > * `Field` specifies the field by which to sort. Valid fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-   * > * `Type` specifies the sort order. Valid values: `Desc` (descending) and `Asc` (ascending). The values are case-insensitive.
+   * > * `Field` specifies the name of the field to sort by. Supported fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
+   * > * `Type` specifies the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
    * 
    * @example
    * [{"Field":"CreateTime", "Type":"desc"}]
@@ -55,7 +55,7 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page. Valid values:
+   * The number of entries per page. Valid values:
    * * **30** (default).
    * * **50**.
    * * **100**.
@@ -67,7 +67,7 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by a specified Data Warehouse Edition.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
    * 
    * @example
    * cn-shanghai
@@ -77,8 +77,8 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The beginning of the time range to query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format (UTC).
-   * > Set the query start time to a point in time within the last 30 days.
+   * The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
+   * > Set the start time to a point in time within the last 30 days.
    * 
    * This parameter is required.
    * 
@@ -89,9 +89,9 @@ export class DescribeLoadTasksRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the asynchronous import or export task to query. Valid values:
-   * * **INIT**: The task is being initialized.
+   * * **INIT**: The task is initialized.
    * * **RUNNING**: The task is running.
-   * * **FINISH**: The task is successful.
+   * * **FINISH**: The task succeeded.
    * * **FAILED**: The task failed.
    * 
    * @example

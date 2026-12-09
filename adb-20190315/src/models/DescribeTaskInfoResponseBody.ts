@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTaskInfoResponseBodyTaskInfo extends $dara.Model {
   /**
    * @remarks
-   * The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The start time. Format: yyyy-MM-ddTHH:mm:ssZ.
    * 
    * @example
    * 2020-01-07T07:39:56Z
@@ -13,7 +13,7 @@ export class DescribeTaskInfoResponseBodyTaskInfo extends $dara.Model {
   beginTime?: string;
   /**
    * @remarks
-   * The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The end time. Format: yyyy-MM-ddTHH:mm:ssZ.
    * 
    * @example
    * 2020-01-07T08:08:50Z
@@ -21,7 +21,7 @@ export class DescribeTaskInfoResponseBodyTaskInfo extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The progress of the task. Unit: %.
+   * The progress. Unit: percentage (%).
    * 
    * @example
    * 100
@@ -31,15 +31,15 @@ export class DescribeTaskInfoResponseBodyTaskInfo extends $dara.Model {
    * @remarks
    * The status. Valid values:
    * 
-   * *   Waiting
-   * *   Running
-   * *   Finished
-   * *   Failed
-   * *   Closed
-   * *   Cancel
-   * *   Retry
-   * *   Pause
-   * *   Stop
+   * - Waiting: waiting
+   * - Running: running
+   * - Finished: finished
+   * - Failed: failed
+   * - Closed: closed
+   * - Cancel: canceled
+   * - Retry: retry
+   * - Pause: paused
+   * - Stop: interrupted
    * 
    * @example
    * Finished
@@ -93,7 +93,7 @@ export class DescribeTaskInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried task.
+   * The task information.
    */
   taskInfo?: DescribeTaskInfoResponseBodyTaskInfo;
   static names(): { [key: string]: string } {

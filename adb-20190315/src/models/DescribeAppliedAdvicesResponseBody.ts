@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The advice ID.
+   * The ID of the suggestion.
    * 
    * @example
    * 7417db9c-914d-43f3-a123-4d0e448f****
@@ -13,7 +13,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   adviceId?: string;
   /**
    * @remarks
-   * The benefit of the advice.
+   * The benefit of the suggestion.
    * 
    * @example
    * Save 0.4 GB of storage space.
@@ -21,7 +21,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   benefit?: string;
   /**
    * @remarks
-   * The SQL statement that is used to run the build task.
+   * The SQL statement used to execute the build task.
    * 
    * @example
    * build table `schema1`.`table1`
@@ -37,11 +37,10 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   indexFields?: string;
   /**
    * @remarks
-   * The state of the task that is run to apply the advice. Valid values:
-   * 
-   * - **SUCCEED**: The task is successful.
-   * 
-   * - **FAILED**: The task fails.
+   * The status of the task that executes the suggestion.
+   * Valid values:
+   * - **SUCCEED**: The task succeeded.
+   * - **FAILED**: The task failed.
    * 
    * @example
    * SUCCEED
@@ -49,7 +48,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   jobStatus?: string;
   /**
    * @remarks
-   * The page number. The value is an integer that is greater than 0. Default value: 1.
+   * The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -58,11 +57,8 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -71,7 +67,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The SQL statement that is used to roll back the advice.
+   * The SQL statement used to roll back the suggestion.
    * 
    * @example
    * alter table `schema1`.`table1` add key col1_1_idx(col1)
@@ -79,7 +75,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   rollbackSQL?: string;
   /**
    * @remarks
-   * The SQL statement that is used to apply the advice.
+   * The SQL statement used to apply the suggestion.
    * 
    * @example
    * alter table `schema1`.`table1` drop key col1_1_idx
@@ -95,11 +91,10 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The submission status. Valid values:
-   * 
-   * - **SUCCEED**: The submission is successful.
-   * 
-   * - **FAILED**: The submission fails.
+   * The delivery status of the suggestion.
+   * Valid values:
+   * - **SUCCEED**: The delivery succeeded.
+   * - **FAILED**: The delivery failed.
    * 
    * @example
    * SUCCEED
@@ -107,7 +102,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   submitStatus?: string;
   /**
    * @remarks
-   * The submission time. This value is a UTC time that is formatted as `yyMMddHHmm`.
+   * The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).
    * 
    * @example
    * 2208131600
@@ -123,7 +118,7 @@ export class DescribeAppliedAdvicesResponseBodyItems extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The total number of returned suggestions. The value is an integer that is greater than or equal to 0. Default value: 0.
+   * The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
    * 
    * @example
    * 1
@@ -184,7 +179,7 @@ export class DescribeAppliedAdvicesResponseBody extends $dara.Model {
   items?: DescribeAppliedAdvicesResponseBodyItems[];
   /**
    * @remarks
-   * The page number. The value is an integer that is greater than 0. Default value: 1.
+   * The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -193,11 +188,8 @@ export class DescribeAppliedAdvicesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -214,12 +206,12 @@ export class DescribeAppliedAdvicesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * A list of concatenated strings of database and table names.
+   * The list of concatenated strings of database names and table names.
    */
   schemaTableNames?: string[];
   /**
    * @remarks
-   * The total number of returned results. The value is an integer that is greater than or equal to 0. Default value: 0.
+   * The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
    * 
    * @example
    * 1

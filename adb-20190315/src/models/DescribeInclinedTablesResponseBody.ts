@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInclinedTablesResponseBodyDetectionItems extends $dara.Model {
   /**
    * @remarks
-   * The message of the detection result.
+   * The check result message.
    * 
    * @example
    * There are a total of 10 tables with an excessive number of primary keys.
@@ -13,7 +13,7 @@ export class DescribeInclinedTablesResponseBodyDetectionItems extends $dara.Mode
   message?: string;
   /**
    * @remarks
-   * The name of the detection item.
+   * The name of the check item.
    * 
    * @example
    * Excessive primary key fields
@@ -21,7 +21,7 @@ export class DescribeInclinedTablesResponseBodyDetectionItems extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The severity level of the detection result. Valid values:
+   * The status of the check result. Valid values:
    * 
    * - NORMAL
    * - WARNING
@@ -59,7 +59,7 @@ export class DescribeInclinedTablesResponseBodyDetectionItems extends $dara.Mode
 export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether data is skewed in the table.
+   * Indicates whether the table is skewed.
    * 
    * @example
    * true
@@ -67,7 +67,7 @@ export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
   isIncline?: string;
   /**
    * @remarks
-   * The name of the table.
+   * The name.
    * 
    * @example
    * ff
@@ -91,7 +91,7 @@ export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
   schema?: string;
   /**
    * @remarks
-   * The number of rows in the table.
+   * The size of the table and the number of rows.
    * 
    * @example
    * 2416527
@@ -99,7 +99,7 @@ export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
   size?: string;
   /**
    * @remarks
-   * The percentage of the table size.
+   * The space ratio.
    * 
    * @example
    * 89
@@ -107,7 +107,7 @@ export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
   spaceRatio?: number;
   /**
    * @remarks
-   * The total data size of the table.
+   * The total size.
    * 
    * @example
    * 65
@@ -159,7 +159,7 @@ export class DescribeInclinedTablesResponseBodyItemsTable extends $dara.Model {
 export class DescribeInclinedTablesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The queried table.
+   * The list of database tables.
    */
   table?: DescribeInclinedTablesResponseBodyItemsTable[];
   static names(): { [key: string]: string } {
@@ -189,12 +189,12 @@ export class DescribeInclinedTablesResponseBodyItems extends $dara.Model {
 export class DescribeInclinedTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried detection items and detection results.
+   * The list of check items and check results.
    */
   detectionItems?: DescribeInclinedTablesResponseBodyDetectionItems[];
   /**
    * @remarks
-   * The queried tables.
+   * The list of tables.
    */
   items?: DescribeInclinedTablesResponseBodyItems;
   /**
@@ -215,7 +215,7 @@ export class DescribeInclinedTablesResponseBody extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -223,7 +223,7 @@ export class DescribeInclinedTablesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 15

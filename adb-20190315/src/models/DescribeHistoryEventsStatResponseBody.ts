@@ -6,11 +6,10 @@ export class DescribeHistoryEventsStatResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The system event category. Valid values:
-   * 
-   * *   Exception
-   * *   Optimize
-   * *   Notification
-   * *   Maintenance
+   * - Exception: Exception events.
+   * - Optimize: Optimization events.
+   * - Notification: Notification events.
+   * - Maintenance: Scheduled O&M events.
    * 
    * @example
    * Exception
@@ -18,7 +17,7 @@ export class DescribeHistoryEventsStatResponseBodyItems extends $dara.Model {
   eventCategory?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records.
    * 
    * @example
    * 2
@@ -50,7 +49,7 @@ export class DescribeHistoryEventsStatResponseBodyItems extends $dara.Model {
 export class DescribeHistoryEventsStatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried events.
+   * The list of events.
    */
   items?: DescribeHistoryEventsStatResponseBodyItems[];
   /**

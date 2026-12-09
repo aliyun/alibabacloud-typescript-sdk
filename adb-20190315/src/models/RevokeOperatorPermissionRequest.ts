@@ -10,7 +10,7 @@ export class RevokeOperatorPermissionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * am-uf6wjk5xxxxxxxxxx
+   * rm-uf6wjk5xxxxxxxxxx
    */
   DBClusterId?: string;
   ownerAccount?: string;

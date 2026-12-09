@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Resource Access Management (RAM) user.
+   * The user ID.
    * 
    * @example
    * 195813423043****
@@ -13,7 +13,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   aliUid?: string;
   /**
    * @remarks
-   * The ID of the user channel.
+   * The user channel ID.
    * 
    * @example
    * 26842
@@ -29,7 +29,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   cidrBlock?: string;
   /**
    * @remarks
-   * The time when the vSwitch was created.
+   * The creation time of the vSwitch.
    * 
    * @example
    * 2022-01-18T12:43:57Z
@@ -37,7 +37,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the vSwitch was modified.
+   * The update time of the vSwitch.
    * 
    * @example
    * 2022-01-22T12:43:57Z
@@ -45,7 +45,9 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * Indicates whether the vSwitch is the default vSwitch. Valid values: **true**: The vSwitch is the default vSwitch. **false**: The vSwitch is not the default vSwitch.
+   * Indicates whether the vSwitch is the default vSwitch. Valid values:
+   * **true**: The vSwitch is the default vSwitch.
+   * **false**: The vSwitch is not the default vSwitch.
    * 
    * @example
    * true
@@ -53,7 +55,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The zone ID of the vSwitch.
+   * The zone ID.
    * 
    * @example
    * cn-hangzhou-k
@@ -61,7 +63,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   izNo?: string;
   /**
    * @remarks
-   * The region ID of the vSwitch.
+   * The ID of the region to which the vSwitch belongs.
    * 
    * @example
    * cn-hangzhou
@@ -69,7 +71,9 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   regionNo?: string;
   /**
    * @remarks
-   * The state of the vSwitch. Valid values: **Pending**: the vSwitch is being configured. **Available**: the vSwitch is available.
+   * The status of the vSwitch. Valid values:
+   * **Pending**: Configuring.
+   * **Available**: Available.
    * 
    * @example
    * Available
@@ -77,7 +81,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The ID of the vSwitch.
    * 
    * @example
    * vsw-25bcdxs7pv1****
@@ -135,7 +139,7 @@ export class DescribeVSwitchsResponseBodyVSwitchesVSwitch extends $dara.Model {
 export class DescribeVSwitchsResponseBodyVSwitches extends $dara.Model {
   /**
    * @remarks
-   * The queried vSwitch.
+   * The details of the vSwitches.
    */
   vSwitch?: DescribeVSwitchsResponseBodyVSwitchesVSwitch[];
   static names(): { [key: string]: string } {
@@ -173,7 +177,7 @@ export class DescribeVSwitchsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried vSwitches.
+   * The details of the vSwitches.
    */
   vSwitches?: DescribeVSwitchsResponseBodyVSwitches;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   /**
    * @remarks
-   * The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.
+   * The time elapsed from the creation to the completion of the task. Unit: milliseconds.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   elapsedTime?: number;
   /**
    * @remarks
-   * The number of input rows in the task.
+   * The number of input data rows for the task.
    * 
    * @example
    * 105
@@ -21,7 +21,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   inputRows?: number;
   /**
    * @remarks
-   * The amount of input data in the task. Unit: bytes.
+   * The amount of input data for the task. Unit: bytes.
    * 
    * @example
    * 3763
@@ -29,7 +29,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   inputSize?: number;
   /**
    * @remarks
-   * The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+   * The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
    * 
    * @example
    * 3
@@ -37,7 +37,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   operatorCost?: number;
   /**
    * @remarks
-   * The number of output rows in the task.
+   * The number of output data rows for the task.
    * 
    * @example
    * 105
@@ -45,7 +45,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   outputRows?: number;
   /**
    * @remarks
-   * The amount of output data in the task. Unit: bytes.
+   * The amount of output data for the task. Unit: bytes.
    * 
    * @example
    * 945
@@ -53,7 +53,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   outputSize?: number;
   /**
    * @remarks
-   * The peak memory of the task on a specific node. Unit: bytes.
+   * The peak memory usage of the task on a specific node. Unit: bytes.
    * 
    * @example
    * 898576
@@ -61,7 +61,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   peakMemory?: number;
   /**
    * @remarks
-   * The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+   * The time consumed to scan data for tasks with data sources. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   scanCost?: number;
   /**
    * @remarks
-   * The number of rows scanned from a data source in the task.
+   * The number of scanned data rows for tasks with data sources.
    * 
    * @example
    * 0
@@ -77,7 +77,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   scanRows?: number;
   /**
    * @remarks
-   * The amount of data scanned from a data source in the task. Unit: bytes.
+   * The amount of scanned data for tasks with data sources. Unit: bytes.
    * 
    * @example
    * 0
@@ -85,12 +85,11 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   scanSize?: number;
   /**
    * @remarks
-   * The final execution status of the task. Valid values:
-   * 
-   * *   FINISHED
-   * *   CANCELED
-   * *   ABORTED
-   * *   FAILED
+   * The final execution state of the task. Valid values:
+   * - FINISHED: The task is completed.
+   * - CANCELED: The task is canceled.
+   * - ABORTED: The task is aborted.
+   * - FAILED: The task failed.
    * 
    * @example
    * FINISHED
@@ -98,7 +97,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 198877623
@@ -150,7 +149,7 @@ export class DescribeSQLPlanTaskResponseBodyTaskList extends $dara.Model {
 export class DescribeSQLPlanTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -158,7 +157,7 @@ export class DescribeSQLPlanTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried task.
+   * The list of tasks.
    */
   taskList?: DescribeSQLPlanTaskResponseBodyTaskList[];
   static names(): { [key: string]: string } {

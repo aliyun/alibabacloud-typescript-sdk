@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDBClusterRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can use tags to filter clusters. You can specify up to 20 tags. N in `Tag.N.Key` must be a unique and consecutive integer that starts from 1. `Tag.N.Key` is paired with `Tag.N.Value`.
+   * The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
    * 
    * > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
    * 
@@ -15,7 +15,7 @@ export class CreateDBClusterRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. You can use tags to filter clusters. You can specify up to 20 tags. N in `Tag.N.Value` must be a unique and consecutive integer that starts from 1. `Tag.N.Value` is paired with `Tag.N.Key`.
+   * The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
    * 
    * > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
    * 
@@ -49,15 +49,15 @@ export class CreateDBClusterRequestTag extends $dara.Model {
 export class CreateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   backupSetID?: string;
   /**
    * @remarks
-   * A client-generated token to ensure request idempotence. The token must be unique across requests, case-sensitive, and up to 64 ASCII characters long.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-t7241****
@@ -65,15 +65,12 @@ export class CreateDBClusterRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The compute resources for the cluster. Compute resources are used for data queries. A larger amount of compute resources can provide better query performance. Compute resources are available in cluster and single-node editions:
+   * The compute resources that are used for data computing. Increasing compute resources can accelerate data queries. Compute resources are divided into Cluster Edition and Single-node Edition.
+   * - Cluster Edition provides specifications such as 16 cores and 64 GB memory (Cluster Edition), 24 cores and 96 GB memory (Cluster Edition), and 32 cores or more. Cluster Edition supports resource pool isolation, time-based elastic scaling, and tiered storage for hot and cold data.
+   * - Single-node Edition provides specifications such as 8 cores and 32 GB memory, and 16 cores and 64 GB memory (Single-node Edition). Single-node Edition does not provide SLA commitments and requires a long time for fault recovery (approximately 4 to 8 hours). Single-node Edition is not recommended for production environments.
    * 
-   * - Cluster edition: includes specifications such as 16 cores/64 GB, 24 cores/96 GB, and 32 cores or more. The cluster edition supports resource pool isolation, scheduled scaling, and tiered storage of hot and cold data.
-   * 
-   * - Single-node edition: includes specifications such as 8 cores/32 GB and 16 cores/64 GB. The single-node edition does not provide an SLA guarantee and has a long recovery time from failures (4 to 8 hours). We do not recommend that you use the single-node edition in production environments.
-   * 
-   * > * You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the compute resources that are available in a specific region.
-   * >
-   * > * This parameter is required when `Mode` is set to `Flexible` (flexible mode).
+   * > - You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the available compute resources in a specified region.
+   * > - This parameter is required when Mode is set to **Flexible** (elastic mode).
    * 
    * @example
    * 32Core128GBNEW
@@ -81,19 +78,15 @@ export class CreateDBClusterRequest extends $dara.Model {
   computeResource?: string;
   /**
    * @remarks
-   * The cluster edition. Valid values:
-   * 
-   * - **Cluster**: reserved cluster.
+   * The edition. Valid values:
+   * - **Cluster**: Cluster Edition in reserved mode.
    * 
    * <props="china">
+   * > Cluster Edition in reserved mode is available only in regions in the Chinese mainland and the Singapore region. In the Singapore region, Cluster Edition in reserved mode can be purchased only on a pay-as-you-go basis.
    * 
-   * > Reserved clusters are available only in the Chinese mainland and Singapore regions. In the Singapore region, you can purchase reserved clusters only with the pay-as-you-go billing method.
+   * - **MixedStorage**: Cluster Edition in elastic mode (new version).
    * 
-   * 
-   * 
-   * - **MixedStorage**: elastic cluster (new).
-   * 
-   * > If you set `DBClusterCategory` to `Cluster`, you must set the `Mode` parameter to `Reserved`. If you set `DBClusterCategory` to `MixedStorage`, you must set the `Mode` parameter to `Flexible`. Otherwise, cluster creation will fail.
+   * > If DBClusterCategory is set to Cluster, the Mode parameter must be set to Reserver. If DBClusterCategory is set to MixedStorage, the Mode parameter must be set to Flexible. Otherwise, the cluster fails to be created.
    * 
    * This parameter is required.
    * 
@@ -103,13 +96,12 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBClusterCategory?: string;
   /**
    * @remarks
-   * The cluster specification. Valid values:
+   * The cluster specifications. Valid values:
    * 
    * - **C8**
-   * 
    * - **C32**
    * 
-   * > This parameter is required when `Mode` is set to `Reserved` (reserved mode).
+   * > This parameter is required when Mode is set to Reserver (reserved mode).
    * 
    * @example
    * C8
@@ -118,10 +110,8 @@ export class CreateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The description of the cluster.
-   * 
-   * - The description cannot start with `http://` or `https://`.
-   * 
-   * - The description must be 2 to 256 characters long.
+   * - It cannot start with `http://` or `https://`.
+   * - It must be 2 to 256 characters in length.
    * 
    * @example
    * test
@@ -129,7 +119,7 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBClusterDescription?: string;
   /**
    * @remarks
-   * The network type of the cluster. Set the value to **VPC**.
+   * The network type. Valid value: **VPC**.
    * 
    * This parameter is required.
    * 
@@ -139,7 +129,7 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBClusterNetworkType?: string;
   /**
    * @remarks
-   * The version of the AnalyticDB for MySQL cluster. Set the value to **3.0**.
+   * The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Valid value: **3.0**.
    * 
    * This parameter is required.
    * 
@@ -149,9 +139,8 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBClusterVersion?: string;
   /**
    * @remarks
-   * The number of node groups. The value must be an integer from 1 to 200.
-   * 
-   * > This parameter is required when `Mode` is set to `Reserved` (reserved mode).
+   * The number of node groups. Valid values: 1 to 200. The value must be an integer.
+   * > This parameter is required when Mode is set to Reserver (reserved mode).
    * 
    * @example
    * 2
@@ -159,15 +148,13 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBNodeGroupCount?: string;
   /**
    * @remarks
-   * The node storage capacity. Unit: GB. The valid values vary based on the cluster specification:
+   * The storage space of a node. Unit: GB. Valid values:
    * 
-   * - For the `C8` specification, the value ranges from 100 to 1,000.
+   * - If the cluster specifications are C8, valid values are 100 to 1000.
+   * - If the cluster specifications are C32, valid values are 100 to 8000.
    * 
-   * - For the `C32` specification, the value ranges from 100 to 8,000.
-   * 
-   * > * This parameter is required when `Mode` is set to `Reserved` (reserved mode).
-   * >
-   * > * The value must be a multiple of 100 for storage sizes under 1,000 GB, and a multiple of 1,000 for storage sizes of 1,000 GB or more.
+   * > - This parameter is required when Mode is set to Reserver (reserved mode).
+   * > - The step size is 100 GB for values less than or equal to 1000 GB, and 1000 GB for values greater than 1000 GB.
    * 
    * @example
    * 200
@@ -175,11 +162,10 @@ export class CreateDBClusterRequest extends $dara.Model {
   DBNodeStorage?: string;
   /**
    * @remarks
-   * Specifies whether to enable disk encryption. Valid values:
+   * Specifies whether to enable cloud disk encryption. Valid values:
    * 
-   * - `true`: enables disk encryption.
-   * 
-   * - `false`: disables disk encryption.
+   * - true: yes.
+   * - false: no.
    * 
    * @example
    * true
@@ -187,7 +173,7 @@ export class CreateDBClusterRequest extends $dara.Model {
   diskEncryption?: boolean;
   /**
    * @remarks
-   * The number of Elastic IO Units (EIUs). For more information, see [EIU details](https://help.aliyun.com/document_detail/189505.html).
+   * The elastic I/O resource (EIU). For more information, see [EIU overview](https://help.aliyun.com/document_detail/189505.html).
    * 
    * @example
    * 0
@@ -198,7 +184,6 @@ export class CreateDBClusterRequest extends $dara.Model {
    * Specifies whether to enable SSL encryption. Valid values:
    * 
    * - **true**: enables SSL encryption.
-   * 
    * - **false**: disables SSL encryption.
    * 
    * @example
@@ -207,15 +192,15 @@ export class CreateDBClusterRequest extends $dara.Model {
   enableSSL?: boolean;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   executorCount?: string;
   /**
    * @remarks
-   * The ID of the Key Management Service (KMS) key that is used for disk encryption. This parameter is valid only when `DiskEncryption` is set to `true`.
+   * The KMS ID that is used for cloud disk encryption. This parameter takes effect only when DiskEncryption is set to true.
    * 
    * @example
    * xxxxxxxx-xxxx-xxxx-xxxx-xxxx
@@ -223,11 +208,9 @@ export class CreateDBClusterRequest extends $dara.Model {
   kmsId?: string;
   /**
    * @remarks
-   * The cluster mode. Valid values:
-   * 
-   * - **Reserved**: reserved mode.
-   * 
-   * - **Flexible**: flexible mode.
+   * The mode. Valid values:
+   * - **Reserver**: reserved mode.
+   * - **Flexible**: elastic mode.
    * 
    * @example
    * Reserver
@@ -237,10 +220,9 @@ export class CreateDBClusterRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The billing method of the cluster. Valid values:
+   * The billing method. Valid values:
    * 
    * - **Postpaid**: pay-as-you-go.
-   * 
    * - **Prepaid**: subscription.
    * 
    * This parameter is required.
@@ -251,13 +233,11 @@ export class CreateDBClusterRequest extends $dara.Model {
   payType?: string;
   /**
    * @remarks
-   * The subscription period unit. Valid values:
+   * The subscription period of the subscription cluster. Valid values:
+   * - **Year**: yearly subscription.
+   * - **Month**: monthly subscription.
    * 
-   * - **Year**
-   * 
-   * - **Month**
-   * 
-   * > This parameter is required when `PayType` is set to `Prepaid` (subscription).
+   * > This parameter is required when PayType is set to Prepaid (subscription).
    * 
    * @example
    * Year
@@ -266,8 +246,7 @@ export class CreateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of available regions.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -287,42 +266,42 @@ export class CreateDBClusterRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   restoreTime?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   restoreType?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   sourceDBInstanceName?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   storageResource?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   storageType?: string;
   /**
@@ -332,15 +311,13 @@ export class CreateDBClusterRequest extends $dara.Model {
   tag?: CreateDBClusterRequestTag[];
   /**
    * @remarks
-   * The subscription duration. Valid values:
+   * The subscription duration of the subscription cluster. Valid values:
    * 
-   * - If `Period` is set to `Year`, the value can be 1, 2, 3, or 5.
+   * - If Period is set to Year, valid values are 1, 2, 3, and 5. The value must be an integer.
+   * - If Period is set to Month, valid values are 1 to 11. The value must be an integer.
    * 
-   * - If `Period` is set to `Month`, the value can be an integer from 1 to 11.
-   * 
-   * > * This parameter is required when `PayType` is set to `Prepaid` (subscription).
-   * >
-   * > * The longer the subscription duration, the greater the savings. For example, a one-year subscription is more cost-effective than a 10- or 11-month subscription.
+   * > - This parameter is required when PayType is set to Prepaid (subscription).
+   * > - A longer subscription duration provides a larger discount. The actual price of a one-year subscription is more cost-effective than that of a 10-month or 11-month subscription.
    * 
    * @example
    * 1
@@ -348,7 +325,7 @@ export class CreateDBClusterRequest extends $dara.Model {
   usedTime?: string;
   /**
    * @remarks
-   * The Virtual Private Cloud (VPC) ID.
+   * The VPC ID.
    * 
    * @example
    * vpc-bp1at5ze0t5u3xtqn****
@@ -364,9 +341,8 @@ export class CreateDBClusterRequest extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The availability zone ID.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of available availability zones.
+   * The zone ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the zone ID.
    * 
    * @example
    * cn-hangzhou-h

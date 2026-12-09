@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBClusterHealthStatusResponseBodyCS extends $dara.Model {
   /**
    * @remarks
-   * The number of healthy access nodes.
+   * The number of healthy nodes.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class DescribeDBClusterHealthStatusResponseBodyCS extends $dara.Model {
   expectedCount?: number;
   /**
    * @remarks
-   * The number of risky access nodes.
+   * The number of at-risk nodes.
    * 
    * @example
    * 0
@@ -29,11 +29,10 @@ export class DescribeDBClusterHealthStatusResponseBodyCS extends $dara.Model {
   riskCount?: number;
   /**
    * @remarks
-   * The health state of access nodes. Valid values:
-   * 
-   * *   **RISK**: risky
-   * *   **NORMAL**: healthy
-   * *   **UNAVAILABLE**: unavailable
+   * The status of the instance access node. Valid values:
+   * - **RISK**: at risk
+   * - **NORMAL**: healthy
+   * - **UNAVAILABLE**: unavailable
    * 
    * @example
    * NORMAL
@@ -41,7 +40,7 @@ export class DescribeDBClusterHealthStatusResponseBodyCS extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The number of unavailable access nodes.
+   * The number of unavailable nodes.
    * 
    * @example
    * 0
@@ -95,7 +94,7 @@ export class DescribeDBClusterHealthStatusResponseBodyExecutor extends $dara.Mod
   expectedCount?: number;
   /**
    * @remarks
-   * The number of risky compute node groups.
+   * The number of at-risk compute node groups.
    * 
    * @example
    * 0
@@ -103,11 +102,10 @@ export class DescribeDBClusterHealthStatusResponseBodyExecutor extends $dara.Mod
   riskCount?: number;
   /**
    * @remarks
-   * The health state of compute node groups. Valid values:
-   * 
-   * *   **RISK**: risky
-   * *   **NORMAL**: healthy
-   * *   **UNAVAILABLE**: unavailable
+   * The health status of the compute node group. Valid values:
+   * - **RISK**: at risk
+   * - **NORMAL**: healthy
+   * - **UNAVAILABLE**: unavailable
    * 
    * @example
    * NORMAL
@@ -169,7 +167,7 @@ export class DescribeDBClusterHealthStatusResponseBodyWorker extends $dara.Model
   expectedCount?: number;
   /**
    * @remarks
-   * The number of risky storage node groups.
+   * The number of at-risk storage node groups.
    * 
    * @example
    * 0
@@ -177,11 +175,10 @@ export class DescribeDBClusterHealthStatusResponseBodyWorker extends $dara.Model
   riskCount?: number;
   /**
    * @remarks
-   * The health state of storage node groups. Valid values:
-   * 
-   * *   **RISK**: risky
-   * *   **NORMAL**: healthy
-   * *   **UNAVAILABLE**: unavailable
+   * The health status of the storage node group. Valid values:
+   * - **RISK**: at risk
+   * - **NORMAL**: healthy
+   * - **UNAVAILABLE**: unavailable
    * 
    * @example
    * NORMAL
@@ -227,25 +224,21 @@ export class DescribeDBClusterHealthStatusResponseBodyWorker extends $dara.Model
 export class DescribeDBClusterHealthStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Health state details of access nodes.
+   * The list of instance access node statuses.
    */
   CS?: DescribeDBClusterHealthStatusResponseBodyCS;
   /**
    * @remarks
-   * Health state details of compute node groups.
+   * The list of compute node group health statuses.
    */
   executor?: DescribeDBClusterHealthStatusResponseBodyExecutor;
   /**
    * @remarks
-   * The health state of the cluster. Valid values:
-   * 
-   * *   **RISK**: risky
-   * 
-   * *   **NORMAL**: healthy
-   * 
-   * *   **UNAVAILABLE**: unavailable
-   * 
-   * > If the health states of access nodes, compute node groups, and storage node groups are all **healthy** and the cluster is detected to be alive, the health state of the cluster is **healthy**. If the preceding three health states include **risky**, the health state of the cluster is **risky**. If the preceding three health states include **unavailable**, the health state of the cluster is **unavailable**.
+   * The health status of the cluster. Valid values:
+   * - **RISK**: at risk
+   * - **NORMAL**: healthy
+   * - **UNAVAILABLE**: unavailable
+   * >If the instance access node status, compute node group health status, and storage node group health status are all **healthy** and the instance health check succeeds, the cluster health status is **healthy**. If any of the three statuses is **at risk**, the cluster health status is **at risk**. If any of the three statuses is **unavailable**, the cluster health status is **unavailable**.
    * 
    * @example
    * NORMAL
@@ -253,7 +246,7 @@ export class DescribeDBClusterHealthStatusResponseBody extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEA
@@ -261,7 +254,7 @@ export class DescribeDBClusterHealthStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Health state details of storage node groups.
+   * The list of storage node group health statuses.
    */
   worker?: DescribeDBClusterHealthStatusResponseBodyWorker;
   static names(): { [key: string]: string } {

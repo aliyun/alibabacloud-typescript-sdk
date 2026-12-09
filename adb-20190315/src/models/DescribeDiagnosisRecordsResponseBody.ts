@@ -53,9 +53,8 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   clientIp?: string;
   /**
    * @remarks
-   * The total execution duration. Unit: milliseconds.
-   * 
-   * >  This value is the cumulative value of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` parameters.
+   * The total execution duration of the query. Unit: milliseconds.
+   * > This duration metric is the sum of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` metrics.
    * 
    * @example
    * 10
@@ -63,7 +62,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   cost?: number;
   /**
    * @remarks
-   * The name of the database on which the SQL statement is executed.
+   * The name of the database in which the SQL statement was executed.
    * 
    * @example
    * adb_demo
@@ -71,7 +70,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The number of rows written to the table by an extract, transform, and load (ETL) task.
+   * The number of rows written to the table by the ETL task.
    * 
    * @example
    * 0
@@ -79,7 +78,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   etlWriteRows?: number;
   /**
    * @remarks
-   * The execution duration. Unit: milliseconds.
+   * The execution duration of the query. Unit: milliseconds.
    * 
    * @example
    * 6
@@ -95,7 +94,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   outputDataSize?: number;
   /**
    * @remarks
-   * The number of rows returned.
+   * The number of returned rows.
    * 
    * @example
    * 1
@@ -103,9 +102,8 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   outputRows?: number;
   /**
    * @remarks
-   * The SQL pattern ID.
-   * 
-   * >  You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the performance metrics of an SQL pattern within a time range.
+   * The ID of the SQL pattern.
+   * > You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the detailed metrics of the SQL pattern executed within a specified time period.
    * 
    * @example
    * -5575924945138******
@@ -113,7 +111,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   patternId?: string;
   /**
    * @remarks
-   * The peak memory. Unit: bytes.
+   * The peak memory usage. Unit: bytes.
    * 
    * @example
    * 16648
@@ -129,12 +127,12 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * The query properties.
+   * The property key-value descriptions.
    */
   queryProperties?: DescribeDiagnosisRecordsResponseBodyQuerysQueryProperties[];
   /**
    * @remarks
-   * The amount of time that is consumed for queuing. Unit: milliseconds.
+   * The queue time. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -142,7 +140,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   queueTime?: number;
   /**
    * @remarks
-   * The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+   * The IP address and port of the AnalyticDB for MySQL frontend node that executed the SQL statement.
    * 
    * @example
    * 10.0.xx.xx:3004
@@ -150,9 +148,8 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   rcHost?: string;
   /**
    * @remarks
-   * The execution duration rank of operators that are used in the SQL statement.
-   * 
-   * > This field is returned only for SQL statements that have the `Status` parameter set to `running`.
+   * The execution duration ranking of internal operators in the SQL statement.
+   * > This field is returned only for SQL statements that are running, which means the `Status` field is set to `running`.
    * 
    * @example
    * 1
@@ -160,7 +157,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   resourceCostRank?: number;
   /**
    * @remarks
-   * The resource group to which the SQL statement belongs.
+   * The resource pool to which the SQL statement belongs.
    * 
    * @example
    * user_default
@@ -168,20 +165,18 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The SQL statement.
-   * 
-   * > For performance considerations, an SQL statement cannot exceed 5,120 characters in length. Otherwise, the SQL statement is truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster, including the complete SQL statements.
+   * The details of the SQL statement.
+   * > For performance considerations, a maximum of 5,120 characters can be displayed for an SQL statement. SQL statements that exceed this limit are truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the summary information of SQL statements that meet the specified conditions, including the complete SQL statements.
    * 
    * @example
-   * SELECT count(*)\\nFROM nation
+   * SELECT count(*)\nFROM nation
    */
   SQL?: string;
   /**
    * @remarks
-   * Indicates whether the SQL statement is truncated. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether the length of the query result exceeds the threshold and is truncated. Valid values:
+   * - **true**: The length of the query result exceeds the threshold.
+   * - **false**: The length of the query result does not exceed the threshold.
    * 
    * @example
    * false
@@ -189,7 +184,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   SQLTruncated?: boolean;
   /**
    * @remarks
-   * The maximum length of the SQL statement. 5120 is returned. Unit: character. SQL statements that exceed this limit are truncated.
+   * The truncation threshold for the SQL statement. The value is fixed at 5,120 characters. SQL statements that exceed this length are truncated.
    * 
    * @example
    * 5120
@@ -197,7 +192,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   SQLTruncatedThreshold?: number;
   /**
    * @remarks
-   * The number of entries scanned.
+   * The number of scanned rows.
    * 
    * @example
    * 1
@@ -213,7 +208,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   scanSize?: number;
   /**
    * @remarks
-   * The beginning of the time range in which the SQL statement is executed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1632933704000
@@ -221,11 +216,10 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The state of the SQL statement. Valid values:
-   * 
-   * *   **running**
-   * *   **finished**
-   * *   **failed**
+   * The status of the SQL statement. Valid values:
+   * - **running**: The SQL statement is running.
+   * - **finished**: The SQL statement is finished.
+   * - **failed**: The SQL statement failed.
    * 
    * @example
    * finished
@@ -233,7 +227,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The amount of time that is consumed to generate an execution plan. Unit: milliseconds.
+   * The time taken to generate the execution plan. Unit: milliseconds.
    * 
    * @example
    * 4
@@ -241,7 +235,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   totalPlanningTime?: number;
   /**
    * @remarks
-   * The total number of stages generated.
+   * The total number of stages generated by the query.
    * 
    * @example
    * 2
@@ -249,7 +243,7 @@ export class DescribeDiagnosisRecordsResponseBodyQuerys extends $dara.Model {
   totalStages?: number;
   /**
    * @remarks
-   * The username that is used to execute the SQL statement.
+   * The username that executed the SQL statement.
    * 
    * @example
    * test_user
@@ -338,7 +332,7 @@ export class DescribeDiagnosisRecordsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries on the current page.
    * 
    * @example
    * 30
@@ -346,7 +340,7 @@ export class DescribeDiagnosisRecordsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The queried SQL statements.
+   * The list of SQL statement details.
    */
   querys?: DescribeDiagnosisRecordsResponseBodyQuerys[];
   /**
@@ -359,7 +353,7 @@ export class DescribeDiagnosisRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAppliedAdvicesRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of suggestions to return. Valid values:
-   * 
-   * - **INDEX**: index optimization.
-   * 
-   * - **TIERING**: data tiering.
+   * The type of the suggestion. Valid values:
+   * - **INDEX**: Index optimization.
+   * - **TIERING**: Hot and cold data optimization.
    * 
    * @example
    * INDEX
@@ -18,8 +16,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-   * 
-   * > To query the IDs of AnalyticDB for MySQL Data Warehouse Edition clusters, call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) API.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -29,7 +26,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end date of the query time range, in yyyyMMdd format and in UTC.
+   * The end date for querying suggestions. The format is yyyyMMdd (UTC).
    * 
    * @example
    * 20220824
@@ -37,7 +34,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * A keyword for performing a fuzzy search by table name.
+   * The query keyword. Fuzzy search by table name is supported.
    * 
    * @example
    * you_table_name
@@ -45,15 +42,11 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the suggestions. Valid values:
-   * 
-   * - **zh**: Simplified Chinese (default)
-   * 
-   * - **en**: English
-   * 
-   * - **ja**: Japanese
-   * 
-   * - **zh-tw**: Traditional Chinese
+   * The display language of the suggestions. Valid values:
+   * - **zh**: Simplified Chinese (default).
+   * - **en**: English.
+   * - **ja**: Japanese.
+   * - **zh-tw**: Traditional Chinese.
    * 
    * @example
    * zh
@@ -61,27 +54,18 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The sort order for the results. The value must be a JSON string, such as `[{"Field":"SchemaName","Type":"Asc"}]`. The JSON string contains the following fields:
-   * 
-   * - `Field`: The field by which to sort the results. Valid values:
-   * 
-   *   - `SchemaName`: schema name.
-   * 
-   *   - `TableName`: table name.
-   * 
-   *   - `JobStatus`: Status of the table build job.
-   * 
-   *   - `SubmitTime`: Time when the suggestion was created.
-   * 
-   *   - `Benefit`: Expected optimization benefit.
-   * 
+   * The field by which to sort the query results. The value is a JSON string. Example: `[{"Field":"SchemaName","Type":"Asc"}]`. Parameters:
+   * - `Field`: the sort field. Valid values:
+   *     - `SchemaName`: the database name.
+   *     - `TableName`: the table name.
+   *     - `JobStatus`: the status of the table build task.
+   *     - `SubmitTime`: the time when the suggestion was delivered.
+   *     - `Benefit`: the expected optimization benefit.
    * - `Type`: the sort order. Valid values:
+   *     - `Asc`: ascending order.
+   *     - `Desc`: descending order.
    * 
-   *   - `Asc`: ascending order.
-   * 
-   *   - `Desc`: descending order.
-   * 
-   * > If this parameter is not specified, the results are sorted by creation time (`SubmitTime`) in descending order by default.
+   * > If this parameter is not specified, the results are sorted in descending order of the time when the optimization suggestions were delivered.
    * 
    * @example
    * [{"Field":"Benefit","Type":"Desc"}]
@@ -89,7 +73,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer that is greater than 0 and does not exceed the maximum value of the integer data type. Default: 1.
+   * The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -97,12 +81,9 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values:
-   * 
+   * The number of entries per page. Valid values:
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -112,8 +93,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > To query available region IDs, call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) API.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
    * 
    * This parameter is required.
    * 
@@ -123,7 +103,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The schema name and table name. The value must be in the **`<schema>.<table>`** format.
+   * The database name and table name. The format is **database.table**.
    * 
    * @example
    * tpch.lineitem
@@ -131,7 +111,7 @@ export class DescribeAppliedAdvicesRequest extends $dara.Model {
   schemaTableName?: string;
   /**
    * @remarks
-   * The start date of the query time range, in yyyyMMdd format and in UTC.
+   * The start date for querying suggestions. The format is yyyyMMdd (UTC).
    * 
    * @example
    * 20220811

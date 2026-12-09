@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQAConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL clusters in a destination region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in the target region.
    * 
    * @example
    * am-8vbyw9awuj141haf9
@@ -31,7 +30,7 @@ export class DescribeSQAConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether SQA is enabled.
+   * Indicates whether short query acceleration (SQA) is enabled.
    * 
    * @example
    * off

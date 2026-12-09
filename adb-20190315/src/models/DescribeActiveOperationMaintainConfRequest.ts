@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeActiveOperationMaintainConfRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The cluster IDs.
    * 
    * @example
    * am-xxxxxxxx

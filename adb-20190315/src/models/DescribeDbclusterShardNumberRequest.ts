@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBClusterShardNumberRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+   * The ID of the Data Warehouse Edition cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -20,8 +18,6 @@ export class DescribeDBClusterShardNumberRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
    * 
    * @example
    * cn-hangzhou

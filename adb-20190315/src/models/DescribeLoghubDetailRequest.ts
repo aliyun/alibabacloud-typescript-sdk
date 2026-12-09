@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLoghubDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the log shipping job.
+   * The name of the Simple Log Service delivery task.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeLoghubDetailRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the log project.
    * 
    * This parameter is required.
    * 

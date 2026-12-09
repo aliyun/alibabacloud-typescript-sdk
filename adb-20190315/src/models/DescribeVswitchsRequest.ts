@@ -8,8 +8,7 @@ export class DescribeVSwitchsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the supported regions and zones, including region IDs.
    * 
    * @example
    * cn-hangzhou
@@ -20,9 +19,7 @@ export class DescribeVSwitchsRequest extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * The virtual private cloud (VPC) ID.
-   * 
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the VPC ID.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * vpc-2ze1lz7nk4pn4zwy1j7pm
@@ -31,8 +28,7 @@ export class DescribeVSwitchsRequest extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/129857.html) operation to query the most recent zone list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the zone ID of a specified Data Lakehouse Edition cluster.
    * 
    * @example
    * cn-hangzhou-h

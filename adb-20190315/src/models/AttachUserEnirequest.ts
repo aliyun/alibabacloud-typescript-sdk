@@ -6,8 +6,7 @@ export class AttachUserENIRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the Data Warehouse Edition cluster.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
+   * >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 

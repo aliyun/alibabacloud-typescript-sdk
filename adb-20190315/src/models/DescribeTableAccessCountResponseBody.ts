@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTableAccessCountResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The number of times the table was accessed.
+   * The number of accesses to the table.
    * 
    * @example
    * 6
@@ -21,7 +21,7 @@ export class DescribeTableAccessCountResponseBodyItems extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The date of table usage.
+   * The date when the table was used.
    * 
    * @example
    * 2021-08-30
@@ -75,7 +75,7 @@ export class DescribeTableAccessCountResponseBodyItems extends $dara.Model {
 export class DescribeTableAccessCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of table usage.
+   * The table usage details.
    */
   items?: DescribeTableAccessCountResponseBodyItems[];
   /**

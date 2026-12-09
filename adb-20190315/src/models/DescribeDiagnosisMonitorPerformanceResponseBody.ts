@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends $dara.Model {
   /**
    * @remarks
-   * The total execution duration. Unit: milliseconds.
-   * 
-   * >  This value is the cumulative value of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` parameters.
+   * The total execution duration of the query. Unit: milliseconds.
+   * > This metric is the sum of QueuedTime, TotalPlanningTime, and ExecutionTime.
    * 
    * @example
    * 252
@@ -15,7 +14,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   cost?: number;
   /**
    * @remarks
-   * The peak memory of the query. Unit: bytes.
+   * The peak memory usage of the query. Unit: bytes.
    * 
    * @example
    * 123
@@ -23,7 +22,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   peakMemory?: number;
   /**
    * @remarks
-   * The query ID.
+   * The task ID.
    * 
    * @example
    * 202210311015270330101470300315153****
@@ -31,7 +30,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   processId?: string;
   /**
    * @remarks
-   * The IP address of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+   * The IP address of the AnalyticDB for MySQL frontend node that executes the SQL statement.
    * 
    * @example
    * 192.168.XX.XX
@@ -39,7 +38,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   rcHost?: string;
   /**
    * @remarks
-   * The number of rows scanned.
+   * The number of scanned rows.
    * 
    * @example
    * 2345
@@ -55,7 +54,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   scanSize?: number;
   /**
    * @remarks
-   * The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1669011260000
@@ -64,10 +63,9 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   /**
    * @remarks
    * The status of the SQL statement. Valid values:
-   * 
-   * *   **running**
-   * *   **finished**
-   * *   **failed**
+   * - **running**: The SQL statement is running.
+   * - **finished**: The SQL statement is completed.
+   * - **failed**: The SQL statement failed.
    * 
    * @example
    * running
@@ -75,7 +73,7 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
   status?: string;
   /**
    * @remarks
-   * The database account that is used to submit the query.
+   * The username used to submit the query.
    * 
    * @example
    * rpt
@@ -121,14 +119,14 @@ export class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances extends
 export class DescribeDiagnosisMonitorPerformanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The monitoring information about queries displayed in Gantt charts.
+   * The data list used to draw the Gantt chart.
    */
   performances?: DescribeDiagnosisMonitorPerformanceResponseBodyPerformances[];
   /**
    * @remarks
-   * The threshold for the number of queries displayed in a Gantt chart. Default value: 10000.
+   * The threshold for the number of queries used to draw a Gantt chart. Default value: 10000.
    * 
-   * >  Up to 10,000 queries can be displayed in a Gantt chart even if more queries exist.
+   * > Even if the actual number of queries exceeds 10,000, only 10,000 queries are used to draw the Gantt chart.
    * 
    * @example
    * 10000
@@ -136,10 +134,10 @@ export class DescribeDiagnosisMonitorPerformanceResponseBody extends $dara.Model
   performancesThreshold?: number;
   /**
    * @remarks
-   * Indicates whether all queries are returned. Valid values:
+   * Indicates whether the returned queries include all queries. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: The returned queries include all queries.
+   * - false: The number of returned queries is limited by the backend, which means the returned queries do not include all queries.
    * 
    * @example
    * false

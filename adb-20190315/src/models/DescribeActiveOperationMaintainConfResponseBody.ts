@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara.Model {
   /**
    * @remarks
-   * The time when the O\\&M task was created. The time follows the ISO 8601 standard in the *yyyy-mm-dd*T*hh:mm:ss*Z format. The time is displayed in UTC.
+   * The time when the O&M task configuration was created. The time is in the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format (UTC).
    * 
    * @example
    * 2023-06-08T02:23:13Z
@@ -13,7 +13,7 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   createdTime?: string;
   /**
    * @remarks
-   * The days on which the O\\&M task is executed every week.
+   * The cycle time.
    * 
    * @example
    * 0
@@ -21,10 +21,10 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   cycleTime?: string;
   /**
    * @remarks
-   * The unit of the O\\&M task cycle. Valid values:
+   * The cycle type. Valid values:
    * 
-   * *   Month
-   * *   Week
+   * - Month: Monthly.
+   * - Week: Weekly.
    * 
    * @example
    * Month
@@ -32,7 +32,7 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   cycleType?: string;
   /**
    * @remarks
-   * The end time of the maintenance window.
+   * The O&M end time.
    * 
    * @example
    * 20:00:00Z
@@ -40,7 +40,7 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   maintainEndTime?: string;
   /**
    * @remarks
-   * The start time of the maintenance window.
+   * The O&M start time.
    * 
    * @example
    * 18:00:00Z
@@ -48,7 +48,7 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   maintainStartTime?: string;
   /**
    * @remarks
-   * The time when the O\\&M task was modified.
+   * The modification time.
    * 
    * @example
    * 2023-05-12T12:34:40Z
@@ -56,10 +56,10 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
   modifiedTime?: string;
   /**
    * @remarks
-   * Indicates whether the configuration takes effect. Valid values:
+   * Indicates whether the configuration is effective. Valid values:
    * 
-   * *   1: yes.
-   * *   2: no.
+   * - 1: Effective.
+   * - 2: Invalid.
    * 
    * @example
    * 2
@@ -101,15 +101,15 @@ export class DescribeActiveOperationMaintainConfResponseBodyConfig extends $dara
 export class DescribeActiveOperationMaintainConfResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried configuration information.
+   * The instance configuration information.
    */
   config?: DescribeActiveOperationMaintainConfResponseBodyConfig;
   /**
    * @remarks
-   * Indicates whether the O\\&M task is configured. Valid values:
+   * Indicates whether the configuration is applied. Valid values:
    * 
-   * *   1: yes.
-   * *   0: no.
+   * - 1: Configured.
+   * - 0: Not configured.
    * 
    * @example
    * 1

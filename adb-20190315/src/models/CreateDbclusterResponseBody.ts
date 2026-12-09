@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDBClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the DB cluster.
+   * The ID of the Data Warehouse Edition cluster.
    * 
    * @example
    * am-bp1r053byu48p****
@@ -13,7 +13,7 @@ export class CreateDBClusterResponseBody extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 202353278****
@@ -21,7 +21,7 @@ export class CreateDBClusterResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -29,7 +29,7 @@ export class CreateDBClusterResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-4690g37929****

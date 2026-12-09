@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters extends $dara.Model {
   /**
    * @remarks
-   * The description of the instance or cluster.
+   * The description of the cluster.
    * 
    * @example
    * DB1
@@ -13,7 +13,7 @@ export class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBCluste
   DBClusterDescription?: string;
   /**
    * @remarks
-   * The instance or cluster ID.
+   * The instance ID.
    * 
    * @example
    * rm-bp1l3yh04y7us147n
@@ -21,7 +21,7 @@ export class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBCluste
   DBClusterId?: string;
   /**
    * @remarks
-   * The database type of the instance or cluster.
+   * The instance type.
    * 
    * @example
    * rds
@@ -29,7 +29,7 @@ export class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBCluste
   DBType?: string;
   /**
    * @remarks
-   * The storage size.
+   * The storage space.
    * 
    * @example
    * 1000
@@ -83,7 +83,7 @@ export class DescribeSyncAvailableDBClusterListResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The queried instances or clusters.
+   * The list of available clusters.
    */
   syncAvailableDBClusters?: DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters[];
   static names(): { [key: string]: string } {

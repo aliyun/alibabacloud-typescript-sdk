@@ -29,7 +29,9 @@ export class DescribeVpcsResponseBodyVpcsVpcVSwitchs extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * Indicates whether the vSwitch is the default vSwitch. Valid values: **true** **false**
+   * Indicates whether the vSwitch is the default vSwitch. Valid values:
+   * **true**: The vSwitch is the default vSwitch.
+   * **false**: The vSwitch is not the default vSwitch.
    * 
    * @example
    * false
@@ -45,10 +47,10 @@ export class DescribeVpcsResponseBodyVpcsVpcVSwitchs extends $dara.Model {
   izNo?: string;
   /**
    * @remarks
-   * The status of the vSwitch. Valid values:
+   * The status of the VPC. Valid values:
    * 
-   * *   Pending
-   * *   Available
+   * - Pending: The VPC is being configured.
+   * - Available: The VPC is available.
    * 
    * @example
    * Available
@@ -56,7 +58,7 @@ export class DescribeVpcsResponseBodyVpcsVpcVSwitchs extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The vSwitch ID.
+   * The IDs of the vSwitches.
    * 
    * @example
    * vsw-8vbxk6ij0yz16bu4l3ijj
@@ -108,7 +110,7 @@ export class DescribeVpcsResponseBodyVpcsVpcVSwitchs extends $dara.Model {
 export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account.
+   * The Alibaba Cloud account ID.
    * 
    * @example
    * 1431771514176727
@@ -150,8 +152,8 @@ export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
    * @remarks
    * Indicates whether the VPC is the default VPC in the region. Valid values:
    * 
-   * *   true
-   * *   false
+   * - true: The VPC is the default VPC in the region.
+   * - false: The VPC is not the default VPC in the region.
    * 
    * @example
    * false
@@ -159,7 +161,7 @@ export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
   isDefault?: boolean;
   /**
    * @remarks
-   * The region in which the VPC resides.
+   * The region where the VPC is located.
    * 
    * @example
    * cn-hangzhou
@@ -169,8 +171,8 @@ export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
    * @remarks
    * The status of the VPC. Valid values:
    * 
-   * *   Pending
-   * *   Available
+   * - Pending: The VPC is being configured.
+   * - Available: The VPC is available.
    * 
    * @example
    * Available
@@ -178,7 +180,7 @@ export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The vSwitches in the VPC.
+   * The IDs of the vSwitches.
    */
   vSwitchs?: DescribeVpcsResponseBodyVpcsVpcVSwitchs[];
   /**
@@ -244,7 +246,7 @@ export class DescribeVpcsResponseBodyVpcsVpc extends $dara.Model {
 export class DescribeVpcsResponseBodyVpcs extends $dara.Model {
   /**
    * @remarks
-   * The queried VPC.
+   * The details of the VPCs.
    */
   vpc?: DescribeVpcsResponseBodyVpcsVpc[];
   static names(): { [key: string]: string } {
@@ -282,7 +284,7 @@ export class DescribeVpcsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried VPCs.
+   * The details of the VPCs.
    */
   vpcs?: DescribeVpcsResponseBodyVpcs;
   static names(): { [key: string]: string } {

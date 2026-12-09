@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAllDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all Data Warehouse Edition clusters in a region.
    * 
    * This parameter is required.
    * 

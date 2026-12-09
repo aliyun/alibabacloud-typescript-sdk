@@ -17,7 +17,7 @@ export class KillProcessRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The unique ID of the query. You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to obtain the unique ID of a query.
+   * The unique identifier of the task to be terminated, which is returned by the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation.
    * 
    * @example
    * 202011191048151921681492420315100****

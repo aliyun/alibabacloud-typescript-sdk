@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyMaintenanceActionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The O\\&M event ID.
+   * The O\&M event ID.
    * 
    * @example
    * 11111

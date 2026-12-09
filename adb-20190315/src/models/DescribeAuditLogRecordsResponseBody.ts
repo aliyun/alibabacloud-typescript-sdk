@@ -8,12 +8,12 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
    * This parameter is invalid.
    * 
    * @example
-   * 无
+   * None
    */
   connId?: string;
   /**
    * @remarks
-   * The name of the database on which the SQL statement was executed.
+   * The name of the database where the target SQL statement is executed.
    * 
    * @example
    * adb_test
@@ -21,16 +21,23 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The start time of the SQL statement execution. The time is in the yyyy-MM-dd HH:mm:ss format and is your local time.
+   * The start time of the target SQL statement execution. The time is in the local time zone and follows the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2022-01-23 16:05:08
    */
   executeTime?: string;
+  /**
+   * @remarks
+   * The start time of the target SQL statement execution. The value is a millisecond timestamp.
+   * 
+   * @example
+   * 1774600396584
+   */
   executeTimestamp?: number;
   /**
    * @remarks
-   * The IP address and port number of the client that was used to execute the SQL statement.
+   * The IP address and port number of the client that executed the target SQL statement.
    * 
    * @example
    * 100.104.XX.XX:43908
@@ -54,7 +61,7 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
   SQLText?: string;
   /**
    * @remarks
-   * The type of the SQL statement.
+   * The type of the target SQL statement.
    * 
    * @example
    * SELECT
@@ -62,11 +69,9 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
   SQLType?: string;
   /**
    * @remarks
-   * Indicates whether the SQL statement was successfully executed. Valid values:
-   * 
-   * - **true**: The SQL statement was successfully executed.
-   * 
-   * - **false**: The SQL statement failed to be executed.
+   * Indicates whether the target SQL statement was executed successfully. Valid values:
+   * - **true**: The execution was successful.
+   * - **false**: The execution failed.
    * 
    * @example
    * true
@@ -74,7 +79,7 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
   succeed?: string;
   /**
    * @remarks
-   * The execution duration of the SQL statement. Unit: milliseconds (ms).
+   * The execution duration of the target SQL statement. Unit: milliseconds.
    * 
    * @example
    * 216
@@ -82,7 +87,7 @@ export class DescribeAuditLogRecordsResponseBodyItems extends $dara.Model {
   totalTime?: string;
   /**
    * @remarks
-   * The username that was used to execute the SQL statement.
+   * The username of the user who executed the target SQL statement.
    * 
    * @example
    * test_user
@@ -153,7 +158,7 @@ export class DescribeAuditLogRecordsResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10

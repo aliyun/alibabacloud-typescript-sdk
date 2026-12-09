@@ -6,8 +6,7 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query details, including cluster IDs, for all AnalyticDB for MySQL clusters in a specific region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,8 +16,7 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end of the time range to query. Specify the time in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
-   * 
+   * The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
    * > The end time must be later than the start time.
    * 
    * This parameter is required.
@@ -29,7 +27,7 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The keyword for filtering SQL patterns.
+   * The SQL keyword.
    * 
    * @example
    * SELECT
@@ -37,15 +35,11 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of the response. This parameter is used to localize messages such as error details. Valid values:
-   * 
-   * - **zh**: Simplified Chinese (default)
-   * 
-   * - **en**: English
-   * 
-   * - **ja**: Japanese
-   * 
-   * - **zh-tw**: Traditional Chinese
+   * The language of the file title for downloaded files and some error messages. Valid values:
+   * - **zh**: Simplified Chinese (default).
+   * - **en**: English.
+   * - **ja**: Japanese.
+   * - **zh-tw**: Traditional Chinese.
    * 
    * @example
    * zh
@@ -53,37 +47,23 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies how to sort the query results. Set this parameter to a JSON string. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`. The JSON string contains the following fields:
+   * Specifies the sorting of the query results by a specified field. The format is a JSON string. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`. The parameters are as follows:
+   * - `Field`: the sorting field. Valid values:
+   *     - `PatternCreationTime`: the earliest commit time of the pattern within the query time range.
+   *     - `AverageQueryTime`: the average total time consumed by the pattern within the query time range.
+   *     - `MaxQueryTime`: the maximum total time consumed by the pattern within the query time range.
+   *     - `AverageExecutionTime`: the average time taken to execute the pattern within the query time range.
+   *     - `MaxExecutionTime`: the maximum time taken to execute the pattern within the query time range.
+   *     - `AveragePeakMemory`: the average peak memory of the pattern within the query time range.
+   *     - `MaxPeakMemory`: the maximum peak memory of the pattern within the query time range.
+   *     - `AverageScanSize`: the average amount of data read by the pattern within the query time range.
+   *     - `MaxScanSize`: the maximum amount of data read by the pattern within the query time range.
+   *     - `QueryCount`: the number of executions of the pattern within the query time range.
+   *     - `FailedCount`: the number of failures of the pattern within the query time range.
    * 
-   * - `Field`: The sort field. Valid values:
-   * 
-   *   - `PatternCreationTime`: the earliest submission time of the SQL pattern within the specified time range.
-   * 
-   *   - `AverageQueryTime`: the average total query time of the SQL pattern within the specified time range.
-   * 
-   *   - `MaxQueryTime`: the maximum total query time of the SQL pattern within the specified time range.
-   * 
-   *   - `AverageExecutionTime`: the average execution time of the SQL pattern within the specified time range.
-   * 
-   *   - `MaxExecutionTime`: the maximum execution time of the SQL pattern within the specified time range.
-   * 
-   *   - `AveragePeakMemory`: the average peak memory usage of the SQL pattern within the specified time range.
-   * 
-   *   - `MaxPeakMemory`: the maximum peak memory usage of the SQL pattern within the specified time range.
-   * 
-   *   - `AverageScanSize`: the average amount of data scanned by the SQL pattern within the specified time range.
-   * 
-   *   - `MaxScanSize`: the maximum amount of data scanned by the SQL pattern within the specified time range.
-   * 
-   *   - `QueryCount`: the number of times the SQL pattern is executed within the specified time range.
-   * 
-   *   - `FailedCount`: the number of failed executions for the SQL pattern within the specified time range.
-   * 
-   * - `Type`: the sort order. Valid values (case-insensitive):
-   * 
-   *   - `Asc`: ascending order.
-   * 
-   *   - `Desc`: descending order.
+   * - `Type`: the sorting order. Valid values (case-insensitive):
+   *     - `Asc`: ascending order.
+   *     - `Desc`: descending order.
    * 
    * This parameter is required.
    * 
@@ -93,9 +73,8 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer greater than 0.
-   * 
-   * > The default value is **1**.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+   * > If you do not specify this parameter, the default value is **1**.
    * 
    * @example
    * 1
@@ -104,14 +83,11 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30**
-   * 
    * - **50**
-   * 
    * - **100**
    * 
-   * > The default value is **30**.
+   * > If you do not specify this parameter, the default value is **30**.
    * 
    * @example
    * 30
@@ -120,8 +96,7 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the available regions and availability zones for AnalyticDB for MySQL, including the region IDs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
    * 
    * This parameter is required.
    * 
@@ -129,14 +104,20 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The hash value of the SQL pattern, which is used to filter specific SQL patterns.
+   * 
+   * @example
+   * 1234567890123456789
+   */
   sqlPatternHash?: number;
   /**
    * @remarks
-   * The start of the time range to query. Specify the time in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+   * The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
    * 
-   * > - You can query data for the last 14 days only. For example, if the current time is 2021-11-22T12:00:00Z, the earliest time that you can query is 2021-11-09T12:00:00Z.
-   * >
-   * > - The interval between the start time and the end time cannot exceed 24 hours.
+   * > - You can only query data from the last 14 days. For example, if the current time is 2021-11-22T12:00:00Z, the earliest data you can query is from 2021-11-09T12:00:00Z.
+   * > - The interval between the start time and the end time of the query cannot exceed 24 hours.
    * 
    * This parameter is required.
    * 
@@ -146,7 +127,7 @@ export class DescribeSQLPatternsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The username that is used to filter the SQL patterns. If you specify this parameter, only the SQL patterns of the specified user are returned.
+   * The username.
    * 
    * @example
    * test_user

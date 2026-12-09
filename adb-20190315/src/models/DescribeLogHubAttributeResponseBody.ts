@@ -65,7 +65,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The database type.
+   * The instance type.
    * 
    * @example
    * rds
@@ -73,7 +73,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   DBType?: string;
   /**
    * @remarks
-   * The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.
+   * The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.
    * 
    * @example
    * 361
@@ -81,7 +81,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   delay?: number;
   /**
    * @remarks
-   * The name of the log shipping job.
+   * The delivery name.
    * 
    * @example
    * loghub-web-login-new
@@ -89,10 +89,10 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   deliverName?: string;
   /**
    * @remarks
-   * The log shipping time.
+   * The delivery time.
    * 
    * @example
-   * 2024-12-06\\"T\\"10:15\\"Z\\"
+   * 2024-12-06\"T\"10:15\"Z\"
    */
   deliverTime?: string;
   /**
@@ -105,7 +105,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether dirty data is filtered.
+   * Specifies whether to filter out dirty data.
    * 
    * @example
    * true
@@ -122,7 +122,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   logStoreName?: string;
   /**
    * @remarks
-   * The returned message.
+   * The additional information about the call result.
    * 
    * @example
    * SUCCESS
@@ -130,7 +130,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the log project.
    * 
    * @example
    * test-adb
@@ -162,7 +162,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   syncStatus?: string;
   /**
    * @remarks
-   * The name of the table.
+   * The name of the data table.
    * 
    * @example
    * test2
@@ -170,7 +170,7 @@ export class DescribeLogHubAttributeResponseBodyLoghubInfo extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The name of the database account.
+   * The username.
    * 
    * @example
    * aaa

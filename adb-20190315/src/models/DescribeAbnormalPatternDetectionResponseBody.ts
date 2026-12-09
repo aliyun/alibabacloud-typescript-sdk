@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults extends $dara.Model {
   /**
    * @remarks
-   * The IP address of the SQL client that submits the SQL pattern.
+   * The IP address of the SQL client that submitted the pattern.
    * 
    * @example
    * 11.81.238.102
@@ -13,7 +13,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   accessIp?: string;
   /**
    * @remarks
-   * The details about the detection report of the SQL pattern.
+   * The details of the detection report for the current pattern.
    * 
    * @example
    * {}
@@ -21,7 +21,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   detail?: string;
   /**
    * @remarks
-   * The number of failed SQL patterns within the time range.
+   * The number of failures of the pattern within the queried time range.
    * 
    * @example
    * 63
@@ -29,7 +29,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   failedCount?: number;
   /**
    * @remarks
-   * The SQL pattern ID.
+   * The ID of the SQL pattern.
    * 
    * @example
    * 5495577090378760322
@@ -37,7 +37,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   patternId?: string;
   /**
    * @remarks
-   * The number of executed SQL patterns within the time range.
+   * The number of executions of the pattern within the queried time range.
    * 
    * @example
    * 72
@@ -45,7 +45,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   queryCount?: number;
   /**
    * @remarks
-   * The metrics related to the SQL pattern.
+   * The metrics related to the pattern.
    * 
    * @example
    * Maximum query duration: 1.43s
@@ -55,7 +55,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   relatedMetrics?: string;
   /**
    * @remarks
-   * The SQL statement that represents the SQL pattern.
+   * The specific statement of the SQL pattern.
    * 
    * @example
    * SELECT *nFROM HIVE.`ADB_EXTERNAL_TPCH_10GB`.`External_customer`nLIMIT ?
@@ -63,7 +63,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   SQLPattern?: string;
   /**
    * @remarks
-   * The names of tables.
+   * The table name.
    * 
    * @example
    * ad_marketing_engine.prod_dws_oe_promotion_daily_trend_report
@@ -71,7 +71,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
   tables?: string;
   /**
    * @remarks
-   * The name of the database account that is used to submit the query.
+   * The username of the user who submitted the query pattern.
    * 
    * @example
    * test
@@ -117,7 +117,7 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults e
 export class DescribeAbnormalPatternDetectionResponseBodyDetectionItems extends $dara.Model {
   /**
    * @remarks
-   * The description of the detection result.
+   * The detection result information.
    * 
    * @example
    * Two SQL patterns that have abnormal totalTime metric values are detected. This may cause high CPU usage or slow queries, which affects system stability. Go to the monitoring page and use one-click diagnostics to view details and optimize the queries.
@@ -133,16 +133,16 @@ export class DescribeAbnormalPatternDetectionResponseBodyDetectionItems extends 
   name?: string;
   /**
    * @remarks
-   * The detection result.
+   * The detection results.
    */
   results?: DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults[];
   /**
    * @remarks
-   * The severity level of the detection result. Valid values:
+   * The status of the detection result. Valid values:
    * 
-   * *   NORMAL
-   * *   WARNING
-   * *   CRITICAL
+   * - NORMAL
+   * - WARNING
+   * - CRITICAL
    * 
    * @example
    * NORMAL
@@ -191,7 +191,7 @@ export class DescribeAbnormalPatternDetectionResponseBody extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The queried detection items and detection results.
+   * The list of detection items and detection results.
    */
   detectionItems?: DescribeAbnormalPatternDetectionResponseBodyDetectionItems[];
   /**
@@ -204,7 +204,7 @@ export class DescribeAbnormalPatternDetectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records.
    * 
    * @example
    * 300

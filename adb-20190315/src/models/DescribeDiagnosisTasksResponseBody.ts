@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   /**
    * @remarks
-   * The compute time ratio, which can be used to determine whether the task is really time-consuming. This parameter can be calculated by using the following formula: OperatorCost/Drivers/ElapsedTime. A greater value indicates that the task was executed for computing for most of the task time. A less value indicates that the task was waiting for scheduling or blocked due to other reasons for most of the task time.
+   * The ratio of the accumulated time consumed by all operators of the task divided by the task parallelism to the ElapsedTime. This ratio can be used to determine whether the task is genuinely time-consuming. A larger ratio indicates that the task spends most of its time actually executing computing tasks. A smaller ratio indicates that the task spends most of its time waiting to be scheduled or being blocked for other reasons.
    * 
    * @example
    * 0.89
@@ -13,7 +13,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   computeTimeRatio?: string;
   /**
    * @remarks
-   * The number of tasks that can be executed concurrently.
+   * The parallelism of the task execution.
    * 
    * @example
    * 16
@@ -21,7 +21,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   drivers?: string;
   /**
    * @remarks
-   * The amount of time that elapsed from when the task was created to when the task was completed. Unit: milliseconds.
+   * The duration from the creation to the completion of the task. Unit: milliseconds.
    * 
    * @example
    * 456
@@ -29,7 +29,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   elapsedTime?: number;
   /**
    * @remarks
-   * The amount of input data in the task. Unit: bytes.
+   * The amount of input data for the task. Unit: bytes.
    * 
    * @example
    * 123
@@ -37,7 +37,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   inputDataSize?: number;
   /**
    * @remarks
-   * The number of input rows in the task.
+   * The number of input data rows for the task.
    * 
    * @example
    * 105
@@ -45,7 +45,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   inputRows?: number;
   /**
    * @remarks
-   * The total amount of time that is consumed by all operators in the task on a node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+   * The total time consumed by operators of the task on a specific node. This is the accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
    * 
    * @example
    * 3
@@ -53,7 +53,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   operatorCost?: number;
   /**
    * @remarks
-   * The amount of output data in the task. Unit: bytes.
+   * The amount of output data for the task. Unit: bytes.
    * 
    * @example
    * 123
@@ -61,7 +61,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   outputDataSize?: number;
   /**
    * @remarks
-   * The number of output rows in the task.
+   * The number of output data rows for the task.
    * 
    * @example
    * 105
@@ -69,7 +69,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   outputRows?: number;
   /**
    * @remarks
-   * The peak memory of the task. Unit: bytes.
+   * The peak memory usage of the task. Unit: bytes.
    * 
    * @example
    * 234
@@ -77,7 +77,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   peakMemory?: number;
   /**
    * @remarks
-   * The queuing duration of the task. Unit: milliseconds.
+   * The queuing time before the task is executed. Unit: milliseconds.
    * 
    * @example
    * 12
@@ -85,7 +85,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   queuedTime?: string;
   /**
    * @remarks
-   * The amount of time that is consumed to scan data from a data source in the task. Unit: milliseconds.
+   * The time consumed to scan data for tasks with data sources. Unit: milliseconds.
    * 
    * @example
    * 0
@@ -93,7 +93,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   scanCost?: number;
   /**
    * @remarks
-   * The amount of scanned data in the task. Unit: bytes.
+   * The amount of scanned data for the task. Unit: bytes.
    * 
    * @example
    * 123
@@ -101,7 +101,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   scanDataSize?: number;
   /**
    * @remarks
-   * The number of rows that are scanned from a data source in the task.
+   * The number of scanned data rows for tasks with data sources.
    * 
    * @example
    * 0
@@ -109,12 +109,12 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   scanRows?: number;
   /**
    * @remarks
-   * The final execution state of the task. Valid values:
+   * The final execution status of the task. Valid values:
    * 
-   * *   FINISHED
-   * *   CANCELED
-   * *   ABORTED
-   * *   FAILED
+   * - FINISHED: The task is completed.
+   * - CANCELED: The task is canceled.
+   * - ABORTED: The task is aborted.
+   * - FAILED: The task failed.
    * 
    * @example
    * FINISHED
@@ -130,7 +130,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   taskCreateTime?: number;
   /**
    * @remarks
-   * The timestamp when the task ends.
+   * The timestamp when the task actually ended.
    * 
    * @example
    * 2022-12-22 00:00:00
@@ -138,7 +138,7 @@ export class DescribeDiagnosisTasksResponseBodyTaskList extends $dara.Model {
   taskEndTime?: number;
   /**
    * @remarks
-   * The IP address of the host where the task was executed.
+   * The IP address of the machine where the task is executed.
    * 
    * @example
    * 192.168.XX.XX
@@ -218,12 +218,12 @@ export class DescribeDiagnosisTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried tasks.
+   * The subtask list.
    */
   taskList?: DescribeDiagnosisTasksResponseBodyTaskList[];
   /**
    * @remarks
-   * The total number of tasks in the stage.
+   * The total number of tasks in a specific stage.
    * 
    * @example
    * 33

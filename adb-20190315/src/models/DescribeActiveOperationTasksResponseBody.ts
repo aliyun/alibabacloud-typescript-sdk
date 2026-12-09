@@ -5,10 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the O\\&M task can be canceled. Valid values:
+   * Specifies whether the event can be canceled. Valid values:
    * 
-   * *   0: no.
-   * *   1: yes.
+   * - 0: no
+   * 
+   * - 1: yes
    * 
    * @example
    * 1
@@ -16,10 +17,11 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   allowCancel?: string;
   /**
    * @remarks
-   * Indicates whether the execution time of the O\\&M task can be changed. Valid values:
+   * Specifies whether the time can be modified. Valid values:
    * 
-   * *   0: no.
-   * *   1: yes.
+   * - 0: no
+   * 
+   * - 1: yes
    * 
    * @example
    * 0
@@ -27,7 +29,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   allowChange?: string;
   /**
    * @remarks
-   * The trigger level of the O\\&M task.
+   * The change level.
    * 
    * @example
    * all
@@ -35,7 +37,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   changeLevel?: string;
   /**
    * @remarks
-   * The trigger level of the O\\&M task.
+   * The change level in English.
    * 
    * @example
    * Risk repairment
@@ -43,7 +45,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   changeLevelEn?: string;
   /**
    * @remarks
-   * The trigger level of the O\\&M task in Chinese.
+   * The change level in Chinese.
    * 
    * @example
    * System maintenance
@@ -51,7 +53,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   changeLevelZh?: string;
   /**
    * @remarks
-   * The time when the O\\&M task was created.
+   * The creation time.
    * 
    * @example
    * 2021-06-15T16:00:00Z
@@ -59,7 +61,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The zone ID.
+   * The current availability zone.
    * 
    * @example
    * cn-beijing-k
@@ -83,7 +85,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   dbVersion?: string;
   /**
    * @remarks
-   * The end time of the O\\&M task.
+   * The deadline.
    * 
    * @example
    * 2021-06-15T16:00:00Z
@@ -91,7 +93,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   deadline?: string;
   /**
    * @remarks
-   * The O\\&M task ID.
+   * The task ID.
    * 
    * @example
    * 2389899
@@ -99,7 +101,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The impact of the O\\&M task.
+   * The impact.
    * 
    * @example
    * TransientDisconnectionAndMinorVersionUpgrade
@@ -107,7 +109,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   impact?: string;
   /**
    * @remarks
-   * The impact of the O\\&M task.
+   * The impact description in English.
    * 
    * @example
    * Transient instance disconnection, minor version upgrade
@@ -115,23 +117,23 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   impactEn?: string;
   /**
    * @remarks
-   * The impact of the O\\&M task in Chinese.
+   * The impact description in Chinese.
    * 
    * @example
-   * Service interruption and minor version update
+   * Instance transient disconnection, minor version update
    */
   impactZh?: string;
   /**
    * @remarks
-   * The description of the O\\&M task.
+   * The description.
    * 
    * @example
-   * xxx
+   * The description of the cluster to be maintained
    */
   insComment?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * am-2ze307ym37t762hnl
@@ -139,7 +141,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   insName?: string;
   /**
    * @remarks
-   * The time when the O\\&M task was modified.
+   * The modification time.
    * 
    * @example
    * 2021-06-15T16:00:00Z
@@ -147,7 +149,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   modifiedTime?: string;
   /**
    * @remarks
-   * The preparation time period for the O\\&M task.
+   * The preparation interval.
    * 
    * @example
    * 03:00:00
@@ -155,7 +157,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   prepareInterval?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -163,15 +165,15 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The response message.
+   * The result information.
    * 
    * @example
-   * xxx
+   * The result information of the O&M task
    */
   resultInfo?: string;
   /**
    * @remarks
-   * The start time of the O\\&M task.
+   * The start time.
    * 
    * @example
    * 2021-06-15T16:00:00Z
@@ -179,10 +181,11 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The status of the O\\&M task. Valid values:
+   * The status. Valid values:
    * 
-   * *   3: pending.
-   * *   4: executing.
+   * - 3: pending
+   * 
+   * - 4: running
    * 
    * @example
    * 3
@@ -190,12 +193,12 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The child instance IDs.
+   * The list of sub-instances.
    */
   subInsNames?: string[];
   /**
    * @remarks
-   * The time when the switchover was performed.
+   * The switchover time.
    * 
    * @example
    * 2021-06-15T16:00:00Z
@@ -203,15 +206,15 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   switchTime?: string;
   /**
    * @remarks
-   * The parameters of the O\\&M task.
+   * The task parameters.
    * 
    * @example
-   * {\\"outer_user_params\\":{\\"TargetMinorVersion\\":\\"3.2.2.6\\",\\"detailCode\\":\\"OldKernelVersionUpgrade\\",\\"cancelCode\\":\\"OutOfNewFeatureAndStability\\"},\\"params\\":{},\\"internal_params\\":{\\"instanceInfo\\":[],\\"destHostInfo\\":[]}}
+   * {\"outer_user_params\":{\"TargetMinorVersion\":\"3.2.2.6\",\"detailCode\":\"OldKernelVersionUpgrade\",\"cancelCode\":\"OutOfNewFeatureAndStability\"},\"params\":{},\"internal_params\":{\"instanceInfo\":[],\"destHostInfo\":[]}}
    */
   taskParams?: string;
   /**
    * @remarks
-   * The type of the O\\&M task.
+   * The task type.
    * 
    * @example
    * rds_apsaradb_upgrade
@@ -219,7 +222,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The type of the O\\&M task.
+   * The task type in English.
    * 
    * @example
    * Minor version update
@@ -227,10 +230,10 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
   taskTypeEn?: string;
   /**
    * @remarks
-   * The type of the O\\&M task in Chinese.
+   * The task type in Chinese.
    * 
    * @example
-   * Minor version update
+   * Minor version upgrade
    */
   taskTypeZh?: string;
   static names(): { [key: string]: string } {
@@ -314,7 +317,7 @@ export class DescribeActiveOperationTasksResponseBodyItems extends $dara.Model {
 export class DescribeActiveOperationTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried O\\&M tasks.
+   * The list of items.
    */
   items?: DescribeActiveOperationTasksResponseBodyItems[];
   /**
@@ -343,7 +346,7 @@ export class DescribeActiveOperationTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 20

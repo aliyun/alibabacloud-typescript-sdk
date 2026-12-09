@@ -17,7 +17,7 @@ export class CreateServiceLinkedRoleRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the service.
+   * The service name.
    * 
    * @example
    * ads.aliyuncs.com

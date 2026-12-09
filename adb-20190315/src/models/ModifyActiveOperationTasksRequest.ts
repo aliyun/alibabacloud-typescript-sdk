@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyActiveOperationTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the O\\&M event.
+   * The ID of the O\&M event.
    * 
    * @example
    * 1482487
@@ -13,10 +13,10 @@ export class ModifyActiveOperationTasksRequest extends $dara.Model {
   ids?: string;
   /**
    * @remarks
-   * Specifies whether to immediately execute the O\\&M event. Valid values:
+   * Specifies whether to immediately execute the O\&M event. Valid values:
    * 
-   * *   1: immediately executes the O\\&M event.
-   * *   0: executes the O\\&M event at a specific point in time.
+   * *   1: immediately executes the O\&M event.
+   * *   0: executes the O\&M event at a specific point in time.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ModifyActiveOperationTasksRequest extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * The time from which you want to execute the O\\&M event.
+   * The time from which you want to execute the O\&M event.
    * 
    * @example
    * 2021-08-15T12:00:00Z

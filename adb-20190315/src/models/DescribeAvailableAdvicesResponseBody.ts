@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The date when the advice was generated. The date is in the yyyyMMdd format. The time is in UTC.
+   * The time when the suggestion was generated, in the yyyyMMdd format (UTC).
    * 
    * @example
    * 20221124
@@ -13,7 +13,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   adviceDate?: string;
   /**
    * @remarks
-   * The advice ID.
+   * The suggestion ID.
    * 
    * @example
    * dcd04135-0925-4aed-a5a7-e7d92cb1****
@@ -21,11 +21,9 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   adviceId?: string;
   /**
    * @remarks
-   * The type of the advice. Valid values:
-   * 
-   * - **Index**: index optimization.
-   * 
-   * - **Tiering**: hot and cold data optimization.
+   * The type of the suggestion. Valid values:
+   * - **Index**: Index optimization.
+   * - **Tiering**: Hot and cold data optimization.
    * 
    * @example
    * Index
@@ -33,7 +31,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   adviceType?: string;
   /**
    * @remarks
-   * The benefit of the advice.
+   * The benefit of the suggestion.
    * 
    * @example
    * Save 0.4 GB of storage space.
@@ -49,7 +47,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   indexFields?: string;
   /**
    * @remarks
-   * The page number. The value is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: 1.
+   * The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -58,11 +56,8 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -71,7 +66,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The reason why the optimization advice is generated.
+   * The reason for generating optimization suggestions.
    * 
    * @example
    * Unused for 15 days, historical usage less than 1%.
@@ -79,7 +74,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The SQL statement to apply the advice.
+   * The SQL statement used to apply the suggestion.
    * 
    * @example
    * alter table `schema1`.`table1` drop key col1_1_idx
@@ -103,7 +98,7 @@ export class DescribeAvailableAdvicesResponseBodyItems extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The total number of returned suggestions. The value is greater than or equal to 0 and does not exceed the maximum value of the Integer data type. Default value: 0.
+   * The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
    * 
    * @example
    * 30
@@ -160,7 +155,7 @@ export class DescribeAvailableAdvicesResponseBody extends $dara.Model {
   items?: DescribeAvailableAdvicesResponseBodyItems[];
   /**
    * @remarks
-   * The page number. The value is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: 1.
+   * The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -169,11 +164,8 @@ export class DescribeAvailableAdvicesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -190,12 +182,12 @@ export class DescribeAvailableAdvicesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * A list of concatenated strings of database and table names.
+   * The list of concatenated strings of database names and table names.
    */
   schemaTableNames?: string[];
   /**
    * @remarks
-   * The total number of returned results. The value is greater than or equal to 0 and does not exceed the maximum value of the Integer data type. Default value: 0.
+   * The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
    * 
    * @example
    * 30

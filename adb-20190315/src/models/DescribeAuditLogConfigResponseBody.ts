@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAuditLogConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+   * The details of the access denial. This field is returned only when RAM authentication fails.
    * 
    * @example
    * {
@@ -21,10 +21,9 @@ export class DescribeAuditLogConfigResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The status of SQL audit. Valid values:
-   * 
-   * *   **on**: SQL audit is enabled.
-   * *   **off**: SQL audit is disabled.
+   * The enabling status of SQL audit. Valid values:
+   * - **on**: SQL audit is enabled.
+   * - **off**: SQL audit is disabled.
    * 
    * @example
    * on

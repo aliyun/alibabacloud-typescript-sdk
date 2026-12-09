@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyAdviceByIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The date when the optimization advice was generated, specified in `yyyyMMdd` format in UTC.
+   * The date when the suggestion was generated. Format: yyyyMMdd (UTC).
    * 
    * @example
    * 20221101
@@ -13,7 +13,7 @@ export class ApplyAdviceByIdRequest extends $dara.Model {
   adviceDate?: number;
   /**
    * @remarks
-   * The optimization advice ID.
+   * The suggestion ID.
    * 
    * @example
    * 0baf1f52-53df-487f-8292-99a03716****
@@ -29,7 +29,7 @@ export class ApplyAdviceByIdRequest extends $dara.Model {
   applyType?: string;
   /**
    * @remarks
-   * Specifies whether to start the build task immediately.
+   * Specifies whether to immediately start the build task.
    * 
    * @example
    * false
@@ -37,9 +37,7 @@ export class ApplyAdviceByIdRequest extends $dara.Model {
   buildImmediately?: boolean;
   /**
    * @remarks
-   * The cluster ID.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of data warehouse clusters.
+   * The cluster ID. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -49,9 +47,7 @@ export class ApplyAdviceByIdRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
    * 
    * This parameter is required.
    * 

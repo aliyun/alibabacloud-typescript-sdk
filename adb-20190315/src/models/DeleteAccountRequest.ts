@@ -15,9 +15,9 @@ export class DeleteAccountRequest extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * - Normal: a standard account.
-   * 
-   * - Super: a privileged account.
+   * Valid values:
+   * - Normal: standard account
+   * - Super: privileged account
    * 
    * @example
    * Normal

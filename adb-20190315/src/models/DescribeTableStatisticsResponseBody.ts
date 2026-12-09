@@ -123,7 +123,7 @@ export class DescribeTableStatisticsResponseBody extends $dara.Model {
    * The list of database names.
    * 
    * @example
-   * [\\"adb_external_tpch_10gb\\", \\"dw_bccb\\", \\"dw_fm\\", \\"dw_test\\", \\"dw_yph\\"]
+   * [\"adb_external_tpch_10gb\", \"dw_bccb\", \"dw_fm\", \"dw_test\", \"dw_yph\"]
    */
   schemaNames?: string;
   /**

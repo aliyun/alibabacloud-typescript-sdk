@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The time when the O\\&M event was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The creation time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
    * 
    * @example
    * 2021-06-30T02:44:27Z
@@ -13,7 +13,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The ID of the cluster that is involved in the O\\&M event.
+   * The ID of the cluster involved in the O&M event.
    * 
    * @example
    * am-****************
@@ -21,7 +21,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The database engine.
+   * The engine type of the database.
    * 
    * @example
    * analyticdb
@@ -29,7 +29,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   DBType?: string;
   /**
    * @remarks
-   * The version of the database engine.
+   * The database engine version number.
    * 
    * @example
    * 3.0
@@ -37,7 +37,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   DBVersion?: string;
   /**
    * @remarks
-   * The deadline before which the event can be executed. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The latest time within the adjustable range for the execution time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
    * 
    * @example
    * 2021-07-04T15:59:59Z
@@ -45,7 +45,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   deadline?: string;
   /**
    * @remarks
-   * The ID of the O\\&M event.
+   * The ID of the O&M event.
    * 
    * @example
    * 11111
@@ -53,7 +53,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The point in time at which the switchover time of the O\\&M event was modified. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The time when the switchover time of the O&M event is modified. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
    * 
    * @example
    * 2021-07-03T06:33:00Z
@@ -61,7 +61,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   modifiedTime?: string;
   /**
    * @remarks
-   * The preparation time that is required before the pending O\\&M event can be switched. The time is in the `HH:mm:ss` format.
+   * The preparation time required before the switchover of the O&M event. The time is in the `HH:mm:ss` format.
    * 
    * @example
    * 02:00:00
@@ -69,7 +69,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   prepareInterval?: string;
   /**
    * @remarks
-   * The ID of the region where the O\\&M event occurs.
+   * The region ID of the region where the O&M event occurs.
    * 
    * @example
    * cn-hangzhou
@@ -77,9 +77,8 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The execution result of the O\\&M event.
-   * 
-   * > This parameter is returned only when the value of `Status` is **FAILED** or **CANCEL**.
+   * The execution result of the O&M event.
+   * > This parameter is returned only when the value of `Status` is **FAILED** (the event is completed but the execution failed) or **CANCEL** (the event is canceled).
    * 
    * @example
    * autoCancel
@@ -87,7 +86,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   resultInfo?: string;
   /**
    * @remarks
-   * The time when the task was executed in the backend. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The time when the O&M event is executed in the background. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
    * 
    * @example
    * 2021-07-03T04:00:00Z
@@ -95,19 +94,15 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The state of the event.
-   * 
-   * *   If you set `IsHistory` to **0**, the state of the pending O\\&M event is returned. Valid values:
-   * 
-   *     *   **WAITING_MODIFY**: The start time of the O\\&M event is waiting to be set.
-   *     *   **WAITING**: The O\\&M event is waiting to be processed.
-   *     *   **PROCESSING**: The O\\&M event is being processed. The switchover time of an event in this state cannot be changed.
-   * 
-   * *   If you set `IsHistory` to **1**, the state of the historical O\\&M event is returned. Valid values:
-   * 
-   *     *   **SUCCESS**: The event ended and the execution succeeded.
-   *     *   **FAILED**: The event ended but the execution failed.
-   *     *   **CANCEL**: The event was canceled.
+   * The status of the event.
+   * - If you set `IsHistory` to **0**, the status details of pending O&M events are returned. Valid values:
+   *     - **WAITING_MODIFY**: waiting for the user to set the start time of the O&M event
+   *     - **WAITING**: the O&M event is waiting to be processed
+   *     - **PROCESSING**: the O&M event is being processed (you cannot modify the switchover time of an event in this state)
+   * - If you set `IsHistory` to **1**, the status details of historical O&M events are returned. Valid values:
+   *      - **SUCCESS**: the event is completed and executed successfully
+   *      - **FAILED**: the event is completed but the execution failed
+   *      - **CANCEL**: the event is canceled
    * 
    * @example
    * SUCCESS
@@ -115,7 +110,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the pending O\\&M event is switched. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+   * The expected switchover time of the O&M event. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format (UTC time).
    * 
    * @example
    * 2021-07-03T06:00:00Z
@@ -123,7 +118,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
   switchTime?: string;
   /**
    * @remarks
-   * The type of the O\\&M event.
+   * The type of the O&M event.
    * 
    * @example
    * rds_apsaradb_upgrade
@@ -179,7 +174,7 @@ export class DescribeMaintenanceActionResponseBodyItems extends $dara.Model {
 export class DescribeMaintenanceActionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried O\\&M events.
+   * The list of events.
    */
   items?: DescribeMaintenanceActionResponseBodyItems[];
   /**
@@ -208,7 +203,7 @@ export class DescribeMaintenanceActionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 2

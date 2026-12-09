@@ -7,7 +7,7 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in your account.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The IP address from which the query was initiated.
+   * The IP address from which the query is initiated.
    * 
    * @example
    * 192.168.XX.XX
@@ -25,13 +25,10 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * The order in which to sort the tasks by field. Specify the value in the JSON format. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
+   * Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`
    * 
-   * > 
-   * 
-   * *   `Field` specifies the field that is used to sort the tasks. Valid values of Field: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-   * 
-   * *   `Type` specifies the sort order. Valid values of Type: `Desc` and `Asc`. The values are case-insensitive.
+   * > * `Field`: the name of the field to sort by. Valid fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
+   * > * `Type`: the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
    * 
    * @example
    * [{"Field":"StartTime", "Type": "desc" }]
@@ -48,10 +45,9 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
-   * *   30 (default)
-   * *   50
-   * *   100
+   * - 30 (default).
+   * - 50.
+   * - 100.
    * 
    * @example
    * 30
@@ -59,9 +55,8 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The query ID.
-   * 
-   * > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the IDs of queries that are being executed.
+   * The task ID.
+   * > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the task ID of the target SQL query.
    * 
    * This parameter is required.
    * 
@@ -71,9 +66,8 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * The region ID of the cluster.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * The region ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
    * 
    * @example
    * cn-hangzhou
@@ -81,7 +75,7 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of a stage in the query that is specified by the `ProcessId` parameter.
+   * The ID of a stage in the query that corresponds to the specified ProcessId.
    * 
    * This parameter is required.
    * 
@@ -91,11 +85,10 @@ export class DescribeDiagnosisTasksRequest extends $dara.Model {
   stageId?: string;
   /**
    * @remarks
-   * The state of the asynchronous import or export task to be queried. Valid values:
-   * 
-   * *   **RUNNING**
-   * *   **FINISHED**
-   * *   **FAILED**
+   * The status of the asynchronous import or export task to query. Valid values:
+   * * **RUNNING**: The task is running.
+   * * **FINISHED**: The task is successful.
+   * * **FAILED**: The task failed.
    * 
    * @example
    * RUNNING

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOperatorPermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the permissions take effect.
+   * The effective period of the authorization.
    * 
    * @example
    * 2019-05-20T05:41:19Z
@@ -13,7 +13,7 @@ export class DescribeOperatorPermissionResponseBody extends $dara.Model {
   createdTime?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The instance ID.
    * 
    * @example
    * am-uf6wjk5xxxxxxxxxx
@@ -21,7 +21,7 @@ export class DescribeOperatorPermissionResponseBody extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The time when the permissions expire.
+   * The expiration time of the authorization.
    * 
    * @example
    * 2019-05-20T07:41:19Z
@@ -29,7 +29,7 @@ export class DescribeOperatorPermissionResponseBody extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The types of the permissions. Valid values: Control and Data.
+   * The granted authorization types. Valid values: Control and Data.
    * 
    * @example
    * Control,Data

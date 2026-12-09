@@ -5,29 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePatternPerformanceResponseBodyPerformancesSeries extends $dara.Model {
   /**
    * @remarks
-   * The name of the performance metric value. Valid values:
-   * 
-   * *   When the `Key` parameter is set to `AnalyticDB_PatternQueryCount`, `pattern_query_count` is returned, which indicates the number of executions of the SQL statements in association with the SQL pattern.
-   * 
-   * *   When the `Key` parameter is set to `AnalyticDB_PatternQueryTime`, the following values are returned:
-   * 
-   *     *   `average_query_time`, which indicates the average total amount of time consumed by the SQL statements in association with the SQL pattern.
-   *     *   `max_query_time`, which indicates the maximum total amount of time consumed by the SQL statements in association with the SQL pattern.
-   * 
-   * *   When the `Key` parameter is set to `AnalyticDB_PatternExecutionTime`, the following values are returned:
-   * 
-   *     *   `average_execution_time`, which indicates the average execution duration of the SQL statements in association with the SQL pattern.
-   *     *   `max_execution_time`, which indicates the maximum execution duration of the SQL statements in association with the SQL pattern.
-   * 
-   * *   When the `Key` parameter is set to `AnalyticDB_PatternPeakMemory`, the following values are returned:
-   * 
-   *     *   `average_peak_memory`, which indicates the average peak memory usage of the SQL statements in association with the SQL pattern.
-   *     *   `max_peak_memory`, which indicates the maximum peak memory usage of the SQL statements in association with the SQL pattern.
-   * 
-   * *   When the `Key` parameter is set `AnalyticDB_PatternScanSize`, the following values are returned:
-   * 
-   *     *   `average_scan_size`, which indicates the average amount of data scanned by the SQL statements in association with the SQL pattern.
-   *     *   `max_scan_size`, which indicates the maximum amount of data scanned by the SQL statements in association with the SQL pattern.
+   * The name of the performance value. The returned value varies based on the `Key` value:
+   * - If the `Key` value is `AnalyticDB_PatternQueryCount`, this parameter returns `pattern_query_count`, which indicates the number of executions of SQL statements associated with the current pattern.
+   * - If the `Key` value is `AnalyticDB_PatternQueryTime`, this parameter returns:
+   *     - `average_query_time`: the average total execution time of SQL statements associated with the current pattern.
+   *     - `max_query_time`: the maximum total execution time of SQL statements associated with the current pattern.
+   * - If the `Key` value is `AnalyticDB_PatternExecutionTime`, this parameter returns:
+   *     - `average_execution_time`: the average execution time of SQL statements associated with the current pattern.
+   *     - `max_execution_time`: the maximum execution time of SQL statements associated with the current pattern.
+   * - If the `Key` value is `AnalyticDB_PatternPeakMemory`, this parameter returns:
+   *     - `average_peak_memory`: the average peak memory usage of SQL statements associated with the current pattern.
+   *     - `max_peak_memory`: the maximum peak memory usage of SQL statements associated with the current pattern.
+   * - If the `Key` value is `AnalyticDB_PatternScanSize`, this parameter returns:
+   *     - `average_scan_size`: the average amount of data scanned by SQL statements associated with the current pattern.
+   *     - `max_scan_size`: the maximum amount of data scanned by SQL statements associated with the current pattern.
    * 
    * @example
    * max_query_time
@@ -35,7 +26,7 @@ export class DescribePatternPerformanceResponseBodyPerformancesSeries extends $d
   name?: string;
   /**
    * @remarks
-   * The queried performance metrics.
+   * The list of performance values.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -67,13 +58,12 @@ export class DescribePatternPerformanceResponseBodyPerformancesSeries extends $d
 export class DescribePatternPerformanceResponseBodyPerformances extends $dara.Model {
   /**
    * @remarks
-   * The performance metric that was queried. Valid values:
-   * 
-   * *   **AnalyticDB_PatternQueryCount**: the total number of queries executed in association with the SQL pattern.
-   * *   **AnalyticDB_PatternQueryTime**: the total amount of time consumed by the queries executed in association with the SQL pattern.
-   * *   **AnalyticDB_PatternExecutionTime**: the total execution duration of the queries executed in association with the SQL pattern.
-   * *   **AnalyticDB_PatternPeakMemory**: the peak memory usage of the queries executed in association with the SQL pattern.
-   * *   **AnalyticDB_PatternScanSize**: the amount of data scanned in the queries executed in association with the SQL pattern.
+   * The performance metrics of the query. Valid values:
+   * - **AnalyticDB_PatternQueryCount**: the total number of queries related to the pattern.
+   * - **AnalyticDB_PatternQueryTime**: the total time consumed by queries related to the pattern.
+   * - **AnalyticDB_PatternExecutionTime**: the time taken to execute queries related to the pattern.
+   * - **AnalyticDB_PatternPeakMemory**: the peak memory used by queries related to the pattern.
+   * - **AnalyticDB_PatternScanSize**: the data volume read by queries related to the pattern.
    * 
    * @example
    * AnalyticDB_PatternQueryCount
@@ -81,17 +71,16 @@ export class DescribePatternPerformanceResponseBodyPerformances extends $dara.Mo
   key?: string;
   /**
    * @remarks
-   * The queried performance metrics.
+   * The details of each performance value under the performance metrics.
    */
   series?: DescribePatternPerformanceResponseBodyPerformancesSeries[];
   /**
    * @remarks
-   * The unit of the performance metric. Valid values:
-   * 
-   * *   When the performance metric is related to the query duration (the `Key` value is `AnalyticDB_PatternQueryTime` or `AnalyticDB_PatternExecutionTime`), **ms** is returned.
-   * *   When the performance metric is related to the memory usage (the `Key` value is `AnalyticDB_PatternPeakMemory`), **MB** is returned.
-   * *   When the performance metric is related to the amount of data scanned (the `Key` value is `AnalyticDB_PatternScanSize`), **MB** is returned.
-   * *   When the performance metric is related to the number of queries (the `Key` value is `AnalyticDB_PatternQueryCount`), this parameter is empty.
+   * The unit corresponding to the performance metrics. Valid values:
+   * - If the performance metric is related to query time (that is, the `Key` value is `AnalyticDB_PatternQueryTime` or `AnalyticDB_PatternExecutionTime`), the return value is **ms**.
+   * - If the performance metric is related to peak memory (that is, the `Key` value is `AnalyticDB_PatternPeakMemory`), the return value is **MB**.
+   * - If the performance metric is the data volume read (that is, the `Key` value is `AnalyticDB_PatternScanSize`), the return value is **MB**.
+   * - If the performance metric is the number of queries (that is, the `Key` value is `AnalyticDB_PatternQueryCount`), the return value is empty.
    * 
    * @example
    * ms
@@ -128,7 +117,7 @@ export class DescribePatternPerformanceResponseBodyPerformances extends $dara.Mo
 export class DescribePatternPerformanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The IP address of the SQL client that submits the SQL pattern.
+   * The IP address of the client that submits the SQL statements related to the pattern.
    * 
    * @example
    * 172.16.14.*
@@ -136,7 +125,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   accessIp?: string;
   /**
    * @remarks
-   * The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
    * 
    * @example
    * 2021-11-18T18:05Z
@@ -144,7 +133,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The number of failed SQL patterns within the time range.
+   * The number of failures of the pattern within the query time range.
    * 
    * @example
    * 0
@@ -152,12 +141,12 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The queried performance metrics.
+   * The list of performance metrics.
    */
   performances?: DescribePatternPerformanceResponseBodyPerformances[];
   /**
    * @remarks
-   * The number of queries executed in association with the SQL pattern within the time range.
+   * The number of executions of the pattern within the specified time range.
    * 
    * @example
    * 35018
@@ -173,7 +162,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The SQL statement that represents the SQL pattern.
+   * The specific statement of the SQL pattern.
    * 
    * @example
    * SELECT *nFROM HIVE.`ADB_EXTERNAL_TPCH_10GB`.`External_customer`nLIMIT ?
@@ -181,7 +170,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   SQLPattern?: string;
   /**
    * @remarks
-   * The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
    * 
    * @example
    * 2021-11-18T00:00Z
@@ -189,7 +178,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The tables that are in association with the SQL pattern.
+   * The information about the tables involved in the SQL pattern query.
    * 
    * @example
    * tpch_1g.part;tpch_1g.supplier;tpch_1g.lineitem;tpch_1g.partsupp;tpch_1g.orders;tpch_1g.nation
@@ -197,7 +186,7 @@ export class DescribePatternPerformanceResponseBody extends $dara.Model {
   tables?: string;
   /**
    * @remarks
-   * The database account that is used to execute the SQL statement.
+   * The username of the user who executes the SQL statement.
    * 
    * @example
    * test

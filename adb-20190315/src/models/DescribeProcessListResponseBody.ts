@@ -79,7 +79,7 @@ export class DescribeProcessListResponseBody extends $dara.Model {
   items?: DescribeProcessListResponseBodyItems;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -87,7 +87,7 @@ export class DescribeProcessListResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 30
@@ -95,7 +95,7 @@ export class DescribeProcessListResponseBody extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF
@@ -103,7 +103,7 @@ export class DescribeProcessListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

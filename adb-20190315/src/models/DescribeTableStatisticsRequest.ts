@@ -7,7 +7,7 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The keyword for the query. Fuzzy search by table name is supported.
+   * The search keyword. Fuzzy match by table name is supported.
    * 
    * @example
    * you_table_name
@@ -25,15 +25,11 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The sorting rule for the returned results. The value is a JSON array that is ordered by the sequence of the elements in the array. Each element consists of `Field` and `Type`. Example: `[{ "Field":"TableName", "Type":"Asc" }]`.
-   * 
-   * - `Field`: the field by which to sort the results. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
-   * 
-   * - `Type`: the sorting type. Valid values (case-insensitive):
-   * 
-   *   - **Desc**: descending.
-   * 
-   *   - **Asc**: ascending.
+   * The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: `[{"Field":"TableName", "Type":"Asc"}]`. Details:
+   * * Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
+   * * Type: the sorting order. Valid values (case-insensitive):
+   *     * **Desc**: descending order.
+   *     * **Asc**: ascending order.
    * 
    * @example
    * [ { "Field":"TableName", "Type":"Asc" } ]
@@ -43,7 +39,7 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The value must be a positive integer. Default value: **1**.
+   * The page number. The value must be a positive integer greater than 0. Default value: **1**.
    * 
    * @example
    * 1
@@ -51,12 +47,9 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values:
-   * 
+   * The number of entries per page. Valid values:
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -66,8 +59,7 @@ export class DescribeTableStatisticsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
    * 
    * @example
    * cn-beijing

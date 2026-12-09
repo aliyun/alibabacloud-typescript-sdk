@@ -6,8 +6,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The source IP address.
-   * 
-   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements that meet the specified search conditions.
    * 
    * @example
    * 59.82.xx.xx
@@ -16,8 +15,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in the destination region, including the cluster IDs.
    * 
    * This parameter is required.
    * 
@@ -27,9 +25,8 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The database on which the SQL statements are executed.
-   * 
-   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+   * The database in which the SQL statement was executed.
+   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements that meet the specified search conditions.
    * 
    * @example
    * adb_demo
@@ -37,13 +34,10 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The end of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end time of the query. The time is a UNIX timestamp in milliseconds.
    * 
-   * > 
-   * 
-   * *   The end time must be later than the start time.
-   * 
-   * *   The maximum time range that can be specified is 24 hours.
+   * > * The end time must be later than the start time.
+   * > * The interval between the start time and the end time cannot exceed 24 hours.
    * 
    * This parameter is required.
    * 
@@ -53,7 +47,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The keyword for the query.
+   * The search keyword.
    * 
    * @example
    * select
@@ -61,12 +55,11 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The language of file titles and error messages. Valid values:
-   * 
-   * *   **zh** (default): simplified Chinese.
-   * *   **en**: English.
-   * *   **ja**: Japanese.
-   * *   **zh-tw**: traditional Chinese.
+   * The language of the downloaded file title and some error messages. Valid values:
+   * - **zh**: Simplified Chinese (default).
+   * - **en**: English.
+   * - **ja**: Japanese.
+   * - **zh-tw**: Traditional Chinese.
    * 
    * @example
    * zh
@@ -74,7 +67,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum peak memory of the SQL statements. Unit: bytes.
+   * The Peak Volume memory of the SQL statement. Unit: bytes.
    * 
    * @example
    * 89000000
@@ -82,7 +75,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   maxPeakMemory?: number;
   /**
    * @remarks
-   * The maximum scan size of the SQL statements. Unit: bytes.
+   * The maximum amount of data scanned by the SQL statement. Unit: bytes.
    * 
    * @example
    * 104428198
@@ -90,7 +83,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   maxScanSize?: number;
   /**
    * @remarks
-   * The minimum peak memory of the SQL statements. Unit: bytes.
+   * The minimum peak memory usage of the SQL statement. Unit: bytes.
    * 
    * @example
    * 0
@@ -98,7 +91,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   minPeakMemory?: number;
   /**
    * @remarks
-   * The minimum scan size of the SQL statements. Unit: bytes.
+   * The minimum amount of data scanned by the SQL statement. Unit: bytes.
    * 
    * @example
    * 0
@@ -106,28 +99,26 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   minScanSize?: number;
   /**
    * @remarks
-   * The order in which to sort the retrieved SQL statements by field. Specify this value in the JSON format. The value is an ordered array that uses the order of the input array and contains the `Field` and `Type` fields. Example: `[{"Field":"StartTime", "Type": "desc" }]`. Fields:
+   * The sorting rules for SQL statements based on specified fields. The value is a JSON array that sorts the statements in the order of the input array. The array contains the `Field` and `Type` fields. Example: `[{"Field":"StartTime", "Type": "desc" }]`. Details:
    * 
-   * *   `Field` specifies the field that is used to sort the retrieved SQL statements. Valid values:
+   * - `Field`: the name of the field by which to sort. Valid values:
+   *     - `StartTime`: the execution start time.
+   *     - `Status`: the execution status.
+   *     - `UserName`: the username.
+   *     - `Cost`: the execution duration.
+   *     - `PeakMemory`: the peak memory usage.
+   *     - `ScanSize`: the amount of scanned data.
+   *     - `Database`: the database name.
+   *     - `ClientIp`: the source IP address.
+   *     - `ResourceGroup`: the resource group.
+   *     - `QueueTime`: the queue time.
+   *     - `OutputRows`: the number of output rows.
+   *     - `OutputDataSize`: the amount of output data.
+   *     - `ResourceCostRank`: the execution duration ranking of internal operators in the SQL statement. This field is supported only when `QueryCondition` is set to `{"Type":"status","Value":"running"}`.
    * 
-   *     *   `StartTime`: the start time of the execution.
-   *     *   `Status`: the execution state.
-   *     *   `UserName`: the username.
-   *     *   `Cost`: the execution duration.
-   *     *   `PeakMemory`: the peak memory.
-   *     *   `ScanSize`: the amount of data to be scanned.
-   *     *   `Database`: the name of the database.
-   *     *   `ClientIp`: the source IP address.
-   *     *   `ResourceGroup`: the name of the resource group.
-   *     *   `QueueTime`: the amount of time that is consumed for queuing.
-   *     *   `OutputRows`: the number of output rows.
-   *     *   `OutputDataSize`: the amount of output data.
-   *     *   `ResourceCostRank`: the execution duration rank of operators that are used in the SQL statements. This field takes effect only when `QueryCondition` is set to `{"Type":"status","Value":"running"}`.
-   * 
-   * *   `Type` specifies the sorting order. Valid values (case-insensitive):
-   * 
-   *     *   `Desc`: descending order.
-   *     *   `Asc`: ascending order.
+   * - `Type`: the sorting type. Valid values (case-insensitive):
+   *     - `Desc`: descending order.
+   *     - `Asc`: ascending order.
    * 
    * @example
    * [{"Field":"StartTime", "Type": "desc" }]
@@ -135,7 +126,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: **1**.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -143,7 +134,7 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: 30.
+   * The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: **30**.
    * 
    * @example
    * 30
@@ -151,9 +142,9 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The SQL pattern ID.
+   * The ID of the SQL pattern.
    * 
-   * >  You can call the [DescribeSQLPatterns](https://help.aliyun.com/document_detail/321868.html) operation to query the information about all SQL patterns within an AnalyticDB for MySQL cluster in a time range, including SQL pattern IDs.
+   * > You can call the [DescribeSQLPatterns](https://help.aliyun.com/document_detail/321868.html) operation to query all SQL patterns in the destination AnalyticDB for MySQL cluster within a specified time period, including the SQL pattern IDs.
    * 
    * @example
    * 5575924945138******
@@ -161,11 +152,10 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   patternId?: string;
   /**
    * @remarks
-   * The query condition for SQL statements, which can contain the `Type`, `Value`, and `Min` or `Max` fields. Specify the condition in the JSON format. `Type` specifies the query dimension. Valid values for Type: `maxCost`, `status`, and `cost`. `Value`, `Min`, or `Max` specifies the query range for the dimension. Valid values:
-   * 
-   * *   `{"Type":"maxCost","Value":"100"}`: queries the top 100 most time-consuming SQL statements. Set `Value` to 100.
-   * *   `{"Type":"status","Value":"finished"}`: queries executed SQL statements. You can set `Value` to `running` to query SQL statements that are being executed. You can also set Value to `failed` to query SQL statements that failed to be executed.
-   * *   `{"Type":"cost","Min":"10","Max":"200"}`: queries SQL statements whose execution durations are in the range of 10 to 200 milliseconds. You can also customize the maximum and minimum execution durations.
+   * The query conditions for SQL statements. The value is a JSON string that contains fields such as `Type`, `Value`, `Min`, and `Max`. The `Type` field specifies the query dimension. Valid values: `maxCost`, `status`, and `cost`. The `Value`, `Min`, or `Max` field specifies the query range for the dimension. The supported query ranges are as follows:
+   * - `{"Type":"maxCost","Value":"100"}`: queries the details of the top 100 SQL statements with the longest execution duration. The `Value` field can only be set to 100.
+   * - `{"Type":"status","Value":"finished"}`: queries the details of completed SQL statements (**including both successful and failed SQL statements**). You can also set `Value` to `running` or `failed` to query the details of running or failed SQL statements.
+   * - `{"Type":"cost","Min":"10","Max":"200"}`: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the maximum and minimum execution duration in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -175,9 +165,8 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   queryCondition?: string;
   /**
    * @remarks
-   * The region ID of the cluster.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * The region ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region IDs.
    * 
    * This parameter is required.
    * 
@@ -187,9 +176,8 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group to which the SQL statements belong.
-   * 
-   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+   * The resource group to which the SQL statement belongs.
+   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements that meet the specified search conditions.
    * 
    * @example
    * user_default
@@ -197,9 +185,8 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. Specify a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
-   * 
-   * > Only data within the last 14 days can be queried.
+   * The start time of the query. The time is a UNIX timestamp in milliseconds.
+   * > You can only query data within the last 14 days.
    * 
    * This parameter is required.
    * 
@@ -209,9 +196,8 @@ export class DescribeDiagnosisRecordsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The username that is used to execute the SQL statements.
-   * 
-   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements to be queried.
+   * The username that executed the SQL statement.
+   * > You can call the [DescribeDiagnosisDimensions](https://help.aliyun.com/document_detail/308210.html) operation to query the resource group, database name, username, and source IP address of the SQL statements that meet the specified search conditions.
    * 
    * @example
    * test_user

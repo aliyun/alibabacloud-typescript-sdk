@@ -6,8 +6,7 @@ export class DescribeBadSqlDetectionRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account.
    * 
    * This parameter is required.
    * 
@@ -17,7 +16,7 @@ export class DescribeBadSqlDetectionRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end of the time range to query. The end time must be later than the start time. Specify the time in the *yyyy-MM-dd*T*HH:mm*Z format. The time must be in UTC.
+   * The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
    * 
    * @example
    * 2021-09-30T00:15Z
@@ -25,12 +24,11 @@ export class DescribeBadSqlDetectionRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The language. Valid values:
-   * 
-   * *   **zh (default)**: simplified Chinese.
-   * *   **en**: English.
-   * *   **ja**: Japanese.
-   * *   **zh-tw**: traditional Chinese.
+   * The language configuration. Valid values:
+   * - **zh** (default): Simplified Chinese.
+   * - **en**: English.
+   * - **ja**: Japanese.
+   * - **zh-tw**: Traditional Chinese.
    * 
    * @example
    * zh
@@ -41,8 +39,7 @@ export class DescribeBadSqlDetectionRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of a specified AnalyticDB for MySQL Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -54,7 +51,7 @@ export class DescribeBadSqlDetectionRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The start time of the query. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2021-05-18T06:00:00Z

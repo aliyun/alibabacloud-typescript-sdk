@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTableDetailResponseBodyItemsShard extends $dara.Model {
   /**
    * @remarks
-   * The partition ID. Only the numeric part of the partition name is returned.
+   * The shard ID. Only the numeric part of the shard name is returned.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeTableDetailResponseBodyItemsShard extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The number of rows in the partition.
+   * The table size, measured in the number of rows.
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class DescribeTableDetailResponseBodyItemsShard extends $dara.Model {
 export class DescribeTableDetailResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The queried shards.
+   * The list of shards.
    */
   shard?: DescribeTableDetailResponseBodyItemsShard[];
   static names(): { [key: string]: string } {
@@ -75,7 +75,7 @@ export class DescribeTableDetailResponseBodyItems extends $dara.Model {
 export class DescribeTableDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The average number of rows in partitions.
+   * The average number of rows per shard.
    * 
    * @example
    * 0
@@ -83,7 +83,7 @@ export class DescribeTableDetailResponseBody extends $dara.Model {
   avgSize?: number;
   /**
    * @remarks
-   * The queried shard.
+   * The list of shards.
    */
   items?: DescribeTableDetailResponseBodyItems;
   /**

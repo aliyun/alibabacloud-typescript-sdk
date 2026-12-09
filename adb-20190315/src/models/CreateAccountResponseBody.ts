@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Data Warehouse Edition (V3.0) cluster.
+   * The ID of the Data Warehouse Edition cluster.
    * 
    * @example
    * am-bp1r053byu48p****

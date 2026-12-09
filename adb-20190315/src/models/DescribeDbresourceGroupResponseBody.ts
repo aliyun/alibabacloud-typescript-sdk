@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   /**
    * @remarks
-   * The working mode of the resource group. Valid values:
+   * The resource group mode. Valid values:
    * 
-   * *   **Disable** (default)
-   * *   **AutoScale**
+   * - **Disable** (default): standard mode
+   * - **AutoScale**: auto scaling mode
    * 
    * @example
    * AutoScale
@@ -16,7 +16,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   clusterMode?: string;
   /**
    * @remarks
-   * The resource specifications of a single compute cluster. Unit: ACU.
+   * The resource specifications of a single cluster, in ACUs.
    * 
    * @example
    * 16ACU
@@ -26,7 +26,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
    * @remarks
    * The endpoint of the resource group.
    * 
-   * >  This parameter is returned only when the value of Engine is SparkWarehouse.
+   * > This parameter is returned only when Engine is set to SparkWarehouse.
    * 
    * @example
    * amv-bp1nw64y******.ads.aliyuncs.com
@@ -34,7 +34,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   connectionString?: string;
   /**
    * @remarks
-   * The time when the resource group was created.
+   * The creation time.
    * 
    * @example
    * 2022-10-09 16:57:35.241
@@ -42,7 +42,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The minimum amount of elastic computing resources. Unit: ACU.
+   * The minimum elastic computing resources, in ACUs.
    * 
    * @example
    * 16ACU
@@ -50,10 +50,10 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   elasticMinComputeResource?: string;
   /**
    * @remarks
-   * The engine of the resource group. Valid values:
+   * The resource group engine. Valid values:
    * 
-   * *   **AnalyticDB** (default)
-   * *   **SparkWarehouse**
+   * - **AnalyticDB** (default): AnalyticDB for MySQL engine
+   * - **SparkWarehouse**: SparkWarehouse engine
    * 
    * @example
    * AnalyticDB
@@ -61,10 +61,10 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.
+   * The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.
    * 
    * @example
-   * {\\"spark.adb.version\\":\\"3.5\\"}
+   * {"spark.adb.version":"3.5"}
    */
   engineParams?: { [key: string]: any };
   /**
@@ -77,11 +77,10 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The query execution mode. Valid values:
-   * 
-   * *   **interactive** (default)
-   * *   **batch**
-   * *   **job**
+   * The query type. Valid values:
+   * - **interactive** (default): interactive query mode
+   * - **batch**: batch query mode
+   * - **Job**: offline query mode
    * 
    * @example
    * interactive
@@ -89,12 +88,12 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The database accounts that are associated with the resource group.
+   * The list of database accounts bound to the resource group.
    */
   groupUserList?: string[];
   /**
    * @remarks
-   * The database accounts that are associated with the resource group. Multiple database accounts are separated by commas (,).
+   * The list of database accounts bound to the resource group. Multiple accounts are separated by commas (,).
    * 
    * @example
    * testb,testc
@@ -102,7 +101,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   groupUsers?: string;
   /**
    * @remarks
-   * The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.
+   * The maximum number of clusters that can run in the resource group. The maximum value is 10.
    * 
    * @example
    * 4
@@ -110,10 +109,9 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   maxClusterCount?: number;
   /**
    * @remarks
-   * The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.
-   * 
-   * *   If the value of GroupType is **interactive**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 16ACU.
-   * *   If the value of GroupType is **job**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 8ACU.
+   * The maximum reserved computing resources, in ACUs.
+   * - When GroupType is set to **Interactive**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.
+   * - When GroupType is set to **Job**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.
    * 
    * @example
    * 32ACU
@@ -121,7 +119,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   maxComputeResource?: string;
   /**
    * @remarks
-   * The minimum number of compute clusters that are required in the resource group. Minimum value: 1.
+   * The minimum number of clusters that must run in the resource group. The minimum value is 1.
    * 
    * @example
    * 1
@@ -129,10 +127,9 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   minClusterCount?: number;
   /**
    * @remarks
-   * The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
-   * 
-   * *   If the value of GroupType is **interactive**, 16ACU is returned.
-   * *   If the value of GroupType is **job**, 0ACU is returned.
+   * The minimum reserved computing resources, in ACUs.
+   * - When GroupType is set to **Interactive**, the minimum reserved computing resources is 16 ACUs.
+   * - When GroupType is set to **Job**, the minimum reserved computing resources is 0 ACUs.
    * 
    * @example
    * 0ACU
@@ -140,7 +137,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   minComputeResource?: string;
   /**
    * @remarks
-   * The number of nodes. Each node provides 16 cores and 64 GB memory.
+   * The number of nodes. Each node provides 16 cores and 64 GB of resources.
    * 
    * @example
    * 2
@@ -150,7 +147,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
    * @remarks
    * The port number of the resource group.
    * 
-   * >  This parameter is returned only when the value of Engine is SparkWarehouse.
+   * > This parameter is returned only when Engine is set to SparkWarehouse.
    * 
    * @example
    * 3306
@@ -158,7 +155,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The number of compute clusters running in the resource group.
+   * The number of running clusters in the resource group.
    * 
    * @example
    * 2
@@ -167,12 +164,11 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   /**
    * @remarks
    * The status of the resource group. Valid values:
-   * 
-   * *   **Pending**
-   * *   **Running**
-   * *   **Scaling**
-   * *   **Deleting**
-   * *   **Deleted**
+   * - **Pending**: creating
+   * - **Running**: running
+   * - **Scaling**: scaling
+   * - **Deleting**: deleting
+   * - **Deleted**: deleted
    * 
    * @example
    * Running
@@ -180,7 +176,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the resource group was updated.
+   * The update time.
    * 
    * @example
    * 2022-11-09 16:57:35.241
@@ -262,7 +258,7 @@ export class DescribeDBResourceGroupResponseBody extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The queried resource group.
+   * The list of resource group information.
    */
   groupsInfo?: DescribeDBResourceGroupResponseBodyGroupsInfo[];
   /**

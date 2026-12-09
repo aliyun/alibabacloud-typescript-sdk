@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyActiveOperationTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The O\\&M event IDs that are separated by commas (,).
+   * The O\&M event IDs that are separated by commas (,).
    * 
    * @example
    * 1

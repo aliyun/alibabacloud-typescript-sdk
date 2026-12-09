@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDBResourcePoolRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in a specific region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -17,11 +16,9 @@ export class CreateDBResourcePoolRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The number of nodes. The default value is 0.
-   * 
-   * - A single node provides 16 cores and 64 GB of memory.
-   * 
-   * - The total resources, calculated as (Number of nodes × 16 cores and 64 GB of memory), cannot exceed the total resources of the cluster.
+   * The number of nodes. Default value: 0.
+   * - Each node provides 16 cores and 64 GB of memory.
+   * - The total resources of the nodes (number of nodes × 16 cores and 64 GB of memory) cannot exceed the total resources of the cluster.
    * 
    * @example
    * 2
@@ -32,11 +29,8 @@ export class CreateDBResourcePoolRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the resource group.
-   * 
    * - The name can be up to 255 characters in length.
-   * 
    * - It must start with a digit, an uppercase letter, or a lowercase letter.
-   * 
    * - It can contain digits, uppercase letters, lowercase letters, hyphens (-), and underscores (_).
    * 
    * This parameter is required.
@@ -47,12 +41,9 @@ export class CreateDBResourcePoolRequest extends $dara.Model {
   poolName?: string;
   /**
    * @remarks
-   * The execution mode of the SQL query. Valid values:
-   * 
-   * - **batch**: batch processing mode.
-   * 
-   * - **interactive** (default): interactive mode.
-   * 
+   * The execution mode of SQL queries. Valid values:
+   * - **batch**: batch mode.
+   * - **interactive** (default): interactive execution mode.
    * > For more information, see [Query execution modes](https://help.aliyun.com/document_detail/189502.html).
    * 
    * @example

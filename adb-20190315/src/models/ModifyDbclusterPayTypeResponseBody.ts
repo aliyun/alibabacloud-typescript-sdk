@@ -21,10 +21,9 @@ export class ModifyDBClusterPayTypeResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The billing method of the cluster. Valid values:
-   * 
-   * *   **Postpaid**: pay-as-you-go
-   * *   **Prepaid**: subscription
+   * The billing method. Valid values:
+   * - **Postpaid**: pay-as-you-go.
+   * - **Prepaid**: subscription.
    * 
    * @example
    * Prepaid

@@ -10,7 +10,7 @@ export class DescribeTablePartitionDiagnoseRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * am-bpxxxxxxxx47
+   * am-bp1xxxxxxxx47
    */
   DBClusterId?: string;
   /**
@@ -43,7 +43,7 @@ export class DescribeTablePartitionDiagnoseRequest extends $dara.Model {
    * >  If you do not specify this parameter, the query results are sorted by the TotalSize field in descending order.
    * 
    * @example
-   * [{\\"Field\\":\\"TotalSize\\",\\"Type\\":\\"Desc\\"}]
+   * [{\"Field\":\"TotalSize\",\"Type\":\"Desc\"}]
    */
   order?: string;
   ownerAccount?: string;

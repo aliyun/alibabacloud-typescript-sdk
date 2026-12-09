@@ -86,7 +86,7 @@ export class OperateLogHubRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 2024-10-24\\"T\\"13:10\\"Z\\"
+   * 2024-10-24\"T\"13:10\"Z\"
    */
   deliverTime?: string;
   /**

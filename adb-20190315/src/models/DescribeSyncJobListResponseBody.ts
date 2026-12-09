@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Spark job.
+   * The ID of the synchronization job.
    * 
    * @example
    * dts-xxxxx
@@ -21,7 +21,7 @@ export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The description of the source instance or cluster.
+   * The description of the source instance.
    * 
    * @example
    * test
@@ -29,9 +29,7 @@ export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   sourceDBClusterDescription?: string;
   /**
    * @remarks
-   * The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-   * 
-   * >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+   * The source instance ID.
    * 
    * @example
    * pc-t4n766v2llx852n81
@@ -39,7 +37,7 @@ export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   sourceDBClusterId?: string;
   /**
    * @remarks
-   * The database type of the source instance or cluster.
+   * The database type of the source instance.
    * 
    * @example
    * polardb
@@ -47,7 +45,7 @@ export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   sourceDBType?: string;
   /**
    * @remarks
-   * The storage size of the source instance or cluster.
+   * The source instance storage size.
    * 
    * @example
    * 100
@@ -55,7 +53,7 @@ export class DescribeSyncJobListResponseBodySyncJobs extends $dara.Model {
   sourceStorageSize?: number;
   /**
    * @remarks
-   * The number of tables in the source instance or cluster.
+   * The number of tables in the source instance.
    * 
    * @example
    * 100
@@ -139,12 +137,12 @@ export class DescribeSyncJobListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried synchronization jobs.
+   * The list of synchronization jobs.
    */
   syncJobs?: DescribeSyncJobListResponseBodySyncJobs[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 100

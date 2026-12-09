@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncAvailableDBClusterListRequestSourceDBCluster extends $dara.Model {
   /**
    * @remarks
-   * The ID of the source instance or cluster. Separate multiple IDs with commas (,).
+   * The cluster IDs. Separate multiple IDs with commas (,).
    * 
    * @example
    * rm-bp1l3yh04y7us147n
@@ -21,13 +21,7 @@ export class DescribeSyncAvailableDBClusterListRequestSourceDBCluster extends $d
   regionId?: string;
   /**
    * @remarks
-   * The database type of the source instance or cluster.
-   * 
-   * Valid values:
-   * 
-   * *   rds: ApsaraDB RDS.
-   * *   sls: Simple Log Service.
-   * *   polardb: PolarDB.
+   * The source instance type.
    * 
    * @example
    * rds
@@ -65,11 +59,6 @@ export class DescribeSyncAvailableDBClusterListRequest extends $dara.Model {
    * @remarks
    * The query type.
    * 
-   * Valid values:
-   * 
-   * *   Target
-   * *   Source
-   * 
    * This parameter is required.
    * 
    * @example
@@ -98,7 +87,7 @@ export class DescribeSyncAvailableDBClusterListRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source instances or clusters.
+   * The list of key-value pairs for source instances.
    */
   sourceDBCluster?: DescribeSyncAvailableDBClusterListRequestSourceDBCluster[];
   /**

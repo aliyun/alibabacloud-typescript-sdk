@@ -13,9 +13,8 @@ export class DescribeBackupsRequest extends $dara.Model {
   backupId?: string;
   /**
    * @remarks
-   * The RAM role name of the backup set owner\\"s Alibaba Cloud account.
-   * 
-   * > Specify this parameter only when backing up across Alibaba Cloud accounts.
+   * The name of the RAM role under the Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+   * > Specify this parameter only for cross-account backups.
    * 
    * @example
    * role-for-xxx
@@ -23,9 +22,8 @@ export class DescribeBackupsRequest extends $dara.Model {
   crossRole?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the backup set owner.
-   * 
-   * > Specify this parameter only when backing up across Alibaba Cloud accounts.
+   * The Alibaba Cloud account that owns the backup set in cross-account backup scenarios. 
+   * > Specify this parameter only for cross-account backups.
    * 
    * @example
    * 195****
@@ -33,9 +31,8 @@ export class DescribeBackupsRequest extends $dara.Model {
   crossUid?: string;
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
-   * 
-   * > Call [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) to list cluster IDs in a region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in a specified region.
    * 
    * This parameter is required.
    * 
@@ -45,7 +42,7 @@ export class DescribeBackupsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end time of the query. It must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
+   * The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
    * 
    * @example
    * 2022-06-02T16:00Z
@@ -55,7 +52,7 @@ export class DescribeBackupsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Valid values: positive integers greater than 0 and no larger than the maximum value of the integer data type. Default value: 1.
+   * The page number. Valid values: positive integers that are greater than 0 and do not exceed the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -64,11 +61,8 @@ export class DescribeBackupsRequest extends $dara.Model {
   /**
    * @remarks
    * The number of entries per page. Valid values:
-   * 
    * - **30** (default)
-   * 
    * - **50**
-   * 
    * - **100**
    * 
    * @example
@@ -78,8 +72,7 @@ export class DescribeBackupsRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) to list supported regions and zones for AnalyticDB for MySQL, including region IDs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
    * 
    * @example
    * cn-hangzhou

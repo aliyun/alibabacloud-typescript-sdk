@@ -63,7 +63,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. You must specify the token that is obtained from the previous query as the value of NextToken.
+   * The token used to retrieve more results. If a query does not return all results, you can pass the token returned from the previous query in a subsequent query to continue the query.
    * 
    * @example
    * 212db86sca4384811e0b5e8707ec21345

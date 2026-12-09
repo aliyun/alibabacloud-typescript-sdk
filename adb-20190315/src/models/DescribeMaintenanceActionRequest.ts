@@ -5,12 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMaintenanceActionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return the information about pending or historical O\\&M events. Valid values:
+   * Specifies whether to return the details of pending or historical O&M events. Valid values:
+   * * **0**: returns the details of pending O&M events
+   * * **1**: returns the details of historical O&M events
    * 
-   * *   **0**: returns the information about pending O\\&M event.
-   * *   **1**: returns the information about historical O\\&M event.
-   * 
-   * If you do not specify this parameter, the information about pending O\\&M event are returned.
+   * If this parameter is left empty, the details of pending O&M events are returned by default.
    * 
    * @example
    * 1
@@ -20,7 +19,7 @@ export class DescribeMaintenanceActionRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: **1**.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
    * 
    * @example
    * 1
@@ -28,7 +27,7 @@ export class DescribeMaintenanceActionRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: 30.
+   * The number of entries per page. Valid values: **30** (default), **50**, and **100**.
    * 
    * @example
    * 30
@@ -36,10 +35,9 @@ export class DescribeMaintenanceActionRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID. Valid values:
-   * 
-   * *   The ID of the region where the O\\&M event occurs. Example: `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
-   * *   You can also set Region to `all` to query the O\\&M events in all regions. If you set `Region` to `all`, you must set `TaskType` to `all`.
+   * The region. Valid values:
+   * * The region ID of the region where the O&M event occurs, such as `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+   * * You can also enter `all` to view all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
    * 
    * This parameter is required.
    * 
@@ -49,9 +47,8 @@ export class DescribeMaintenanceActionRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the region where the O\\&M event occurs.
-   * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * The region ID of the region where the O&M event occurs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
    * 
    * This parameter is required.
    * 
@@ -63,10 +60,9 @@ export class DescribeMaintenanceActionRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The type of the O\\&M event. Valid values:
-   * 
-   * *   **rds_apsaradb_upgrade**: database software upgrades.
-   * *   **all**: all the O\\&M events in all regions within the current account. If you set `Region` to `all`, you must set `TaskType` to `all`.
+   * The type of the O&M event. Valid values:
+   * * **rds_apsaradb_upgrade**: database software upgrade
+   * * **all**: all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
    * 
    * This parameter is required.
    * 

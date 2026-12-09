@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
-   * The specifications of the compute resources.
-   * 
-   * > Call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the specifications of compute resources.
+   * The compute resource specifications.
+   * >You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the compute resource specifications.
    * 
    * @example
    * {
@@ -18,13 +17,10 @@ export class DescribeEIURangeRequest extends $dara.Model {
   computeResource?: string;
   /**
    * @remarks
-   * The ID of the Data Lakehouse Edition cluster.
-   * 
-   * - This parameter can be left empty when **Operation** is set to **Buy**.
-   * 
-   * - This parameter is required when **Operation** is set to **Upgrade** or **Downgrade**.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Lakehouse Edition cluster.
+   * The ID of the Data Warehouse Edition cluster.
+   * - If **Operation** is **Buy**, this parameter can be left empty.
+   * - If **Operation** is **Upgrade** or **Downgrade**, this parameter is required.
+   * >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
    * 
    * @example
    * am-bp16t5ci7r74s****
@@ -33,9 +29,7 @@ export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster version. Valid values:
-   * 
-   * - **3.0** (default): Data Lakehouse Edition.
-   * 
+   * - **3.0** (default): Data Warehouse Edition.
    * - **5.0**: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
    * 
    * @example
@@ -45,10 +39,8 @@ export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
    * The operation type. Valid values:
-   * 
-   * - **Buy**: Purchase a cluster.
-   * 
-   * - **Modify**: Change the specifications of a cluster.
+   * - **Buy**: creates a cluster.
+   * - **Modify**: modifies the specifications of a cluster.
    * 
    * @example
    * Buy
@@ -58,10 +50,8 @@ export class DescribeEIURangeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The edition. Valid values:
-   * 
+   * The product edition. Valid values:
    * - **EnterpriseVersion**: Enterprise Edition.
-   * 
    * - **BasicVersion**: Basic Edition.
    * 
    * @example
@@ -71,8 +61,7 @@ export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
+   * >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
    * 
    * This parameter is required.
    * 
@@ -92,12 +81,9 @@ export class DescribeEIURangeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The specifications of the storage resources. The default value is **8ACU**. Valid values:
-   * 
+   * The storage resource specifications. Default value: **8ACU**. Valid values:
    * - **8ACU**
-   * 
    * - **12ACU**
-   * 
    * - **16ACU**
    * 
    * @example
@@ -107,10 +93,8 @@ export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
    * The sub-operation type. Valid values:
-   * 
-   * - **Upgrade**: Upgrade a cluster.
-   * 
-   * - **Downgrade**: Downgrade a cluster.
+   * - **Upgrade**: upgrades the specifications of a cluster.
+   * - **Downgrade**: downgrades the specifications of a cluster.
    * 
    * @example
    * Upgrade
@@ -119,8 +103,7 @@ export class DescribeEIURangeRequest extends $dara.Model {
   /**
    * @remarks
    * The zone ID.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612293.html) operation to query the zone ID of the cluster.
+   * >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612293.html) operation to query the zone ID of the cluster.
    * 
    * @example
    * cn-hangzhou-h

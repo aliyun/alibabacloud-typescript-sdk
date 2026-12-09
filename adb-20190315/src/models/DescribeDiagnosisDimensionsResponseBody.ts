@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiagnosisDimensionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The source IP addresses.
+   * The list of source IP addresses.
    */
   clientIps?: string[];
   /**
    * @remarks
-   * The databases.
+   * The list of databases.
    */
   databases?: string[];
   /**
@@ -23,12 +23,12 @@ export class DescribeDiagnosisDimensionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource groups.
+   * The list of resource groups.
    */
   resourceGroups?: string[];
   /**
    * @remarks
-   * The usernames.
+   * The list of usernames.
    */
   userNames?: string[];
   static names(): { [key: string]: string } {

@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class MigrateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The reserved computing resources. Valid values: 0 ACU to 4096 ACU. The step size is 16. One AnalyticDB Compute Unit (ACU) is approximately equivalent to 1 core and 4 GB of memory.
-   * 
-   * > Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.
+   * The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+   * > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
    * 
    * @example
    * 32ACU
@@ -25,11 +24,9 @@ export class MigrateDBClusterRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run. Default value: false. Valid values:
-   * 
-   * - **true**: Sends a check request to verify that the migration requirements are met. The migration is **not** performed.
-   * 
-   * - **false** (Default): Sends a normal request.
+   * Specifies whether to only precheck the request. Default value: false. Valid values:
+   * - **true**: Sends a check request to verify whether the migration requirements are met, and does **not** perform the actual migration.
+   * - **false** (default): Sends a normal request.
    * 
    * @example
    * false
@@ -40,10 +37,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The product form. Valid values:
-   * 
-   * - **IntegrationForm**: Integrated form.
-   * 
-   * - **LegacyForm**: Data Lakehouse Edition.
+   * - **IntegrationForm**: Integration form
+   * - **LegacyForm**: Data Lakehouse Edition
    * 
    * @example
    * LegacyForm
@@ -52,12 +47,9 @@ export class MigrateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The product edition. Valid values:
-   * 
-   * - **BasicVersion**: Basic Edition.
-   * 
-   * - **EnterpriseVersion**: Enterprise Edition.
-   * 
-   * > This parameter is required only when ProductForm is set to IntegrationForm.
+   * - **BasicVersion**: Basic Edition
+   * - **EnterpriseVersion**: Enterprise Edition
+   * > Specify this parameter only when ProductForm is set to IntegrationForm.
    * 
    * @example
    * EnterpriseVersion
@@ -65,13 +57,10 @@ export class MigrateDBClusterRequest extends $dara.Model {
   productVersion?: string;
   /**
    * @remarks
-   * The number of reserved nodes.
-   * 
-   * - For the Enterprise Edition, the default value is 3 and the step size is 3.
-   * 
-   * - For the Basic Edition, the default value is 1.
-   * 
-   * > This parameter is required only when ProductForm is set to IntegrationForm.
+   * The number of reserved nodes. 
+   * - For Enterprise Edition, the default value is 3 and the step size is 3.
+   * - For Basic Edition, the default value is 1.
+   * > Specify this parameter only when ProductForm is set to IntegrationForm.
    * 
    * @example
    * 3
@@ -79,9 +68,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   reservedNodeCount?: number;
   /**
    * @remarks
-   * The node specifications for the reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.
-   * 
-   * > Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to IntegrationForm.
+   * The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
+   * > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.
    * 
    * @example
    * 8ACU
@@ -91,9 +79,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the secondary virtual switch.
-   * 
-   * > This parameter cannot have the same value as the VSwitchId parameter.
+   * The ID of the secondary vSwitch.
+   * > This parameter cannot be the same as the VSwitchId parameter.
    * 
    * @example
    * vsw-bp1aadw9k19x451gx****
@@ -102,8 +89,7 @@ export class MigrateDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the secondary zone.
-   * 
-   * > This parameter cannot have the same value as the ZoneId parameter.
+   * > This parameter cannot be the same as the ZoneId parameter.
    * 
    * @example
    * cn-beijing-h
@@ -111,9 +97,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   secondaryZoneId?: string;
   /**
    * @remarks
-   * The number of shards. Specify this parameter to change the number of shards for the instance during the migration.
-   * 
-   * > This parameter is required only when ProductForm is set to LegacyForm.
+   * The number of shards. Specifies the number of shards for the instance after the migration.
+   * > Specify this parameter only when ProductForm is set to LegacyForm.
    * 
    * @example
    * 128
@@ -121,9 +106,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   shardNumber?: string;
   /**
    * @remarks
-   * The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is 3 × the number of ACUs specified by the StorageResourceSize parameter. The default value is 24 ACU. One ACU is approximately equivalent to 1 core and 4 GB of memory.
-   * 
-   * > Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.
+   * The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is equal to the number of ACUs specified by the StorageResourceSize parameter multiplied by 3 (default: 24 ACUs). 1 ACU is approximately equal to 1 core and 4 GB of memory.
+   * > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
    * 
    * @example
    * 24ACU
@@ -131,9 +115,8 @@ export class MigrateDBClusterRequest extends $dara.Model {
   storageResource?: string;
   /**
    * @remarks
-   * The node specifications for the reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.
-   * 
-   * > Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.
+   * The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
+   * > You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.
    * 
    * @example
    * 8ACU

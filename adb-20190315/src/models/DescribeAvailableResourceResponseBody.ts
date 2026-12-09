@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource extends $dara.Model {
   /**
    * @remarks
-   * The maximum amount of elastic I/O resources.
+   * The maximum value.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   maxCount?: string;
   /**
    * @remarks
-   * The minimum amount of elastic I/O resources.
+   * The minimum value.
    * 
    * @example
    * 0
@@ -55,10 +55,9 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource extends $dara.Model {
   /**
    * @remarks
-   * The disk storage type. Valid values:
-   * 
-   * *   **hdd**
-   * *   **ssd**
+   * The disk type. Valid values:
+   * - **hdd**: hard disk drive
+   * - **ssd**: solid state disk
    * 
    * @example
    * hdd
@@ -66,7 +65,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   storageType?: string;
   /**
    * @remarks
-   * The supported computing resources.
+   * The supported compute resources.
    */
   supportedComputeResource?: string[];
   /**
@@ -118,26 +117,26 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   maxCount?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   minCount?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    * 
    * @example
-   * 无
+   * None
    */
   step?: string;
   static names(): { [key: string]: string } {
@@ -168,7 +167,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList extends $dara.Model {
   /**
    * @remarks
-   * The information about the supported compute nodes.
+   * The details of the node count.
    */
   nodeCount?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount;
   static names(): { [key: string]: string } {
@@ -198,7 +197,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of compute nodes.
+   * The maximum value.
    * 
    * @example
    * 200
@@ -206,7 +205,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   maxCount?: string;
   /**
    * @remarks
-   * The minimum number of compute nodes.
+   * The minimum value.
    * 
    * @example
    * 1
@@ -248,12 +247,12 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList extends $dara.Model {
   /**
    * @remarks
-   * The number of the supported compute nodes.
+   * The supported number of nodes.
    */
   nodeCount?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount;
   /**
    * @remarks
-   * The support storage capacity. Unit: GB.
+   * The supported storage size. Unit: GB.
    */
   storageSize?: string[];
   static names(): { [key: string]: string } {
@@ -296,12 +295,12 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   instanceClass?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    */
   supportedExecutorList?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList[];
   /**
    * @remarks
-   * The supported compute nodes.
+   * The supported number of compute nodes.
    */
   supportedNodeCountList?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList[];
   /**
@@ -349,10 +348,9 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   /**
    * @remarks
    * The supported edition. Valid values:
-   * 
-   * *   **basic**: Basic Edition.
-   * *   **cluster**: Cluster Edition.
-   * *   **mixed_storage**: elastic mode for Cluster Edition.
+   * - **basic**: basic edition
+   * - **cluster**: cluster edition
+   * - **mixed_storage**: cluster edition (new version)
    * 
    * @example
    * mixed_storage
@@ -360,12 +358,12 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   serial?: string;
   /**
    * @remarks
-   * The supported resources in elastic mode.
+   * The list of resources supported in elastic mode.
    */
   supportedFlexibleResource?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource[];
   /**
    * @remarks
-   * The supported resources in reserved mode.
+   * The list of resources supported in reserved mode.
    */
   supportedInstanceClassList?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassList[];
   static names(): { [key: string]: string } {
@@ -403,9 +401,8 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   /**
    * @remarks
    * The supported mode. Valid values:
-   * 
-   * *   **flexible**: elastic mode.
-   * *   **reserver**: reserved mode.
+   * - **flexible**: elastic mode
+   * - **reserver**: reserved mode
    * 
    * @example
    * flexible
@@ -413,7 +410,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
   mode?: string;
   /**
    * @remarks
-   * The supported editions.
+   * The list of supported editions.
    */
   supportedSerialList?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialList[];
   static names(): { [key: string]: string } {
@@ -445,17 +442,17 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode
 export class DescribeAvailableResourceResponseBodyAvailableZoneList extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    */
   supportedComputeResource?: string[];
   /**
    * @remarks
-   * The supported modes.
+   * The list of supported modes.
    */
   supportedMode?: DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode[];
   /**
    * @remarks
-   * A reserved parameter.
+   * Not applicable.
    */
   supportedStorageResource?: string[];
   /**
@@ -468,7 +465,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneList extends $dar
   zoneId?: string;
   /**
    * @remarks
-   * The name of the zone.
+   * The zone name.
    * 
    * @example
    * Hangzhou Zone A
@@ -515,7 +512,7 @@ export class DescribeAvailableResourceResponseBodyAvailableZoneList extends $dar
 export class DescribeAvailableResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The supported zones.
+   * The list of supported zones.
    */
   availableZoneList?: DescribeAvailableResourceResponseBodyAvailableZoneList[];
   /**

@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQAConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL clusters.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of a Data Warehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -18,8 +17,7 @@ export class DescribeSQAConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the resource group.
-   * 
-   * > Call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/612410.html) operation to query information about the resource groups of a specific cluster, including the resource group names.
+   * > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/612410.html) operation to query the resource group information of a specified cluster, including the resource group name.
    * 
    * This parameter is required.
    * 
@@ -32,8 +30,7 @@ export class DescribeSQAConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * > Call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by the Data Warehouse Edition.
    * 
    * @example
    * cn-hangzhou

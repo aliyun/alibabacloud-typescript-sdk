@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   /**
    * @remarks
-   * The client IP address from which the SQL statements matching this pattern were submitted.
+   * The IP address of the client that submitted the SQL statement related to the pattern.
    * 
    * @example
    * 192.168.xx.xx
@@ -13,7 +13,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   accessIp?: string;
   /**
    * @remarks
-   * The average execution time for statements matching this SQL pattern within the specified time range, in milliseconds.
+   * The average time taken to execute the pattern within the query time range. Unit: milliseconds.
    * 
    * @example
    * 234.78
@@ -21,7 +21,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averageExecutionTime?: number;
   /**
    * @remarks
-   * The average CPU cost for statements matching this pattern, in milliseconds.
+   * The average CPU cost. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -29,7 +29,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averageOperatorCost?: number;
   /**
    * @remarks
-   * The average peak memory usage for statements matching this SQL pattern within the specified time range, in bytes.
+   * The average peak memory usage of the pattern within the query time range. Unit: bytes.
    * 
    * @example
    * 234.22
@@ -37,7 +37,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averagePeakMemory?: number;
   /**
    * @remarks
-   * The average query time for statements matching this SQL pattern within the specified time range, in milliseconds.
+   * The average total time consumed by the pattern within the query time range. Unit: milliseconds.
    * 
    * @example
    * 4
@@ -45,7 +45,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averageQueryTime?: number;
   /**
    * @remarks
-   * The average CPU cost of table scans for statements matching this pattern, in milliseconds.
+   * The average CPU cost for table scans. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -53,7 +53,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averageScanCost?: number;
   /**
    * @remarks
-   * The average data scan size for statements matching this SQL pattern within the specified time range, in bytes.
+   * The average amount of data scanned by the pattern within the query time range. Unit: bytes.
    * 
    * @example
    * 234149.23
@@ -61,13 +61,10 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   averageScanSize?: number;
   /**
    * @remarks
-   * Specifies whether queries matching this pattern can be blocked. Valid values:
-   * 
-   * - **true**: The SQL pattern can be blocked.
-   * 
-   * - **false**: The SQL pattern cannot be blocked.
-   * 
-   * > AnalyticDB for MySQL supports blocking for only `SELECT` and `INSERT` statements.
+   * Specifies whether the execution of the current SQL pattern can be blocked. Valid values:
+   * * **true**: The execution can be blocked.
+   * * **false**: The execution cannot be blocked.
+   * > Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.
    * 
    * @example
    * true
@@ -75,7 +72,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   blockable?: boolean;
   /**
    * @remarks
-   * The number of failed executions for statements matching this pattern within the specified time range.
+   * The number of failures of the pattern within the query time range.
    * 
    * @example
    * 234
@@ -83,7 +80,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The maximum execution time for statements matching this SQL pattern within the specified time range, in milliseconds.
+   * The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.
    * 
    * @example
    * 2142
@@ -91,7 +88,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxExecutionTime?: number;
   /**
    * @remarks
-   * The maximum CPU cost for statements matching this pattern, in milliseconds.
+   * The maximum CPU cost. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -99,7 +96,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxOperatorCost?: number;
   /**
    * @remarks
-   * The maximum peak memory usage for statements matching this SQL pattern within the specified time range, in bytes.
+   * The maximum peak memory usage of the pattern within the query time range. Unit: bytes.
    * 
    * @example
    * 234149
@@ -107,7 +104,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxPeakMemory?: number;
   /**
    * @remarks
-   * The maximum query time for statements matching this SQL pattern within the specified time range, in milliseconds.
+   * The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.
    * 
    * @example
    * 2341
@@ -115,7 +112,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxQueryTime?: number;
   /**
    * @remarks
-   * The maximum CPU cost of table scans for statements matching this pattern, in milliseconds.
+   * The maximum CPU cost for table scans. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -123,7 +120,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxScanCost?: number;
   /**
    * @remarks
-   * The maximum data scan size for statements matching this SQL pattern within the specified time range, in bytes.
+   * The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.
    * 
    * @example
    * 234149
@@ -131,7 +128,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   maxScanSize?: number;
   /**
    * @remarks
-   * The percentage of the total CPU cost from all patterns that the queries for this pattern consume.
+   * The percentage of the total CPU cost. Unit: %.
    * 
    * @example
    * 20
@@ -139,7 +136,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   operatorCostPercentage?: number;
   /**
    * @remarks
-   * The total CPU cost for statements matching this pattern, in milliseconds.
+   * The total CPU cost. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -147,7 +144,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   operatorCostSum?: number;
   /**
    * @remarks
-   * The earliest time a query matching this pattern was submitted within the specified time range. The time is in the `YYYY-MM-DD HH:MM:SS` format.
+   * The earliest submission time of the pattern within the query time range. Unit: milliseconds.
    * 
    * @example
    * 2021-11-12 03:06:00
@@ -163,7 +160,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   patternId?: string;
   /**
    * @remarks
-   * The percentage of total peak memory usage from all patterns that the queries for this pattern consume.
+   * The percentage of the total peak memory usage. Unit: %.
    * 
    * @example
    * 10
@@ -171,7 +168,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   peakMemoryPercentage?: number;
   /**
    * @remarks
-   * The total peak memory used by statements matching this pattern, in bytes.
+   * The total peak memory usage. Unit: bytes.
    * 
    * @example
    * 5
@@ -179,7 +176,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   peakMemorySum?: number;
   /**
    * @remarks
-   * The number of executions for statements matching this pattern within the specified time range.
+   * The number of executions of the pattern within the query time range.
    * 
    * @example
    * 345
@@ -187,7 +184,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   queryCount?: number;
   /**
    * @remarks
-   * The percentage of total query time from all patterns that the queries for this pattern consume.
+   * The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.
    * 
    * @example
    * 10
@@ -195,7 +192,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   queryTimePercentage?: number;
   /**
    * @remarks
-   * The total query time for statements matching this pattern, in milliseconds.
+   * The total time consumed. Unit: milliseconds.
    * 
    * @example
    * 5
@@ -203,7 +200,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   queryTimeSum?: number;
   /**
    * @remarks
-   * The SQL pattern statement.
+   * The specific statement of the SQL pattern.
    * 
    * @example
    * SELECT * FROM KEPLER_META_NODE_STATIC_INFO WHERE elastic_node = ? OR (elastic_node = ? AND enable = ?)
@@ -211,7 +208,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   SQLPattern?: string;
   /**
    * @remarks
-   * The percentage of the total CPU cost from all table scans that the queries for this pattern consume.
+   * The percentage of the total data scan cost. Unit: %.
    * 
    * @example
    * 5
@@ -219,7 +216,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   scanCostPercentage?: number;
   /**
    * @remarks
-   * The total CPU cost of table scans for statements matching this pattern, in milliseconds.
+   * The total data scan cost. Unit: bytes.
    * 
    * @example
    * 5
@@ -227,7 +224,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   scanCostSum?: number;
   /**
    * @remarks
-   * The percentage of the total data scan size from all patterns that the queries for this pattern consume.
+   * The percentage of the total amount of data scanned. Unit: %.
    * 
    * @example
    * 80
@@ -235,7 +232,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   scanSizePercentage?: number;
   /**
    * @remarks
-   * The total data scan size for statements matching this pattern, in bytes.
+   * The total amount of data scanned. Unit: bytes.
    * 
    * @example
    * 5
@@ -243,7 +240,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   scanSizeSum?: number;
   /**
    * @remarks
-   * The database table scanned by the queries in this pattern.
+   * The names of the database tables scanned by the SQL pattern.
    * 
    * @example
    * tpch.orders
@@ -251,7 +248,7 @@ export class DescribeSQLPatternsResponseBodyPatternDetails extends $dara.Model {
   tables?: string;
   /**
    * @remarks
-   * The database username that submitted the SQL statements matching this pattern.
+   * The database username that submitted the SQL statement related to the pattern.
    * 
    * @example
    * reporter
@@ -349,7 +346,7 @@ export class DescribeSQLPatternsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries on the current page.
    * 
    * @example
    * 30
@@ -357,12 +354,12 @@ export class DescribeSQLPatternsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The details of the SQL patterns.
+   * The detailed information of the SQL patterns.
    */
   patternDetails?: DescribeSQLPatternsResponseBodyPatternDetails[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 6BE0EDD1-0DE6-3EB6-81BF-BFE4F2******
@@ -370,7 +367,7 @@ export class DescribeSQLPatternsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

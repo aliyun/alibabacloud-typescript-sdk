@@ -5,11 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchApplyAdviceByIdListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The message returned for the request.
-   * 
-   * - If the request is successful, **SUCCESS** is returned.
-   * 
-   * - If the request fails, an error message is returned.
+   * The execution result of applying the suggestions in batches. If the request is successful, **SUCCESS** is returned. If the request fails, a specific error message is returned.
    * 
    * @example
    * SUCCESS

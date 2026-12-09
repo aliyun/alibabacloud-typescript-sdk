@@ -65,7 +65,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The database type.
+   * The instance type.
    * 
    * @example
    * rds
@@ -73,7 +73,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   DBType?: string;
   /**
    * @remarks
-   * The name of the log shipping job.
+   * The delivery name.
    * 
    * @example
    * hub-pay-callback-ykt
@@ -81,10 +81,10 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   deliverName?: string;
   /**
    * @remarks
-   * The log shipping time.
+   * The delivery time.
    * 
    * @example
-   * 2024-12-06\\"T\\"10:15\\"Z\\"
+   * 2024-12-06\"T\"10:15\"Z\"
    */
   deliverTime?: string;
   /**
@@ -97,7 +97,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The endpoint.
+   * The domain name.
    * 
    * @example
    * am-bp1p38m2c26s7hpk690650.ads.aliyuncs.com
@@ -114,7 +114,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   logHubStores?: DescribeLoghubDetailResponseBodyLoghubInfoLogHubStores;
   /**
    * @remarks
-   * The name of the Logstore.
+   * The name of the Simple Log Service Logstore.
    * 
    * @example
    * device_login
@@ -122,7 +122,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   logStoreName?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the log project.
    * 
    * @example
    * test-adb
@@ -138,7 +138,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * cbd_bi
@@ -146,7 +146,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * @example
    * test2
@@ -154,7 +154,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The name of the database account.
+   * The username.
    * 
    * @example
    * test
@@ -223,7 +223,7 @@ export class DescribeLoghubDetailResponseBodyLoghubInfo extends $dara.Model {
 export class DescribeLoghubDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried log collection information.
+   * The log collection information.
    */
   loghubInfo?: DescribeLoghubDetailResponseBodyLoghubInfo;
   /**

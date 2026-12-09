@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-t7241****
@@ -13,10 +13,10 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The working mode of the resource group. Valid values:
+   * The resource group mode. Valid values:
    * 
-   * *   **Disable** (default)
-   * *   **AutoScale**
+   * - **Disable** (default): Regular mode.
+   * - **AutoScale**: Auto scaling mode.
    * 
    * @example
    * AutoScale
@@ -24,7 +24,7 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   clusterMode?: string;
   /**
    * @remarks
-   * The resource specifications of a single compute cluster. Unit: ACU.
+   * The resource specification of a single cluster, in ACUs.
    * 
    * @example
    * 16ACU
@@ -32,9 +32,8 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   clusterSizeResource?: string;
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-   * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+   * The cluster ID.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -44,10 +43,10 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.
+   * The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.
    * 
    * @example
-   * {\\"spark.adb.version\\":\\"3.5\\"}
+   * {"spark.adb.version":"3.5"}
    */
   engineParamsShrink?: string;
   /**
@@ -62,13 +61,12 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The query execution mode. Valid values:
+   * The query type. Valid values:
+   * - **interactive** (default): Interactive query mode.
+   * - **batch**: Batch query mode.
+   * - **Job**: Offline query mode.
    * 
-   * *   **interactive** (default)
-   * *   **batch**
-   * *   **job**
-   * 
-   * >  For more information, see [Query execution modes](https://help.aliyun.com/document_detail/189502.html).
+   * > For more information, see [Query execution modes](https://help.aliyun.com/document_detail/189502.html).
    * 
    * @example
    * batch
@@ -76,7 +74,7 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.
+   * The maximum number of clusters that can run in the resource group. The maximum value is 10.
    * 
    * @example
    * 4
@@ -84,10 +82,9 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   maxClusterCount?: number;
   /**
    * @remarks
-   * The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.
-   * 
-   * *   When GroupType is set to interactive, set this parameter to a value in increments of 16ACU.
-   * *   When GroupType is set to job, set this parameter to a value in increments of 8ACU.
+   * The maximum reserved computing resources.
+   * - If the resource group type is Interactive, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 16 ACUs.
+   * - If the resource group type is Job, the maximum reserved computing resources are the currently unallocated resources of the cluster, and the step size is 8 ACUs.
    * 
    * @example
    * 48ACU
@@ -95,7 +92,7 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   maxComputeResource?: string;
   /**
    * @remarks
-   * The minimum number of compute clusters that are required in the resource group. Minimum value: 1.
+   * The minimum number of clusters that must run in the resource group. The minimum value is 1.
    * 
    * @example
    * 1
@@ -103,10 +100,9 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   minClusterCount?: number;
   /**
    * @remarks
-   * The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
-   * 
-   * *   When GroupType is set to interactive, set this parameter to 16ACU.
-   * *   When GroupType is set to job, set this parameter to 0ACU.
+   * The minimum reserved computing resources.
+   * - If the resource group type is Interactive, the minimum reserved computing resources are 16 ACUs.
+   * - If the resource group type is Job, the minimum reserved computing resources are 0 ACUs.
    * 
    * @example
    * 0ACU
@@ -115,9 +111,8 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The number of nodes. Default value: 0.
-   * 
-   * *   Each node is configured with the resources of 16 cores and 64 GB memory.
-   * *   Make sure that the amount of resources of the nodes (Number of nodes × 16 cores and 64 GB memory) is less than or equal to the amount of unused resources of the cluster.
+   * - The resources of one node are 16 cores and 64 GB.
+   * - The number of nodes cannot be too large. The total resources of the nodes (number of nodes × 16 cores and 64 GB per node) must be less than or equal to the remaining available resources of the cluster.
    * 
    * @example
    * 1
@@ -127,7 +122,7 @@ export class ModifyDBResourceGroupShrinkRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The database accounts with which to associate the resource group. They can be standard accounts or privileged accounts.
+   * The list of database accounts to bind. You can bind both regular and privileged database accounts.
    */
   poolUserListShrink?: string;
   resourceOwnerAccount?: string;

@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateElasticPlanRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
-   * 
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+   * The ID of the Data Warehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -17,10 +16,11 @@ export class CreateElasticPlanRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * Specifies whether the scaling plan takes effect. Valid values:
+   * Specifies whether the elastic plan takes effect. Valid values:
    * 
-   * *   **true** (default)
-   * *   **false**
+   * - **true** (default): The elastic plan takes effect.
+   * 
+   * - **false**: The elastic plan does not take effect.
    * 
    * @example
    * true
@@ -28,7 +28,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanEnable?: boolean;
   /**
    * @remarks
-   * The end date of the scaling plan. Specify the date in the yyyy-MM-dd format.
+   * The end date of the elastic plan. Format: yyyy-MM-dd.
    * 
    * @example
    * 2022-12-09
@@ -36,7 +36,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanEndDay?: string;
   /**
    * @remarks
-   * The dates of the month when you want to execute the scaling plan. A number specifies a date of the month. Separate multiple values with commas (,).
+   * The monthly recurrence of the elastic plan. The value represents the day of the month. Separate multiple days with commas (,).
    * 
    * @example
    * 1,15,25
@@ -44,10 +44,9 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanMonthlyRepeat?: string;
   /**
    * @remarks
-   * The name of the scaling plan.
-   * 
-   * *   The name must be 2 to 30 characters in length.
-   * *   The name can contain letters, digits, and underscores (_).
+   * The name of the elastic plan. Valid values:
+   * - The name must be 2 to 30 characters in length.
+   * - The name can contain uppercase letters, lowercase letters, digits, and underscores (_).
    * 
    * This parameter is required.
    * 
@@ -57,10 +56,11 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanName?: string;
   /**
    * @remarks
-   * The number of nodes that are involved in the scaling plan.
+   * The number of nodes in the elastic plan.
    * 
-   * *   If ElasticPlanType is set to **worker**, you can set this parameter to 0 or leave this parameter empty.
-   * *   If ElasticPlanType is set to **executorcombineworker** or **executor**, you must set this parameter to a value that is greater than 0.
+   * - If ElasticPlanType is set to **worker**, you can leave this parameter empty or set it to 0.
+   * 
+   * - If ElasticPlanType is set to **executorcombineworker** or **executor**, you must set this parameter to a value greater than 0.
    * 
    * @example
    * 0
@@ -71,7 +71,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanNodeNum?: number;
   /**
    * @remarks
-   * The start date of the scaling plan. Specify the date in the yyyy-MM-dd format.
+   * The start date of the elastic plan. Format: yyyy-MM-dd.
    * 
    * @example
    * 2022-12-02
@@ -79,7 +79,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanStartDay?: string;
   /**
    * @remarks
-   * The restoration time of the scaling plan. Specify the time on the hour in the HH:mm:ss format. The interval between the scale-up time and the restoration time cannot be more than 24 hours.
+   * The revert time of the elastic plan. Only time frame settings are supported. The interval between the scale-out time and the revert time cannot exceed 24 hours. Format: HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanTimeEnd?: string;
   /**
    * @remarks
-   * The scale-up time of the scaling plan. Specify the time on the hour in the HH:mm:ss format.
+   * The start time of the scale-out for the elastic plan. Only time frame settings are supported. Format: HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -99,13 +99,14 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanTimeStart?: string;
   /**
    * @remarks
-   * The type of the scaling plan. Valid values:
+   * The resource type of the elastic plan. Valid values:
    * 
-   * *   **worker**: scales only elastic I/O resources.
-   * *   **executor**: scales only computing resources.
-   * *   **executorcombineworker** (default): scales both elastic I/O resources and computing resources by proportion.
-   * > - If you want to set this parameter to **executorcombineworker**, make sure that the cluster runs a minor version of 3.1.3.2 or later.
-   * > - If you want to set this parameter to **worker** or **executor**, make sure that the cluster runs a minor version of 3.1.6.1 or later and a ticket is submitted. After your request is approved, you can set this parameter to **worker** or **executor**.
+   * - **worker**: Independent scaling of elastic I/O resources.
+   * - **executor**: Independent scaling of compute resources.
+   * - **executorcombineworker** (default): Joint scaling of compute and elastic I/O resources at the default ratio.
+   * 
+   * > - To use **executorcombineworker**, the cluster Milvus version must be 3.1.3.2 or later.
+   * > - To use **worker** or **executor**, the cluster Milvus version must be 3.1.6.1 or later, and you must submit a ticket to apply for the feature. You can use **worker** or **executor** only after the application is approved.
    * 
    * @example
    * worker
@@ -113,7 +114,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanType?: string;
   /**
    * @remarks
-   * The days of the week when you want to execute the scaling plan. Valid values: 0 to 6 (Sunday to Saturday). Separate multiple values with commas (,).
+   * The weekly recurrence of the elastic plan. Valid values: 0 to 6, which represent Sunday to Saturday. Separate multiple days with commas (,).
    * 
    * @example
    * 1,2,3,4,5
@@ -121,15 +122,14 @@ export class CreateElasticPlanRequest extends $dara.Model {
   elasticPlanWeeklyRepeat?: string;
   /**
    * @remarks
-   * The resource specifications that can be scaled up by the scaling plan. Valid values:
-   * 
-   * *   8 Core 64 GB (default)
-   * *   16 Core 64 GB
-   * *   32 Core 64 GB
-   * *   64 Core 128 GB
-   * *   12 Core 96 GB
-   * *   24 Core 96 GB
-   * *   52 Core 86 GB
+   * The resource specification supported for scale-out in the elastic plan. Valid values:
+   * - 8 cores, 64 GB (default)
+   * - 16 cores, 64 GB
+   * - 32 cores, 64 GB
+   * - 64 cores, 128 GB
+   * - 12 cores, 96 GB
+   * - 24 cores, 96 GB
+   * - 52 cores, 86 GB
    * 
    * @example
    * 32 Core 64 GB
@@ -142,8 +142,7 @@ export class CreateElasticPlanRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the resource group.
-   * 
-   * >  You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the resource group name.
+   * > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the name of the resource group.
    * 
    * @example
    * realtime

@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyAdviceByIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the operation. Valid values:
-   * 
-   * - Returns **SUCCESS** if the request is successful.
-   * 
-   * - Returns an error message if the request fails.
+   * The execution result of applying the suggestion. Value description:
+   * - If the request is normal, **SUCCESS** is returned. 
+   * - If the request is abnormal, the specific error message is returned.
    * 
    * @example
    * SUCCESS

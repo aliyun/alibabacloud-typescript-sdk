@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DownloadDiagnosisRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the download task.
+   * The download ID.
    * 
    * @example
    * 68

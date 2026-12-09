@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    * 
    * @example
    * none
@@ -13,7 +13,7 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   defaultReservedNodeSize?: string;
   /**
    * @remarks
-   * The recommended number of EIUs.
+   * The recommended elastic I/O resource count.
    * 
    * @example
    * 2
@@ -21,12 +21,12 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   defaultValue?: string;
   /**
    * @remarks
-   * A list of valid values for the number of EIUs.
+   * The list of valid ranges for the elastic I/O resource count.
    */
   EIURange?: number[];
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    * 
    * @example
    * none
@@ -34,7 +34,7 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   maxValue?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    * 
    * @example
    * none
@@ -42,12 +42,12 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   minValue?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    */
   reservedNodeSizeRange?: string[];
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    * 
    * @example
    * none
@@ -55,7 +55,7 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
   step?: string;
   /**
    * @remarks
-   * This parameter is reserved.
+   * Reserved parameter. Not applicable.
    */
   storageResourceRange?: string[];
   static names(): { [key: string]: string } {
@@ -105,7 +105,7 @@ export class DescribeEIURangeResponseBodyEIUInfo extends $dara.Model {
 export class DescribeEIURangeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the number of EIUs.
+   * The list of elastic I/O resource quantities.
    */
   EIUInfo?: DescribeEIURangeResponseBodyEIUInfo;
   /**

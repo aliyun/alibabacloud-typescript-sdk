@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems extends $dara.Model {
   /**
    * @remarks
-   * The information about the detection result.
+   * The check result message.
    * 
    * @example
    * Tables with improper partitioning are detected.
@@ -13,7 +13,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems ex
   message?: string;
   /**
    * @remarks
-   * The name of the detection item.
+   * The name of the check item.
    * 
    * @example
    * Oversized non-partitioned table detection
@@ -21,11 +21,11 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems ex
   name?: string;
   /**
    * @remarks
-   * The severity level of the detection result. Valid values:
+   * The status of the check result. Valid values:
    * 
-   * *   NORMAL
-   * *   WARNING
-   * *   CRITICAL
+   * - NORMAL
+   * - WARNING
+   * - CRITICAL
    * 
    * @example
    * WARNING
@@ -59,9 +59,9 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems ex
 export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $dara.Model {
   /**
    * @remarks
-   * The data size of table records. Unit: bytes.
+   * The amount of table record data. Unit: bytes.
    * 
-   * >  The data size of table records does not include the data size of regular and primary key indexes.
+   * > The amount of table record data does not include the data of normal indexes and primary key indexes.
    * 
    * @example
    * 21474836480
@@ -69,7 +69,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $d
   dataSize?: number;
   /**
    * @remarks
-   * The data size of regular indexes. Unit: bytes.
+   * The amount of normal index data. Unit: bytes.
    * 
    * @example
    * 1073741824
@@ -77,7 +77,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $d
   indexSize?: number;
   /**
    * @remarks
-   * The size of hot data. Unit: bytes.
+   * The amount of hot data. Unit: bytes.
    * 
    * @example
    * 24696061952
@@ -85,7 +85,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $d
   localDataSize?: number;
   /**
    * @remarks
-   * The data size of the primary key index. Unit: bytes.
+   * The amount of primary key index data. Unit: bytes.
    * 
    * @example
    * 2147483648
@@ -93,7 +93,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $d
   primaryKeySize?: number;
   /**
    * @remarks
-   * The size of cold data. Unit: bytes.
+   * The amount of cold data. Unit: bytes.
    * 
    * @example
    * 0
@@ -117,9 +117,9 @@ export class DescribeOversizeNonPartitionTableInfosResponseBodyTables extends $d
   schemaName?: string;
   /**
    * @remarks
-   * The storage percentage of the table. Unit: %.
+   * The storage space usage ratio of the table. Unit: %.
    * 
-   * >  Formula: Table storage percentage = Total data size of a table/Total data size of the cluster × 100%.
+   * > Calculation formula: Storage space usage ratio of the table = (Total data size of the table / Total data size of the instance) × 100.
    * 
    * @example
    * 23
@@ -181,7 +181,7 @@ export class DescribeOversizeNonPartitionTableInfosResponseBody extends $dara.Mo
   DBClusterId?: string;
   /**
    * @remarks
-   * The queried detection items and detection results.
+   * The list of check items and check results.
    */
   detectionItems?: DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems[];
   /**
@@ -210,12 +210,12 @@ export class DescribeOversizeNonPartitionTableInfosResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * The queried oversized non-partitioned tables.
+   * The list of tables.
    */
   tables?: DescribeOversizeNonPartitionTableInfosResponseBodyTables[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 21

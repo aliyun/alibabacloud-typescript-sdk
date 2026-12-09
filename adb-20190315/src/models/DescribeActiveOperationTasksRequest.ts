@@ -5,11 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeActiveOperationTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the O\\&M task can be canceled. Valid values:
+   * Specifies whether the event can be canceled. Valid values:
    * 
-   * *   \\-1: yes for all O\\&M tasks.
-   * *   0: no.
-   * *   1: yes.
+   * - -1: allows canceling all O&M events
+   * 
+   * - 0: not allowed
+   * 
+   * - 1: allowed
    * 
    * @example
    * -1
@@ -17,11 +19,13 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   allowCancel?: number;
   /**
    * @remarks
-   * Specifies whether the execution time of the O\\&M task can be changed. Valid values:
+   * Specifies whether the time can be modified. Valid values:
    * 
-   * *   \\-1: yes for all O\\&M tasks.
-   * *   0: no.
-   * *   1: yes.
+   * - -1: allows modifying the time of all O&M events
+   * 
+   * - 0: not allowed
+   * 
+   * - 1: allowed
    * 
    * @example
    * -1
@@ -29,11 +33,13 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   allowChange?: number;
   /**
    * @remarks
-   * The trigger level of the O\\&M task. Default value: all. Valid values:
+   * The change level. Default value: all. Valid values:
    * 
-   * *   all: all task levels.
-   * *   S0: exception fixing.
-   * *   S1: system O\\&M.
+   * - all: all exception recovery and system O&M levels
+   * 
+   * - S0: exception recovery
+   * 
+   * - S1: system O&M
    * 
    * @example
    * all
@@ -49,7 +55,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The instance name.
    * 
    * @example
    * am-2ze307ym37t762hnl
@@ -59,7 +65,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Pages start from page 1. Default value: 1.
+   * The page number. The value must be greater than 0. Default value: 1.
    * 
    * @example
    * 1
@@ -102,11 +108,13 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * The status of the O\\&M task. Valid values:
+   * The task status. Valid values:
    * 
-   * *   \\-1: all statuses.
-   * *   3: pending.
-   * *   4: executing.
+   * - -1: all pending and running tasks
+   * 
+   * - 3: pending
+   * 
+   * - 4: running
    * 
    * @example
    * -1
@@ -114,7 +122,7 @@ export class DescribeActiveOperationTasksRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The type of the O\\&M tasks that you want to query. Set the value to all to query all O\\&M tasks configured by the Alibaba Cloud account.
+   * The task type. Set the value to all to query all tasks under the current user.
    * 
    * @example
    * all

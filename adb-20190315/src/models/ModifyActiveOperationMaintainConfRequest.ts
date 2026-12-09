@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyActiveOperationMaintainConfRequest extends $dara.Model {
   /**
    * @remarks
-   * The days on which you want to execute O\\&M events. Valid values: 1 to 7.
+   * The day of the week. Valid values: 1 to 7.
    * 
    * @example
    * 1,2,3,4,5,6,7
@@ -13,7 +13,7 @@ export class ModifyActiveOperationMaintainConfRequest extends $dara.Model {
   cycleTime?: string;
   /**
    * @remarks
-   * The unit of the O\\&M cycle. Set the value to Week.
+   * The cycle type. Valid values: Week.
    * 
    * @example
    * Week
@@ -21,7 +21,7 @@ export class ModifyActiveOperationMaintainConfRequest extends $dara.Model {
   cycleType?: string;
   /**
    * @remarks
-   * The end time of the maintenance window.
+   * The end time. Format: HH:mm:ssZ.
    * 
    * @example
    * 02:00:00Z
@@ -29,7 +29,7 @@ export class ModifyActiveOperationMaintainConfRequest extends $dara.Model {
   maintainEndTime?: string;
   /**
    * @remarks
-   * The start time of the maintenance window.
+   * The start time. Format: HH:mm:ssZ.
    * 
    * @example
    * 02:00:00Z
@@ -50,10 +50,11 @@ export class ModifyActiveOperationMaintainConfRequest extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * Specifies whether to enable O\\&M events.
+   * Specifies whether the feature is enabled. Valid values:
    * 
-   * *   1: yes.
-   * *   0: no.
+   * - 1: Enabled.
+   * 
+   * - 0: Disabled.
    * 
    * @example
    * 1

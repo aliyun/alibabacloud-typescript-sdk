@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckServiceLinkedRoleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether an SLR is created.
+   * Indicates whether the service-linked role exists.
    * 
    * @example
    * true

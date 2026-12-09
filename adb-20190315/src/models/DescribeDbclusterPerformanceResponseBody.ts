@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBClusterPerformanceResponseBodyPerformancesSeries extends $dara.Model {
   /**
    * @remarks
-   * The name of the performance metric value. For more information about the performance metrics, see [Metric overview](https://help.aliyun.com/document_detail/2863211.html).
+   * The name of the performance metric, which is the value name of the monitoring metric. For more information about the metrics, see [Overview of monitoring items](https://help.aliyun.com/document_detail/2863211.html).
    * 
    * @example
    * worker_avg_cpu_used
@@ -13,7 +13,7 @@ export class DescribeDBClusterPerformanceResponseBodyPerformancesSeries extends 
   name?: string;
   /**
    * @remarks
-   * The tags that are added to the cluster.
+   * The tags.
    * 
    * @example
    * instance_name: "amv-8vbf80pjcz*****"
@@ -21,7 +21,7 @@ export class DescribeDBClusterPerformanceResponseBodyPerformancesSeries extends 
   tags?: string;
   /**
    * @remarks
-   * The key that is used to obtain the name of the performance metric value.
+   * The English name of the corresponding metric.
    * 
    * @example
    * elastic_executor_avg_cpu_use
@@ -29,7 +29,7 @@ export class DescribeDBClusterPerformanceResponseBodyPerformancesSeries extends 
   translateKey?: string;
   /**
    * @remarks
-   * The values of the queried performance metric.
+   * The details of the performance metric values.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -73,12 +73,12 @@ export class DescribeDBClusterPerformanceResponseBodyPerformances extends $dara.
   key?: string;
   /**
    * @remarks
-   * The queried performance metric data.
+   * The list of performance data.
    */
   series?: DescribeDBClusterPerformanceResponseBodyPerformancesSeries[];
   /**
    * @remarks
-   * The unit of the performance metric.
+   * The data unit.
    * 
    * @example
    * %
@@ -115,7 +115,7 @@ export class DescribeDBClusterPerformanceResponseBodyPerformances extends $dara.
 export class DescribeDBClusterPerformanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the request denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+   * The details of the access denial. This field is returned only if RAM authentication fails.
    * 
    * @example
    * {
@@ -131,15 +131,15 @@ export class DescribeDBClusterPerformanceResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
-   * am-************
+   * am-8vbf80pjcz*****
    */
   DBClusterId?: string;
   /**
    * @remarks
-   * The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
    * 
    * @example
    * 2021-05-03T15:01:00Z
@@ -147,12 +147,12 @@ export class DescribeDBClusterPerformanceResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The queried performance metrics.
+   * The list of cluster performance metrics.
    */
   performances?: DescribeDBClusterPerformanceResponseBodyPerformances[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 25B56BC7-4978-40B3-9E48-4B7067******
@@ -160,7 +160,7 @@ export class DescribeDBClusterPerformanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
    * 
    * @example
    * 2021-05-03T15:00:00Z

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords extends $dara.Model {
   /**
    * @remarks
-   * The start time of the task, accurate to milliseconds. The time is in the <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i> format.
+   * The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
    * 
    * @example
    * 2021-05-18 18:47:27.0
@@ -13,7 +13,7 @@ export class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords extends $dara.
   createTime?: string;
   /**
    * @remarks
-   * The name of the database involved in the import or export task.
+   * The name of the database involved in the import and export task.
    * 
    * @example
    * adb_demo
@@ -37,7 +37,7 @@ export class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords extends $dara.
   processID?: string;
   /**
    * @remarks
-   * The number of data rows processed by the asynchronous import or export task.
+   * The number of data rows processed by the asynchronous import and export task.
    * 
    * @example
    * 6
@@ -45,10 +45,10 @@ export class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords extends $dara.
   processRows?: number;
   /**
    * @remarks
-   * The SQL statement used in the asynchronous import or export task.
+   * The details of the SQL statement used in the asynchronous import and export task.
    * 
    * @example
-   * insert overwrite into courses_external_table\\nselect * from courses
+   * insert overwrite into courses_external_table\nselect * from courses
    */
   sql?: string;
   /**
@@ -61,7 +61,7 @@ export class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords extends $dara.
   state?: string;
   /**
    * @remarks
-   * The time when the task status was updated, accurate to milliseconds. The time is in the <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i> format.
+   * The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
    * 
    * @example
    * 2021-05-18 18:47:31.0
@@ -126,7 +126,7 @@ export class DescribeLoadTasksRecordsResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of records on the current page.
+   * The number of entries on the current page.
    * 
    * @example
    * 30
