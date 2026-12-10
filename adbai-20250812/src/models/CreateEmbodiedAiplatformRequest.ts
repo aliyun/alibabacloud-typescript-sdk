@@ -13,7 +13,7 @@ export class CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups extends $dara.
   allocateUnit?: string;
   /**
    * @remarks
-   * The worker group name.
+   * The name of the worker group.
    * 
    * @example
    * test
@@ -53,7 +53,7 @@ export class CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups extends $dara.
   workerSpecName?: string;
   /**
    * @remarks
-   * The worker node resource type.
+   * The resource type of the worker node.
    * 
    * @example
    * CPU
@@ -95,11 +95,11 @@ export class CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups extends $dara.
 export class CreateEmbodiedAIPlatformRequestRayConfig extends $dara.Model {
   /**
    * @remarks
-   * The Ray cluster type. Valid values:
+   * The type of the Ray cluster. Valid values:
    * 
-   * - BASIC: basic type, non-high-availability.
+   * - BASIC: Basic type, non-high-availability.
    * 
-   * - HIGH_AVAILABILITY: high-availability type.
+   * - HIGH_AVAILABILITY: High-availability type.
    * 
    * @example
    * BASIC
@@ -115,7 +115,7 @@ export class CreateEmbodiedAIPlatformRequestRayConfig extends $dara.Model {
   headSpec?: string;
   /**
    * @remarks
-   * The list of Ray worker group configurations.
+   * The list of Ray worker group configuration information.
    */
   workerGroups?: CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups[];
   static names(): { [key: string]: string } {
@@ -157,7 +157,7 @@ export class CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs extends $dara
   allocateUnit?: string;
   /**
    * @remarks
-   * The number of GPU cards.
+   * The number of GPUs.
    * 
    * @example
    * 1
@@ -199,7 +199,7 @@ export class CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs extends $dara
 export class CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig extends $dara.Model {
   /**
    * @remarks
-   * The image repository instance ID.
+   * The instance ID of the image repository.
    * 
    * @example
    * cri-***
@@ -207,12 +207,12 @@ export class CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfi
   instanceId?: string;
   /**
    * @remarks
-   * The namespace list.
+   * The list of namespaces.
    */
   namespaces?: string[];
   /**
    * @remarks
-   * The image repository instance address.
+   * The address of the image repository instance.
    * 
    * @example
    * example-vpc.example-region.cr.aliyuncs.com
@@ -280,11 +280,14 @@ export class CreateEmbodiedAIPlatformRequestRayTrainConfig extends $dara.Model {
   /**
    * @remarks
    * The number of CPU ACUs to purchase.
+   * 
+   * @example
+   * 0
    */
   cpuAcu?: number;
   /**
    * @remarks
-   * The list of GPU model types to purchase.
+   * The list of GPU models to purchase.
    */
   gpuSpecs?: CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs[];
   /**
@@ -326,7 +329,7 @@ export class CreateEmbodiedAIPlatformRequestRayTrainConfig extends $dara.Model {
 export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance cluster ID.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -336,7 +339,7 @@ export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The device count.
+   * The number of embodied devices.
    * 
    * @example
    * 3
@@ -344,8 +347,24 @@ export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
   deviceCount?: number;
   /**
    * @remarks
+   * Specifies whether to enable LakeCache acceleration.
+   * 
+   * @example
+   * true
+   */
+  enableLakeCache?: boolean;
+  /**
+   * @remarks
+   * The cluster capacity when LakeCache acceleration is enabled.
+   * 
+   * @example
+   * 8
+   */
+  lakeCacheCapacityTB?: number;
+  /**
+   * @remarks
    * The name of the embodied intelligence multimodal data platform.
-   * > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+   * > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
    * 
    * This parameter is required.
    * 
@@ -366,7 +385,6 @@ export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
    * > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
    * 
    * This parameter is required.
@@ -387,6 +405,8 @@ export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
     return {
       DBClusterId: 'DBClusterId',
       deviceCount: 'DeviceCount',
+      enableLakeCache: 'EnableLakeCache',
+      lakeCacheCapacityTB: 'LakeCacheCapacityTB',
       platformName: 'PlatformName',
       rayConfig: 'RayConfig',
       rayTrainConfig: 'RayTrainConfig',
@@ -399,6 +419,8 @@ export class CreateEmbodiedAIPlatformRequest extends $dara.Model {
     return {
       DBClusterId: 'string',
       deviceCount: 'number',
+      enableLakeCache: 'boolean',
+      lakeCacheCapacityTB: 'number',
       platformName: 'string',
       rayConfig: CreateEmbodiedAIPlatformRequestRayConfig,
       rayTrainConfig: CreateEmbodiedAIPlatformRequestRayTrainConfig,

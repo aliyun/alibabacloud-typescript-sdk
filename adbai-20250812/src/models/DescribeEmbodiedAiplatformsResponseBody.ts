@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig extends $dara.Model {
   /**
    * @remarks
-   * The public network access address of the platform webserver.
+   * The public network access address of the web server of the platform.
    * 
    * @example
    * http://amv-2z******-***-roboto.ads.example.com:80
@@ -13,7 +13,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig extends $
   webserverAddress?: string;
   /**
    * @remarks
-   * The webserver specification of the platform.
+   * The specification of the web server.
    * 
    * @example
    * large
@@ -77,7 +77,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGrou
   minWorkerQuantity?: number;
   /**
    * @remarks
-   * The disk size of each worker.
+   * The disk capacity per worker.
    * 
    * @example
    * 100G
@@ -85,7 +85,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGrou
   workerDiskCapacity?: string;
   /**
    * @remarks
-   * The worker resource model.
+   * The resource specification of the worker.
    * 
    * @example
    * large
@@ -93,7 +93,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGrou
   workerSpecName?: string;
   /**
    * @remarks
-   * The Ray worker resource type.
+   * The resource type of the Ray worker.
    * 
    * @example
    * CPU
@@ -135,18 +135,18 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGrou
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $dara.Model {
   /**
    * @remarks
-   * The Ray cluster type. Valid values:
+   * The type of the Ray cluster. Valid values:
    * 
-   * - BASIC: basic type without high availability.
-   * - HIGH_AVAILABILITY: high-availability type.
+   * - BASIC: Basic type, not highly available.
+   * - HIGH_AVAILABILITY: High-availability type.
    * 
    * @example
-   * BASIC
+   * Basic
    */
   category?: string;
   /**
    * @remarks
-   * The disk size of the head node.
+   * The disk capacity of the head node.
    * 
    * @example
    * 100G
@@ -154,7 +154,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $
   headDiskCapacity?: string;
   /**
    * @remarks
-   * The node specifications of the head node.
+   * The head node specifications.
    * 
    * @example
    * large
@@ -170,7 +170,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $
   headSpecType?: string;
   /**
    * @remarks
-   * The Ray cluster address.
+   * The address of the Ray cluster.
    * 
    * @example
    * http://ray-cluster-address.example.com
@@ -178,7 +178,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $
   rayClusterAddress?: string;
   /**
    * @remarks
-   * The Ray Dashboard address.
+   * The address of the Ray dashboard.
    * 
    * @example
    * http://ray-dashboard-address.example.com
@@ -186,7 +186,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $
   rayDashboardAddress?: string;
   /**
    * @remarks
-   * The Ray Grafana address.
+   * The address of Ray Grafana.
    * 
    * @example
    * http://ray-grafana-address.example.com
@@ -237,16 +237,25 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig extends $
 
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs extends $dara.Model {
   /**
+   * @remarks
+   * The allocation unit.
+   * 
    * @example
    * "1"
    */
   allocateUnit?: string;
   /**
+   * @remarks
+   * The number of GPUs.
+   * 
    * @example
    * 1
    */
   count?: number;
   /**
+   * @remarks
+   * The GPU model.
+   * 
    * @example
    * ADB.MLTensor.2
    */
@@ -278,12 +287,22 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSp
 
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig extends $dara.Model {
   /**
+   * @remarks
+   * The instance ID of the image repository.
+   * 
    * @example
    * cri-***
    */
   instanceId?: string;
+  /**
+   * @remarks
+   * The address of the image repository instance.
+   */
   namespaces?: string[];
   /**
+   * @remarks
+   * The namespace.
+   * 
    * @example
    * example-vpc.example-region.cr.aliyuncs.com
    */
@@ -317,6 +336,10 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTermi
 }
 
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The image repository configuration.
+   */
   acrConfig?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig;
   static names(): { [key: string]: string } {
     return {
@@ -343,8 +366,23 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTermi
 }
 
 export class DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The number of CPU ACUs.
+   * 
+   * @example
+   * 0
+   */
   cpuAcu?: number;
+  /**
+   * @remarks
+   * The list of purchased GPU types.
+   */
   gpuSpecs?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs[];
+  /**
+   * @remarks
+   * The development machine configuration.
+   */
   terminalConfig?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig;
   static names(): { [key: string]: string } {
     return {
@@ -383,17 +421,25 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
    * The creation time.
    * 
    * @example
-   * 2025-12-01 14:55:36
+   * 1793702212000
    */
   createTime?: number;
   /**
    * @remarks
-   * The webserver configuration of the platform.
+   * The web server configuration of the platform.
    */
   eapConfig?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig;
   /**
    * @remarks
-   * The lake storage name.
+   * The name of the bound LakeCache cluster.
+   * 
+   * @example
+   * lc-xxx
+   */
+  lakeCacheClusterName?: string;
+  /**
+   * @remarks
+   * The name of the lake storage.
    * 
    * @example
    * adb-lake-cn-beijing-5q1w******
@@ -401,7 +447,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
   ossBucketName?: string;
   /**
    * @remarks
-   * The platform name.
+   * The name of the platform.
    * 
    * @example
    * platform1
@@ -412,6 +458,10 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
    * The Ray specification information of the platform.
    */
   rayConfig?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig;
+  /**
+   * @remarks
+   * The development and training resource configuration.
+   */
   rayTrainConfig?: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig;
   /**
    * @remarks
@@ -425,6 +475,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
     return {
       createTime: 'CreateTime',
       eapConfig: 'EapConfig',
+      lakeCacheClusterName: 'LakeCacheClusterName',
       ossBucketName: 'OssBucketName',
       platformName: 'PlatformName',
       rayConfig: 'RayConfig',
@@ -437,6 +488,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
     return {
       createTime: 'number',
       eapConfig: DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig,
+      lakeCacheClusterName: 'string',
       ossBucketName: 'string',
       platformName: 'string',
       rayConfig: DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig,
@@ -466,7 +518,7 @@ export class DescribeEmbodiedAIPlatformsResponseBodyPlatforms extends $dara.Mode
 export class DescribeEmbodiedAIPlatformsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+   * For paging query parameters, use PageSize, PageNumber, and TotalCount.
    * 
    * @example
    * 30
@@ -474,7 +526,7 @@ export class DescribeEmbodiedAIPlatformsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+   * For paging query parameters, use PageSize, PageNumber, and TotalCount.
    * 
    * @example
    * 9c3158c2e8acf616501bd5ee05******
@@ -498,7 +550,7 @@ export class DescribeEmbodiedAIPlatformsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of embodied intelligence multimodal data platforms.
+   * The list of embodied AI multimodal data platforms.
    */
   platforms?: DescribeEmbodiedAIPlatformsResponseBodyPlatforms[];
   /**

@@ -15,7 +15,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+   * The end time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -25,7 +25,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Use PageSize and PageNumber for pagination.
+   * For pagination, use the PageSize and PageNumber parameters.
    * 
    * @example
    * 30
@@ -33,7 +33,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Use PageSize and PageNumber for pagination.
+   * For pagination, use the PageSize and PageNumber parameters.
    * 
    * @example
    * 298a7d5473b128dfe0b5e8707e******
@@ -49,7 +49,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: 30.
+   * The number of entries per page in a paging query. Default value: 30.
    * 
    * @example
    * 30
@@ -57,7 +57,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the embodied intelligence multimodal data platform.
+   * The name of the embodied AI multimodal data platform.
    * 
    * @example
    * platform1
@@ -77,7 +77,7 @@ export class DescribeEmbodiedAIPlatformsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The start time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+   * The start time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 

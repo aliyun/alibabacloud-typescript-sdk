@@ -32,6 +32,12 @@ export class DescribeChatMessageRequest extends $dara.Model {
    */
   sessionId?: string;
   /**
+   * @remarks
+   * The name of the diagnostic skill used to process the current conversation.
+   * 
+   * @example
+   * alibabacloud-analyticdb-mysql-copilot
+   * 
    * **if can be null:**
    * true
    */

@@ -11,6 +11,13 @@ export class DeleteMultiModalKnowledgeBaseRequest extends $dara.Model {
    * amv-bp11q28kvl688****
    */
   DBClusterId?: string;
+  /**
+   * @remarks
+   * The name of the AnalyticDB for MySQL multimodal knowledge base to delete.
+   * 
+   * @example
+   * crxe_lk21uonr9wvc5r8z
+   */
   mmkbName?: string;
   /**
    * @remarks

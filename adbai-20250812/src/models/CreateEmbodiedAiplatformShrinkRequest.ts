@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance cluster ID.
+   * The cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The device count.
+   * The number of embodied devices.
    * 
    * @example
    * 3
@@ -23,8 +23,24 @@ export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
   deviceCount?: number;
   /**
    * @remarks
+   * Specifies whether to enable LakeCache acceleration.
+   * 
+   * @example
+   * true
+   */
+  enableLakeCache?: boolean;
+  /**
+   * @remarks
+   * The cluster capacity when LakeCache acceleration is enabled.
+   * 
+   * @example
+   * 8
+   */
+  lakeCacheCapacityTB?: number;
+  /**
+   * @remarks
    * The name of the embodied intelligence multimodal data platform.
-   * > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+   * > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
    * 
    * This parameter is required.
    * 
@@ -45,7 +61,6 @@ export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
    * > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.
    * 
    * This parameter is required.
@@ -66,6 +81,8 @@ export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
     return {
       DBClusterId: 'DBClusterId',
       deviceCount: 'DeviceCount',
+      enableLakeCache: 'EnableLakeCache',
+      lakeCacheCapacityTB: 'LakeCacheCapacityTB',
       platformName: 'PlatformName',
       rayConfigShrink: 'RayConfig',
       rayTrainConfigShrink: 'RayTrainConfig',
@@ -78,6 +95,8 @@ export class CreateEmbodiedAIPlatformShrinkRequest extends $dara.Model {
     return {
       DBClusterId: 'string',
       deviceCount: 'number',
+      enableLakeCache: 'boolean',
+      lakeCacheCapacityTB: 'number',
       platformName: 'string',
       rayConfigShrink: 'string',
       rayTrainConfigShrink: 'string',

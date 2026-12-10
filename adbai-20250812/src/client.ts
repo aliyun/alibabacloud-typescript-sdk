@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "ADBAI";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("adbai", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -93,7 +97,7 @@ export default class Client extends OpenApi {
    * Creates an embodied intelligence multimodal data platform.
    * 
    * @remarks
-   * Queries the actual resource amount corresponding to the backend of the instance ontology count.
+   * Used to view the actual resource volume corresponding to the backend of the instance device count.
    * 
    * @param tmpReq - CreateEmbodiedAIPlatformRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -118,6 +122,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.deviceCount)) {
       query["DeviceCount"] = request.deviceCount;
+    }
+
+    if (!$dara.isNull(request.enableLakeCache)) {
+      query["EnableLakeCache"] = request.enableLakeCache;
+    }
+
+    if (!$dara.isNull(request.lakeCacheCapacityTB)) {
+      query["LakeCacheCapacityTB"] = request.lakeCacheCapacityTB;
     }
 
     if (!$dara.isNull(request.platformName)) {
@@ -161,7 +173,7 @@ export default class Client extends OpenApi {
    * Creates an embodied intelligence multimodal data platform.
    * 
    * @remarks
-   * Queries the actual resource amount corresponding to the backend of the instance ontology count.
+   * Used to view the actual resource volume corresponding to the backend of the instance device count.
    * 
    * @param request - CreateEmbodiedAIPlatformRequest
    * @returns CreateEmbodiedAIPlatformResponse
@@ -360,10 +372,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an ADB multimodal knowledge base.
+   * Deletes an AnalyticDB for MySQL multimodal knowledge base.
    * 
    * @remarks
-   * Deletes an ADB multimodal knowledge base.
+   * Deletes an AnalyticDB for MySQL multimodal knowledge base.
    * 
    * @param request - DeleteMultiModalKnowledgeBaseRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -402,10 +414,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an ADB multimodal knowledge base.
+   * Deletes an AnalyticDB for MySQL multimodal knowledge base.
    * 
    * @remarks
-   * Deletes an ADB multimodal knowledge base.
+   * Deletes an AnalyticDB for MySQL multimodal knowledge base.
    * 
    * @param request - DeleteMultiModalKnowledgeBaseRequest
    * @returns DeleteMultiModalKnowledgeBaseResponse
@@ -600,7 +612,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries embodied intelligence multimodal data platforms.
+   * Queries the embodied AI multimodal data platform.
    * 
    * @param request - DescribeEmbodiedAIPlatformsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -667,7 +679,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries embodied intelligence multimodal data platforms.
+   * Queries the embodied AI multimodal data platform.
    * 
    * @param request - DescribeEmbodiedAIPlatformsRequest
    * @returns DescribeEmbodiedAIPlatformsResponse
