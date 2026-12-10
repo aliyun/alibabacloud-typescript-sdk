@@ -26,8 +26,8 @@ export class ImportTaskNumberDatasRequest extends $dara.Model {
   encryptionType?: number;
   /**
    * @remarks
-   * The Object Storage Service (OSS) file path. This parameter is optional.
-   * > API calls do not currently support the Excel data type. Therefore, you cannot specify an OSS file path.
+   * The OSS file path. This parameter is not required.
+   * > API calls do not currently support the Excel data type. Therefore, the method of uploading an OSS file path is currently unavailable.
    * 
    * @example
    * 123dsdfsdfsdf.xlsx
@@ -36,7 +36,7 @@ export class ImportTaskNumberDatasRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * If DataType is set to JSON, you must use this field to upload data. You can upload a maximum of 1,000 entries at a time.
+   * If DataType is set to JSON, you must use this field to upload data. A maximum of 1,000 entries can be uploaded in a single request.
    */
   phoneNumberList?: { [key: string]: any }[];
   resourceOwnerAccount?: string;

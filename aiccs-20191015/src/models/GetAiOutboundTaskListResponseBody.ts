@@ -73,12 +73,12 @@ export class GetAiOutboundTaskListResponseBodyDataList extends $dara.Model {
    * @remarks
    * The task status. Valid values:
    * 
-   * - **0**: not started
-   * - **1**: in progress
-   * - **2**: paused by the system
-   * - **3**: paused manually
-   * - **4**: completed
-   * - **5**: terminated
+   * - **0**: not started.
+   * - **1**: in progress.
+   * - **2**: paused by the system.
+   * - **3**: paused manually.
+   * - **4**: completed.
+   * - **5**: terminated.
    * 
    * @example
    * 0
@@ -86,7 +86,7 @@ export class GetAiOutboundTaskListResponseBodyDataList extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The task status description.
+   * The description of the task status.
    * 
    * @example
    * Not started
@@ -162,10 +162,10 @@ export class GetAiOutboundTaskListResponseBodyData extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Indicates whether a next page exists. Valid values:
+   * Specifies whether a next page exists. Valid values:
    * 
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -258,8 +258,8 @@ export class GetAiOutboundTaskListResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the API call is successful. Valid values:
    * 
-   * - **true**: successful
-   * - **false**: failed
+   * - **true**: successful.
+   * - **false**: failed.
    * 
    * @example
    * true

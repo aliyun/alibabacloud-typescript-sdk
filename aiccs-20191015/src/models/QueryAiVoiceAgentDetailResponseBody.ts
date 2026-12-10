@@ -13,7 +13,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventC
   callAssistantHangup?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the recognition of AI call assistants.
+   * Specifies whether to enable AI call assistant detection.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventC
   callAssistantRecognize?: boolean;
   /**
    * @remarks
-   * Specifies whether the first silence invokes the model.
+   * Specifies whether the first silence triggers the model.
    * 
    * @example
    * false
@@ -40,7 +40,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventC
   muteDuration?: number;
   /**
    * @remarks
-   * The number of consecutive silence events after which the call is actively disconnected.
+   * The number of consecutive silence events that trigger an automatic hang-up.
    * >
    * > - Maximum value: 5.
    * > - Minimum value: 1.
@@ -51,7 +51,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventC
   muteHangupNum?: number;
   /**
    * @remarks
-   * The maximum call duration. The call is automatically disconnected after a timeout. Unit: seconds.
+   * The maximum call duration. The call is automatically hung up after the timeout. Unit: seconds.
    * >
    * > - Maximum value: 3600.
    * > - Minimum value: 600.
@@ -83,6 +83,76 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventC
   }
 
   validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether the hang-up can be interrupted and canceled by the user.
+   * 
+   * @example
+   * false
+   */
+  allowInterrupt?: boolean;
+  /**
+   * @remarks
+   * The editable business judgment rule snippet.
+   * 
+   * @example
+   * Hang up at an appropriate time
+   */
+  customJudgePrompt?: string;
+  /**
+   * @remarks
+   * The hang-up judgment mode.
+   * 
+   * @example
+   * KEYWORD_ONLY (hangs up immediately upon a keyword match) / KEYWORD_WITH_MODEL (keyword match combined with hang-up model review)
+   */
+  judgeMode?: string;
+  /**
+   * @remarks
+   * The hang-up keywords.
+   */
+  keywords?: string[];
+  /**
+   * @remarks
+   * The evaluation timing of the hang-up model.
+   * 
+   * @example
+   * IMMEDIATE / WAIT_USER_REPLY
+   */
+  modelJudgeTiming?: string;
+  static names(): { [key: string]: string } {
+    return {
+      allowInterrupt: 'AllowInterrupt',
+      customJudgePrompt: 'CustomJudgePrompt',
+      judgeMode: 'JudgeMode',
+      keywords: 'Keywords',
+      modelJudgeTiming: 'ModelJudgeTiming',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowInterrupt: 'boolean',
+      customJudgePrompt: 'string',
+      judgeMode: 'string',
+      keywords: { 'type': 'array', 'itemType': 'string' },
+      modelJudgeTiming: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.keywords)) {
+      $dara.Model.validateArray(this.keywords);
+    }
     super.validate();
   }
 
@@ -138,7 +208,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsCon
    * 
    * > 
    * > - Valid values: -200 to 200. Default value: 0.
-   * > - If you do not specify a value, the voice speed configured in the large model application is used by default.
+   * > - If you do not specify a value, the voice speed configured for the large language model application is used by default.
    * 
    * @example
    * 34
@@ -157,7 +227,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsCon
    * The TTS playback volume.
    * > 
    * > - Valid values: 0 to 100. Default value: 0.
-   * > - If you do not specify a value, the volume configured in the large model application is used by default.
+   * > - If you do not specify a value, the volume configured for the large language model application is used by default.
    * 
    * @example
    * 72
@@ -226,6 +296,11 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig exten
   eventConfig?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig;
   /**
    * @remarks
+   * The hang-up configuration.
+   */
+  hangupConfig?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig;
+  /**
+   * @remarks
    * The TTS configuration.
    */
   ttsConfig?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig;
@@ -240,6 +315,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig exten
   static names(): { [key: string]: string } {
     return {
       eventConfig: 'EventConfig',
+      hangupConfig: 'HangupConfig',
       ttsConfig: 'TtsConfig',
       vocabId: 'VocabId',
     };
@@ -248,6 +324,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig exten
   static types(): { [key: string]: any } {
     return {
       eventConfig: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig,
+      hangupConfig: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig,
       ttsConfig: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig,
       vocabId: 'string',
     };
@@ -256,6 +333,9 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig exten
   validate() {
     if(this.eventConfig && typeof (this.eventConfig as any).validate === 'function') {
       (this.eventConfig as any).validate();
+    }
+    if(this.hangupConfig && typeof (this.hangupConfig as any).validate === 'function') {
+      (this.hangupConfig as any).validate();
     }
     if(this.ttsConfig && typeof (this.ttsConfig as any).validate === 'function') {
       (this.ttsConfig as any).validate();
@@ -274,7 +354,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChild
    * The child task description.
    * 
    * @example
-   * New user invitation: "Hello, parent! I am Teacher Wang from *****. We currently have 100 trial spots for the ** course and would like to schedule a trial class for your child. When would be a convenient time for you?"\
+   * New user invitation: "Hello, parent! I am Teacher Wang from *****. We currently have 100 trial slots for the ** course. I would like to arrange a trial experience for your child. When would be convenient for you?"
    */
   childTaskDescription?: string;
   /**
@@ -321,7 +401,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChild
 export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigCustomExceptionList extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether it is output as an exception tag.
+   * Specifies whether to output as an exception tag.
    * 
    * @example
    * true
@@ -442,7 +522,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainP
    * The main intent description.
    * 
    * @example
-   * Call performance rating: A, B, C, D (A is the best)
+   * Call quality rating: A, B, C, D (A is the best)
    */
   mainPurposeDescription?: string;
   /**
@@ -455,7 +535,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainP
    * The main intent name.
    * 
    * @example
-   * Call performance rating
+   * Call quality rating
    */
   mainPurposeName?: string;
   /**
@@ -575,7 +655,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigOutpu
    * The tag name.
    * 
    * @example
-   * Customer intent level
+   * Customer intent
    */
   outputTagName?: string;
   /**
@@ -621,7 +701,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigOutpu
 export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum extends $dara.Model {
   /**
    * @remarks
-   * The description of the enumeration value.
+   * The description of the enumerated value.
    * 
    * @example
    * The customer completely refuses retention
@@ -637,7 +717,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhone
   id?: string;
   /**
    * @remarks
-   * The enumeration value.
+   * The enumerated value.
    * 
    * @example
    * Completely unacceptable
@@ -682,12 +762,12 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhone
    * The variable description.
    * 
    * @example
-   * The vehicle series that the user is interested in
+   * The car series that the user is interested in
    */
   phoneTagDescription?: string;
   /**
    * @remarks
-   * The list of enumeration values for the variable. This field is available only when the variable value type is ENUM.
+   * The list of enumerated values for the variable. This field is available only when the variable value type is ENUM.
    */
   phoneTagEnum?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum[];
   /**
@@ -703,7 +783,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhone
    * The Chinese name of the variable.
    * 
    * @example
-   * Intended vehicle series
+   * Preferred car series
    */
   phoneTagName?: string;
   /**
@@ -816,12 +896,12 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
   customExceptionFileName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated and will be removed in a future release.
+   * **[Deprecated]** This field is deprecated and will be removed in the future.
    */
   customExceptionList?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigCustomExceptionList[];
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated and will be removed in a future release.
+   * **[Deprecated]** This field is deprecated and will be removed in the future.
    * 
    * @example
    * -
@@ -855,7 +935,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
   knowledgeDocNameList?: string[];
   /**
    * @remarks
-   * The list of original file names of the knowledge base documents.
+   * The list of original file names for knowledge base documents.
    */
   knowledgeDocOriginalNameList?: string[];
   /**
@@ -891,7 +971,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
   phoneTagConfig?: QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfig[];
   /**
    * @remarks
-   * The opening speech.
+   * The opening remark.
    * 
    * @example
    * Hello, this is ******
@@ -907,7 +987,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
   recordingFile?: string;
   /**
    * @remarks
-   * The opening speech type. Valid values: 0: Text. 1: Recording.
+   * The opening remark type. Valid values: 0: Text. 1: Recording.
    * 
    * @example
    * 1
@@ -918,7 +998,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
    * The system role.
    * 
    * @example
-   * Course sales representative
+   * Course sales
    */
   sysRole?: string;
   /**
@@ -1031,7 +1111,7 @@ export class QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig exte
 export class QueryAiVoiceAgentDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The agent ID.
+   * The ID of the agent.
    * 
    * @example
    * 12311212******
@@ -1178,9 +1258,9 @@ export class QueryAiVoiceAgentDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * - **true**: Success.
-   * - **false**: Failure.
+   * Indicates whether the API call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * false

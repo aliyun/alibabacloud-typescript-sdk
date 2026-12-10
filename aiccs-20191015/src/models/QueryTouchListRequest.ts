@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTouchListRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of session IDs to query exactly.
+   * The list of session IDs for exact match.
    */
   channelId?: string[];
   /**
@@ -15,7 +15,7 @@ export class QueryTouchListRequest extends $dara.Model {
   channelType?: number[];
   /**
    * @remarks
-   * The end of the time range for session end time. The value is a timestamp in milliseconds.
+   * The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1614600500000
@@ -23,7 +23,7 @@ export class QueryTouchListRequest extends $dara.Model {
   closeTimeEnd?: number;
   /**
    * @remarks
-   * The start of the time range for session end time. The value is a timestamp in milliseconds.
+   * The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1614600400000
@@ -31,7 +31,7 @@ export class QueryTouchListRequest extends $dara.Model {
   closeTimeStart?: number;
   /**
    * @remarks
-   * The current page number. The value must be greater than **0**. Default value: **1**.
+   * The current page number. Valid values: any integer greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -54,7 +54,7 @@ export class QueryTouchListRequest extends $dara.Model {
   evaluationStatus?: number[];
   /**
    * @remarks
-   * The end of the time range for session start time. The value is a timestamp in milliseconds.
+   * The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1614599400000
@@ -62,7 +62,7 @@ export class QueryTouchListRequest extends $dara.Model {
   firstTimeEnd?: number;
   /**
    * @remarks
-   * The start of the time range for session start time. The value is a timestamp in milliseconds.
+   * The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1614596400000
@@ -70,8 +70,7 @@ export class QueryTouchListRequest extends $dara.Model {
   firstTimeStart?: number;
   /**
    * @remarks
-   * The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-   * You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID. You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -91,7 +90,7 @@ export class QueryTouchListRequest extends $dara.Model {
   memberName?: string[];
   /**
    * @remarks
-   * The number of entries per page. The value must be greater than **0**. Default value: **20**.
+   * The number of entries per page. Valid values: any integer greater than **0**. Default value: **20**.
    * 
    * @example
    * 20
@@ -99,27 +98,27 @@ export class QueryTouchListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The list of inbound skill group IDs.
+   * The list of routing queue IDs.
    */
   queueId?: number[];
   /**
    * @remarks
-   * The list of agent IDs to query.
+   * The list of customer service representative IDs to query.
    */
   servicerId?: number[];
   /**
    * @remarks
-   * The list of agent names to query.
+   * The list of customer service representative names to query.
    */
   servicerName?: string[];
   /**
    * @remarks
-   * The list of contact IDs to query exactly.
+   * The list of touch IDs for exact match.
    */
   touchId?: number[];
   /**
    * @remarks
-   * The contact type.
+   * The touch type.
    */
   touchType?: number[];
   static names(): { [key: string]: string } {

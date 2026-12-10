@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LlmSmartCallResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique receipt ID of the call.
+   * The unique receipt ID for the call.
    * 
    * @example
    * 125165515***^11195613****

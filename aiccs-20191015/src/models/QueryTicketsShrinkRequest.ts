@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTicketsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Ticket ID.
+   * The ticket ID.
    * 
    * @example
    * 223468****
@@ -13,7 +13,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   caseId?: number;
   /**
    * @remarks
-   * Ticket status code.
+   * The ticket status number.
    * 
    * @example
    * 2
@@ -21,7 +21,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   caseStatus?: number;
   /**
    * @remarks
-   * Ticket type code (assigned by the system).
+   * The ticket type number, which is automatically assigned by the system.
    * 
    * @example
    * 1223
@@ -29,7 +29,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   caseType?: number;
   /**
    * @remarks
-   * Channel ID.
+   * The channel ID.
    * 
    * @example
    * 02acfefd3fa14049826ac1a89e1xxxxx
@@ -37,10 +37,10 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * Channel Type. Valid values:
-   * - **0**: Not filled in
-   * - **1**: Hotline
-   * - **2**: Online
+   * The channel type. Valid values:
+   * - **0**: unspecified
+   * - **1**: hotline
+   * - **2**: online
    * 
    * @example
    * 1
@@ -48,7 +48,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   channelType?: number;
   /**
    * @remarks
-   * Current page. Default Value: **1**.
+   * The current page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -56,7 +56,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Assignee ID.
+   * The handler ID.
    * 
    * @example
    * 123456
@@ -64,15 +64,15 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   dealId?: number;
   /**
    * @remarks
-   * Additional information.
+   * The additional information.
    * 
    * @example
-   * 无
+   * {"test":"test","test2":1}
    */
   extraShrink?: string;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * Log on to the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) and view the instance ID in **Instance Management**.
    * 
@@ -84,7 +84,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Page size. Default Value: **10**.
+   * The number of entries per page. Default value: **10**.
    * 
    * @example
    * 10
@@ -92,7 +92,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Template ID.
+   * The ticket template ID.
    * 
    * @example
    * 29506
@@ -100,7 +100,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   srType?: number;
   /**
    * @remarks
-   * Job status.
+   * The task status.
    * 
    * @example
    * 3
@@ -108,7 +108,7 @@ export class QueryTicketsShrinkRequest extends $dara.Model {
   taskStatus?: number;
   /**
    * @remarks
-   * Touch ID.
+   * The touch ID.
    * 
    * @example
    * 15030609

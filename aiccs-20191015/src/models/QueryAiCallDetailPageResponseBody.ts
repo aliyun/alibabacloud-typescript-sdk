@@ -85,12 +85,12 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
   conversationDuration?: number;
   /**
    * @remarks
-   * The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details:
+   * The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:
    * ```json
    * [
    *     {
    *         "content":"Chat content",
-   *         "role":"Role",//Valid values: user (user), assistant (robot)
+   *         "role":"Role",// Valid values: user (user), assistant (bot)
    *     }
    * ]
    * ```
@@ -98,15 +98,15 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
    * @example
    * [
    *     {
-   *         "content": "Hello 111, age 222, gender male. I am the official consultant for ** Motors. We have launched a new model, **. ** is now on the market with a starting price of ** 10,000 yuan. It sold * units in ** minutes. Would you like to learn more?",
+   *         "content": "Hello 111, age 222, male. I am the official consultant for ** Automobile. We have launched a new model called **; ** is now on the market, starting at ** 10,000 CNY, and * units were sold in ** minutes. Would you like to learn more about it?",
    *         "role": "assistant"
    *     },
    *     {
-   *         "content": "<Customer interruption> Hey, who are you?",
+   *         "content": "<Customer interrupts> Hey, who are you?",
    *         "role": "user"
    *     },
    *     {
-   *         "content": "<Customer interruption> Say that again.",
+   *         "content": "<Customer interrupts> Say that again.",
    *         "role": "user"
    *     },
    *     {
@@ -122,15 +122,15 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
    *         "role": "assistant"
    *     },
    *     {
-   *         "content": "I am a sales service consultant at ** Motors headquarters.",
+   *         "content": "I am the sales service consultant at ** Automobile headquarters.",
    *         "role": "assistant"
    *     },
    *     {
-   *         "content": "We recently launched a new car, **. I would like to know if you are interested in this model.",
+   *         "content": "We recently launched a new car, **. Would you like to know if you are interested in this model?",
    *         "role": "assistant"
    *     },
    *     {
-   *         "content": "<Customer interruption> Hey, then who am I?",
+   *         "content": "<Customer interrupts> Hey, then who am I?",
    *         "role": "user"
    *     },
    *     {
@@ -142,7 +142,7 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
    *         "role": "assistant"
    *     },
    *     {
-   *         "content": "Have a great day! Goodbye!",
+   *         "content": "Have a nice day! Goodbye!",
    *         "role": "assistant"
    *     }
    * ]
@@ -166,12 +166,32 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
   detailId?: string;
   /**
    * @remarks
-   * The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.
+   * The encryption method. Valid values:
+   * - 0: No encryption.
+   * - 1: MD5.
+   * - 2: SHA256.
+   * - 3: SM3.
    * 
    * @example
    * 1
    */
   encryptionType?: number;
+  /**
+   * @remarks
+   * The experiment group name.
+   * 
+   * @example
+   * Control group
+   */
+  experimentGroupName?: string;
+  /**
+   * @remarks
+   * The experiment name.
+   * 
+   * @example
+   * AB test 1
+   */
+  experimentName?: string;
   /**
    * @remarks
    * The reason for the call failure. This field is returned only when the call fails.
@@ -214,7 +234,7 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
   options?: string;
   /**
    * @remarks
-   * The custom business transaction ID provided by the caller. You can use a unique ID to associate the business.
+   * The business transaction ID reserved for external input. You can use a unique ID for business association.
    * 
    * @example
    * outId
@@ -284,6 +304,8 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
       conversationTurnCount: 'ConversationTurnCount',
       detailId: 'DetailId',
       encryptionType: 'EncryptionType',
+      experimentGroupName: 'ExperimentGroupName',
+      experimentName: 'ExperimentName',
       failedReason: 'FailedReason',
       importedTime: 'ImportedTime',
       majorIntent: 'MajorIntent',
@@ -313,6 +335,8 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
       conversationTurnCount: 'number',
       detailId: 'string',
       encryptionType: 'number',
+      experimentGroupName: 'string',
+      experimentName: 'string',
       failedReason: 'string',
       importedTime: 'number',
       majorIntent: 'string',
@@ -338,7 +362,7 @@ export class QueryAiCallDetailPageResponseBodyDataList extends $dara.Model {
 export class QueryAiCallDetailPageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of task details.
+   * The list of task detail data.
    */
   list?: QueryAiCallDetailPageResponseBodyDataList[];
   /**
@@ -351,7 +375,7 @@ export class QueryAiCallDetailPageResponseBodyData extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 5
@@ -414,12 +438,12 @@ export class QueryAiCallDetailPageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: QueryAiCallDetailPageResponseBodyData;
   /**
    * @remarks
-   * The status message.
+   * The status code description.
    * 
    * @example
    * Success

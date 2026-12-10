@@ -15,7 +15,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
    * @remarks
    * The call result. Valid values:
    * - CALL_FORWARDING: Call forwarded.
-   * - INCOMING_CALL_BARRED: Incoming calls barred.
+   * - INCOMING_CALL_BARRED: Incoming call barred.
    * - CALL_REJECTED: Call rejected.
    * - ANSWERED: Answered.
    * - USER_BUSY: User busy.
@@ -23,7 +23,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
    * - NO_USER_RESPONSE: Out of service area.
    * - OPERATOR_BLOCK: Blocked by operator.
    * - OTHERS: Other statuses.
-   * - SUSPEND: Suspended.
+   * - SUSPEND: Service suspended.
    * - CANCEL: Canceled by caller.
    * - INVALID_NUMBER: Invalid number.
    * - UNAVAILABLE: Temporarily unavailable.
@@ -49,7 +49,11 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   detailIdsShrink?: string;
   /**
    * @remarks
-   * The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.
+   * The encryption method. Valid values:
+   * - 0: No encryption.
+   * - 1: MD5.
+   * - 2: SHA256.
+   * - 3: SM3.
    * 
    * @example
    * 1
@@ -57,7 +61,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   encryptionType?: number;
   /**
    * @remarks
-   * The end call time. The value is a timestamp in milliseconds.
+   * The end time of the call. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1748948749000
@@ -65,7 +69,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   endCallingTime?: number;
   /**
    * @remarks
-   * The end import time. The value is a timestamp in milliseconds.
+   * The end time of the import. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1748948749000
@@ -97,7 +101,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   minConversationDuration?: number;
   /**
    * @remarks
-   * The custom ID provided by the caller. This ID is returned to the caller in the receipt message.
+   * The ID reserved for the caller. This ID is returned to the caller in the receipt message.
    * 
    * @example
    * 94ba739b-c01a-ef91-335d-4be006c34899
@@ -106,7 +110,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The value must be greater than **0**. Default value: **1**.
+   * The page number. Valid values: greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -124,7 +128,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The start call time. The value is a timestamp in milliseconds.
+   * The start time of the call. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1748948749000
@@ -132,7 +136,7 @@ export class QueryAiCallDetailPageShrinkRequest extends $dara.Model {
   startCallingTime?: number;
   /**
    * @remarks
-   * The start import time. The value is a timestamp in milliseconds.
+   * The start time of the import. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1748948749000

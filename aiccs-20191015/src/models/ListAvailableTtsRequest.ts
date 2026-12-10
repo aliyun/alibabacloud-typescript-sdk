@@ -16,10 +16,13 @@ export class ListAvailableTtsRequest extends $dara.Model {
   ttsVoiceCode?: string;
   /**
    * @remarks
-   * The enumeration value of the TTS voice type. Valid values:
-   * - `SYSTEM`: system voice.
-   * - `COSYCLONE`: cloned voice.
-   * - `BL-CUSTOM`: custom premium cloned voice.
+   * The TTS voice type. Valid values:
+   * 
+   * - `SYSTEM`: System voice.
+   * 
+   * - `COSYCLONE`: Cloned voice.
+   * 
+   * - `BL-CUSTOM`: Custom premium cloned voice.
    * 
    * @example
    * SYSTEM

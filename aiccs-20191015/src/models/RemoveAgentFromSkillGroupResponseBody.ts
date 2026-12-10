@@ -48,7 +48,7 @@ export class RemoveAgentFromSkillGroupResponseBody extends $dara.Model {
   data?: RemoveAgentFromSkillGroupResponseBodyData;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * OK
@@ -64,9 +64,9 @@ export class RemoveAgentFromSkillGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API operation is successful. Valid values:
-   * - **true**: The operation is successful.
-   * - **false**: The operation fails.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

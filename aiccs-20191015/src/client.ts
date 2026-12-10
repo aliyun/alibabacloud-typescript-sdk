@@ -37,7 +37,7 @@ export default class Client extends OpenApi {
    * Adds a hotline number.
    * 
    * @remarks
-   * > Hotline numbers are used only for inbound and outbound calls.
+   * > Hotline numbers are for inbound and outbound calls only.
    * 
    * @param tmpReq - AddHotlineNumberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -117,7 +117,7 @@ export default class Client extends OpenApi {
    * Adds a hotline number.
    * 
    * @remarks
-   * > Hotline numbers are used only for inbound and outbound calls.
+   * > Hotline numbers are for inbound and outbound calls only.
    * 
    * @param request - AddHotlineNumberRequest
    * @returns AddHotlineNumberResponse
@@ -200,7 +200,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a large model gateway.
+   * Adds a large language model gateway.
    * 
    * @param tmpReq - AddLargeModelRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -273,7 +273,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a large model gateway.
+   * Adds a large language model gateway.
    * 
    * @param request - AddLargeModelRequest
    * @returns AddLargeModelResponse
@@ -932,13 +932,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.
+   * Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.
    * 
    * @remarks
-   * - You can call this operation to cancel a call task, or manually cancel a call task on the **Call task management** > **Manage** > **Execution records** > **Pending** page.
-   * - Before calling this operation, make sure that you have created a call task and imported the callee data.
-   * - If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import callee data.
-   * - Canceling a call task may affect your business. Proceed with caution.
+   * - You can call this operation to cancel a voice call task. You can also manually cancel the task on the **Voice Call Task Management** > **Manage** > **Execution Records** > **Pending** page.
+   * - Before you call this operation, make sure that you have created a voice call task and imported the callee data.
+   * - If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a task and import callee data.
+   * - Canceling a voice call task may affect your business. Proceed with caution.
    * 
    * @param tmpReq - CancelAiCallDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1007,13 +1007,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.
+   * Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.
    * 
    * @remarks
-   * - You can call this operation to cancel a call task, or manually cancel a call task on the **Call task management** > **Manage** > **Execution records** > **Pending** page.
-   * - Before calling this operation, make sure that you have created a call task and imported the callee data.
-   * - If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import callee data.
-   * - Canceling a call task may affect your business. Proceed with caution.
+   * - You can call this operation to cancel a voice call task. You can also manually cancel the task on the **Voice Call Task Management** > **Manage** > **Execution Records** > **Pending** page.
+   * - Before you call this operation, make sure that you have created a voice call task and imported the callee data.
+   * - If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a task and import callee data.
+   * - Canceling a voice call task may affect your business. Proceed with caution.
    * 
    * @param request - CancelAiCallDetailsRequest
    * @returns CancelAiCallDetailsResponse
@@ -1206,12 +1206,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an agent account in the Cloud Customer Service System and returns the agent ID.
+   * Creates an agent account in Cloud Customer Service System and returns the agent ID.
    * 
    * @remarks
    * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
-   * - If you need to specify skill group information, refer to the instructions in the [request parameters](#api-detail-35) section.
-   * - You can call [DeleteAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent, or call [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data and manage the agent.
+   * - If you need to specify skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * - You can call [DeleteAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent, or call [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data and manage agents.
    * ### QPS limits
    * - Call frequency per user: Not limited.
    * - API frequency: 100 calls per second.
@@ -1271,12 +1271,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an agent account in the Cloud Customer Service System and returns the agent ID.
+   * Creates an agent account in Cloud Customer Service System and returns the agent ID.
    * 
    * @remarks
    * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
-   * - If you need to specify skill group information, refer to the instructions in the [request parameters](#api-detail-35) section.
-   * - You can call [DeleteAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent, or call [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data and manage the agent.
+   * - If you need to specify skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * - You can call [DeleteAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent, or call [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data and manage agents.
    * ### QPS limits
    * - Call frequency per user: Not limited.
    * - API frequency: 100 calls per second.
@@ -1449,15 +1449,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.
+   * Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.
    * 
    * @remarks
-   * - The **Data** parameter in the response is the task ID.
-   * - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task.
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 20 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * - The **Data** parameter in the response of this operation is the task ID.
+   * - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task if needed.
+   * ### Rate limit
+   * - Rate limit per user: None.
+   * - API rate limit: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param tmpReq - CreateAiOutboundTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1538,15 +1538,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.
+   * Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.
    * 
    * @remarks
-   * - The **Data** parameter in the response is the task ID.
-   * - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task.
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 20 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * - The **Data** parameter in the response of this operation is the task ID.
+   * - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task if needed.
+   * ### Rate limit
+   * - Rate limit per user: None.
+   * - API rate limit: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - CreateAiOutboundTaskRequest
    * @returns CreateAiOutboundTaskResponse
@@ -1617,15 +1617,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.
+   * Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.
    * 
    * @remarks
-   * - If you need to update department information, you can invoke the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) API.
-   * - After successfully creating department information by invoking this API, the **Data** field in the response contains the department ID. If you need to query the department ID later, you can invoke the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times/second.
-   * - API invocation frequency: 100 times/second.
-   * > Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.
+   * - To update department information, call the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) operation.
+   * - After you successfully call this operation to create department information, the **Data** response parameter indicates the department ID. To query the department ID later, call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation.
+   * ### QPS limit
+   * - Calls per second per user: 100.
+   * - API calls per second: 100.
+   * > Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.
    * 
    * @param request - CreateDepartmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1660,15 +1660,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.
+   * Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.
    * 
    * @remarks
-   * - If you need to update department information, you can invoke the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) API.
-   * - After successfully creating department information by invoking this API, the **Data** field in the response contains the department ID. If you need to query the department ID later, you can invoke the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times/second.
-   * - API invocation frequency: 100 times/second.
-   * > Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.
+   * - To update department information, call the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) operation.
+   * - After you successfully call this operation to create department information, the **Data** response parameter indicates the department ID. To query the department ID later, call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation.
+   * ### QPS limit
+   * - Calls per second per user: 100.
+   * - API calls per second: 100.
+   * > Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.
    * 
    * @param request - CreateDepartmentRequest
    * @returns CreateDepartmentResponse
@@ -1925,15 +1925,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a skill group based on the skill group name and channel type.
+   * Creates a skill group based on the skill group name and channel type.
    * 
    * @remarks
-   * - This API allows you to define information such as the external display name and description of the skill group. For details, see [Request Parameters](#api-detail-35).
-   * - The **Data** parameter returned by this API is the ID of the successfully created skill group.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 1000 queries per second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can use this operation to define the display name and description of a skill group. For more information, see [Request parameters](#api-detail-35).
+   * - The **Data** parameter returned by this operation is the ID of the created skill group.
+   * ### Rate limits
+   * - Call frequency per user: Unlimited.
+   * - API rate: 1,000 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate, throttling is triggered.
    * 
    * @param request - CreateSkillGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1988,15 +1988,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create a skill group based on the skill group name and channel type.
+   * Creates a skill group based on the skill group name and channel type.
    * 
    * @remarks
-   * - This API allows you to define information such as the external display name and description of the skill group. For details, see [Request Parameters](#api-detail-35).
-   * - The **Data** parameter returned by this API is the ID of the successfully created skill group.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 1000 queries per second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can use this operation to define the display name and description of a skill group. For more information, see [Request parameters](#api-detail-35).
+   * - The **Data** parameter returned by this operation is the ID of the created skill group.
+   * ### Rate limits
+   * - Call frequency per user: Unlimited.
+   * - API rate: 1,000 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate, throttling is triggered.
    * 
    * @param request - CreateSkillGroupRequest
    * @returns CreateSkillGroupResponse
@@ -2007,15 +2007,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an Artificial Intelligence Cloud Call Service robot outbound calling job.
+   * Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.
    * 
    * @remarks
-   * - You can invoke this API to create a job, or create one in the **Artificial Intelligence Cloud Call Service console** > **Outbound Robot (Standard Edition)** > [Task Management](https://aiccs.console.aliyun.com/job/list) by clicking **Create Job**.  
-   * - After invoking this API, the **Data** field in the response contains the unique job ID of the robot outbound calling task.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to create a task, or go to the **Artificial Intelligence Cloud Call Service console** > **Intelligent Outbound Chatbot (Standard Edition)** > [Task Management](https://aiccs.console.aliyun.com/job/list) and click **Create Task**.
+   * - After you call this operation, the **Data** response parameter returns the unique task ID of the chatbot outbound call task.
+   * ### QPS limits
+   * - Call frequency per user: Not limited.
+   * - API frequency: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - CreateTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2106,15 +2106,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Create an Artificial Intelligence Cloud Call Service robot outbound calling job.
+   * Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.
    * 
    * @remarks
-   * - You can invoke this API to create a job, or create one in the **Artificial Intelligence Cloud Call Service console** > **Outbound Robot (Standard Edition)** > [Task Management](https://aiccs.console.aliyun.com/job/list) by clicking **Create Job**.  
-   * - After invoking this API, the **Data** field in the response contains the unique job ID of the robot outbound calling task.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to create a task, or go to the **Artificial Intelligence Cloud Call Service console** > **Intelligent Outbound Chatbot (Standard Edition)** > [Task Management](https://aiccs.console.aliyun.com/job/list) and click **Create Task**.
+   * - After you call this operation, the **Data** response parameter returns the unique task ID of the chatbot outbound call task.
+   * ### QPS limits
+   * - Call frequency per user: Not limited.
+   * - API frequency: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - CreateTaskRequest
    * @returns CreateTaskResponse
@@ -2332,16 +2332,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.
+   * Deletes department information based on the AICCS instance ID and department ID.
    * 
    * @remarks
    * - Deletion is a sensitive operation. Proceed with caution.
-   * - Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in [Request Parameters](#api-detail-35).
-   * - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) API to recreate it.
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: 100 times/second.
-   * - API invocation frequency: 100 times/second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain them.
+   * - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) operation to recreate it.
+   * ### QPS limits
+   * - Rate limit per user: 100 calls per second.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - DeleteDepartmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2376,16 +2376,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.
+   * Deletes department information based on the AICCS instance ID and department ID.
    * 
    * @remarks
    * - Deletion is a sensitive operation. Proceed with caution.
-   * - Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in [Request Parameters](#api-detail-35).
-   * - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) API to recreate it.
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: 100 times/second.
-   * - API invocation frequency: 100 times/second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain them.
+   * - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) operation to recreate it.
+   * ### QPS limits
+   * - Rate limit per user: 100 calls per second.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - DeleteDepartmentRequest
    * @returns DeleteDepartmentResponse
@@ -2396,7 +2396,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke the DeleteHotlineNumber API to delete a configured hotline number.
+   * Deletes a configured hotline number.
    * 
    * @param request - DeleteHotlineNumberRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2431,7 +2431,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke the DeleteHotlineNumber API to delete a configured hotline number.
+   * Deletes a configured hotline number.
    * 
    * @param request - DeleteHotlineNumberRequest
    * @returns DeleteHotlineNumberResponse
@@ -3524,15 +3524,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.
+   * Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.
    * 
    * @remarks
    * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
-   * - If you need to specify agent and department information, refer to the instructions in the [request parameters](#api-detail-35) section to obtain them.
-   * ### QPS limits
+   * - If you need to specify agent or department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limit
    * - Call frequency per user: 100 calls per second.
-   * - API rate limit: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param tmpReq - GetAgentStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3569,15 +3569,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.
+   * Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.
    * 
    * @remarks
    * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
-   * - If you need to specify agent and department information, refer to the instructions in the [request parameters](#api-detail-35) section to obtain them.
-   * ### QPS limits
+   * - If you need to specify agent or department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limit
    * - Call frequency per user: 100 calls per second.
-   * - API rate limit: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetAgentStatisticsRequest
    * @returns GetAgentStatisticsResponse
@@ -3745,12 +3745,12 @@ export default class Client extends OpenApi {
    * Queries a list of outbound call tasks based on the instance ID and task type.
    * 
    * @remarks
-   * - The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see [Response parameters](#api-detail-40).
+   * - The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see [Response parameters](#api-detail-40).
    * - To update task information, call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation.
-   * ### QPS limit
-   * - Calls per second per user: 100.
-   * - Calls per second for the API: 100.
-   * > If the total number of calls from multiple users exceeds the API limit, throttling is triggered.
+   * ### QPS limits
+   * - Rate limit per user: 100 calls per second.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - GetAiOutboundTaskListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3780,12 +3780,12 @@ export default class Client extends OpenApi {
    * Queries a list of outbound call tasks based on the instance ID and task type.
    * 
    * @remarks
-   * - The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see [Response parameters](#api-detail-40).
+   * - The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see [Response parameters](#api-detail-40).
    * - To update task information, call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation.
-   * ### QPS limit
-   * - Calls per second per user: 100.
-   * - Calls per second for the API: 100.
-   * > If the total number of calls from multiple users exceeds the API limit, throttling is triggered.
+   * ### QPS limits
+   * - Rate limit per user: 100 calls per second.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - GetAiOutboundTaskListRequest
    * @returns GetAiOutboundTaskListResponse
@@ -3904,7 +3904,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the upload address for a voice memo recording.
+   * Retrieves the upload URL for voice notes.
    * 
    * @param request - GetAudioNoteUploadUrlRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3939,7 +3939,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the upload address for a voice memo recording.
+   * Retrieves the upload URL for voice notes.
    * 
    * @param request - GetAudioNoteUploadUrlRequest
    * @returns GetAudioNoteUploadUrlResponse
@@ -4008,18 +4008,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.
+   * Retrieves the URL of a call recording file based on the call creation time and the unique call ID.
    * 
    * @remarks
-   * ### Prerequisites
-   * Before invoking this API, ensure that call recording was enabled during the invocation of the [RobotCall](https://help.aliyun.com/document_detail/223270.html) API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.
-   * ### How-To
-   * This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.
-   * > We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.
+   * ### Before you begin
+   * Before you call this operation, make sure that call recording is enabled when you call the [RobotCall](https://help.aliyun.com/document_detail/223270.html) operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.
+   * ### Usage notes
+   * This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.
+   * > Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.
+   * ### QPS limits
+   * - Rate limit per user: none.
+   * - API rate limit: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - GetCallSoundRecordRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4066,18 +4066,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.
+   * Retrieves the URL of a call recording file based on the call creation time and the unique call ID.
    * 
    * @remarks
-   * ### Prerequisites
-   * Before invoking this API, ensure that call recording was enabled during the invocation of the [RobotCall](https://help.aliyun.com/document_detail/223270.html) API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.
-   * ### How-To
-   * This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.
-   * > We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.
+   * ### Before you begin
+   * Before you call this operation, make sure that call recording is enabled when you call the [RobotCall](https://help.aliyun.com/document_detail/223270.html) operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.
+   * ### Usage notes
+   * This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.
+   * > Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.
+   * ### QPS limits
+   * - Rate limit per user: none.
+   * - API rate limit: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - GetCallSoundRecordRequest
    * @returns GetCallSoundRecordResponse
@@ -4422,15 +4422,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.
+   * Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.
    * 
    * @remarks
-   * - Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in [Request Parameters](#api-detail-35).  
-   * - To retrieve detailed information about a hotline agent, you can invoke the [GetHotlineAgentDetail](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) API.  
-   * ### Queries per second (QPS) Limit  
-   * - Per-user invocation frequency: No rate limiting.  
-   * - API-wide frequency: 200 queries per second.  
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the [request parameters](#api-detail-35) section.
+   * To obtain hotline agent details, call the [GetHotlineAgentDetail](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) operation.
+   * ### QPS limits
+   * - Calls per user: Not throttled.
+   * - API frequency: 200 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetHotlineAgentStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4465,15 +4465,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.
+   * Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.
    * 
    * @remarks
-   * - Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in [Request Parameters](#api-detail-35).  
-   * - To retrieve detailed information about a hotline agent, you can invoke the [GetHotlineAgentDetail](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) API.  
-   * ### Queries per second (QPS) Limit  
-   * - Per-user invocation frequency: No rate limiting.  
-   * - API-wide frequency: 200 queries per second.  
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the [request parameters](#api-detail-35) section.
+   * To obtain hotline agent details, call the [GetHotlineAgentDetail](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) operation.
+   * ### QPS limits
+   * - Calls per user: Not throttled.
+   * - API frequency: 200 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetHotlineAgentStatusRequest
    * @returns GetHotlineAgentStatusResponse
@@ -4562,15 +4562,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.
+   * Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).  
-   * - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No Rate Limiting.  
-   * - API frequency: 10 queries per second.
-   * > Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
+   * - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
+   * - API frequency: 10 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetHotlineGroupDetailReportRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4625,15 +4625,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.
+   * Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).  
-   * - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No Rate Limiting.  
-   * - API frequency: 10 queries per second.
-   * > Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
+   * - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
+   * - API frequency: 10 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetHotlineGroupDetailReportRequest
    * @returns GetHotlineGroupDetailReportResponse
@@ -4720,15 +4720,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
+   * Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to provide agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - To specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param tmpReq - GetHotlineServiceStatisticsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4769,15 +4769,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
+   * Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to provide agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - To specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetHotlineServiceStatisticsRequest
    * @returns GetHotlineServiceStatisticsResponse
@@ -4826,19 +4826,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.
+   * Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.
    * 
    * @remarks
-   * - Current data statistics metrics include cumulative metrics for the current day and real-time metrics.
-   * - To specify department or skill group information, follow the instructions in the [request parameters](#api-detail-35) descriptions to obtain the required values.
+   * - Current data statistical metrics include daily cumulative metrics and current metrics.
+   * - To fill in department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) description.
    * > Query logic priority:
-   * > - If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.
-   * > - Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.
-   * > - Otherwise, the data metrics for the AICCS instance are queried.
-   * ### QPS limit
-   * - Per-user call frequency: No throttling.
+   * > - If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.
+   * > - Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.
+   * > - Otherwise, the data metrics under the AICCS instance are queried.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
    * - API frequency: 100 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+   * > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
    * 
    * @param request - GetIndexCurrentValueRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4877,19 +4877,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.
+   * Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.
    * 
    * @remarks
-   * - Current data statistics metrics include cumulative metrics for the current day and real-time metrics.
-   * - To specify department or skill group information, follow the instructions in the [request parameters](#api-detail-35) descriptions to obtain the required values.
+   * - Current data statistical metrics include daily cumulative metrics and current metrics.
+   * - To fill in department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) description.
    * > Query logic priority:
-   * > - If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.
-   * > - Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.
-   * > - Otherwise, the data metrics for the AICCS instance are queried.
-   * ### QPS limit
-   * - Per-user call frequency: No throttling.
+   * > - If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.
+   * > - Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.
+   * > - Otherwise, the data metrics under the AICCS instance are queried.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
    * - API frequency: 100 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+   * > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
    * 
    * @param request - GetIndexCurrentValueRequest
    * @returns GetIndexCurrentValueResponse
@@ -5038,15 +5038,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.
+   * Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify agent or department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to enter agent or department information, refer to the instructions in the [request parameters](#api-detail-35) description.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param tmpReq - GetOnlineSeatInformationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5083,15 +5083,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.
+   * Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify agent or department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to enter agent or department information, refer to the instructions in the [request parameters](#api-detail-35) description.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param request - GetOnlineSeatInformationRequest
    * @returns GetOnlineSeatInformationResponse
@@ -5102,15 +5102,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.
+   * Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this API operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param tmpReq - GetOnlineServiceVolumeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5151,15 +5151,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.
+   * Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this API operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - GetOnlineServiceVolumeRequest
    * @returns GetOnlineServiceVolumeResponse
@@ -5170,7 +5170,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the list of external hotline numbers.
+   * Retrieves a list of external hotline numbers.
    * 
    * @param request - GetOutbounNumListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5209,7 +5209,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieve the list of external hotline numbers.
+   * Retrieves a list of external hotline numbers.
    * 
    * @param request - GetOutbounNumListRequest
    * @returns GetOutbounNumListResponse
@@ -5594,15 +5594,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.
+   * Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department and skill group information, refer to the instructions in the [request parameters](#api-detail-35) description to obtain the information.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.
    * 
    * @param tmpReq - GetQueueInformationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5639,15 +5639,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.
+   * Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department and skill group information, refer to the instructions in the [request parameters](#api-detail-35) description to obtain the information.
+   * ### QPS limits
+   * - Call frequency per user: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.
    * 
    * @param request - GetQueueInformationRequest
    * @returns GetQueueInformationResponse
@@ -5780,15 +5780,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.
+   * Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limit
+   * - Calls per second per user: 100.
+   * - API calls per second: 100.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param tmpReq - GetSeatInformationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5821,15 +5821,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.
+   * Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limit
+   * - Calls per second per user: 100.
+   * - API calls per second: 100.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - GetSeatInformationRequest
    * @returns GetSeatInformationResponse
@@ -5840,15 +5840,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.
+   * Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Per-user call frequency: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param tmpReq - GetSkillGroupAgentStatusDetailsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5885,15 +5885,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.
+   * Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.
    * 
    * @remarks
-   * - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).  
-   * - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 100 times per second.  
-   * - API-wide invocation frequency: 100 times per second.  
-   * > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+   * - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
+   * - If you need to specify department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Per-user call frequency: 100 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param request - GetSkillGroupAgentStatusDetailsRequest
    * @returns GetSkillGroupAgentStatusDetailsResponse
@@ -6336,11 +6336,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Hangs up a call in Communication Intelligence Engine.
+   * Hangs up a call proactively in the intelligent communication engine.
    * 
    * @remarks
-   * - Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.
-   * - If a call has not been initiated, use the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation to do so.
+   * - Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.
+   * - If no call initiated by a large language model is in progress, you can initiate a call by calling the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation.
    * 
    * @param request - HangupOperateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6375,11 +6375,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Hangs up a call in Communication Intelligence Engine.
+   * Hangs up a call proactively in the intelligent communication engine.
    * 
    * @remarks
-   * - Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.
-   * - If a call has not been initiated, use the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation to do so.
+   * - Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.
+   * - If no call initiated by a large language model is in progress, you can initiate a call by calling the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation.
    * 
    * @param request - HangupOperateRequest
    * @returns HangupOperateResponse
@@ -6754,13 +6754,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports callee data for a call task.
+   * Imports called party data for a call task.
    * 
    * @remarks
-   * - You can call this operation to import callee data. You can also import callee data by clicking **Import Callee Data** on the **Call Task Management** page, downloading the template, and uploading a file.
-   * - This operation currently supports only the JSON data type for importing callee data.
-   * - Before calling this operation, make sure that a call task has been created.
-   * - If you do not have a created call task, you can create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
+   * - You can call this operation to import called party data, or go to the **Call Task Management** page, click Import Called Party Data, download the template, and upload a file to import the data.
+   * - This operation currently supports only the JSON data type for importing called party data.
+   * - Before calling this operation, ensure that a call task has been created.
+   * - If you do not have a call task, you can create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
    * 
    * @param tmpReq - ImportTaskNumberDatasRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6827,13 +6827,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports callee data for a call task.
+   * Imports called party data for a call task.
    * 
    * @remarks
-   * - You can call this operation to import callee data. You can also import callee data by clicking **Import Callee Data** on the **Call Task Management** page, downloading the template, and uploading a file.
-   * - This operation currently supports only the JSON data type for importing callee data.
-   * - Before calling this operation, make sure that a call task has been created.
-   * - If you do not have a created call task, you can create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
+   * - You can call this operation to import called party data, or go to the **Call Task Management** page, click Import Called Party Data, download the template, and upload a file to import the data.
+   * - This operation currently supports only the JSON data type for importing called party data.
+   * - Before calling this operation, ensure that a call task has been created.
+   * - If you do not have a call task, you can create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
    * 
    * @param request - ImportTaskNumberDatasRequest
    * @returns ImportTaskNumberDatasResponse
@@ -7160,7 +7160,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.
+   * Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.
    * 
    * @remarks
    * If you do not have any created and online voices on the [Personalized Voices](https://aiccs.console.aliyun.com/engine/voiceprint) page, only system preset voices are returned.
@@ -7210,7 +7210,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.
+   * Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.
    * 
    * @remarks
    * If you do not have any created and online voices on the [Personalized Voices](https://aiccs.console.aliyun.com/engine/voiceprint) page, only system preset voices are returned.
@@ -7570,15 +7570,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of robot node information based on the robot ID, which is the script ID.
+   * Retrieves a list of robot nodes based on the robot ID, which is the script ID.
    * 
    * @remarks
-   * - Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  
-   * - Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - Robot node information includes the process name, model name, node name, whether to output, and output ID.
+   * - Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: Not limited.
+   * - API frequency: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - ListRobotNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7621,15 +7621,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of robot node information based on the robot ID, which is the script ID.
+   * Retrieves a list of robot nodes based on the robot ID, which is the script ID.
    * 
    * @remarks
-   * - Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  
-   * - Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the [Request Parameters](#api-detail-35) section.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - Robot node information includes the process name, model name, node name, whether to output, and output ID.
+   * - Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
+   * ### QPS limits
+   * - Call frequency per user: Not limited.
+   * - API frequency: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
    * 
    * @param request - ListRobotNodeRequest
    * @returns ListRobotNodeResponse
@@ -7750,13 +7750,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.
+   * Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.
    * 
    * @remarks
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 100 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * ### QPS limits
+   * - Rate limit per user: Unlimited.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - ListSkillGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7783,13 +7783,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.
+   * Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.
    * 
    * @remarks
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 100 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * ### QPS limits
+   * - Rate limit per user: Unlimited.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - ListSkillGroupRequest
    * @returns ListSkillGroupResponse
@@ -8051,8 +8051,8 @@ export default class Client extends OpenApi {
    * Initiates an intelligent outbound call based on a large language model.
    * 
    * @remarks
-   * - You can add only one called number per API call. To add multiple called numbers, call the API multiple times.
-   * - Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the [Large Language Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and have successfully applied for a real number on the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Service.
+   * - You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.
+   * - Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and have successfully applied for a real number on the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Messaging.
    * 
    * @param tmpReq - LlmSmartCallRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8148,8 +8148,8 @@ export default class Client extends OpenApi {
    * Initiates an intelligent outbound call based on a large language model.
    * 
    * @remarks
-   * - You can add only one called number per API call. To add multiple called numbers, call the API multiple times.
-   * - Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the [Large Language Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and have successfully applied for a real number on the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Service.
+   * - You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.
+   * - Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and have successfully applied for a real number on the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Messaging.
    * 
    * @param request - LlmSmartCallRequest
    * @returns LlmSmartCallResponse
@@ -8612,7 +8612,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on call task details.
+   * Performs a paging query to retrieve the details of call tasks.
    * 
    * @remarks
    * - Before querying call task details, make sure that you have created a call task.
@@ -8729,7 +8729,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on call task details.
+   * Performs a paging query to retrieve the details of call tasks.
    * 
    * @remarks
    * - Before querying call task details, make sure that you have created a call task.
@@ -8934,15 +8934,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified agent, including basic information, branch information, and version information.
+   * Queries the details of a specified agent, including the basic information, branch information, and version information.
    * 
    * @remarks
-   * ## Request description
+   * ## Operation description
    * - This operation queries the details of a communication agent.
-   * - If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.
-   * - If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
-   * - If both BranchId and VersionId are specified, the configuration of the specified version is returned.
-   * - If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.
+   * - If both `BranchId` and `VersionId` are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.
+   * - If only `BranchId` is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
+   * - If both `BranchId` and `VersionId` are specified, the configuration of the specified version is returned.
+   * - When `BranchDeployStatus = 1` (the branch is deployed and online) and `VersionPublishStatus = 1` (the version is published), the branch configuration is the one used by currently imported outbound call tasks.
    * 
    * @param request - QueryAiVoiceAgentDetailNewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8981,15 +8981,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified agent, including basic information, branch information, and version information.
+   * Queries the details of a specified agent, including the basic information, branch information, and version information.
    * 
    * @remarks
-   * ## Request description
+   * ## Operation description
    * - This operation queries the details of a communication agent.
-   * - If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.
-   * - If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
-   * - If both BranchId and VersionId are specified, the configuration of the specified version is returned.
-   * - If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.
+   * - If both `BranchId` and `VersionId` are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.
+   * - If only `BranchId` is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
+   * - If both `BranchId` and `VersionId` are specified, the configuration of the specified version is returned.
+   * - When `BranchDeployStatus = 1` (the branch is deployed and online) and `VersionPublishStatus = 1` (the version is published), the branch configuration is the one used by currently imported outbound call tasks.
    * 
    * @param request - QueryAiVoiceAgentDetailNewRequest
    * @returns QueryAiVoiceAgentDetailNewResponse
@@ -9400,14 +9400,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the skill group list of the Cloud Customer Service System by instance ID.
+   * Queries the skill groups of the Cloud Customer Service System based on the instance ID.
    * 
    * @remarks
-   * This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response elements](#api-detail-40).
-   * ### QPS limit
-   * - Single-user call frequency: not throttled.
-   * - API frequency: 1,000 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response parameters](#api-detail-40).
+   * ### QPS limits
+   * - Calls per user: Unlimited.
+   * - API rate limit: 1,000 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - QuerySkillGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9458,14 +9458,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the skill group list of the Cloud Customer Service System by instance ID.
+   * Queries the skill groups of the Cloud Customer Service System based on the instance ID.
    * 
    * @remarks
-   * This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response elements](#api-detail-40).
-   * ### QPS limit
-   * - Single-user call frequency: not throttled.
-   * - API frequency: 1,000 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response parameters](#api-detail-40).
+   * ### QPS limits
+   * - Calls per user: Unlimited.
+   * - API rate limit: 1,000 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - QuerySkillGroupsRequest
    * @returns QuerySkillGroupsResponse
@@ -9574,7 +9574,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke the QueryTickets API to query ticket information.
+   * Queries ticket information.
    * 
    * @param tmpReq - QueryTicketsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9659,7 +9659,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invoke the QueryTickets API to query ticket information.
+   * Queries ticket information.
    * 
    * @param request - QueryTicketsRequest
    * @returns QueryTicketsResponse
@@ -9670,14 +9670,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries contact data based on instance, contact ID list, session ID list, and other conditions.
+   * Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.
    * 
    * @remarks
-   * This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see [Response elements](#api-detail-40).
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 50 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see [Response parameters](#api-detail-40).
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 50 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - QueryTouchListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9780,14 +9780,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries contact data based on instance, contact ID list, session ID list, and other conditions.
+   * Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.
    * 
    * @remarks
-   * This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see [Response elements](#api-detail-40).
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 50 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+   * This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see [Response parameters](#api-detail-40).
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 50 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - QueryTouchListRequest
    * @returns QueryTouchListResponse
@@ -9798,16 +9798,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.
+   * Removes an agent account from a skill group by specifying the skill group ID and agent IDs.
    * 
    * @remarks
    * - To obtain the agent and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
    * - You can call the [ListAgentBySkillGroupId](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-listagentbyskillgroupid) operation to query the agents in the skill group and verify whether the removal meets your expectations.
    * - If an agent is removed by mistake, you can call the [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) operation to update the agent data and reassign the skill group to the agent.
    * ### QPS limits
-   * - Rate limit per user: 50 calls per second.
-   * - Rate limit per API: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
+   * - Call frequency per user: 50 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param tmpReq - RemoveAgentFromSkillGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9852,16 +9852,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.
+   * Removes an agent account from a skill group by specifying the skill group ID and agent IDs.
    * 
    * @remarks
    * - To obtain the agent and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
    * - You can call the [ListAgentBySkillGroupId](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-listagentbyskillgroupid) operation to query the agents in the skill group and verify whether the removal meets your expectations.
    * - If an agent is removed by mistake, you can call the [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) operation to update the agent data and reassign the skill group to the agent.
    * ### QPS limits
-   * - Rate limit per user: 50 calls per second.
-   * - Rate limit per API: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
+   * - Call frequency per user: 50 calls per second.
+   * - API call frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
    * 
    * @param request - RemoveAgentFromSkillGroupRequest
    * @returns RemoveAgentFromSkillGroupResponse
@@ -10354,11 +10354,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.
+   * Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.
    * 
    * @remarks
-   * - This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the **CallId** request parameter to the unique receipt ID of the ongoing call.
-   * - You can obtain the **CallId** from the **Data** response parameter returned when you call the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
+   * - This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the **CallId** request parameter must be set to the unique receipt ID of the ongoing call.
+   * - **CallId** is the **Data** response parameter returned when you call the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
    * 
    * @param request - SendCcoSmartCallOperateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10413,11 +10413,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.
+   * Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.
    * 
    * @remarks
-   * - This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the **CallId** request parameter to the unique receipt ID of the ongoing call.
-   * - You can obtain the **CallId** from the **Data** response parameter returned when you call the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
+   * - This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the **CallId** request parameter must be set to the unique receipt ID of the ongoing call.
+   * - **CallId** is the **Data** response parameter returned when you call the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
    * 
    * @param request - SendCcoSmartCallOperateRequest
    * @returns SendCcoSmartCallOperateResponse
@@ -10428,13 +10428,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
+   * Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
    * 
    * @remarks
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 100 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
    * 
    * @param request - SendHotlineHeartBeatRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10477,13 +10477,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
+   * Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
    * 
    * @remarks
-   * ### Queries per second (QPS) limit
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 100 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * ### QPS limits
+   * - Call frequency per user: Not throttled.
+   * - API frequency: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
    * 
    * @param request - SendHotlineHeartBeatRequest
    * @returns SendHotlineHeartBeatResponse
@@ -10494,10 +10494,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts a call task.
+   * Starts a voice call task.
    * 
    * @remarks
-   * - Before you start a call task, ensure its status is Stopped.
+   * - Before starting an outbound call task, ensure that the task is in the Stopped state.
    * - If you do not have a call task, create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
    * 
    * @param request - StartAiCallTaskRequest
@@ -10541,10 +10541,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts a call task.
+   * Starts a voice call task.
    * 
    * @remarks
-   * - Before you start a call task, ensure its status is Stopped.
+   * - Before starting an outbound call task, ensure that the task is in the Stopped state.
    * - If you do not have a call task, create one on the **Call Task Management** page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
    * 
    * @param request - StartAiCallTaskRequest
@@ -10556,15 +10556,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Start an outbound calling job by instance ID and job ID.
+   * Starts an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * - You can invoke this API to start an outbound calling job that is in the paused state.  
-   * - An outbound calling job in the stopped state cannot be started again.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 20 times per second.  
-   * - API invocation frequency: 20 times per second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to start a paused outbound call task.
+   * - A stopped outbound call task cannot be started again.
+   * ### QPS limits
+   * - Rate limit per user: 20 calls per second.
+   * - Rate limit per API: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - StartAiOutboundTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10599,15 +10599,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Start an outbound calling job by instance ID and job ID.
+   * Starts an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * - You can invoke this API to start an outbound calling job that is in the paused state.  
-   * - An outbound calling job in the stopped state cannot be started again.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 20 times per second.  
-   * - API invocation frequency: 20 times per second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to start a paused outbound call task.
+   * - A stopped outbound call task cannot be started again.
+   * ### QPS limits
+   * - Rate limit per user: 20 calls per second.
+   * - Rate limit per API: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - StartAiOutboundTaskRequest
    * @returns StartAiOutboundTaskResponse
@@ -11142,16 +11142,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pause an Intelligent Contact Robot calling job that has been successfully started.
+   * Pauses a successfully started outbound call task.
    * 
    * @remarks
-   * - You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface.
-   * - Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.
-   * - If you do not have a successfully started Intelligent Contact Robot calling job, click **Start** on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface or start a job by using the [StartTask](https://help.aliyun.com/document_detail/2718005.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
+   * - Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.
+   * - If you do not have a successfully started intelligent contact robot call task, click Start on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [StartTask](https://help.aliyun.com/document_detail/2718005.html) operation to start a task.
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - StopTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11194,16 +11194,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Pause an Intelligent Contact Robot calling job that has been successfully started.
+   * Pauses a successfully started outbound call task.
    * 
    * @remarks
-   * - You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface.
-   * - Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.
-   * - If you do not have a successfully started Intelligent Contact Robot calling job, click **Start** on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface or start a job by using the [StartTask](https://help.aliyun.com/document_detail/2718005.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: No rate limiting.
-   * - API frequency: 500 queries per second (QPS).
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
+   * - Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.
+   * - If you do not have a successfully started intelligent contact robot call task, click Start on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [StartTask](https://help.aliyun.com/document_detail/2718005.html) operation to start a task.
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 500 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - StopTaskRequest
    * @returns StopTaskResponse
@@ -11382,15 +11382,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminate an outbound call job by instance ID and job ID.
+   * Terminates an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * - This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.
-   * - To temporarily stop an outbound call job, you can invoke the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 20 times/second.
-   * - API-wide invocation frequency: 20 times/second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - This operation terminates an outbound call task. A terminated task cannot be restarted.
+   * - To temporarily pause an outbound call task, call the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) operation.
+   * ### QPS limits
+   * - QPS per user: 20.
+   * - API QPS: 20.
+   * > If the total number of calls from all users exceeds the API QPS, throttling is triggered.
    * 
    * @param request - TerminateAiOutboundTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11425,15 +11425,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Terminate an outbound call job by instance ID and job ID.
+   * Terminates an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * - This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.
-   * - To temporarily stop an outbound call job, you can invoke the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) API.
-   * ### Queries per second (QPS) limits
-   * - Per-user invocation frequency: 20 times/second.
-   * - API-wide invocation frequency: 20 times/second.
-   * > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+   * - This operation terminates an outbound call task. A terminated task cannot be restarted.
+   * - To temporarily pause an outbound call task, call the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) operation.
+   * ### QPS limits
+   * - QPS per user: 20.
+   * - API QPS: 20.
+   * > If the total number of calls from all users exceeds the API QPS, throttling is triggered.
    * 
    * @param request - TerminateAiOutboundTaskRequest
    * @returns TerminateAiOutboundTaskResponse
@@ -11444,7 +11444,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tests a gateway large language model.
+   * Tests the gateway large language model.
    * 
    * @param tmpReq - TestLargeModelRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11501,7 +11501,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tests a gateway large language model.
+   * Tests the gateway large language model.
    * 
    * @param request - TestLargeModelRequest
    * @returns TestLargeModelResponse
@@ -11590,16 +11590,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.
+   * Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.
    * 
    * @remarks
-   * - Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
+   * - Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain the ID.
    * - After the update, you can call the [GetAgent](https://help.aliyun.com/document_detail/2717961.html) operation to check whether the update meets your expectations.
-   * > Currently, only the display name and skill groups can be updated.
+   * > Currently, only the display name and skill groups can be modified.
    * ### QPS limits
-   * - Call frequency per user: not limited.
-   * - API frequency: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
+   * - Rate limit per user: Unlimited.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - UpdateAgentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11650,16 +11650,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.
+   * Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.
    * 
    * @remarks
-   * - Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
+   * - Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain the ID.
    * - After the update, you can call the [GetAgent](https://help.aliyun.com/document_detail/2717961.html) operation to check whether the update meets your expectations.
-   * > Currently, only the display name and skill groups can be updated.
+   * > Currently, only the display name and skill groups can be modified.
    * ### QPS limits
-   * - Call frequency per user: not limited.
-   * - API frequency: 100 calls per second.
-   * > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
+   * - Rate limit per user: Unlimited.
+   * - API rate limit: 100 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - UpdateAgentRequest
    * @returns UpdateAgentResponse
@@ -11670,10 +11670,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a voice call task.
+   * Updates the configuration of a call task.
    * 
    * @remarks
-   * Before you update the configuration of a voice call task, ensure that the task is stopped.
+   * Before updating the configuration of a call task, ensure that the call task is stopped.
    * 
    * @param tmpReq - UpdateAiCallTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11810,10 +11810,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a voice call task.
+   * Updates the configuration of a call task.
    * 
    * @remarks
-   * Before you update the configuration of a voice call task, ensure that the task is stopped.
+   * Before updating the configuration of a call task, ensure that the call task is stopped.
    * 
    * @param request - UpdateAiCallTaskRequest
    * @returns UpdateAiCallTaskResponse
@@ -11827,11 +11827,11 @@ export default class Client extends OpenApi {
    * Updates an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to [Request parameters](#api-detail-35).
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 20 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+   * This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see [Request parameters](#api-detail-35).
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param tmpReq - UpdateAiOutboundTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11915,11 +11915,11 @@ export default class Client extends OpenApi {
    * Updates an outbound call task based on the instance ID and task ID.
    * 
    * @remarks
-   * This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to [Request parameters](#api-detail-35).
-   * ### QPS limit
-   * - Per-user call frequency: not throttled.
-   * - API frequency: 20 calls per second.
-   * > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+   * This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see [Request parameters](#api-detail-35).
+   * ### QPS limits
+   * - Rate limit per user: None.
+   * - API rate limit: 20 calls per second.
+   * > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
    * 
    * @param request - UpdateAiOutboundTaskRequest
    * @returns UpdateAiOutboundTaskResponse

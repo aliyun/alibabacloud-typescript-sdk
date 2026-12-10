@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotlineAgentStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * Agent account name, which is the phone number or mailbox entered during account registration. It is unique within the instance.
+   * The agent account name, which is the mobile phone number or email address provided during account registration. The name must be unique within the instance.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,8 @@ export class GetHotlineAgentStatusRequest extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * AICCS instance ID.  
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 

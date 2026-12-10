@@ -5,18 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class GetOutbounNumListResponseBodyDataNum extends $dara.Model {
   /**
    * @remarks
-   * Description of the caller number (geographic location information).
+   * The description of the caller number, which indicates the location information.
    * 
    * @example
-   * 浙江省杭州市
+   * Hangzhou, Zhejiang
    */
   description?: string;
   /**
    * @remarks
-   * Caller number type. Valid values:  
+   * The type of the caller number. Valid values:
    * 
-   * - **1**: Number.  
-   * - **2**: Number group.
+   * - **1**: number.
+   * - **2**: number group.
    * 
    * @example
    * 1
@@ -24,7 +24,7 @@ export class GetOutbounNumListResponseBodyDataNum extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * Caller number.
+   * The caller number.
    * 
    * @example
    * 07512234****
@@ -58,7 +58,7 @@ export class GetOutbounNumListResponseBodyDataNum extends $dara.Model {
 export class GetOutbounNumListResponseBodyDataNumGroup extends $dara.Model {
   /**
    * @remarks
-   * Number group description (number group name).
+   * The description of the number group, which indicates the name of the number group.
    * 
    * @example
    * Jella
@@ -66,10 +66,10 @@ export class GetOutbounNumListResponseBodyDataNumGroup extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Number group type. Valid values:  
+   * The type of the number group. Valid values:
    * 
-   * - **1**: Number.  
-   * - **2**: Number group.
+   * - **1**: number.
+   * - **2**: number group.
    * 
    * @example
    * 2
@@ -77,7 +77,7 @@ export class GetOutbounNumListResponseBodyDataNumGroup extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * Number group ID.
+   * The ID of the number group.
    * 
    * @example
    * 7688****
@@ -111,12 +111,12 @@ export class GetOutbounNumListResponseBodyDataNumGroup extends $dara.Model {
 export class GetOutbounNumListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Caller number information.
+   * The information about the caller numbers.
    */
   num?: GetOutbounNumListResponseBodyDataNum[];
   /**
    * @remarks
-   * Number group information.
+   * The information about the number groups.
    */
   numGroup?: GetOutbounNumListResponseBodyDataNumGroup[];
   static names(): { [key: string]: string } {
@@ -151,7 +151,7 @@ export class GetOutbounNumListResponseBodyData extends $dara.Model {
 export class GetOutbounNumListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code.
+   * The status code.
    * 
    * @example
    * Success
@@ -159,12 +159,12 @@ export class GetOutbounNumListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Information about the number list.
+   * The information about the number list.
    */
   data?: GetOutbounNumListResponseBodyData;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -172,7 +172,7 @@ export class GetOutbounNumListResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -180,7 +180,7 @@ export class GetOutbounNumListResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -188,7 +188,7 @@ export class GetOutbounNumListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded.
+   * Indicates whether the API call was successful.
    * 
    * @example
    * true

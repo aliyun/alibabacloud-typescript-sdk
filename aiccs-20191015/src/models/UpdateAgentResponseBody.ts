@@ -38,8 +38,8 @@ export class UpdateAgentResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the call is successful. Valid values:
-   * - **true**: successful.
-   * - **false**: failed.
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

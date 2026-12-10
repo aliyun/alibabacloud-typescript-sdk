@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotlineGroupDetailReportRequest extends $dara.Model {
   /**
    * @remarks
-   * Current page number. The value must be greater than **0**. Default value: **1**.
+   * The current page number. The value must be greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,12 +13,12 @@ export class GetHotlineGroupDetailReportRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * List of department IDs.
+   * The list of department IDs.
    */
   depIds?: number[];
   /**
    * @remarks
-   * End date as a UNIX timestamp. Unit: milliseconds.
+   * The end date timestamp. Unit: milliseconds.
    * 
    * This parameter is required.
    * 
@@ -28,14 +28,13 @@ export class GetHotlineGroupDetailReportRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * List of skill group IDs.
+   * The list of skill group IDs.
    */
   groupIds?: number[];
   /**
    * @remarks
-   * Artificial Intelligence Cloud Call Service (AICCS) instance ID.
-   * 
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -45,7 +44,7 @@ export class GetHotlineGroupDetailReportRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Page size. The value must be greater than **0**. Default value: **20**.
+   * The number of entries per page. The value must be greater than **0**. Default value: **20**.
    * 
    * @example
    * 20
@@ -53,7 +52,7 @@ export class GetHotlineGroupDetailReportRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Start date as a UNIX timestamp. Unit: milliseconds.
+   * The start date timestamp. Unit: milliseconds.
    * 
    * This parameter is required.
    * 

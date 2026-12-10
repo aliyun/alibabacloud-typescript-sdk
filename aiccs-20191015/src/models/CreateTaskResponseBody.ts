@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Request status code. A return value of "OK" indicates that the request succeeded.
+   * The status code of the request. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class CreateTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Unique job ID of the robot outbound calling task.
+   * The unique task ID of the chatbot outbound call task.
    * 
    * @example
    * 12****
@@ -21,7 +21,7 @@ export class CreateTaskResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -29,7 +29,7 @@ export class CreateTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -37,8 +37,8 @@ export class CreateTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded.  
-   * - **true**: Succeeded.  
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

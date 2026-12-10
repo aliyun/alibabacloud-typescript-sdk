@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LlmSmartCallShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The code of the large language model application. You can view the code on the [Large Language Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page.
+   * The application code of the large language model. You can view the code on the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   applicationCode?: string;
   /**
    * @remarks
-   * The custom business parameters. When you call this API operation, you can pass custom parameters to the large language model gateway. When the large language model gateway requests the customer model, this parameter is passed to the customer model.
+   * The custom business parameters. When you call this API, you can pass custom parameters to the large language model gateway. When the large language model gateway requests the customer model, this parameter is passed to the customer model.
    * 
    * - [Model Studio workflow application: Parameter passing](https://www.alibabacloud.com/help/en/model-studio/invoke-workflow-application/#6e644d5a7b3ia). Example: `biz_params = {"city": "Hangzhou"}`
    * 
@@ -27,9 +27,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
    * `
    * 
    * @example
-   * biz_params = {
-   *   "user_prompt_params": "{\"city\":\"Beijing\"}"
-   * }
+   * {"user_prompt_params":"{\"city\":\"Beijing\"}"}
    */
   bizParamShrink?: string;
   /**
@@ -44,10 +42,10 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   calledNumber?: string;
   /**
    * @remarks
-   * The caller number. This parameter is required and supports only numbers in the Chinese mainland. Go to the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Service to view the number.
+   * The caller number. This parameter is required and supports only numbers in the Chinese mainland. Go to the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Messaging to view the number.
    * 
    * > 
-   * > - If you use a self-managed line, you must pass the number of the self-managed line.
+   * > - If you use a self-owned line, you must pass the number of the self-owned line.
    * 
    * @example
    * 132****2054
@@ -55,9 +53,9 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   callerNumber?: string;
   /**
    * @remarks
-   * The code of the self-managed line.
+   * The code of the customer-owned line.
    * > 
-   * > - If you need to use a self-managed line, contact operations to enable this feature. After the self-managed line is approved, the line code is returned. If no line code is returned, do not specify this parameter.
+   * > - If you need to use a customer-owned line, contact operations to enable this feature. After the customer-owned line is approved, a line code is returned. If no code is returned, do not specify a value.
    * 
    * @example
    * SELF_xxxxx_A_NET
@@ -65,7 +63,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   customerLineCode?: string;
   /**
    * @remarks
-   * The extension number of the X number. The extension number cannot exceed 5 digits.
+   * The extension number of the X number, which cannot exceed 5 digits.
    * 
    * >Notice: This parameter is required only in AXN extension number mode. If no extension number exists, do not specify this parameter.
    * 
@@ -75,7 +73,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   extension?: string;
   /**
    * @remarks
-   * The ID reserved for the caller. This ID is returned to the caller in the receipt message. When the large language model gateway requests the customer model, this parameter is passed to the customer model. The length is 1 to 15 bytes.
+   * The ID reserved for the caller. This ID is returned to the caller in the receipt message and passed to the customer model when the large language model gateway requests the customer model. The length ranges from 1 to 15 bytes.
    * 
    * @example
    * 222356****
@@ -83,7 +81,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   outId?: string;
   /**
    * @remarks
-   * The prompt variables. Go to the [Large Language Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the prompt variables of the large language model application that you created.
+   * The prompt variables. Go to the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the prompt variables that you created.
    * 
    * @example
    * {
@@ -104,11 +102,11 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   sessionTimeout?: number;
   /**
    * @remarks
-   * The opening remark variables. Go to the [Large Language Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the opening remark variables of the large language model application that you created.
+   * The greeting variables. Go to the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and click Details to view the greeting variables of the large language model that you created.
    * 
    * @example
    * {
-   *   "name": "Xiaoming",
+   *   "name": "Xiao Ming",
    *   "address": "Hangzhou, Zhejiang"
    * }
    */
@@ -119,7 +117,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
    * 
    * > 
    * > - Valid values: -200 to 200. Default value: 0.
-   * > - If you do not specify this parameter, the speech rate configured for the large language model application is used by default.
+   * > - If you do not specify a value, the speech rate configured for the large language model application is used by default.
    * 
    * @example
    * 50
@@ -127,11 +125,11 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
   ttsSpeed?: number;
   /**
    * @remarks
-   * The voice code for text-to-speech (TTS) playback.
+   * The voice code for TTS playback.
    * 
    * > 
-   * > - If you do not specify this parameter, the voice code configured for the large language model application is used by default.
-   * > - You can call the [ListAvailableTts](https://help.aliyun.com/document_detail/2926668.html) API operation to query all voice codes.
+   * > - If you do not specify a value, the voice code configured for the large language model application is used by default.
+   * > - You can call the [ListAvailableTts](https://help.aliyun.com/document_detail/2926668.html) operation to query all voice codes.
    * 
    * @example
    * V65******
@@ -142,7 +140,7 @@ export class LlmSmartCallShrinkRequest extends $dara.Model {
    * The volume for TTS playback.
    * > 
    * > - Valid values: 0 to 100. Default value: 0.
-   * > - If you do not specify this parameter, the volume configured for the large language model application is used by default.
+   * > - If you do not specify a value, the volume configured for the large language model application is used by default.
    * 
    * @example
    * 10

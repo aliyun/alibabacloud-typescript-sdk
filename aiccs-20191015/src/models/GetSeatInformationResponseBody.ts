@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSeatInformationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetSeatInformationResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * Page size.
+   * The number of entries per page.
    * 
    * @example
    * 2000
@@ -21,15 +21,15 @@ export class GetSeatInformationResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The information is a JSON string of the List<Map> type.
+   * The row data as a JSON string of the List<Map> type.
    * 
    * @example
-   * {"tenant_id": "905", "tenant_name": "非单元测试化BU", "department_id": "-1", "svc_avai_capacity": 7,      "svc_current_capacity": 0, "department_name": "-1",  "svc_online_cnt": 3, "svc_ask_offline_servicer_num": 0,      "date_id": "20210401",  "svc_max_capacity": 7, "svc_rest_cnt": 0, "current_speci_ability_num": 0, "servicer_rest_cnt": 122, "max_speci_ability_num": 3,      "svc_offline_cnt": 0,  "svc_no_client_cnt": 3, "svc_ask_rest_servicer_num": 0}
+   * {"tenant_id": "905", "tenant_name": "Non-unit Testing BU", "department_id": "-1", "svc_avai_capacity": 7,      "svc_current_capacity": 0, "department_name": "-1",  "svc_online_cnt": 3, "svc_ask_offline_servicer_num": 0,      "date_id": "20210401",  "svc_max_capacity": 7, "svc_rest_cnt": 0, "current_speci_ability_num": 0, "servicer_rest_cnt": 122, "max_speci_ability_num": 3,      "svc_offline_cnt": 0,  "svc_no_client_cnt": 3, "svc_ask_rest_servicer_num": 0}
    */
   rowr?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 4
@@ -65,7 +65,7 @@ export class GetSeatInformationResponseBodyData extends $dara.Model {
 export class GetSeatInformationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code. A return value of 200 indicates that the request succeeded.
+   * The status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -73,12 +73,12 @@ export class GetSeatInformationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Data list.
+   * The data list.
    */
   data?: GetSeatInformationResponseBodyData;
   /**
    * @remarks
-   * Description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -86,7 +86,7 @@ export class GetSeatInformationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -94,8 +94,8 @@ export class GetSeatInformationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API invocation succeeded. Valid values:
-   * - **true**: Succeeded.
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

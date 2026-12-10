@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AiccsSmartCallOperateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request status code. A value of OK indicates that the request succeeded.
+   * The status code of the request. A value of OK indicates a successful request.
    * 
    * @example
    * OK
@@ -13,9 +13,9 @@ export class AiccsSmartCallOperateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of the command execution.
-   * - **true**: The command execution succeeded.
-   * - **false**: The command execution failed.
+   * The execution result of the command.
+   * - **true**: The command is executed successfully.
+   * - **false**: The command fails to be executed.
    * 
    * @example
    * true
@@ -23,7 +23,7 @@ export class AiccsSmartCallOperateResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * OK

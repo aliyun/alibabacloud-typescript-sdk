@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAiCallTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The allowed call days.
+   * The allowed calling days.
    * 
    * This parameter is required.
    */
@@ -30,11 +30,11 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
    * @remarks
    * The validity period type for outbound calls. Valid values:
    * 
-   * 0: long-term validity
+   * 0: Long-term validity.
    * 
-   * 1: valid for a specified period after import
+   * 1: Valid for a specified period after import.
    * 
-   * 2: valid until a specified time
+   * 2: Valid until a specified time.
    * 
    * @example
    * 0
@@ -42,7 +42,7 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   callExpireType?: number;
   /**
    * @remarks
-   * The retry interval. Unit: minutes. The maximum value is 120.
+   * The retry interval. Unit: minutes. The value cannot exceed 120.
    * 
    * @example
    * 25
@@ -55,7 +55,7 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   callRetryReason?: string[];
   /**
    * @remarks
-   * The number of retries. The maximum value is 3.
+   * The maximum number of retries. The value cannot exceed 3.
    * 
    * @example
    * 2
@@ -63,14 +63,14 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   callRetryTimes?: number;
   /**
    * @remarks
-   * The allowed call time.
+   * The allowed calling periods.
    * 
    * This parameter is required.
    */
   callTime?: string[];
   /**
    * @remarks
-   * The list of allowed call time periods. Each element is represented as a JSON string that contains startTime and endTime.
+   * The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.
    */
   callableTime?: string[];
   /**
@@ -83,7 +83,7 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   lineEncoding?: string;
   /**
    * @remarks
-   * The number of the customer-provided line.
+   * The phone number of the customer-provided line.
    * 
    * @example
    * 152****3120
@@ -91,11 +91,11 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   linePhoneNum?: string;
   /**
    * @remarks
-   * Specifies whether to enable retry. Valid values:
+   * Specifies whether to enable retries. Valid values:
    * 
-   * - true: enabled.
+   * - true: Enables retries.
    * 
-   * - false (default): disabled.
+   * - false: Disables retries. This is the default value.
    * 
    * @example
    * true
@@ -106,9 +106,9 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
    * @remarks
    * The number type. This parameter is used when the creation source is engine creation. Valid values:
    * 
-   * 0: Alibaba Cloud number
+   * 0: Alibaba Cloud number.
    * 
-   * 1: customer-provided line
+   * 1: Customer-provided line.
    * 
    * @example
    * 0
@@ -120,21 +120,23 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
    * @remarks
    * The creation source. Valid values:
    * 
-   * 0: created by an agent
+   * 0: Created by an agent.
    * 
-   * 1: created by an engine
+   * 1: Created by an engine.
+   * 
+   * This parameter cannot be modified and does not need to be specified.
    * 
    * @example
-   * Cannot be modified. Leave this parameter empty
+   * 0
    */
   source?: number;
   /**
    * @remarks
    * The start mode. Valid values:
    * 
-   * - IMMEDIATE: immediate start.
+   * - IMMEDIATE: Starts the task immediately.
    * 
-   * - SCHEDULE: scheduled start.
+   * - SCHEDULE: Starts the task at a scheduled time.
    * 
    * This parameter is required.
    * 
@@ -144,7 +146,7 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
   startType?: string;
   /**
    * @remarks
-   * The task concurrency. The maximum value is 500.
+   * The task concurrency. The value cannot exceed 500.
    * 
    * This parameter is required.
    * 
@@ -169,7 +171,7 @@ export class UpdateAiCallTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * TestTask
+   * Test task
    */
   taskName?: string;
   /**

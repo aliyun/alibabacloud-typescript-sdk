@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StopTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request status code. A value of OK indicates that the request succeeded.
+   * The request status code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -13,8 +13,8 @@ export class StopTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the operation succeeded. Valid values:  
-   * - **true**: Succeeded.  
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example
@@ -23,7 +23,7 @@ export class StopTaskResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -39,8 +39,8 @@ export class StopTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded. Valid values:  
-   * - **true**: Succeeded.  
+   * Indicates whether the operation is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

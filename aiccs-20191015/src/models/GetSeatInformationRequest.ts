@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetSeatInformationRequest extends $dara.Model {
   /**
    * @remarks
-   * AICCS instance ID.  
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class GetSeatInformationRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Current page number. The value must be greater than **0**. Default value: **1**.
+   * The page number. The value must be greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -24,12 +24,12 @@ export class GetSeatInformationRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * List of department IDs.
+   * The department IDs.
    */
   depIds?: number[];
   /**
    * @remarks
-   * End UNIX timestamp. Unit: milliseconds.
+   * The end timestamp. Unit: milliseconds.
    * 
    * @example
    * 1617761765000
@@ -37,7 +37,8 @@ export class GetSeatInformationRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * Specifies whether to query by department grouping. Default value: **false**. Valid values:
+   * Specifies whether to group query results by department. Default value: **false**. Valid values:
+   * 
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -47,7 +48,7 @@ export class GetSeatInformationRequest extends $dara.Model {
   existDepartmentGrouping?: boolean;
   /**
    * @remarks
-   * Page size. The value must be greater than **0**. Default value: **20**.
+   * The number of entries per page. The value must be greater than **0**. Default value: **20**.
    * 
    * @example
    * 10
@@ -55,7 +56,7 @@ export class GetSeatInformationRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Start UNIX timestamp. Unit: milliseconds.
+   * The start timestamp. Unit: milliseconds.
    * 
    * @example
    * 1615083365000

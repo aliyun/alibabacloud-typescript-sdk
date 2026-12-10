@@ -94,7 +94,7 @@ export class GetAgentStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the call is successful. Valid values:
    * - **true**: Successful.
    * - **false**: Failed.
    * 

@@ -11,7 +11,9 @@ export class ListAvailableTtsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The voice platform. Valid values:
-   * - CosyVoice: personalized voice or system preset voice.
+   * 
+   * - CosyVoice: Personalized voice or system preset voice.
+   * 
    * - Volcano: Doubao voice.
    * 
    * @example
@@ -44,10 +46,13 @@ export class ListAvailableTtsResponseBodyData extends $dara.Model {
   ttsVoiceName?: string;
   /**
    * @remarks
-   * The enumeration value of the TTS voice type. Valid values:
-   * - `SYSTEM`: system voice.
-   * - `COSYCLONE`: cloned voice.
-   * - `BL-CUSTOM`: custom premium cloned voice.
+   * The TTS voice type. Valid values:
+   * 
+   * - `SYSTEM`: System voice.
+   * 
+   * - `COSYCLONE`: Cloned voice.
+   * 
+   * - `BL-CUSTOM`: Custom premium cloned voice.
    * 
    * @example
    * COSYCLONE
@@ -87,7 +92,7 @@ export class ListAvailableTtsResponseBodyData extends $dara.Model {
 export class ListAvailableTtsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This field is returned only when RAM authentication fails.
+   * The detailed information about access denial. This field is returned only when RAM authentication fails.
    * 
    * @example
    * None
@@ -125,8 +130,8 @@ export class ListAvailableTtsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the API call is successful. Valid values:
-   * - **true**: successful.
-   * - **false**: failed.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

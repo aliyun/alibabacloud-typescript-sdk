@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class HangupCallResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of Success indicates that the request succeeded.
+   * The status code. A value of Success indicates that the request is successful.
    * 
    * @example
    * Success
@@ -16,7 +16,7 @@ export class HangupCallResponseBody extends $dara.Model {
    * The description of the status code.
    * 
    * @example
-   * xxxx
+   * successful
    */
   message?: string;
   /**
@@ -29,7 +29,9 @@ export class HangupCallResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API operation was called successfully.
+   * Indicates whether the API operation is successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

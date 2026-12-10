@@ -14,8 +14,8 @@ export class SendCcoSmartCallOperateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The result of the command execution.
-   * - **true**: The command execution succeeded.
-   * - **false**: The command execution failed.
+   * - **true**: The command is executed successfully.
+   * - **false**: The command execution fails.
    * 
    * @example
    * true

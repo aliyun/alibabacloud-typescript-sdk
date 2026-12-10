@@ -100,10 +100,10 @@ export class AddHotlineNumberRequest extends $dara.Model {
    * @remarks
    * The satisfaction level. Valid values:
    * 
-   * - **2**: Level 2 (Satisfied, Dissatisfied).
-   * - **3**: Level 3 (Satisfied, Neutral, Dissatisfied).
-   * - **4**: Level 4 (Very satisfied, Satisfied, Neutral, Dissatisfied).
-   * - **5**: Level 5 (Very satisfied, Satisfied, Neutral, Dissatisfied, Very dissatisfied).
+   * - **2**: Level 2 (Satisfied, Unsatisfied).
+   * - **3**: Level 3 (Satisfied, Neutral, Unsatisfied).
+   * - **4**: Level 4 (Very satisfied, Satisfied, Neutral, Unsatisfied).
+   * - **5**: Level 5 (Very satisfied, Satisfied, Neutral, Unsatisfied, Very dissatisfied).
    * 
    * @example
    * 2
@@ -129,7 +129,7 @@ export class AddHotlineNumberRequest extends $dara.Model {
   inboundFlowId?: number;
   /**
    * @remarks
-   * The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+   * The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
    * 
    * This parameter is required.
    * 

@@ -33,7 +33,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   callConnectedTriggerModel?: boolean;
   /**
    * @remarks
-   * The name of the scenario.
+   * The scenario name.
    * 
    * @example
    * Test scenario
@@ -41,7 +41,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   dyvmsSceneName?: string;
   /**
    * @remarks
-   * The code of the model.
+   * The model code.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   modelCode?: string;
   /**
    * @remarks
-   * The version of the model.
+   * The model version.
    * 
    * @example
    * 1
@@ -59,7 +59,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   modelVersion?: string;
   /**
    * @remarks
-   * Specifies whether to trigger the model upon the first mute event.
+   * Specifies whether to invoke the model upon the first mute event.
    * 
    * @example
    * false
@@ -75,7 +75,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   muteDuration?: number;
   /**
    * @remarks
-   * The number of consecutive mute events required to actively hang up the call.
+   * The number of consecutive mute events required to trigger an automatic hang-up.
    * 
    * @example
    * 5
@@ -92,7 +92,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   prompt?: string;
   /**
    * @remarks
-   * The ID of the qualification.
+   * The qualification ID.
    * 
    * @example
    * 85
@@ -100,7 +100,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   qualificationId?: number;
   /**
    * @remarks
-   * The name of the qualification.
+   * The qualification name.
    * 
    * @example
    * Test qualification
@@ -108,7 +108,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   qualificationName?: string;
   /**
    * @remarks
-   * The URL of the audio recording file for the opening remark. This parameter is required when the opening remark type is set to 1.
+   * The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
    * 
    * @example
    * https://xxxxxxxx.wav
@@ -118,7 +118,7 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source. Fixed value: USER.
+   * The source. Set the value to USER.
    * 
    * @example
    * USER
@@ -126,15 +126,15 @@ export class AddModelApplicationShrinkRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The content of the speech script.
+   * The speech content.
    * 
    * @example
-   * Test speech script
+   * Test speech
    */
   speechContent?: string;
   /**
    * @remarks
-   * The ID of the speech script.
+   * The speech ID.
    * 
    * @example
    * 88

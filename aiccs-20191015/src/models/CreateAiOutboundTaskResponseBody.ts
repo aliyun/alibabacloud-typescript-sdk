@@ -37,9 +37,9 @@ export class CreateAiOutboundTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - **true**: The operation is successful.
+   * - **false**: The operation fails.
    * 
    * @example
    * true

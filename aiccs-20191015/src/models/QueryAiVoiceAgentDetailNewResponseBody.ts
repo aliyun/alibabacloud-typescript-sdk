@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to hang up when an AI answering assistant is detected.
+   * Specifies whether to disconnect the call when an intelligent answering service is detected.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfi
   callAssistantHangup?: boolean;
   /**
    * @remarks
-   * Specifies whether AI answering assistant recognition is enabled.
+   * Specifies whether intelligent answering service detection is enabled.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfi
   muteActive?: boolean;
   /**
    * @remarks
-   * The mute duration in seconds. The minimum value is 3 and the maximum value is 15.
+   * The mute duration in seconds. Minimum value: 3. Maximum value: 15.
    * 
    * @example
    * 5
@@ -37,7 +37,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfi
   muteDuration?: number;
   /**
    * @remarks
-   * The number of consecutive mute events that trigger an automatic hang-up. The minimum value is 1 and the maximum value is 5.
+   * The number of consecutive mute events that trigger an automatic disconnection. Minimum value: 1. Maximum value: 5.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfi
   muteHangupNum?: number;
   /**
    * @remarks
-   * The maximum call duration in seconds. The minimum value is 600 and the maximum value is 3600. The call is automatically disconnected after a timeout.
+   * The maximum call duration in seconds. Minimum value: 600. Maximum value: 3600. The call is automatically disconnected after the timeout.
    * 
    * @example
    * 1000
@@ -82,6 +82,76 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfi
   }
 }
 
+export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigHangupConfig extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether the hang-up can be interrupted and canceled by the user.
+   * 
+   * @example
+   * true
+   */
+  allowInterrupt?: boolean;
+  /**
+   * @remarks
+   * The business judgment rule snippet that can be edited by the customer.
+   * 
+   * @example
+   * Hang up directly at an appropriate time
+   */
+  customJudgePrompt?: string;
+  /**
+   * @remarks
+   * The hang-up judgment mode.
+   * 
+   * @example
+   * KEYWORD_ONLY (hangs up immediately upon keyword match) / KEYWORD_WITH_MODEL (keyword match + hang-up model review)
+   */
+  judgeMode?: string;
+  /**
+   * @remarks
+   * The hang-up keywords.
+   */
+  keywords?: string[];
+  /**
+   * @remarks
+   * The timing of the hang-up model judgment.
+   * 
+   * @example
+   * IMMEDIATE / WAIT_USER_REPLY
+   */
+  modelJudgeTiming?: string;
+  static names(): { [key: string]: string } {
+    return {
+      allowInterrupt: 'AllowInterrupt',
+      customJudgePrompt: 'CustomJudgePrompt',
+      judgeMode: 'JudgeMode',
+      keywords: 'Keywords',
+      modelJudgeTiming: 'ModelJudgeTiming',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowInterrupt: 'boolean',
+      customJudgePrompt: 'string',
+      judgeMode: 'string',
+      keywords: { 'type': 'array', 'itemType': 'string' },
+      modelJudgeTiming: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.keywords)) {
+      $dara.Model.validateArray(this.keywords);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferConfig extends $dara.Model {
   /**
    * @remarks
@@ -101,7 +171,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   callerNumber?: string;
   /**
    * @remarks
-   * The calling number type.
+   * The type of the calling number.
    * 
    * @example
    * 48
@@ -109,7 +179,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   callerNumberType?: number;
   /**
    * @remarks
-   * The answering party number, such as the user\"s mobile phone number, customer service agent number, or machine number.
+   * The number of the answering party, such as the user\"s mobile phone number, customer service agent number, or machine number.
    * 
    * @example
    * 123111122222
@@ -117,7 +187,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   callingNumber?: string;
   /**
    * @remarks
-   * The called number type.
+   * The type of the called number.
    * 
    * @example
    * 1
@@ -125,7 +195,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   callingNumberType?: number;
   /**
    * @remarks
-   * The customer route code.
+   * The code of the customer route.
    * 
    * @example
    * 123
@@ -133,7 +203,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   customerRouteCode?: string;
   /**
    * @remarks
-   * Specifies whether the feature is enabled.
+   * Specifies whether the transfer is enabled.
    * 
    * @example
    * false
@@ -149,7 +219,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   extraInfo?: string;
   /**
    * @remarks
-   * The prompt message for a failed transfer to a human agent.
+   * The prompt for agent transfer failure.
    * 
    * @example
    * Failure description
@@ -157,7 +227,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   failureContent?: string;
   /**
    * @remarks
-   * The agent route code.
+   * The code of the agent route.
    * 
    * @example
    * SEAT_CTI_A_NET
@@ -165,7 +235,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   seatRouteCode?: string;
   /**
    * @remarks
-   * The agent route name.
+   * The name of the agent route.
    * 
    * @example
    * Human agent
@@ -181,15 +251,15 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
   transferBizId?: string;
   /**
    * @remarks
-   * The prompt message for transferring to a human agent.
+   * The prompt for transferring to a human agent.
    * 
    * @example
-   * Prompt message
+   * Prompt
    */
   transferContent?: string;
   /**
    * @remarks
-   * The agent transfer type.
+   * The type of the agent transfer.
    * 
    * @example
    * 73
@@ -245,7 +315,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferCo
 export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether background sound is enabled.
+   * Specifies whether background audio is enabled.
    * 
    * @example
    * true
@@ -253,7 +323,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   backgroundEnabled?: boolean;
   /**
    * @remarks
-   * The background sound ID.
+   * The ID of the background audio.
    * 
    * @example
    * 17
@@ -261,7 +331,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   backgroundSound?: number;
   /**
    * @remarks
-   * The background sound volume. Valid values:
+   * The volume of the background audio. Valid values:
    * - 0: Low.
    * - 1: Medium.
    * - 2: High.
@@ -272,7 +342,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   backgroundVolume?: number;
   /**
    * @remarks
-   * The third-party voice platform account.
+   * The account of the third-party voice platform.
    * 
    * @example
    * 75
@@ -288,7 +358,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   mixingEnabled?: boolean;
   /**
    * @remarks
-   * The audio mixing template ID.
+   * The ID of the audio mixing template.
    * 
    * @example
    * 1
@@ -304,7 +374,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   resourceId?: string;
   /**
    * @remarks
-   * The voice speed during TTS playback. Valid values: -200 to 200. Default value: 0.
+   * The speech rate of the TTS playback. Valid values: -200 to 200. Default value: 0.
    * 
    * @example
    * 0
@@ -320,7 +390,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   ttsStyle?: string;
   /**
    * @remarks
-   * The volume during TTS playback. Valid values: 0 to 100.
+   * The volume of the TTS playback. Valid values: 0 to 100.
    * 
    * @example
    * 88
@@ -336,7 +406,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
   voiceCode?: string;
   /**
    * @remarks
-   * The TTS voice type. Valid values:
+   * The enumeration value of the TTS voice type. Valid values:
    * - `VOICE_TYPE_SYSTEM`: System voice.
    * - `VOICE_TYPE_CLONE`: Cloned voice.
    * - `VOICE_TYPE_DOUBAO`: Doubao voice.
@@ -345,7 +415,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig 
    * - `VOICE_TYPE_BL_CUSTOM`: Custom premium cloned voice.
    * 
    * @example
-   * VOICE_TYPE_SYSTEM
+   * false
    */
   voiceType?: boolean;
   static names(): { [key: string]: string } {
@@ -399,6 +469,11 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
   eventConfig?: QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfig;
   /**
    * @remarks
+   * The hang-up configuration.
+   */
+  hangupConfig?: QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigHangupConfig;
+  /**
+   * @remarks
    * The opening remark.
    * 
    * @example
@@ -435,7 +510,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
   ttsConfig?: QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig;
   /**
    * @remarks
-   * The hot word vocabulary ID.
+   * The ID of the hot word vocabulary.
    * 
    * @example
    * afb2c43**********83e6df30551c11f7
@@ -444,6 +519,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
   static names(): { [key: string]: string } {
     return {
       eventConfig: 'EventConfig',
+      hangupConfig: 'HangupConfig',
       prologue: 'Prologue',
       recordingFile: 'RecordingFile',
       startWordType: 'StartWordType',
@@ -456,6 +532,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
   static types(): { [key: string]: any } {
     return {
       eventConfig: QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfig,
+      hangupConfig: QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigHangupConfig,
       prologue: 'string',
       recordingFile: 'string',
       startWordType: 'number',
@@ -468,6 +545,9 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
   validate() {
     if(this.eventConfig && typeof (this.eventConfig as any).validate === 'function') {
       (this.eventConfig as any).validate();
+    }
+    if(this.hangupConfig && typeof (this.hangupConfig as any).validate === 'function') {
+      (this.hangupConfig as any).validate();
     }
     if(this.transferConfig && typeof (this.transferConfig as any).validate === 'function') {
       (this.transferConfig as any).validate();
@@ -486,7 +566,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig extends $
 export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentDemandConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether AI-assisted building is enabled.
+   * Specifies whether AI-assisted building is used.
    * 
    * @example
    * false
@@ -566,7 +646,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataAgentDemandConfig extends
 export class QueryAiVoiceAgentDetailNewResponseBodyDataKnowledgeConfigKnowledgeIds extends $dara.Model {
   /**
    * @remarks
-   * The knowledge base ID.
+   * The ID of the knowledge base.
    * 
    * @example
    * 68
@@ -574,7 +654,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataKnowledgeConfigKnowledgeI
   knowledgeId?: number;
   /**
    * @remarks
-   * The knowledge base name.
+   * The name of the knowledge base.
    * 
    * @example
    * Product knowledge base
@@ -606,7 +686,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataKnowledgeConfigKnowledgeI
 export class QueryAiVoiceAgentDetailNewResponseBodyDataKnowledgeConfigRagConfig extends $dara.Model {
   /**
    * @remarks
-   * The RAG retrieval description.
+   * The description of RAG retrieval.
    * 
    * @example
    * Knowledge base retrieval
@@ -694,7 +774,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataPhoneTagConfigPhoneTagEnu
   description?: string;
   /**
    * @remarks
-   * The tag ID.
+   * The ID of the tag.
    * 
    * @example
    * 123
@@ -736,7 +816,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataPhoneTagConfigPhoneTagEnu
 export class QueryAiVoiceAgentDetailNewResponseBodyDataPhoneTagConfig extends $dara.Model {
   /**
    * @remarks
-   * The call variable ID.
+   * The ID of the call variable.
    * 
    * @example
    * 123
@@ -781,7 +861,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataPhoneTagConfig extends $d
   phoneTagSource?: string;
   /**
    * @remarks
-   * The type of the call variable. Valid values: TEXT for text type, and ENUM for enumerable type.
+   * The type of the call variable. Valid values: TEXT: text type, ENUM: enumerable type.
    * 
    * @example
    * ENUM
@@ -906,7 +986,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigCallResultTa
 export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurposeMainPurposeEnum extends $dara.Model {
   /**
    * @remarks
-   * The description of the available value.
+   * The description of the valid value.
    * 
    * @example
    * Description of the tag value
@@ -922,7 +1002,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurposeM
   id?: string;
   /**
    * @remarks
-   * The available value.
+   * The valid value.
    * 
    * @example
    * Tag value example
@@ -956,7 +1036,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurposeM
 export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurpose extends $dara.Model {
   /**
    * @remarks
-   * The main intent ID.
+   * The ID of the main intent.
    * 
    * @example
    * 123
@@ -964,7 +1044,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurpose 
   id?: string;
   /**
    * @remarks
-   * The main intent description.
+   * The description of the main intent.
    * 
    * @example
    * Description of the main intent
@@ -972,12 +1052,12 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurpose 
   mainPurposeDescription?: string;
   /**
    * @remarks
-   * The available values for the main intent.
+   * The valid values for the main intent.
    */
   mainPurposeEnum?: QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurposeMainPurposeEnum[];
   /**
    * @remarks
-   * The main intent name.
+   * The name of the main intent.
    * 
    * @example
    * Customer inquiry handling
@@ -985,7 +1065,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurpose 
   mainPurposeName?: string;
   /**
    * @remarks
-   * The value type of the main intent. Valid values: TEXT for text type, and ENUM for enumerable type.
+   * The value type of the main intent. Valid values: TEXT: text type, ENUM: enumerable type.
    * 
    * @example
    * ENUM
@@ -1026,7 +1106,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigMainPurpose 
 export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagConfigOutputTagEnum extends $dara.Model {
   /**
    * @remarks
-   * The tag description.
+   * The description of the tag.
    * 
    * @example
    * The user has a high willingness to purchase
@@ -1034,7 +1114,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagCon
   description?: string;
   /**
    * @remarks
-   * The tag ID.
+   * The ID of the tag.
    * 
    * @example
    * 10
@@ -1042,7 +1122,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagCon
   id?: string;
   /**
    * @remarks
-   * The tag enumeration value.
+   * The enumeration value of the tag.
    * 
    * @example
    * High willingness
@@ -1076,7 +1156,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagCon
 export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagConfig extends $dara.Model {
   /**
    * @remarks
-   * The output tag ID.
+   * The ID of the output tag.
    * 
    * @example
    * 123
@@ -1097,7 +1177,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagCon
   outputTagEnum?: QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagConfigOutputTagEnum[];
   /**
    * @remarks
-   * The output tag name.
+   * The name of the output tag.
    * 
    * @example
    * Purchase willingness
@@ -1105,7 +1185,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfigOutputTagCon
   outputTagName?: string;
   /**
    * @remarks
-   * The value type of the output tag. Valid values: TEXT for text type, and ENUM for enumerable type.
+   * The value type of the output tag. Valid values: TEXT: text type, ENUM: enumerable type.
    * 
    * @example
    * ENUM
@@ -1206,10 +1286,10 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   agentDemandConfig?: QueryAiVoiceAgentDetailNewResponseBodyDataAgentDemandConfig;
   /**
    * @remarks
-   * The agent description.
+   * The description of the agent.
    * 
    * @example
-   * For daily testing
+   * Used for daily testing
    */
   agentDesc?: string;
   /**
@@ -1222,7 +1302,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   agentId?: number;
   /**
    * @remarks
-   * The building method. Valid values:
+   * The build mode. Valid values:
    * - 0: Prompt mode.
    * - 1: Dialog flow mode.
    * 
@@ -1232,7 +1312,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   agentMode?: number;
   /**
    * @remarks
-   * The agent name.
+   * The name of the agent.
    * 
    * @example
    * Test agent
@@ -1241,8 +1321,8 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The deployment status. Valid values:
-   * - 0: Not effective (NOT_EFFECT).
-   * - 1: Effective (EFFECT).
+   * - 0: Not in effect (NOT_EFFECT).
+   * - 1: In effect (EFFECT).
    * 
    * @example
    * 1
@@ -1300,7 +1380,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   serviceDirection?: string;
   /**
    * @remarks
-   * The call notes configuration.
+   * The call summary configuration.
    */
   summaryConfig?: QueryAiVoiceAgentDetailNewResponseBodyDataSummaryConfig;
   /**
@@ -1308,7 +1388,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
    * The version description.
    * 
    * @example
-   * Test first version
+   * Test the first version
    */
   versionDesc?: string;
   /**
@@ -1329,10 +1409,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
   versionName?: string;
   /**
    * @remarks
-   * The publish status of the version. Valid values:
-   * - 0: Unpublished.
-   * - 1: Published.
-   * - 2: Draft.
+   * The publish status of the version. Valid values: 0: unpublished, 1: published, 2: draft.
    * 
    * @example
    * 1
@@ -1423,7 +1500,7 @@ export class QueryAiVoiceAgentDetailNewResponseBodyData extends $dara.Model {
 export class QueryAiVoiceAgentDetailNewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reason for the access denial.
+   * The detailed reason for access denial.
    * 
    * @example
    * None
@@ -1439,7 +1516,7 @@ export class QueryAiVoiceAgentDetailNewResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The agent details.
+   * The agent details data.
    */
   data?: QueryAiVoiceAgentDetailNewResponseBodyData;
   /**

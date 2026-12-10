@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateModelApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reason why access was denied.
+   * The detailed reason for access denial.
    * 
    * @example
    * None
@@ -13,7 +13,7 @@ export class UpdateModelApplicationResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The request status code. OK indicates that the request was successful.
+   * The request status code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -29,7 +29,7 @@ export class UpdateModelApplicationResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -45,9 +45,9 @@ export class UpdateModelApplicationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * true

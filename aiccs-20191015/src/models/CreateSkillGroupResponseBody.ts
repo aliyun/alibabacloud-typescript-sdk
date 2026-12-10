@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSkillGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code. A value of "Success" indicates that the request succeeded.
+   * The status code. A value of Success indicates that the request is successful.
    * 
    * @example
    * Success
@@ -13,7 +13,7 @@ export class CreateSkillGroupResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * ID of the successfully created skill group.
+   * The ID of the created skill group.
    * 
    * @example
    * 123456
@@ -21,7 +21,7 @@ export class CreateSkillGroupResponseBody extends $dara.Model {
   data?: number;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * successful
@@ -29,7 +29,7 @@ export class CreateSkillGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -37,8 +37,8 @@ export class CreateSkillGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded. Valid values:
-   * - **true**: Succeeded.
+   * Indicates whether the API operation was called successfully. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

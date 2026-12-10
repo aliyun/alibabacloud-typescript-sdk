@@ -23,9 +23,9 @@ export class UpdateAiCallTaskResponseBody extends $dara.Model {
    * @remarks
    * The update result. Valid values:
    * 
-   * - **true**: The update succeeded.
+   * - **true**: The update is successful.
    * 
-   * - **false**: The update failed.
+   * - **false**: The update fails.
    * 
    * @example
    * true
@@ -36,7 +36,7 @@ export class UpdateAiCallTaskResponseBody extends $dara.Model {
    * The error message. This parameter is returned only when an exception occurs.
    * 
    * @example
-   * Invalid parameter
+   * The parameter is invalid
    */
   message?: string;
   /**
@@ -50,8 +50,8 @@ export class UpdateAiCallTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the API call is successful. Valid values:
-   * - **true**: The call succeeded.
-   * - **false**: The call failed.
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * false

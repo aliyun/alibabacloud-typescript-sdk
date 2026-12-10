@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIndexCurrentValueResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 indicates that the request was successful.
+   * The status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -18,7 +18,7 @@ export class GetIndexCurrentValueResponseBody extends $dara.Model {
   data?: { [key: string]: any }[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * OK
@@ -34,7 +34,7 @@ export class GetIndexCurrentValueResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the API call is successful. Valid values:
    * - **true**: Successful.
    * - **false**: Failed.
    * 

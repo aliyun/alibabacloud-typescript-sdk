@@ -15,7 +15,7 @@ export class SubmitAudioNoteRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The custom task ID defined by your business system, used to associate external business records for callbacks or troubleshooting.
+   * The custom task ID defined by the caller. This ID is used to associate external business records during callbacks or troubleshooting.
    * 
    * @example
    * biz-001
@@ -23,7 +23,7 @@ export class SubmitAudioNoteRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The storage path of the audio file in OSS. You must use the FilePath returned by the operation for obtaining the upload URL.
+   * The storage path of the audio file in OSS. You must use the FilePath returned by the API operation for obtaining the upload URL.
    * 
    * This parameter is required.
    * 

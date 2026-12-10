@@ -13,15 +13,15 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
   concurrentRate?: number;
   /**
    * @remarks
-   * The task description. The description can be up to 100 characters in length.
+   * The task description. The description must be 0 to 100 characters in length.
    * 
    * @example
-   * PropertySales
+   * Real estate sales
    */
   description?: string;
   /**
    * @remarks
-   * The task execution time. Use a JSON object to configure time periods by day of the week. The start and end values must be in the HH:mm format. The end time must be later than the start time.
+   * The task execution time. Use a JSON object to configure time periods by day of the week. The start and end times must be in the HH:mm format. The end time must be later than the start time.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
   executionTime?: string;
   /**
    * @remarks
-   * The fixed call ratio for predictive outbound calls. Valid values: **≥ 1**.
+   * The fixed outbound call ratio for predictive outbound calls. Valid values: **≥1**.
    * 
    * @example
    * 1.2
@@ -39,7 +39,7 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
   forecastCallRate?: number;
   /**
    * @remarks
-   * The skill group ID for predictive outbound calls, or the IVR ID for automatic outbound calls.
+   * The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.
    * 
    * This parameter is required.
    * 
@@ -49,8 +49,8 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
   handlerId?: number;
   /**
    * @remarks
-   * The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-   * You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -65,14 +65,14 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * SampleOutboundCall
+   * xxxx outbound call
    */
   name?: string;
   /**
    * @remarks
    * The called number deduplication policy. Valid values:
-   * - **0**: Deduplicate within the task.
-   * - **1**: Do not deduplicate within the task.
+   * - **0**: Deduplicates called numbers within the task.
+   * - **1**: Does not deduplicate called numbers within the task.
    * 
    * This parameter is required.
    * 
@@ -82,23 +82,23 @@ export class UpdateAiOutboundTaskShrinkRequest extends $dara.Model {
   numRepeated?: number;
   /**
    * @remarks
-   * The outbound caller numbers.
+   * The outbound caller number.
    * 
    * This parameter is required.
    */
   outboundNumsShrink?: string;
   /**
    * @remarks
-   * The failed recall policy.
+   * The recall policy for failed calls.
    * 
-   * > If this parameter is left empty, the system does not recall when an outbound call fails.
+   * > If this parameter is left empty, no recall is initiated when an outbound call fails.
    */
   recallRuleShrink?: string;
   /**
    * @remarks
    * The task ID.
    * 
-   * You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and check the **Data** parameter in the response, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and check the **TaskId** parameter in the response.
+   * You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and view the **Data** response parameter, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and view the **TaskId** response parameter to obtain the task ID.
    * 
    * This parameter is required.
    * 

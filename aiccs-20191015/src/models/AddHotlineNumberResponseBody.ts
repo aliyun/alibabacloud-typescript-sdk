@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddHotlineNumberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A return value of Success indicates that the request succeeded.
+   * The status code. A value of Success indicates that the request is successful.
    * 
    * @example
    * Success
@@ -37,7 +37,7 @@ export class AddHotlineNumberResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded.
+   * Indicates whether the API call is successful.
    * 
    * @example
    * true

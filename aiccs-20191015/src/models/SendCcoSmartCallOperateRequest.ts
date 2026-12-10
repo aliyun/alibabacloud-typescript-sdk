@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendCcoSmartCallOperateRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique receipt ID of the call. You can obtain this ID from the response of the [SendCcoSmartCall](https://help.aliyun.com/document_detail/311247.html) operation.
+   * The unique receipt ID of the call. You can obtain this ID from the response of the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class SendCcoSmartCallOperateRequest extends $dara.Model {
    * @remarks
    * The action to be initiated by the called number during the intelligent outbound call.
    * 
-   * > Currently, only the **parallelBridge** value is supported, which specifies that the action is to bridge the called number with a call center agent.
+   * > Currently, only the **parallelBridge** value is supported, which specifies that the called number is bridged with a call center agent.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class SendCcoSmartCallOperateRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The extended field.
+   * The extension field.
    * 
    * @example
    * Param

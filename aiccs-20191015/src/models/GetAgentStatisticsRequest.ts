@@ -54,7 +54,7 @@ export class GetAgentStatisticsRequest extends $dara.Model {
   /**
    * @remarks
    * The AICCS instance ID.
-   * You can obtain the ID from the **Instances** page in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -82,8 +82,8 @@ export class GetAgentStatisticsRequest extends $dara.Model {
    * @remarks
    * The time dimension type. Valid values:
    * 
-   * - **minute**: minutes
-   * - **hour**: hours
+   * - **minute**: Minute.
+   * - **hour**: Hour.
    * 
    * @example
    * minute

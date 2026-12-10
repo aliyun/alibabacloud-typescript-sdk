@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSkillGroupResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Channel type of the skill group.
+   * The channel type of the skill group.
    * 
    * @example
    * 2
@@ -13,31 +13,31 @@ export class ListSkillGroupResponseBodyData extends $dara.Model {
   channelType?: number;
   /**
    * @remarks
-   * Skill group description.
+   * The description of the skill group.
    * 
    * @example
-   * 自动化技能组
+   * Automated skill group
    */
   description?: string;
   /**
    * @remarks
-   * Display name of the skill group.
+   * The display name of the skill group.
    * 
    * @example
-   * 自动化技能组
+   * Automated skill group
    */
   displayName?: string;
   /**
    * @remarks
-   * Name of the skill group.
+   * The name of the skill group.
    * 
    * @example
-   * 自动化技能组
+   * Automated skill group
    */
   name?: string;
   /**
    * @remarks
-   * Skill group ID.
+   * The ID of the skill group.
    * 
    * @example
    * 123456
@@ -75,7 +75,7 @@ export class ListSkillGroupResponseBodyData extends $dara.Model {
 export class ListSkillGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code. A value of "Success" indicates that the request succeeded.
+   * The status code. A value of Success indicates that the call is successful.
    * 
    * @example
    * Success
@@ -83,12 +83,12 @@ export class ListSkillGroupResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Skill group information.
+   * The skill group information.
    */
   data?: ListSkillGroupResponseBodyData[];
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * successful
@@ -96,7 +96,7 @@ export class ListSkillGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The ID of the request.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -104,8 +104,8 @@ export class ListSkillGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded. Valid values:
-   * - **true**: Succeeded.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

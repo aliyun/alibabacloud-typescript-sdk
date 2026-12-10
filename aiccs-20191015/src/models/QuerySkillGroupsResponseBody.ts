@@ -16,7 +16,7 @@ export class QuerySkillGroupsResponseBodyData extends $dara.Model {
    * The description of the skill group.
    * 
    * @example
-   * Automation skill group
+   * Automated skill group
    */
   description?: string;
   /**
@@ -24,7 +24,7 @@ export class QuerySkillGroupsResponseBodyData extends $dara.Model {
    * The display name of the skill group.
    * 
    * @example
-   * Automation skill group
+   * Automated skill group
    */
   displayName?: string;
   /**
@@ -40,7 +40,7 @@ export class QuerySkillGroupsResponseBodyData extends $dara.Model {
    * The name of the skill group.
    * 
    * @example
-   * Automation skill group
+   * Automated skill group
    */
   skillGroupName?: string;
   static names(): { [key: string]: string } {
@@ -96,7 +96,7 @@ export class QuerySkillGroupsResponseBody extends $dara.Model {
   onePageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EE338D98-9BD3-4413-B165

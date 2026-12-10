@@ -13,7 +13,7 @@ export class ImportTaskNumberDatasResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The request status code. If OK is returned, the request is successful.
+   * The request status code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -45,7 +45,7 @@ export class ImportTaskNumberDatasResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was called successfully. Valid values:
+   * Indicates whether the operation call was successful. Valid values:
    * - **true**: The call was successful.
    * - **false**: The call failed.
    * 

@@ -45,7 +45,7 @@ export class CreateThirdSsoAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful.
+   * Indicates whether the API operation is called successfully.
    * 
    * @example
    * true

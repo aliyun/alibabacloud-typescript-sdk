@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartAiCallTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reason why access is denied.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -13,7 +13,7 @@ export class StartAiCallTaskResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The status code. OK indicates that the request was successful.
+   * The request status code. A value of OK indicates that the request succeeded.
    * 
    * @example
    * OK
@@ -21,11 +21,9 @@ export class StartAiCallTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the task was successfully started. Valid values:
-   * 
-   * - **true**: Success.
-   * 
-   * - **false**: Failure.
+   * The start result. Valid values:
+   * - **true**: Succeeded.
+   * - **false**: Failed.
    * 
    * @example
    * false
@@ -33,10 +31,10 @@ export class StartAiCallTaskResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The status message.
+   * The status code description.
    * 
    * @example
-   * 成功
+   * Success
    */
   message?: string;
   /**
@@ -50,10 +48,8 @@ export class StartAiCallTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the API call was successful. Valid values:
-   * 
-   * - **true**: Success.
-   * 
-   * - **false**: Failure.
+   * - **true**: Succeeded.
+   * - **false**: Failed.
    * 
    * @example
    * false

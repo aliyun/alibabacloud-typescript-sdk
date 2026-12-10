@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetOnlineServiceVolumeRequest extends $dara.Model {
   /**
    * @remarks
-   * List of agent IDs.
+   * The list of agent IDs.
    */
   agentIds?: number[];
   /**
    * @remarks
-   * Current page number. The value must be greater than **0**. Default value: **1**.
+   * The current page number. The value must be greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -18,12 +18,12 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * List of department IDs.
+   * The list of department IDs.
    */
   depIds?: number[];
   /**
    * @remarks
-   * End Datetime UNIX timestamp. Unit: milliseconds.
+   * The end date timestamp. Unit: milliseconds.
    * 
    * @example
    * 1617761765000
@@ -31,9 +31,9 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * Whether to query by agent grouping. Default value: **false**. Valid values:  
+   * Specifies whether to group query results by agent. Default value: **false**. Valid values:
    * 
-   * - **true**: Yes.  
+   * - **true**: Yes.
    * - **false**: No.
    * 
    * @example
@@ -42,7 +42,7 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   existAgentGrouping?: boolean;
   /**
    * @remarks
-   * Whether to group by department in the query. Default Value: **false**. Valid values:
+   * Specifies whether to group query results by department. Default value: **false**. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -53,7 +53,7 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   existDepartmentGrouping?: boolean;
   /**
    * @remarks
-   * Indicates whether to query by skill group grouping. Default value: **false**. Valid values:
+   * Specifies whether to group query results by skill group. Default value: **false**. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -64,13 +64,13 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   existSkillGroupGrouping?: boolean;
   /**
    * @remarks
-   * List of skill group IDs.
+   * The list of skill group IDs.
    */
   groupIds?: number[];
   /**
    * @remarks
-   * AICCS instance ID.  
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -80,7 +80,7 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Page size. The value must be greater than **0**. Default value: **20**.
+   * The number of entries per page. The value must be greater than **0**. Default value: **20**.
    * 
    * @example
    * 20
@@ -88,7 +88,7 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Start date UNIX timestamp. Unit: milliseconds.
+   * The start date timestamp. Unit: milliseconds.
    * 
    * @example
    * 1615083365000
@@ -96,9 +96,9 @@ export class GetOnlineServiceVolumeRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * Time latitude type. Valid values:  
-   * - **minute**: Minute.  
-   * - **hour**: Hour.  
+   * The time granularity type. Valid values:
+   * - **minute**: Minute.
+   * - **hour**: Hour.
    * - **day**: Day.
    * 
    * @example

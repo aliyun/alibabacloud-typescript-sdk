@@ -13,7 +13,7 @@ export class AiccsSmartCallResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The request status code. OK indicates that the request was successful.
+   * The request status code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK

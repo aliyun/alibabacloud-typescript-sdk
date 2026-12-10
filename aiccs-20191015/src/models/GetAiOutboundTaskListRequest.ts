@@ -31,7 +31,8 @@ export class GetAiOutboundTaskListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The AICCS instance ID. You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -63,12 +64,12 @@ export class GetAiOutboundTaskListRequest extends $dara.Model {
    * @remarks
    * The task status. Valid values:
    * 
-   * - **0**: not started
-   * - **1**: in progress
-   * - **2**: paused by the system
-   * - **3**: paused manually
-   * - **4**: completed
-   * - **5**: terminated
+   * - **0**: not started.
+   * - **1**: in progress.
+   * - **2**: paused by the system.
+   * - **3**: paused manually.
+   * - **4**: completed.
+   * - **5**: terminated.
    * 
    * @example
    * 1
@@ -78,8 +79,8 @@ export class GetAiOutboundTaskListRequest extends $dara.Model {
    * @remarks
    * The task type. Valid values:
    * 
-   * - **2**: predictive outbound call
-   * - **3**: automatic outbound call
+   * - **2**: predictive outbound call.
+   * - **3**: automatic outbound call.
    * 
    * This parameter is required.
    * 

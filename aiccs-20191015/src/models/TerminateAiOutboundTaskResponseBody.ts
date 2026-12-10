@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TerminateAiOutboundTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code.
+   * The status code.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class TerminateAiOutboundTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Description of the status code.
+   * The status code description.
    * 
    * @example
    * OK
@@ -21,7 +21,7 @@ export class TerminateAiOutboundTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -29,8 +29,8 @@ export class TerminateAiOutboundTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded.
-   * - **true**: Succeeded.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

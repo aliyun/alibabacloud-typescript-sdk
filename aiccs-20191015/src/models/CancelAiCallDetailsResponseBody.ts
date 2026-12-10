@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelAiCallDetailsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of unsuccessful cancellations.
+   * The number of records that failed to be canceled.
    * 
    * @example
    * 75
@@ -13,11 +13,11 @@ export class CancelAiCallDetailsResponseBodyData extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The details of failed cancellations. This parameter is a map where the key is the ID or phone number of the failed detail record, and the value is the reason for the failure.
+   * The details of failed records. This is a map where the key is the ID or phone number of the failed record, and the value is the reason for the failure.
    * 
    * @example
    * {
-   *   "176********": "The detail record cannot be canceled in its current state"
+   *   "176********": "The detail record cannot be canceled in its current status."
    * }
    */
   failedDetails?: { [key: string]: any };
@@ -34,7 +34,7 @@ export class CancelAiCallDetailsResponseBodyData extends $dara.Model {
   resultCode?: string;
   /**
    * @remarks
-   * The number of successful cancellations.
+   * The number of records that were successfully canceled.
    * 
    * @example
    * 81
@@ -83,7 +83,7 @@ export class CancelAiCallDetailsResponseBodyData extends $dara.Model {
 export class CancelAiCallDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The detailed reason for access denial.
    * 
    * @example
    * None
@@ -104,7 +104,7 @@ export class CancelAiCallDetailsResponseBody extends $dara.Model {
   data?: CancelAiCallDetailsResponseBodyData;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * Success
@@ -120,9 +120,9 @@ export class CancelAiCallDetailsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was called successfully. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request succeeded.
+   * - **false**: The request failed.
    * 
    * @example
    * false

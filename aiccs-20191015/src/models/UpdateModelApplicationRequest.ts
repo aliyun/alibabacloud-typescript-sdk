@@ -13,7 +13,7 @@ export class UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO exten
   interruptNum?: number;
   /**
    * @remarks
-   * The interrupt protection duration.
+   * The interruption protection duration.
    * 
    * @example
    * 16.417547
@@ -45,12 +45,12 @@ export class UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO exten
 export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
   /**
    * @remarks
-   * The continuous interruption prevention configuration.
+   * The configuration for the continuous barge-in prevention feature.
    */
   avoidInterruptDTO?: UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO;
   /**
    * @remarks
-   * Specifies whether to enable the continuous interruption prevention feature.
+   * Specifies whether the continuous barge-in prevention feature is enabled.
    * 
    * @example
    * true
@@ -58,7 +58,7 @@ export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
   enableAvoidInterrupt?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the interrupt filler word configuration.
+   * Specifies whether the configuration for interruption filler words is enabled.
    * 
    * @example
    * true
@@ -66,7 +66,7 @@ export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
   enableInterruptBackchannel?: boolean;
   /**
    * @remarks
-   * Specifies whether to disable interruption during the entire opening statement.
+   * Specifies whether to disable interruptions during the entire greeting.
    * 
    * @example
    * true
@@ -74,7 +74,7 @@ export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
   enableStartwordEntireNotInterrupt?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the opening line no-interrupt configuration.
+   * Specifies whether the non-interruption configuration for the greeting is enabled.
    * 
    * @example
    * true
@@ -82,7 +82,7 @@ export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
   enableStartwordNotInterrupt?: boolean;
   /**
    * @remarks
-   * The opening line protection duration.
+   * The protection duration for the greeting.
    * 
    * @example
    * 1.4699
@@ -125,7 +125,7 @@ export class UpdateModelApplicationRequestInterruptConfig extends $dara.Model {
 export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable background sound.
+   * Specifies whether to enable background audio.
    * 
    * @example
    * true
@@ -133,7 +133,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   backgroundEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the background sound.
+   * The background audio ID.
    * 
    * @example
    * 111
@@ -141,10 +141,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   backgroundSound?: number;
   /**
    * @remarks
-   * The background sound volume (ID). Valid values:
-   * - 0: low.
-   * - 1: medium.
-   * - 2: high.
+   * The background audio volume. Valid values: 0 (low), 1 (medium), and 2 (high).
    * 
    * @example
    * 1
@@ -168,7 +165,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   mixingEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the mixing template.
+   * The audio mixing template ID.
    * 
    * @example
    * 111
@@ -184,7 +181,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+   * The voice speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
    * 
    * @example
    * 7
@@ -208,7 +205,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   ttsVolume?: number;
   /**
    * @remarks
-   * The code of the voice.
+   * The voice code.
    * 
    * @example
    * 12123213123
@@ -217,10 +214,9 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
   /**
    * @remarks
    * The voice type. Valid values:
-   * 
-   * - SYSTEM: system voice.
-   * - COSYCLONE: cloned voice.
-   * - BL-CUSTOM: custom premium cloned voice.
+   * - SYSTEM: System voice.
+   * - COSYCLONE: Cloned voice.
+   * - BL-CUSTOM: Custom premium cloned voice.
    * 
    * @example
    * SYSTEM
@@ -272,7 +268,7 @@ export class UpdateModelApplicationRequestTtsConfig extends $dara.Model {
 export class UpdateModelApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The code of the application.
+   * The application code.
    * 
    * This parameter is required.
    * 
@@ -293,12 +289,12 @@ export class UpdateModelApplicationRequest extends $dara.Model {
    * The name of the model application.
    * 
    * @example
-   * TestApplication
+   * Test application
    */
   applicationName?: string;
   /**
    * @remarks
-   * Specifies whether to hang up when an intelligent answering service is detected.
+   * Specifies whether to hang up when an intelligent answering machine is detected.
    * 
    * @example
    * false
@@ -306,7 +302,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   callAssistantHangup?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable call assistant recognition.
+   * The call assistant recognition.
    * 
    * @example
    * true
@@ -314,7 +310,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   callAssistantRecognize?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable call-connected event push. This feature is disabled by default.
+   * Specifies whether call connected event push is enabled. Default value: disabled.
    * 
    * @example
    * false
@@ -322,7 +318,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   callConnectedTriggerModel?: boolean;
   /**
    * @remarks
-   * The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.
+   * The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.
    * 
    * @example
    * 1
@@ -330,7 +326,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfAllowedDigits?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic key value validation.
+   * Specifies whether automatic validation of DTMF digits is enabled.
    * 
    * @example
    * true
@@ -338,7 +334,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfAutoValidateEnable?: boolean;
   /**
    * @remarks
-   * The number of DTMF key digits. Valid values: 1 to 12.
+   * The number of DTMF digits. Valid values: 1 to 12.
    * 
    * @example
    * 1
@@ -354,9 +350,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfInputTimeout?: number;
   /**
    * @remarks
-   * The action to take when the input is out of range. Valid values:
-   * - RETURN_MODEL
-   * - AUTO_RETRY
+   * The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.
    * 
    * @example
    * RETURN_MODEL
@@ -364,7 +358,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfOutOfRangeAction?: string;
   /**
    * @remarks
-   * The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
+   * The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
    * 
    * @example
    * 1
@@ -372,15 +366,15 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfRetryPlayTimes?: number;
   /**
    * @remarks
-   * The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt "Invalid input. Enter again." is used.
+   * The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt "Invalid input. Please try again." is used.
    * 
    * @example
-   * Sample text
+   * Test text
    */
   dtmfRetryPromptText?: string;
   /**
    * @remarks
-   * The maximum number of DTMF key sending attempts.
+   * The maximum number of times DTMF keys can be sent.
    * 
    * @example
    * 90
@@ -388,7 +382,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfSendMaxCount?: number;
   /**
    * @remarks
-   * The timeout period for waiting for DTMF key sending.
+   * The timeout period for waiting to send DTMF keys.
    * 
    * @example
    * 58
@@ -396,15 +390,15 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   dtmfSendWaitTimeout?: number;
   /**
    * @remarks
-   * The name of the scenario.
+   * The scenario name.
    * 
    * @example
-   * TestScenario
+   * Test scenario
    */
   dyvmsSceneName?: string;
   /**
    * @remarks
-   * Specifies whether to enable DTMF key collection. Default value: false.
+   * Specifies whether DTMF key collection is enabled. Default value: false.
    * 
    * @example
    * false
@@ -412,7 +406,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   enableDtmfReceive?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable DTMF key sending.
+   * Specifies whether DTMF key sending is enabled.
    * 
    * @example
    * true
@@ -420,7 +414,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   enableDtmfSend?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable Morse code configuration. This feature is disabled by default.
+   * Specifies whether to enable Morse code configuration. Default value: false.
    * 
    * @example
    * false
@@ -433,7 +427,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   interruptConfig?: UpdateModelApplicationRequestInterruptConfig;
   /**
    * @remarks
-   * The code of the model.
+   * The model code.
    * 
    * @example
    * 1231
@@ -441,7 +435,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   modelCode?: string;
   /**
    * @remarks
-   * The version of the model.
+   * The model version.
    * 
    * @example
    * 1
@@ -449,7 +443,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   modelVersion?: string;
   /**
    * @remarks
-   * Specifies whether the first mute event triggers the model.
+   * Specifies whether the first mute event invokes the model.
    * 
    * @example
    * true
@@ -465,7 +459,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   muteDuration?: number;
   /**
    * @remarks
-   * The number of consecutive mute events before the system proactively hangs up.
+   * The number of consecutive mute events that trigger an active hang-up.
    * 
    * @example
    * 70
@@ -482,7 +476,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ASR recognition pause duration.
+   * The pause duration for automatic speech recognition (ASR).
    * 
    * @example
    * 350
@@ -493,12 +487,12 @@ export class UpdateModelApplicationRequest extends $dara.Model {
    * The prompt.
    * 
    * @example
-   * TestPrompt
+   * Test prompt
    */
   prompt?: string;
   /**
    * @remarks
-   * The ID of the qualification.
+   * The qualification ID.
    * 
    * @example
    * 61
@@ -506,15 +500,15 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   qualificationId?: number;
   /**
    * @remarks
-   * The name of the qualification.
+   * The qualification name.
    * 
    * @example
-   * TestQualification
+   * Test qualification
    */
   qualificationName?: string;
   /**
    * @remarks
-   * The URL of the recording audio file.
+   * The URL of the recorded audio file.
    * 
    * @example
    * https://xxxxxxxxxxxxxxx.wav
@@ -532,7 +526,7 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   sessionTimeout?: number;
   /**
    * @remarks
-   * The source. Fixed value: USER.
+   * The source. Set the value to USER.
    * 
    * @example
    * USER
@@ -540,15 +534,15 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The content of the speech script.
+   * The speech content.
    * 
    * @example
-   * TestSpeechScript
+   * Test speech
    */
   speechContent?: string;
   /**
    * @remarks
-   * The ID of the speech script.
+   * The speech ID.
    * 
    * @example
    * 15
@@ -556,15 +550,15 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   speechId?: number;
   /**
    * @remarks
-   * The opening statement.
+   * The greeting.
    * 
    * @example
-   * Hello, this is a test opening statement
+   * Hello, this is a test greeting
    */
   startWord?: string;
   /**
    * @remarks
-   * The type of the opening statement.
+   * The greeting type.
    * 
    * @example
    * 0
@@ -577,10 +571,10 @@ export class UpdateModelApplicationRequest extends $dara.Model {
   ttsConfig?: UpdateModelApplicationRequestTtsConfig;
   /**
    * @remarks
-   * The usage description.
+   * The purpose.
    * 
    * @example
-   * TestUsage
+   * Test purpose
    */
   usageDesc?: string;
   static names(): { [key: string]: string } {

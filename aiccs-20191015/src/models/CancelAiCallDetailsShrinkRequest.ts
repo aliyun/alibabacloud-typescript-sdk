@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelAiCallDetailsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The batch ID. This is the batch ID returned when callee data is imported. You can view the batch ID on the **Call task management** > **Details** > **Execution records** page, or use the batch ID returned when you call the [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operation to import callee data. If the DetailIdList parameter is specified, this parameter is invalid.
+   * The batch ID. This is the batch ID returned when callee data is imported. You can view the batch ID on the **Voice Call Task Management** > **Details** > **Execution Records** page, or obtain the import batch ID returned when you call the [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operation to import callee data. If DetailIdList is specified, this parameter is invalid.
    * 
    * @example
    * 4253331213*****
@@ -31,14 +31,14 @@ export class CancelAiCallDetailsShrinkRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The list of phone numbers. To use this parameter, you must specify the BatchId parameter. Otherwise, this parameter is considered invalid.
+   * The list of phone numbers. To use this parameter, you must specify BatchId. Otherwise, this parameter is considered invalid.
    */
   phoneNumbersShrink?: string;
   resourceOwnerAccount?: string;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The task ID. You can view the task ID on the **Call task management** page or obtain the task ID by calling the [QueryAiCallTaskPage](https://help.aliyun.com/document_detail/2926799.html) operation.
+   * The task ID. You can view the task ID on the **Voice Call Task Management** page or obtain it by calling the [QueryAiCallTaskPage](https://help.aliyun.com/document_detail/2926799.html) operation.
    * 
    * This parameter is required.
    * 

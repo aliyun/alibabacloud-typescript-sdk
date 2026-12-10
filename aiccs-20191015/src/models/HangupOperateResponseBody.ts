@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class HangupOperateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of \"OK\" indicates that the request was successful.
+   * The status code of the request. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class HangupOperateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The status message.
+   * The description of the status code.
    * 
    * @example
    * OK
@@ -29,11 +29,11 @@ export class HangupOperateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result of the operation. Valid values:
+   * The return result. Valid values:
    * 
-   * - **true**: The hang-up was successful.
+   * - **true**: The call is hung up successfully.
    * 
-   * - **false**: The hang-up operation failed.
+   * - **false**: The call fails to be hung up.
    * 
    * @example
    * true

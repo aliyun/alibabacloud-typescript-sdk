@@ -8,7 +8,7 @@ export class StartAiCallTaskRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the call task.
+   * The task ID.
    * 
    * This parameter is required.
    * 

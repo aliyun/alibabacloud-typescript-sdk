@@ -13,7 +13,7 @@ export class RemoveAgentFromSkillGroupShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The AICCS instance ID.
-   * You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * You can obtain the ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 

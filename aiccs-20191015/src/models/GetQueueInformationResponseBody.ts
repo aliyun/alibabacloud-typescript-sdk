@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetQueueInformationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class GetQueueInformationResponseBodyData extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * Page size.
+   * The number of entries per page.
    * 
    * @example
    * 2000
@@ -21,15 +21,15 @@ export class GetQueueInformationResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The information is a JSON string of the List<Map> type.
+   * The JSON string of the List<Map> type.
    * 
    * @example
-   * {"tenant_id":"905","tenant_name":"非单元测试化BU","group_id":"-1","group_name":"-1","department_id":"-1","department_name":"-1","current_session_wait_cnt":0,"current_session_service_cnt":0,"date_id":"20210327","maximum_queuing_time":-1}
+   * {"tenant_id":"905","tenant_name":"Non-Unit Testing BU","group_id":"-1","group_name":"-1","department_id":"-1","department_name":"-1","current_session_wait_cnt":0,"current_session_service_cnt":0,"date_id":"20210327","maximum_queuing_time":-1}
    */
   rows?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 4
@@ -65,7 +65,7 @@ export class GetQueueInformationResponseBodyData extends $dara.Model {
 export class GetQueueInformationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request status code. A return value of 200 indicates that the request succeeded.
+   * The request status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -73,12 +73,12 @@ export class GetQueueInformationResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Data list.
+   * The data list.
    */
   data?: GetQueueInformationResponseBodyData;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * successful
@@ -86,7 +86,7 @@ export class GetQueueInformationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -94,9 +94,9 @@ export class GetQueueInformationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API invocation succeeded. Valid values:
-   * - **true**: Succeeded.
-   * - **false**: Failed.
+   * Indicates whether the operation was called successfully. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

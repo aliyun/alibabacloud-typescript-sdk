@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * List of agent IDs.
+   * The list of agent IDs.
    */
   agentIds?: number[];
   /**
    * @remarks
-   * Current page. The value must be greater than **0**. Default value: **1**.
+   * The current page number. The value must be greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -18,12 +18,12 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * List of department IDs.
+   * The list of department IDs.
    */
   depIds?: number[];
   /**
    * @remarks
-   * End Datetime Variable as a UNIX timestamp. Unit: milliseconds.
+   * The end date timestamp. Unit: milliseconds.
    * 
    * @example
    * 1617761765000
@@ -31,9 +31,10 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * Specifies whether to query by agent group. Valid values:  
-   * - **true**: Yes  
-   * - **false**: No
+   * Specifies whether to group query results by agent. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -41,9 +42,10 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   existAgentGrouping?: boolean;
   /**
    * @remarks
-   * Specifies whether to query by department group. Valid values:  
-   * - **true**: Yes  
-   * - **false**: No
+   * Specifies whether to group query results by department. Valid values:
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -51,7 +53,8 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   existDepartmentGrouping?: boolean;
   /**
    * @remarks
-   * Indicates whether to query by skill group grouping. Valid values:
+   * Specifies whether to group query results by skill group. Valid values:
+   * 
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -61,13 +64,13 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   existSkillGroupGrouping?: boolean;
   /**
    * @remarks
-   * List of skill group IDs.
+   * The list of skill group IDs.
    */
   groupIds?: number[];
   /**
    * @remarks
-   * AICCS instance ID.  
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the **Instances** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -77,7 +80,7 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Page size. The value must be greater than **0**. Default value: **20**.
+   * The number of entries per page. The value must be greater than **0**. Default value: **20**.
    * 
    * @example
    * 10
@@ -85,7 +88,7 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Start date UNIX timestamp. Unit: milliseconds.
+   * The start date timestamp. Unit: milliseconds.
    * 
    * @example
    * 1615083365000
@@ -93,9 +96,9 @@ export class GetHotlineServiceStatisticsRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * Time latitude type for grouped queries. Valid values:  
-   * - **minute**: minute  
-   * - **hour**: hour
+   * The time dimension type for grouped queries. Valid values:
+   * - **minute**: Minute.
+   * - **hour**: Hour.
    * 
    * @example
    * minute

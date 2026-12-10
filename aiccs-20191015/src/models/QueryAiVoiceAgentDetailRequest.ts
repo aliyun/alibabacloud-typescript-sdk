@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAiVoiceAgentDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The agent ID.
+   * The ID of the agent.
    * 
    * @example
    * 123123********

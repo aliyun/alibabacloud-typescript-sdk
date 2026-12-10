@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddLargeModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The reason for the authentication failure.
+   * The cause of authentication failure.
    * 
    * @example
    * None
@@ -45,7 +45,7 @@ export class AddLargeModelResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API operation was called successfully. Valid values:
+   * Indicates whether the API operation was successful. Valid values:
    * - **true**: Successful.
    * - **false**: Failed.
    * 

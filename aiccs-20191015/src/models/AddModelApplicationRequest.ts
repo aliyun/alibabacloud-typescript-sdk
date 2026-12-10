@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable background music.
+   * Specifies whether to enable background audio.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   backgroundEnabled?: boolean;
   /**
    * @remarks
-   * The ID of the background music.
+   * The ID of the background audio.
    * 
    * @example
    * 111
@@ -21,7 +21,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   backgroundSound?: number;
   /**
    * @remarks
-   * The volume of the background music.
+   * The volume of the background audio.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   backgroundVolume?: number;
   /**
    * @remarks
-   * The ID of the account.
+   * The account ID.
    * 
    * @example
    * 45
@@ -53,7 +53,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   mixingTemplate?: number;
   /**
    * @remarks
-   * The ID of the resource.
+   * The resource ID.
    * 
    * @example
    * example
@@ -61,7 +61,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The speed of the TTS playback. Valid values: -200 to 200. Default value: 0.
+   * The speed of the TTS variable playback. Valid values: -200 to 200. Default value: 0.
    * 
    * @example
    * 13
@@ -69,7 +69,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   ttsSpeed?: number;
   /**
    * @remarks
-   * The style of the voice.
+   * The voice style.
    * 
    * @example
    * Long Xiaoxia
@@ -77,7 +77,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   ttsStyle?: string;
   /**
    * @remarks
-   * The volume of the TTS playback. Valid values: 0 to 100. Default value: 0.
+   * The volume of the TTS variable playback. Valid values: 0 to 100. Default value: 0.
    * 
    * @example
    * 55
@@ -85,7 +85,7 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   ttsVolume?: number;
   /**
    * @remarks
-   * The code of the voice.
+   * The voice code.
    * 
    * @example
    * ddddfd
@@ -93,11 +93,12 @@ export class AddModelApplicationRequestTtsConfig extends $dara.Model {
   voiceCode?: string;
   /**
    * @remarks
-   * The type of the voice. Valid values:
+   * The voice type. Valid values:
+   * 
    * ```
-   * SYSTEM: system voice
-   * COSYCLONE: cloned voice
-   * BL-CUSTOM: custom premium cloned voice
+   * SYSTEM: System voice
+   * COSYCLONE: Cloned voice
+   * BL-CUSTOM: Custom premium cloned voice
    * ```
    * 
    * @example
@@ -178,7 +179,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   callConnectedTriggerModel?: boolean;
   /**
    * @remarks
-   * The name of the scenario.
+   * The scenario name.
    * 
    * @example
    * Test scenario
@@ -186,7 +187,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   dyvmsSceneName?: string;
   /**
    * @remarks
-   * The code of the model.
+   * The model code.
    * 
    * This parameter is required.
    * 
@@ -196,7 +197,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   modelCode?: string;
   /**
    * @remarks
-   * The version of the model.
+   * The model version.
    * 
    * @example
    * 1
@@ -204,7 +205,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   modelVersion?: string;
   /**
    * @remarks
-   * Specifies whether to trigger the model upon the first mute event.
+   * Specifies whether to invoke the model upon the first mute event.
    * 
    * @example
    * false
@@ -220,7 +221,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   muteDuration?: number;
   /**
    * @remarks
-   * The number of consecutive mute events required to actively hang up the call.
+   * The number of consecutive mute events required to trigger an automatic hang-up.
    * 
    * @example
    * 5
@@ -237,7 +238,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   prompt?: string;
   /**
    * @remarks
-   * The ID of the qualification.
+   * The qualification ID.
    * 
    * @example
    * 85
@@ -245,7 +246,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   qualificationId?: number;
   /**
    * @remarks
-   * The name of the qualification.
+   * The qualification name.
    * 
    * @example
    * Test qualification
@@ -253,7 +254,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   qualificationName?: string;
   /**
    * @remarks
-   * The URL of the audio recording file for the opening remark. This parameter is required when the opening remark type is set to 1.
+   * The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
    * 
    * @example
    * https://xxxxxxxx.wav
@@ -263,7 +264,7 @@ export class AddModelApplicationRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source. Fixed value: USER.
+   * The source. Set the value to USER.
    * 
    * @example
    * USER
@@ -271,15 +272,15 @@ export class AddModelApplicationRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The content of the speech script.
+   * The speech content.
    * 
    * @example
-   * Test speech script
+   * Test speech
    */
   speechContent?: string;
   /**
    * @remarks
-   * The ID of the speech script.
+   * The speech ID.
    * 
    * @example
    * 88

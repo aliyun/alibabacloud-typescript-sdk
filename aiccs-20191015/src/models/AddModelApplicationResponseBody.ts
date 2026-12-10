@@ -37,7 +37,7 @@ export class AddModelApplicationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 8C93B345-F702-5449-BA7E-7D110D4BF798
@@ -45,7 +45,7 @@ export class AddModelApplicationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API operation is successfully called.
+   * Indicates whether the API operation was called successfully.
    * 
    * @example
    * true

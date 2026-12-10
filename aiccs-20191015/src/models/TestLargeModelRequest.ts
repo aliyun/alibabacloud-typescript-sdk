@@ -21,7 +21,7 @@ export class TestLargeModelRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The user dialog content.
+   * The user conversation content.
    * 
    * @example
    * Hello

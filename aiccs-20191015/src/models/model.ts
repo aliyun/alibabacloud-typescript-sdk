@@ -107,6 +107,7 @@ export { QueryAiCallTaskDetailResponseBodyData } from './QueryAiCallTaskDetailRe
 export { QueryAiCallTaskPageResponseBodyDataList } from './QueryAiCallTaskPageResponseBody';
 export { QueryAiCallTaskPageResponseBodyData } from './QueryAiCallTaskPageResponseBody';
 export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig } from './QueryAiVoiceAgentDetailResponseBody';
+export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig } from './QueryAiVoiceAgentDetailResponseBody';
 export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig } from './QueryAiVoiceAgentDetailResponseBody';
 export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig } from './QueryAiVoiceAgentDetailResponseBody';
 export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChildTaskList } from './QueryAiVoiceAgentDetailResponseBody';
@@ -120,6 +121,7 @@ export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagC
 export { QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig } from './QueryAiVoiceAgentDetailResponseBody';
 export { QueryAiVoiceAgentDetailResponseBodyData } from './QueryAiVoiceAgentDetailResponseBody';
 export { QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigEventConfig } from './QueryAiVoiceAgentDetailNewResponseBody';
+export { QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigHangupConfig } from './QueryAiVoiceAgentDetailNewResponseBody';
 export { QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTransferConfig } from './QueryAiVoiceAgentDetailNewResponseBody';
 export { QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfigTtsConfig } from './QueryAiVoiceAgentDetailNewResponseBody';
 export { QueryAiVoiceAgentDetailNewResponseBodyDataAgentCallConfig } from './QueryAiVoiceAgentDetailNewResponseBody';

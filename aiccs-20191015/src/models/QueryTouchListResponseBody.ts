@@ -13,7 +13,7 @@ export class QueryTouchListResponseBodyResultDataDataExtAttrs extends $dara.Mode
   ani?: string;
   /**
    * @remarks
-   * The called number for both outbound and inbound calls.
+   * The called number for outbound and inbound calls.
    * 
    * @example
    * 05712688****
@@ -22,10 +22,10 @@ export class QueryTouchListResponseBodyResultDataDataExtAttrs extends $dara.Mode
   /**
    * @remarks
    * The satisfaction level. Valid values:
-   * - **2**: 2-level satisfaction.
-   * - **3**: 3-level satisfaction.
-   * - **4**: 4-level satisfaction.
-   * - **5**: 5-level satisfaction.
+   * - **2**: Level 2 satisfaction.
+   * - **3**: Level 3 satisfaction.
+   * - **4**: Level 4 satisfaction.
+   * - **5**: Level 5 satisfaction.
    * 
    * @example
    * 2
@@ -46,7 +46,7 @@ export class QueryTouchListResponseBodyResultDataDataExtAttrs extends $dara.Mode
   evaluationScore?: number;
   /**
    * @remarks
-   * The evaluation Solutions.
+   * The evaluation solutions.
    * 
    * @example
    * 0
@@ -65,7 +65,7 @@ export class QueryTouchListResponseBodyResultDataDataExtAttrs extends $dara.Mode
   evaluationStatus?: number;
   /**
    * @remarks
-   * The first response duration, in seconds.
+   * The first response duration in seconds.
    * 
    * @example
    * 1
@@ -143,7 +143,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   channelId?: string;
   /**
    * @remarks
-   * The touch channel.
+   * The contact channel.
    * 
    * @example
    * 1
@@ -162,7 +162,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
    * The skill group name.
    * 
    * @example
-   * Test1
+   * Test 1
    */
   commonQueueName?: string;
   /**
@@ -175,7 +175,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   depId?: number;
   /**
    * @remarks
-   * The extended fields.
+   * The extended attributes.
    */
   extAttrs?: QueryTouchListResponseBodyResultDataDataExtAttrs;
   /**
@@ -191,12 +191,12 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
    * The feedback.
    * 
    * @example
-   * xxxx
+   * Great service
    */
   feedback?: string;
   /**
    * @remarks
-   * The session pickup time. The value is a timestamp in milliseconds.
+   * The session answer time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1611209971000
@@ -260,7 +260,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   queueId?: number;
   /**
    * @remarks
-   * The agent ID.
+   * The customer service representative ID.
    * 
    * @example
    * 67****
@@ -268,7 +268,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   servicerId?: number;
   /**
    * @remarks
-   * The agent name.
+   * The customer service representative name.
    * 
    * @example
    * 1390000****
@@ -277,9 +277,9 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   /**
    * @remarks
    * The touch status. Valid values:
-   * - **1**: Queued.
+   * - **1**: Entered the queue.
    * - **2**: Agent connected.
-   * - **3**: In call.
+   * - **3**: In progress.
    * - **4**: Ended.
    * 
    * @example
@@ -296,7 +296,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   switchUser?: string;
   /**
    * @remarks
-   * The session receiver.
+   * The session recipient.
    * 
    * @example
    * 67****
@@ -306,12 +306,12 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
    * @remarks
    * The session end reason. Valid values:
    * - **0**: Unknown.
-   * - **1**: Touch unsuccessful.
-   * - **2**: Customer terminated.
-   * - **3**: Agent terminated.
+   * - **1**: Touch failed.
+   * - **2**: Terminated by customer.
+   * - **3**: Terminated by agent.
    * - **4**: Call abnormally interrupted.
-   * - **5**: Transfer terminated.
-   * - **6**: System terminated.
+   * - **5**: Terminated during transfer.
+   * - **6**: Terminated by system.
    * 
    * @example
    * 1
@@ -327,7 +327,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   touchEndReason?: number;
   /**
    * @remarks
-   * The contact ID.
+   * The touch ID.
    * 
    * @example
    * 1386****
@@ -335,7 +335,7 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   touchId?: string;
   /**
    * @remarks
-   * The session duration, in seconds.
+   * The session duration in seconds.
    * 
    * @example
    * 111
@@ -344,8 +344,8 @@ export class QueryTouchListResponseBodyResultDataData extends $dara.Model {
   /**
    * @remarks
    * The touch type. Valid values:
-   * - **1**: Active touch.
-   * - **2**: Passive touch.
+   * - **1**: Outbound touch.
+   * - **2**: Inbound touch.
    * 
    * @example
    * 2
@@ -567,14 +567,14 @@ export class QueryTouchListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The data result.
+   * The result data.
    */
   resultData?: QueryTouchListResponseBodyResultData;
   /**
    * @remarks
    * Indicates whether the API call was successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

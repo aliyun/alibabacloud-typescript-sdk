@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotlineAgentStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code. A value of "Success" indicates that the request succeeded.
+   * The status code. A value of Success indicates that the request is successful.
    * 
    * @example
    * Success
@@ -13,24 +13,24 @@ export class GetHotlineAgentStatusResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Agent status. Valid values:  
-   * - **Offline**  
-   * - **Idle**  
-   * - **Post-processing**  
-   * - **In Call**  
-   * - **Break - Rest**  
-   * - **Break - Meal**  
-   * - **Break - Meeting**  
-   * - **Break - Training**  
+   * The agent status. Valid values:
+   * - **Offline**
+   * - **Idle**
+   * - **Wrap-up**
+   * - **Talking**
+   * - **Break - Rest**
+   * - **Break - Meal**
+   * - **Break - Meeting**
+   * - **Break - Training**
    * - **Break - Coaching**
    * 
    * @example
-   * 通话中
+   * Talking
    */
   data?: string;
   /**
    * @remarks
-   * HTTP status code.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -38,7 +38,7 @@ export class GetHotlineAgentStatusResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Description of the status code.
+   * The status code description.
    * 
    * @example
    * OK
@@ -46,7 +46,7 @@ export class GetHotlineAgentStatusResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -54,9 +54,9 @@ export class GetHotlineAgentStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call succeeded. Valid values:  
-   * - **true**: Succeeded.  
-   * - **false**: Failed.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

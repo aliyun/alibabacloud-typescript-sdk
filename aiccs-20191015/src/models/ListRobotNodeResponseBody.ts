@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRobotNodeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Whether it is an output. Valid values:
+   * Specifies whether to output. Valid values:
    * 
    * - **1**: Yes.
    * - **0**: No.
@@ -16,15 +16,15 @@ export class ListRobotNodeResponseBodyData extends $dara.Model {
   isOutput?: number;
   /**
    * @remarks
-   * Model name.
+   * The model name.
    * 
    * @example
-   * 模型一
+   * Model 1
    */
   modelName?: string;
   /**
    * @remarks
-   * Output ID.
+   * The output ID.
    * 
    * @example
    * 12****
@@ -32,18 +32,18 @@ export class ListRobotNodeResponseBodyData extends $dara.Model {
   nodeIdentifier?: string;
   /**
    * @remarks
-   * Node name.
+   * The node name.
    * 
    * @example
-   * 理财
+   * Wealth management
    */
   nodeName?: string;
   /**
    * @remarks
-   * Flow name.
+   * The process name.
    * 
    * @example
-   * 开场白
+   * Opening
    */
   processName?: string;
   static names(): { [key: string]: string } {
@@ -78,7 +78,7 @@ export class ListRobotNodeResponseBodyData extends $dara.Model {
 export class ListRobotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Request status code. A return value of OK indicates that the request succeeded.
+   * The request status code. A value of OK indicates that the request is successful.
    * 
    * @example
    * Ok
@@ -86,12 +86,12 @@ export class ListRobotNodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * List of robot nodes.
+   * The list of robot nodes.
    */
   data?: ListRobotNodeResponseBodyData[];
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * Ok
@@ -99,7 +99,7 @@ export class ListRobotNodeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
@@ -107,8 +107,8 @@ export class ListRobotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Whether the API invocation succeeded. Valid values:
-   * - **true**: Succeeded.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

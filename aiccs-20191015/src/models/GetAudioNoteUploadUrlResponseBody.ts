@@ -69,7 +69,7 @@ export class GetAudioNoteUploadUrlResponseBodyData extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The authorization licensing key.
+   * The authorization key.
    * 
    * @example
    * text
@@ -77,7 +77,7 @@ export class GetAudioNoteUploadUrlResponseBodyData extends $dara.Model {
   securityToken?: string;
   /**
    * @remarks
-   * The signature of the temporary upload credential, used to verify legitimacy during upload.
+   * The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.
    * 
    * @example
    * oss sig text
@@ -135,7 +135,7 @@ export class GetAudioNoteUploadUrlResponseBodyData extends $dara.Model {
 export class GetAudioNoteUploadUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed reason why access is denied.
+   * The details of the access denial.
    * 
    * @example
    * None
@@ -156,7 +156,7 @@ export class GetAudioNoteUploadUrlResponseBody extends $dara.Model {
   data?: GetAudioNoteUploadUrlResponseBodyData;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * OK

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDepartmentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 indicates that the request succeeded.
+   * The status code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -13,8 +13,8 @@ export class DeleteDepartmentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the operation succeeded. Valid values:
-   * - **true**: Succeeded
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example
@@ -31,7 +31,7 @@ export class DeleteDepartmentResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Description of the status code.
+   * The status message.
    * 
    * @example
    * seccessful
@@ -47,8 +47,8 @@ export class DeleteDepartmentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API was invoked successfully. Valid values:
-   * - **true**: Succeeded.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

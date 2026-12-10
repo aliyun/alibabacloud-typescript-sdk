@@ -13,7 +13,7 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The application code. This parameter is used when the creation source is engine creation.
+   * The application code. This parameter is used when the creation source is engine.
    * 
    * @example
    * 025****C98
@@ -46,9 +46,9 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
    * @remarks
    * The validity period type for outbound calls. Valid values:
    * 
-   * - 0: Permanently valid.
-   * - 1: Valid for a specified period after import.
-   * - 2: Valid until a specified time.
+   * 0: Long-term valid.
+   * 1: Valid for a period of time after import.
+   * 2: Valid until a specified time.
    * 
    * @example
    * 0
@@ -109,7 +109,7 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
    * 
    * - true: Yes.
    * 
-   * - false (default): No.
+   * - false: No. Default value.
    * 
    * @example
    * false
@@ -118,7 +118,7 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The number type. This parameter is used when the creation source is engine creation. Valid values:
+   * The number type. This parameter is used when the creation source is engine. Valid values:
    * 
    * - 0: Alibaba Cloud number.
    * 
@@ -144,7 +144,7 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
   source?: number;
   /**
    * @remarks
-   * The start method. Valid values:
+   * The start mode. Valid values:
    * 
    * - IMMEDIATE: Starts immediately.
    * 
@@ -171,12 +171,12 @@ export class CreateAiCallTaskShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Test task
+   * TestTask
    */
   taskName?: string;
   /**
    * @remarks
-   * The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+   * The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
    * 
    * @example
    * 12313123133

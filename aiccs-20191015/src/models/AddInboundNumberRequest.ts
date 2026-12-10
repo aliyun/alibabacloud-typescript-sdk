@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddInboundNumberRequest extends $dara.Model {
   /**
    * @remarks
-   * The code of the large language model application.
+   * The large language model application code.
    * 
    * This parameter is required.
    * 
@@ -22,9 +22,7 @@ export class AddInboundNumberRequest extends $dara.Model {
   inboundNumbers?: string[];
   /**
    * @remarks
-   * The line type. Valid values:
-   * - 1: Cloud communication resource.
-   * - 2: Customer-provided line.
+   * The line type. Valid values: 1: Cloud communication resource. 2: Customer-provided line.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotlineGroupDetailReportResponseBodyDataColumns extends $dara.Model {
   /**
    * @remarks
-   * Metric.
+   * The metric.
    * 
    * @example
    * skillGroupName
@@ -13,10 +13,10 @@ export class GetHotlineGroupDetailReportResponseBodyDataColumns extends $dara.Mo
   key?: string;
   /**
    * @remarks
-   * Metric description.
+   * The metric description.
    * 
    * @example
-   * 技能组名称
+   * Skill group name
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -45,12 +45,12 @@ export class GetHotlineGroupDetailReportResponseBodyDataColumns extends $dara.Mo
 export class GetHotlineGroupDetailReportResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Description of returned columns.
+   * The descriptions of the returned columns.
    */
   columns?: GetHotlineGroupDetailReportResponseBodyDataColumns[];
   /**
    * @remarks
-   * Current page.
+   * The current page number.
    * 
    * @example
    * 1
@@ -58,7 +58,7 @@ export class GetHotlineGroupDetailReportResponseBodyData extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * Number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -66,12 +66,12 @@ export class GetHotlineGroupDetailReportResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Returned data results.
+   * The returned data results.
    */
   rows?: { [key: string]: any }[];
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 9
@@ -115,7 +115,7 @@ export class GetHotlineGroupDetailReportResponseBodyData extends $dara.Model {
 export class GetHotlineGroupDetailReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Status code. A return value of "Success" indicates that the request succeeded.
+   * The status code. A value of Success indicates that the request is successful.
    * 
    * @example
    * Success
@@ -123,12 +123,12 @@ export class GetHotlineGroupDetailReportResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Query result data.
+   * The query result data.
    */
   data?: GetHotlineGroupDetailReportResponseBodyData;
   /**
    * @remarks
-   * Description of the status code.
+   * The description of the status code.
    * 
    * @example
    * successful
@@ -136,7 +136,7 @@ export class GetHotlineGroupDetailReportResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -144,8 +144,8 @@ export class GetHotlineGroupDetailReportResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API was invoked successfully. Valid values:
-   * - **true**: Succeeded.
+   * Specifies whether the operation was called successfully. Valid values:
+   * - **true**: Successful.
    * - **false**: Failed.
    * 
    * @example

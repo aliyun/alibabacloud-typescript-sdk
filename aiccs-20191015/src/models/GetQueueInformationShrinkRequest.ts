@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetQueueInformationShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page. The value must be greater than **0**. Default value: **1**.
+   * The current page number. The value must be greater than **0**. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,12 +13,12 @@ export class GetQueueInformationShrinkRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * List of department IDs.
+   * The list of department IDs.
    */
   depIdsShrink?: string;
   /**
    * @remarks
-   * End UNIX timestamp. Unit: milliseconds.
+   * The end timestamp. Unit: milliseconds.
    * 
    * @example
    * 1617761765000
@@ -26,7 +26,7 @@ export class GetQueueInformationShrinkRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * Specifies whether to query by department grouping. Default value: **false**. Valid values:
+   * Specifies whether to group query results by department. Default value: **false**. Valid values:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -37,7 +37,8 @@ export class GetQueueInformationShrinkRequest extends $dara.Model {
   existDepartmentGrouping?: boolean;
   /**
    * @remarks
-   * Specifies whether to query data grouped by skill group. Default value: **false**. Valid values:
+   * Specifies whether to group query results by skill group. Default value: **false**. Valid values:
+   * 
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -52,9 +53,8 @@ export class GetQueueInformationShrinkRequest extends $dara.Model {
   groupIdsShrink?: string;
   /**
    * @remarks
-   * The Artificial Intelligence Cloud Call Service (AICCS) instance ID.
-   * 
-   * You can obtain it from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID from the **Instances** page in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -72,7 +72,7 @@ export class GetQueueInformationShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start UNIX timestamp. Unit: milliseconds.
+   * The start timestamp. Unit: milliseconds.
    * 
    * @example
    * 1615083365000

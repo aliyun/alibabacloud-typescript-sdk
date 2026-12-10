@@ -13,7 +13,7 @@ export class CreateAgentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The agent ID.
+   * The ID of the agent.
    * 
    * @example
    * 2578****
@@ -37,7 +37,7 @@ export class CreateAgentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * EE338D98-9BD3-4413-B165
@@ -45,7 +45,7 @@ export class CreateAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the operation was called successfully. Valid values:
+   * Indicates whether the operation was called successfully. Valid values:
    * - **true**: The call was successful.
    * - **false**: The call failed.
    * 

@@ -21,7 +21,7 @@ export class SubmitAudioNoteResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the audio note task returned after a successful submission, which is the CallId in the subsequent asynchronous audio note result callback.
+   * The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.
    * 
    * @example
    * 100000000000000001_100000000000000002
@@ -45,7 +45,7 @@ export class SubmitAudioNoteResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API operation was successful.
+   * Indicates whether the API call was successful.
    * 
    * @example
    * true

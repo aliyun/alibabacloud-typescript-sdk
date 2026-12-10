@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAiOutboundTaskRequestRecallRule extends $dara.Model {
   /**
    * @remarks
-   * The number of retries. Valid values: **1 to 3**.
+   * The number of recalls. Valid values: **1 to 3**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class CreateAiOutboundTaskRequestRecallRule extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The retry interval. Valid values: **1 to 60**. Unit: minutes.
+   * The recall interval. Valid values: **1 to 60**. Unit: minutes.
    * 
    * @example
    * 1
@@ -53,10 +53,10 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   concurrentRate?: number;
   /**
    * @remarks
-   * The task description. The description can be up to 100 characters in length.
+   * The task description. The description must be 0 to 100 characters in length.
    * 
    * @example
-   * RealEstateSales
+   * Real estate sales
    */
   description?: string;
   /**
@@ -73,7 +73,7 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   executionTime?: string;
   /**
    * @remarks
-   * The fixed call ratio for predictive outbound calls. Valid values: **≥ 1**.
+   * The fixed outbound call ratio for predictive outbound calls. Valid values: **≥1**.
    * 
    * @example
    * 1.5
@@ -81,7 +81,7 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   forecastCallRate?: number;
   /**
    * @remarks
-   * The skill group ID (for predictive outbound calls) or IVR ID (for automatic outbound calls). You can obtain this information from the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The ID of the corresponding skill group (for predictive outbound calls) or the IVR ID (for automatic outbound calls). You can obtain the information in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -91,8 +91,8 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   handlerId?: number;
   /**
    * @remarks
-   * The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-   * You can obtain the instance ID from **Instance Management** in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+   * The AICCS instance ID.
+   * You can obtain the ID in the **Instance management** section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
    * 
    * This parameter is required.
    * 
@@ -107,14 +107,14 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * TestTask
+   * Test task
    */
   name?: string;
   /**
    * @remarks
    * The callee number deduplication policy. Valid values:
    * - **0**: deduplicate within the task.
-   * - **1**: no deduplication.
+   * - **1**: do not deduplicate.
    * 
    * This parameter is required.
    * 
@@ -124,7 +124,7 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   numRepeated?: number;
   /**
    * @remarks
-   * The outbound caller numbers.
+   * The caller numbers for outbound calls.
    * 
    * > The numbers must be purchased numbers. Separate multiple numbers with commas (,).
    * 
@@ -133,9 +133,9 @@ export class CreateAiOutboundTaskRequest extends $dara.Model {
   outboundNums?: string[];
   /**
    * @remarks
-   * The failed call retry policy.
+   * The recall policy for failed calls.
    * 
-   * > If the value is empty, no retry is performed.
+   * > If this parameter is left empty, no recall is performed.
    */
   recallRule?: CreateAiOutboundTaskRequestRecallRule;
   /**
