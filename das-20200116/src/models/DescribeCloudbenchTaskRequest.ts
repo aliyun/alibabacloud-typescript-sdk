@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudbenchTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The task ID. You can call the [DescribeCloudBenchTasks](https://help.aliyun.com/document_detail/230670.html) operation to obtain the task ID.
+   * The task ID. You can obtain the task ID by calling the [DescribeCloudBenchTasks](https://help.aliyun.com/document_detail/230670.html) operation.
    * 
    * This parameter is required.
    * 

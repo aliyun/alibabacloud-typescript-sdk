@@ -29,7 +29,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
   db?: string;
   /**
    * @remarks
-   * The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.
+   * The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.
    * 
    * @example
    * 0
@@ -88,7 +88,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
    * The logical database ID.
    * 
    * @example
-   * xxxxx
+   * 58275984
    */
   logicId?: string;
   /**
@@ -150,7 +150,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The number of joins that perform table scans without using indexes.
-   * >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+   * >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
    * 
    * @example
    * 0
@@ -175,7 +175,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The number of joins without keys that check for key usage after each row.
-   * >Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+   * >Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
    * 
    * @example
    * 0
@@ -199,7 +199,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
   sortMergePasses?: number;
   /**
    * @remarks
-   * The number of sorts that use a range.
+   * The number of sorts performed using a range.
    * 
    * @example
    * 0
@@ -231,7 +231,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
   sql?: string;
   /**
    * @remarks
-   * The SQL ID.
+   * The SQL statement ID.
    * 
    * @example
    * 651b56fe9418d48edb8fdf0980ec****
@@ -355,7 +355,7 @@ export class GetPfsSqlSampleResponseBodyData extends $dara.Model {
 export class GetPfsSqlSampleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The status code returned.
    * 
    * @example
    * 200

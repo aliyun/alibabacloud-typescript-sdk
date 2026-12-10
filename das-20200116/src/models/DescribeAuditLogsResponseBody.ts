@@ -21,7 +21,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   clientPort?: string;
   /**
    * @remarks
-   * The client type.
+   * The type of the client.
    * 
    * @example
    * mysql
@@ -61,7 +61,10 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   effectRow?: number;
   /**
    * @remarks
-   * The execution status. Valid values: 0: Failed. 1: Successful.
+   * The execution status. Valid values:
+   * 
+   * - 0: Failed.
+   * - 1: Succeeded.
    * 
    * @example
    * 1
@@ -93,7 +96,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   inWhiteList?: boolean;
   /**
    * @remarks
-   * The instance audit status.
+   * The audit status of the instance.
    * 
    * @example
    * 2
@@ -109,7 +112,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   instanceDescription?: string;
   /**
    * @remarks
-   * The instance alias.
+   * The alias of the instance.
    * 
    * @example
    * test-instance-003
@@ -119,9 +122,9 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
    * @remarks
    * The network type. Valid values:
    * 
-   * **default**: Non-Alibaba Cloud services. This is the default value.
+   * - **default**: Non-Alibaba Cloud services. This is the default value.
    * 
-   * **aliyun**: Alibaba Cloud services.
+   * - **aliyun**: Alibaba Cloud services.
    * 
    * @example
    * aliyun
@@ -145,7 +148,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   logTime?: number;
   /**
    * @remarks
-   * The raw log content.
+   * The content of the raw log.
    * 
    * @example
    * success
@@ -169,7 +172,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   ossObjectKey?: string;
   /**
    * @remarks
-   * The MaxCompute package name.
+   * The name of the MaxCompute package.
    * 
    * @example
    * test01
@@ -177,7 +180,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   packageName?: string;
   /**
    * @remarks
-   * The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.
+   * The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.
    * 
    * @example
    * RDS
@@ -185,7 +188,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The ID of the product to which the data object belongs. Valid values:
+   * The ID of the service to which the data object belongs. Valid values:
    * 
    * - 3: ADB-MYSQL
    * - 5: RDS
@@ -209,7 +212,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   ruleCategory?: string;
   /**
    * @remarks
-   * The audit rule ID.
+   * The ID of the audit rule.
    * 
    * @example
    * 9953411
@@ -258,6 +261,7 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The risk level. Valid values:
+   * 
    * - **1**: Low risk.
    * - **2**: Medium risk.
    * - **3**: High risk.
@@ -268,7 +272,8 @@ export class DescribeAuditLogsResponseBodyItems extends $dara.Model {
   warnLevel?: string;
   /**
    * @remarks
-   * The risk level name. Valid values:
+   * The name of the risk level. Valid values:
+   * 
    * - Low risk.
    * - Medium risk.
    * - High risk.
@@ -384,7 +389,7 @@ export class DescribeAuditLogsResponseBody extends $dara.Model {
   items?: DescribeAuditLogsResponseBodyItems[];
   /**
    * @remarks
-   * The number of entries per page in the paged query.
+   * The number of entries per page for paging in a paged query.
    * 
    * @example
    * 10

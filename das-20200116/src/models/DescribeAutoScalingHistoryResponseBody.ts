@@ -7,10 +7,10 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
    * @remarks
    * The error code returned by the internal scaling task. Valid values:
    * 
-   * - **Insufficient_Balance**: The account balance is insufficient or there are unpaid orders.
-   * - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specification has been reached.
-   * - **Control_Error_Timeout_Msg**: The control task timed out.
-   * - **Invoke_Rds_Api_Error_Msg**: Failed to call the RDS API.
+   * - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
+   * - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
+   * - **Control_Error_Timeout_Msg**: The management and control task timed out.
+   * - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
    * 
    * @example
    * Insufficient_Balance
@@ -26,7 +26,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   originCore?: number;
   /**
    * @remarks
-   * The original instance type.
+   * The original instance type code.
    * 
    * @example
    * mysql.n2.large.2c
@@ -42,9 +42,9 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   originMemory?: number;
   /**
    * @remarks
-   * The type of the automatic performance extension task. Valid values:
-   * - **SCALE_UP**: Automatic specification extension.
-   * - **SCALE_DOWN**: Automatic specification scale-down.
+   * The task type for automatic scaling for performance optimization. Valid values:
+   * - **SCALE_UP**: Automatic scale-up.
+   * - **SCALE_DOWN**: Automatic scale-down.
    * 
    * @example
    * SCALE_UP
@@ -60,7 +60,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   targetCore?: number;
   /**
    * @remarks
-   * The target instance type.
+   * The target instance type code.
    * 
    * @example
    * mysql.n2.xlarge.2c
@@ -76,9 +76,9 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   targetMemory?: number;
   /**
    * @remarks
-   * The task execution status. Valid values:
-   * - **true**: The task was executed successfully.
-   * - **false**: The task failed.
+   * The execution status of the task. Valid values:
+   * - **true**: The execution was successful.
+   * - **false**: The execution failed.
    * 
    * @example
    * true
@@ -86,7 +86,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   taskExcuteStatus?: boolean;
   /**
    * @remarks
-   * The task execution time. The value is a UNIX timestamp. Unit: milliseconds.
+   * The task execution time. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1684830763000
@@ -134,7 +134,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
 export class DescribeAutoScalingHistoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The Redis bandwidth elastic scaling history records. This parameter is not supported.
+   * The Redis bandwidth elastic scaling history. This feature is not supported.
    */
   bandwidth?: { [key: string]: any }[];
   /**
@@ -147,22 +147,22 @@ export class DescribeAutoScalingHistoryResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The Redis resource scaling history records. This parameter is not supported.
+   * The Redis resource scaling history. This feature is not supported.
    */
   resource?: { [key: string]: any }[];
   /**
    * @remarks
-   * The Redis automatic shard scaling history records. This parameter is not supported.
+   * The Redis automatic shard scaling history. This feature is not supported.
    */
   shard?: { [key: string]: any }[];
   /**
    * @remarks
-   * The automatic performance extension history records.
+   * The history of automatic scaling for performance optimization.
    */
   specHistory?: DescribeAutoScalingHistoryResponseBodyDataSpecHistory[];
   /**
    * @remarks
-   * The storage expansion history records. This parameter is not supported.
+   * The storage expansion history. This feature is not supported.
    */
   storage?: { [key: string]: any }[];
   static names(): { [key: string]: string } {
@@ -222,12 +222,12 @@ export class DescribeAutoScalingHistoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The elastic scaling history records.
+   * The elastic scaling history.
    */
   data?: DescribeAutoScalingHistoryResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The message returned by the request.
    * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example

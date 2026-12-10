@@ -30,7 +30,7 @@ export class GetPfsSqlSampleRequest extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.
+   * > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.
    * 
    * @example
    * r-x****-db-0
@@ -38,7 +38,7 @@ export class GetPfsSqlSampleRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The SQL ID.
+   * The SQL statement ID.
    * 
    * @example
    * 651b56fe9418d48edb8fdf0980ec****

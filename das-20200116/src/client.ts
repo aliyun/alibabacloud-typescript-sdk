@@ -1426,12 +1426,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data audit alert logs to facilitate alert search and processing.
+   * Queries a list of data audit alert logs to facilitate alert search and alert processing.
    * 
    * @remarks
-   * To use this operation, you must meet the following prerequisites:
-   * - When using the Alibaba Cloud or DAS SDK, use the latest version.
-   * - When using the SDK to call DAS, specify the region as cn-shanghai.
+   * To use this operation, the following prerequisites must be met:
+   * - If you use the Alibaba Cloud or DAS SDK, use the latest version.
+   * - When you use the SDK to call DAS, you must set the region to cn-shanghai.
    * 
    * @param request - DescribeAuditLogsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1562,12 +1562,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data audit alert logs to facilitate alert search and processing.
+   * Queries a list of data audit alert logs to facilitate alert search and alert processing.
    * 
    * @remarks
-   * To use this operation, you must meet the following prerequisites:
-   * - When using the Alibaba Cloud or DAS SDK, use the latest version.
-   * - When using the SDK to call DAS, specify the region as cn-shanghai.
+   * To use this operation, the following prerequisites must be met:
+   * - If you use the Alibaba Cloud or DAS SDK, use the latest version.
+   * - When you use the SDK to call DAS, you must set the region to cn-shanghai.
    * 
    * @param request - DescribeAuditLogsRequest
    * @returns DescribeAuditLogsResponse
@@ -1630,12 +1630,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the elastic scaling history of an instance.
+   * Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.
    * 
    * @remarks
-   * - Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.
-   * - When using the Alibaba Cloud or DAS SDK, use the latest version.
-   * - When you invoke DAS by using the SDK, set the region to cn-shanghai.
+   * - Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.
+   * - Use the latest version of the Alibaba Cloud or DAS SDK.
+   * - When you use an SDK to invoke DAS, set the region to cn-shanghai.
    * 
    * @param request - DescribeAutoScalingHistoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1662,12 +1662,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the elastic scaling history of an instance.
+   * Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.
    * 
    * @remarks
-   * - Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.
-   * - When using the Alibaba Cloud or DAS SDK, use the latest version.
-   * - When you invoke DAS by using the SDK, set the region to cn-shanghai.
+   * - Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.
+   * - Use the latest version of the Alibaba Cloud or DAS SDK.
+   * - When you use an SDK to invoke DAS, set the region to cn-shanghai.
    * 
    * @param request - DescribeAutoScalingHistoryRequest
    * @returns DescribeAutoScalingHistoryResponse
@@ -1811,7 +1811,7 @@ export default class Client extends OpenApi {
    * Queries the list of stress testing tasks.
    * 
    * @remarks
-   * Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+   * Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
    * 
    * @param request - DescribeCloudBenchTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1865,7 +1865,7 @@ export default class Client extends OpenApi {
    * Queries the list of stress testing tasks.
    * 
    * @remarks
-   * Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+   * Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
    * 
    * @param request - DescribeCloudBenchTasksRequest
    * @returns DescribeCloudBenchTasksResponse
@@ -1876,10 +1876,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a stress testing task.
+   * Queries stress testing tasks.
    * 
    * @remarks
-   * Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+   * Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
    * 
    * @param request - DescribeCloudbenchTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1910,10 +1910,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a stress testing task.
+   * Queries stress testing tasks.
    * 
    * @remarks
-   * Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+   * Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
    * 
    * @param request - DescribeCloudbenchTaskRequest
    * @returns DescribeCloudbenchTaskResponse
@@ -2624,15 +2624,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.
+   * Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.
    * 
    * @remarks
-   * - InstanceId is the instance ID. This parameter is required.
-   * - StartTime and EndTime specify the time range for the query. These parameters are required.
-   * - Settings PageNumber and PageSize to retrieve results by paging.
-   * - Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.
-   * - Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-   * <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice>
+   * - `InstanceId` is the instance ID and is a required parameter.
+   * - `StartTime` and `EndTime` specify the time range for the query and are required parameters.
+   * - You can specify the Settings for `PageNumber` and `PageSize` to obtain results through paging.
+   * - You can use the `OrderBy` parameter to sort the results. For sortable fields, see References.
+   * - You can use the `Filters` parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+   * <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice>
    * 
    * @param request - DescribeSlowLogRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2697,15 +2697,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.
+   * Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.
    * 
    * @remarks
-   * - InstanceId is the instance ID. This parameter is required.
-   * - StartTime and EndTime specify the time range for the query. These parameters are required.
-   * - Settings PageNumber and PageSize to retrieve results by paging.
-   * - Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.
-   * - Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
-   * <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice>
+   * - `InstanceId` is the instance ID and is a required parameter.
+   * - `StartTime` and `EndTime` specify the time range for the query and are required parameters.
+   * - You can specify the Settings for `PageNumber` and `PageSize` to obtain results through paging.
+   * - You can use the `OrderBy` parameter to sort the results. For sortable fields, see References.
+   * - You can use the `Filters` parameter to further refine the query conditions, such as filtering by host address or SQL ID.
+   * <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice>
    * 
    * @param request - DescribeSlowLogRecordsRequest
    * @returns DescribeSlowLogRecordsResponse
@@ -2716,15 +2716,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves slow query log statistics information.
+   * Queries slow query log statistics information.
    * 
    * @remarks
    * *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
-   * You must meet the following prerequisites before you invoke this operation:
-   * - The requested instance has Alibaba Cloud Managed Services enabled.
-   * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
-   * - When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-   * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
+   * Before you invoke this operation, ensure that the following prerequisites are met:
+   * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
+   * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+   * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+   * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
    * 
    * @param request - DescribeSlowLogStatisticRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2795,15 +2795,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves slow query log statistics information.
+   * Queries slow query log statistics information.
    * 
    * @remarks
    * *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
-   * You must meet the following prerequisites before you invoke this operation:
-   * - The requested instance has Alibaba Cloud Managed Services enabled.
-   * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
-   * - When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
-   * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
+   * Before you invoke this operation, ensure that the following prerequisites are met:
+   * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
+   * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+   * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
+   * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
    * 
    * @param request - DescribeSlowLogStatisticRequest
    * @returns DescribeSlowLogStatisticResponse
@@ -3438,11 +3438,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询明细数据列表
+   * Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.
    * 
    * @remarks
-   * 本接口仅适用于 Lindorm 实例。
-   * * 使用阿里云或 DAS 的 SDK 时，建议使用最新版本。
+   * This operation is applicable only to Lindorm instances.
+   * * Use the latest version of the Alibaba Cloud or DAS SDK.
    * 
    * @param request - DescribeTopKeysRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3497,11 +3497,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询明细数据列表
+   * Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.
    * 
    * @remarks
-   * 本接口仅适用于 Lindorm 实例。
-   * * 使用阿里云或 DAS 的 SDK 时，建议使用最新版本。
+   * This operation is applicable only to Lindorm instances.
+   * * Use the latest version of the Alibaba Cloud or DAS SDK.
    * 
    * @param request - DescribeTopKeysRequest
    * @returns DescribeTopKeysResponse
@@ -4851,10 +4851,10 @@ export default class Client extends OpenApi {
    * @remarks
    * To use this operation, the following prerequisites must be met:
    * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
-   * - Specify cn-shanghai as the region when you use the SDK to call DAS.
-   * - This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
+   * - When you use the SDK to call DAS, you must set the region to cn-shanghai.
+   * - The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
    * - Log indexing is enabled for the instance.
-   * > The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
+   * > The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
    * 
    * @param request - GetDasSQLLogHotDataRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4862,6 +4862,11 @@ export default class Client extends OpenApi {
    */
   async getDasSQLLogHotDataWithOptions(request: $_model.GetDasSQLLogHotDataRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDasSQLLogHotDataResponse> {
     request.validate();
+    let query = { };
+    if (!$dara.isNull(request.filters)) {
+      query["Filters"] = request.filters;
+    }
+
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.accountName)) {
       body["AccountName"] = request.accountName;
@@ -4976,6 +4981,7 @@ export default class Client extends OpenApi {
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
       body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
@@ -4998,10 +5004,10 @@ export default class Client extends OpenApi {
    * @remarks
    * To use this operation, the following prerequisites must be met:
    * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
-   * - Specify cn-shanghai as the region when you use the SDK to call DAS.
-   * - This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
+   * - When you use the SDK to call DAS, you must set the region to cn-shanghai.
+   * - The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
    * - Log indexing is enabled for the instance.
-   * > The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
+   * > The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
    * 
    * @param request - GetDasSQLLogHotDataRequest
    * @returns GetDasSQLLogHotDataResponse
@@ -5087,9 +5093,9 @@ export default class Client extends OpenApi {
    * Queries the deadlock details of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * - This operation is applicable only to ApsaraDB RDS for SQL Server instances.
-   * - If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.
-   * - If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.
+   * This operation is applicable only to ApsaraDB RDS for SQL Server instances.
+   * * Use the latest version of the Alibaba Cloud or DAS SDK.
+   * * When you use the SDK to call DAS, set the region to cn-shanghai.
    * 
    * @param request - GetDeadLockDetailListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5143,9 +5149,9 @@ export default class Client extends OpenApi {
    * Queries the deadlock details of an ApsaraDB RDS for SQL Server instance.
    * 
    * @remarks
-   * - This operation is applicable only to ApsaraDB RDS for SQL Server instances.
-   * - If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.
-   * - If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.
+   * This operation is applicable only to ApsaraDB RDS for SQL Server instances.
+   * * Use the latest version of the Alibaba Cloud or DAS SDK.
+   * * When you use the SDK to call DAS, set the region to cn-shanghai.
    * 
    * @param request - GetDeadLockDetailListRequest
    * @returns GetDeadLockDetailListResponse
@@ -6444,14 +6450,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the SQL sample data for the Performance Insight (New Version) feature.
+   * Queries the SQL sample data for the Performance Insight (New Version) feature.
    * 
    * @remarks
    * Before you call this operation, ensure that the following prerequisites are met:
-   * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
-   * - When you use the SDK to call DAS, set the region to cn-shanghai.
-   * - The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
-   * - The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
+   * - When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+   * - When using an SDK to call DAS, set the region to cn-shanghai.
+   * - The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
+   * - The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
    * 
    * @param request - GetPfsSqlSampleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6498,14 +6504,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the SQL sample data for the Performance Insight (New Version) feature.
+   * Queries the SQL sample data for the Performance Insight (New Version) feature.
    * 
    * @remarks
    * Before you call this operation, ensure that the following prerequisites are met:
-   * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
-   * - When you use the SDK to call DAS, set the region to cn-shanghai.
-   * - The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
-   * - The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
+   * - When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+   * - When using an SDK to call DAS, set the region to cn-shanghai.
+   * - The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
+   * - The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
    * 
    * @param request - GetPfsSqlSampleRequest
    * @returns GetPfsSqlSampleResponse

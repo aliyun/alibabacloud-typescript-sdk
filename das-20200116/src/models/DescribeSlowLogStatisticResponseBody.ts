@@ -95,7 +95,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends $
   maxRowsSent?: number[];
   /**
    * @remarks
-   * The maximum RT. Unit: milliseconds.
+   * The maximum response time. Unit: milliseconds.
    */
   maxRt?: number[];
   /**
@@ -237,7 +237,8 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag extends $dar
   /**
    * @remarks
    * The remarks.
-   * The remarks must be 1 to 300 characters in length.
+   * 
+   * The value must be 1 to 300 characters in length.
    * 
    * @example
    * DBA archiving
@@ -245,7 +246,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag extends $dar
   comments?: string;
   /**
    * @remarks
-   * The SQL ID.
+   * The SQL statement ID.
    * 
    * @example
    * a3931d8c3a9315dd5ed016d71cf*****
@@ -295,7 +296,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogsTrend extends $dara
   timestamp?: number;
   /**
    * @remarks
-   * The value of the filter key.
+   * The value of the filter parameter.
    * 
    * @example
    * tf-testacc-oos-parameter
@@ -335,10 +336,11 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   accountName?: string;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The average CPU time, in milliseconds.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
-   * -
+   * 0
    */
   avgCPUTime?: number;
   /**
@@ -352,7 +354,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of documents scanned.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 10000
@@ -369,7 +371,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of I/O writes.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -378,7 +380,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of index entries scanned.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 20000
@@ -387,7 +389,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of rows affected by the last statement.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -395,10 +397,11 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgLastRowsCountAffected?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The average lock wait time, in milliseconds.
+   * > Supported only by MySQL and PostgreSQL editions.
    * 
    * @example
-   * -
+   * 0
    */
   avgLockTime?: number;
   /**
@@ -412,7 +415,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of logical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -421,7 +424,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of physical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -429,10 +432,10 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgPhysicalIOReads?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The average query time. Unit: milliseconds.
    * 
    * @example
-   * -
+   * 0
    */
   avgQueryTime?: number;
   /**
@@ -445,7 +448,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgQueryTimeSeconds?: number;
   /**
    * @remarks
-   * The average size of the request, in bytes (valid only for Redis).
+   * The average size of the request, in bytes. This parameter is valid only for Redis.
    * 
    * @example
    * 0
@@ -453,7 +456,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgRequestSize?: number;
   /**
    * @remarks
-   * The average response size, in bytes (valid only for Redis).
+   * The average response size, in bytes. This parameter is valid only for Redis.
    * 
    * @example
    * 0
@@ -462,7 +465,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of returned rows.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 1
@@ -479,7 +482,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The average number of affected rows.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -519,16 +522,18 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   avgScnt?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The CPU time, in milliseconds.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
-   * -
+   * 0
    */
   CPUTime?: number;
   /**
    * @remarks
    * The CPU query time, in seconds.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * 
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 456
@@ -536,7 +541,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   CPUTimeSeconds?: number;
   /**
    * @remarks
-   * The client IP address in the query.
+   * The IP address of the client in the query.
    * 
    * @example
    * 10.57.84.109
@@ -544,7 +549,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   clientIp?: string;
   /**
    * @remarks
-   * The executed command (valid only for Redis).
+   * The executed command. This parameter is valid only for Redis.
    * 
    * @example
    * systemctl restart nginx.service
@@ -553,7 +558,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The slow query statement.
-   * > This parameter is supported only by ApsaraDB for Tair (Redis OSS-Compatible) database instances.
+   * > Supported only by ApsaraDB for Tair (Redis OSS-compatible) database instances.
    * 
    * @example
    * SELECT b?.id,b?.t?,b?.id,b?.t? FROM testtb? b? JOIN testtb? b? ON b?.id=b?.id WHERE b?.t? LIKE ? ORDER BY b?.t? DESC
@@ -593,7 +598,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   database?: string;
   /**
    * @remarks
-   * The database ID (valid only for Redis).
+   * The database ID. This parameter is valid only for Redis.
    * 
    * @example
    * 0
@@ -610,7 +615,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of documents scanned.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 2000000
@@ -618,7 +623,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   docExamined?: number;
   /**
    * @remarks
-   * The number of documents scanned when the MongoDB operation is executed.
+   * The number of documents scanned when the MongoDB operation was executed.
    * 
    * @example
    * 1
@@ -626,9 +631,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   docsExamined?: number;
   /**
    * @remarks
-   * The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 instance.
+   * The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.
    * 
-   * > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
    * 
    * @example
    * 10
@@ -636,7 +641,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   frows?: number;
   /**
    * @remarks
-   * The trend chart data.
+   * The trend chart data. This parameter is assigned a value only when `doFillTrend=true` is explicitly passed in the filters. This parameter is not recommended.
    */
   histogram?: DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram;
   /**
@@ -650,7 +655,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The ID of the host instance.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * mongo-abc123456
@@ -659,7 +664,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of I/O writes.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -675,8 +680,8 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   insName?: string;
   /**
    * @remarks
-   * The role of the instance.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * The instance role.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * __system
@@ -693,7 +698,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of rows affected by the last statement.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -701,10 +706,11 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   lastRowsCountAffected?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The lock wait time, in milliseconds.
+   * > Supported only by MySQL and PostgreSQL editions.
    * 
    * @example
-   * -
+   * 0
    */
   lockTime?: number;
   /**
@@ -718,7 +724,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of logical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -726,10 +732,11 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   logicalIOReads?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The maximum CPU time, in milliseconds.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
-   * -
+   * 0
    */
   maxCPUTime?: number;
   /**
@@ -743,7 +750,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of documents scanned.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 1000000
@@ -760,7 +767,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of I/O writes.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -769,7 +776,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of index entries scanned.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 2000000
@@ -778,7 +785,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of rows affected by the last statement.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -786,10 +793,10 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxLastRowsCountAffected?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The maximum lock wait time. Unit: milliseconds.
    * 
    * @example
-   * -
+   * 0
    */
   maxLockTime?: number;
   /**
@@ -803,7 +810,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of logical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -812,7 +819,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of physical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -820,10 +827,10 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxPhysicalIOReads?: number;
   /**
    * @remarks
-   * **[Deprecated]**
+   * The maximum query time. Unit: milliseconds.
    * 
    * @example
-   * -
+   * 0
    */
   maxQueryTime?: number;
   /**
@@ -836,7 +843,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxQueryTimeSeconds?: number;
   /**
    * @remarks
-   * The maximum size of the request, in bytes (valid only for Redis).
+   * The maximum size of the request, in bytes. This parameter is valid only for Redis.
    * 
    * @example
    * 0
@@ -844,7 +851,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   maxRequestSize?: number;
   /**
    * @remarks
-   * The maximum response size, in bytes (valid only for Redis).
+   * The maximum response size, in bytes. This parameter is valid only for Redis.
    * 
    * @example
    * 0
@@ -853,7 +860,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of returned rows.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 1
@@ -870,7 +877,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The maximum number of affected rows.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -911,7 +918,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The namespace.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * database.collection
@@ -920,7 +927,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The node type.
-   * > This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-Compatible).
+   * > Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).
    * 
    * @example
    * DLNode
@@ -929,7 +936,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The operation type.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * Insert
@@ -946,7 +953,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of physical reads.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -963,7 +970,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The query ID.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * sq-1pzcdMwRb
@@ -971,7 +978,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   queryId?: string;
   /**
    * @remarks
-   * The start time of the query. Format: yyyy-MM-dd hh:mm:ss (UTC).
+   * The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).
    * 
    * @example
    * 2024-12-25T03:00:00Z
@@ -979,15 +986,15 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   queryStartTime?: string;
   /**
    * @remarks
-   * The execution time threshold of the query, in milliseconds.
+   * The query execution time threshold, in milliseconds.
    * 
    * @example
-   * 272.444
+   * 89813
    */
   queryTime?: number;
   /**
    * @remarks
-   * The proportion of query duration.
+   * The proportion of query time.
    * 
    * @example
    * 0.1018
@@ -1006,13 +1013,13 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
    * The number of returned items.
    * 
    * @example
-   * None
+   * 10
    */
   returnItemNumbers?: string;
   /**
    * @remarks
    * The number of returned rows.
-   * > This parameter is supported only by ApsaraDB for MongoDB instances.
+   * > Supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 1
@@ -1022,7 +1029,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
    * @remarks
    * The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
    * 
-   * > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
    * 
    * @example
    * 105
@@ -1031,7 +1038,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   /**
    * @remarks
    * The number of affected rows.
-   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
+   * > Supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1000
@@ -1080,9 +1087,9 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   scheme?: string;
   /**
    * @remarks
-   * The number of data node (DN) requests made by the compute node (CN) of the PolarDB-X 2.0 instance.
+   * The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
    * 
-   * > This parameter is supported only by ApsaraDB for PolarDB-X 2.0 database instances.
+   * > Supported only by ApsaraDB for PolarDB-X 2.0 instances.
    * 
    * @example
    * 10
@@ -1090,7 +1097,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   scnt?: number;
   /**
    * @remarks
-   * The SQL ID.
+   * The SQL statement ID.
    * 
    * @example
    * 2dca88762ec6b3812504ab8a4b******
@@ -1111,7 +1118,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   sqlType?: string;
   /**
    * @remarks
-   * The child instance ID.
+   * The sub-instance ID.
    * 
    * @example
    * r-8vba51c588ba3a94
@@ -1127,7 +1134,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   tableName?: string;
   /**
    * @remarks
-   * The thread ID. This parameter is available only for PolarDB for MySQL.
+   * The thread ID. This field is available only for PolarDB for MySQL.
    * 
    * @example
    * 1
@@ -1143,7 +1150,7 @@ export class DescribeSlowLogStatisticResponseBodyDataDataLogs extends $dara.Mode
   timestamp?: number;
   /**
    * @remarks
-   * The total number of records (valid only for the Redis engine).
+   * The total number of records. This parameter is valid only for the Redis engine.
    * 
    * @example
    * 0
@@ -1398,7 +1405,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
    * The numeric ID of the instance.
    * 
    * @example
-   * rm-k2ja51w7cnusg5a1x
+   * 123456
    */
   dbInstanceId?: number;
   /**
@@ -1412,7 +1419,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
    * The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.
-   * > The end time of the query task must be later than the start time.
+   * > The end time of the query task must be later than the start time of the query task.
    * 
    * @example
    * 2024-08-08T02:15:00Z
@@ -1433,7 +1440,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   logs?: DescribeSlowLogStatisticResponseBodyDataDataLogs[];
   /**
    * @remarks
-   * The maximum number of records per page for paging. Valid values: 5 to 100.
+   * The maximum number of records per page for the paged query. Valid values: 5 to 100.
    * 
    * @example
    * 10
@@ -1442,10 +1449,13 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
    * The node ID.
-   * For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in the ApsaraDB for MongoDB instance.
-   * - If you specify the **InsName** (node ID) of the target node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
-   * - If you specify the `InsName#RoleId` of the target node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
-   * >Notice: If you do not specify this parameter for an ApsaraDB for MongoDB replica set instance, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, we recommend that you specify this parameter to identify the target node.</notice>
+   * 
+   * For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/123802.html) operation to query the details of each node in an ApsaraDB for MongoDB instance.
+   * 
+   * - If you specify the **InsName** (node ID) of the destination node, such as `d-bp1872fa24d5****`, the operation analyzes the corresponding hidden node.
+   * - If you specify the `InsName#RoleId` of the destination node, such as `d-bp1872fa24d5****#299****5`, the operation analyzes the specified node.
+   * 
+   * >Notice: For an ApsaraDB for MongoDB replica set instance, if you do not specify this parameter, the operation analyzes the only hidden node by default. For an ApsaraDB for MongoDB sharded cluster instance, specify this parameter to analyze the destination node.</notice>
    * 
    * @example
    * pi-wz99g5rn7w1x8h0sf
@@ -1453,7 +1463,7 @@ export class DescribeSlowLogStatisticResponseBodyDataData extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The page number for paging. Pages start from 1. Default value: 1.
+   * The page number for the paged query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -1566,9 +1576,12 @@ export class DescribeSlowLogStatisticResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The current state. Valid values:
-   * - **RUNNING**: Running.
-   * - **SUCCESS**: Successful.
-   * - **FAIL**: Failed.
+   * 
+   * - **RUNNING**: The task is running.
+   * 
+   * - **SUCCESS**: The task was successful.
+   * 
+   * - **FAIL**: The task failed.
    * 
    * @example
    * SUCCESS
@@ -1576,7 +1589,7 @@ export class DescribeSlowLogStatisticResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The request time, in the format of a UNIX timestamp in milliseconds.
+   * The request time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1735104224250
@@ -1631,13 +1644,14 @@ export class DescribeSlowLogStatisticResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * AsyncResult<DBLogRecords<SlowLogStat>>
+   * The returned slow query log statistics.
    */
   data?: DescribeSlowLogStatisticResponseBodyData;
   /**
    * @remarks
-   * The returned message.
-   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
+   * The response message.
+   * 
+   * > If the request is successful, the value **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -1654,6 +1668,7 @@ export class DescribeSlowLogStatisticResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request was successful. Valid values:
+   * 
    * - **true**: The request was successful.
    * - **false**: The request failed.
    * 

@@ -21,7 +21,7 @@ export class GetDasSQLLogHotDataResponseBodyDataList extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ssZ`.
+   * The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ssZ`.
    * 
    * @example
    * 2023-05-23 T12:11:20Z
@@ -45,7 +45,7 @@ export class GetDasSQLLogHotDataResponseBodyDataList extends $dara.Model {
   hostAddress?: string;
   /**
    * @remarks
-   * The execution duration, in microseconds.
+   * The execution duration. Unit: microseconds.
    * 
    * @example
    * 10000
@@ -53,7 +53,7 @@ export class GetDasSQLLogHotDataResponseBodyDataList extends $dara.Model {
   latancy?: number;
   /**
    * @remarks
-   * The lock wait time, in microseconds.
+   * The lock wait time. Unit: microseconds.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class GetDasSQLLogHotDataResponseBodyDataList extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
+   * The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
    * 
    * @example
    * 2023-05-23 T12:11:20.999Z
@@ -298,7 +298,7 @@ export class GetDasSQLLogHotDataResponseBodyData extends $dara.Model {
 export class GetDasSQLLogHotDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The returned HTTP status code.
    * 
    * @example
    * 200
@@ -312,7 +312,7 @@ export class GetDasSQLLogHotDataResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned message.
-   * > If the request is successful, **Successful** is returned. If the request fails, an error message, such as an error code, is returned.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -320,7 +320,7 @@ export class GetDasSQLLogHotDataResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0A74B755-98B7-59DB-8724-1321B394****

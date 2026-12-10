@@ -191,7 +191,7 @@ export class DescribeCloudBenchTasksResponseBodyData extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The maximum number of records per page.
+   * The maximum number of entries per page.
    * 
    * @example
    * 10
@@ -248,7 +248,7 @@ export class DescribeCloudBenchTasksResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information list, including the total number of entries and error codes.
+   * The list of detailed information, including the total number of entries and error codes.
    */
   data?: DescribeCloudBenchTasksResponseBodyData;
   /**
@@ -270,10 +270,10 @@ export class DescribeCloudBenchTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

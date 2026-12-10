@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The archiving task ID.
+   * The ID of the archiving task.
    * 
    * @example
    * \"202105211430070112231480820340758****
@@ -13,7 +13,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   archiveJobId?: string;
   /**
    * @remarks
-   * The name of the archived OSS table.
+   * The name of the archived Object Storage Service (OSS) table.
    * 
    * @example
    * custins15546355_161604665****
@@ -23,11 +23,11 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
    * @remarks
    * The SQL archiving state. Valid values:
    * 
-   * - **0**: not started.
-   * - **1**: completed.
-   * - **2**: error.
-   * - **3**: running.
-   * - **4**: no download required.
+   * - **0**: Not started.
+   * - **1**: Completed.
+   * - **2**: Error.
+   * - **3**: Running.
+   * - **4**: No download required.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   archiveState?: number;
   /**
    * @remarks
-   * The backup set ID. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation to obtain the backup set ID.
+   * The ID of the backup set. You can obtain the ID by calling the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation.
    * 
    * @example
    * 229132
@@ -45,8 +45,8 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
    * @remarks
    * The backup type. Valid values:
    * 
-   * - **TIMESTAMP**: by backup time.
-   * - **BACKUPID**: by backup set ID.
+   * - **TIMESTAMP**: By backup time.
+   * - **BACKUPID**: By backup set ID.
    * 
    * @example
    * TIMESTAMP
@@ -56,18 +56,18 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
    * @remarks
    * The substep of the stress testing task. Valid values:
    * 
-   * - **NEW**: task initialization.
-   * - **WAIT_BUY_ECS**: purchasing an ECS instance.
-   * - **WAIT_START_ECS**: starting the ECS instance.
-   * - **WAIT_INSTALL_JDK**: installing JDK.
-   * - **WAIT_INSTALL_DBGATEWAY**: installing DBGateway.
-   * - **ADD_SECURITY_IPS_STEP**: configuring the security group whitelist.
-   * - **ARCHIVE**: archiving full SQL.
-   * - **DOWNLOAD**: downloading the full SQL file.
-   * - **PROCEED**: preprocessing the full SQL file.
-   * - **PRE_LOAD**: preloading the full SQL file.
-   * - **VALIDATE**: functional verification.
-   * - **PRESSURE**: performance stress testing.
+   * - **NEW**: Task initialization.
+   * - **WAIT_BUY_ECS**: Purchase an ECS instance.
+   * - **WAIT_START_ECS**: Start the ECS instance.
+   * - **WAIT_INSTALL_JDK**: Install JDK.
+   * - **WAIT_INSTALL_DBGATEWAY**: Install DBGateway.
+   * - **ADD_SECURITY_IPS_STEP**: Configure the security group whitelist.
+   * - **ARCHIVE**: Archive full SQL statements.
+   * - **DOWNLOAD**: Download the full SQL file.
+   * - **PROCEED**: Preprocess the full SQL file.
+   * - **PRE_LOAD**: Preload the full SQL file.
+   * - **VALIDATE**: Feature verification.
+   * - **PRESSURE**: Performance stress testing.
    * 
    * @example
    * PROCEED
@@ -75,14 +75,14 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   benchStep?: string;
   /**
    * @remarks
-   * The status of the stress testing substep. Valid values:
+   * The state of the stress testing substep. Valid values:
    * 
-   * - **NEW**: task initialization.
-   * - **RUNNING**: running.
-   * - **FAILED**: failed.
-   * - **FINISHED**: completed.
-   * - **Terminated**: terminated.
-   * - **Deleted**: deleted.
+   * - **NEW**: Task initialization.
+   * - **RUNNING**: Running.
+   * - **FAILED**: Failed.
+   * - **FINISHED**: Completed.
+   * - **Terminated**: Terminated.
+   * - **Deleted**: Deleted.
    * 
    * @example
    * FINISHED
@@ -90,7 +90,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   benchStepStatus?: string;
   /**
    * @remarks
-   * The database gateway ID of the stress testing machine.
+   * The ID of the database gateway for the stress testing machine.
    * 
    * @example
    * 58598b2af48a0193dfc16fc6964ef****
@@ -100,8 +100,8 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
    * @remarks
    * The type of the stress testing machine. Valid values:
    * 
-   * - **ECS**: You need to prepare the [Database Gateway](https://help.aliyun.com/document_detail/64905.html) on your own.
-   * - **DAS_ECS**: an ECS instance automatically purchased and deployed by DAS.
+   * - **ECS**: You must prepare your own [database gateway](https://help.aliyun.com/document_detail/64905.html).
+   * - **DAS_ECS**: The ECS instance automatically purchased and deployed by DAS.
    * 
    * @example
    * ECS
@@ -125,7 +125,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   dstInstanceUuid?: string;
   /**
    * @remarks
-   * The reserved parameter.
+   * A reserved parameter.
    * 
    * @example
    * None
@@ -141,9 +141,9 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   dstPort?: number;
   /**
    * @remarks
-   * The type of the target instance. Valid values:
-   * - **Instance** (default): instance ID.
-   * - **ConnectionString**: endpoint of the instance.
+   * The type of the destination instance. Valid values:
+   * - **Instance** (default): Target instance ID.
+   * - **ConnectionString**: The endpoint of target instance.
    * 
    * @example
    * Instance
@@ -151,7 +151,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   dstType?: string;
   /**
    * @remarks
-   * The DTS task specification.
+   * The specifications of the DTS task.
    * 
    * @example
    * medium
@@ -175,47 +175,35 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   dtsJobName?: string;
   /**
    * @remarks
-   * The DTS task state. Valid values:
+   * The state of the DTS task. Valid values:
    * 
-   * - **NOT_STARTED**: not started.
-   * - **PRE_CHECKING**: precheck in progress.
-   * - **PRE_CHECK_FAILED**: precheck failed.
-   * - **CHECKING**: checking.
-   * - **MIGRATING**: migrating.
-   * - **CATCHED**: caught up.
-   * - **SUSPENDING**: suspending.
-   * - **MIGRATION_FAILED**: migration failed.
-   * - **FINISHED**: completed.
-   * - **INITIALIZING**: synchronization initializing.
-   * - **INITIALIZE_FAILED**: synchronization initialization failed.
-   * - **SYNCHRONIZING**: synchronizing.
-   * - **MODIFYING**: modifying synchronization objects.
-   * - **SWITCHING**: switching.
-   * - **FAILED**: failed.
+   * - **0**: No DTS migration task.
+   * - **1**: In progress.
+   * - **2**: Completed.
    * 
    * @example
-   * CHECKING
+   * 1
    */
   dtsJobState?: number;
   /**
    * @remarks
-   * The DTS task state. Valid values:
+   * The state of the DTS task. Valid values:
    * 
-   * - **NOT_STARTED**: not started.
-   * - **PRE_CHECKING**: precheck in progress.
-   * - **PRE_CHECK_FAILED**: precheck failed.
-   * - **CHECKING**: checking.
-   * - **MIGRATING**: migrating.
-   * - **CATCHED**: caught up.
-   * - **SUSPENDING**: suspending.
-   * - **MIGRATION_FAILED**: migration failed.
-   * - **FINISHED**: completed.
-   * - **INITIALIZING**: synchronization initializing.
-   * - **INITIALIZE_FAILED**: synchronization initialization failed.
-   * - **SYNCHRONIZING**: synchronizing.
-   * - **MODIFYING**: modifying synchronization objects.
-   * - **SWITCHING**: switching.
-   * - **FAILED**: failed.
+   * - **NOT_STARTED**: Not started.
+   * - **PRE_CHECKING**: Prechecking.
+   * - **PRE_CHECK_FAILED**: Precheck failed.
+   * - **CHECKING**: Checking.
+   * - **MIGRATING**: Migrating.
+   * - **CATCHED**: Caught up.
+   * - **SUSPENDING**: Suspending.
+   * - **MIGRATION_FAILED**: Migration failed.
+   * - **FINISHED**: Completed.
+   * - **INITIALIZING**: Initializing synchronization.
+   * - **INITIALIZE_FAILED**: Synchronization initialization failed.
+   * - **SYNCHRONIZING**: Synchronizing.
+   * - **MODIFYING**: Modifying synchronization objects.
+   * - **SWITCHING**: Switching.
+   * - **FAILED**: Failed.
    * 
    * @example
    * PRE_CHECKING
@@ -231,14 +219,14 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   ecsInstanceId?: string;
   /**
    * @remarks
-   * The state after the stress testing task ends. Valid values:
+   * The state of the stress testing task after it ends. Valid values:
    * 
-   * - **WAIT_TARGET**: preparing the target instance for stress testing.
-   * - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
-   * - **WAIT_SQL**: preparing full SQL.
-   * - **WAIT_LOGIC**: preparing to start traffic replay.
+   * - **WAIT_TARGET**: Prepare the target instance for stress testing.
+   * - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
+   * - **WAIT_SQL**: Prepare full SQL statements.
+   * - **WAIT_LOGIC**: Prepare to start traffic replay.
    * 
-   * >After the stress testing task executes the state specified by EndState, the task directly reaches the completed state.
+   * > After the stress testing task reaches the state specified in EndState, the task directly reaches the completed state.
    * 
    * @example
    * WAIT_LOGIC
@@ -270,7 +258,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   external?: string;
   /**
    * @remarks
-   * The stress testing rate multiplier. The replay rate must be a positive integer. Valid values: **0** to **30**. Default value: **1**.
+   * The stress testing multiplier. The replay multiplier must be a positive integer. Valid values: **0** to **30**. Default value: **1**.
    * 
    * @example
    * 1
@@ -286,7 +274,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   requestDuration?: number;
   /**
    * @remarks
-   * The generated stress testing duration. Unit: milliseconds.
+   * The time taken to generate the stress test, in milliseconds.
    * 
    * @example
    * 86400000
@@ -294,10 +282,10 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   smartPressureTime?: number;
   /**
    * @remarks
-   * The task source. Valid values:
+   * The source of the task. Valid values:
    * 
-   * - **DAS**.
-   * - **OPEN_API**.
+   * - **DAS**
+   * - **OPEN_API**
    * 
    * @example
    * DAS
@@ -305,7 +293,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The reuse information of the full SQL.
+   * The reuse information of full SQL statements.
    * 
    * @example
    * {"sqlUuid":"task_a37d2f07-45cb-****-a2a6-c66c62****","metaUuid":"task_211e2561-5c0c-486b-864c-56b511****","sqlFile":"cl-1620057600000-1800626.sc","metaFile":"cl-1620057600000-180****.meta"}
@@ -329,7 +317,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   srcInstanceUuid?: string;
   /**
    * @remarks
-   * The reserved parameter.
+   * A reserved parameter.
    * 
    * @example
    * None
@@ -339,10 +327,10 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
    * @remarks
    * The current state of the stress testing task. Valid values:
    * 
-   * - **WAIT_TARGET**: preparing the target instance for stress testing.
-   * - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
-   * - **WAIT_SQL**: preparing full SQL.
-   * - **WAIT_LOGIC**: preparing to start traffic replay.
+   * - **WAIT_TARGET**: Prepare the target instance for stress testing.
+   * - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
+   * - **WAIT_SQL**: Prepare full SQL statements.
+   * - **WAIT_LOGIC**: Prepare to start traffic replay.
    * 
    * @example
    * WAIT_TARGET
@@ -350,12 +338,12 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The running status of the stress testing task. Valid values:
+   * The running state of the stress testing task. Valid values:
    * 
-   * - **SUCCESS**: successful.
-   * - **IGNORED**: ignored.
-   * - **RUNNING**: running.
-   * - **EXCEPTION**: abnormal.
+   * - **SUCCESS**: Successful.
+   * - **IGNORED**: Ignored.
+   * - **RUNNING**: Running.
+   * - **EXCEPTION**: Exception.
    * 
    * @example
    * RUNNING
@@ -363,7 +351,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The table names involved in the stress testing task.
+   * The names of the tables involved in the stress test.
    * 
    * @example
    * [{"TABLE_NAME":"customer1","TABLE_SCHEMA":"tpcc"}]
@@ -380,8 +368,8 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The type of the stress testing task. Valid values:
-   * - **pressure test** (default): intelligent stress testing. The traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
-   * - **smart pressure test**: generated stress testing. By analyzing and learning the traffic captured from the target instance within a short period of time, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
+   * - **pressure test** (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
+   * - **smart pressure test**: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that has basically the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
    * 
    * @example
    * pressure test
@@ -389,7 +377,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The Kafka consumption topic.
+   * The consumption topic of Kafka.
    * 
    * @example
    * das
@@ -416,7 +404,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The temporary directory generated by the stress testing task.
+   * The temporary directory generated for stress testing.
    * 
    * @example
    * /tmp/bench/
@@ -526,7 +514,7 @@ export class DescribeCloudbenchTaskResponseBodyData extends $dara.Model {
 export class DescribeCloudbenchTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The status code.
    * 
    * @example
    * 200
@@ -534,13 +522,13 @@ export class DescribeCloudbenchTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detailed information, including the total number of entries and error codes.
+   * The list of detailed information, including the total number of entries and error codes.
    */
   data?: DescribeCloudbenchTaskResponseBodyData;
   /**
    * @remarks
-   * The returned message.
-   * >If the request is successful, **Successful** is returned. If the request fails, an error message is returned, such as an error code.
+   * The message returned for the request.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -556,10 +544,10 @@ export class DescribeCloudbenchTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

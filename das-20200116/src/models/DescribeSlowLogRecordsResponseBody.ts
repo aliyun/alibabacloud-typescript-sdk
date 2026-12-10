@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSlowLogRecordsResponseBodyDataLogsSqlTag extends $dara.Model {
   /**
    * @remarks
-   * The remarks.
+   * The comment.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogsSqlTag extends $dara.Mode
   comments?: string;
   /**
    * @remarks
-   * sqlid。
+   * The SQL ID.
    * 
    * @example
    * 8ad7069f236bcdaaa9b3ae4b6299****
@@ -63,9 +63,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * The application name.
+   * The name of the application.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * MyApp
@@ -75,7 +75,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
    * @remarks
    * The CPU query time.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 50
@@ -83,9 +83,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   CPUTime?: number;
   /**
    * @remarks
-   * The CPU query time, in seconds.
+   * The CPU query time in seconds.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 100
@@ -93,7 +93,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   CPUTimeSeconds?: number;
   /**
    * @remarks
-   * The client IP address connected to the Redis proxy.
+   * The IP address of the client that connects to the Redis proxy.
    * 
    * @example
    * 172.16.15.204
@@ -110,7 +110,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   /**
    * @remarks
    * The slow query statement.
-   * > Only ApsaraDB Tair (Redis® OSS-Compatible) database instances are supported.
+   * > This parameter is supported only by Tair (Redis OSS-compatible) instances.
    * 
    * @example
    * GET async_c4d163675f44fe83f6214cf9ba5exxxx
@@ -118,7 +118,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   command?: string;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * test
@@ -142,7 +142,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   dbInstanceName?: string;
   /**
    * @remarks
-   * The number of documents scanned during the MongoDB operation.
+   * The number of documents scanned when the MongoDB operation is executed.
    * 
    * @example
    * 100
@@ -150,14 +150,17 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   docsExamined?: string;
   /**
    * @remarks
-   * The extension field that contains additional information about the SQL execution.
-   * > Only PolarDB for MySQL instances are supported.
+   * The extended field, which contains additional information about the SQL execution.
+   * > This parameter is supported only by PolarDB for MySQL instances.
+   * 
+   * @example
+   * {"use_imci": 0, "imci_flag": 2, "pq_workers": 0, "estimated_cost": 0, "estimated_cost_imci": -1}
    */
   extText?: string;
   /**
    * @remarks
-   * Indicates whether the SQL execution was successful. 0 indicates success. A non-zero value indicates failure.
-   * > Only ApsaraDB for Lindorm instances are supported.
+   * Indicates whether the SQL statement was executed successfully. A value of 0 indicates success, and a non-zero value indicates a failed execution.
+   * > This parameter is supported only by ApsaraDB for Lindorm instances.
    * 
    * @example
    * 1
@@ -165,9 +168,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   fail?: string;
   /**
    * @remarks
-   * The number of rows fetched by the compute node (CN) of the PolarDB-X 2.0 database.
+   * The number of pulled rows on the compute node (CN) of a PolarDB-X 2.0 instance.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > This parameter is supported only by PolarDB-X 2.0 instances.
    * 
    * @example
    * 10
@@ -175,7 +178,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   frows?: number;
   /**
    * @remarks
-   * The source address.
+   * The source.
    * 
    * @example
    * 192.168.1.1
@@ -185,7 +188,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
    * @remarks
    * The number of I/O writes.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1
@@ -193,7 +196,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   IOWrites?: number;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * test
@@ -201,7 +204,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   insName?: string;
   /**
    * @remarks
-   * The number of index rows scanned in MongoDB.
+   * The number of index entries scanned in MongoDB.
    * 
    * @example
    * valueA
@@ -211,7 +214,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
    * @remarks
    * The number of rows affected by the last statement.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 10
@@ -227,7 +230,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   lockTime?: number;
   /**
    * @remarks
-   * The lock wait time, in seconds.
+   * The lock wait time in seconds.
    * 
    * @example
    * 100
@@ -237,7 +240,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
    * @remarks
    * The number of logical reads.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1
@@ -246,7 +249,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   /**
    * @remarks
    * The namespace.
-   * > Only ApsaraDB for MongoDB instances are supported.
+   * > This parameter is supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * app.event
@@ -263,7 +266,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   /**
    * @remarks
    * The operation type.
-   * > Only ApsaraDB for MongoDB instances are supported.
+   * > This parameter is supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * getMore
@@ -271,7 +274,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   opType?: string;
   /**
    * @remarks
-   * The execution time at the Redis proxy.
+   * The execution time at the Redis proxy layer.
    * 
    * @example
    * 2026-09-18 10:54:55.311
@@ -279,15 +282,18 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   originTime?: string;
   /**
    * @remarks
-   * The parameter values attached to the SQL statement in parameter query scenarios. Multiple parameters are separated by commas (,).
-   * > Only ApsaraDB for Lindorm database instances are supported.
+   * The parameter values passed to the SQL statement in parameterized query scenarios. Multiple parameters are separated by commas.
+   * > This parameter is supported only by ApsaraDB for Lindorm instances.
+   * 
+   * @example
+   * [ 0x61, 2 , 1000 , 2000 ]
    */
   params?: string;
   /**
    * @remarks
    * The number of physical reads.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 1
@@ -304,7 +310,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   /**
    * @remarks
    * The query ID.
-   * > Only ApsaraDB for MongoDB instances are supported.
+   * > This parameter is supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * d236d0c4ae8485f6ffe5fdbe5e1bdxxx
@@ -312,7 +318,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   queryId?: string;
   /**
    * @remarks
-   * The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).
+   * The start time of the query. The time is in the yyyy-MM-dd hh:mm:ss format (UTC).
    * 
    * @example
    * 2024-04-01 11:00:00
@@ -328,7 +334,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   queryTime?: number;
   /**
    * @remarks
-   * The query duration, in seconds.
+   * The query duration in seconds.
    * 
    * @example
    * 100
@@ -336,25 +342,25 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   queryTimeSeconds?: number;
   /**
    * @remarks
-   * The error message when the slow query execution fails.
-   * > Only ApsaraDB for Lindorm instances are supported.
+   * The information returned when a slow query execution error occurs.
+   * > This parameter is supported only by ApsaraDB for Lindorm instances.
    * 
    * @example
-   * create-by-mse-can-not-delete
+   * Query execution was interrupted
    */
   reason?: string;
   /**
    * @remarks
    * The unique identifier of the slow query log record.
-   * > Only ApsaraDB for Lindorm instances are supported.
+   * > This parameter is supported only by ApsaraDB for Lindorm instances.
    * 
    * @example
-   * hotspot-request-001
+   * d0d033a2-5111-4b8f-bb77-8ba11f0124bd
    */
   reqId?: string;
   /**
    * @remarks
-   * The request packet size at the Redis proxy layer, in bytes.
+   * The size of the request packet at the Redis proxy layer in bytes.
    * 
    * @example
    * 58
@@ -362,7 +368,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   requestSize?: number;
   /**
    * @remarks
-   * The response packet size at the Redis proxy layer, in bytes.
+   * The size of the response packet at the Redis proxy layer in bytes.
    * 
    * @example
    * 1535916
@@ -378,8 +384,8 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   returnItemNumbers?: string;
   /**
    * @remarks
-   * The number of rows returned.
-   * > Only ApsaraDB for MongoDB instances are supported.
+   * The number of returned rows.
+   * > This parameter is supported only by ApsaraDB for MongoDB instances.
    * 
    * @example
    * 20
@@ -387,9 +393,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   returnNum?: string;
   /**
    * @remarks
-   * The total number of rows updated or returned by the compute nodes of the PolarDB-X 2.0 database instance.
+   * The total number of updated or returned rows on the compute node of a PolarDB-X 2.0 database instance.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > This parameter is supported only by PolarDB-X 2.0 instances.
    * 
    * @example
    * 20
@@ -397,9 +403,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   rows?: number;
   /**
    * @remarks
-   * The number of rows affected.
+   * The number of affected rows.
    * 
-   * > Only ApsaraDB RDS for SQL Server instances are supported.
+   * > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
    * 
    * @example
    * 10
@@ -407,7 +413,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   rowsCountAffected?: number;
   /**
    * @remarks
-   * The number of rows scanned.
+   * The number of scanned rows.
    * 
    * @example
    * 100
@@ -415,7 +421,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   rowsExamined?: number;
   /**
    * @remarks
-   * The number of rows returned.
+   * The number of returned rows.
    * 
    * @example
    * 10
@@ -423,7 +429,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   rowsSent?: number;
   /**
    * @remarks
-   * The total response time at the Redis proxy layer, in microseconds.
+   * The total response time at the Redis proxy layer in microseconds.
    * 
    * @example
    * 2055
@@ -447,9 +453,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   scheme?: string;
   /**
    * @remarks
-   * The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
+   * The number of requests to the data node (DN) from the compute node (CN) of a PolarDB-X 2.0 instance.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > This parameter is supported only by PolarDB-X 2.0 instances.
    * 
    * @example
    * 10
@@ -481,7 +487,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The sub-instance ID.
+   * The child instance ID.
    * 
    * @example
    * r-8vb219d10038****
@@ -489,7 +495,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   subInstanceId?: string;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * tableNameExample
@@ -497,9 +503,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The template ID of the PolarDB-X 2.0 database.
+   * The template ID of a PolarDB-X 2.0 instance.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > This parameter is supported only by PolarDB-X 2.0 instances.
    * 
    * @example
    * 6a63b6ac4572abfaef7d1163f684****
@@ -515,7 +521,7 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   threadId?: string;
   /**
    * @remarks
-   * The timestamp.
+   * The log time. The time is a UNIX timestamp in seconds.
    * 
    * @example
    * 1747118812
@@ -523,9 +529,9 @@ export class DescribeSlowLogRecordsResponseBodyDataLogs extends $dara.Model {
   timestamp?: number;
   /**
    * @remarks
-   * The trace ID of PolarDB-X 2.0, which is the execute ID of the SQL statement on the database data node.
+   * The trace ID of a PolarDB-X 2.0 instance, which is the execution ID of the SQL statement on the data node.
    * 
-   * > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+   * > This parameter is supported only by PolarDB-X 2.0 instances.
    * 
    * @example
    * 074ce334-5247-40b9-b0c1-158aea5d****
@@ -684,7 +690,7 @@ export class DescribeSlowLogRecordsResponseBodyData extends $dara.Model {
   dbInstanceName?: string;
   /**
    * @remarks
-   * The end time.
+   * The end time of the query results. The time is in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 1672617600000
@@ -705,7 +711,7 @@ export class DescribeSlowLogRecordsResponseBodyData extends $dara.Model {
   logs?: DescribeSlowLogRecordsResponseBodyDataLogs[];
   /**
    * @remarks
-   * The maximum number of records per page for the paged query. Valid values: 5 to 100.
+   * The maximum number of records per page for paging. Valid values: 5 to 100.
    * 
    * @example
    * 20
@@ -721,7 +727,7 @@ export class DescribeSlowLogRecordsResponseBodyData extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The page number for the paged query. The value starts from 1. Default value: 1.
+   * The page number for paging. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -729,7 +735,7 @@ export class DescribeSlowLogRecordsResponseBodyData extends $dara.Model {
   pageNumbers?: number;
   /**
    * @remarks
-   * The start time.
+   * The start time of the query results. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1672531200000
@@ -788,7 +794,7 @@ export class DescribeSlowLogRecordsResponseBodyData extends $dara.Model {
 export class DescribeSlowLogRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned.
+   * The status code.
    * 
    * @example
    * 200
@@ -802,7 +808,7 @@ export class DescribeSlowLogRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The message returned for the request.
-   * >  This parameter returns **Successful** when the request succeeds. If the request fails, an exception message is returned, such as an error code.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -818,7 +824,7 @@ export class DescribeSlowLogRecordsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request was successful. Valid values:
    * 
    * - **true**: The request was successful.
    * 

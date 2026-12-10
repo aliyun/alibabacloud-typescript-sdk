@@ -21,7 +21,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
   clientIp?: string;
   /**
    * @remarks
-   * The client type.
+   * The type of the client.
    * 
    * @example
    * mysql
@@ -89,7 +89,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
   ipType?: string;
   /**
    * @remarks
-   * The language type of the request and response messages. Default value: zh_cn. Valid values:
+   * The language of the request and response. Default value: zh_cn. Valid values:
    * 
    * - zh_cn: Chinese.
    * - en_us: English.
@@ -107,8 +107,16 @@ export class DescribeAuditLogsRequest extends $dara.Model {
    */
   loadWhiteList?: boolean;
   /**
+   * @remarks
+   * The search conditions.
+   * 
    * @example
-   * {"test":"test"}
+   * [
+   *     {
+   *         "queryKey": "ruleName",
+   *         "isContain": true
+   *     }
+   * ]
    */
   logQueryOpJson?: string;
   /**
@@ -145,7 +153,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the product to which the data asset belongs. Valid values include **RDS**, **PolarDB**, and **PolarDB-X 2.0**.
+   * The name of the service to which the data asset belongs, such as **RDS**, **PolarDB**, or **PolarDB-X 2.0**.
    * 
    * @example
    * RDS
@@ -153,7 +161,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The ID of the product to which the data object belongs. Valid values:
+   * The ID of the service to which the data object belongs. Valid values:
    * 
    * - 3: ADB-MYSQL
    * - 5: RDS
@@ -169,7 +177,7 @@ export class DescribeAuditLogsRequest extends $dara.Model {
   productId?: number;
   /**
    * @remarks
-   * Specifies whether to perform an aggregate query.
+   * Specifies whether it is an aggregate query for aggregation.
    * 
    * @example
    * true

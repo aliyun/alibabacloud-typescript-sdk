@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAutoScalingHistoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of elastic scaling task to query. Currently, only **SPEC** is supported, which indicates querying the automatic performance scaling history.
+   * The elastic scaling business type to query. Only **SPEC** is supported, which indicates that only the history of automatic scaling for performance optimization is queried.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeAutoScalingHistoryRequest extends $dara.Model {
   autoScalingTaskType?: string;
   /**
    * @remarks
-   * The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.
+   * The end time of the query task. The time is a UNIX timestamp in milliseconds.
    * > The end time must be later than the start time.
    * 
    * This parameter is required.
@@ -28,7 +28,7 @@ export class DescribeAutoScalingHistoryRequest extends $dara.Model {
    * @remarks
    * The instance ID.
    * 
-   * > Currently, only ApsaraDB RDS for MySQL instances are supported.
+   * > Only ApsaraDB RDS for MySQL instances are supported.
    * 
    * This parameter is required.
    * 
@@ -38,9 +38,9 @@ export class DescribeAutoScalingHistoryRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.
+   * The start time of the query task. The time is a UNIX timestamp in milliseconds.
    * 
-   * > The start time cannot be earlier than 45 days before the current time.
+   * > The start time cannot be more than 45 days earlier than the current time.
    * 
    * This parameter is required.
    * 

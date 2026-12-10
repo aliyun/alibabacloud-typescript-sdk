@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSlowLogStatisticRequestFilters extends $dara.Model {
   /**
    * @remarks
-   * The filter key.
+   * The filter parameter.
    * 
    * @example
    * KeyWords
@@ -13,7 +13,7 @@ export class DescribeSlowLogStatisticRequestFilters extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the filter key.
+   * The value of the filter parameter.
    * 
    * @example
    * select
@@ -53,7 +53,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   asc?: boolean;
   /**
    * @remarks
-   * The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.
+   * The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
    * 
    * This parameter is required.
    * 
@@ -80,8 +80,8 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * - For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the slow query logs of the primary node are queried by default.
-   * - For PolarDB-X 2.0, set this parameter to **polarx_cn** for compute nodes or **polarx_dn** for data nodes.
+   * - For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the log details of the primary node are queried by default.
+   * - For PolarDB-X 2.0, set this parameter to **polarx_cn** (compute node) or **polarx_dn** (data node).
    * 
    * @example
    * r-x****-db-0
@@ -115,7 +115,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries per page. Default value: 10.
+   * The number of entries per page. Default value: 10.
    * 
    * @example
    * 20
@@ -123,7 +123,7 @@ export class DescribeSlowLogStatisticRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.
+   * The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.
    * 
    * This parameter is required.
    * 

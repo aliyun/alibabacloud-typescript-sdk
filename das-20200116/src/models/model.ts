@@ -132,6 +132,7 @@ export { GetBlockingDetailListResponseBodyData } from './GetBlockingDetailListRe
 export { GetDBInstanceConnectivityDiagnosisResponseBodyData } from './GetDbinstanceConnectivityDiagnosisResponseBody';
 export { GetDasAgentSSEResponseBodyMetadata } from './GetDasAgentSseresponseBody';
 export { GetDasProServiceUsageResponseBodyData } from './GetDasProServiceUsageResponseBody';
+export { GetDasSQLLogHotDataRequestFilters } from './GetDasSqllogHotDataRequest';
 export { GetDasSQLLogHotDataResponseBodyDataList } from './GetDasSqllogHotDataResponseBody';
 export { GetDasSQLLogHotDataResponseBodyData } from './GetDasSqllogHotDataResponseBody';
 export { GetDeadLockDetailListResponseBodyDataListBlockProcessList } from './GetDeadLockDetailListResponseBody';

@@ -2,6 +2,46 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetDasSQLLogHotDataRequestFilters extends $dara.Model {
+  /**
+   * @remarks
+   * The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.
+   * 
+   * @example
+   * sqlType
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the filter condition. The value must match the corresponding key.
+   * 
+   * @example
+   * select
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetDasSQLLogHotDataRequest extends $dara.Model {
   /**
    * @remarks
@@ -17,7 +57,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * > For PolarDB for MySQL instances, you must specify the node ID.
+   * > For a PolarDB for MySQL instance, you must specify the node ID.
    * 
    * @example
    * pi-bp179lg03445l****
@@ -35,7 +75,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end time of the query. The time is a UNIX timestamp in milliseconds.
+   * The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
    * 
    * > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
    * 
@@ -47,12 +87,17 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   end?: number;
   /**
    * @remarks
-   * The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+   * The error code of the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
    * 
    * @example
    * 1064
    */
   fail?: string;
+  /**
+   * @remarks
+   * The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.
+   */
+  filters?: GetDasSQLLogHotDataRequestFilters[];
   /**
    * @remarks
    * The IP address of the client.
@@ -86,7 +131,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   logicalOperator?: string;
   /**
    * @remarks
-   * The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+   * The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
    * 
    * @example
    * 100
@@ -94,7 +139,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   maxLatancy?: number;
   /**
    * @remarks
-   * The maximum number of records per page for the paging query. Valid values: 5 to 100.
+   * The maximum number of records per page for the paged query. Valid values: 5 to 100.
    * 
    * @example
    * 10
@@ -126,7 +171,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   maxSpillCnt?: number;
   /**
    * @remarks
-   * The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+   * The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
    * 
    * @example
    * 10
@@ -158,7 +203,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   minSpillCnt?: number;
   /**
    * @remarks
-   * The page number for the paging query. Pages start from 1. Default value: 1.
+   * The page number for the paged query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 2
@@ -168,7 +213,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
    * @remarks
    * The keyword.
    * 
-   * > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+   * > Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
    * 
    * @example
    * a1 b2
@@ -219,7 +264,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The start time of the query. The time is a UNIX timestamp in milliseconds.
+   * The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
    * 
    * > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
    * 
@@ -231,7 +276,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   start?: number;
   /**
    * @remarks
-   * The execution result. Enter **0** to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+   * The execution result. Enter **0** to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.
    * 
    * @example
    * 0
@@ -270,6 +315,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
       DBName: 'DBName',
       end: 'End',
       fail: 'Fail',
+      filters: 'Filters',
       hostAddress: 'HostAddress',
       instanceId: 'InstanceId',
       logicalOperator: 'LogicalOperator',
@@ -303,6 +349,7 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
       DBName: 'string',
       end: 'number',
       fail: 'string',
+      filters: { 'type': 'array', 'itemType': GetDasSQLLogHotDataRequestFilters },
       hostAddress: 'string',
       instanceId: 'string',
       logicalOperator: 'string',
@@ -330,6 +377,9 @@ export class GetDasSQLLogHotDataRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.filters)) {
+      $dara.Model.validateArray(this.filters);
+    }
     super.validate();
   }
 

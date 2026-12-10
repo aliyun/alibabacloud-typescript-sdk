@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDeadLockDetailListRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the database. When you specify multiple databases, you must separate the database names with commas (,).
+   * The names of the databases. Separate multiple database names with commas (,).
    * 
    * @example
    * testdb1,testdb2
@@ -13,7 +13,7 @@ export class GetDeadLockDetailListRequest extends $dara.Model {
   dbNameList?: string;
   /**
    * @remarks
-   * The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end time of the query. The time is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class GetDeadLockDetailListRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the database instance.
+   * The database instance ID.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class GetDeadLockDetailListRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number. The value must be an integer that is greater than 0. Default value: 1.
+   * The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
    * 
    * @example
    * 1
@@ -41,7 +41,7 @@ export class GetDeadLockDetailListRequest extends $dara.Model {
   pageNo?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The maximum number of entries per page. Default value: 10.
    * 
    * @example
    * 5
@@ -49,7 +49,7 @@ export class GetDeadLockDetailListRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start time of the query. The time is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
