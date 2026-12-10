@@ -7,8 +7,8 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * The action type. Valid values:
    * 
-   * - **0**: allowlist
-   * - **1**: blocklist
+   * - **0**: Whitelist
+   * - **1**: Blacklist
    * 
    * This parameter is required.
    * 
@@ -76,7 +76,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The new file path for file renaming.
+   * The new file path after the file is renamed.
    * 
    * @example
    * /etc/pam****
@@ -100,11 +100,10 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   parentProcPath?: string;
   /**
    * @remarks
-   * The operating system type. Valid values:
-   * 
-   * - **windows**: Windows
-   * - **linux**: Linux
-   * - **all**: all
+   * The operating system to which the rule applies. Specify the platform based on the rule type (Type). Valid values:
+   * - **linux**: Linux operating system. Supported rule types are 2, 3, 4, 6, 7, 8, and 9.
+   * - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
+   * - **all**: All operating systems. Supported rule types are 1 and 10.
    * 
    * @example
    * linux
@@ -112,7 +111,7 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The port number. This parameter is deprecated.
+   * The port number. **[Deprecated]**
    * 
    * @example
    * 22
@@ -156,8 +155,8 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
    * @remarks
    * Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
    * 
-   * - **add**: add by default
-   * - **del**: do not add by default
+   * - **add**: Added by default.
+   * - **del**: Not added by default.
    * 
    * @example
    * add
@@ -165,18 +164,18 @@ export class AddClientUserDefineRuleRequest extends $dara.Model {
   targetDefault?: string;
   /**
    * @remarks
-   * The rule type. Valid values:
+   * The type of the rule. Valid values:
    * 
-   * - **1**: process hash
-   * - **2**: command line
-   * - **3**: process network
-   * - **4**: file read and write
-   * - **5**: registry operation
-   * - **6**: dynamic-link library loading
-   * - **7**: file renaming
-   * - **8**: network domain name
-   * - **9**: network IP address
-   * - **10**: file path
+   * - **1**: Process hash
+   * - **2**: Command line
+   * - **3**: Process network
+   * - **4**: File read and write
+   * - **5**: Registry operation
+   * - **6**: Dynamic-link library loading
+   * - **7**: File renaming
+   * - **8**: Network domain name
+   * - **9**: Network IP address
+   * - **10**: File path
    * 
    * This parameter is required.
    * 

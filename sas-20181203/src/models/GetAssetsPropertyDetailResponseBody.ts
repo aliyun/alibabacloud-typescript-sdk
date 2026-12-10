@@ -13,7 +13,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page during a paging query.
+   * The current page number during a paging query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class GetAssetsPropertyDetailResponseBodyPageInfo extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of Asset Fingerprints details displayed per page during a paging query.
+   * The number of Asset Fingerprints details displayed on each page during a paging query.
    * 
    * @example
    * 20
@@ -91,7 +91,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   containerName?: string;
   /**
    * @remarks
-   * The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
+   * The UNIX timestamp of the latest scan for Asset Fingerprints. Unit: milliseconds.
    * 
    * @example
    * 1649149566000
@@ -116,7 +116,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The endpoint URL of the large language model service.
+   * The endpoint URL for the large language model service request.
    * 
    * @example
    * dashscope.aliyuncs.com
@@ -124,7 +124,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   endPoint?: string;
   /**
    * @remarks
-   * The file path used to request the large language model service.
+   * The file path for requesting the large language model service.
    * 
    * @example
    * /root/llm.py
@@ -214,7 +214,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   listenProtocol?: string;
   /**
    * @remarks
-   * The name of the MCP.
+   * The MCP name.
    * 
    * @example
    * @modelcontextprotocol/server-github
@@ -367,7 +367,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
   transportName?: string;
   /**
    * @remarks
-   * The number of dependencies for the kernel module.
+   * The number of dependencies of the kernel module.
    * > This parameter is returned only when **Biz** is set to **lkm**.
    * 
    * @example
@@ -500,7 +500,7 @@ export class GetAssetsPropertyDetailResponseBodyPropertys extends $dara.Model {
 export class GetAssetsPropertyDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging information displayed during a paging query.
+   * The information displayed on the page during a paging query.
    */
   pageInfo?: GetAssetsPropertyDetailResponseBodyPageInfo;
   /**

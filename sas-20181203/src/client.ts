@@ -19139,12 +19139,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the installation commands for manually installing the Security Center agent.
+   * Queries the list of installation commands for manually installing the Security Center agent.
    * 
    * @remarks
-   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
-   * ### QPS limits
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+   * ### QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
    * 
    * @param request - DescribeInstallCodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19175,12 +19175,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the installation commands for manually installing the Security Center agent.
+   * Queries the list of installation commands for manually installing the Security Center agent.
    * 
    * @remarks
-   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
-   * ### QPS limits
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+   * ### QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
    * 
    * @param request - DescribeInstallCodesRequest
    * @returns DescribeInstallCodesResponse
@@ -21053,7 +21053,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query details of asset fingerprint software collection
+   * Queries the details of a specific software asset in the software list.
    * 
    * @param request - DescribePropertySoftwareDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21098,6 +21098,10 @@ export default class Client extends OpenApi {
       query["Remark"] = request.remark;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.softwareVersion)) {
       query["SoftwareVersion"] = request.softwareVersion;
     }
@@ -21128,7 +21132,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query details of asset fingerprint software collection
+   * Queries the details of a specific software asset in the software list.
    * 
    * @param request - DescribePropertySoftwareDetailRequest
    * @returns DescribePropertySoftwareDetailResponse
@@ -21139,7 +21143,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about all software assets.
+   * Retrieves the list of all software.
    * 
    * @param request - DescribePropertySoftwareItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21164,6 +21168,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -21182,7 +21190,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about all software assets.
+   * Retrieves the list of all software.
    * 
    * @param request - DescribePropertySoftwareItemRequest
    * @returns DescribePropertySoftwareItemResponse
@@ -29296,7 +29304,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+   * Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
    * 
    * @param request - GetAssetsPropertyDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29333,6 +29341,10 @@ export default class Client extends OpenApi {
       query["Remark"] = request.remark;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.searchCriteriaList)) {
       query["SearchCriteriaList"] = request.searchCriteriaList;
     }
@@ -29363,7 +29375,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+   * Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
    * 
    * @param request - GetAssetsPropertyDetailRequest
    * @returns GetAssetsPropertyDetailResponse
@@ -29374,7 +29386,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+   * Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
    * 
    * @param request - GetAssetsPropertyItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -29403,6 +29415,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.searchInfo)) {
       query["SearchInfo"] = request.searchInfo;
     }
@@ -29429,7 +29445,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+   * Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
    * 
    * @param request - GetAssetsPropertyItemRequest
    * @returns GetAssetsPropertyItemResponse

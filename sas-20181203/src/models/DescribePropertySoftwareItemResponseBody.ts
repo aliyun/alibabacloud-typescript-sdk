@@ -13,7 +13,7 @@ export class DescribePropertySoftwareItemResponseBodyPageInfo extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The current page number of the returned results.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribePropertySoftwareItemResponseBodyPageInfo extends $dara.Mode
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 5037
@@ -65,7 +65,7 @@ export class DescribePropertySoftwareItemResponseBodyPageInfo extends $dara.Mode
 export class DescribePropertySoftwareItemResponseBodyPropertyItems extends $dara.Model {
   /**
    * @remarks
-   * The number of servers on which the software is installed.
+   * The number of servers that correspond to the software asset in the returned results.
    * 
    * @example
    * 23
@@ -73,7 +73,7 @@ export class DescribePropertySoftwareItemResponseBodyPropertyItems extends $dara
   count?: number;
   /**
    * @remarks
-   * The name of the software.
+   * The name of the software asset.
    * 
    * @example
    * aaa_base
@@ -105,17 +105,17 @@ export class DescribePropertySoftwareItemResponseBodyPropertyItems extends $dara
 export class DescribePropertySoftwareItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination information.
+   * The pagination information of the returned results.
    */
   pageInfo?: DescribePropertySoftwareItemResponseBodyPageInfo;
   /**
    * @remarks
-   * An array that consists of the software assets returned.
+   * The returned list of software.
    */
   propertyItems?: DescribePropertySoftwareItemResponseBodyPropertyItems[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 3A85CFCF-05C8-451A-9E41-C0D5E96BA407

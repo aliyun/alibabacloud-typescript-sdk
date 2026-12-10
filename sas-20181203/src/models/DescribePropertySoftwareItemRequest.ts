@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertySoftwareItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return.
+   * Specifies the current page number of the returned results.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribePropertySoftwareItemRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether to forcefully refresh the data that you want to query.
+   * Specifies whether to forcibly refresh the data to query.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DescribePropertySoftwareItemRequest extends $dara.Model {
   forceFlush?: boolean;
   /**
    * @remarks
-   * The name of the software that you want to query.
+   * Specifies the name of the software to query.
    * 
    * @example
    * test
@@ -29,18 +29,28 @@ export class DescribePropertySoftwareItemRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * Specifies the number of entries to return on each page.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       forceFlush: 'ForceFlush',
       name: 'Name',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -50,6 +60,7 @@ export class DescribePropertySoftwareItemRequest extends $dara.Model {
       forceFlush: 'boolean',
       name: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

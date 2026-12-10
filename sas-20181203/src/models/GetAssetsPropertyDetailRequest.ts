@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class GetAssetsPropertyDetailRequestSearchCriteriaList extends $dara.Model {
   /**
    * @remarks
-   * The name of the search criterion. Valid values:
+   * The name of the condition to query. Valid values:
    * - **remarkItemName**: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.
    * 
    * 
-   * > - If **Biz** is set to **web_server**, **remarkItemName** specifies the domain name.
-   * > - If **Biz** is set to **lkm**, **remarkItemName** specifies the module name.
-   * > - If **Biz** is set to **autorun**, **remarkItemName** specifies the path of the startup item.
+   * > - If **Biz** is set to **web_server**, **remarkItemName** specifies that the search condition is the domain name.
+   * > - If **Biz** is set to **lkm**, **remarkItemName** specifies that the search condition is the module name.
+   * > - If **Biz** is set to **autorun**, **remarkItemName** specifies that the search condition is the path of the startup item.
    * 
    * @example
    * remarkItemName
@@ -19,7 +19,7 @@ export class GetAssetsPropertyDetailRequestSearchCriteriaList extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The value of the search criterion.
+   * The value of the condition.
    * 
    * @example
    * virtio
@@ -55,7 +55,7 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
    * 
    * - **lkm**: kernel module
    * - **autorun**: startup item
-   * - **web_server**: web site
+   * - **web_server**: website
    * 
    * This parameter is required.
    * 
@@ -92,9 +92,9 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+   * The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
    * 
-   * > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.
+   * > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call. The response to each subsequent call contains the NextToken value for the next call.
    * 
    * @example
    * 71640f04f6e7b49764c8d08ae170xxxx
@@ -102,8 +102,8 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.
-   * > Do not leave this parameter empty.
+   * Specifies the maximum number of entries to return on each page for a paged query. The default number of entries returned per page for paging is 20. If this parameter is left empty, 20 entries are returned.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
@@ -111,7 +111,7 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name or IP address of the server.
+   * The server name or IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -119,12 +119,21 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The collection of search criteria for querying Asset Fingerprints details.
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The collection of conditions for querying Asset Fingerprints details.
    */
   searchCriteriaList?: GetAssetsPropertyDetailRequestSearchCriteriaList[];
   /**
    * @remarks
-   * Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:
+   * Specifies whether to use the NextToken method to retrieve the vulnerability list. If you use this method, TotalCount is not returned. Valid values:
    * 
    * - **true**: uses the NextToken method.
    * - **false**: does not use the NextToken method.
@@ -151,6 +160,7 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
       nextToken: 'NextToken',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       searchCriteriaList: 'SearchCriteriaList',
       useNextToken: 'UseNextToken',
       uuid: 'Uuid',
@@ -166,6 +176,7 @@ export class GetAssetsPropertyDetailRequest extends $dara.Model {
       nextToken: 'string',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       searchCriteriaList: { 'type': 'array', 'itemType': GetAssetsPropertyDetailRequestSearchCriteriaList },
       useNextToken: 'boolean',
       uuid: 'string',
