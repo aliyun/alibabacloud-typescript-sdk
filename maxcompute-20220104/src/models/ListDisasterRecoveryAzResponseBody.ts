@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus extends $dara.Model {
   /**
    * @remarks
-   * The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.
+   * The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.
    * 
    * @example
    * inuse
@@ -45,7 +45,7 @@ export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZo
 export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones extends $dara.Model {
   /**
    * @remarks
-   * The ID of the zone corresponding to this entry.
+   * The zone ID corresponding to this entry.
    * 
    * @example
    * cn-hangzhou-h
@@ -61,7 +61,7 @@ export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZo
   dataSize?: number;
   /**
    * @remarks
-   * This field is not returned by the current API operation.
+   * Not returned by the current API operation.
    * 
    * @example
    * 1
@@ -69,7 +69,7 @@ export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZo
   id?: number;
   /**
    * @remarks
-   * The name of the project.
+   * The project name.
    * 
    * @example
    * demo_project
@@ -101,7 +101,7 @@ export class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZo
   quotaNickname?: string;
   /**
    * @remarks
-   * The region. This field is not returned by the current API operation.
+   * The region. Not returned by the current API operation.
    * 
    * @example
    * cn-hangzhou
@@ -215,12 +215,12 @@ export class ListDisasterRecoveryAzResponseBodyData extends $dara.Model {
 export class ListDisasterRecoveryAzResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The query result of the zone-disaster recovery zones for the project.
+   * The query results for the zone-disaster recovery zones of the project.
    */
   data?: ListDisasterRecoveryAzResponseBodyData;
   /**
    * @remarks
-   * The error code. This parameter is empty if the query is successful.
+   * The error code. Empty if the query is successful.
    * 
    * @example
    * NO_PERMISSION
@@ -228,7 +228,7 @@ export class ListDisasterRecoveryAzResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is empty if the query is successful.
+   * The error message. Empty if the query is successful.
    * 
    * @example
    * Access denied.
@@ -236,7 +236,7 @@ export class ListDisasterRecoveryAzResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code in the response body. This parameter is empty if the query is successful.
+   * The HTTP status code in the response body. Empty if the query is successful.
    * 
    * @example
    * 200

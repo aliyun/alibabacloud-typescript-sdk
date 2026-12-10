@@ -21,7 +21,7 @@ export class ListDisasterRecoveryTablesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID. If you do not specify this parameter, the region of the current request is used by default.
+   * The region ID. If not specified, the region of the current request is used by default.
    * 
    * @example
    * cn-hangzhou
@@ -29,7 +29,7 @@ export class ListDisasterRecoveryTablesRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The schema name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
+   * The exact schema name used for filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
    * 
    * @example
    * default
@@ -37,7 +37,7 @@ export class ListDisasterRecoveryTablesRequest extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The table name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
+   * The exact table name used for filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
    * 
    * @example
    * sales_detail

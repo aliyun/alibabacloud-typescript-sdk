@@ -10,7 +10,7 @@ export class ListAutoMvProjectsResponseBodyDataDataList extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The MaxCompute project name.
+   * The name of the MaxCompute project.
    * 
    * @example
    * example_project
@@ -26,7 +26,9 @@ export class ListAutoMvProjectsResponseBodyDataDataList extends $dara.Model {
   storageSize?: number;
   /**
    * @remarks
-   * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * **[Deprecated]** Do not rely on this field. This operation does not populate this field.
+   * 
+   * @deprecated
    */
   systemGrayscale?: boolean;
   static names(): { [key: string]: string } {
@@ -59,7 +61,7 @@ export class ListAutoMvProjectsResponseBodyDataDataList extends $dara.Model {
 export class ListAutoMvProjectsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of automatic materialized view configurations for projects.
+   * The list of automatic materialized view configurations for the projects.
    */
   dataList?: ListAutoMvProjectsResponseBodyDataDataList[];
   /**
@@ -109,7 +111,7 @@ export class ListAutoMvProjectsResponseBodyData extends $dara.Model {
 export class ListAutoMvProjectsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of project configurations and cursor pagination information.
+   * The list of project configurations and the cursor pagination information.
    */
   data?: ListAutoMvProjectsResponseBodyData;
   /**
@@ -138,7 +140,7 @@ export class ListAutoMvProjectsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

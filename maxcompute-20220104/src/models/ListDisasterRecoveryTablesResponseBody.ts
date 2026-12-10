@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables extends $dara.Model {
   /**
    * @remarks
-   * The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this value is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same percentage is returned for the same table across all configured zones.
+   * The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this percentage is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same table returns the same percentage across all configured zones.
    * 
    * @example
    * {"cn-hangzhou-h":75.0,"cn-hangzhou-i":75.0}
@@ -13,7 +13,7 @@ export class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables 
   azStatus?: { [key: string]: number };
   /**
    * @remarks
-   * The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the data sizes of the partitions included in the statistics.
+   * The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the sizes of the partitions included in the statistics.
    * 
    * @example
    * 1048576
@@ -29,7 +29,7 @@ export class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables 
   id?: number;
   /**
    * @remarks
-   * Specifies whether the table is a partitioned table.
+   * Indicates whether the table is a partitioned table.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables 
   isPartitioned?: boolean;
   /**
    * @remarks
-   * The last modification time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this value is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
+   * The last modified time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.
    * 
    * @example
    * 1735689600000
@@ -118,7 +118,7 @@ export class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables 
 export class ListDisasterRecoveryTablesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of tables on the current page. If no records exist on the current page, the list is [] and the pagination fields are omitted in the response.
+   * The list of tables on the current page. If no records exist on the current page, the list is [] and pagination fields are omitted from the response.
    * 
    * @example
    * []
@@ -134,7 +134,7 @@ export class ListDisasterRecoveryTablesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The actual page size.
+   * The actual number of entries per page.
    * 
    * @example
    * 10
@@ -181,7 +181,7 @@ export class ListDisasterRecoveryTablesResponseBodyData extends $dara.Model {
 export class ListDisasterRecoveryTablesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The query results of zone-disaster recovery tables in the project.
+   * The query results for zone-disaster recovery tables in the project.
    */
   data?: ListDisasterRecoveryTablesResponseBodyData;
   /**
@@ -210,7 +210,7 @@ export class ListDisasterRecoveryTablesResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

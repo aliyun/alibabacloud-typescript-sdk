@@ -35,6 +35,7 @@ export { GetComputeQuotaPlanResponseBodyDataQuota } from './GetComputeQuotaPlanR
 export { GetComputeQuotaPlanResponseBodyData } from './GetComputeQuotaPlanResponseBody';
 export { GetComputeQuotaScheduleResponseBodyDataCondition } from './GetComputeQuotaScheduleResponseBody';
 export { GetComputeQuotaScheduleResponseBodyData } from './GetComputeQuotaScheduleResponseBody';
+export { GetConversationMessagesResponseBodyDataExecutionError } from './GetConversationMessagesResponseBody';
 export { GetConversationMessagesResponseBodyDataMessagesBlocks } from './GetConversationMessagesResponseBody';
 export { GetConversationMessagesResponseBodyDataMessagesCommandSelection } from './GetConversationMessagesResponseBody';
 export { GetConversationMessagesResponseBodyDataMessages } from './GetConversationMessagesResponseBody';

@@ -9,6 +9,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   createTime?: number;
   /**
@@ -17,6 +19,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   lastAccessTime?: number;
   /**
@@ -25,11 +29,13 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   partition?: string;
   /**
    * @remarks
-   * The current storage cost. For the currency, see priceUnit.
+   * The current storage cost. The currency is specified by priceUnit.
    * 
    * @example
    * 100
@@ -53,7 +59,7 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
   project?: string;
   /**
    * @remarks
-   * The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.
+   * The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.
    * 
    * @example
    * 35
@@ -65,6 +71,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   schema?: string;
   /**
@@ -73,11 +81,13 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   size?: number;
   /**
    * @remarks
-   * The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.
+   * The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.
    * 
    * @example
    * 65
@@ -89,6 +99,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   suggestedType?: string;
   /**
@@ -97,6 +109,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   table?: string;
   /**
@@ -105,6 +119,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   type?: string;
   /**
@@ -113,6 +129,8 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   unit?: string;
   static names(): { [key: string]: string } {
@@ -165,7 +183,7 @@ export class GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList exten
 export class GetStorageSuggestionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date corresponding to the statistical data, in the format of yyyyMMdd.
+   * The date corresponding to the statistical data, in the yyyyMMdd format.
    * 
    * @example
    * 20260101
@@ -173,7 +191,7 @@ export class GetStorageSuggestionResponseBodyData extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The actual page number of the query. Pages start from 1.
+   * The actual page number of the current query. Pages start from 1.
    * 
    * @example
    * 1
@@ -181,7 +199,7 @@ export class GetStorageSuggestionResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size used for the query.
+   * The page size used for the current query.
    * 
    * @example
    * 10
@@ -264,7 +282,7 @@ export class GetStorageSuggestionResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting API calls.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

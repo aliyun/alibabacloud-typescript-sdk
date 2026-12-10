@@ -29,7 +29,7 @@ export class ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoL
   costTime?: number;
   /**
    * @remarks
-   * The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.
+   * The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.
    * 
    * @example
    * 12345678
@@ -37,7 +37,7 @@ export class ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoL
   extNodeId?: string;
   /**
    * @remarks
-   * The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.
+   * The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.
    * 
    * @example
    * 12345
@@ -45,7 +45,7 @@ export class ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoL
   extProjectId?: string;
   /**
    * @remarks
-   * The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.
+   * The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.
    * 
    * @example
    * 87654321
@@ -121,6 +121,8 @@ export class ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoL
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   tenantId?: string;
   static names(): { [key: string]: string } {
@@ -196,7 +198,7 @@ export class ListMaterializedViewJobInfoResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records that meet the conditions.
+   * The total number of records that meet the specified conditions.
    * 
    * @example
    * 12
@@ -235,7 +237,7 @@ export class ListMaterializedViewJobInfoResponseBodyData extends $dara.Model {
 export class ListMaterializedViewJobInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of materialized view jobs and pagination information.
+   * The details and pagination information of materialized view jobs.
    */
   data?: ListMaterializedViewJobInfoResponseBodyData;
   /**

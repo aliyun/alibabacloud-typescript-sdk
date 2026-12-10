@@ -35,7 +35,7 @@ export class TriggerSQLJobDiagnosisResponseBodyData extends $dara.Model {
 export class TriggerSQLJobDiagnosisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the real-time diagnostic task.
+   * The real-time diagnostic task information.
    */
   data?: TriggerSQLJobDiagnosisResponseBodyData;
   /**
@@ -56,7 +56,7 @@ export class TriggerSQLJobDiagnosisResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The status code in the response body. This parameter is empty if the request is successful.
+   * The status code in the response body. This parameter is empty if the query is successful.
    * 
    * @example
    * 200
@@ -64,7 +64,7 @@ export class TriggerSQLJobDiagnosisResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique ID of the request, which can be used for troubleshooting.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

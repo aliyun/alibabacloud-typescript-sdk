@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryAzRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID used when querying the compute quota of the project. If omitted, the region of the current request is used.
+   * The region ID used when querying the compute quotas of the project. If omitted, the region of the current request is used.
    * 
    * @example
    * cn-hangzhou

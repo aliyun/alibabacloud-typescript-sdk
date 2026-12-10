@@ -26,12 +26,12 @@ export class ListAutoClusterInfoRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies the scope of benefit statistics. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.
+   * The benefit statistics scope. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.
    */
   sinceCreated?: boolean;
   /**
    * @remarks
-   * The sort field. Valid values: savedTime, savedCu, savedShuffle, benefitJobCount, and date. Default value: savedCu.
+   * The sort field. Valid values: `savedTime`, `savedCu`, `savedShuffle`, `benefitJobCount`, and `date`. Default value: `savedCu`.
    * 
    * @example
    * savedCu

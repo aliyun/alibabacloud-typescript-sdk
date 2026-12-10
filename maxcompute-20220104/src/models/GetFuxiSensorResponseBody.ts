@@ -13,7 +13,7 @@ export class GetFuxiSensorResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * The error code. This parameter is empty when the request is successful.
+   * The error code. This parameter is empty if the request is successful.
    * 
    * @example
    * NO_PERMISSION
@@ -21,7 +21,7 @@ export class GetFuxiSensorResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This parameter is empty when the request is successful.
+   * The error message. This parameter is empty if the request is successful.
    * 
    * @example
    * Access denied.
@@ -29,7 +29,7 @@ export class GetFuxiSensorResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The status code in the response body. This parameter is empty when the query is successful.
+   * The status code in the response body. This parameter is empty if the query is successful.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class GetFuxiSensorResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

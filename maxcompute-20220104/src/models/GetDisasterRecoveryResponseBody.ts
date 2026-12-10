@@ -14,7 +14,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   azStatusDetail?: { [key: string]: DataAzStatusDetailValue };
   /**
    * @remarks
-   * The creation time of the disaster recovery. This field is not returned by the current operation.
+   * The time when disaster recovery was created. This field is not returned by the current API operation.
    * 
    * @example
    * 2026-12-04T08:00:00Z
@@ -30,7 +30,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   dataSize?: number;
   /**
    * @remarks
-   * The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.
+   * The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1735689600000
@@ -39,11 +39,11 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The storage disaster recovery status of the project. Valid values:
-   * - preparing: Enabling.
-   * - inuse: Enabled.
-   * - shrinking: Disabling.
-   * - normal: Restored to normal storage.
-   * - failed: The status transition failed.
+   * - preparing: Disaster recovery is being enabled.
+   * - inuse: Disaster recovery is enabled.
+   * - shrinking: Disaster recovery is being disabled.
+   * - normal: Storage is restored to normal.
+   * - failed: Status transition failed.
    * 
    * @example
    * inuse
@@ -51,7 +51,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   drStatus?: string;
   /**
    * @remarks
-   * This field is not returned by the current operation.
+   * This field is not returned by the current API operation.
    * 
    * @example
    * 1
@@ -59,17 +59,17 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Specifies whether disaster recovery is enabled for compute resources.
+   * Indicates whether disaster recovery is enabled for compute.
    */
   isComputeDr?: boolean;
   /**
    * @remarks
-   * Specifies whether disaster recovery is enabled for resources.
+   * Indicates whether disaster recovery is enabled for resources.
    */
   isResourceDr?: boolean;
   /**
    * @remarks
-   * The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.
+   * The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.
    * 
    * @example
    * 1735776000000
@@ -85,7 +85,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The quota name. This field is not returned by the current operation.
+   * The quota name. This field is not returned by the current API operation.
    * 
    * @example
    * quota-demo
@@ -93,7 +93,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   quotaNickname?: string;
   /**
    * @remarks
-   * The region. This field is not returned by the current operation.
+   * The region. This field is not returned by the current API operation.
    * 
    * @example
    * cn-hangzhou
@@ -101,7 +101,7 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The running status. This field is not returned by the current operation.
+   * The running status. This field is not returned by the current API operation.
    * 
    * @example
    * inuse
@@ -168,12 +168,12 @@ export class GetDisasterRecoveryResponseBodyData extends $dara.Model {
 export class GetDisasterRecoveryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.
+   * The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.
    */
   data?: GetDisasterRecoveryResponseBodyData;
   /**
    * @remarks
-   * The error code. This field is empty if the query is successful.
+   * The error code. This parameter is empty if the query is successful.
    * 
    * @example
    * NO_PERMISSION
@@ -181,7 +181,7 @@ export class GetDisasterRecoveryResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This field is empty if the query is successful.
+   * The error message. This parameter is empty if the query is successful.
    * 
    * @example
    * Access denied.
@@ -189,7 +189,7 @@ export class GetDisasterRecoveryResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code in the response body. This field is empty if the query is successful.
+   * The HTTP status code in the response body. This parameter is empty if the query is successful.
    * 
    * @example
    * 200
@@ -197,7 +197,7 @@ export class GetDisasterRecoveryResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

@@ -9,6 +9,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHis
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   endTime?: number;
   /**
@@ -17,6 +19,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHis
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   instId?: string;
   /**
@@ -25,6 +29,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHis
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   startTime?: number;
   /**
@@ -33,6 +39,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHis
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   status?: string;
   static names(): { [key: string]: string } {
@@ -74,6 +82,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   enableAutoRefresh?: boolean;
   /**
@@ -90,6 +100,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   lastRefreshBeginTime?: number;
   /**
@@ -98,6 +110,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   lastRefreshEndTime?: number;
   /**
@@ -106,6 +120,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   lifeCycle?: string;
   /**
@@ -138,6 +154,8 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   query?: string;
   /**
@@ -146,11 +164,15 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   refreshCron?: string;
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   refreshHistory?: ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory[];
   /**
@@ -159,11 +181,13 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   refreshIntervalMinutes?: number;
   /**
    * @remarks
-   * The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.
+   * The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.
    * 
    * @example
    * 5368709120
@@ -171,7 +195,7 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
   savedCalculation?: number;
   /**
    * @remarks
-   * The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.
+   * The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.
    * 
    * @example
    * 1073741824
@@ -195,7 +219,7 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
   savedCuLastDay?: number;
   /**
    * @remarks
-   * The cumulative saved job computing duration. Unit: seconds.
+   * The cumulative saved computing duration of jobs. Unit: seconds.
    * 
    * @example
    * 4800
@@ -203,7 +227,7 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
   savedTime?: number;
   /**
    * @remarks
-   * The saved job computing duration on the previous statistical day. Unit: seconds.
+   * The saved computing duration of jobs on the previous statistical day. Unit: seconds.
    * 
    * @example
    * 900
@@ -223,11 +247,13 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   size?: number;
   /**
    * @remarks
-   * The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).
+   * The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).
    * 
    * @example
    * CREATED
@@ -235,7 +261,7 @@ export class ListMaterializedViewsResponseBodyDataMaterializedViewList extends $
   status?: string;
   /**
    * @remarks
-   * The cumulative number of times the materialized view is used by jobs.
+   * The cumulative number of times the materialized view has been used by jobs.
    * 
    * @example
    * 36

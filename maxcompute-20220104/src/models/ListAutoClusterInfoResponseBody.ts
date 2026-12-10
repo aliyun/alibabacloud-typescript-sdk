@@ -17,11 +17,15 @@ export class ListAutoClusterInfoResponseBodyDataAutoClusterList extends $dara.Mo
    * 
    * @example
    * 64
+   * 
+   * @deprecated
    */
   bucketNum?: number;
   /**
    * @remarks
    * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field.
+   * 
+   * @deprecated
    */
   clusterKey?: string[];
   /**
@@ -30,6 +34,8 @@ export class ListAutoClusterInfoResponseBodyDataAutoClusterList extends $dara.Mo
    * 
    * @example
    * hash
+   * 
+   * @deprecated
    */
   clusterType?: string;
   /**
@@ -50,7 +56,7 @@ export class ListAutoClusterInfoResponseBodyDataAutoClusterList extends $dara.Mo
   project?: string;
   /**
    * @remarks
-   * The compute units saved by automatic clustering, in CU hours.
+   * The compute resources saved by automatic clustering, in CU hours.
    * 
    * @example
    * 12.5
@@ -86,11 +92,15 @@ export class ListAutoClusterInfoResponseBodyDataAutoClusterList extends $dara.Mo
    * 
    * @example
    * 4
+   * 
+   * @deprecated
    */
   score?: number;
   /**
    * @remarks
    * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field.
+   * 
+   * @deprecated
    */
   sortKey?: string[];
   /**

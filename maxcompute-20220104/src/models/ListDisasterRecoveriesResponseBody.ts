@@ -38,7 +38,12 @@ export class ListDisasterRecoveriesResponseBodyDataDisasterRecoveries extends $d
   drCreateTime?: number;
   /**
    * @remarks
-   * The storage disaster recovery status. Valid values: preparing (enabling), inuse (enabled), shrinking (disabling), normal (restored to normal storage), and failed (conversion failed).
+   * The storage disaster recovery status. Valid values:
+   * - preparing: The feature is being enabled.
+   * - inuse: The feature is enabled.
+   * - shrinking: The feature is being disabled.
+   * - normal: Normal storage is restored.
+   * - failed: The conversion failed.
    * 
    * @example
    * inuse
@@ -64,7 +69,7 @@ export class ListDisasterRecoveriesResponseBodyDataDisasterRecoveries extends $d
   isResourceDr?: boolean;
   /**
    * @remarks
-   * The time when the default compute quota of the project last switched active zones, represented as a UNIX timestamp in milliseconds. This parameter is empty if no available time exists.
+   * The time when the default compute quota of the project was last switched to another active zone, represented as a UNIX timestamp in milliseconds. This parameter is empty if there is no available time.
    * 
    * @example
    * 1735776000000
@@ -187,7 +192,7 @@ export class ListDisasterRecoveriesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of disaster recovery registration records that match the filter conditions.
+   * The total number of disaster recovery registration records that meet the filtering conditions.
    * 
    * @example
    * 12
@@ -226,7 +231,7 @@ export class ListDisasterRecoveriesResponseBodyData extends $dara.Model {
 export class ListDisasterRecoveriesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paged query results of zone-disaster recovery projects with paging.
+   * The paged query results of zone-disaster recovery projects returned by paging.
    */
   data?: ListDisasterRecoveriesResponseBodyData;
   /**

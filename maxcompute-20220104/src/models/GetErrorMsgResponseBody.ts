@@ -29,7 +29,7 @@ export class GetErrorMsgResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code in the response body. This field is empty if the query is successful.
+   * The status code in the response body. This field is empty if the query is successful.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class GetErrorMsgResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID for troubleshooting.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

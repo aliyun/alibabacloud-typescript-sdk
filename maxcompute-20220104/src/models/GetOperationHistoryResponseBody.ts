@@ -37,7 +37,7 @@ export class GetOperationHistoryResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use it to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

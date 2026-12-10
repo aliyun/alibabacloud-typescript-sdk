@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MessageInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.
+   * The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.
    * 
    * @example
    * {}
@@ -13,7 +13,7 @@ export class MessageInfoResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * The error code. This field is empty if the request is successful.
+   * The error code. This field is empty when the request is successful.
    * 
    * @example
    * NO_PERMISSION
@@ -21,7 +21,7 @@ export class MessageInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This field is empty if the request is successful.
+   * The error message. This field is empty when the request is successful.
    * 
    * @example
    * Access denied.
@@ -29,7 +29,7 @@ export class MessageInfoResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The status code in the response body. This field is empty if the query is successful.
+   * The status code in the response body. This field is empty when the query is successful.
    * 
    * @example
    * 200

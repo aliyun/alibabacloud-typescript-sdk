@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveLogviewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The file stream in the HTTP response. Read this stream upon a successful download.
+   * The file stream read from the HTTP response upon a successful download.
    * 
    * @example
    * {"currentEpochMilli":1767225600000,"subStatusHistory":[],"operationHistory":[]}
@@ -37,7 +37,7 @@ export class SaveLogviewResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request, which can be used for troubleshooting.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

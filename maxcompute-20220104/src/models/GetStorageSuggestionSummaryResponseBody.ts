@@ -25,6 +25,8 @@ export class GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList exte
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   project?: string;
   /**
@@ -69,7 +71,7 @@ export class GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList exte
   suggestedUnit?: string;
   /**
    * @remarks
-   * The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.
+   * The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.
    * 
    * @example
    * standardStorage

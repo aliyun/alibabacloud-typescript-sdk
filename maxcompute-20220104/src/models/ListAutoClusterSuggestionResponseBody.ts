@@ -5,15 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
    * 
    * @example
    * 24
+   * 
+   * @deprecated
    */
   benefitJobCount?: number;
   /**
    * @remarks
-   * The number of buckets in the cluster.
+   * The number of buckets for the cluster.
    * 
    * @example
    * 32
@@ -26,7 +28,7 @@ export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $d
   clusterKey?: string[];
   /**
    * @remarks
-   * The recommended cluster type. A value of hash indicates hash clustering.
+   * The recommended clustering type. A value of hash indicates hash clustering.
    * 
    * @example
    * hash
@@ -50,15 +52,17 @@ export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $d
   project?: string;
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
    * 
    * @example
    * 8.5
+   * 
+   * @deprecated
    */
   savedCu?: number;
   /**
    * @remarks
-   * The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.
+   * The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.
    * 
    * @example
    * 9.75
@@ -66,10 +70,12 @@ export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $d
   savedShuffle?: number;
   /**
    * @remarks
-   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+   * **[Deprecated]** This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
    * 
    * @example
    * 15.5
+   * 
+   * @deprecated
    */
   savedTime?: number;
   /**
@@ -82,7 +88,7 @@ export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $d
   schema?: string;
   /**
    * @remarks
-   * The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.
+   * The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.
    * 
    * @example
    * 4
@@ -90,7 +96,7 @@ export class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends $d
   score?: number;
   /**
    * @remarks
-   * The list of sort column names in the cluster.
+   * The list of sort key column names within the cluster.
    */
   sortKey?: string[];
   /**
@@ -215,7 +221,7 @@ export class ListAutoClusterSuggestionResponseBodyData extends $dara.Model {
 export class ListAutoClusterSuggestionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of listing automatic clustering suggestions for the tenant.
+   * The automatic clustering suggestions for the tenant.
    */
   data?: ListAutoClusterSuggestionResponseBodyData;
   /**
@@ -244,7 +250,7 @@ export class ListAutoClusterSuggestionResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

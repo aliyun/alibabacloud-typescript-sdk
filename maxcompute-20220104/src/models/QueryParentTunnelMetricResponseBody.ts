@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryParentTunnelMetricResponseBodyDataMetrics extends $dara.Model {
   /**
    * @remarks
-   * The dimension label of the time series. The actual key name varies based on the grouping method.
+   * The dimension label of the time series. The actual key name varies depending on the grouping method.
    * 
    * @example
    * {"quota":"default"}
@@ -52,6 +52,8 @@ export class QueryParentTunnelMetricResponseBodyData extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   category?: string;
   /**

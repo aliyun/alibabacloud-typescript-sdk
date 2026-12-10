@@ -17,11 +17,13 @@ export class GetAutoClusterEstimatedUtilityResponseBodyData extends $dara.Model 
    * 
    * @example
    * 48.5
+   * 
+   * @deprecated
    */
   cuUsage?: number;
   /**
    * @remarks
-   * The actual date of the analysis batch used to summarize the estimated benefits, in the yyyyMMdd format.
+   * The actual date of the analysis batch used to aggregate the estimated benefits, in the yyyyMMdd format.
    * 
    * @example
    * 20251123
@@ -33,11 +35,13 @@ export class GetAutoClusterEstimatedUtilityResponseBodyData extends $dara.Model 
    * 
    * @example
    * 8.5
+   * 
+   * @deprecated
    */
   savedCu?: number;
   /**
    * @remarks
-   * The total estimated amount of Shuffle data that can be saved by the eligible job instances, in GB.
+   * The total estimated volume of shuffle data that can be saved by the eligible job instances, in GB.
    * 
    * @example
    * 9.75
@@ -49,6 +53,8 @@ export class GetAutoClusterEstimatedUtilityResponseBodyData extends $dara.Model 
    * 
    * @example
    * 15.5
+   * 
+   * @deprecated
    */
   savedTime?: number;
   static names(): { [key: string]: string } {
@@ -85,7 +91,7 @@ export class GetAutoClusterEstimatedUtilityResponseBodyData extends $dara.Model 
 export class GetAutoClusterEstimatedUtilityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the query for the estimated benefits of automatic clustering for the tenant.
+   * The result of the query on the estimated benefits of auto-clustering for the tenant.
    */
   data?: GetAutoClusterEstimatedUtilityResponseBodyData;
   /**
@@ -114,7 +120,7 @@ export class GetAutoClusterEstimatedUtilityResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAutoClusterSuggestionRequest extends $dara.Model {
   /**
    * @remarks
-   * The date of the analysis batch in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
+   * The date of the analysis batch, in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
    * 
    * @example
    * 20251123
@@ -13,7 +13,10 @@ export class ListAutoClusterSuggestionRequest extends $dara.Model {
   date?: string;
   /**
    * @remarks
-   * The sort order. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.
+   * The sort order. Valid values:
+   * - true: Ascending order.
+   * - false: Descending order.
+   * Default value: false.
    */
   order?: boolean;
   /**

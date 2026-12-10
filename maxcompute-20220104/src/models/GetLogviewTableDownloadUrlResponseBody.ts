@@ -29,7 +29,7 @@ export class GetLogviewTableDownloadUrlResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code in the response body. This parameter is empty if the query is successful.
+   * The status code in the response body. This parameter is empty if the query is successful.
    * 
    * @example
    * 200

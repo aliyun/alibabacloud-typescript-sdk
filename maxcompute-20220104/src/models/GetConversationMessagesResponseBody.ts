@@ -2,6 +2,63 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetConversationMessagesResponseBodyDataExecutionError extends $dara.Model {
+  /**
+   * @remarks
+   * The public error code of the system task execution, which can be used to distinguish timeouts from other execution failures.
+   * 
+   * @example
+   * AGENT_EXECUTION_FAILED
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The cause of the failure that can be displayed to the user.
+   * 
+   * @example
+   * This analysis could not be completed. Please try again later.
+   */
+  message?: string;
+  /**
+   * @remarks
+   * The original request ID of the system task execution, which can be used to locate the failure.
+   * 
+   * @example
+   * ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e
+   */
+  requestId?: string;
+  /**
+   * @remarks
+   * Specifies whether the failed system task can be retried.
+   */
+  retryable?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'code',
+      message: 'message',
+      requestId: 'requestId',
+      retryable: 'retryable',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      message: 'string',
+      requestId: 'string',
+      retryable: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetConversationMessagesResponseBodyDataMessagesBlocks extends $dara.Model {
   /**
    * @remarks
@@ -37,7 +94,7 @@ export class GetConversationMessagesResponseBodyDataMessagesBlocks extends $dara
   role?: string;
   /**
    * @remarks
-   * The source information of the content block, which may include the SQL statement used to generate the block, the associated tables, and the project name.
+   * The source information of the content block, which may include the SQL statement used to generate the block, associated tables, and project name.
    * 
    * @example
    * {"projectName":"odps_project","sql":"SELECT ds, SUM(amount) AS total FROM sales WHERE ds >= \"20260801\" GROUP BY ds ORDER BY ds;","executionId":"20260827085338123abcdefg","tables":["odps_project.sales"],"generatedAt":1756284818}
@@ -45,12 +102,12 @@ export class GetConversationMessagesResponseBodyDataMessagesBlocks extends $dara
   source?: { [key: string]: any };
   /**
    * @remarks
-   * The content block status. Valid values:
+   * The status of the content block. Valid values:
    * - ready: Ready.
    * - running: Running.
    * - completed: Completed.
    * - error: Error.
-   * - cancelled: Canceled.
+   * - cancelled: Cancelled.
    * - required: Pending confirmation.
    * - resolved: Resolved.
    * - rejected: Rejected.
@@ -71,7 +128,7 @@ export class GetConversationMessagesResponseBodyDataMessagesBlocks extends $dara
   title?: string;
   /**
    * @remarks
-   * The content block type. Valid values:
+   * The type of the content block. Valid values:
    * - table: Table.
    * - progress: Execution progress.
    * - reasoning: Reasoning process.
@@ -134,7 +191,7 @@ export class GetConversationMessagesResponseBodyDataMessagesBlocks extends $dara
 export class GetConversationMessagesResponseBodyDataMessagesCommandSelection extends $dara.Model {
   /**
    * @remarks
-   * The analysis mode for the current turn. Valid values:
+   * The analysis mode for this turn. Valid values:
    * - standard: Standard mode.
    * - deep: Deep analysis mode.
    * 
@@ -187,7 +244,7 @@ export class GetConversationMessagesResponseBodyDataMessagesCommandSelection ext
   turnId?: string;
   /**
    * @remarks
-   * The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.
+   * The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be supplemented, and the planVersion field identifies the saved plan version.
    * 
    * @example
    * {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"],"planVersion":"pv-example"}
@@ -195,7 +252,7 @@ export class GetConversationMessagesResponseBodyDataMessagesCommandSelection ext
   workflowDraft?: { [key: string]: any };
   /**
    * @remarks
-   * The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+   * The workflow execution information for the current conversation turn. The executionId field identifies this execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
    * 
    * @example
    * {"executionId":"run-0123456789abcdef0123456789abcdef","planVersion":"pv-example","action":"sample","status":"started"}
@@ -263,12 +320,12 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
   answerPresentation?: { [key: string]: any };
   /**
    * @remarks
-   * The list of structured content blocks for the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
+   * The list of structured content blocks of the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
    */
   blocks?: GetConversationMessagesResponseBodyDataMessagesBlocks[];
   /**
    * @remarks
-   * The task command and display status selected by the server for the current turn, which is used to restore the task entry point during history playback.
+   * The task command and display status selected by the server for this turn, which is used to restore the task entry point during history playback.
    */
   commandSelection?: GetConversationMessagesResponseBodyDataMessagesCommandSelection;
   /**
@@ -315,11 +372,11 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
   role?: string;
   /**
    * @remarks
-   * The message status. Valid values:
+   * The status of the message. Valid values:
    * - running: Generating.
    * - completed: Completed.
    * - failed: Failed.
-   * - cancelled: Canceled.
+   * - cancelled: Cancelled.
    * - partial: Partially completed.
    * 
    * @example
@@ -328,12 +385,12 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.
+   * The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.
    */
   timeline?: { [key: string]: any }[];
   /**
    * @remarks
-   * The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
+   * The ID of the turn to which the message belongs. Messages generated by the same request share the same turn.
    * 
    * @example
    * 9f8e7d6c5b4a39281706f5e4d3c2b1a0
@@ -341,7 +398,7 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
   turnId?: string;
   /**
    * @remarks
-   * The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+   * The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, text deduplication returns the collected configurations and the parameters that still need to be supplemented during the planning stage.
    * 
    * @example
    * {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"]}
@@ -418,7 +475,7 @@ export class GetConversationMessagesResponseBodyDataMessages extends $dara.Model
 export class GetConversationMessagesResponseBodyDataRunRefresh extends $dara.Model {
   /**
    * @remarks
-   * The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.
+   * The list of IDs of the runs that were successfully refreshed. A maximum of five IDs are returned.
    */
   refreshedRunIds?: string[];
   /**
@@ -435,7 +492,7 @@ export class GetConversationMessagesResponseBodyDataRunRefresh extends $dara.Mod
   status?: string;
   /**
    * @remarks
-   * The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
+   * The list of IDs of the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
    */
   unconfirmedRunIds?: string[];
   static names(): { [key: string]: string } {
@@ -472,7 +529,12 @@ export class GetConversationMessagesResponseBodyDataRunRefresh extends $dara.Mod
 export class GetConversationMessagesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return for the current request.
+   * The public failure information of the execution when reading a shared system scheduled task conversation.
+   */
+  executionError?: GetConversationMessagesResponseBodyDataExecutionError;
+  /**
+   * @remarks
+   * The maximum number of entries to return for this request.
    * 
    * @example
    * 50
@@ -493,7 +555,7 @@ export class GetConversationMessagesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.
+   * The refresh results of the analysis runs for this read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for this read operation and does not represent the execution results of the analysis jobs themselves.
    */
   runRefresh?: GetConversationMessagesResponseBodyDataRunRefresh;
   /**
@@ -504,7 +566,7 @@ export class GetConversationMessagesResponseBodyData extends $dara.Model {
    * - waiting_approval: Waiting for confirmation.
    * - completed: Completed.
    * - failed: Failed.
-   * - cancelled: Canceled.
+   * - cancelled: Cancelled.
    * 
    * @example
    * idle
@@ -512,6 +574,7 @@ export class GetConversationMessagesResponseBodyData extends $dara.Model {
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      executionError: 'executionError',
       maxResults: 'maxResults',
       messages: 'messages',
       nextToken: 'nextToken',
@@ -522,6 +585,7 @@ export class GetConversationMessagesResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      executionError: GetConversationMessagesResponseBodyDataExecutionError,
       maxResults: 'number',
       messages: { 'type': 'array', 'itemType': GetConversationMessagesResponseBodyDataMessages },
       nextToken: 'string',
@@ -531,6 +595,9 @@ export class GetConversationMessagesResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.executionError && typeof (this.executionError as any).validate === 'function') {
+      (this.executionError as any).validate();
+    }
     if(Array.isArray(this.messages)) {
       $dara.Model.validateArray(this.messages);
     }
@@ -553,7 +620,7 @@ export class GetConversationMessagesResponseBody extends $dara.Model {
   data?: GetConversationMessagesResponseBodyData;
   /**
    * @remarks
-   * The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.
+   * The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
    * 
    * @example
    * InvalidParameter
@@ -561,7 +628,7 @@ export class GetConversationMessagesResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.
+   * The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
    * 
    * @example
    * The specified parameter is invalid.
@@ -569,7 +636,7 @@ export class GetConversationMessagesResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
+   * The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
    * 
    * @example
    * 400

@@ -13,7 +13,7 @@ export class GetErrorMsgRequest extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
    * 
    * @example
    * accessKey
@@ -29,7 +29,7 @@ export class GetErrorMsgRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The job parsing parameters. You can set the type parameter to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
+   * The job parsing parameters. You can set the type to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
    * 
    * @example
    * {"type":"sqlrt"}
@@ -45,7 +45,7 @@ export class GetErrorMsgRequest extends $dara.Model {
   h?: string;
   /**
    * @remarks
-   * The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
+   * The instance ID obtained from the path parameter instance. You can omit this query parameter.
    * 
    * @example
    * 20261204000000000example
@@ -53,7 +53,7 @@ export class GetErrorMsgRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The project name, which is obtained from the project path parameter. You can omit this query parameter.
+   * The project name obtained from the path parameter project. You can omit this query parameter.
    * 
    * @example
    * example_project
@@ -61,7 +61,7 @@ export class GetErrorMsgRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+   * The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
    * 
    * @example
    * []

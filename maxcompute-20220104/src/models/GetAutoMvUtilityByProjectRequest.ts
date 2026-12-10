@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAutoMvUtilityByProjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The start date of the statistical period in the yyyyMMdd format, inclusive.
+   * The start date of the statistical period in the yyyyMMdd format. This date is inclusive.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetAutoMvUtilityByProjectRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The end date of the statistical period in the yyyyMMdd format, inclusive. This date must not be earlier than the start date.
+   * The end date of the statistical period in the yyyyMMdd format. This date is inclusive and must not be earlier than from.
    * 
    * This parameter is required.
    * 

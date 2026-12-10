@@ -17,6 +17,8 @@ export class GetAutoMvUtilityByProjectResponseBodyData extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   date?: string;
   /**
@@ -69,7 +71,7 @@ export class GetAutoMvUtilityByProjectResponseBodyData extends $dara.Model {
   savedTime?: number;
   /**
    * @remarks
-   * The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
+   * The average storage occupied during the statistical period. The unit is specified by usedStorageUnit.
    * 
    * @example
    * 50
@@ -154,7 +156,7 @@ export class GetAutoMvUtilityByProjectResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

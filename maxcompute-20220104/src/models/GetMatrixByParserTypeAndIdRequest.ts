@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMatrixByParserTypeAndIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to specify an AccessKey ID in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
    * 
    * @example
    * accessId
@@ -13,7 +13,7 @@ export class GetMatrixByParserTypeAndIdRequest extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to specify an AccessKey secret in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
    * 
    * @example
    * accessKey
@@ -45,7 +45,7 @@ export class GetMatrixByParserTypeAndIdRequest extends $dara.Model {
   h?: string;
   /**
    * @remarks
-   * The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.
+   * The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
    * 
    * @example
    * 20261204000000000example
@@ -53,7 +53,7 @@ export class GetMatrixByParserTypeAndIdRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The project name. This query parameter is optional because the value is obtained from the project path parameter.
+   * The project name, which is obtained from the project path parameter. You can omit this query parameter.
    * 
    * @example
    * example_project
@@ -69,7 +69,7 @@ export class GetMatrixByParserTypeAndIdRequest extends $dara.Model {
   subkeys?: string[];
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to specify a token in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
    * 
    * @example
    * token

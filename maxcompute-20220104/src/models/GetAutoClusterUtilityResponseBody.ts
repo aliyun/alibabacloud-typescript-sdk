@@ -17,6 +17,8 @@ export class GetAutoClusterUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * 48.5
+   * 
+   * @deprecated
    */
   cuUsage?: number;
   /**
@@ -25,11 +27,13 @@ export class GetAutoClusterUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * 20261014
+   * 
+   * @deprecated
    */
   date?: string;
   /**
    * @remarks
-   * The amount of computing resources saved by automatic clustering, in CU hours.
+   * The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.
    * 
    * @example
    * 12.5
@@ -49,6 +53,8 @@ export class GetAutoClusterUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * 15.5
+   * 
+   * @deprecated
    */
   savedTime?: number;
   static names(): { [key: string]: string } {
@@ -85,7 +91,7 @@ export class GetAutoClusterUtilityResponseBodyData extends $dara.Model {
 export class GetAutoClusterUtilityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of querying the actual benefits of automatic clustering for the tenant.
+   * The results of querying the actual benefits of automatic clustering for the tenant.
    */
   data?: GetAutoClusterUtilityResponseBodyData;
   /**

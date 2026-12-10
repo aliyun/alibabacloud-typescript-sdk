@@ -21,7 +21,7 @@ export class SaveLogviewRequest extends $dara.Model {
   accessKey?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
+   * The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
    * 
    * @example
    * BEARER_TOKEN
@@ -29,7 +29,7 @@ export class SaveLogviewRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
+   * The extended query parameters. Specify a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
    * 
    * @example
    * {}
@@ -45,7 +45,7 @@ export class SaveLogviewRequest extends $dara.Model {
   h?: string;
   /**
    * @remarks
-   * The instance ID. You can omit this query parameter because the value is obtained from the instance path parameter.
+   * The instance ID obtained from the path parameter instance. This query parameter can be omitted.
    * 
    * @example
    * 20261204000000000example
@@ -53,7 +53,7 @@ export class SaveLogviewRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The project name. You can omit this query parameter because the value is obtained from the project path parameter.
+   * The project name obtained from the path parameter project. This query parameter can be omitted.
    * 
    * @example
    * example_project
@@ -77,7 +77,7 @@ export class SaveLogviewRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+   * The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
    * 
    * @example
    * yunKp

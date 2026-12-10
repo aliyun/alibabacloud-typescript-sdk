@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListArtifactsResponseBodyDataArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The artifact ID. This ID uniquely identifies an analysis artifact.
+   * The artifact ID, which uniquely identifies an analysis artifact.
    * 
    * @example
    * 01J5ZKQ8M7N2P4R6T8V0W2X4Y6
@@ -32,7 +32,7 @@ export class ListArtifactsResponseBodyDataArtifacts extends $dara.Model {
    * The title of the conversation in which the artifact was generated.
    * 
    * @example
-   * Sales trend analysis for the last 30 days
+   * Sales Trend Analysis for the Last 30 Days
    */
   conversationTitle?: string;
   /**
@@ -64,7 +64,7 @@ export class ListArtifactsResponseBodyDataArtifacts extends $dara.Model {
    * The title of the artifact.
    * 
    * @example
-   * Sales trend analysis report for the last 30 days
+   * Sales Trend Analysis Report for the Last 30 Days
    */
   title?: string;
   /**
@@ -133,7 +133,7 @@ export class ListArtifactsResponseBodyData extends $dara.Model {
   artifacts?: ListArtifactsResponseBodyDataArtifacts[];
   /**
    * @remarks
-   * The maximum number of entries returned in the current request.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 50
@@ -147,11 +147,26 @@ export class ListArtifactsResponseBodyData extends $dara.Model {
    * eyJvZmZzZXQiOjUwfQ==
    */
   nextToken?: string;
+  /**
+   * @remarks
+   * The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.
+   * 
+   * @example
+   * # SQL AI Tuning Optimization Daily Report\n\nCheck SQL jobs that consume a large amount of resources
+   */
+  reportContent?: string;
+  /**
+   * @remarks
+   * Indicates whether the shared read permissions of the main account system task are used.
+   */
+  sharedSystemTask?: boolean;
   static names(): { [key: string]: string } {
     return {
       artifacts: 'artifacts',
       maxResults: 'maxResults',
       nextToken: 'nextToken',
+      reportContent: 'reportContent',
+      sharedSystemTask: 'sharedSystemTask',
     };
   }
 
@@ -160,6 +175,8 @@ export class ListArtifactsResponseBodyData extends $dara.Model {
       artifacts: { 'type': 'array', 'itemType': ListArtifactsResponseBodyDataArtifacts },
       maxResults: 'number',
       nextToken: 'string',
+      reportContent: 'string',
+      sharedSystemTask: 'boolean',
     };
   }
 
@@ -183,7 +200,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   data?: ListArtifactsResponseBodyData;
   /**
    * @remarks
-   * The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.
+   * The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
    * 
    * @example
    * InvalidParameter
@@ -207,7 +224,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.
+   * The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.
    * 
    * @example
    * A3F5B7C9-1D2E-4F6A-8B9C-0D1E2F3A4B5C

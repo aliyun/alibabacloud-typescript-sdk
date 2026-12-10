@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions extends $dara.Model {
   /**
    * @remarks
-   * The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.
+   * The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.
    * 
    * @example
    * {"cn-hangzhou-h":100.0,"cn-hangzhou-i":100.0}
@@ -21,7 +21,7 @@ export class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPar
   dataSize?: number;
   /**
    * @remarks
-   * Not returned by the current API operation.
+   * This parameter is not returned by the current API operation.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPar
   id?: number;
   /**
    * @remarks
-   * The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.
+   * The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.
    * 
    * @example
    * 1735689600000
@@ -53,7 +53,7 @@ export class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPar
   projectName?: string;
   /**
    * @remarks
-   * Not returned by the current API operation.
+   * This parameter is not returned by the current API operation.
    * 
    * @example
    * cn-hangzhou
@@ -181,7 +181,7 @@ export class ListDisasterRecoveryPartitionsResponseBodyData extends $dara.Model 
 export class ListDisasterRecoveryPartitionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The zone-disaster recovery partition query results for the project and table.
+   * The query results of zone-disaster recovery partitions for the project and table.
    */
   data?: ListDisasterRecoveryPartitionsResponseBodyData;
   /**

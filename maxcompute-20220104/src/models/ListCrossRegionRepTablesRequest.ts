@@ -31,7 +31,7 @@ export class ListCrossRegionRepTablesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the schema to which the table belongs. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by schema.
+   * The name of the schema to which the table belongs. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by schema.
    * 
    * @example
    * default
@@ -39,7 +39,7 @@ export class ListCrossRegionRepTablesRequest extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The name of the table. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by table name.
+   * The name of the table. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by table name.
    * 
    * @example
    * sales_detail

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date of benefit statistics, in the yyyyMMdd format.
+   * The benefit statistics date in the yyyyMMdd format.
    * 
    * @example
    * 20261124
@@ -17,11 +17,13 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   projectName?: string;
   /**
    * @remarks
-   * The saved computing volume. For the unit, see savedCalculationUnit.
+   * The saved computing volume. The unit is specified by savedCalculationUnit.
    * 
    * @example
    * 5
@@ -29,7 +31,7 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedCalculation?: number;
   /**
    * @remarks
-   * The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
+   * The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.
    * 
    * @example
    * 1.5
@@ -37,9 +39,7 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedCalculationPrice?: number;
   /**
    * @remarks
-   * The currency of the estimated saved computing costs. Valid values:
-   * - RMB: Chinese yuan.
-   * - DOLLAR: US dollar.
+   * The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).
    * 
    * @example
    * RMB
@@ -47,7 +47,7 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedCalculationPriceUnit?: string;
   /**
    * @remarks
-   * The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.
+   * The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.
    * 
    * @example
    * GB
@@ -55,7 +55,7 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedCalculationUnit?: string;
   /**
    * @remarks
-   * The saved usage of compute resources, in CU hours.
+   * The saved compute resource usage in CU hours.
    * 
    * @example
    * 14.5
@@ -63,10 +63,12 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedCu?: number;
   /**
    * @remarks
-   * **[Deprecated]** The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.
+   * **[Deprecated]** The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   savedPrice?: number;
   /**
@@ -75,11 +77,13 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   savedPriceUnit?: string;
   /**
    * @remarks
-   * The saved computing duration of jobs. For the unit, see savedTimeUnit.
+   * The saved computing duration for jobs. The unit is specified by savedTimeUnit.
    * 
    * @example
    * 35
@@ -87,11 +91,7 @@ export class GetMaterializedViewsUtilityResponseBodyData extends $dara.Model {
   savedTime?: number;
   /**
    * @remarks
-   * The duration unit. Valid values:
-   * - s: seconds.
-   * - m: minutes.
-   * - h: hours.
-   * - d: days.
+   * The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).
    * 
    * @example
    * m
@@ -180,7 +180,7 @@ export class GetMaterializedViewsUtilityResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

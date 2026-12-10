@@ -6,6 +6,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclFunction extends $dara.Mo
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -14,6 +16,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclFunction extends $dara.Mo
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -46,6 +50,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclInstance extends $dara.Mo
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -54,6 +60,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclInstance extends $dara.Mo
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -86,6 +94,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclPackage extends $dara.Mod
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -94,6 +104,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclPackage extends $dara.Mod
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -126,6 +138,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclProject extends $dara.Mod
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -134,6 +148,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclProject extends $dara.Mod
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -166,6 +182,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclResource extends $dara.Mo
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -174,6 +192,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclResource extends $dara.Mo
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -206,6 +226,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclTable extends $dara.Model
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   actions?: string[];
   /**
@@ -214,6 +236,8 @@ export class ListAllTenantRolesResponseBodyDataRolesAclTable extends $dara.Model
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -246,31 +270,43 @@ export class ListAllTenantRolesResponseBodyDataRolesAcl extends $dara.Model {
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   function?: ListAllTenantRolesResponseBodyDataRolesAclFunction[];
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   instance?: ListAllTenantRolesResponseBodyDataRolesAclInstance[];
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   package?: ListAllTenantRolesResponseBodyDataRolesAclPackage[];
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   project?: ListAllTenantRolesResponseBodyDataRolesAclProject[];
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   resource?: ListAllTenantRolesResponseBodyDataRolesAclResource[];
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   table?: ListAllTenantRolesResponseBodyDataRolesAclTable[];
   static names(): { [key: string]: string } {
@@ -326,11 +362,13 @@ export class ListAllTenantRolesResponseBodyDataRoles extends $dara.Model {
   /**
    * @remarks
    * **[Deprecated]** Do not rely on this field. This API operation does not populate this field.
+   * 
+   * @deprecated
    */
   acl?: ListAllTenantRolesResponseBodyDataRolesAcl;
   /**
    * @remarks
-   * The name of the tenant role. You can query role names by calling ListAllTenantRoles.
+   * The name of the tenant role. You can query the name by calling ListAllTenantRoles.
    * 
    * @example
    * example_reader
@@ -342,6 +380,8 @@ export class ListAllTenantRolesResponseBodyDataRoles extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   policy?: string;
   /**
@@ -420,7 +460,7 @@ export class ListAllTenantRolesResponseBody extends $dara.Model {
   data?: ListAllTenantRolesResponseBodyData;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
+   * The unique ID of the API request. You can provide this ID to troubleshoot API call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

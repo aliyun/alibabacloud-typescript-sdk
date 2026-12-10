@@ -29,7 +29,7 @@ export class GetSQLJobDiagnosisResponseBodyDataSceneResults extends $dara.Model 
   scene?: string;
   /**
    * @remarks
-   * The tag of the job diagnostic scenario.
+   * The identifier of the job diagnostic scenario.
    * 
    * @example
    * SemanticAnalysisException

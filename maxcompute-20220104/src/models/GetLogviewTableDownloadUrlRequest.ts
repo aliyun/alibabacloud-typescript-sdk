@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetLogviewTableDownloadUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the LogView table data version.
+   * The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the version of the LogView table data.
    * 
    * @example
    * {"version":"detail"}

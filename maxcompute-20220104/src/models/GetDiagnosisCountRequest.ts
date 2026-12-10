@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDiagnosisCountRequest extends $dara.Model {
   /**
    * @remarks
-   * The start time of the query, specified as a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
+   * The start time of the query. Specify a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetDiagnosisCountRequest extends $dara.Model {
   from?: number;
   /**
    * @remarks
-   * The end time of the query, specified as a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values must not exceed 604,800 seconds.
+   * The end time of the query. Specify a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values cannot exceed 604,800 seconds.
    * 
    * This parameter is required.
    * 

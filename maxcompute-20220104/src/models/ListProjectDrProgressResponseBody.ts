@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress extends $dara.Model {
   /**
    * @remarks
-   * The storage disaster recovery status of the project. A value of preparing indicates that the feature is being enabled. A value of inuse indicates that the feature is enabled. A value of shrinking indicates that the feature is being disabled. A value of normal indicates that the storage is restored to normal. A value of failed indicates that the switchover failed. If progress data is missing for a project in the list, the system returns preparing for the project and sets the progress to 0.0.
+   * The storage disaster recovery status of the project. Valid values:
+   * - preparing: enabling
+   * - inuse: enabled
+   * - shrinking: disabling
+   * - normal: restored to normal storage
+   * - failed: transition failed
+   * If progress data is missing for a project in the list, the system returns preparing for the project and 0.0 for the progress.
    * 
    * @example
    * preparing
@@ -13,7 +19,7 @@ export class ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress ext
   drStatus?: string;
   /**
    * @remarks
-   * The completion percentage of the current enable or disable operation. Valid values: 0.0 to 1.0. For example, a value of 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the switchover succeeds, and 0.0 if the switchover fails. The system also returns 1.0 if no objects are included in the statistics during the switchover. You must determine the actual status by checking this value together with drStatus.
+   * The completion ratio of the current enabling or disabling operation. Valid values: 0.0 to 1.0. For example, 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the transition is successful, and 0.0 if the transition fails. The system also returns 1.0 if no objects are involved in the statistics during the transition. You must check the status together with drStatus.
    * 
    * @example
    * 0.75
@@ -55,7 +61,7 @@ export class ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress ext
 export class ListProjectDrProgressResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted from the response.
+   * The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted in the response.
    */
   disasterRecoveriesProgress?: ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress[];
   /**
@@ -68,7 +74,7 @@ export class ListProjectDrProgressResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The actual page size.
+   * The actual number of entries returned per page.
    * 
    * @example
    * 10
@@ -115,12 +121,12 @@ export class ListProjectDrProgressResponseBodyData extends $dara.Model {
 export class ListProjectDrProgressResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging query results for the zone-disaster recovery transform progress of projects.
+   * The paging query results of the zone-disaster recovery transition progress for projects.
    */
   data?: ListProjectDrProgressResponseBodyData;
   /**
    * @remarks
-   * The error code. This field is empty if the query succeeds.
+   * The error code. This parameter is empty if the query is successful.
    * 
    * @example
    * NO_PERMISSION
@@ -128,7 +134,7 @@ export class ListProjectDrProgressResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. This field is empty if the query succeeds.
+   * The error message. This parameter is empty if the query is successful.
    * 
    * @example
    * Access denied.
@@ -136,7 +142,7 @@ export class ListProjectDrProgressResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code in the response body. This field is empty if the query succeeds.
+   * The HTTP status code in the response body. This parameter is empty if the query is successful.
    * 
    * @example
    * 200
@@ -144,7 +150,7 @@ export class ListProjectDrProgressResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID for troubleshooting.
+   * The unique identifier of the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * 4C10A9B2-301D-4D8F-A772-7EC99C000001

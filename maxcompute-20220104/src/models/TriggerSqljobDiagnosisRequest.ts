@@ -33,7 +33,7 @@ export class TriggerSQLJobDiagnosisRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The tenant ID. If omitted, the tenant of the current request is used.
+   * The tenant ID. If omitted, the tenant to which the current request belongs is used.
    * 
    * @example
    * 1234567890123456

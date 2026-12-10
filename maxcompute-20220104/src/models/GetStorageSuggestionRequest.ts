@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStorageSuggestionRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.
+   * Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.
    */
   ascOrder?: boolean;
   /**

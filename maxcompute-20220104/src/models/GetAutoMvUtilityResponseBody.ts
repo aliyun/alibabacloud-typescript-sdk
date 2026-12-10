@@ -17,11 +17,13 @@ export class GetAutoMvUtilityResponseBodyData extends $dara.Model {
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   date?: string;
   /**
    * @remarks
-   * The amount of compute data saved. For the unit, see savedCalculationUnit.
+   * The volume of compute data saved. The unit is specified by savedCalculationUnit.
    * 
    * @example
    * 180
@@ -29,7 +31,7 @@ export class GetAutoMvUtilityResponseBodyData extends $dara.Model {
   savedCalculation?: number;
   /**
    * @remarks
-   * The compute costs saved. For the currency, see savedCalculationPriceUnit.
+   * The compute costs saved. The currency is specified by savedCalculationPriceUnit.
    * 
    * @example
    * 120
@@ -45,7 +47,7 @@ export class GetAutoMvUtilityResponseBodyData extends $dara.Model {
   savedCalculationPriceUnit?: string;
   /**
    * @remarks
-   * The unit of the saved compute data.
+   * The unit of the saved compute data volume.
    * 
    * @example
    * GB
@@ -69,7 +71,7 @@ export class GetAutoMvUtilityResponseBodyData extends $dara.Model {
   savedTime?: number;
   /**
    * @remarks
-   * The average storage usage during the statistical period. For the unit, see usedStorageUnit.
+   * The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
    * 
    * @example
    * 50
@@ -154,7 +156,7 @@ export class GetAutoMvUtilityResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

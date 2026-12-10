@@ -13,7 +13,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
    * 
    * @example
    * accessKey
@@ -21,7 +21,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   accessKey?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
+   * The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
    * 
    * @example
    * BEARER_TOKEN
@@ -29,7 +29,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.
+   * The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.
    * 
    * @example
    * {}
@@ -45,7 +45,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   h?: string;
   /**
    * @remarks
-   * The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+   * The instance ID is obtained from the path parameter instance. This query parameter can be omitted.
    * 
    * @example
    * 20261204000000000example
@@ -53,7 +53,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The project name is obtained from the path parameter project. You can omit this query parameter.
+   * The project name is obtained from the path parameter project. This query parameter can be omitted.
    * 
    * @example
    * example_project
@@ -61,7 +61,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+   * The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
    * 
    * @example
    * []
@@ -77,7 +77,7 @@ export class GetFuxiSensorRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+   * The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
    * 
    * @example
    * yunKp

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSQLJobDiagnosisRequest extends $dara.Model {
   /**
    * @remarks
-   * The SQL job instance ID.
+   * The ID of the SQL job instance.
    * 
    * @example
    * 20250101000000000g0000000001
@@ -13,7 +13,7 @@ export class GetSQLJobDiagnosisRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.
+   * The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.
    * 
    * @example
    * 5f6db3ed-0331-30a1-b657-b64621d1eb15
@@ -29,7 +29,7 @@ export class GetSQLJobDiagnosisRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The region ID. If omitted, the region where the current request is initiated is used.
+   * The region ID. If omitted, the region where the current request is made is used.
    * 
    * @example
    * cn-hangzhou

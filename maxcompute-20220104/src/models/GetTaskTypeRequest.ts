@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTaskTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
    * 
    * @example
    * accessId
@@ -13,7 +13,7 @@ export class GetTaskTypeRequest extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
    * 
    * @example
    * accessKey
@@ -29,7 +29,7 @@ export class GetTaskTypeRequest extends $dara.Model {
   authType?: string;
   /**
    * @remarks
-   * The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
+   * The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
    * 
    * @example
    * {}
@@ -45,7 +45,7 @@ export class GetTaskTypeRequest extends $dara.Model {
   h?: string;
   /**
    * @remarks
-   * The instance ID is obtained from the instance path parameter. This query parameter can be omitted.
+   * The instance ID is obtained from the instance path parameter. You can omit this query parameter.
    * 
    * @example
    * 20261204000000000example
@@ -53,7 +53,7 @@ export class GetTaskTypeRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The project name is obtained from the project path parameter. This query parameter can be omitted.
+   * The project name is obtained from the project path parameter. You can omit this query parameter.
    * 
    * @example
    * example_project
@@ -69,7 +69,7 @@ export class GetTaskTypeRequest extends $dara.Model {
   subkeys?: string[];
   /**
    * @remarks
-   * The legacy authentication parameter. A token is not required in this field for the current operation.
+   * The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
    * 
    * @example
    * token

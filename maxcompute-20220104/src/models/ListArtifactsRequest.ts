@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListArtifactsRequest extends $dara.Model {
   /**
    * @remarks
-   * The archive filter condition for managed dashboards. This parameter requires `managedOnly=true`. Set this parameter to `true` to query archived dashboards, or `false` to query unarchived dashboards. If you omit this parameter, dashboards in both states are returned.
+   * The archive filter condition for managed dashboards. This parameter requires managedOnly to be set to true. A value of true queries archived dashboards, and a value of false queries unarchived dashboards. If omitted, dashboards in both states are returned.
    */
   archived?: boolean;
   /**
    * @remarks
-   * Filters the results by conversation ID. Only artifacts generated in the specified conversation are returned. If you leave this parameter empty, all artifacts for the current account are returned.
+   * Filters the results by conversation ID to return only the artifacts generated in the specified conversation. If left empty, all artifacts of the current account are returned.
    * 
    * @example
    * 123456789012****#cn-shanghai#1ee04bea-0488-46b6-b85b-827e3cd37e55
@@ -18,7 +18,7 @@ export class ListArtifactsRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * Specifies whether to return only managed dashboards. Default value: `false`. If you set this parameter to `true`, you can use the `archived` parameter to filter dashboards by archive status.
+   * Specifies whether to return only managed dashboards. Default value: false. If set to true, you can use the archived parameter to filter dashboards by archive status.
    */
   managedOnly?: boolean;
   /**
@@ -39,15 +39,23 @@ export class ListArtifactsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Queries records whose artifact titles contain the specified text. The text can be up to 200 characters in length. When you paginate through the results, use the same filter conditions as the first query.
+   * The file path of the shared report for a system task, which is obtained from the artifact list of the same system task conversation. If you specify this parameter, you must also specify conversationId.
    * 
    * @example
-   * Order dashboard
+   * artifacts/1000000000000000#cn-shanghai#ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e/8f3e4a1c7b582d0690e2f431-m.md
+   */
+  reportPath?: string;
+  /**
+   * @remarks
+   * Searches for records whose artifact titles contain the specified text. The text can be up to 200 characters in length. The filter conditions from the initial query are retained during pagination.
+   * 
+   * @example
+   * Order Dashboard
    */
   search?: string;
   /**
    * @remarks
-   * Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If you leave this parameter empty, artifacts of all types are returned.
+   * Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If left empty, artifacts of all types are returned.
    * 
    * @example
    * report
@@ -60,6 +68,7 @@ export class ListArtifactsRequest extends $dara.Model {
       managedOnly: 'managedOnly',
       maxResults: 'maxResults',
       nextToken: 'nextToken',
+      reportPath: 'reportPath',
       search: 'search',
       type: 'type',
     };
@@ -72,6 +81,7 @@ export class ListArtifactsRequest extends $dara.Model {
       managedOnly: 'boolean',
       maxResults: 'number',
       nextToken: 'string',
+      reportPath: 'string',
       search: 'string',
       type: 'string',
     };

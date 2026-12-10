@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MessageInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current API operation.
+   * The legacy authentication parameter. The current operation does not require an AccessKey ID in this field.
    * 
    * @example
    * accessId
@@ -13,7 +13,7 @@ export class MessageInfoRequest extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current API operation.
+   * The legacy authentication parameter. The current operation does not require an AccessKey Secret in this field.
    * 
    * @example
    * accessKey
@@ -21,7 +21,7 @@ export class MessageInfoRequest extends $dara.Model {
   accessKey?: string;
   /**
    * @remarks
-   * The legacy authentication parameter. This parameter is optional because the current API operation uses the request identity to access the job instance.
+   * The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
    * 
    * @example
    * BEARER_TOKEN
@@ -69,7 +69,7 @@ export class MessageInfoRequest extends $dara.Model {
   subkeys?: string[];
   /**
    * @remarks
-   * The legacy authentication parameter. You do not need to provide a token in this field for the current API operation.
+   * The legacy authentication parameter. The current operation does not require a token in this field.
    * 
    * @example
    * token
@@ -77,7 +77,7 @@ export class MessageInfoRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The legacy account identifier. This parameter is optional because the current API operation uses the request identity.
+   * The legacy account identifier. This parameter is optional because the current operation uses the request identity.
    * 
    * @example
    * yunKp

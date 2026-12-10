@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMaterializedViewsUtilityRequest extends $dara.Model {
   /**
    * @remarks
-   * The statistical scope. Valid values:
-   * - true: cumulative benefits up to the latest statistical date.
-   * - false: benefits of the previous day.
-   * Default value: true.
+   * The statistical scope. A value of true indicates the cumulative benefits up to the latest statistics date. A value of false indicates the benefits of the previous day. Default value: true.
    */
   sinceCreated?: boolean;
   static names(): { [key: string]: string } {

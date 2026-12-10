@@ -13,7 +13,7 @@ export class GetConversationMessagesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned in the previous response. An empty nextToken value in the response indicates that no more data is available.
+   * The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned from the previous query. An empty nextToken value in the response indicates that no more data is available.
    * 
    * @example
    * eyJvZmZzZXQiOjUwfQ==

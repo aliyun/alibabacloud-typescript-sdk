@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The date for benefit statistics, in the yyyyMMdd format.
+   * The date when the benefits are calculated, in the yyyyMMdd format.
    * 
    * @example
    * 20261120
@@ -21,7 +21,7 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
   projectName?: string;
   /**
    * @remarks
-   * The saved computing amount. For the unit, see savedCalculationUnit.
+   * The saved computing volume. For the unit, see savedCalculationUnit.
    * 
    * @example
    * 5
@@ -29,7 +29,7 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
   savedCalculation?: number;
   /**
    * @remarks
-   * The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.
+   * The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
    * 
    * @example
    * 1.5
@@ -45,7 +45,7 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
   savedCalculationPriceUnit?: string;
   /**
    * @remarks
-   * The unit of the saved computing amount.
+   * The unit of the saved computing volume.
    * 
    * @example
    * GB
@@ -65,6 +65,8 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
    * 
    * @example
    * 0
+   * 
+   * @deprecated
    */
   savedPrice?: number;
   /**
@@ -73,6 +75,8 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   savedPriceUnit?: string;
   /**
@@ -145,7 +149,7 @@ export class GetMaterializedViewsUtilityByProjectResponseBodyData extends $dara.
 export class GetMaterializedViewsUtilityByProjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The summary of actual usage benefits of materialized views.
+   * The summary of the actual usage benefits of materialized views.
    */
   data?: GetMaterializedViewsUtilityByProjectResponseBodyData;
   /**
@@ -174,7 +178,7 @@ export class GetMaterializedViewsUtilityByProjectResponseBody extends $dara.Mode
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f

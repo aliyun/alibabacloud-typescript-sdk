@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.
+   * The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.
    * 
    * @example
    * 0.25
@@ -13,7 +13,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   calculationRate?: number;
   /**
    * @remarks
-   * The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.
+   * The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.
    * 
    * @example
    * 0.25
@@ -29,7 +29,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   cseTotalCalculation?: number;
   /**
    * @remarks
-   * The conversion unit for the estimated compute volume required to create all recommended views.
+   * The unit of the estimated compute volume for creating all recommended views.
    * 
    * @example
    * GB
@@ -45,7 +45,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   ds?: string;
   /**
    * @remarks
-   * The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.
+   * The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.
    * 
    * @example
    * 50
@@ -53,7 +53,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   effectedCalculation?: number;
   /**
    * @remarks
-   * The conversion unit for the compute volume of jobs that may benefit.
+   * The unit of the compute volume for potentially benefiting jobs.
    * 
    * @example
    * GB
@@ -61,7 +61,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   effectedCalculationUnit?: string;
   /**
    * @remarks
-   * The compute resource usage consumed by jobs that may benefit, in CU hours.
+   * The compute resource usage consumed by potentially benefiting jobs, in CU hours.
    * 
    * @example
    * 125
@@ -77,10 +77,12 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   effectedInstanceCount?: number;
   /**
    * @remarks
-   * **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level aggregation.
+   * **[Deprecated]** Do not rely on this field. This field is not populated for tenant-level summaries.
    * 
    * @example
    * null
+   * 
+   * @deprecated
    */
   projectName?: string;
   /**
@@ -93,7 +95,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
   totalCalculation?: number;
   /**
    * @remarks
-   * The conversion unit for the total compute volume.
+   * The unit of the total compute volume.
    * 
    * @example
    * GB
@@ -165,7 +167,7 @@ export class GetMvRecommendationsUtilityResponseBodyData extends $dara.Model {
 export class GetMvRecommendationsUtilityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistics on jobs and compute volume for materialized view recommendations.
+   * The job and compute volume statistics for materialized view recommendations.
    */
   data?: GetMvRecommendationsUtilityResponseBodyData;
   /**
@@ -194,7 +196,7 @@ export class GetMvRecommendationsUtilityResponseBody extends $dara.Model {
   httpCode?: number;
   /**
    * @remarks
-   * The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+   * The unique identifier of the API request. Provide this identifier when troubleshooting issues.
    * 
    * @example
    * 0be3e0aa16667684362147582e038f
