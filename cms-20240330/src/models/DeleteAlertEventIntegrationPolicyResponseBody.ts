@@ -1,0 +1,44 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class DeleteAlertEventIntegrationPolicyResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The integration ID.
+   * 
+   * @example
+   * 11ebd9ef8b614829bcb492af2c941a3f
+   */
+  alertEventIntegrationPolicyId?: string;
+  /**
+   * @remarks
+   * The request ID.
+   * 
+   * @example
+   * 123-0F43-23423-AC43-34234
+   */
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      alertEventIntegrationPolicyId: 'alertEventIntegrationPolicyId',
+      requestId: 'requestId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      alertEventIntegrationPolicyId: 'string',
+      requestId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
