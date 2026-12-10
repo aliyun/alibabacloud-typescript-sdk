@@ -48,7 +48,7 @@ export class BatchGetAcpConnectionTicketRequest extends $dara.Model {
    * The connection mode.
    * 
    * @example
-   * custom
+   * Empty by default
    */
   connectionMode?: string;
   /**
@@ -58,10 +58,10 @@ export class BatchGetAcpConnectionTicketRequest extends $dara.Model {
    * <props="china">
    * The usage of this parameter varies based on the Cloud Phone edition and the instance streaming mode:
    * 
-   * - Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a `Ticket` only by using the same `EnduserId`.
-   * - Cloud Phone Matrix Edition (collaborative mode): You can pass different `EnduserId` values to obtain `Ticket` values and stream for different users (up to 5) at the same time. You can pass only one `EnduserId` at a time.
+   * - Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.
+   * - Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.
    * 
-   * > You can define the instance streaming mode by using the `StreamMode` parameter of the `ModifyCloudPhoneNode` operation.
+   * > You can define the instance streaming mode by using the StreamMode parameter of the ModifyCloudPhoneNode operation.
    * 
    * @example
    * user
@@ -82,7 +82,7 @@ export class BatchGetAcpConnectionTicketRequest extends $dara.Model {
   instanceIds?: string[];
   /**
    * @remarks
-   * The instance connection tasks. This parameter is used to query whether the ticket retrieval task is completed.
+   * The instance connection tasks. Used to query whether the ticket retrieval task is completed.
    */
   instanceTasks?: BatchGetAcpConnectionTicketRequestInstanceTasks[];
   /**

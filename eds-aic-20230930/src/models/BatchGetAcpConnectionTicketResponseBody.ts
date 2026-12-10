@@ -61,7 +61,7 @@ export class BatchGetAcpConnectionTicketResponseBodyInstanceConnectionModels ext
   taskId?: string;
   /**
    * @remarks
-   * The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must use the TaskId to call this operation and query the ticket generation result.
+   * The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must call this operation by using the TaskId to query the ticket generation result.
    * 
    * @example
    * FINISHED

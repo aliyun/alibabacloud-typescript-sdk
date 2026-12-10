@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BackupAndroidInstanceResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The cloud phone instance ID.
+   * The instance ID of the cloud phone.
    * 
    * @example
    * acp-34pqe4r0kd9kn****
@@ -13,7 +13,7 @@ export class BackupAndroidInstanceResponseBodyData extends $dara.Model {
   androidInstanceId?: string;
   /**
    * @remarks
-   * The backup file ID.
+   * The ID of the backup file.
    * 
    * @example
    * bf-b0qbg3pbpjkn7****
@@ -29,7 +29,7 @@ export class BackupAndroidInstanceResponseBodyData extends $dara.Model {
   backupFileName?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * t-bp67acfmxazb4p****
@@ -73,12 +73,12 @@ export class BackupAndroidInstanceResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The returned result object.
+   * The result object.
    */
   data?: BackupAndroidInstanceResponseBodyData[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 440D7342-5FC2-5E7C-B2DB-D0B4EAC2BDF1
@@ -86,7 +86,7 @@ export class BackupAndroidInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * t-14xwibw7pyrjd****
