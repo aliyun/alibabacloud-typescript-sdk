@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
+exports.CreateManagedAgentRequest = exports.CreateManagedAgentRequestBody = exports.CreateManagedAgentRequestBodyTools = exports.CreateManagedAgentRequestBodyTemplate = exports.CreateManagedAgentRequestBodyTemplateAiRegistry = exports.CreateManagedAgentRequestBodySubAgents = exports.CreateManagedAgentRequestBodySubAgentsSkills = exports.CreateManagedAgentRequestBodySkills = exports.CreateManagedAgentRequestBodySkillsVersionSelector = exports.CreateManagedAgentRequestBodyRuntime = exports.CreateManagedAgentRequestBodyRuntimeSessionPolicy = exports.CreateManagedAgentRequestBodyRuntimeHpa = exports.CreateManagedAgentRequestBodyRuntimeCompute = exports.CreateManagedAgentRequestBodyPromptVariables = exports.CreateManagedAgentRequestBodyOssMounts = exports.CreateManagedAgentRequestBodyNetwork = exports.CreateManagedAgentRequestBodyNetworkAccessVpc = exports.CreateManagedAgentRequestBodyNetworkAccessInternet = exports.CreateManagedAgentRequestBodyModel = exports.CreateManagedAgentRequestBodyModelQuota = exports.CreateManagedAgentRequestBodyHitl = exports.CreateManagedAgentRequestBodyHitlAskUser = exports.CreateManagedAgentRequestBodyHarness = exports.CreateManagedAgentRequestBodyHarnessConfiguration = exports.CreateManagedAgentRequestBodyEnvironment = exports.CreateManagedAgentRequestBodyEnvironmentVariables = exports.CreateManagedAgentRequestBodyEnvironmentCredentialReferences = exports.CreateManagedAgentRequestBodyContextConfiguration = exports.CreateManagedAgentRequestBodyContextConfigurationBindings = exports.CreateManagedAgentRequestBodyAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
@@ -208,6 +208,47 @@ class CreateManagedAgentRequestBodyHarness extends $dara.Model {
     }
 }
 exports.CreateManagedAgentRequestBodyHarness = CreateManagedAgentRequestBodyHarness;
+class CreateManagedAgentRequestBodyHitlAskUser extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyHitlAskUser = CreateManagedAgentRequestBodyHitlAskUser;
+class CreateManagedAgentRequestBodyHitl extends $dara.Model {
+    static names() {
+        return {
+            askUser: 'askUser',
+        };
+    }
+    static types() {
+        return {
+            askUser: CreateManagedAgentRequestBodyHitlAskUser,
+        };
+    }
+    validate() {
+        if (this.askUser && typeof this.askUser.validate === 'function') {
+            this.askUser.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentRequestBodyHitl = CreateManagedAgentRequestBodyHitl;
 class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
     static names() {
         return {
@@ -643,6 +684,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             description: 'description',
             environment: 'environment',
             harness: 'harness',
+            hitl: 'hitl',
             instruction: 'instruction',
             model: 'model',
             name: 'name',
@@ -665,6 +707,7 @@ class CreateManagedAgentRequestBody extends $dara.Model {
             description: 'string',
             environment: CreateManagedAgentRequestBodyEnvironment,
             harness: CreateManagedAgentRequestBodyHarness,
+            hitl: CreateManagedAgentRequestBodyHitl,
             instruction: 'string',
             model: CreateManagedAgentRequestBodyModel,
             name: 'string',
@@ -690,6 +733,9 @@ class CreateManagedAgentRequestBody extends $dara.Model {
         }
         if (this.harness && typeof this.harness.validate === 'function') {
             this.harness.validate();
+        }
+        if (this.hitl && typeof this.hitl.validate === 'function') {
+            this.hitl.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

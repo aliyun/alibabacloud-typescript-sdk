@@ -2,12 +2,12 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
     /**
      * @remarks
-     * Indicates whether to display the thinking process in IM messages. Default value: false.
+     * Specifies whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
     /**
      * @remarks
-     * Indicates whether to display the tool calling process in IM messages. Default value: false.
+     * Specifies whether to display the tool calling process in IM messages. Default value: false.
      */
     showToolCalls?: boolean;
     static names(): {
@@ -24,7 +24,7 @@ export declare class GetAgentIMChannelResponseBodyDataChannelConfig extends $dar
 export declare class GetAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
     /**
      * @remarks
-     * The list of configured secret field names. Secret values are not included.
+     * The list of configured secret field names, excluding secret values.
      */
     configuredSecretFields?: string[];
     /**
@@ -56,12 +56,23 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
-     * The channel behavior configuration.
+     * The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+     *
+     * @example
+     * OPENAI_CHAT_COMPLETIONS
+     *
+     * **if can be null:**
+     * true
+     */
+    appliedProtocolType?: string;
+    /**
+     * @remarks
+     * The behavior configuration of the channel.
      */
     channelConfig?: GetAgentIMChannelResponseBodyDataChannelConfig;
     /**
      * @remarks
-     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
      *
      * @example
      * DINGTALK
@@ -77,12 +88,12 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+     * The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
      */
     credentialSummary?: GetAgentIMChannelResponseBodyDataCredentialSummary;
     /**
      * @remarks
-     * Indicates whether the IM channel is enabled. Default value: true.
+     * Specifies whether the IM channel is enabled. Default value: true.
      */
     enabled?: boolean;
     /**
@@ -103,7 +114,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be ready, and have a public network address.
+     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
      *
      * @example
      * se-1
@@ -111,7 +122,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), DELETE_FAILED (delete failed).
+     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
      *
      * @example
      * READY
@@ -176,7 +187,7 @@ export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request processing result message.
+     * The message about the request processing result.
      *
      * @example
      * success

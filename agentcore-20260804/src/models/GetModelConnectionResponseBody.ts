@@ -2,6 +2,319 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the fallback connection in the same workspace.
+   * 
+   * @example
+   * mc-2
+   */
+  connectionId?: string;
+  /**
+   * @remarks
+   * The model ID in the fallback connection.
+   * 
+   * @example
+   * model-1
+   */
+  modelId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      connectionId: 'connectionId',
+      modelId: 'modelId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      connectionId: 'string',
+      modelId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceFallbackConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The fallback target. A value of null clears the target but retains the switch.
+   * 
+   * **if can be null:**
+   * true
+   */
+  target?: GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget;
+  /**
+   * @remarks
+   * The trigger scope. Valid values: UPSTREAM_ONLY for upstream errors only, and GATEWAY_AND_UPSTREAM for both gateway and upstream errors.
+   * 
+   * @example
+   * UPSTREAM_ONLY
+   */
+  triggerScope?: string;
+  static names(): { [key: string]: string } {
+    return {
+      target: 'target',
+      triggerScope: 'triggerScope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      target: GetModelConnectionResponseBodyDataGovernanceFallbackConfigTarget,
+      triggerScope: 'string',
+    };
+  }
+
+  validate() {
+    if(this.target && typeof (this.target as any).validate === 'function') {
+      (this.target as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceFallback extends $dara.Model {
+  /**
+   * @remarks
+   * The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+   * 
+   * **if can be null:**
+   * false
+   */
+  config?: GetModelConnectionResponseBodyDataGovernanceFallbackConfig;
+  /**
+   * @remarks
+   * The switch. Parameters are retained when the feature is disabled. Fallback is not executed when the feature is enabled and the target is empty.
+   */
+  enabled?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      config: 'config',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      config: GetModelConnectionResponseBodyDataGovernanceFallbackConfig,
+      enabled: 'boolean',
+    };
+  }
+
+  validate() {
+    if(this.config && typeof (this.config as any).validate === 'function') {
+      (this.config as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceRetryConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The number of retries. Valid values: 1 to 10, excluding the initial call.
+   * 
+   * @example
+   * 2
+   */
+  maxRetries?: number;
+  static names(): { [key: string]: string } {
+    return {
+      maxRetries: 'maxRetries',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      maxRetries: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceRetry extends $dara.Model {
+  /**
+   * @remarks
+   * The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+   * 
+   * **if can be null:**
+   * false
+   */
+  config?: GetModelConnectionResponseBodyDataGovernanceRetryConfig;
+  /**
+   * @remarks
+   * The switch. The original value is retained if this parameter is missing.
+   */
+  enabled?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      config: 'config',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      config: GetModelConnectionResponseBodyDataGovernanceRetryConfig,
+      enabled: 'boolean',
+    };
+  }
+
+  validate() {
+    if(this.config && typeof (this.config as any).validate === 'function') {
+      (this.config as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceTimeoutConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
+   * 
+   * @example
+   * 60
+   */
+  seconds?: number;
+  static names(): { [key: string]: string } {
+    return {
+      seconds: 'seconds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      seconds: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernanceTimeout extends $dara.Model {
+  /**
+   * @remarks
+   * The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
+   * 
+   * **if can be null:**
+   * false
+   */
+  config?: GetModelConnectionResponseBodyDataGovernanceTimeoutConfig;
+  /**
+   * @remarks
+   * The switch. The original value is retained if this parameter is missing.
+   */
+  enabled?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      config: 'config',
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      config: GetModelConnectionResponseBodyDataGovernanceTimeoutConfig,
+      enabled: 'boolean',
+    };
+  }
+
+  validate() {
+    if(this.config && typeof (this.config as any).validate === 'function') {
+      (this.config as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetModelConnectionResponseBodyDataGovernance extends $dara.Model {
+  /**
+   * @remarks
+   * The fallback model configuration.
+   */
+  fallback?: GetModelConnectionResponseBodyDataGovernanceFallback;
+  /**
+   * @remarks
+   * The basic retry configuration.
+   */
+  retry?: GetModelConnectionResponseBodyDataGovernanceRetry;
+  /**
+   * @remarks
+   * The request timeout configuration.
+   */
+  timeout?: GetModelConnectionResponseBodyDataGovernanceTimeout;
+  static names(): { [key: string]: string } {
+    return {
+      fallback: 'fallback',
+      retry: 'retry',
+      timeout: 'timeout',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      fallback: GetModelConnectionResponseBodyDataGovernanceFallback,
+      retry: GetModelConnectionResponseBodyDataGovernanceRetry,
+      timeout: GetModelConnectionResponseBodyDataGovernanceTimeout,
+    };
+  }
+
+  validate() {
+    if(this.fallback && typeof (this.fallback as any).validate === 'function') {
+      (this.fallback as any).validate();
+    }
+    if(this.retry && typeof (this.retry as any).validate === 'function') {
+      (this.retry as any).validate();
+    }
+    if(this.timeout && typeof (this.timeout as any).validate === 'function') {
+      (this.timeout as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetModelConnectionResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -26,7 +339,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   connectionId?: string;
   /**
    * @remarks
-   * The time when the resource was created. The time is in RFC 3339 UTC format.
+   * The time when the resource was created. The time follows the RFC 3339 UTC format.
    * 
    * @example
    * 2026-08-09T00:00:00Z
@@ -55,6 +368,11 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
+   * The current governance configuration saved for the model connection, including rate limiting, request timeout, basic retry, and fallback model policies.
+   */
+  governance?: GetModelConnectionResponseBodyDataGovernance;
+  /**
+   * @remarks
    * The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
    * 
    * @example
@@ -63,7 +381,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when the model connection is created, this default value is used.
+   * The protocol to invoke the model. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation for the connection, this default value is used.
    * 
    * @example
    * OpenAI/v1
@@ -71,7 +389,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The type of the model provider.
+   * The model provider type.
    * 
    * @example
    * qwen
@@ -87,7 +405,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status of the resource.
+   * The resource status.
    * 
    * @example
    * Active
@@ -95,7 +413,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. Empty for other statuses.
+   * The failure summary returned when the model connection fails to be published or when deletion fails but the connection remains in the Deleting state. This field is empty for other states.
    * 
    * @example
    * GatewayOperationException
@@ -103,7 +421,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
   statusReason?: string;
   /**
    * @remarks
-   * The time when the resource was last updated. The time is in RFC 3339 UTC format.
+   * The time when the resource was last updated. The time follows the RFC 3339 UTC format.
    * 
    * @example
    * 2026-08-09T00:00:00Z
@@ -126,6 +444,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
       credentialConfigured: 'credentialConfigured',
       description: 'description',
       endpoint: 'endpoint',
+      governance: 'governance',
       name: 'name',
       protocol: 'protocol',
       providerType: 'providerType',
@@ -146,6 +465,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
       credentialConfigured: 'boolean',
       description: 'string',
       endpoint: 'string',
+      governance: GetModelConnectionResponseBodyDataGovernance,
       name: 'string',
       protocol: 'string',
       providerType: 'string',
@@ -161,6 +481,9 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
     if(Array.isArray(this.apiKeys)) {
       $dara.Model.validateArray(this.apiKeys);
     }
+    if(this.governance && typeof (this.governance as any).validate === 'function') {
+      (this.governance as any).validate();
+    }
     super.validate();
   }
 
@@ -172,7 +495,7 @@ export class GetModelConnectionResponseBodyData extends $dara.Model {
 export class GetModelConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS if the request is successful.
+   * The business status code. A value of SUCCESS indicates success.
    * 
    * @example
    * SUCCESS
@@ -209,7 +532,7 @@ export class GetModelConnectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful.
+   * Indicates whether the request succeeded.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

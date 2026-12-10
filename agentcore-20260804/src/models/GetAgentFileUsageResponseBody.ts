@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentFileUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of operations allowed based on the current capacity and availability state.
+   * The list of operations allowed under the current capacity and availability state.
    */
   allowedActions?: string[];
   /**
@@ -26,7 +26,7 @@ export class GetAgentFileUsageResponseBodyData extends $dara.Model {
   lastCheckedAt?: string;
   /**
    * @remarks
-   * The shared byte limit of the current agent.
+   * The byte limit shared by the current agent.
    * 
    * @example
    * 10000000000
@@ -42,7 +42,7 @@ export class GetAgentFileUsageResponseBodyData extends $dara.Model {
   manageUrl?: string;
   /**
    * @remarks
-   * The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.
+   * The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.
    * 
    * @example
    * r1
@@ -66,7 +66,7 @@ export class GetAgentFileUsageResponseBodyData extends $dara.Model {
   reservedBytes?: number;
   /**
    * @remarks
-   * The number of used bytes in the currently selected space. This value is empty if unknown.
+   * The number of bytes used in the currently selected space. This field is empty if the value is unknown.
    * 
    * @example
    * 256
@@ -90,7 +90,7 @@ export class GetAgentFileUsageResponseBodyData extends $dara.Model {
   storageMode?: string;
   /**
    * @remarks
-   * The total number of used bytes across all file spaces of the current agent.
+   * The total number of bytes used across all file spaces of the current agent.
    * 
    * @example
    * 8000000000
@@ -153,7 +153,7 @@ export class GetAgentFileUsageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of the agent file space usage query.
+   * The business result of querying the file space usage of the agent.
    */
   data?: GetAgentFileUsageResponseBodyData;
   /**
@@ -166,7 +166,7 @@ export class GetAgentFileUsageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The description of the call result.
+   * The result description of the call.
    * 
    * @example
    * success
@@ -174,7 +174,7 @@ export class GetAgentFileUsageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, used to locate the call record.
+   * The unique identifier of the request, which can be used to locate the call record.
    * 
    * @example
    * req-example

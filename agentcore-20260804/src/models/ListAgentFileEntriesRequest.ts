@@ -21,10 +21,7 @@ export class ListAgentFileEntriesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The item type. Valid values:
-   * - FILE: File.
-   * - DIRECTORY: Directory.
-   * If omitted, both files and directories are listed.
+   * The item type. FILE indicates a file, and DIRECTORY indicates a directory. If omitted, both files and directories are listed.
    * 
    * @example
    * FILE

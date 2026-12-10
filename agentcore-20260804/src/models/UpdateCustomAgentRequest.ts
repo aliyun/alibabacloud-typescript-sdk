@@ -1204,6 +1204,14 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
    * true
    */
   useImageCache?: boolean;
+  /**
+   * @remarks
+   * 省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。
+   * 
+   * @example
+   * true
+   */
+  workspaceStorageMountEnabled?: boolean;
   static names(): { [key: string]: string } {
     return {
       accessMode: 'accessMode',
@@ -1223,6 +1231,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
       roleArn: 'roleArn',
       runtime: 'runtime',
       useImageCache: 'useImageCache',
+      workspaceStorageMountEnabled: 'workspaceStorageMountEnabled',
     };
   }
 
@@ -1245,6 +1254,7 @@ export class UpdateCustomAgentRequestBody extends $dara.Model {
       roleArn: 'string',
       runtime: UpdateCustomAgentRequestBodyRuntime,
       useImageCache: 'boolean',
+      workspaceStorageMountEnabled: 'boolean',
     };
   }
 

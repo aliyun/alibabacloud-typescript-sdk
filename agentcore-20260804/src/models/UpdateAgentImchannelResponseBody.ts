@@ -39,7 +39,7 @@ export class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Mod
 export class UpdateAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
   /**
    * @remarks
-   * The list of configured secret field names. Secret values are not included.
+   * The list of configured secret field names, excluding secret values.
    */
   configuredSecretFields?: string[];
   /**
@@ -87,15 +87,23 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
+   * The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+   * 
+   * @example
+   * OPENAI_CHAT_COMPLETIONS
+   * 
+   * **if can be null:**
+   * true
+   */
+  appliedProtocolType?: string;
+  /**
+   * @remarks
    * The channel behavior configuration.
    */
   channelConfig?: UpdateAgentIMChannelResponseBodyDataChannelConfig;
   /**
    * @remarks
-   * The IM channel type. Valid values:
-   * - DINGTALK: DingTalk
-   * - FEISHU: Lark
-   * - WECOM: WeCom
+   * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
    * 
    * @example
    * DINGTALK
@@ -121,7 +129,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The public network access URL of the attached ServiceEndpoint.
+   * The public network access address of the attached ServiceEndpoint.
    * 
    * @example
    * https://agent.example.com
@@ -137,7 +145,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   imChannelId?: string;
   /**
    * @remarks
-   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
    * 
    * @example
    * se-1
@@ -145,13 +153,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   serviceEndpointId?: string;
   /**
    * @remarks
-   * The IM channel status. Valid values:
-   * - CREATING: Creating
-   * - READY: Ready
-   * - UPDATING: Updating
-   * - FAILED: Failed
-   * - DELETING: Deleting
-   * - DELETE_FAILED: Deletion failed
+   * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
    * 
    * @example
    * READY
@@ -184,6 +186,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       agentId: 'agentId',
+      appliedProtocolType: 'appliedProtocolType',
       channelConfig: 'channelConfig',
       channelType: 'channelType',
       createTime: 'createTime',
@@ -202,6 +205,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       agentId: 'string',
+      appliedProtocolType: 'string',
       channelConfig: UpdateAgentIMChannelResponseBodyDataChannelConfig,
       channelType: 'string',
       createTime: 'string',
@@ -256,7 +260,7 @@ export class UpdateAgentIMChannelResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The message indicating the request processing result.
    * 
    * @example
    * success

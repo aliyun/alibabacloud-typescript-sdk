@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelAgentFileUploadRequest extends $dara.Model {
   /**
    * @remarks
-   * The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the specified endpoint is selected. When stopping the upload, the space used when the upload session was created is retained.
+   * The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected. When stopping the session, the space used during the creation of the upload session is retained.
    * 
    * @example
    * se-example

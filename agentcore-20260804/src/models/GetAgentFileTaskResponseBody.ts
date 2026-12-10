@@ -13,7 +13,7 @@ export class GetAgentFileTaskResponseBodyDataDownload extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The recommended file name for downloading.
+   * The recommended file name to use when downloading.
    * 
    * @example
    * notes.txt
@@ -65,7 +65,7 @@ export class GetAgentFileTaskResponseBodyDataDownload extends $dara.Model {
 export class GetAgentFileTaskResponseBodyDataResults extends $dara.Model {
   /**
    * @remarks
-   * The business error code returned when the deletion of the item fails.
+   * The business error code returned when the item fails to be deleted.
    * 
    * @example
    * ACCESS_DENIED
@@ -138,7 +138,7 @@ export class GetAgentFileTaskResponseBodyData extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The number of bytes published to the destination space. This parameter is empty when the progress is unknown.
+   * The number of bytes published to the destination space. This value is empty when the progress is unknown.
    * 
    * @example
    * 128
@@ -151,7 +151,7 @@ export class GetAgentFileTaskResponseBodyData extends $dara.Model {
   results?: GetAgentFileTaskResponseBodyDataResults[];
   /**
    * @remarks
-   * The execution status of the current task.
+   * The execution state of the current task.
    * 
    * @example
    * PUBLISHING
@@ -175,7 +175,7 @@ export class GetAgentFileTaskResponseBodyData extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The total number of bytes of the files in the upload task.
+   * The total number of bytes for the file in the current upload task.
    * 
    * @example
    * 256
@@ -183,7 +183,7 @@ export class GetAgentFileTaskResponseBodyData extends $dara.Model {
   totalBytes?: number;
   /**
    * @remarks
-   * The upload session ID of a single file, which is used to commit and publish or stop the upload.
+   * The upload session ID of a single file, which is used to commit or stop the upload.
    * 
    * @example
    * u1
@@ -243,7 +243,7 @@ export class GetAgentFileTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of querying the agent file task.
+   * The business result of the agent file task query.
    */
   data?: GetAgentFileTaskResponseBodyData;
   /**
@@ -264,7 +264,7 @@ export class GetAgentFileTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to locate the call record.
+   * The unique identifier of the request, which is used to locate call records.
    * 
    * @example
    * req-example
@@ -272,7 +272,7 @@ export class GetAgentFileTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true

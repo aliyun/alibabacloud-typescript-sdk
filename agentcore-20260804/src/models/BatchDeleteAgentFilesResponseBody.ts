@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchDeleteAgentFilesResponseBodyDataResults extends $dara.Model {
   /**
    * @remarks
-   * The service error code returned when the deletion of the item fails.
+   * The business error code returned when the deletion of the item fails.
    * 
    * @example
    * ACCESS_DENIED
@@ -18,7 +18,7 @@ export class BatchDeleteAgentFilesResponseBodyDataResults extends $dara.Model {
   failedPaths?: string[];
   /**
    * @remarks
-   * The path of the item in the selected file space. A directory path must end with a forward slash (/).
+   * The path of the item in the selected file space. Directory paths end with a forward slash (/).
    * 
    * @example
    * /data/notes.txt
@@ -65,7 +65,7 @@ export class BatchDeleteAgentFilesResponseBodyDataResults extends $dara.Model {
 export class BatchDeleteAgentFilesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).
+   * The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.
    * 
    * @example
    * DONE
@@ -73,7 +73,7 @@ export class BatchDeleteAgentFilesResponseBodyData extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The list of deletion results returned for each selected item.
+   * The list of deletion results returned for the selected items.
    */
   results?: BatchDeleteAgentFilesResponseBodyDataResults[];
   /**
@@ -86,7 +86,7 @@ export class BatchDeleteAgentFilesResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+   * The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.
    * 
    * @example
    * td1
@@ -125,7 +125,7 @@ export class BatchDeleteAgentFilesResponseBodyData extends $dara.Model {
 export class BatchDeleteAgentFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The service result code.
+   * The business result code.
    * 
    * @example
    * SUCCESS

@@ -15,7 +15,7 @@ export class CreateAgentFileDownloadRequestBodyItems extends $dara.Model {
   kind?: string;
   /**
    * @remarks
-   * The path of the item in the selected file space. A directory path must end with a forward slash (/).
+   * The path of the item in the selected file space. Directory paths must end with a forward slash (/).
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class CreateAgentFileDownloadRequestBody extends $dara.Model {
 export class CreateAgentFileDownloadRequest extends $dara.Model {
   /**
    * @remarks
-   * The request parameters for the agent file download request.
+   * The request parameters for requesting the download of agent files.
    * 
    * This parameter is required.
    */

@@ -13,7 +13,7 @@ export class CancelAgentFileUploadResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+   * The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.
    * 
    * @example
    * tu1
@@ -21,7 +21,7 @@ export class CancelAgentFileUploadResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The ID of the upload session for a single file, used to submit and publish or stop the upload.
+   * The upload session ID of a single file, which is used to submit and publish or stop the upload.
    * 
    * @example
    * u1
@@ -63,7 +63,7 @@ export class CancelAgentFileUploadResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of stopping the agent file upload.
+   * The business result of stopping the file upload for the agent.
    */
   data?: CancelAgentFileUploadResponseBodyData;
   /**
@@ -76,7 +76,7 @@ export class CancelAgentFileUploadResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The description of the call result.
+   * The result description of the call.
    * 
    * @example
    * success
@@ -92,7 +92,7 @@ export class CancelAgentFileUploadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true

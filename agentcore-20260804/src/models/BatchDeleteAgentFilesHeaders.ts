@@ -6,7 +6,7 @@ export class BatchDeleteAgentFilesHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.
+   * The idempotency key for this operation. When retrying a timed-out request, reuse the original key and parameters.
    * 
    * This parameter is required.
    * 

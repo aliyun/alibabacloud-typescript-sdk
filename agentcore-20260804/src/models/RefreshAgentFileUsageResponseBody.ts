@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RefreshAgentFileUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.
+   * The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.
    * 
    * @example
    * r1
@@ -43,7 +43,7 @@ export class RefreshAgentFileUsageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of refreshing the agent file space usage.
+   * The business result of refreshing the file space usage of the agent.
    */
   data?: RefreshAgentFileUsageResponseBodyData;
   /**
@@ -56,7 +56,7 @@ export class RefreshAgentFileUsageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The result message of the call.
+   * The description of the call result.
    * 
    * @example
    * success
@@ -64,7 +64,7 @@ export class RefreshAgentFileUsageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to locate the call record.
+   * The unique identifier of the request, which can be used to locate the call record.
    * 
    * @example
    * req-example

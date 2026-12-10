@@ -13,7 +13,7 @@ export class CommitAgentFileUploadResponseBodyData extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
+   * The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
    * 
    * @example
    * tu1
@@ -21,7 +21,7 @@ export class CommitAgentFileUploadResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The upload session ID of a single file, used to submit the publish request or stop the upload.
+   * The upload session ID for a single file, used to submit the publication or stop the upload.
    * 
    * @example
    * u1
@@ -63,7 +63,7 @@ export class CommitAgentFileUploadResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of submitting the agent file upload.
+   * The business result of submitting the Agent file upload.
    */
   data?: CommitAgentFileUploadResponseBodyData;
   /**
@@ -76,7 +76,7 @@ export class CommitAgentFileUploadResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The result description of the call.
+   * The result message of the call.
    * 
    * @example
    * success

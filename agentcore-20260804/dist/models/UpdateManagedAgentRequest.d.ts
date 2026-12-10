@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
     /**
      * @remarks
-     * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+     * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
      *
      * @example
      * /mnt/agenticfs/data
@@ -10,7 +10,7 @@ export declare class UpdateManagedAgentRequestBodyAgenticFsMounts extends $dara.
     mountPath?: string;
     /**
      * @remarks
-     * An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+     * The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
      *
      * @example
      * workspace/data
@@ -18,7 +18,7 @@ export declare class UpdateManagedAgentRequestBodyAgenticFsMounts extends $dara.
     path?: string;
     /**
      * @remarks
-     * Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+     * Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
      *
      * @example
      * false
@@ -26,7 +26,7 @@ export declare class UpdateManagedAgentRequestBodyAgenticFsMounts extends $dara.
     readOnly?: boolean;
     /**
      * @remarks
-     * The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.
+     * The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
      *
      * @example
      * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -54,7 +54,7 @@ export declare class UpdateManagedAgentRequestBodyContextConfigurationBindings e
     resourceId?: string;
     /**
      * @remarks
-     * Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE (knowledge base) or DATA_CONNECTOR (data connector) is accepted. Case-sensitive. Null or blank values are not accepted.
+     * Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. Case-sensitive. Null or blank values are not accepted.
      *
      * @example
      * KNOWLEDGE_BASE
@@ -74,7 +74,7 @@ export declare class UpdateManagedAgentRequestBodyContextConfigurationBindings e
 export declare class UpdateManagedAgentRequestBodyContextConfiguration extends $dara.Model {
     /**
      * @remarks
-     * An optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only clear the selections when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
+     * The optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only be cleared when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
      *
      * **if can be null:**
      * false
@@ -82,7 +82,7 @@ export declare class UpdateManagedAgentRequestBodyContextConfiguration extends $
     bindings?: UpdateManagedAgentRequestBodyContextConfigurationBindings[];
     /**
      * @remarks
-     * An optional Boolean value. Null is not accepted. If this field is omitted during creation, the default value is false. If omitted during an update, the current value is retained, and the client must not automatically populate it with false. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.
+     * The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If it is omitted during an update, the current value is retained, and it cannot be automatically filled with false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.
      *
      * @example
      * true
@@ -105,7 +105,7 @@ export declare class UpdateManagedAgentRequestBodyContextConfiguration extends $
 export declare class UpdateManagedAgentRequestBodyEnvironmentCredentialReferences extends $dara.Model {
     /**
      * @remarks
-     * The credential ID.
+     * The ID of the credential.
      *
      * This parameter is required.
      *
@@ -127,7 +127,7 @@ export declare class UpdateManagedAgentRequestBodyEnvironmentCredentialReference
 export declare class UpdateManagedAgentRequestBodyEnvironmentVariables extends $dara.Model {
     /**
      * @remarks
-     * The environment variable name.
+     * The name of the environment variable.
      *
      * This parameter is required.
      *
@@ -137,7 +137,7 @@ export declare class UpdateManagedAgentRequestBodyEnvironmentVariables extends $
     name?: string;
     /**
      * @remarks
-     * The environment variable value.
+     * The value of the environment variable.
      *
      * This parameter is required.
      *
@@ -181,7 +181,7 @@ export declare class UpdateManagedAgentRequestBodyEnvironment extends $dara.Mode
 export declare class UpdateManagedAgentRequestBodyHarnessConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The account key record ID in the qodercli connector. You can query it through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
+     * The account key record ID in the qodercli Connector. Queried through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
      *
      * @example
      * key-example
@@ -214,7 +214,7 @@ export declare class UpdateManagedAgentRequestBodyHarness extends $dara.Model {
     configuration?: UpdateManagedAgentRequestBodyHarnessConfiguration;
     /**
      * @remarks
-     * The runtime framework type. Required when harness is provided, and must be consistent with that specified during creation.
+     * The runtime framework type. Required when harness is provided. It must be consistent with that during creation.
      *
      * @example
      * qodercli
@@ -231,10 +231,50 @@ export declare class UpdateManagedAgentRequestBodyHarness extends $dara.Model {
         [key: string]: any;
     });
 }
+export declare class UpdateManagedAgentRequestBodyHitlAskUser extends $dara.Model {
+    /**
+     * @remarks
+     * Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+     *
+     * **if can be null:**
+     * true
+     */
+    enabled?: boolean;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
+export declare class UpdateManagedAgentRequestBodyHitl extends $dara.Model {
+    /**
+     * @remarks
+     * The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.
+     *
+     * **if can be null:**
+     * true
+     */
+    askUser?: UpdateManagedAgentRequestBodyHitlAskUser;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class UpdateManagedAgentRequestBodyModelQuota extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to enable the token quota. The default value is true if not specified. Passing false disables the quota and deletes existing quota rules.
+     * Specifies whether to enable the token quota. The default value is true if not specified. Passing false indicates disabling and deleting existing quota rules.
      *
      * @example
      * true
@@ -242,7 +282,7 @@ export declare class UpdateManagedAgentRequestBodyModelQuota extends $dara.Model
     enabled?: boolean;
     /**
      * @remarks
-     * The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.
+     * The quota limit type. Required and validated by the backend when quota is enabled. Fixed value: token.
      *
      * @example
      * token
@@ -250,7 +290,7 @@ export declare class UpdateManagedAgentRequestBodyModelQuota extends $dara.Model
     limitType?: string;
     /**
      * @remarks
-     * The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+     * The quota statistical period. Required and validated by the backend when quota is enabled. Valid values: day (daily) and month (monthly).
      *
      * @example
      * day
@@ -258,7 +298,7 @@ export declare class UpdateManagedAgentRequestBodyModelQuota extends $dara.Model
     periodType?: string;
     /**
      * @remarks
-     * The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled. The value must be greater than 0.
+     * The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when quota is enabled. Must be greater than 0.
      *
      * @example
      * 1000000
@@ -301,7 +341,7 @@ export declare class UpdateManagedAgentRequestBodyModel extends $dara.Model {
     quota?: UpdateManagedAgentRequestBodyModelQuota;
     /**
      * @remarks
-     * Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level accordingly.
+     * Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, it is passed to the runtime framework as is. The model support status is not validated, and no automatic downgrade is performed. If the model does not support it, adjust the level.
      *
      * @example
      * high
@@ -321,7 +361,7 @@ export declare class UpdateManagedAgentRequestBodyModel extends $dara.Model {
 export declare class UpdateManagedAgentRequestBodyNetworkAccessInternet extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to allow Internet access.
+     * Specifies whether to allow access to the Internet.
      *
      * @example
      * false
@@ -341,7 +381,7 @@ export declare class UpdateManagedAgentRequestBodyNetworkAccessInternet extends 
 export declare class UpdateManagedAgentRequestBodyNetworkAccessVpc extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to allow VPC access.
+     * Specifies whether to allow access to the VPC.
      *
      * @example
      * true
@@ -383,7 +423,7 @@ export declare class UpdateManagedAgentRequestBodyNetwork extends $dara.Model {
 export declare class UpdateManagedAgentRequestBodyOssMounts extends $dara.Model {
     /**
      * @remarks
-     * The name of the OSS bucket. This field is required and validated by the backend for each mount item.
+     * The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
      *
      * @example
      * bucket-001
@@ -391,7 +431,7 @@ export declare class UpdateManagedAgentRequestBodyOssMounts extends $dara.Model 
     bucketName?: string;
     /**
      * @remarks
-     * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+     * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
      *
      * @example
      * /mnt/oss/datasets
@@ -399,7 +439,7 @@ export declare class UpdateManagedAgentRequestBodyOssMounts extends $dara.Model 
     mountPath?: string;
     /**
      * @remarks
-     * The non-empty relative object directory prefix in the bucket. This field is required for each mount item.
+     * The non-empty relative directory prefix of the object in the bucket. This parameter is required for each mount item.
      *
      * @example
      * datasets
@@ -432,7 +472,7 @@ export declare class UpdateManagedAgentRequestBodyPromptVariables extends $dara.
     defaultValue?: string;
     /**
      * @remarks
-     * The variable description.
+     * The description of the variable.
      *
      * @example
      * desc
@@ -440,7 +480,7 @@ export declare class UpdateManagedAgentRequestBodyPromptVariables extends $dara.
     description?: string;
     /**
      * @remarks
-     * The variable name.
+     * The name of the variable.
      *
      * @example
      * brand
@@ -460,7 +500,7 @@ export declare class UpdateManagedAgentRequestBodyPromptVariables extends $dara.
 export declare class UpdateManagedAgentRequestBodyRuntimeCompute extends $dara.Model {
     /**
      * @remarks
-     * The compute specification.
+     * The compute specifications.
      *
      * This parameter is required.
      *
@@ -495,7 +535,7 @@ export declare class UpdateManagedAgentRequestBodyRuntimeHpa extends $dara.Model
     maxConcurrentSessionsPerSandbox?: number;
     /**
      * @remarks
-     * The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
+     * The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
      *
      * @example
      * 3
@@ -503,7 +543,7 @@ export declare class UpdateManagedAgentRequestBodyRuntimeHpa extends $dara.Model
     maxSandboxCount?: number;
     /**
      * @remarks
-     * The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
+     * The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
      *
      * @example
      * 1
@@ -531,7 +571,7 @@ export declare class UpdateManagedAgentRequestBodyRuntimeHpa extends $dara.Model
 export declare class UpdateManagedAgentRequestBodyRuntimeSessionPolicy extends $dara.Model {
     /**
      * @remarks
-     * The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.
+     * The name of the request header for session identification. Required when type is ISOLATED_HEADER_FIELD, and must be a valid HTTP request header name. Do not specify this field for other policies.
      *
      * @example
      * X-Session-Id
@@ -539,7 +579,7 @@ export declare class UpdateManagedAgentRequestBodyRuntimeSessionPolicy extends $
     headerName?: string;
     /**
      * @remarks
-     * The session policy type.
+     * The type of the session policy.
      *
      * This parameter is required.
      *
@@ -592,7 +632,7 @@ export declare class UpdateManagedAgentRequestBodyRuntime extends $dara.Model {
 export declare class UpdateManagedAgentRequestBodySkillsVersionSelector extends $dara.Model {
     /**
      * @remarks
-     * The version selector type.
+     * The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
      *
      * @example
      * LABEL
@@ -600,7 +640,7 @@ export declare class UpdateManagedAgentRequestBodySkillsVersionSelector extends 
     type?: string;
     /**
      * @remarks
-     * The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+     * The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
      *
      * @example
      * latest
@@ -620,7 +660,7 @@ export declare class UpdateManagedAgentRequestBodySkillsVersionSelector extends 
 export declare class UpdateManagedAgentRequestBodySkills extends $dara.Model {
     /**
      * @remarks
-     * The skill name.
+     * The name of the skill.
      *
      * This parameter is required.
      *
@@ -630,7 +670,7 @@ export declare class UpdateManagedAgentRequestBodySkills extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The skill source type.
+     * The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
      *
      * @example
      * REFERENCE
@@ -646,7 +686,7 @@ export declare class UpdateManagedAgentRequestBodySkills extends $dara.Model {
     version?: string;
     /**
      * @remarks
-     * The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+     * The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
      */
     versionSelector?: UpdateManagedAgentRequestBodySkillsVersionSelector;
     static names(): {
@@ -663,7 +703,7 @@ export declare class UpdateManagedAgentRequestBodySkills extends $dara.Model {
 export declare class UpdateManagedAgentRequestBodySubAgentsSkills extends $dara.Model {
     /**
      * @remarks
-     * The skill name.
+     * The name of the skill.
      *
      * @example
      * web-search
@@ -671,7 +711,7 @@ export declare class UpdateManagedAgentRequestBodySubAgentsSkills extends $dara.
     name?: string;
     /**
      * @remarks
-     * The skill version.
+     * The version of the skill.
      *
      * @example
      * 1.0.0
@@ -691,7 +731,7 @@ export declare class UpdateManagedAgentRequestBodySubAgentsSkills extends $dara.
 export declare class UpdateManagedAgentRequestBodySubAgents extends $dara.Model {
     /**
      * @remarks
-     * The sub-agent instruction.
+     * The instruction for the sub-agent.
      *
      * This parameter is required.
      *
@@ -701,7 +741,7 @@ export declare class UpdateManagedAgentRequestBodySubAgents extends $dara.Model 
     instruction?: string;
     /**
      * @remarks
-     * The sub-agent name.
+     * The name of the sub-agent.
      *
      * This parameter is required.
      *
@@ -711,7 +751,7 @@ export declare class UpdateManagedAgentRequestBodySubAgents extends $dara.Model 
     name?: string;
     /**
      * @remarks
-     * The list of sub-agent skills.
+     * The list of skills for the sub-agent.
      */
     skills?: UpdateManagedAgentRequestBodySubAgentsSkills[];
     static names(): {
@@ -775,7 +815,7 @@ export declare class UpdateManagedAgentRequestBodyTemplate extends $dara.Model {
 export declare class UpdateManagedAgentRequestBodyTools extends $dara.Model {
     /**
      * @remarks
-     * The tool name.
+     * The name of the tool.
      *
      * This parameter is required.
      *
@@ -785,7 +825,7 @@ export declare class UpdateManagedAgentRequestBodyTools extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The tool type.
+     * The type of the tool.
      *
      * This parameter is required.
      *
@@ -823,12 +863,12 @@ export declare class UpdateManagedAgentRequestBody extends $dara.Model {
     accessScope?: string;
     /**
      * @remarks
-     * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list can contain up to 10 items in total with ossMounts. Omitting this field or passing [] during creation indicates no mounts. During an update, omitting this field retains the original configuration, and passing [] clears it. Null is not accepted.
+     * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to Agent runtime instances. The AgenticFS directory mount list. The total number with ossMounts cannot exceed 10. Omitting this field or passing [] during creation indicates no mounts. Omitting it during an update retains the original configuration, and passing [] clears it. Null is not accepted.
      */
     agenticFsMounts?: UpdateManagedAgentRequestBodyAgenticFsMounts[];
     /**
      * @remarks
-     * An optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled to true can reuse existing non-empty selections, while setting enabled to false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If bindings is [], it is cleared only when the final state is disabled. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically populated.
+     * The optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled:true can reuse existing non-empty selections, and setting enabled:false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If it is [], it is cleared only in the final disabled state. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically filled.
      *
      * **if can be null:**
      * false
@@ -849,12 +889,20 @@ export declare class UpdateManagedAgentRequestBody extends $dara.Model {
     environment?: UpdateManagedAgentRequestBodyEnvironment;
     /**
      * @remarks
-     * The runtime framework object. If omitted, the original framework is retained. If provided, the type must be the same as that specified during creation. You can update the account binding for the same type of framework.
+     * The runtime framework object. Omitting this field retains the original framework. When provided, the type must be the same as that during creation, and the account binding of the same type of framework can be updated.
      */
     harness?: UpdateManagedAgentRequestBodyHarness;
     /**
      * @remarks
-     * The agent instructions used to guide the behavior of the agent.
+     * The optional HITL configuration. Omitting the entire hitl field retains the original configuration. Setting hitl.askUser.enabled to true enables questioning, and setting it to false explicitly disables it. Explicitly passing hitl:null clears the configuration. Unpassed values must not be automatically filled with false.
+     *
+     * **if can be null:**
+     * true
+     */
+    hitl?: UpdateManagedAgentRequestBodyHitl;
+    /**
+     * @remarks
+     * The agent instructions, used to guide the behavior of the agent.
      *
      * @example
      * You are a code review assistant
@@ -880,7 +928,7 @@ export declare class UpdateManagedAgentRequestBody extends $dara.Model {
     network?: UpdateManagedAgentRequestBodyNetwork;
     /**
      * @remarks
-     * The list of OSS directory mounts. A maximum of 10 items in total with agenticFsMounts is allowed. The entire list is replaced during an update. Pass an empty array [] to clear the list.
+     * The list of OSS directory mounts. A maximum of 10 items are allowed in total with agenticFsMounts. This list is completely replaced during updates. Pass an empty array to clear the list.
      */
     ossMounts?: UpdateManagedAgentRequestBodyOssMounts[];
     /**
@@ -932,7 +980,7 @@ export declare class UpdateManagedAgentRequest extends $dara.Model {
     body?: UpdateManagedAgentRequestBody;
     /**
      * @remarks
-     * The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or result recovery based on this token.
+     * The reserved query parameter. The backend currently does not provide idempotency guarantees, such as deduplication or returning the original processing result, based on this token.
      *
      * @example
      * client-token-1

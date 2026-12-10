@@ -741,6 +741,7 @@ class GetCustomAgentResponseBodyData extends $dara.Model {
             updatedAt: 'updatedAt',
             useImageCache: 'useImageCache',
             workspaceId: 'workspaceId',
+            workspaceStorageMountEnabled: 'workspaceStorageMountEnabled',
         };
     }
     static types() {
@@ -779,6 +780,7 @@ class GetCustomAgentResponseBodyData extends $dara.Model {
             updatedAt: 'string',
             useImageCache: 'boolean',
             workspaceId: 'string',
+            workspaceStorageMountEnabled: 'boolean',
         };
     }
     validate() {

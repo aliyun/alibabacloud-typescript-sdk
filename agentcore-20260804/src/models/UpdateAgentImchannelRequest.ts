@@ -49,7 +49,7 @@ export class UpdateAgentIMChannelRequestBody extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
    * 
    * @example
    * se-1
@@ -91,7 +91,7 @@ export class UpdateAgentIMChannelRequest extends $dara.Model {
   body?: UpdateAgentIMChannelRequestBody;
   /**
    * @remarks
-   * The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.
+   * The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.
    * 
    * @example
    * client-token-1

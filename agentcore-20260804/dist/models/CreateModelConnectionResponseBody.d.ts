@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The number of API keys configured in the model connection.
+     * The number of API keys configured for the model connection.
      *
      * @example
      * 1
@@ -10,7 +10,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     apiKeyCount?: number;
     /**
      * @remarks
-     * The model connection ID.
+     * The ID of the model connection.
      *
      * @example
      * mc-1
@@ -18,7 +18,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     connectionId?: string;
     /**
      * @remarks
-     * The time when the resource was created. The time is in the RFC 3339 UTC format.
+     * The time when the resource was created. The time is in RFC 3339 UTC format.
      *
      * @example
      * 2026-08-09T00:00:00Z
@@ -47,7 +47,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The name of the model connection. It must be 1 to 128 non-whitespace characters in length.
+     * The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
      *
      * @example
      * name
@@ -55,7 +55,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified when you create a model connection, this default value is used for model creation.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -79,7 +79,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection remains in the deleting state. This field is empty in other states.
+     * The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection is still in the deleting state. This field is empty in other states.
      *
      * @example
      * GatewayOperationException
@@ -87,7 +87,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     statusReason?: string;
     /**
      * @remarks
-     * The time when the resource was last updated. The time is in the RFC 3339 UTC format.
+     * The time when the resource was last updated. The time is in RFC 3339 UTC format.
      *
      * @example
      * 2026-08-09T00:00:00Z
@@ -115,7 +115,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
 export declare class CreateModelConnectionResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request is successful.
+     * The business status code. A value of SUCCESS indicates success.
      *
      * @example
      * SUCCESS
@@ -128,7 +128,7 @@ export declare class CreateModelConnectionResponseBody extends $dara.Model {
     data?: CreateModelConnectionResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request is successful.
+     * The HTTP status code. A value of 200 indicates success.
      *
      * @example
      * 200

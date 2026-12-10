@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAgentDirectoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The entry type. FILE indicates a file, and DIRECTORY indicates a directory.
+   * The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.
    * 
    * @example
    * DIRECTORY
@@ -58,7 +58,7 @@ export class CreateAgentDirectoryResponseBody extends $dara.Model {
   data?: CreateAgentDirectoryResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned by the operation.
+   * The HTTP status code returned for the operation.
    * 
    * @example
    * 200

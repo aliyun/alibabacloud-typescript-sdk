@@ -54,6 +54,7 @@ class CreateAgentIMChannelRequestBody extends $dara.Model {
             channelType: 'channelType',
             credential: 'credential',
             enabled: 'enabled',
+            protocolType: 'protocolType',
             serviceEndpointId: 'serviceEndpointId',
         };
     }
@@ -63,6 +64,7 @@ class CreateAgentIMChannelRequestBody extends $dara.Model {
             channelType: 'string',
             credential: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             enabled: 'boolean',
+            protocolType: 'string',
             serviceEndpointId: 'string',
         };
     }

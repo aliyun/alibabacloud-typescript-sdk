@@ -53,7 +53,7 @@ export class DeleteModelConnectionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the model connection for which the deletion request is accepted.
+   * The identifier of the model connection accepted for deletion.
    */
   data?: DeleteModelConnectionResponseBodyData;
   /**
@@ -66,7 +66,7 @@ export class DeleteModelConnectionResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The request processing result message.
    * 
    * @example
    * success

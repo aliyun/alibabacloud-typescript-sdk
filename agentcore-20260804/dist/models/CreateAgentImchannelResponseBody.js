@@ -78,6 +78,7 @@ class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     static names() {
         return {
             agentId: 'agentId',
+            appliedProtocolType: 'appliedProtocolType',
             channelConfig: 'channelConfig',
             channelType: 'channelType',
             createTime: 'createTime',
@@ -95,6 +96,7 @@ class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     static types() {
         return {
             agentId: 'string',
+            appliedProtocolType: 'string',
             channelConfig: CreateAgentIMChannelResponseBodyDataChannelConfig,
             channelType: 'string',
             createTime: 'string',

@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetManagedAgentResponseBody = exports.GetManagedAgentResponseBodyData = exports.GetManagedAgentResponseBodyDataTools = exports.GetManagedAgentResponseBodyDataTemplate = exports.GetManagedAgentResponseBodyDataTemplateAiRegistry = exports.GetManagedAgentResponseBodyDataSubAgents = exports.GetManagedAgentResponseBodyDataSubAgentsSkills = exports.GetManagedAgentResponseBodyDataSkills = exports.GetManagedAgentResponseBodyDataSkillsVersionSelector = exports.GetManagedAgentResponseBodyDataRuntime = exports.GetManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.GetManagedAgentResponseBodyDataRuntimeHpa = exports.GetManagedAgentResponseBodyDataRuntimeCompute = exports.GetManagedAgentResponseBodyDataPromptVariables = exports.GetManagedAgentResponseBodyDataOssMounts = exports.GetManagedAgentResponseBodyDataNetwork = exports.GetManagedAgentResponseBodyDataNetworkAccessVpc = exports.GetManagedAgentResponseBodyDataNetworkAccessInternet = exports.GetManagedAgentResponseBodyDataModel = exports.GetManagedAgentResponseBodyDataModelQuota = exports.GetManagedAgentResponseBodyDataHarness = exports.GetManagedAgentResponseBodyDataHarnessConfiguration = exports.GetManagedAgentResponseBodyDataEnvironment = exports.GetManagedAgentResponseBodyDataEnvironmentVariables = exports.GetManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.GetManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.GetManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.GetManagedAgentResponseBodyDataContextConfiguration = exports.GetManagedAgentResponseBodyDataContextConfigurationBindings = exports.GetManagedAgentResponseBodyDataConfiguredSkills = exports.GetManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.GetManagedAgentResponseBodyDataAgenticFsMounts = void 0;
+exports.GetManagedAgentResponseBody = exports.GetManagedAgentResponseBodyData = exports.GetManagedAgentResponseBodyDataTools = exports.GetManagedAgentResponseBodyDataTemplate = exports.GetManagedAgentResponseBodyDataTemplateAiRegistry = exports.GetManagedAgentResponseBodyDataSubAgents = exports.GetManagedAgentResponseBodyDataSubAgentsSkills = exports.GetManagedAgentResponseBodyDataSkills = exports.GetManagedAgentResponseBodyDataSkillsVersionSelector = exports.GetManagedAgentResponseBodyDataRuntime = exports.GetManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.GetManagedAgentResponseBodyDataRuntimeHpa = exports.GetManagedAgentResponseBodyDataRuntimeCompute = exports.GetManagedAgentResponseBodyDataPromptVariables = exports.GetManagedAgentResponseBodyDataOssMounts = exports.GetManagedAgentResponseBodyDataNetwork = exports.GetManagedAgentResponseBodyDataNetworkAccessVpc = exports.GetManagedAgentResponseBodyDataNetworkAccessInternet = exports.GetManagedAgentResponseBodyDataModel = exports.GetManagedAgentResponseBodyDataModelQuota = exports.GetManagedAgentResponseBodyDataHitl = exports.GetManagedAgentResponseBodyDataHitlAskUser = exports.GetManagedAgentResponseBodyDataHarness = exports.GetManagedAgentResponseBodyDataHarnessConfiguration = exports.GetManagedAgentResponseBodyDataEnvironment = exports.GetManagedAgentResponseBodyDataEnvironmentVariables = exports.GetManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.GetManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.GetManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.GetManagedAgentResponseBodyDataContextConfiguration = exports.GetManagedAgentResponseBodyDataContextConfigurationBindings = exports.GetManagedAgentResponseBodyDataConfiguredSkills = exports.GetManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.GetManagedAgentResponseBodyDataAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class GetManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
@@ -306,6 +306,47 @@ class GetManagedAgentResponseBodyDataHarness extends $dara.Model {
     }
 }
 exports.GetManagedAgentResponseBodyDataHarness = GetManagedAgentResponseBodyDataHarness;
+class GetManagedAgentResponseBodyDataHitlAskUser extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetManagedAgentResponseBodyDataHitlAskUser = GetManagedAgentResponseBodyDataHitlAskUser;
+class GetManagedAgentResponseBodyDataHitl extends $dara.Model {
+    static names() {
+        return {
+            askUser: 'askUser',
+        };
+    }
+    static types() {
+        return {
+            askUser: GetManagedAgentResponseBodyDataHitlAskUser,
+        };
+    }
+    validate() {
+        if (this.askUser && typeof this.askUser.validate === 'function') {
+            this.askUser.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetManagedAgentResponseBodyDataHitl = GetManagedAgentResponseBodyDataHitl;
 class GetManagedAgentResponseBodyDataModelQuota extends $dara.Model {
     static names() {
         return {
@@ -759,6 +800,7 @@ class GetManagedAgentResponseBodyData extends $dara.Model {
             effectiveContextConfiguration: 'effectiveContextConfiguration',
             environment: 'environment',
             harness: 'harness',
+            hitl: 'hitl',
             instruction: 'instruction',
             latestSpecVersion: 'latestSpecVersion',
             latestVersionStatus: 'latestVersionStatus',
@@ -794,6 +836,7 @@ class GetManagedAgentResponseBodyData extends $dara.Model {
             effectiveContextConfiguration: GetManagedAgentResponseBodyDataEffectiveContextConfiguration,
             environment: GetManagedAgentResponseBodyDataEnvironment,
             harness: GetManagedAgentResponseBodyDataHarness,
+            hitl: GetManagedAgentResponseBodyDataHitl,
             instruction: 'string',
             latestSpecVersion: 'number',
             latestVersionStatus: 'string',
@@ -832,6 +875,9 @@ class GetManagedAgentResponseBodyData extends $dara.Model {
         }
         if (this.harness && typeof this.harness.validate === 'function') {
             this.harness.validate();
+        }
+        if (this.hitl && typeof this.hitl.validate === 'function') {
+            this.hitl.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

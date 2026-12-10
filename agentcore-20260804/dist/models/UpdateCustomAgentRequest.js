@@ -584,6 +584,7 @@ class UpdateCustomAgentRequestBody extends $dara.Model {
             roleArn: 'roleArn',
             runtime: 'runtime',
             useImageCache: 'useImageCache',
+            workspaceStorageMountEnabled: 'workspaceStorageMountEnabled',
         };
     }
     static types() {
@@ -605,6 +606,7 @@ class UpdateCustomAgentRequestBody extends $dara.Model {
             roleArn: 'string',
             runtime: UpdateCustomAgentRequestBodyRuntime,
             useImageCache: 'boolean',
+            workspaceStorageMountEnabled: 'boolean',
         };
     }
     validate() {

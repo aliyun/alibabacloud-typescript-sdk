@@ -13,7 +13,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
   channel?: string;
   /**
    * @remarks
-   * The expiration time of the session or temporary URL, in RFC 3339 format.
+   * The expiration time of the session or temporary address, in RFC 3339 format.
    * 
    * @example
    * 2026-11-30T02:30:00Z
@@ -21,7 +21,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
   expiresAt?: string;
   /**
    * @remarks
-   * The request header key-value pairs that must be included as-is during direct upload.
+   * The request header key-value pairs that must be carried as-is during direct upload.
    * 
    * @example
    * {"Content-Type":"application/octet-stream"}
@@ -37,7 +37,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
   maxSize?: number;
   /**
    * @remarks
-   * The staging receipt for the current upload session. Pass it back as-is when committing and publishing after the file is directly uploaded.
+   * The staging credential for the current upload session. Pass it back as-is when submitting for publication after the file is directly uploaded.
    * 
    * @example
    * ref-u1
@@ -45,7 +45,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
   receipt?: string;
   /**
    * @remarks
-   * The HTTP method used for direct upload. Use the value returned in this session.
+   * The HTTP method used for direct upload, subject to the return value of this session.
    * 
    * @example
    * PUT
@@ -53,7 +53,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
   uploadMethod?: string;
   /**
    * @remarks
-   * The short-term upload URL for the current file. Use it before it expires.
+   * The short-term upload URL for the current file, which must be used before expiration.
    * 
    * @example
    * https://upload.example.invalid/staging/f1
@@ -98,7 +98,7 @@ export class CreateAgentFileUploadResponseBodyDataFilesStaging extends $dara.Mod
 export class CreateAgentFileUploadResponseBodyDataFiles extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.
+   * The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.
    * 
    * @example
    * f1
@@ -106,7 +106,7 @@ export class CreateAgentFileUploadResponseBodyDataFiles extends $dara.Model {
   clientFileId?: string;
   /**
    * @remarks
-   * The expiration time of the session or temporary URL, in RFC 3339 format.
+   * The expiration time of the session or temporary address, in RFC 3339 format.
    * 
    * @example
    * 2026-11-30T02:30:00Z
@@ -114,12 +114,12 @@ export class CreateAgentFileUploadResponseBodyDataFiles extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The temporary direct upload information for the current file, including the URL, request method, request headers, and commit credentials.
+   * The temporary direct upload information for the current file, including the address, request method, request headers, and commit credentials.
    */
   staging?: CreateAgentFileUploadResponseBodyDataFilesStaging;
   /**
    * @remarks
-   * The status of the current file upload session.
+   * The state of the current file upload session.
    * 
    * @example
    * STAGING
@@ -127,7 +127,7 @@ export class CreateAgentFileUploadResponseBodyDataFiles extends $dara.Model {
   state?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
+   * The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
    * 
    * @example
    * tu1
@@ -135,7 +135,7 @@ export class CreateAgentFileUploadResponseBodyDataFiles extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The upload session ID of a single file, used to commit and publish or stop the upload.
+   * The upload session ID of a single file, which is used to submit, publish, or stop the upload.
    * 
    * @example
    * u1
@@ -245,7 +245,7 @@ export class CreateAgentFileUploadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true

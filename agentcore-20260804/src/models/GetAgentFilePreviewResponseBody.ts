@@ -13,7 +13,7 @@ export class GetAgentFilePreviewResponseBodyData extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+   * The path of the entry in the selected file space. Directory paths end with a forward slash (/).
    * 
    * @example
    * /data/notes.txt
@@ -63,12 +63,12 @@ export class GetAgentFilePreviewResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result of previewing the agent text file.
+   * The business result of previewing the text file of the agent.
    */
   data?: GetAgentFilePreviewResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned for the operation.
+   * The HTTP status code returned by the operation.
    * 
    * @example
    * 200

@@ -2,12 +2,12 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListAgentIMChannelsResponseBodyItemsChannelConfig extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to display the thinking process in IM messages. Default value: false.
+     * Indicates whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
     /**
      * @remarks
-     * Specifies whether to display the tool calling process in IM messages. Default value: false.
+     * Indicates whether to display the tool calling process in IM messages. Default value: false.
      */
     showToolCalls?: boolean;
     static names(): {
@@ -56,12 +56,23 @@ export declare class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
+     * The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+     *
+     * @example
+     * OPENAI_CHAT_COMPLETIONS
+     *
+     * **if can be null:**
+     * true
+     */
+    appliedProtocolType?: string;
+    /**
+     * @remarks
      * The behavior configuration of the channel.
      */
     channelConfig?: ListAgentIMChannelsResponseBodyItemsChannelConfig;
     /**
      * @remarks
-     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
      *
      * @example
      * DINGTALK
@@ -77,12 +88,12 @@ export declare class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+     * The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
      */
     credentialSummary?: ListAgentIMChannelsResponseBodyItemsCredentialSummary;
     /**
      * @remarks
-     * Specifies whether the IM channel is enabled. The default value is true upon creation.
+     * Indicates whether the IM channel is enabled. Default value: true.
      */
     enabled?: boolean;
     /**
@@ -103,7 +114,7 @@ export declare class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public network address.
+     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
      *
      * @example
      * se-1
@@ -111,7 +122,7 @@ export declare class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), DELETE_FAILED (Deletion failed).
+     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
      *
      * @example
      * READY
@@ -176,7 +187,7 @@ export declare class ListAgentIMChannelsResponseBody extends $dara.Model {
     items?: ListAgentIMChannelsResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of entries returned per page for the current request.
+     * The maximum number of entries returned on a single page for this request.
      *
      * @example
      * 20
@@ -213,7 +224,7 @@ export declare class ListAgentIMChannelsResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of records that meet the conditions.
+     * The total number of records that match the query conditions.
      *
      * @example
      * 100

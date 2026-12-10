@@ -45,7 +45,7 @@ export class BatchDeleteModelsResponseBodyData extends $dara.Model {
 export class BatchDeleteModelsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS if the request is successful.
+   * The business status code. The value is SUCCESS if the request succeeds.
    * 
    * @example
    * SUCCESS
@@ -53,12 +53,12 @@ export class BatchDeleteModelsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The batch deletion result.
+   * The batch deletion results.
    */
   data?: BatchDeleteModelsResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 if the request is successful.
+   * The HTTP status code. The value is 200 if the request succeeds.
    * 
    * @example
    * 200
@@ -66,7 +66,7 @@ export class BatchDeleteModelsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The request processing result message.
    * 
    * @example
    * success

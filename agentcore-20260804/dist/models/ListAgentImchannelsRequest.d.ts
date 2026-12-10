@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListAgentIMChannelsRequest extends $dara.Model {
     /**
      * @remarks
-     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+     * The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
      *
      * @example
      * DINGTALK
@@ -10,7 +10,7 @@ export declare class ListAgentIMChannelsRequest extends $dara.Model {
     channelType?: string;
     /**
      * @remarks
-     * The maximum number of entries to return per page. Default value: 20. Valid values: 1 to 100.
+     * The maximum number of entries to return on a single page. Default value: 20. Valid values: 1 to 100.
      *
      * @example
      * 20
@@ -26,7 +26,7 @@ export declare class ListAgentIMChannelsRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), DELETE_FAILED (Deletion failed).
+     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
      *
      * @example
      * READY

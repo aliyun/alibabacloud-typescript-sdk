@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentFileEntriesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The item type. Valid values:
-   * - FILE: File.
-   * - DIRECTORY: Directory.
+   * The item type. FILE indicates a file, and DIRECTORY indicates a directory.
    * 
    * @example
    * FILE
@@ -47,7 +45,7 @@ export class ListAgentFileEntriesResponseBodyItems extends $dara.Model {
   previewable?: boolean;
   /**
    * @remarks
-   * The size of the file, in bytes.
+   * The file size in bytes.
    * 
    * @example
    * 256
@@ -124,7 +122,7 @@ export class ListAgentFileEntriesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token for the next page. This parameter is empty for the last page.
+   * The token for the next page. Empty for the last page.
    * 
    * @example
    * page-token-02

@@ -256,6 +256,7 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
             serviceEndpointId: 'serviceEndpointId',
             status: 'status',
             statusReason: 'statusReason',
+            supportedProtocols: 'supportedProtocols',
             target: 'target',
             updatedAt: 'updatedAt',
             workspaceId: 'workspaceId',
@@ -277,6 +278,7 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
             serviceEndpointId: 'string',
             status: 'string',
             statusReason: 'string',
+            supportedProtocols: { 'type': 'array', 'itemType': 'string' },
             target: GetServiceEndpointResponseBodyDataTarget,
             updatedAt: 'string',
             workspaceId: 'string',
@@ -294,6 +296,9 @@ class GetServiceEndpointResponseBodyData extends $dara.Model {
         }
         if (this.elasticityPolicy && typeof this.elasticityPolicy.validate === 'function') {
             this.elasticityPolicy.validate();
+        }
+        if (Array.isArray(this.supportedProtocols)) {
+            $dara.Model.validateArray(this.supportedProtocols);
         }
         if (this.target && typeof this.target.validate === 'function') {
             this.target.validate();

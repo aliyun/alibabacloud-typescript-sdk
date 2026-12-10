@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateManagedAgentResponseBody = exports.CreateManagedAgentResponseBodyData = exports.CreateManagedAgentResponseBodyDataTools = exports.CreateManagedAgentResponseBodyDataTemplate = exports.CreateManagedAgentResponseBodyDataTemplateAiRegistry = exports.CreateManagedAgentResponseBodyDataSubAgents = exports.CreateManagedAgentResponseBodyDataSubAgentsSkills = exports.CreateManagedAgentResponseBodyDataSkills = exports.CreateManagedAgentResponseBodyDataSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataRuntime = exports.CreateManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.CreateManagedAgentResponseBodyDataRuntimeHpa = exports.CreateManagedAgentResponseBodyDataRuntimeCompute = exports.CreateManagedAgentResponseBodyDataPromptVariables = exports.CreateManagedAgentResponseBodyDataOssMounts = exports.CreateManagedAgentResponseBodyDataNetwork = exports.CreateManagedAgentResponseBodyDataNetworkAccessVpc = exports.CreateManagedAgentResponseBodyDataNetworkAccessInternet = exports.CreateManagedAgentResponseBodyDataModel = exports.CreateManagedAgentResponseBodyDataModelQuota = exports.CreateManagedAgentResponseBodyDataHarness = exports.CreateManagedAgentResponseBodyDataHarnessConfiguration = exports.CreateManagedAgentResponseBodyDataEnvironment = exports.CreateManagedAgentResponseBodyDataEnvironmentVariables = exports.CreateManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataContextConfiguration = exports.CreateManagedAgentResponseBodyDataContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataConfiguredSkills = exports.CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataAgenticFsMounts = void 0;
+exports.CreateManagedAgentResponseBody = exports.CreateManagedAgentResponseBodyData = exports.CreateManagedAgentResponseBodyDataTools = exports.CreateManagedAgentResponseBodyDataTemplate = exports.CreateManagedAgentResponseBodyDataTemplateAiRegistry = exports.CreateManagedAgentResponseBodyDataSubAgents = exports.CreateManagedAgentResponseBodyDataSubAgentsSkills = exports.CreateManagedAgentResponseBodyDataSkills = exports.CreateManagedAgentResponseBodyDataSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataRuntime = exports.CreateManagedAgentResponseBodyDataRuntimeSessionPolicy = exports.CreateManagedAgentResponseBodyDataRuntimeHpa = exports.CreateManagedAgentResponseBodyDataRuntimeCompute = exports.CreateManagedAgentResponseBodyDataPromptVariables = exports.CreateManagedAgentResponseBodyDataOssMounts = exports.CreateManagedAgentResponseBodyDataNetwork = exports.CreateManagedAgentResponseBodyDataNetworkAccessVpc = exports.CreateManagedAgentResponseBodyDataNetworkAccessInternet = exports.CreateManagedAgentResponseBodyDataModel = exports.CreateManagedAgentResponseBodyDataModelQuota = exports.CreateManagedAgentResponseBodyDataHitl = exports.CreateManagedAgentResponseBodyDataHitlAskUser = exports.CreateManagedAgentResponseBodyDataHarness = exports.CreateManagedAgentResponseBodyDataHarnessConfiguration = exports.CreateManagedAgentResponseBodyDataEnvironment = exports.CreateManagedAgentResponseBodyDataEnvironmentVariables = exports.CreateManagedAgentResponseBodyDataEnvironmentCredentialReferences = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfiguration = exports.CreateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataContextConfiguration = exports.CreateManagedAgentResponseBodyDataContextConfigurationBindings = exports.CreateManagedAgentResponseBodyDataConfiguredSkills = exports.CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector = exports.CreateManagedAgentResponseBodyDataAgenticFsMounts = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class CreateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
@@ -306,6 +306,47 @@ class CreateManagedAgentResponseBodyDataHarness extends $dara.Model {
     }
 }
 exports.CreateManagedAgentResponseBodyDataHarness = CreateManagedAgentResponseBodyDataHarness;
+class CreateManagedAgentResponseBodyDataHitlAskUser extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentResponseBodyDataHitlAskUser = CreateManagedAgentResponseBodyDataHitlAskUser;
+class CreateManagedAgentResponseBodyDataHitl extends $dara.Model {
+    static names() {
+        return {
+            askUser: 'askUser',
+        };
+    }
+    static types() {
+        return {
+            askUser: CreateManagedAgentResponseBodyDataHitlAskUser,
+        };
+    }
+    validate() {
+        if (this.askUser && typeof this.askUser.validate === 'function') {
+            this.askUser.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateManagedAgentResponseBodyDataHitl = CreateManagedAgentResponseBodyDataHitl;
 class CreateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
     static names() {
         return {
@@ -759,6 +800,7 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
             effectiveContextConfiguration: 'effectiveContextConfiguration',
             environment: 'environment',
             harness: 'harness',
+            hitl: 'hitl',
             instruction: 'instruction',
             latestSpecVersion: 'latestSpecVersion',
             latestVersionStatus: 'latestVersionStatus',
@@ -794,6 +836,7 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
             effectiveContextConfiguration: CreateManagedAgentResponseBodyDataEffectiveContextConfiguration,
             environment: CreateManagedAgentResponseBodyDataEnvironment,
             harness: CreateManagedAgentResponseBodyDataHarness,
+            hitl: CreateManagedAgentResponseBodyDataHitl,
             instruction: 'string',
             latestSpecVersion: 'number',
             latestVersionStatus: 'string',
@@ -832,6 +875,9 @@ class CreateManagedAgentResponseBodyData extends $dara.Model {
         }
         if (this.harness && typeof this.harness.validate === 'function') {
             this.harness.validate();
+        }
+        if (this.hitl && typeof this.hitl.validate === 'function') {
+            this.hitl.validate();
         }
         if (this.model && typeof this.model.validate === 'function') {
             this.model.validate();

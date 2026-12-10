@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAgentFilesResponseBodyDataResults extends $dara.Model {
   /**
    * @remarks
-   * The business error code when the item fails to be deleted.
+   * The business error code returned when the item fails to be deleted.
    * 
    * @example
    * ACCESS_DENIED
@@ -65,7 +65,7 @@ export class DeleteAgentFilesResponseBodyDataResults extends $dara.Model {
 export class DeleteAgentFilesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.
+   * The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.
    * 
    * @example
    * DONE
@@ -73,7 +73,7 @@ export class DeleteAgentFilesResponseBodyData extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The list of deletion results returned for the selected items.
+   * The list of deletion results returned for each selected item.
    */
   results?: DeleteAgentFilesResponseBodyDataResults[];
   /**

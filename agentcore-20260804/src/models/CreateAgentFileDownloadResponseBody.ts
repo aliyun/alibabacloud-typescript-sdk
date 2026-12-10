@@ -70,7 +70,7 @@ export class CreateAgentFileDownloadResponseBodyData extends $dara.Model {
   download?: CreateAgentFileDownloadResponseBodyDataDownload;
   /**
    * @remarks
-   * The download mode. DIRECT indicates that the address is directly returned for a single file. TASK indicates a packaged download.
+   * The download mode. DIRECT indicates that the download URL is returned directly for a single file. TASK indicates that an archive task is returned for packaged downloads.
    * 
    * @example
    * DIRECT
@@ -152,7 +152,7 @@ export class CreateAgentFileDownloadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful.
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

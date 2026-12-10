@@ -1613,8 +1613,6 @@ export class UpdateCustomAgentResponseBodyData extends $dara.Model {
    * @remarks
    * The effective configuration version.
    * 
-   * This parameter is required.
-   * 
    * @example
    * 1
    * 

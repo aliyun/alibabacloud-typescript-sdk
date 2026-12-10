@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
   /**
    * @remarks
-   * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+   * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/agenticfs/data
@@ -13,7 +13,7 @@ export class UpdateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
   mountPath?: string;
   /**
    * @remarks
-   * An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+   * The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
    * 
    * @example
    * workspace/data
@@ -21,7 +21,7 @@ export class UpdateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
   path?: string;
   /**
    * @remarks
-   * Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.
+   * Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class UpdateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
   readOnly?: boolean;
   /**
    * @remarks
-   * The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.
+   * The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
    * 
    * @example
    * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -65,7 +65,7 @@ export class UpdateManagedAgentResponseBodyDataAgenticFsMounts extends $dara.Mod
 export class UpdateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector extends $dara.Model {
   /**
    * @remarks
-   * The version selector type.
+   * The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
    * 
    * @example
    * LABEL
@@ -73,7 +73,7 @@ export class UpdateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector e
   type?: string;
   /**
    * @remarks
-   * The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+   * The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
    * 
    * @example
    * latest
@@ -115,7 +115,7 @@ export class UpdateManagedAgentResponseBodyDataConfiguredSkills extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * The skill source type.
+   * The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
    * 
    * @example
    * REFERENCE
@@ -123,7 +123,7 @@ export class UpdateManagedAgentResponseBodyDataConfiguredSkills extends $dara.Mo
   sourceType?: string;
   /**
    * @remarks
-   * The legacy compatibility field. New requests use sourceType and versionSelector.
+   * The legacy compatibility field. Use sourceType and versionSelector for new requests.
    * 
    * @example
    * 1.0.0
@@ -131,7 +131,7 @@ export class UpdateManagedAgentResponseBodyDataConfiguredSkills extends $dara.Mo
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -175,7 +175,7 @@ export class UpdateManagedAgentResponseBodyDataContextConfigurationBindings exte
   resourceId?: string;
   /**
    * @remarks
-   * Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+   * Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
    * 
    * @example
    * KNOWLEDGE_BASE
@@ -207,12 +207,12 @@ export class UpdateManagedAgentResponseBodyDataContextConfigurationBindings exte
 export class UpdateManagedAgentResponseBodyDataContextConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+   * Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
    */
   bindings?: UpdateManagedAgentResponseBodyDataContextConfigurationBindings[];
   /**
    * @remarks
-   * Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+   * Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
    * 
    * @example
    * true
@@ -255,7 +255,7 @@ export class UpdateManagedAgentResponseBodyDataEffectiveContextConfigurationBind
   resourceId?: string;
   /**
    * @remarks
-   * Read-only string. Currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may include new types. The client should retain unknown values and must not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
+   * Read-only string. The currently known types are KNOWLEDGE_BASE and DATA_CONNECTOR. The response may include new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
    * 
    * @example
    * KNOWLEDGE_BASE
@@ -287,12 +287,12 @@ export class UpdateManagedAgentResponseBodyDataEffectiveContextConfigurationBind
 export class UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+   * Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
    */
   bindings?: UpdateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings[];
   /**
    * @remarks
-   * Read-only. Indicates the enabled status of the configuration when the configuration object is returned. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+   * Read-only. When the configuration object is returned, it indicates the enabled status of the configuration. A value of false indicates that it is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
    * 
    * @example
    * true
@@ -327,7 +327,7 @@ export class UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration ext
 export class UpdateManagedAgentResponseBodyDataEnvironmentCredentialReferences extends $dara.Model {
   /**
    * @remarks
-   * The credential ID.
+   * The ID of the credential.
    * 
    * This parameter is required.
    * 
@@ -359,7 +359,7 @@ export class UpdateManagedAgentResponseBodyDataEnvironmentCredentialReferences e
 export class UpdateManagedAgentResponseBodyDataEnvironmentVariables extends $dara.Model {
   /**
    * @remarks
-   * The environment variable name.
+   * The name of the environment variable.
    * 
    * This parameter is required.
    * 
@@ -369,7 +369,7 @@ export class UpdateManagedAgentResponseBodyDataEnvironmentVariables extends $dar
   name?: string;
   /**
    * @remarks
-   * The environment variable value.
+   * The value of the environment variable.
    * 
    * This parameter is required.
    * 
@@ -488,7 +488,7 @@ export class UpdateManagedAgentResponseBodyDataHarness extends $dara.Model {
   configuration?: UpdateManagedAgentResponseBodyDataHarnessConfiguration;
   /**
    * @remarks
-   * Returned only in queries. The server calculates this based on the full instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
+   * Returned only in queries. The server calculates statistics based on the complete instance distribution, which is not affected by the pagination and filtering of the instance list. It is empty when the image tag is missing, pagination is incomplete, or it cannot be confirmed, which is not equivalent to 0.
    * 
    * @example
    * 2
@@ -504,7 +504,7 @@ export class UpdateManagedAgentResponseBodyDataHarness extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed, and cannot be replaced by the agent configuration version.
+   * Returned only in queries. Currently returns the tag of the pool target image. It is empty when it cannot be parsed and cannot be replaced by the agent configuration version.
    * 
    * @example
    * 202611031754
@@ -540,10 +540,73 @@ export class UpdateManagedAgentResponseBodyDataHarness extends $dara.Model {
   }
 }
 
+export class UpdateManagedAgentResponseBodyDataHitlAskUser extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.
+   * 
+   * **if can be null:**
+   * true
+   */
+  enabled?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      enabled: 'enabled',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enabled: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateManagedAgentResponseBodyDataHitl extends $dara.Model {
+  /**
+   * @remarks
+   * The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.
+   * 
+   * **if can be null:**
+   * true
+   */
+  askUser?: UpdateManagedAgentResponseBodyDataHitlAskUser;
+  static names(): { [key: string]: string } {
+    return {
+      askUser: 'askUser',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      askUser: UpdateManagedAgentResponseBodyDataHitlAskUser,
+    };
+  }
+
+  validate() {
+    if(this.askUser && typeof (this.askUser as any).validate === 'function') {
+      (this.askUser as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the quota is enabled. This field is not returned when no quota is configured.
+   * Specifies whether the quota is enabled. This field is not returned if no quota is configured.
    * 
    * @example
    * true
@@ -559,7 +622,7 @@ export class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   limitType?: string;
   /**
    * @remarks
-   * Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
+   * Specifies whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
    * 
    * @example
    * false
@@ -567,7 +630,7 @@ export class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   overLimit?: boolean;
   /**
    * @remarks
-   * The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.
+   * The quota statistical period. A value of day indicates daily, and month indicates monthly.
    * 
    * @example
    * day
@@ -583,7 +646,7 @@ export class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   ruleStatus?: string;
   /**
    * @remarks
-   * The maximum number of tokens allowed to be consumed in a single cycle.
+   * The maximum number of tokens allowed to be consumed in a single period.
    * 
    * @example
    * 1000000
@@ -591,7 +654,7 @@ export class UpdateManagedAgentResponseBodyDataModelQuota extends $dara.Model {
   usageLimit?: number;
   /**
    * @remarks
-   * The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
+   * The number of tokens consumed in the current period. This field is read-only and returned by the backend.
    * 
    * @example
    * 12345
@@ -649,12 +712,12 @@ export class UpdateManagedAgentResponseBodyDataModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model token quota configuration and the quota usage status for the current cycle. This field is empty when no quota is configured.
+   * The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
    */
   quota?: UpdateManagedAgentResponseBodyDataModelQuota;
   /**
    * @remarks
-   * The thinking level. When not configured, the value is default. An empty string, null, or omitted value is processed according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it is restored to default. Except for off which is converted to none, the value is passed to the runtime framework as-is without verifying model support or automatically downgrading. If the model does not support the level, adjust the level.
+   * If not configured, the value defaults to default. Empty strings, null, or omitted values are handled according to the default behavior of the model and Harness. Valid values: off, low, medium, high, xhigh, and max. If this parameter is not passed or is null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off, which is converted to none, the value is passed to the runtime framework as-is without validating model support or automatically downgrading. If the model does not support the specified level, adjust the level.
    * 
    * @example
    * high
@@ -696,7 +759,7 @@ export class UpdateManagedAgentResponseBodyDataModel extends $dara.Model {
 export class UpdateManagedAgentResponseBodyDataNetworkAccessInternet extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow Internet access.
+   * Specifies whether to allow access to the Internet.
    * 
    * @example
    * false
@@ -726,7 +789,7 @@ export class UpdateManagedAgentResponseBodyDataNetworkAccessInternet extends $da
 export class UpdateManagedAgentResponseBodyDataNetworkAccessVpc extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow VPC access.
+   * Specifies whether to allow access to the VPC.
    * 
    * @example
    * true
@@ -796,7 +859,7 @@ export class UpdateManagedAgentResponseBodyDataNetwork extends $dara.Model {
 export class UpdateManagedAgentResponseBodyDataOssMounts extends $dara.Model {
   /**
    * @remarks
-   * The name of the OSS bucket. This field is required and validated by the backend for each mount item.
+   * The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.
    * 
    * @example
    * bucket-001
@@ -804,7 +867,7 @@ export class UpdateManagedAgentResponseBodyDataOssMounts extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+   * The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/oss/datasets
@@ -861,7 +924,7 @@ export class UpdateManagedAgentResponseBodyDataPromptVariables extends $dara.Mod
   defaultValue?: string;
   /**
    * @remarks
-   * The variable description.
+   * The description of the variable.
    * 
    * @example
    * desc
@@ -869,7 +932,7 @@ export class UpdateManagedAgentResponseBodyDataPromptVariables extends $dara.Mod
   description?: string;
   /**
    * @remarks
-   * The variable name.
+   * The name of the variable.
    * 
    * @example
    * brand
@@ -903,7 +966,7 @@ export class UpdateManagedAgentResponseBodyDataPromptVariables extends $dara.Mod
 export class UpdateManagedAgentResponseBodyDataRuntimeCompute extends $dara.Model {
   /**
    * @remarks
-   * The compute specification.
+   * The compute specifications.
    * 
    * This parameter is required.
    * 
@@ -935,7 +998,7 @@ export class UpdateManagedAgentResponseBodyDataRuntimeCompute extends $dara.Mode
 export class UpdateManagedAgentResponseBodyDataRuntimeHpa extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether elastic auto-scaling is enabled in the current configuration.
+   * Specifies whether elastic auto-scaling is enabled in the current configuration.
    */
   enabled?: boolean;
   /**
@@ -964,7 +1027,7 @@ export class UpdateManagedAgentResponseBodyDataRuntimeHpa extends $dara.Model {
   minSandboxCount?: number;
   /**
    * @remarks
-   * The maximum session idle time in the current configuration, in seconds.
+   * The maximum idle time for a session in the current configuration, in seconds.
    * 
    * @example
    * 3600
@@ -1010,7 +1073,7 @@ export class UpdateManagedAgentResponseBodyDataRuntimeSessionPolicy extends $dar
   headerName?: string;
   /**
    * @remarks
-   * The session policy type.
+   * The type of the session policy.
    * 
    * This parameter is required.
    * 
@@ -1098,7 +1161,7 @@ export class UpdateManagedAgentResponseBodyDataRuntime extends $dara.Model {
 export class UpdateManagedAgentResponseBodyDataSkillsVersionSelector extends $dara.Model {
   /**
    * @remarks
-   * The version selector type.
+   * The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
    * 
    * @example
    * LABEL
@@ -1106,7 +1169,7 @@ export class UpdateManagedAgentResponseBodyDataSkillsVersionSelector extends $da
   type?: string;
   /**
    * @remarks
-   * The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+   * The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
    * 
    * @example
    * latest
@@ -1146,7 +1209,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
   appliedVersion?: string;
   /**
    * @remarks
-   * Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
+   * Indicates whether the item is from a fixed template. This field is read-only. Template items cannot be removed.
    * 
    * @example
    * false
@@ -1154,7 +1217,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
   fromTemplate?: boolean;
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * @example
    * code-analysis
@@ -1170,7 +1233,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
   resolvedVersion?: string;
   /**
    * @remarks
-   * The skill source type.
+   * The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.
    * 
    * @example
    * REFERENCE
@@ -1178,7 +1241,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The current target version for compatibility with legacy clients. New clients use resolvedVersion and rely on appliedVersion to determine the effective runtime version.
+   * The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
    * 
    * @example
    * 1.0.0
@@ -1186,7 +1249,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateManagedAgentResponseBodyDataSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -1228,7 +1291,7 @@ export class UpdateManagedAgentResponseBodyDataSkills extends $dara.Model {
 export class UpdateManagedAgentResponseBodyDataSubAgentsSkills extends $dara.Model {
   /**
    * @remarks
-   * The skill name.
+   * The name of the skill.
    * 
    * @example
    * web-search
@@ -1236,7 +1299,7 @@ export class UpdateManagedAgentResponseBodyDataSubAgentsSkills extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The skill version.
+   * The version of the skill.
    * 
    * @example
    * 1.0.0
@@ -1268,7 +1331,7 @@ export class UpdateManagedAgentResponseBodyDataSubAgentsSkills extends $dara.Mod
 export class UpdateManagedAgentResponseBodyDataSubAgents extends $dara.Model {
   /**
    * @remarks
-   * The sub-agent instruction.
+   * The instruction for the sub-agent.
    * 
    * This parameter is required.
    * 
@@ -1278,7 +1341,7 @@ export class UpdateManagedAgentResponseBodyDataSubAgents extends $dara.Model {
   instruction?: string;
   /**
    * @remarks
-   * The sub-agent name.
+   * The name of the sub-agent.
    * 
    * This parameter is required.
    * 
@@ -1288,7 +1351,7 @@ export class UpdateManagedAgentResponseBodyDataSubAgents extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of sub-agent skills.
+   * The list of skills for the sub-agent.
    */
   skills?: UpdateManagedAgentResponseBodyDataSubAgentsSkills[];
   static names(): { [key: string]: string } {
@@ -1394,7 +1457,7 @@ export class UpdateManagedAgentResponseBodyDataTemplate extends $dara.Model {
 export class UpdateManagedAgentResponseBodyDataTools extends $dara.Model {
   /**
    * @remarks
-   * The tool name.
+   * The name of the tool.
    * 
    * This parameter is required.
    * 
@@ -1404,7 +1467,7 @@ export class UpdateManagedAgentResponseBodyDataTools extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The tool type.
+   * The type of the tool.
    * 
    * This parameter is required.
    * 
@@ -1462,7 +1525,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. A maximum of 10 NAS mounts are allowed in total with ossMounts.
+   * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. For NAS mounts, up to 10 items are allowed in total with ossMounts.
    */
   agenticFsMounts?: UpdateManagedAgentResponseBodyDataAgenticFsMounts[];
   /**
@@ -1472,7 +1535,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   configuredSkills?: UpdateManagedAgentResponseBodyDataConfiguredSkills[];
   /**
    * @remarks
-   * The target configuration accepted by the managed agent, which does not necessarily mean it has taken effect at runtime. This field is used in the detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent. In the configuration of a fixed version, it represents the configuration snapshot saved for that version. A returned object with enabled:false indicates that the configuration is disabled. The absence of the entire object indicates that the response does not provide the configuration.
+   * The accepted target configuration of the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot of that version. A returned object with enabled:false indicates that it is disabled. A missing entire object indicates that the response does not provide the configuration.
    */
   contextConfiguration?: UpdateManagedAgentResponseBodyDataContextConfiguration;
   /**
@@ -1509,7 +1572,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Read-only. Provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
+   * Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be published. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not indicate that it is disabled, and the client must not automatically fill it with enabled:false.
    */
   effectiveContextConfiguration?: UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration;
   /**
@@ -1524,7 +1587,15 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   harness?: UpdateManagedAgentResponseBodyDataHarness;
   /**
    * @remarks
-   * The agent instructions used to guide the behavior of the agent.
+   * The saved human-in-the-loop (HITL) configuration of the managed agent. CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+   * 
+   * **if can be null:**
+   * true
+   */
+  hitl?: UpdateManagedAgentResponseBodyDataHitl;
+  /**
+   * @remarks
+   * The agent instructions, used to guide the behavior of the agent.
    * 
    * @example
    * You are a code review assistant
@@ -1566,7 +1637,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   network?: UpdateManagedAgentResponseBodyDataNetwork;
   /**
    * @remarks
-   * The list of OSS mounts. A maximum of 10 items are supported.
+   * The OSS mount list, containing up to 10 items.
    */
   ossMounts?: UpdateManagedAgentResponseBodyDataOssMounts[];
   /**
@@ -1589,7 +1660,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
   runtime?: UpdateManagedAgentResponseBodyDataRuntime;
   /**
    * @remarks
-   * The number of managed Harness Agent instances by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic map and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+   * The instance counts of managed Harness agents by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
    */
   sandboxPhaseCounts?: { [key: string]: number };
   /**
@@ -1651,6 +1722,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
       effectiveContextConfiguration: 'effectiveContextConfiguration',
       environment: 'environment',
       harness: 'harness',
+      hitl: 'hitl',
       instruction: 'instruction',
       latestSpecVersion: 'latestSpecVersion',
       latestVersionStatus: 'latestVersionStatus',
@@ -1687,6 +1759,7 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
       effectiveContextConfiguration: UpdateManagedAgentResponseBodyDataEffectiveContextConfiguration,
       environment: UpdateManagedAgentResponseBodyDataEnvironment,
       harness: UpdateManagedAgentResponseBodyDataHarness,
+      hitl: UpdateManagedAgentResponseBodyDataHitl,
       instruction: 'string',
       latestSpecVersion: 'number',
       latestVersionStatus: 'string',
@@ -1726,6 +1799,9 @@ export class UpdateManagedAgentResponseBodyData extends $dara.Model {
     }
     if(this.harness && typeof (this.harness as any).validate === 'function') {
       (this.harness as any).validate();
+    }
+    if(this.hitl && typeof (this.hitl as any).validate === 'function') {
+      (this.hitl as any).validate();
     }
     if(this.model && typeof (this.model as any).validate === 'function') {
       (this.model as any).validate();

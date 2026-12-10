@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentFilePreviewRequest extends $dara.Model {
   /**
    * @remarks
-   * The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+   * The path of the entry in the selected file space. Directory paths end with a forward slash (/).
    * 
    * This parameter is required.
    * 
