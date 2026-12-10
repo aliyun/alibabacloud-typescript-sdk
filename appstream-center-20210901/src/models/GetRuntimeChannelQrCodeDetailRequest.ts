@@ -45,7 +45,7 @@ export class GetRuntimeChannelQrCodeDetailRequest extends $dara.Model {
   runtimeId?: string;
   /**
    * @remarks
-   * The runtime environment type of the runtime resource.
+   * The runtime environment type.
    * 
    * This parameter is required.
    * 

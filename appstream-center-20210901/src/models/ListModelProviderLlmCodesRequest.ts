@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListModelProviderLlmCodesRequest extends $dara.Model {
   /**
    * @remarks
-   * The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not recorded in Model Studio or the English text is missing, the original source text is retained without automatic translation.
+   * The list of Wuying model catalog capabilities. This parameter takes effect only for wuying-plan and supports multi-select. Valid values: text-generation, reasoning, vision-understanding, image-generation, video-generation, and realtime-text-to-speech. Models that match any of the specified capabilities and meet other filter conditions are returned. If this parameter is not specified or an empty array is passed, models are not filtered by capability. If an invalid code is specified, the InvalidParameter.ValueInvalid error is returned.
+   * 
+   * @example
+   * ["reasoning","video-generation"]
+   */
+  capabilities?: string[];
+  /**
+   * @remarks
+   * The display language for models. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If a model is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.
    * 
    * @example
    * en-US
@@ -13,7 +21,7 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The LLM code for fuzzy match filtering.
+   * The LLM code used for fuzzy match filtering.
    * 
    * @example
    * qwen3-max
@@ -21,7 +29,7 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   llmCode?: string;
   /**
    * @remarks
-   * The list of model brands as a JSON array string. Supports multi-select filtering. Models matching any of the specified brands are returned.
+   * The list of model brands. This parameter is a JSON array string. Supports multi-select filtering. Models that match any of the specified brands are returned.
    */
   modelBrands?: string[];
   /**
@@ -52,9 +60,7 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   providerName?: string;
   /**
    * @remarks
-   * The ID of the provider template.
-   * 
-   * This parameter is required.
+   * The ID of the provider template. This parameter is optional when you query the wuying-plan model pool. If you need to use saved provider credentials, specify the corresponding template ID.
    * 
    * @example
    * pt-xxx-001
@@ -62,12 +68,12 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   providerTemplateId?: string;
   /**
    * @remarks
-   * Specifies whether to filter models by recommendation status. If this parameter is not specified, models are not filtered by recommendation status.
+   * Specifies whether to filter recommended models. If this parameter is not specified, no filtering is applied based on recommendation status.
    */
   recommended?: boolean;
   /**
    * @remarks
-   * The list of recommended tiers. This parameter takes effect only for wuying-plan. Models matching any of the selected tiers and meeting other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by tier.
+   * The list of recommendation levels. This parameter takes effect only for wuying-plan. Models that match any of the specified levels and meet other filter conditions such as region and brand are returned. If this parameter is not specified or an empty array is passed, models are not filtered by level.
    * 
    * @example
    * ["Standard","Advanced"]
@@ -75,6 +81,7 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   recommendedLevels?: string[];
   static names(): { [key: string]: string } {
     return {
+      capabilities: 'Capabilities',
       language: 'Language',
       llmCode: 'LlmCode',
       modelBrands: 'ModelBrands',
@@ -89,6 +96,7 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      capabilities: { 'type': 'array', 'itemType': 'string' },
       language: 'string',
       llmCode: 'string',
       modelBrands: { 'type': 'array', 'itemType': 'string' },
@@ -102,6 +110,9 @@ export class ListModelProviderLlmCodesRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.capabilities)) {
+      $dara.Model.validateArray(this.capabilities);
+    }
     if(Array.isArray(this.modelBrands)) {
       $dara.Model.validateArray(this.modelBrands);
     }

@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyWuyingServerSpecRequest extends $dara.Model {
   /**
    * @remarks
-   * The status of the workstation after the specification change is complete.
+   * The status after the specification change is complete.
    * 
    * - `stopped`: Shuts down the workstation after the specification change is complete.
    * 
-   * This option is applicable to Enterprise Edition or container workstations that support this setting.
+   * This option applies to Enterprise Edition or container workstations that support this setting.
    * 
    * @example
    * stopped
@@ -17,7 +17,7 @@ export class ModifyWuyingServerSpecRequest extends $dara.Model {
   afterStatus?: string;
   /**
    * @remarks
-   * The product type of the target workstation, which must be consistent with the actual type of the resource. For Enterprise Edition workstations, use `WuyingServer`. If this parameter is omitted, `WuyingServer` is used by default.
+   * The product type of the target workstation, which must match the actual type of the resource. For Enterprise Edition workstations, use `WuyingServer`. If this parameter is omitted, `WuyingServer` is used by default.
    * 
    * @example
    * WuyingServer
@@ -33,7 +33,7 @@ export class ModifyWuyingServerSpecRequest extends $dara.Model {
   promotionId?: string;
   /**
    * @remarks
-   * The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation is located and compatible with existing resources.
+   * The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation resides and is compatible with existing resources.
    * 
    * **Limits:** Conversion between CPU specifications and GPU specifications is not supported.
    * 
@@ -43,7 +43,7 @@ export class ModifyWuyingServerSpecRequest extends $dara.Model {
   serverInstanceType?: string;
   /**
    * @remarks
-   * The ID of the workstation whose specifications you want to modify. This parameter is required.
+   * The ID of the workstation whose specifications you want to change. This parameter is required.
    * 
    * @example
    * ws-0bw2f11****dial

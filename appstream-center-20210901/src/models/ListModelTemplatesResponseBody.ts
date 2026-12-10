@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListModelTemplatesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).
+   * The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.
    * 
    * @example
    * ENTERPRISE_AGENTIC_COMPUTER
@@ -13,7 +13,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   agentPlatform?: string;
   /**
    * @remarks
-   * The Agent provider name.
+   * The name of the agent provider.
    * 
    * @example
    * OpenClaw
@@ -21,7 +21,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   agentProvider?: string;
   /**
    * @remarks
-   * The model group configuration JSON object.
+   * The JSON object for the model group configuration.
    * 
    * @example
    * {
@@ -35,7 +35,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The template group description.
+   * The description of the template group.
    * 
    * @example
    * Test model group
@@ -43,7 +43,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether models are configured in the group.
+   * Specifies whether a model is configured in the group.
    * 
    * @example
    * true
@@ -51,7 +51,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   hasModel?: boolean;
   /**
    * @remarks
-   * The number of models in the model group, including referenced system provider models.
+   * The number of models in the model group, including the number of referenced system provider models.
    * 
    * @example
    * 8
@@ -59,7 +59,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   modelCount?: number;
   /**
    * @remarks
-   * The model group ID.
+   * The ID of the model group.
    * 
    * @example
    * mt-xxxx
@@ -67,7 +67,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   modelTemplateId?: string;
   /**
    * @remarks
-   * The template group name.
+   * The name of the template group.
    * 
    * @example
    * model-template-001
@@ -75,7 +75,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).
+   * The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.
    * 
    * @example
    * ALL_USER
@@ -83,7 +83,15 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   refScope?: string;
   /**
    * @remarks
-   * The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+   * The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.
+   * 
+   * @example
+   * System
+   */
+  source?: string;
+  /**
+   * @remarks
+   * The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
    * 
    * @example
    * 1
@@ -91,7 +99,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
   userCount?: number;
   /**
    * @remarks
-   * The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+   * The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
    * 
    * @example
    * 2
@@ -108,6 +116,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
       modelTemplateId: 'ModelTemplateId',
       name: 'Name',
       refScope: 'RefScope',
+      source: 'Source',
       userCount: 'UserCount',
       userGroupCount: 'UserGroupCount',
     };
@@ -124,6 +133,7 @@ export class ListModelTemplatesResponseBodyData extends $dara.Model {
       modelTemplateId: 'string',
       name: 'string',
       refScope: 'string',
+      source: 'string',
       userCount: 'number',
       userGroupCount: 'number',
     };
@@ -146,7 +156,7 @@ export class ListModelTemplatesResponseBody extends $dara.Model {
   data?: ListModelTemplatesResponseBodyData[];
   /**
    * @remarks
-   * The page number of the current query results.
+   * The current page number of the query results.
    * 
    * @example
    * 1

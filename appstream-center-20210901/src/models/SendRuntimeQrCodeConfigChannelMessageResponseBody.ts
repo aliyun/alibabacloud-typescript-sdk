@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendRuntimeQrCodeConfigChannelMessageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The error code when the sending fails, such as Runtime.NotFound (the runtime does not exist) or Runtime.UserNotSupported (the runtime has no authorized users or has multiple authorized users). This parameter is not returned when the sending is successful.
+   * The error code when the sending fails, such as Runtime.NotFound (the runtime does not exist) or Runtime.UserNotSupported (the runtime has no authorized user or has multiple authorized users). This parameter is not returned when the sending is successful.
    * 
    * @example
    * Runtime.UserNotSupported
@@ -21,7 +21,7 @@ export class SendRuntimeQrCodeConfigChannelMessageResponseBodyData extends $dara
   message?: string;
   /**
    * @remarks
-   * The access URL of the QR code configuration channel page. It carries the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
+   * The access URL of the QR code configuration channel page. The URL contains the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
    * 
    * @example
    * https://eds.console.aliyun.com/public/scan-pair?taskId=8f14e45f-ceea-4672-9f6e-3c5b2a1d****&code=feishu&region=cn-shanghai
@@ -37,7 +37,7 @@ export class SendRuntimeQrCodeConfigChannelMessageResponseBodyData extends $dara
   runtimeId?: string;
   /**
    * @remarks
-   * Indicates whether the QR code configuration channel message for the runtime was initiated successfully. If the value is false, you can check the Code and Message fields for the cause of the failure.
+   * Indicates whether the QR code configuration channel message for the runtime is successfully initiated. If the value is false, you can check Code and Message for the cause of the failure.
    */
   success?: boolean;
   static names(): { [key: string]: string } {
@@ -77,7 +77,7 @@ export class SendRuntimeQrCodeConfigChannelMessageResponseBody extends $dara.Mod
   data?: SendRuntimeQrCodeConfigChannelMessageResponseBodyData[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID, which is a unique identifier for the request.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

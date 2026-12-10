@@ -13,12 +13,12 @@ export class UpdateModelProviderTemplateShrinkRequest extends $dara.Model {
    * The description of the model provider template.
    * 
    * @example
-   * 阿里云百炼服务商
+   * Alibaba Cloud Model Studio provider
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the WUYING security gateway proxy.
+   * Specifies whether to enable the Wuying secure gateway proxy.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class UpdateModelProviderTemplateShrinkRequest extends $dara.Model {
    * The name of the model provider template.
    * 
    * @example
-   * 阿里云百炼
+   * Alibaba Cloud Model Studio
    */
   name?: string;
   /**

@@ -61,6 +61,13 @@ export class ListImageRequest extends $dara.Model {
    * The list of all business types. This parameter is not exposed for external use.
    */
   bizTypeList?: number[];
+  /**
+   * @remarks
+   * The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.
+   * 
+   * @example
+   * AgenticComputer
+   */
   distro?: string;
   /**
    * @remarks
@@ -133,7 +140,7 @@ export class ListImageRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for a paging query. Maximum value: 100. Default value: 10.
+   * The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
    * 
    * @example
    * 10
@@ -175,7 +182,7 @@ export class ListImageRequest extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * Queries images with specific defined specifications.
+   * The defined specifications of the images to query.
    * 
    * @example
    * eds.enterprise_office.2c4g
@@ -183,7 +190,7 @@ export class ListImageRequest extends $dara.Model {
   resourceInstanceType?: string;
   /**
    * @remarks
-   * The image status. Specifies the status of the images to query. By default, all images that are not deleted are queried.
+   * The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.
    * 
    * @example
    * INIT
@@ -191,7 +198,7 @@ export class ListImageRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags used for querying.
+   * The tags used for the query.
    */
   tagList?: ListImageRequestTagList[];
   static names(): { [key: string]: string } {

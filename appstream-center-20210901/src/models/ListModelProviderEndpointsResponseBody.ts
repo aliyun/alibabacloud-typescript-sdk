@@ -21,7 +21,7 @@ export class ListModelProviderEndpointsResponseBodyDataEndpoints extends $dara.M
   baseUrl?: string;
   /**
    * @remarks
-   * The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.
+   * The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.
    * 
    * @example
    * Coding Plan - OpenAI
@@ -37,7 +37,7 @@ export class ListModelProviderEndpointsResponseBodyDataEndpoints extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The provider URL.
+   * The URL of the provider.
    * 
    * @example
    * https://test
@@ -93,7 +93,7 @@ export class ListModelProviderEndpointsResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The list of all endpoints under this provider.
+   * The list of all endpoints under the provider.
    */
   endpoints?: ListModelProviderEndpointsResponseBodyDataEndpoints[];
   /**
@@ -106,7 +106,7 @@ export class ListModelProviderEndpointsResponseBodyData extends $dara.Model {
   providerName?: string;
   /**
    * @remarks
-   * The URL of the provider\"s official website, which directs users to obtain an API key.
+   * The URL of the provider\"s official website, used to prompt users to obtain an API key.
    * 
    * @example
    * https://test
@@ -150,7 +150,7 @@ export class ListModelProviderEndpointsResponseBody extends $dara.Model {
   data?: ListModelProviderEndpointsResponseBodyData[];
   /**
    * @remarks
-   * The unique ID of the request.
+   * The ID of the request.
    * 
    * @example
    * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel extends $dara.Model {
   /**
    * @remarks
-   * The ID of the order generated for this specification change. Returning an order ID does not indicate that the specification change is complete.
+   * The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.
    * 
    * @example
    * 23429322113****

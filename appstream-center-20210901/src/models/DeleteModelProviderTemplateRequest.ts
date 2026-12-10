@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteModelProviderTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The model provider template.
+   * The ID of the model provider template.
    * 
    * This parameter is required.
    * 

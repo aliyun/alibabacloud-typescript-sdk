@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResizeWuyingServerDiskShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The size and specifications of the data cloud disks.
+   * The size and specification configurations of the data cloud disks.
    */
   dataDiskListShrink?: string;
   /**

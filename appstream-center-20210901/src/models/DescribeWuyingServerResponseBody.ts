@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWuyingServerResponseBodyDataPrivateIpSets extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.
+   * Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
    * 
    * @example
    * true
@@ -44,31 +44,49 @@ export class DescribeWuyingServerResponseBodyDataPrivateIpSets extends $dara.Mod
 
 export class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo extends $dara.Model {
   /**
+   * @remarks
+   * The number of CPU cores.
+   * 
    * @example
    * 4
    */
   cpu?: string;
   /**
+   * @remarks
+   * The number of GPUs, represented as a string.
+   * 
    * @example
    * 1.00
    */
   gpu?: string;
   /**
+   * @remarks
+   * The GPU memory size of the instance type, in MB.
+   * 
    * @example
    * 16384
    */
   gpuMemory?: number;
   /**
+   * @remarks
+   * The description of the GPU specifications.
+   * 
    * @example
    * NVIDIA T4
    */
   gpuSpec?: string;
   /**
+   * @remarks
+   * The memory size. Unit: MB.
+   * 
    * @example
    * 8192
    */
   memory?: number;
   /**
+   * @remarks
+   * The instance type.
+   * 
    * @example
    * appstreaming.general.4c8g
    */
@@ -106,51 +124,81 @@ export class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo extends 
 
 export class DescribeWuyingServerResponseBodyDataServerModelInfo extends $dara.Model {
   /**
+   * @remarks
+   * The default inference engine in the deployment configuration.
+   * 
    * @example
    * vLLM
    */
   inferenceEngine?: string;
   /**
+   * @remarks
+   * The list of input modalities for the model.
+   * 
    * @example
    * ["text"]
    */
   inputModalities?: string[];
   /**
+   * @remarks
+   * The maximum context length in the runtime configuration. Unit: tokens.
+   * 
    * @example
    * 16384
    */
   maxModelLen?: number;
   /**
+   * @remarks
+   * The maximum concurrency in the runtime configuration.
+   * 
    * @example
    * 4
    */
   maxNumSeqs?: number;
   /**
+   * @remarks
+   * The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+   * 
    * @example
    * Lan
    */
   modelAccessMethod?: string;
   /**
+   * @remarks
+   * The real model ID associated with the workstation.
+   * 
    * @example
    * demo-model
    */
   modelId?: string;
   /**
+   * @remarks
+   * The display name of the model.
+   * 
    * @example
-   * 示例模型
+   * Sample model
    */
   modelName?: string;
   /**
+   * @remarks
+   * The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.
+   * 
    * @example
    * Running
    */
   modelServiceInferenceStatus?: string;
   /**
+   * @remarks
+   * The list of output modalities for the model.
+   * 
    * @example
    * ["text"]
    */
   outputModalities?: string[];
   /**
+   * @remarks
+   * The custom model ID used when integrating with the model service.
+   * 
    * @example
    * demo-model
    */
@@ -227,7 +275,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The creation time. The time is displayed in the 12-hour US English date and time format.
+   * The creation time in the US English date and time format, using the 12-hour clock.
    * 
    * @example
    * Sep 2, 2026 1:46:41 PM
@@ -243,7 +291,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
   eniPrivateIpAddressQuantity?: number;
   /**
    * @remarks
-   * The expiration time. The time is displayed in the 12-hour US English date and time format.
+   * The expiration time in the US English date and time format, using the 12-hour clock.
    * 
    * @example
    * Oct 3, 2026 12:00:00 AM
@@ -310,7 +358,15 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
    * The set of private IP addresses, including the primary and secondary IP addresses.
    */
   privateIpSets?: DescribeWuyingServerResponseBodyDataPrivateIpSets[];
+  /**
+   * @remarks
+   * The instance type information.
+   */
   serverInstanceTypeInfo?: DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo;
+  /**
+   * @remarks
+   * The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.
+   */
   serverModelInfo?: DescribeWuyingServerResponseBodyDataServerModelInfo;
   /**
    * @remarks
@@ -330,7 +386,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
   supportASP?: boolean;
   /**
    * @remarks
-   * The category of the system cloud disk.
+   * The type of the system cloud disk.
    * 
    * @example
    * cloud_essd
@@ -435,7 +491,7 @@ export class DescribeWuyingServerResponseBodyData extends $dara.Model {
 export class DescribeWuyingServerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the development host.
+   * The development host details.
    */
   data?: DescribeWuyingServerResponseBodyData;
   /**

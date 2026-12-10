@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchCreateLlmTemplatesRequestLlmTemplateItems extends $dara.Model {
   /**
    * @remarks
-   * The JSON object for model configuration.
+   * The JSON object for the model configuration.
    * 
    * @example
    * {
@@ -29,7 +29,7 @@ export class BatchCreateLlmTemplatesRequestLlmTemplateItems extends $dara.Model 
   config?: string;
   /**
    * @remarks
-   * The model description.
+   * The description of the model.
    * 
    * @example
    * Qwen Plus series models
@@ -45,7 +45,7 @@ export class BatchCreateLlmTemplatesRequestLlmTemplateItems extends $dara.Model 
   isDefaultModel?: boolean;
   /**
    * @remarks
-   * The model code. The code must be unique under the same provider.
+   * The model code, which must be unique under the same provider.
    * 
    * @example
    * qwen3.6-plus
@@ -53,7 +53,7 @@ export class BatchCreateLlmTemplatesRequestLlmTemplateItems extends $dara.Model 
   llmCode?: string;
   /**
    * @remarks
-   * The model name.
+   * The name of the model.
    * 
    * @example
    * Qwen3.6-Plus
@@ -104,9 +104,15 @@ export class BatchCreateLlmTemplatesRequest extends $dara.Model {
   modelTemplateId?: string;
   /**
    * @remarks
-   * The ID of the associated model provider template.
+   * To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
    * 
-   * This parameter is required.
+   * @example
+   * wuying-routing
+   */
+  providerName?: string;
+  /**
+   * @remarks
+   * The ID of the associated model provider template.
    * 
    * @example
    * mpt-xxxx
@@ -116,6 +122,7 @@ export class BatchCreateLlmTemplatesRequest extends $dara.Model {
     return {
       llmTemplateItems: 'LlmTemplateItems',
       modelTemplateId: 'ModelTemplateId',
+      providerName: 'ProviderName',
       providerTemplateId: 'ProviderTemplateId',
     };
   }
@@ -124,6 +131,7 @@ export class BatchCreateLlmTemplatesRequest extends $dara.Model {
     return {
       llmTemplateItems: { 'type': 'array', 'itemType': BatchCreateLlmTemplatesRequestLlmTemplateItems },
       modelTemplateId: 'string',
+      providerName: 'string',
       providerTemplateId: 'string',
     };
   }

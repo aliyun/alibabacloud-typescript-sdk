@@ -16,8 +16,8 @@ export class DescribeSlsDeliveryConfigResponseBodyDeliveryConfigsLogStoresDelive
    * The current status of the delivery configuration. Valid values:
    * - `Stopped`: Delivery is stopped.
    * - `Enabled`: Delivery is enabled.
-   * - `AbnormalLogstoreDeleted`: Delivery is abnormal because the destination Logstore is deleted.
-   * - `AbnormalProjectDeleted`: Delivery is abnormal because the destination project is deleted.
+   * - `AbnormalLogstoreDeleted`: The destination Logstore is deleted, causing a delivery exception.
+   * - `AbnormalProjectDeleted`: The destination project is deleted, causing a delivery exception.
    * 
    * @example
    * Enabled
@@ -149,12 +149,12 @@ export class DescribeSlsDeliveryConfigResponseBodyDeliveryConfigs extends $dara.
 export class DescribeSlsDeliveryConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of delivery configurations that match the filter conditions. If no configurations match the conditions, an empty list is returned.
+   * The list of delivery configurations that match the filter conditions. If no configurations match, an empty list is returned.
    */
   deliveryConfigs?: DescribeSlsDeliveryConfigResponseBodyDeliveryConfigs[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID, which is used to locate this call.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

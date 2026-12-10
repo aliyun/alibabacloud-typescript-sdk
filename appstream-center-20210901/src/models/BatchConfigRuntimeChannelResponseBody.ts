@@ -21,7 +21,7 @@ export class BatchConfigRuntimeChannelResponseBodyData extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the configuration fails. This parameter is returned only when Success is false.
+   * The error description returned when the configuration fails. This parameter is returned only when Success is false.
    * 
    * @example
    * The runtime is not found.
@@ -37,10 +37,10 @@ export class BatchConfigRuntimeChannelResponseBodyData extends $dara.Model {
   runtimeId?: string;
   /**
    * @remarks
-   * Specifies whether the channel configuration item is configured successfully. Valid values:
+   * Indicates whether the channel configuration item is configured successfully. Valid values:
    * 
    * - true: The configuration is successful.
-   * - false: The configuration failed. For the cause of the failure, see ErrorCode and Message.
+   * - false: The configuration fails. For the cause of the failure, see ErrorCode and Message.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchCreateLlmTemplatesResponseBodyDataSkippedItems extends $dara.Model {
   /**
    * @remarks
-   * The skipped model code.
+   * The code of the skipped model.
    * 
    * @example
    * qwen3.5-plus
@@ -13,7 +13,7 @@ export class BatchCreateLlmTemplatesResponseBodyDataSkippedItems extends $dara.M
   llmCode?: string;
   /**
    * @remarks
-   * The reason for skipping.
+   * The reason why the item is skipped.
    * 
    * @example
    * LLM template already exists with same providerTemplateId and llmCode.
@@ -55,7 +55,7 @@ export class BatchCreateLlmTemplatesResponseBodyData extends $dara.Model {
   skippedItems?: BatchCreateLlmTemplatesResponseBodyDataSkippedItems[];
   /**
    * @remarks
-   * The number of successfully created models.
+   * The number of successfully created templates.
    * 
    * @example
    * 5
@@ -63,7 +63,7 @@ export class BatchCreateLlmTemplatesResponseBodyData extends $dara.Model {
   successCount?: number;
   /**
    * @remarks
-   * The total number of requests.
+   * The total number of requested items.
    * 
    * @example
    * 6

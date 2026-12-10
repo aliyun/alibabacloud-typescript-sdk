@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWuyingServerResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the order.
+   * The order ID.
    * 
    * @example
    * 23429322113****
@@ -13,10 +13,9 @@ export class CreateWuyingServerResponseBodyData extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The list of workstation IDs.
+   * The list of WUYING server IDs.
    * 
-   * **If AutoPay is set to false and the order is unpaid, these IDs are the workstation IDs pre-allocated for the order. The actual workstations are not yet created, and you cannot use these IDs to perform deletion or other resource operations.** Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to confirm that the workstations are created and check their current status.
-   * [ListWuyingServer](~~ListWuyingServer~~)
+   * **When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.** Pay the order corresponding to the returned OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to confirm that the WUYING servers are created and check their current status.
    */
   wuyingServerIdList?: string[];
   static names(): { [key: string]: string } {
@@ -53,7 +52,7 @@ export class CreateWuyingServerResponseBody extends $dara.Model {
   data?: CreateWuyingServerResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****

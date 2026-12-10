@@ -21,7 +21,7 @@ export class ImportImageRequest extends $dara.Model {
   bizType?: number;
   /**
    * @remarks
-   * The image boot mode. Valid values:
+   * The boot mode of the image. Valid values:
    * - BIOS: Legacy BIOS boot.
    * - UEFI: UEFI boot.
    * 
@@ -34,7 +34,7 @@ export class ImportImageRequest extends $dara.Model {
    * The description of the image.
    * 
    * @example
-   * Custom Cloud Desktop image
+   * Custom image for Cloud Desktop
    */
   description?: string;
   /**
@@ -92,12 +92,12 @@ export class ImportImageRequest extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath.
+   * The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.
    */
   ossObjectPath?: string;
   /**
    * @remarks
-   * The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.
+   * The product type. Currently, only CloudDesktop is supported.
    * 
    * @example
    * CloudDesktop
@@ -105,7 +105,7 @@ export class ImportImageRequest extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The image connection protocol. Valid values: ASP and HDX. Default value: ASP.
+   * The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.
    * 
    * @example
    * ASP

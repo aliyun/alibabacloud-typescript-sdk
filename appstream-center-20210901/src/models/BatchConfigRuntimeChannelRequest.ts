@@ -45,7 +45,7 @@ export class BatchConfigRuntimeChannelRequestChannelConfigs extends $dara.Model 
    * @remarks
    * The channel name.
    * 
-   * If this parameter is not specified, the system automatically uses the code as the name.
+   * If you do not specify this parameter, the system automatically uses the code as the name.
    * 
    * @example
    * DingTalk
@@ -109,9 +109,9 @@ export class BatchConfigRuntimeChannelRequest extends $dara.Model {
    * @remarks
    * The agent provider.
    * 
-   * - JVS Computer: Specify OpenClaw.
-   * - OpenClaw: Specify OpenClaw.
-   * - Hermes Agent: Specify HermesAgent.
+   * - JVS Computer: Enter OpenClaw.
+   * - OpenClaw: Enter OpenClaw.
+   * - Hermes Agent: Enter HermesAgent.
    * 
    * This parameter is required.
    * 
@@ -121,14 +121,14 @@ export class BatchConfigRuntimeChannelRequest extends $dara.Model {
   agentProvider?: string;
   /**
    * @remarks
-   * The list of channel configurations. A maximum of 200 items are supported. Each configuration item specifies an agent runtime and the third-party channel to be configured for it. Different channel configurations can be delivered to different runtimes. Multiple configuration items for the same runtime are processed sequentially.
+   * The list of channel configurations. Maximum: 200 items. Each configuration item specifies an agent runtime and the third-party channel to be configured. You can deliver different channel configurations to different runtimes. Multiple configuration items for the same runtime are processed sequentially.
    * 
    * This parameter is required.
    */
   channelConfigs?: BatchConfigRuntimeChannelRequestChannelConfigs[];
   /**
    * @remarks
-   * The agent runtime type, such as CloudDesktop (Cloud Desktop).
+   * The agent runtime type, such as CloudDesktop (cloud desktop).
    * 
    * This parameter is required.
    * 

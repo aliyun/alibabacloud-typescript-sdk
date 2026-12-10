@@ -23,7 +23,7 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
   agentProvider?: string;
   /**
    * @remarks
-   * The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.
+   * The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
   bizType?: number;
   /**
    * @remarks
-   * The model group ID.
+   * The filter for the model group ID.
    * 
    * @example
    * mt-xxxx
@@ -41,7 +41,7 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
   modelTemplateId?: string;
   /**
    * @remarks
-   * The page number. The value starts from 1. Entering 0 or 1 returns the same result.
+   * The page number. Pages start from 1. Entering 0 or 1 returns the same result.
    * 
    * @example
    * 1
@@ -57,7 +57,7 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The model provider name.
+   * The filter for the model provider name.
    * 
    * @example
    * bailian
@@ -65,9 +65,17 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
   providerName?: string;
   /**
    * @remarks
-   * The model provider template IDs.
+   * The filter for the model provider template IDs.
    */
   providerTemplateIds?: string[];
+  /**
+   * @remarks
+   * Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.
+   * 
+   * @example
+   * ["Managed","Custom"]
+   */
+  providerTypes?: string[];
   static names(): { [key: string]: string } {
     return {
       agentPlatform: 'AgentPlatform',
@@ -78,6 +86,7 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
       pageSize: 'PageSize',
       providerName: 'ProviderName',
       providerTemplateIds: 'ProviderTemplateIds',
+      providerTypes: 'ProviderTypes',
     };
   }
 
@@ -91,12 +100,16 @@ export class ListModelProviderTemplatesRequest extends $dara.Model {
       pageSize: 'number',
       providerName: 'string',
       providerTemplateIds: { 'type': 'array', 'itemType': 'string' },
+      providerTypes: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
   validate() {
     if(Array.isArray(this.providerTemplateIds)) {
       $dara.Model.validateArray(this.providerTemplateIds);
+    }
+    if(Array.isArray(this.providerTypes)) {
+      $dara.Model.validateArray(this.providerTypes);
     }
     super.validate();
   }

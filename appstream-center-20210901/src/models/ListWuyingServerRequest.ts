@@ -8,7 +8,7 @@ export class ListWuyingServerRequest extends $dara.Model {
    * The list of statuses for joining a virtual node pool.
    * 
    * @example
-   * RUNNING
+   * ["RUNNING"]
    */
   addVirtualNodePoolStatusList?: string[];
   /**
@@ -37,7 +37,7 @@ export class ListWuyingServerRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The end time of the creation time range. The time is in ISO 8601 format and exclusive.
+   * The end time of the creation time range in ISO 8601 format, exclusive.
    * 
    * @example
    * 2026-08-01T00:00:00Z
@@ -45,7 +45,7 @@ export class ListWuyingServerRequest extends $dara.Model {
   createTimeEnd?: string;
   /**
    * @remarks
-   * The start time of the creation time range. The time is in ISO 8601 format and inclusive.
+   * The start time of the creation time range in ISO 8601 format, inclusive.
    * 
    * @example
    * 2026-07-01T00:00:00Z
@@ -53,7 +53,7 @@ export class ListWuyingServerRequest extends $dara.Model {
   createTimeStart?: string;
   /**
    * @remarks
-   * The end time of the expiration time range. The time is in ISO 8601 format and exclusive.
+   * The end time of the expiration time range in ISO 8601 format, exclusive.
    * 
    * @example
    * 2026-08-01T00:00:00Z
@@ -61,7 +61,7 @@ export class ListWuyingServerRequest extends $dara.Model {
   expiredTimeEnd?: string;
   /**
    * @remarks
-   * The start time of the expiration time range. The time is in ISO 8601 format and inclusive.
+   * The start time of the expiration time range in ISO 8601 format, inclusive.
    * 
    * @example
    * 2026-07-01T00:00:00Z
@@ -76,8 +76,11 @@ export class ListWuyingServerRequest extends $dara.Model {
    */
   imageId?: string;
   /**
+   * @remarks
+   * The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.
+   * 
    * @example
-   * 示例
+   * Example
    */
   modelName?: string;
   /**
@@ -141,7 +144,7 @@ export class ListWuyingServerRequest extends $dara.Model {
    * The list of authorized users.
    * 
    * @example
-   * user1
+   * ["user1"]
    */
   users?: string[];
   /**
@@ -157,7 +160,7 @@ export class ListWuyingServerRequest extends $dara.Model {
    * The list of workstation IDs.
    * 
    * @example
-   * 1
+   * ["ws-0bydg****2lwi"]
    */
   wuyingServerIdList?: string[];
   /**

@@ -113,12 +113,80 @@ export class ListImageResponseBodyDataImageRegionDistributeList extends $dara.Mo
 }
 
 export class ListImageResponseBodyDataSnapshotList extends $dara.Model {
+  /**
+   * @remarks
+   * The object type to which the disk associated with the snapshot is attached.
+   * - `user`: Attached to a user.
+   * - `node`: Attached to a resource node.
+   * - `appInstancePersistent`: Attached to a persistent session.
+   * 
+   * @example
+   * node
+   */
   bindType?: string;
+  /**
+   * @remarks
+   * The cloud disk type of the disk corresponding to the snapshot. Valid values:
+   * - `cloud`: Standard cloud disk.
+   * - `cloud_efficiency`: Ultra disk.
+   * - `cloud_ssd`: Standard SSD.
+   * - `cloud_essd`: ESSD.
+   * - `cloud_auto`: ESSD AutoPL.
+   * 
+   * @example
+   * cloud_essd
+   */
   diskCategory?: string;
+  /**
+   * @remarks
+   * The specific purpose classification of the cloud disk. Valid values:
+   * - `COMPONENT_WY`: WUYING component disk.
+   * - `COMPONENT_BIZ`: business component disk.
+   * - `COMPONENT_GPU`: GPU component disk.
+   * - `USER_SYSTEM`: user system cloud disk.
+   * - `USER_DATA`: user data cloud disk.
+   * - `CONTAINER_IMAGE`: container image disk.
+   * - `CACHE_OSS`: Object Storage Service (OSS) cache disk.
+   * 
+   * @example
+   * CONTAINER_IMAGE
+   */
   diskSubType?: string;
+  /**
+   * @remarks
+   * The purpose of the cloud disk corresponding to the snapshot. Valid values:
+   * - `SYSTEM`: system cloud disk.
+   * - `DATA`: data cloud disk that retains data.
+   * - `IMMUTABLE_DATA`: read-only data cloud disk that does not retain data.
+   * - `COMPONENT`: component disk used to provide runtime components.
+   * 
+   * @example
+   * DATA
+   */
   diskType?: string;
+  /**
+   * @remarks
+   * The size of the disk corresponding to the snapshot, in GB.
+   * 
+   * @example
+   * 50
+   */
   size?: number;
+  /**
+   * @remarks
+   * The snapshot ID, which is used together with VersionId to identify the snapshot and its version.
+   * 
+   * @example
+   * snap-WuyingW****
+   */
   snapshotId?: string;
+  /**
+   * @remarks
+   * The snapshot version identifier, which is used together with SnapshotId.
+   * 
+   * @example
+   * sv-0aae4rg****
+   */
   versionId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -286,7 +354,7 @@ export class ListImageResponseBodyData extends $dara.Model {
    * > This parameter is not available for public use.
    * 
    * @example
-   * FOTA channel supported by the image, currently disabled
+   * The FOTA channel supported by the image. Not enabled
    */
   fotaChannel?: string;
   /**
@@ -324,6 +392,9 @@ export class ListImageResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The URL of the image icon.
+   * 
+   * @example
+   * https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png
    */
   imageIconUrl?: string;
   /**
@@ -344,7 +415,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The effective region information.
+   * The layered valid region information.
    */
   imageRegionDistributeList?: ListImageResponseBodyDataImageRegionDistributeList[];
   /**
@@ -362,7 +433,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   imageType?: string;
   /**
    * @remarks
-   * The image language. If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.
+   * The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
    * 
    * @example
    * zh-CN
@@ -378,7 +449,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   latestVersionId?: string;
   /**
    * @remarks
-   * Indicates whether the current version is the active version.
+   * Specifies whether the current version is the active version.
    * 
    * @example
    * true
@@ -410,7 +481,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * The parent image ID. This ID only indicates an inheritance relationship. System images do not have parent images.
+   * The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.
    * 
    * @example
    * imgc-xxx
@@ -428,10 +499,10 @@ export class ListImageResponseBodyData extends $dara.Model {
    * @remarks
    * The operating system platform of the image.
    * 
-   * > If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.
+   * > If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
    * 
    * @example
-   * Windows
+   * 33
    */
   platform?: number;
   /**
@@ -460,7 +531,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   protocolType?: string;
   /**
    * @remarks
-   * The rating of the image, with a maximum score of 100.
+   * The image rating out of 100.
    * 
    * @example
    * 95
@@ -468,7 +539,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   rating?: number;
   /**
    * @remarks
-   * The supported resource type for the image.
+   * The supported resource type of the image.
    * 
    * @example
    * ["eds.cpu.category"]
@@ -476,7 +547,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   resourceInstanceCategory?: string;
   /**
    * @remarks
-   * The usage scenario of the image.
+   * The scenario description.
    * 
    * @example
    * AIGC
@@ -490,6 +561,10 @@ export class ListImageResponseBodyData extends $dara.Model {
    * SINGLE_SESSION
    */
   sessionType?: string;
+  /**
+   * @remarks
+   * The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.
+   */
   snapshotList?: ListImageResponseBodyDataSnapshotList[];
   /**
    * @remarks
@@ -508,7 +583,7 @@ export class ListImageResponseBodyData extends $dara.Model {
    * @remarks
    * The size of the system cloud disk. Unit: GiB.
    * 
-   * > The size of the system cloud disk cannot be smaller than the image file.
+   * > The system cloud disk size cannot be smaller than the image file.
    * 
    * @example
    * 40
@@ -537,7 +612,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   versionName?: string;
   /**
    * @remarks
-   * Indicates whether disk encryption is enabled.
+   * Indicates whether cloud disk encryption is enabled.
    * 
    * @example
    * true
@@ -545,7 +620,7 @@ export class ListImageResponseBodyData extends $dara.Model {
   volumeEncryptionEnabled?: boolean;
   /**
    * @remarks
-   * The KMS key ID used when disk encryption is enabled.
+   * The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.
    * 
    * @example
    * a7b3c0c8-xxxx
@@ -714,7 +789,7 @@ export class ListImageResponseBody extends $dara.Model {
   data?: ListImageResponseBodyData[];
   /**
    * @remarks
-   * The message returned by the API request.
+   * The message returned in the response.
    * 
    * @example
    * success
@@ -746,7 +821,7 @@ export class ListImageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful.
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

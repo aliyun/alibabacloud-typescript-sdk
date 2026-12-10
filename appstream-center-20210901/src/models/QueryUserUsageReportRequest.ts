@@ -35,9 +35,9 @@ export class QueryUserUsageReportRequest extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The end time of the statistics. **This parameter is required. You must specify both `StartDate` and `EndDate`**. Format: `yyyy-MM-dd HH:mm:ss`. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending `Z` or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.
+   * The end time of the statistics. **This parameter is required. You must specify both `StartDate` and `EndDate`**. Format: `yyyy-MM-dd HH:mm:ss`. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending `Z` or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.
    * 
-   * The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that `EndDate` is not earlier than `StartDate`. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.
+   * The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure `EndDate` is not earlier than `StartDate`. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.
    * 
    * If either time parameter is missing, the format is incorrect, or the range exceeds the limit, `InvalidParameter.StartDate/EndDate` (HTTP status code: 400) is returned.
    * 
@@ -47,7 +47,7 @@ export class QueryUserUsageReportRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The page number to query. Specify a value starting from `1`. If you do not specify this parameter, the service processes the request as the first page, but the response may echo `0`.
+   * The page number to query. We recommend that you explicitly specify a value starting from `1`. If you do not specify this parameter, the service processes the request as the first page, but the response may echo `0`.
    * 
    * @example
    * 1
@@ -55,7 +55,7 @@ export class QueryUserUsageReportRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records per page. Default value: `200`. If the value is greater than `1500`, the actual query processes it as `1500`. Specify a value from 1 to 1,500. The `PageSize` field in the response returns the echo request value, which does not necessarily mean that this value is adopted or that this number of records is actually returned.
+   * The number of records per page. Default value: `200`. If the value is greater than `1500`, the actual query processes it as `1500`. We recommend that you specify a value from 1 to 1,500. The `PageSize` field in the response returns the echo request value, which does not necessarily mean that this value was adopted or that this exact number of records was returned.
    * 
    * @example
    * 100
@@ -81,11 +81,11 @@ export class QueryUserUsageReportRequest extends $dara.Model {
    * - `GpuCache`: GPU remote rendering cache.
    * - `AIAgent`: AI agent service.
    * - `HostedDesktop`: Hosted computer.
-   * - `WuyingWorkstation`: Personal Edition container workstation.
-   * - `WuyingWorkstationBusiness`: Business Edition container workstation.
-   * - `WuyingWorkstationTeam`: Team Edition container workstation.
+   * - `WuyingWorkstation`: Personal container workstation.
+   * - `WuyingWorkstationBusiness`: Business container workstation.
+   * - `WuyingWorkstationTeam`: Team container workstation.
    * 
-   * The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not necessarily mean that report data is available.
+   * The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not guarantee that report data is available.
    * 
    * @example
    * CloudApp
@@ -93,9 +93,9 @@ export class QueryUserUsageReportRequest extends $dara.Model {
   productType?: string;
   /**
    * @remarks
-   * The start time of the statistics. **This parameter is required. You must specify both `StartDate` and `EndDate`**. Format: `yyyy-MM-dd HH:mm:ss`. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending `Z` or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.
+   * The start time of the statistics. **This parameter is required. You must specify both `StartDate` and `EndDate`**. Format: `yyyy-MM-dd HH:mm:ss`. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending `Z` or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.
    * 
-   * The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that `EndDate` is not earlier than `StartDate`. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.
+   * The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure `EndDate` is not earlier than `StartDate`. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.
    * 
    * If either time parameter is missing, the format is incorrect, or the range exceeds the limit, `InvalidParameter.StartDate/EndDate` (HTTP status code: 400) is returned.
    * 

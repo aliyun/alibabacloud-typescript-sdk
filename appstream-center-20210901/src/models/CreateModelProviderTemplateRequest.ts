@@ -108,8 +108,6 @@ export class CreateModelProviderTemplateRequest extends $dara.Model {
    * @remarks
    * The ID of the associated model group.
    * 
-   * This parameter is required.
-   * 
    * @example
    * mt-xxxx
    */

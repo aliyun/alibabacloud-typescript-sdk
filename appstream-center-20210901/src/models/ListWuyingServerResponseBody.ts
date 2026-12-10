@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.Model {
   /**
    * @remarks
-   * The category of the data cloud disk.
+   * The data cloud disk type.
    * 
    * @example
    * cloud_auto
@@ -13,7 +13,7 @@ export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.
   dataDiskCategory?: string;
   /**
    * @remarks
-   * The ID of the data cloud disk.
+   * The data cloud disk ID.
    * 
    * @example
    * d-bp1234567890abcde
@@ -21,7 +21,7 @@ export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.
   dataDiskId?: string;
   /**
    * @remarks
-   * The serial number of the data cloud disk.
+   * The data cloud disk sequence number.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.
   dataDiskNo?: string;
   /**
    * @remarks
-   * The performance level of the data cloud disk.
+   * The data cloud disk performance level.
    * 
    * @example
    * PL0
@@ -37,7 +37,7 @@ export class ListWuyingServerResponseBodyWuyingServerListDataDisk extends $dara.
   dataDiskPerformanceLevel?: string;
   /**
    * @remarks
-   * The size of the data cloud disk, in GB.
+   * The data cloud disk size in GB.
    * 
    * @example
    * 200
@@ -83,7 +83,7 @@ export class ListWuyingServerResponseBodyWuyingServerListInstanceInfoList extend
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the ENI.
+   * The ID of the elastic network interface.
    * 
    * @example
    * eni-uf65b****dfnt3wb
@@ -115,7 +115,7 @@ export class ListWuyingServerResponseBodyWuyingServerListInstanceInfoList extend
 export class ListWuyingServerResponseBodyWuyingServerListPrivateIpSets extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the IP address is the primary private IP address. A value of true indicates that it is the primary private IP address. A value of false indicates that it is a secondary private IP address.
+   * Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
    * 
    * @example
    * true
@@ -174,12 +174,12 @@ export class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo 
    * The GPU memory size in MB.
    * 
    * @example
-   * 196,608
+   * 196608
    */
   gpuMemory?: number;
   /**
    * @remarks
-   * The description of the GPU specifications.
+   * The GPU specification description.
    * 
    * @example
    * NVIDIA T4
@@ -190,7 +190,7 @@ export class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo 
    * The memory size in MB.
    * 
    * @example
-   * 393,216
+   * 393216
    */
   memory?: number;
   /**
@@ -234,51 +234,81 @@ export class ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo 
 
 export class ListWuyingServerResponseBodyWuyingServerListServerModelInfo extends $dara.Model {
   /**
+   * @remarks
+   * The default inference engine in the deployment configuration.
+   * 
    * @example
    * vLLM
    */
   inferenceEngine?: string;
   /**
+   * @remarks
+   * The list of model input modalities.
+   * 
    * @example
    * ["text"]
    */
   inputModalities?: string[];
   /**
+   * @remarks
+   * The maximum context length in the runtime configuration, in tokens.
+   * 
    * @example
    * 16384
    */
   maxModelLen?: number;
   /**
+   * @remarks
+   * The maximum concurrency in the runtime configuration.
+   * 
    * @example
    * 4
    */
   maxNumSeqs?: number;
   /**
+   * @remarks
+   * The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+   * 
    * @example
    * Lan
    */
   modelAccessMethod?: string;
   /**
+   * @remarks
+   * The ID of the real model associated with the workspace.
+   * 
    * @example
    * demo-model
    */
   modelId?: string;
   /**
+   * @remarks
+   * The display name of the model.
+   * 
    * @example
-   * 示例模型
+   * Sample model
    */
   modelName?: string;
   /**
+   * @remarks
+   * The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+   * 
    * @example
    * Running
    */
   modelServiceInferenceStatus?: string;
   /**
+   * @remarks
+   * The list of model output modalities.
+   * 
    * @example
    * ["text"]
    */
   outputModalities?: string[];
   /**
+   * @remarks
+   * The custom model ID used when accessing the model service.
+   * 
    * @example
    * demo-model
    */
@@ -339,7 +369,7 @@ export class ListWuyingServerResponseBodyWuyingServerListSessions extends $dara.
   resourceSessionStartTime?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * user1
@@ -371,7 +401,7 @@ export class ListWuyingServerResponseBodyWuyingServerListSessions extends $dara.
 export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   /**
    * @remarks
-   * The status of adding to the virtual node pool.
+   * The status of joining a virtual node pool.
    * 
    * @example
    * Added
@@ -379,7 +409,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   addVirtualNodePoolStatus?: string;
   /**
    * @remarks
-   * The UID of the tenant.
+   * The tenant UID.
    * 
    * @example
    * 1234567890123456
@@ -387,7 +417,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The bandwidth, in Mbit/s.
+   * The bandwidth in Mbit/s.
    * 
    * @example
    * 10
@@ -395,7 +425,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   bandwidth?: number;
   /**
    * @remarks
-   * The region ID.
+   * The region.
    * 
    * @example
    * cn-hangzhou
@@ -448,7 +478,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * The FOTA version number.
+   * The FOTA version.
    * 
    * @example
    * 2.0.0
@@ -464,7 +494,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The name of the image.
+   * The image name.
    * 
    * @example
    * Alibaba Cloud Linux 3.2104 LTS 64-bit
@@ -472,12 +502,12 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The list of workstation instance information.
+   * The list of workspace instance information.
    */
   instanceInfoList?: ListWuyingServerResponseBodyWuyingServerListInstanceInfoList[];
   /**
    * @remarks
-   * The maximum price for the spot instance.
+   * The maximum price of a spot instance.
    * 
    * @example
    * 0.5
@@ -501,7 +531,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   officeSiteId?: string;
   /**
    * @remarks
-   * The name of the office network.
+   * The office network name.
    * 
    * @example
    * exampleOfficeSite
@@ -509,7 +539,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   officeSiteName?: string;
   /**
    * @remarks
-   * The network type.
+   * The office network type.
    * 
    * @example
    * SIMPLE
@@ -517,7 +547,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   officeSiteType?: string;
   /**
    * @remarks
-   * The type of the operating system.
+   * The operating system type.
    * 
    * @example
    * Linux
@@ -535,7 +565,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   privateIpSets?: ListWuyingServerResponseBodyWuyingServerListPrivateIpSets[];
   /**
    * @remarks
-   * The resource session status.
+   * The status of the resource session.
    * 
    * @example
    * Connected
@@ -551,6 +581,10 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
    * The instance type information.
    */
   serverInstanceTypeInfo?: ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo;
+  /**
+   * @remarks
+   * The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
+   */
   serverModelInfo?: ListWuyingServerResponseBodyWuyingServerListServerModelInfo;
   /**
    * @remarks
@@ -583,7 +617,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   supportASP?: boolean;
   /**
    * @remarks
-   * The category of the system cloud disk.
+   * The system cloud disk type.
    * 
    * @example
    * cloud_auto
@@ -599,7 +633,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   systemDiskId?: string;
   /**
    * @remarks
-   * The performance level of the system cloud disk.
+   * The system cloud disk performance level.
    * 
    * @example
    * PL0
@@ -607,7 +641,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   systemDiskPerformanceLevel?: string;
   /**
    * @remarks
-   * The size of the system cloud disk in GB.
+   * The system cloud disk size in GB.
    * 
    * @example
    * 100
@@ -644,7 +678,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   virtualNodePoolId?: string;
   /**
    * @remarks
-   * Indicates whether a Virtual Kubelet upgrade is required.
+   * Specifies whether a Virtual Kubelet upgrade is required.
    */
   vkUpgradeNeeded?: boolean;
   /**
@@ -665,7 +699,7 @@ export class ListWuyingServerResponseBodyWuyingServerList extends $dara.Model {
   wuyingServerId?: string;
   /**
    * @remarks
-   * The name of the workstation.
+   * The workstation name.
    * 
    * @example
    * exampleServerName
@@ -846,7 +880,7 @@ export class ListWuyingServerResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The workstation information list.
+   * The list of workstation information.
    */
   wuyingServerList?: ListWuyingServerResponseBodyWuyingServerList[];
   static names(): { [key: string]: string } {

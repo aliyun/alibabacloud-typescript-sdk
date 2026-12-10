@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The package identifier.
+   * The package ID.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * browser.package.5.250.appstreaming.general.basic
    */
   appPackageType?: string;
   /**
@@ -18,8 +18,8 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * Specifies whether to send notification emails for authorization and deauthorization.
    * 
    * Valid values:
-   * - `true`: Sends notification emails.
-   * - `false`: Does not send notification emails.
+   * - `true`: sends notification emails.
+   * - `false`: does not send notification emails.
    * 
    * @example
    * true
@@ -32,7 +32,7 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * false
    */
   autoPay?: boolean;
   /**
@@ -42,12 +42,12 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * false
    */
   autoRenew?: boolean;
   /**
    * @remarks
-   * The business region identifier. This parameter is required.
+   * The ID of the business region. This parameter is required.
    * 
    * This parameter is required.
    * 
@@ -74,7 +74,7 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * @remarks
    * The billing method.
    * 
-   * **For MAU scenarios:** Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+   * **For MAU scenarios:** Set this parameter to PostPaid, which indicates pay-as-you-go.
    * 
    * @example
    * PostPaid
@@ -94,9 +94,9 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * @remarks
    * The image ID used by the cloud browser. The image must be compatible with the operating system.
    * 
-   * If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+   * If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
    * 
-   * **Usage condition:** When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+   * **Usage conditions:** When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
    * 
    * @example
    * img-bp13mu****
@@ -104,9 +104,9 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+   * The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
    * 
-   * If this parameter is omitted, the default instance type is used.
+   * If you omit this parameter, the default instance type is used.
    * 
    * @example
    * appstreaming.general.basic
@@ -122,7 +122,7 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   maxAmount?: number;
   /**
    * @remarks
-   * The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+   * The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
    */
   networkShrink?: string;
   /**
@@ -130,16 +130,13 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * The node pool configuration.
    * 
    * You do not need to specify this parameter.
-   * 
-   * @example
-   * -
    */
   nodePoolShrink?: string;
   /**
    * @remarks
    * The operating system type. This parameter is required.
    * 
-   * Only Windows is supported. Other operating systems are not supported.
+   * Only `Windows` is supported. Other operating systems are not supported.
    * 
    * @example
    * Windows
@@ -147,32 +144,32 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The number of billing cycles for the purchase.
+   * The number of billing cycles.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * 1
    */
   period?: number;
   /**
    * @remarks
-   * The unit of the billing cycle for the purchase.
+   * The unit of the billing cycle.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * Week
    */
   periodUnit?: string;
   /**
    * @remarks
-   * The configurations for clipboard, video, watermark, session, and client access policies.
+   * Configures policies for the clipboard, video, watermark, session, and client access.
    */
   policyShrink?: string;
   /**
    * @remarks
-   * The promotion identifier, which is used to specify the promotional offer applied to the order.
+   * The promotion ID, which is used to specify the promotional offer applied to the order.
    * 
    * Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
    * 
@@ -194,7 +191,7 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
    * @remarks
    * The billing sub-type.
    * 
-   * **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.** Omitting this field does not enable MAU billing.
+   * **You must explicitly set this parameter to mau, which indicates billing by monthly active users.** Omitting this parameter does not enable MAU billing.
    * 
    * @example
    * mau
@@ -202,25 +199,19 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   subPayType?: string;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
-   * 
-   * @example
-   * -
+   * Not supported. You do not need to specify this parameter.
    */
   tagShrink?: string;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
-   * 
-   * @example
-   * -
+   * Not supported. You do not need to specify this parameter.
    */
   timersShrink?: string;
   /**
    * @remarks
    * The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
    * 
-   * **Limits:** This parameter cannot be specified together with a non-empty Users parameter.
+   * **Limits:** This parameter cannot be specified together with a non-empty `Users` parameter.
    * 
    * **if can be null:**
    * true
@@ -233,9 +224,9 @@ export class CreateBrowserInstanceGroupShrinkRequest extends $dara.Model {
   userInfoShrink?: string;
   /**
    * @remarks
-   * The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+   * The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
    * 
-   * **Limits:** This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+   * **Limits:** This parameter cannot be specified together with a non-empty UserGroupIds parameter.
    */
   usersShrink?: string;
   static names(): { [key: string]: string } {

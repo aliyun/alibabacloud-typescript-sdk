@@ -13,7 +13,7 @@ export class CreateBrowserInstanceGroupRequestBrowserConfigBookmarks extends $da
   bookmarkFolder?: string;
   /**
    * @remarks
-   * The bookmark name. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
+   * The name of the bookmark. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
    * 
    * This parameter is required.
    * 
@@ -61,12 +61,12 @@ export class CreateBrowserInstanceGroupRequestBrowserConfig extends $dara.Model 
    * @remarks
    * The list of browser bookmarks.
    * 
-   * **Limits:** This parameter cannot be specified together with a non-empty BookmarksFilePath, and bookmark URLs cannot be duplicated.
+   * **Limits:** This parameter cannot be specified together with a non-empty `BookmarksFilePath`, and bookmark URLs cannot be duplicated.
    */
   bookmarks?: CreateBrowserInstanceGroupRequestBrowserConfigBookmarks[];
   /**
    * @remarks
-   * The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty Bookmarks parameter.
+   * The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty `Bookmarks` parameter.
    * 
    * **File format:** A CSV file without a header. Specify the following four columns in order:
    * 
@@ -175,8 +175,8 @@ export class CreateBrowserInstanceGroupRequestNetwork extends $dara.Model {
    * @remarks
    * The website access restriction mode.
    * 
-   * - `ALLOW_ALL`: allows access to all domain names.
-   * - `ALLOW_LIST`: allows access only to websites in the list.
+   * - ALLOW_ALL: allows access to all domain names.
+   * - ALLOW_LIST: allows access only to websites in the whitelist.
    * 
    * @example
    * ALLOW_ALL
@@ -184,7 +184,7 @@ export class CreateBrowserInstanceGroupRequestNetwork extends $dara.Model {
   accessRestriction?: string;
   /**
    * @remarks
-   * The identifier of the created office network. The office network must belong to the current account and the target region specified by BizRegionId. You can view the office network ID on the Network & Storage > Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query it.
+   * The ID of the created office network. The office network must belong to the current account and reside in the target region specified by BizRegionId. You can view the office network ID on the Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query the ID.
    * 
    * @example
    * cn-hangzhou+dir-643067****
@@ -192,32 +192,32 @@ export class CreateBrowserInstanceGroupRequestNetwork extends $dara.Model {
   officeSiteId?: string;
   /**
    * @remarks
-   * The list of websites that are allowed for access. This parameter is used in `ALLOW_LIST` mode.
+   * The list of websites that are allowed for access. This parameter is used in ALLOW_LIST mode.
    * 
    * **Limits:**
    * 
-   * - You can specify up to 20 URLs directly. To specify more than 20 URLs, use `RestrictedURLsFilePath` to import them from a file.
-   * - This parameter cannot be specified together with `RestrictedURLsFilePath`.
-   * - URLs in the list cannot be duplicated.
+   * - You can specify up to 20 URLs directly. To specify more than 20 URLs, use RestrictedURLsFilePath to import them from a file.
+   * - This parameter cannot be specified together with RestrictedURLsFilePath.
+   * - The URLs in the list cannot be duplicated.
    */
   restrictedURLs?: CreateBrowserInstanceGroupRequestNetworkRestrictedURLs[];
   /**
    * @remarks
-   * The path of the uploaded website allowlist file. This parameter is used in `ALLOW_LIST` mode.
+   * The path of the uploaded website whitelist file. This parameter is used in ALLOW_LIST mode.
    * 
-   * To specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
+   * If you need to specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
    * 
-   * This parameter cannot be specified together with `RestrictedURLs`.
+   * This parameter cannot be specified together with RestrictedURLs.
    * 
    * @example
-   * cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_allowlist_template.csv
+   * cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_whitelist_template.csv
    */
   restrictedURLsFilePath?: string;
   /**
    * @remarks
-   * The list of vSwitch identifiers.
+   * The list of vSwitch IDs.
    * 
-   * **Conditions:** This parameter is required only when a custom office network is used. Do not specify this parameter for other types of office networks.
+   * **Conditions:** This parameter is required only when you use a custom office network. Do not specify this parameter for other types of office networks.
    * 
    * Select vSwitches that match the target business region and the custom office network.
    */
@@ -265,7 +265,7 @@ export class CreateBrowserInstanceGroupRequestNodePool extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * 1
    */
   nodeAmount?: number;
   /**
@@ -275,7 +275,7 @@ export class CreateBrowserInstanceGroupRequestNodePool extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * appstreaming.general.4c8g
    */
   nodeInstanceType?: string;
   /**
@@ -285,7 +285,7 @@ export class CreateBrowserInstanceGroupRequestNodePool extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * NODE_FIXED
    */
   strategyType?: string;
   static names(): { [key: string]: string } {
@@ -358,11 +358,11 @@ export class CreateBrowserInstanceGroupRequestPolicyClientTypes extends $dara.Mo
    * @remarks
    * The type of the client for which you want to configure an access policy.
    * 
-   * - `windows`: Windows client.
-   * - `macos`: macOS client.
-   * - `html5`: Web client.
-   * - `android`: Android client.
-   * - `ios`: iOS client.
+   * - windows: Windows client.
+   * - macos: macOS client.
+   * - html5: Web client.
+   * - android: Android client.
+   * - ios: iOS client.
    * 
    * @example
    * windows
@@ -372,8 +372,8 @@ export class CreateBrowserInstanceGroupRequestPolicyClientTypes extends $dara.Mo
    * @remarks
    * The access policy switch for the client type.
    * 
-   * - `on`: allows access from this type of client.
-   * - `off`: denies access from this type of client.
+   * - on: allows access from this type of client.
+   * - off: denies access from this type of client.
    * 
    * @example
    * on
@@ -406,9 +406,10 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard transfer direction. The value is not case-sensitive. Valid values:
-   * - `off`: Bidirectional transfer is prohibited.
-   * - `read`: Allows copy and paste from the local PC to the cloud browser.
-   * - `write`: Allows copy and paste from the cloud browser to the local PC.
+   * 
+   * - `off`: Bidirectional transfer is disabled.
+   * - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+   * - `write`: Copy and paste from the cloud browser to the local PC is allowed.
    * - `readwrite`: Bidirectional transfer is allowed.
    * 
    * @example
@@ -421,7 +422,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1024
@@ -430,6 +431,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard control granularity. Valid values:
+   * 
    * - `global`: Unified control.
    * - `grained`: Separate control for text, rich text, and files.
    * 
@@ -440,6 +442,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -453,7 +456,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1024
@@ -462,9 +465,10 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard transfer direction. The value is not case-sensitive. Valid values:
-   * - `off`: Bidirectional transfer is prohibited.
-   * - `read`: Allows copy and paste from the local PC to the cloud browser.
-   * - `write`: Allows copy and paste from the cloud browser to the local PC.
+   * 
+   * - `off`: Bidirectional transfer is disabled.
+   * - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+   * - `write`: Copy and paste from the cloud browser to the local PC is allowed.
    * - `readwrite`: Bidirectional transfer is allowed.
    * 
    * @example
@@ -474,9 +478,10 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard transfer direction. The value is not case-sensitive. Valid values:
-   * - `off`: Bidirectional transfer is prohibited.
-   * - `read`: Allows copy and paste from the local PC to the cloud browser.
-   * - `write`: Allows copy and paste from the cloud browser to the local PC.
+   * 
+   * - `off`: Bidirectional transfer is disabled.
+   * - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+   * - `write`: Copy and paste from the cloud browser to the local PC is allowed.
    * - `readwrite`: Bidirectional transfer is allowed.
    * 
    * @example
@@ -489,7 +494,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1024
@@ -501,7 +506,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardReadSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1
@@ -510,6 +515,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -522,6 +528,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -535,7 +542,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 204800. The unit is specified by RichTextClipboardWriteSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1
@@ -544,6 +551,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -556,9 +564,10 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard transfer direction. The value is not case-sensitive. Valid values:
-   * - `off`: Bidirectional transfer is prohibited.
-   * - `read`: Allows copy and paste from the local PC to the cloud browser.
-   * - `write`: Allows copy and paste from the cloud browser to the local PC.
+   * 
+   * - `off`: Bidirectional transfer is disabled.
+   * - `read`: Copy and paste from the local PC to the cloud browser is allowed.
+   * - `write`: Copy and paste from the cloud browser to the local PC is allowed.
    * - `readwrite`: Bidirectional transfer is allowed.
    * 
    * @example
@@ -571,7 +580,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardReadSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1
@@ -580,6 +589,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -595,7 +605,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
    * 
    * **Value limits:** The value ranges from 1 to 102400. The unit is specified by TextClipboardWriteSizeUnit.
    * 
-   * The value range remains unchanged regardless of the unit.
+   * The value range does not change with unit conversion.
    * 
    * @example
    * 1
@@ -604,6 +614,7 @@ export class CreateBrowserInstanceGroupRequestPolicyClipboardPolicy extends $dar
   /**
    * @remarks
    * The clipboard size unit. Valid values:
+   * 
    * - `B`: Bytes.
    * - `KB`: 1024 bytes.
    * 
@@ -701,13 +712,13 @@ export class CreateBrowserInstanceGroupRequestPolicyVideoPolicy extends $dara.Mo
 export class CreateBrowserInstanceGroupRequestPolicyWatermarkPolicy extends $dara.Model {
   /**
    * @remarks
-   * The watermark switch. The value is case-insensitive.
+   * Specifies whether to enable the watermark. The value is case-insensitive.
    * 
    * Valid values:
-   * - `ON`: Enables the watermark.
-   * - `OFF`: Disables the watermark.
+   * - `ON`: enables the watermark.
+   * - `OFF`: disables the watermark.
    * 
-   * When the watermark is disabled, the watermark content type list is not used.
+   * When the watermark is disabled, the list of watermark content types is not used.
    * 
    * @example
    * ON
@@ -718,9 +729,9 @@ export class CreateBrowserInstanceGroupRequestPolicyWatermarkPolicy extends $dar
    * The list of watermark content types.
    * 
    * Valid values:
-   * - `EndUserId`: The user identifier.
-   * - `InstanceGroupId`: The delivery group identifier.
-   * - `ClientTime`: The current client time.
+   * - `EndUserId`: the user ID.
+   * - `InstanceGroupId`: the delivery group ID.
+   * - `ClientTime`: the current time of the client.
    * 
    * Use the watermark types supported by the browser and the client.
    */
@@ -756,8 +767,8 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
    * @remarks
    * The screen capture prevention switch.
    * 
-   * - `on`: enables screen capture prevention.
-   * - `off`: disables screen capture prevention.
+   * - on: enables screen capture prevention.
+   * - off: disables screen capture prevention.
    * 
    * @example
    * on
@@ -775,14 +786,15 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   clientTypes?: CreateBrowserInstanceGroupRequestPolicyClientTypes[];
   /**
    * @remarks
-   * Sets the clipboard transfer direction, content types, and size limits. The value `read` indicates transfer from the local PC to the cloud browser, and `write` indicates transfer from the cloud browser to the local PC.
+   * Configures the clipboard transfer direction, content types, and size limits. The `read` value indicates transfer from the local PC to the cloud browser, and the `write` value indicates transfer from the cloud browser to the local PC.
    */
   clipboardPolicy?: CreateBrowserInstanceGroupRequestPolicyClipboardPolicy;
   /**
    * @remarks
-   * The session data retention policy after disconnection. Valid values:
-   * - `customTime`: Retains the session based on the session data retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
-   * - `persistent`: The session is not subject to automatic release based on the disconnection duration.
+   * The data retention policy for sessions after disconnection. Valid values:
+   * 
+   * - `customTime`: Retains the session based on the session retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
+   * - `persistent`: Sessions are not subject to automatic release based on the disconnection duration.
    * 
    * **Note:** The `persistent` value is still subject to authorization and other release policies.
    * 
@@ -792,15 +804,16 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   disconnectKeepSession?: string;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
+   * Not supported. You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * 15
    */
   disconnectKeepSessionTime?: number;
   /**
    * @remarks
-   * Specifies whether to enable the file manager floating button. Valid values:
+   * The file manager toggle on the floating button. Valid values:
+   * 
    * - `on`: Enabled.
    * - `off`: Disabled.
    * 
@@ -813,10 +826,11 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   /**
    * @remarks
    * The file transfer policy for the web client. Valid values:
-   * - `off`: Prohibits file transfer.
-   * - `upload`: Allows only uploads.
-   * - `download`: Allows only downloads.
-   * - `full`: Allows both uploads and downloads.
+   * 
+   * - `off`: Transfer is disabled.
+   * - `upload`: Only uploads are allowed.
+   * - `download`: Only downloads are allowed.
+   * - `full`: Both uploads and downloads are allowed.
    * 
    * Configure this parameter in conjunction with the clipboard policy.
    * 
@@ -826,9 +840,10 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   html5FileTransfer?: string;
   /**
    * @remarks
-   * Specifies whether to enable the dual-screen mode for the cloud browser. Valid values:
-   * - `on`: Enables dual-screen mode.
-   * - `off`: Disables dual-screen mode.
+   * The dual-screen toggle for the cloud browser. Valid values:
+   * 
+   * - `on`: Enables dual screens.
+   * - `off`: Disables dual screens.
    * 
    * @example
    * off
@@ -836,7 +851,8 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   multiScreen?: string;
   /**
    * @remarks
-   * Specifies whether to automatically disconnect the session after a period of inactivity. The value is not case-sensitive. Valid values:
+   * The automatic disconnection toggle for idle sessions. The value is not case-sensitive. Valid values:
+   * 
    * - `on`: Enabled.
    * - `off`: Disabled.
    * 
@@ -848,7 +864,7 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   noOperationDisconnect?: string;
   /**
    * @remarks
-   * The idle timeout in seconds before the session is automatically disconnected.
+   * The idle timeout in seconds before the session is disconnected.
    * 
    * **Prerequisites:** When `NoOperationDisconnect` is enabled, you must specify a value greater than 0.
    * 
@@ -859,6 +875,7 @@ export class CreateBrowserInstanceGroupRequestPolicy extends $dara.Model {
   /**
    * @remarks
    * The policy version. The value is not case-sensitive. Valid values:
+   * 
    * - `DEFAULT`: Legacy policy.
    * - `CENTER`: Centralized policy.
    * 
@@ -946,10 +963,10 @@ export class CreateBrowserInstanceGroupRequestSecurityPolicy extends $dara.Model
    * Specifies whether to skip the user authorization check when connecting to the application.
    * 
    * Valid values:
-   * - `true`: Skips the check.
-   * - `false`: Performs the check.
+   * - `true`: skips the check.
+   * - `false`: performs the check.
    * 
-   * If you configure SecurityPolicy but omit this field, the user authorization check is performed.
+   * If you configure `SecurityPolicy` but omit this field, the user authorization check is performed.
    * 
    * **Note:** This field cannot be used to skip OpenAPI authentication and RAM permission verification.
    * 
@@ -981,7 +998,7 @@ export class CreateBrowserInstanceGroupRequestSecurityPolicy extends $dara.Model
 export class CreateBrowserInstanceGroupRequestStoragePolicyUserProfile extends $dara.Model {
   /**
    * @remarks
-   * The disk size for user data roaming, in GB.
+   * The size of the user data roaming disk. Unit: GB.
    * 
    * @example
    * 30
@@ -992,10 +1009,10 @@ export class CreateBrowserInstanceGroupRequestStoragePolicyUserProfile extends $
    * Specifies whether to enable user data roaming.
    * 
    * Valid values:
-   * - `true`: Enables user data roaming.
-   * - `false`: Disables user data roaming.
+   * - `true`: enables user data roaming.
+   * - `false`: disables user data roaming.
    * 
-   * In Windows scenarios, if this parameter is explicitly specified, the specified value is used. If this parameter is omitted, the user roaming configuration of the current account is used.
+   * In Windows scenarios, if you explicitly specify this parameter, the specified value is used. If you omit this parameter, the user roaming configuration of the current account is used.
    * 
    * @example
    * true
@@ -1057,18 +1074,18 @@ export class CreateBrowserInstanceGroupRequestStoragePolicy extends $dara.Model 
 export class CreateBrowserInstanceGroupRequestTag extends $dara.Model {
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
+   * Not supported. You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * environment
    */
   key?: string;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
+   * Not supported. You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * production
    */
   value?: string;
   static names(): { [key: string]: string } {
@@ -1097,18 +1114,18 @@ export class CreateBrowserInstanceGroupRequestTag extends $dara.Model {
 export class CreateBrowserInstanceGroupRequestTimers extends $dara.Model {
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
+   * Not supported. You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * 15
    */
   interval?: number;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
+   * Not supported. You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * SESSION_TIMEOUT
    */
   timerType?: string;
   static names(): { [key: string]: string } {
@@ -1140,7 +1157,7 @@ export class CreateBrowserInstanceGroupRequestUserInfo extends $dara.Model {
    * The account type of the authorized user.
    * 
    * Valid values:
-   * - `simple`: Convenience account.
+   * - `simple`: convenience account.
    * - `ad`: AD domain account.
    * 
    * The account type must match the user and office network account types.
@@ -1173,7 +1190,7 @@ export class CreateBrowserInstanceGroupRequestUserInfo extends $dara.Model {
 export class CreateBrowserInstanceGroupRequestUsers extends $dara.Model {
   /**
    * @remarks
-   * Authorized user identifier of authorized user to be authorized.
+   * Authorized user ID of authorized user to be authorized.
    * 
    * @example
    * alice
@@ -1203,12 +1220,12 @@ export class CreateBrowserInstanceGroupRequestUsers extends $dara.Model {
 export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The package identifier.
+   * The package ID.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * browser.package.5.250.appstreaming.general.basic
    */
   appPackageType?: string;
   /**
@@ -1216,8 +1233,8 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * Specifies whether to send notification emails for authorization and deauthorization.
    * 
    * Valid values:
-   * - `true`: Sends notification emails.
-   * - `false`: Does not send notification emails.
+   * - `true`: sends notification emails.
+   * - `false`: does not send notification emails.
    * 
    * @example
    * true
@@ -1230,7 +1247,7 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * false
    */
   autoPay?: boolean;
   /**
@@ -1240,12 +1257,12 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * false
    */
   autoRenew?: boolean;
   /**
    * @remarks
-   * The business region identifier. This parameter is required.
+   * The ID of the business region. This parameter is required.
    * 
    * This parameter is required.
    * 
@@ -1272,7 +1289,7 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * @remarks
    * The billing method.
    * 
-   * **For MAU scenarios:** Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+   * **For MAU scenarios:** Set this parameter to PostPaid, which indicates pay-as-you-go.
    * 
    * @example
    * PostPaid
@@ -1292,9 +1309,9 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * @remarks
    * The image ID used by the cloud browser. The image must be compatible with the operating system.
    * 
-   * If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+   * If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
    * 
-   * **Usage condition:** When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+   * **Usage conditions:** When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
    * 
    * @example
    * img-bp13mu****
@@ -1302,9 +1319,9 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+   * The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
    * 
-   * If this parameter is omitted, the default instance type is used.
+   * If you omit this parameter, the default instance type is used.
    * 
    * @example
    * appstreaming.general.basic
@@ -1320,7 +1337,7 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   maxAmount?: number;
   /**
    * @remarks
-   * The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+   * The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
    */
   network?: CreateBrowserInstanceGroupRequestNetwork;
   /**
@@ -1328,16 +1345,13 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * The node pool configuration.
    * 
    * You do not need to specify this parameter.
-   * 
-   * @example
-   * -
    */
   nodePool?: CreateBrowserInstanceGroupRequestNodePool;
   /**
    * @remarks
    * The operating system type. This parameter is required.
    * 
-   * Only Windows is supported. Other operating systems are not supported.
+   * Only `Windows` is supported. Other operating systems are not supported.
    * 
    * @example
    * Windows
@@ -1345,32 +1359,32 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The number of billing cycles for the purchase.
+   * The number of billing cycles.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * 1
    */
   period?: number;
   /**
    * @remarks
-   * The unit of the billing cycle for the purchase.
+   * The unit of the billing cycle.
    * 
    * You do not need to specify this parameter.
    * 
    * @example
-   * -
+   * Week
    */
   periodUnit?: string;
   /**
    * @remarks
-   * The configurations for clipboard, video, watermark, session, and client access policies.
+   * Configures policies for the clipboard, video, watermark, session, and client access.
    */
   policy?: CreateBrowserInstanceGroupRequestPolicy;
   /**
    * @remarks
-   * The promotion identifier, which is used to specify the promotional offer applied to the order.
+   * The promotion ID, which is used to specify the promotional offer applied to the order.
    * 
    * Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
    * 
@@ -1392,7 +1406,7 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
    * @remarks
    * The billing sub-type.
    * 
-   * **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.** Omitting this field does not enable MAU billing.
+   * **You must explicitly set this parameter to mau, which indicates billing by monthly active users.** Omitting this parameter does not enable MAU billing.
    * 
    * @example
    * mau
@@ -1400,25 +1414,19 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   subPayType?: string;
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
-   * 
-   * @example
-   * -
+   * Not supported. You do not need to specify this parameter.
    */
   tag?: CreateBrowserInstanceGroupRequestTag[];
   /**
    * @remarks
-   * Not supported. Leave this parameter empty.
-   * 
-   * @example
-   * -
+   * Not supported. You do not need to specify this parameter.
    */
   timers?: CreateBrowserInstanceGroupRequestTimers[];
   /**
    * @remarks
    * The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
    * 
-   * **Limits:** This parameter cannot be specified together with a non-empty Users parameter.
+   * **Limits:** This parameter cannot be specified together with a non-empty `Users` parameter.
    * 
    * **if can be null:**
    * true
@@ -1431,9 +1439,9 @@ export class CreateBrowserInstanceGroupRequest extends $dara.Model {
   userInfo?: CreateBrowserInstanceGroupRequestUserInfo;
   /**
    * @remarks
-   * The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+   * The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
    * 
-   * **Limits:** This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+   * **Limits:** This parameter cannot be specified together with a non-empty UserGroupIds parameter.
    */
   users?: CreateBrowserInstanceGroupRequestUsers[];
   static names(): { [key: string]: string } {

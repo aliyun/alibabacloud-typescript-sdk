@@ -2,10 +2,50 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListModelProviderTemplatesResponseBodyDataModelTemplates extends $dara.Model {
+  /**
+   * @remarks
+   * The model group ID.
+   * 
+   * @example
+   * mt-123456
+   */
+  modelTemplateId?: string;
+  /**
+   * @remarks
+   * The current name of the model group.
+   * 
+   * @example
+   * R&D group
+   */
+  modelTemplateName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      modelTemplateId: 'ModelTemplateId',
+      modelTemplateName: 'ModelTemplateName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      modelTemplateId: 'string',
+      modelTemplateName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The JSON object for the model provider configuration.
+   * The JSON object of the model provider configuration.
    * 
    * @example
    * {
@@ -17,7 +57,7 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The model provider template description.
+   * The description of the model provider template.
    * 
    * @example
    * Alibaba Cloud Model Studio provider
@@ -25,7 +65,7 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether the Wuying security gateway proxy is enabled.
+   * Indicates whether the Wuying security gateway proxy is enabled.
    * 
    * @example
    * true
@@ -33,7 +73,27 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   enableWuyingProxy?: boolean;
   /**
    * @remarks
-   * The model provider template name.
+   * The number of added models visible to the caller under this configuration. If the configuration is empty, 0 is returned.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 2
+   */
+  modelCount?: number;
+  /**
+   * @remarks
+   * The visible model groups that the provider configuration has joined. The groups are sorted by group ID in ascending order. If no groups are joined, an empty array is returned.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * [{"ModelTemplateId":"mt-123456","ModelTemplateName":"研发组"}]
+   */
+  modelTemplates?: ListModelProviderTemplatesResponseBodyDataModelTemplates[];
+  /**
+   * @remarks
+   * The name of the model provider template.
    * 
    * @example
    * Alibaba Cloud Model Studio
@@ -41,7 +101,7 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The model provider name.
+   * The name of the model provider.
    * 
    * @example
    * bailian
@@ -65,6 +125,16 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
   providerType?: string;
   /**
    * @remarks
+   * Indicates whether the platform supports connection tests for the provider configuration. A value of true indicates that connection tests are supported. A value of false indicates that connection tests are not supported. This field does not indicate whether the current credentials are valid.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * true
+   */
+  supportConnectionTest?: boolean;
+  /**
+   * @remarks
    * The ProviderKey of the Wuying security gateway proxy.
    * 
    * @example
@@ -76,10 +146,13 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
       config: 'Config',
       description: 'Description',
       enableWuyingProxy: 'EnableWuyingProxy',
+      modelCount: 'ModelCount',
+      modelTemplates: 'ModelTemplates',
       name: 'Name',
       providerName: 'ProviderName',
       providerTemplateId: 'ProviderTemplateId',
       providerType: 'ProviderType',
+      supportConnectionTest: 'SupportConnectionTest',
       wuyingProviderKey: 'WuyingProviderKey',
     };
   }
@@ -89,15 +162,21 @@ export class ListModelProviderTemplatesResponseBodyData extends $dara.Model {
       config: 'string',
       description: 'string',
       enableWuyingProxy: 'boolean',
+      modelCount: 'number',
+      modelTemplates: { 'type': 'array', 'itemType': ListModelProviderTemplatesResponseBodyDataModelTemplates },
       name: 'string',
       providerName: 'string',
       providerTemplateId: 'string',
       providerType: 'string',
+      supportConnectionTest: 'boolean',
       wuyingProviderKey: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.modelTemplates)) {
+      $dara.Model.validateArray(this.modelTemplates);
+    }
     super.validate();
   }
 
@@ -114,7 +193,7 @@ export class ListModelProviderTemplatesResponseBody extends $dara.Model {
   data?: ListModelProviderTemplatesResponseBodyData[];
   /**
    * @remarks
-   * The page number of the current returned page.
+   * The current page number of the query results.
    * 
    * @example
    * 1
@@ -138,7 +217,7 @@ export class ListModelProviderTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of query results.
    * 
    * @example
    * 30

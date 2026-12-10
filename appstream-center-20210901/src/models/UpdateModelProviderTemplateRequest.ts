@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateModelProviderTemplateRequestConfig extends $dara.Model {
   /**
    * @remarks
-   * The API key of the model service, used for authentication. The key is stored in encrypted form after creation.
+   * The API key of the model service, used for authentication. The key is encrypted and stored after creation.
    * 
    * @example
    * sk-xxxxxxxxxxxxxxxxxxxx
@@ -21,7 +21,7 @@ export class UpdateModelProviderTemplateRequestConfig extends $dara.Model {
   apiType?: string;
   /**
    * @remarks
-   * The base URL of the model service API.
+   * The base API URL of the model service.
    * 
    * @example
    * https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -63,12 +63,12 @@ export class UpdateModelProviderTemplateRequest extends $dara.Model {
    * The description of the model provider template.
    * 
    * @example
-   * 阿里云百炼服务商
+   * Alibaba Cloud Model Studio provider
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the WUYING security gateway proxy.
+   * Specifies whether to enable the Wuying secure gateway proxy.
    * 
    * @example
    * true
@@ -79,7 +79,7 @@ export class UpdateModelProviderTemplateRequest extends $dara.Model {
    * The name of the model provider template.
    * 
    * @example
-   * 阿里云百炼
+   * Alibaba Cloud Model Studio
    */
   name?: string;
   /**

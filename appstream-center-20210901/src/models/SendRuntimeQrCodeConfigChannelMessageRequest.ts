@@ -42,7 +42,7 @@ export class SendRuntimeQrCodeConfigChannelMessageRequest extends $dara.Model {
   runtimeIds?: string[];
   /**
    * @remarks
-   * The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.
+   * The runtime environment type. Only CloudDesktop (cloud desktop) is supported.
    * 
    * This parameter is required.
    * 

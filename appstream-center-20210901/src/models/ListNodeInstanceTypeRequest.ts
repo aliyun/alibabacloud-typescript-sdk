@@ -12,13 +12,16 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
    */
   bizRegionId?: string;
   /**
+   * @remarks
+   * The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+   * 
    * @example
    * 1
    */
   bizType?: number;
   /**
    * @remarks
-   * The billing type.
+   * The billing method.
    * 
    * @example
    * PostPaid
@@ -42,20 +45,23 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   gpu?: number;
   /**
    * @remarks
-   * The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
+   * The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.
    * 
    * @example
    * 2048
    */
   gpuMemory?: number;
   /**
+   * @remarks
+   * The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.
+   * 
    * @example
    * RTX 5880
    */
   gpuSpec?: string;
   /**
    * @remarks
-   * The current specification of the instance for specification change.
+   * The current instance type of the instance to be modified.
    * 
    * @example
    * eds.proworkstation_flagship_elite_ne.32c64g.48g1x
@@ -78,13 +84,16 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
    */
   memory?: number;
   /**
+   * @remarks
+   * The model ID. Specify this parameter when you configure a Wuying Model Server by model.
+   * 
    * @example
    * demo-model
    */
   modelId?: string;
   /**
    * @remarks
-   * The resource specification type to query. If this parameter is not specified, all specification types are returned.
+   * The resource specification type to query. If you do not specify this parameter, all specification types are returned.
    * 
    * @example
    * appstreaming.vgpu.4c8g.2g
@@ -108,7 +117,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The specification change type.
+   * The modification type.
    * 
    * @example
    * UPGRADE
@@ -124,7 +133,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The page number of the query results to display.
+   * The page number of the page to return.
    * 
    * This parameter is required.
    * 
@@ -134,7 +143,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of query results per page. Valid values: 1 to 100.
+   * The number of entries to return on each page. Valid values: 1 to 100.
    * 
    * This parameter is required.
    * 

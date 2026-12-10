@@ -4,86 +4,137 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo extends $dara.Model {
   /**
+   * @remarks
+   * The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+   * 
    * @example
    * vLLM
    */
   defaultInferenceEngine?: string;
   /**
+   * @remarks
+   * The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+   * 
    * @example
-   * 支持文本生成
+   * Supports text generation
    */
   description?: string;
   /**
+   * @remarks
+   * The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+   * 
    * @example
    * 0.5
    */
   firstTokenLatencySeconds?: number;
   /**
+   * @remarks
+   * The ID of the central image used by the model for the current specification.
+   * 
    * @example
    * m-example-image
    */
   imageId?: string;
   /**
+   * @remarks
+   * The list of input modalities.
+   * 
    * @example
    * ["text"]
    */
   inputModalities?: string[];
   /**
+   * @remarks
+   * The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+   * 
    * @example
    * 500
    */
   machineInputTokensPerSecond?: number;
   /**
+   * @remarks
+   * The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+   * 
    * @example
    * 70
    */
   machineOutputTokensPerSecond?: number;
   /**
+   * @remarks
+   * The default maximum context, in tokens.
+   * 
    * @example
    * 32768
    */
   maxModelLen?: number;
   /**
+   * @remarks
+   * The upper limit of the configurable maximum contextual length, in tokens, including the border.
+   * 
    * @example
    * 65536
    */
   maxModelLenMax?: number;
   /**
+   * @remarks
+   * The lower limit of the configurable maximum contextual length, in tokens, including the border.
+   * 
    * @example
    * 1024
    */
   maxModelLenMin?: number;
   /**
+   * @remarks
+   * The upper limit of the configurable maximum concurrency. The boundary value is included.
+   * 
    * @example
    * 16
    */
   maxNumSeqsMax?: number;
   /**
+   * @remarks
+   * The lower limit of the configurable maximum concurrency. The boundary value is included.
+   * 
    * @example
    * 1
    */
   maxNumSeqsMin?: number;
   /**
+   * @remarks
+   * The model ID.
+   * 
    * @example
    * demo-model
    */
   modelId?: string;
   /**
+   * @remarks
+   * The display name of the model.
+   * 
    * @example
-   * 示例模型
+   * Sample model
    */
   modelName?: string;
   /**
+   * @remarks
+   * The list of output modalities.
+   * 
    * @example
    * ["text"]
    */
   outputModalities?: string[];
   /**
+   * @remarks
+   * Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+   * 
    * @example
    * true
    */
   recommended?: boolean;
   /**
+   * @remarks
+   * The recommended maximum concurrency.
+   * 
    * @example
    * 8
    */
@@ -157,6 +208,9 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
    */
   cpu?: string;
   /**
+   * @remarks
+   * The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+   * 
    * @example
    * 49152
    */
@@ -171,37 +225,40 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   gpu?: string;
   /**
    * @remarks
-   * The GPU memory size. Unit: MB.
+   * The size of the GPU memory, in MB.
    * 
    * @example
    * 8192
    */
   gpuMemory?: number;
   /**
+   * @remarks
+   * The GPU model for model configuration specifications.
+   * 
    * @example
    * RTX 5880
    */
   gpuSpec?: string;
   /**
    * @remarks
-   * The maximum number of concurrent sessions, which is the number of sessions that can be simultaneously connected to a single resource. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary depending on the resource specification. The valid values for each resource specification are as follows:
+   * The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
    * 
-   * - appstreaming.general.2c4g: 1
-   * - appstreaming.general.4c8g: 1 to 2
-   * - appstreaming.general.8c16g: 1 to 4
-   * - appstreaming.vgpu.8c16g.4g: 1 to 4
-   * - appstreaming.vgpu.8c31g.16g: 1 to 4
-   * - appstreaming.vgpu.14c93g.12g: 1 to 7
-   * - appstreaming.vgpu.4c10g.2gt4: 1 to 2
-   * - appstreaming.vgpu.4c16g.2ga10: 1 to 2
-   * - appstreaming.vgpu.8c16g.4g: 1 to 4
-   * - appstreaming.vgpu.8c31g.16g: 1 to 4
-   * - appstreaming.vgpu.8c16g.4gt4: 1 to 4
-   * - appstreaming.vgpu.8c32g.4ga10: 1 to 4
-   * - appstreaming.vgpu.12c46g.11g28: 1 to 6
-   * - appstreaming.vgpu.14c93g.12g: 1 to 7
-   * - appstreaming.vgpu.16c32g.8g: 1 to 8
-   * - appstreaming.vgpu.16c62g.8ga10: 1 to 8
+   * - appstreaming.general.2c4g: 1.
+   * - appstreaming.general.4c8g: 1 to 2.
+   * - appstreaming.general.8c16g: 1 to 4.
+   * - appstreaming.vgpu.8c16g.4g: 1 to 4.
+   * - appstreaming.vgpu.8c31g.16g: 1 to 4.
+   * - appstreaming.vgpu.14c93g.12g: 1 to 7.
+   * - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
+   * - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
+   * - appstreaming.vgpu.8c16g.4g: 1 to 4.
+   * - appstreaming.vgpu.8c31g.16g: 1 to 4.
+   * - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
+   * - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
+   * - appstreaming.vgpu.12c46g.11g28: 1 to 6.
+   * - appstreaming.vgpu.14c93g.12g: 1 to 7.
+   * - appstreaming.vgpu.16c32g.8g: 1 to 8.
+   * - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
    * 
    * @example
    * 4
@@ -217,7 +274,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   memory?: number;
   /**
    * @remarks
-   * The resource specification type ID.
+   * The ID of the resource specification type.
    * 
    * @example
    * appstreaming.vgpu.4c8g.2g
@@ -233,17 +290,24 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   nodeInstanceTypeFamily?: string;
   /**
    * @remarks
-   * The resource specification name.
+   * The name of the resource specification.
    * 
    * @example
    * WUYING-General-purpose_4vCPU8GB
    */
   nodeTypeName?: string;
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+   */
   wuyingServerModelMetaInfo?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo;
   static names(): { [key: string]: string } {
     return {
@@ -299,7 +363,7 @@ export class ListNodeInstanceTypeResponseBody extends $dara.Model {
   nodeInstanceTypeModels?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels[];
   /**
    * @remarks
-   * The page number of the query results currently displayed.
+   * The page number of the current query results.
    * 
    * @example
    * 1

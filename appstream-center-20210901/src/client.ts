@@ -34,6 +34,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+   * 
+   * @param request - AddProviderTemplateToModelTemplateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddProviderTemplateToModelTemplateResponse
+   */
+  async addProviderTemplateToModelTemplateWithOptions(request: $_model.AddProviderTemplateToModelTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddProviderTemplateToModelTemplateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelTemplateId)) {
+      query["ModelTemplateId"] = request.modelTemplateId;
+    }
+
+    if (!$dara.isNull(request.providerTemplateId)) {
+      query["ProviderTemplateId"] = request.providerTemplateId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddProviderTemplateToModelTemplate",
+      version: "2021-09-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddProviderTemplateToModelTemplateResponse>(await this.callApi(params, req, runtime), new $_model.AddProviderTemplateToModelTemplateResponse({}));
+  }
+
+  /**
+   * Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+   * 
+   * @param request - AddProviderTemplateToModelTemplateRequest
+   * @returns AddProviderTemplateToModelTemplateResponse
+   */
+  async addProviderTemplateToModelTemplate(request: $_model.AddProviderTemplateToModelTemplateRequest): Promise<$_model.AddProviderTemplateToModelTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.addProviderTemplateToModelTemplateWithOptions(request, runtime);
+  }
+
+  /**
    * Sets the execution time settings for an OTA upgrade.
    * 
    * @param request - ApproveOtaTaskRequest
@@ -337,7 +383,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.
+   * Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.
    * 
    * @param request - BatchConfigRuntimeChannelRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -380,7 +426,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.
+   * Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.
    * 
    * @param request - BatchConfigRuntimeChannelRequest
    * @returns BatchConfigRuntimeChannelResponse
@@ -391,10 +437,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates LLM templates in batches.
+   * Creates multiple LLM templates.
    * 
    * @remarks
-   * You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.
+   * You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param request - BatchCreateLlmTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -409,6 +456,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.modelTemplateId)) {
       body["ModelTemplateId"] = request.modelTemplateId;
+    }
+
+    if (!$dara.isNull(request.providerName)) {
+      body["ProviderName"] = request.providerName;
     }
 
     if (!$dara.isNull(request.providerTemplateId)) {
@@ -433,10 +484,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates LLM templates in batches.
+   * Creates multiple LLM templates.
    * 
    * @remarks
-   * You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.
+   * You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param request - BatchCreateLlmTemplatesRequest
    * @returns BatchCreateLlmTemplatesResponse
@@ -1116,20 +1168,20 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Prerequisites
    * - Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.
-   * - Specify `CloudBrowserName` and `BizRegionId`. You must set `OsType` to `Windows`.
-   * - Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.
-   * - **`Users` and `UserGroupIds` cannot be both non-empty.**
+   * - Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.
+   * - The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.
+   * - **Users and UserGroupIds cannot be specified at the same time.**
    * ## MAU billing parameters
-   * - Set `ChargeType` to `PostPaid`.
-   * - **You must explicitly set `SubPayType` to `mau`. Omitting this field does not enable MAU billing.**
-   * - Set `ChargeResourceMode` to `AppInstance`.
-   * - You do not need to specify `Period`, `PeriodUnit`, `AppPackageType`, `AutoPay`, `AutoRenew`, or `NodePool`.
+   * - Set ChargeType to PostPaid.
+   * - **You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.**
+   * - Set ChargeResourceMode to AppInstance.
+   * - You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.
    * ## Post-call processing
    * **A successful API response does not indicate that the browser resources are ready.** After creation, query the status of the browser group and use it only after confirming that it is connectable.
-   * This operation creates a new cloud browser group and does not require a delivery group to be created in advance.
+   * This operation creates a new cloud browser group. You do not need to create a delivery group in advance.
    * ## Example descriptions
-   * Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-   * An example value of `-` indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the `-` character.
+   * Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+   * **For parameters and sub-fields annotated as "You do not need to specify" or "Not supported" in the metric descriptions, omit them when you invoke this operation, even if example values are listed.** Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.
    * 
    * @param tmpReq - CreateBrowserInstanceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1311,20 +1363,20 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Prerequisites
    * - Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.
-   * - Specify `CloudBrowserName` and `BizRegionId`. You must set `OsType` to `Windows`.
-   * - Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.
-   * - **`Users` and `UserGroupIds` cannot be both non-empty.**
+   * - Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.
+   * - The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.
+   * - **Users and UserGroupIds cannot be specified at the same time.**
    * ## MAU billing parameters
-   * - Set `ChargeType` to `PostPaid`.
-   * - **You must explicitly set `SubPayType` to `mau`. Omitting this field does not enable MAU billing.**
-   * - Set `ChargeResourceMode` to `AppInstance`.
-   * - You do not need to specify `Period`, `PeriodUnit`, `AppPackageType`, `AutoPay`, `AutoRenew`, or `NodePool`.
+   * - Set ChargeType to PostPaid.
+   * - **You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.**
+   * - Set ChargeResourceMode to AppInstance.
+   * - You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.
    * ## Post-call processing
    * **A successful API response does not indicate that the browser resources are ready.** After creation, query the status of the browser group and use it only after confirming that it is connectable.
-   * This operation creates a new cloud browser group and does not require a delivery group to be created in advance.
+   * This operation creates a new cloud browser group. You do not need to create a delivery group in advance.
    * ## Example descriptions
-   * Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-   * An example value of `-` indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the `-` character.
+   * Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+   * **For parameters and sub-fields annotated as "You do not need to specify" or "Not supported" in the metric descriptions, omit them when you invoke this operation, even if example values are listed.** Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.
    * 
    * @param request - CreateBrowserInstanceGroupRequest
    * @returns CreateBrowserInstanceGroupResponse
@@ -1688,20 +1740,16 @@ export default class Client extends OpenApi {
    * @remarks
    * Creates one or more workstations.
    * ### Before you begin
-   * 1. Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.
-   * 2. Call ListImage to query the images applicable to the target workstation and obtain the ImageId.
-   * 3. Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
-   * 4. To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-   * [ListZones](~~ListZones~~)
-   * [ListImage](~~ListImage~~)
-   * [ListNodeInstanceType](~~ListNodeInstanceType~~)
+   * 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+   * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
+   * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
+   * 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
    * ### Billing parameters
-   * - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.
-   * - The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+   * - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
+   * - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
    * ### Creation results and subsequent operations
-   * **A returned workstation ID does not indicate that the resource has been created.** If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-   * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-   * [ListWuyingServer](~~ListWuyingServer~~)
+   * **A returned workstation ID does not indicate that the resource has been created.** If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+   * To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
    * 
    * @param tmpReq - CreateWuyingServerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1868,20 +1916,16 @@ export default class Client extends OpenApi {
    * @remarks
    * Creates one or more workstations.
    * ### Before you begin
-   * 1. Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.
-   * 2. Call ListImage to query the images applicable to the target workstation and obtain the ImageId.
-   * 3. Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
-   * 4. To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-   * [ListZones](~~ListZones~~)
-   * [ListImage](~~ListImage~~)
-   * [ListNodeInstanceType](~~ListNodeInstanceType~~)
+   * 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+   * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
+   * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
+   * 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
    * ### Billing parameters
-   * - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.
-   * - The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+   * - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
+   * - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
    * ### Creation results and subsequent operations
-   * **A returned workstation ID does not indicate that the resource has been created.** If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-   * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-   * [ListWuyingServer](~~ListWuyingServer~~)
+   * **A returned workstation ID does not indicate that the resource has been created.** If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+   * To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
    * 
    * @param request - CreateWuyingServerRequest
    * @returns CreateWuyingServerResponse
@@ -2184,18 +2228,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an LLM template.
+   * Deletes a large language model (LLM) template.
    * 
    * @remarks
-   * Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.
+   * Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.
    * ### Before you begin
-   * **The model to be deleted cannot be the default model of any associated model group.** If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-   * For model groups that allow modifying the default model, proceed as follows:
-   * 1. Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.
-   * 2. Invoke [BatchCreateLlmTemplates](~~BatchCreateLlmTemplates~~) to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.
-   * 3. Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-   * When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-   * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.
+   * **The model to be deleted cannot be the default model of any associated model group.** If the Settings still specify it as the default model, the attempt to invoke the operation failed and `LlmTemplate.IsDefaultModel` is returned.
+   * For model groups that allow modifying the default model, follow these steps:
+   * 1. Confirm the `ProviderTemplateId` to which the model to be deleted belongs, and the `ModelTemplateId` of the model group that sets it as the default model.
+   * 2. You can invoke [BatchCreateLlmTemplates](~~BatchCreateLlmTemplates~~) to create another active model under the same provider template, and set the `IsDefaultModel` parameter of the new model to `true`. Specify the model group for which you want to switch the default model by using the `ModelTemplateId` parameter.
+   * 3. Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the `LlmTemplateId` of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+   * When you invoke `BatchCreateLlmTemplates`, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass `IsDefaultModel=false`, and it cannot be directly deleted. The default model for the `Common` model group is fixed and cannot be modified by using the preceding method.
+   * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.
    * 
    * @param request - DeleteLlmTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2206,6 +2250,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.llmTemplateId)) {
       query["LlmTemplateId"] = request.llmTemplateId;
+    }
+
+    if (!$dara.isNull(request.modelTemplateId)) {
+      query["ModelTemplateId"] = request.modelTemplateId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -2226,18 +2274,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an LLM template.
+   * Deletes a large language model (LLM) template.
    * 
    * @remarks
-   * Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.
+   * Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.
    * ### Before you begin
-   * **The model to be deleted cannot be the default model of any associated model group.** If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-   * For model groups that allow modifying the default model, proceed as follows:
-   * 1. Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.
-   * 2. Invoke [BatchCreateLlmTemplates](~~BatchCreateLlmTemplates~~) to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.
-   * 3. Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-   * When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-   * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.
+   * **The model to be deleted cannot be the default model of any associated model group.** If the Settings still specify it as the default model, the attempt to invoke the operation failed and `LlmTemplate.IsDefaultModel` is returned.
+   * For model groups that allow modifying the default model, follow these steps:
+   * 1. Confirm the `ProviderTemplateId` to which the model to be deleted belongs, and the `ModelTemplateId` of the model group that sets it as the default model.
+   * 2. You can invoke [BatchCreateLlmTemplates](~~BatchCreateLlmTemplates~~) to create another active model under the same provider template, and set the `IsDefaultModel` parameter of the new model to `true`. Specify the model group for which you want to switch the default model by using the `ModelTemplateId` parameter.
+   * 3. Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the `LlmTemplateId` of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+   * When you invoke `BatchCreateLlmTemplates`, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass `IsDefaultModel=false`, and it cannot be directly deleted. The default model for the `Common` model group is fixed and cannot be modified by using the preceding method.
+   * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.
    * 
    * @param request - DeleteLlmTemplateRequest
    * @returns DeleteLlmTemplateResponse
@@ -2251,8 +2299,8 @@ export default class Client extends OpenApi {
    * Deletes a model provider template.
    * 
    * @remarks
-   * You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-   * Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.
+   * You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param request - DeleteModelProviderTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2286,8 +2334,8 @@ export default class Client extends OpenApi {
    * Deletes a model provider template.
    * 
    * @remarks
-   * You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-   * Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.
+   * You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param request - DeleteModelProviderTemplateRequest
    * @returns DeleteModelProviderTemplateResponse
@@ -2301,8 +2349,7 @@ export default class Client extends OpenApi {
    * Deletes a model template.
    * 
    * @remarks
-   * You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-   * Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.
+   * You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.
    * 
    * @param request - DeleteModelTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2336,8 +2383,7 @@ export default class Client extends OpenApi {
    * Deletes a model template.
    * 
    * @remarks
-   * You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-   * Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.
+   * You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.
    * 
    * @param request - DeleteModelTemplateRequest
    * @returns DeleteModelTemplateResponse
@@ -2713,9 +2759,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Query description
-   * - Queries existing delivery configurations under the current account. This operation does not create or modify configurations.
-   * - You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
-   * - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.
+   * - Queries existing delivery configurations under the current account without creating or modifying configurations.
+   * - You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
+   * - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.
    * - The returned results are displayed hierarchically by project, Logstore, and delivery scope.
    * ## Example description
    * The examples of names and retention periods are used to demonstrate the format. Refer to the actual configurations. The retention period examples do not represent default values or upper limits.
@@ -2772,9 +2818,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Query description
-   * - Queries existing delivery configurations under the current account. This operation does not create or modify configurations.
-   * - You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
-   * - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.
+   * - Queries existing delivery configurations under the current account without creating or modifying configurations.
+   * - You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
+   * - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.
    * - The returned results are displayed hierarchically by project, Logstore, and delivery scope.
    * ## Example description
    * The examples of names and retention periods are used to demonstrate the format. Refer to the actual configurations. The retention period examples do not represent default values or upper limits.
@@ -3463,7 +3509,7 @@ export default class Client extends OpenApi {
    * Retrieves file upload information.
    * 
    * @remarks
-   * Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.
+   * Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.
    * 
    * @param request - GetFileUploadInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3497,7 +3543,7 @@ export default class Client extends OpenApi {
    * Retrieves file upload information.
    * 
    * @remarks
-   * Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.
+   * Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.
    * 
    * @param request - GetFileUploadInfoRequest
    * @returns GetFileUploadInfoResponse
@@ -4526,7 +4572,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.
+   * Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.
    * 
    * @remarks
    * Currently, only ProductType=CloudDesktop is supported. Upload the image file first, and then pass its OSS object path to initiate the import. You can call GetUploadInfo to obtain upload credentials. After the API returns the image and version IDs, you can call GetImageById or GetImageDistributeInfo to query the creation and distribution status. A successful response indicates that the import request has been accepted, not that the image is already available.
@@ -4612,7 +4658,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.
+   * Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.
    * 
    * @remarks
    * Currently, only ProductType=CloudDesktop is supported. Upload the image file first, and then pass its OSS object path to initiate the import. You can call GetUploadInfo to obtain upload credentials. After the API returns the image and version IDs, you can call GetImageById or GetImageDistributeInfo to query the creation and distribution status. A successful response indicates that the import request has been accepted, not that the image is already available.
@@ -5982,9 +6028,9 @@ export default class Client extends OpenApi {
    * Queries the execution results of commands delivered by RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.
    * 
    * @remarks
-   * Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-   * Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-   * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.
+   * You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+   * Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+   * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.
    * 
    * @param request - ListCommandInvocationResultsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6052,9 +6098,9 @@ export default class Client extends OpenApi {
    * Queries the execution results of commands delivered by RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.
    * 
    * @remarks
-   * Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-   * Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-   * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.
+   * You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+   * Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+   * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.
    * 
    * @param request - ListCommandInvocationResultsRequest
    * @returns ListCommandInvocationResultsResponse
@@ -6477,11 +6523,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of LLM templates.
+   * Queries the list of LLM templates.
    * 
    * @remarks
-   * You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
+   * You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param tmpReq - ListLlmTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6550,11 +6596,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of LLM templates.
+   * Queries the list of LLM templates.
    * 
    * @remarks
-   * You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
+   * You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param request - ListLlmTemplatesRequest
    * @returns ListLlmTemplatesResponse
@@ -6584,6 +6630,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.bizType)) {
       query["BizType"] = request.bizType;
+    }
+
+    if (!$dara.isNull(request.language)) {
+      query["Language"] = request.language;
     }
 
     if (!$dara.isNull(request.providerName)) {
@@ -6619,7 +6669,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
+   * Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
    * 
    * @param request - ListModelProviderLlmCodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6628,6 +6678,10 @@ export default class Client extends OpenApi {
   async listModelProviderLlmCodesWithOptions(request: $_model.ListModelProviderLlmCodesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListModelProviderLlmCodesResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.capabilities)) {
+      query["Capabilities"] = request.capabilities;
+    }
+
     if (!$dara.isNull(request.language)) {
       query["Language"] = request.language;
     }
@@ -6682,7 +6736,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
+   * Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
    * 
    * @param request - ListModelProviderLlmCodesRequest
    * @returns ListModelProviderLlmCodesResponse
@@ -6693,10 +6747,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model provider templates.
+   * Queries model provider templates.
    * 
    * @remarks
-   * You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+   * You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param tmpReq - ListModelProviderTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6743,6 +6798,10 @@ export default class Client extends OpenApi {
       query["ProviderTemplateIds"] = request.providerTemplateIdsShrink;
     }
 
+    if (!$dara.isNull(request.providerTypes)) {
+      query["ProviderTypes"] = request.providerTypes;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -6761,10 +6820,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model provider templates.
+   * Queries model provider templates.
    * 
    * @remarks
-   * You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+   * You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param request - ListModelProviderTemplatesRequest
    * @returns ListModelProviderTemplatesResponse
@@ -6772,6 +6832,48 @@ export default class Client extends OpenApi {
   async listModelProviderTemplates(request: $_model.ListModelProviderTemplatesRequest): Promise<$_model.ListModelProviderTemplatesResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listModelProviderTemplatesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+   * 
+   * @param request - ListModelProvidersForRoutingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListModelProvidersForRoutingResponse
+   */
+  async listModelProvidersForRoutingWithOptions(request: $_model.ListModelProvidersForRoutingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListModelProvidersForRoutingResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.routingScene)) {
+      query["RoutingScene"] = request.routingScene;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListModelProvidersForRouting",
+      version: "2021-09-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListModelProvidersForRoutingResponse>(await this.callApi(params, req, runtime), new $_model.ListModelProvidersForRoutingResponse({}));
+  }
+
+  /**
+   * Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+   * 
+   * @param request - ListModelProvidersForRoutingRequest
+   * @returns ListModelProvidersForRoutingResponse
+   */
+  async listModelProvidersForRouting(request: $_model.ListModelProvidersForRoutingRequest): Promise<$_model.ListModelProvidersForRoutingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listModelProvidersForRoutingWithOptions(request, runtime);
   }
 
   /**
@@ -6837,11 +6939,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model templates.
+   * Queries the list of model templates.
    * 
    * @remarks
-   * You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-   * Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.
+   * You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param tmpReq - ListModelTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6878,6 +6980,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.hasModel)) {
       query["HasModel"] = request.hasModel;
+    }
+
+    if (!$dara.isNull(request.includeSystemDefaultGroup)) {
+      query["IncludeSystemDefaultGroup"] = request.includeSystemDefaultGroup;
+    }
+
+    if (!$dara.isNull(request.language)) {
+      query["Language"] = request.language;
     }
 
     if (!$dara.isNull(request.modelTemplateIdListShrink)) {
@@ -6922,11 +7032,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model templates.
+   * Queries the list of model templates.
    * 
    * @remarks
-   * You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-   * Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.
+   * You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+   * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
    * 
    * @param request - ListModelTemplatesRequest
    * @returns ListModelTemplatesResponse
@@ -6937,7 +7047,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource specifications available for selection when creating a delivery group.
+   * Queries the resource specifications available for purchase when creating a delivery group.
    * 
    * @param request - ListNodeInstanceTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7044,7 +7154,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource specifications available for selection when creating a delivery group.
+   * Queries the resource specifications available for purchase when creating a delivery group.
    * 
    * @param request - ListNodeInstanceTypeRequest
    * @returns ListNodeInstanceTypeResponse
@@ -8724,7 +8834,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Shares an image with other WUYING users or cancels the sharing of an image.
+   * Shares an image with other WUYING Workspace users or cancels image sharing.
    * 
    * @param request - ModifyShareImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8771,7 +8881,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Shares an image with other WUYING users or cancels the sharing of an image.
+   * Shares an image with other WUYING Workspace users or cancels image sharing.
    * 
    * @param request - ModifyShareImageRequest
    * @returns ModifyShareImageResponse
@@ -8947,10 +9057,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Before you begin
    * - The workstation is created and belongs to the current account.
-   * - When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.
+   * - When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.
    * - Conversion between CPU specifications and GPU specifications is not supported.
-   * ## Post-processing
-   * A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
+   * ## Post-call processing
+   * A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
    * 
    * @param request - ModifyWuyingServerSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9002,10 +9112,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Before you begin
    * - The workstation is created and belongs to the current account.
-   * - When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.
+   * - When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.
    * - Conversion between CPU specifications and GPU specifications is not supported.
-   * ## Post-processing
-   * A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
+   * ## Post-call processing
+   * A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
    * 
    * @param request - ModifyWuyingServerSpecRequest
    * @returns ModifyWuyingServerSpecResponse
@@ -9378,15 +9488,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Prerequisites
-   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.
+   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.
    * ## Time and missing data
-   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set `StatDateType` to `1d` and specify both `StartDate` and `EndDate`. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-   * If no statistical results are available for `24h` or `1d` queries without specified dates, the summary API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
+   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+   * If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
    * ## Combined calls
-   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain summary metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing summary and detail data, `BizType`, `StatDateType`, `StartDate`, `EndDate`, and `ModelType` must be consistent. `Keyword` applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.
+   * You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+   * [QueryModelUsageInfo](~~QueryModelUsageInfo~~)
+   * [QueryModelUsageList](~~QueryModelUsageList~~)
    * ## Request example combinations
-   * In the parameter table, `StatDateType=1d`, `StartDate=2026-08-01`, and `EndDate=2026-08-07` indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to `StatDateType=1w` and omit both date parameters.
-   * The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.
+   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+   * The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.
    * 
    * @param request - QueryModelUsageInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9437,15 +9549,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Prerequisites
-   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.
+   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.
    * ## Time and missing data
-   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set `StatDateType` to `1d` and specify both `StartDate` and `EndDate`. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-   * If no statistical results are available for `24h` or `1d` queries without specified dates, the summary API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
+   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+   * If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
    * ## Combined calls
-   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain summary metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing summary and detail data, `BizType`, `StatDateType`, `StartDate`, `EndDate`, and `ModelType` must be consistent. `Keyword` applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.
+   * You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+   * [QueryModelUsageInfo](~~QueryModelUsageInfo~~)
+   * [QueryModelUsageList](~~QueryModelUsageList~~)
    * ## Request example combinations
-   * In the parameter table, `StatDateType=1d`, `StartDate=2026-08-01`, and `EndDate=2026-08-07` indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to `StatDateType=1w` and omit both date parameters.
-   * The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.
+   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+   * The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.
    * 
    * @param request - QueryModelUsageInfoRequest
    * @returns QueryModelUsageInfoResponse
@@ -9456,24 +9570,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.
+   * Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.
    * 
    * @remarks
    * ## Prerequisites
-   * The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.
+   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.
    * ## Time and missing data
-   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-   * When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.
+   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+   * If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
    * ## Combined calls
-   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain aggregated metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.
+   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain aggregated metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.
    * ## Pagination and metrics
-   * Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-   * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.
+   * Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+   * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.
    * ## Request example combinations
-   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-   * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.
+   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+   * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.
    * ## Missing statistical records for a single model
-   * If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.
+   * If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.
    * 
    * @param request - QueryModelUsageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9540,24 +9654,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.
+   * Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.
    * 
    * @remarks
    * ## Prerequisites
-   * The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.
+   * The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.
    * ## Time and missing data
-   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-   * When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.** For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.
+   * Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+   * If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. **This does not mean that no actual calls were made.** If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
    * ## Combined calls
-   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain aggregated metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.
+   * You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain aggregated metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.
    * ## Pagination and metrics
-   * Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-   * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.
+   * Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+   * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.
    * ## Request example combinations
-   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-   * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.
+   * In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+   * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.
    * ## Missing statistical records for a single model
-   * If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.
+   * If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.
    * 
    * @param request - QueryModelUsageListRequest
    * @returns QueryModelUsageListResponse
@@ -9998,9 +10112,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries user usage reports. **`ProductType`, `StartDate`, and `EndDate` are all required.** The interval between the start and end times calculated by full months must not exceed 60 months.
-   * The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
+   * The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
    * ### Response handling
-   * A successful response may not contain `Code` and `Message`. Do not require these two fields to be `200` and `success` respectively. When no matching records are found, the response can normally return `Count=0` and an empty `UserUsageReportDataModel` list. This does not indicate a request failure.
+   * A successful response may not contain `Code` and `Message`. Do not require these two fields to be `200` and `success` respectively. When no matching records are found, the API can normally return `Count=0` and an empty `UserUsageReportDataModel` list. This does not indicate a request failure.
    * Example of a successful response when no matching records are found (HTTP status code: 200):
    * ```json
    * {
@@ -10077,9 +10191,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries user usage reports. **`ProductType`, `StartDate`, and `EndDate` are all required.** The interval between the start and end times calculated by full months must not exceed 60 months.
-   * The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
+   * The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
    * ### Response handling
-   * A successful response may not contain `Code` and `Message`. Do not require these two fields to be `200` and `success` respectively. When no matching records are found, the response can normally return `Count=0` and an empty `UserUsageReportDataModel` list. This does not indicate a request failure.
+   * A successful response may not contain `Code` and `Message`. Do not require these two fields to be `200` and `success` respectively. When no matching records are found, the API can normally return `Count=0` and an empty `UserUsageReportDataModel` list. This does not indicate a request failure.
    * Example of a successful response when no matching records are found (HTTP status code: 200):
    * ```json
    * {
@@ -10097,6 +10211,52 @@ export default class Client extends OpenApi {
   async queryUserUsageReport(request: $_model.QueryUserUsageReportRequest): Promise<$_model.QueryUserUsageReportResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.queryUserUsageReportWithOptions(request, runtime);
+  }
+
+  /**
+   * Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+   * 
+   * @param request - RemoveProviderTemplateFromModelTemplateRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveProviderTemplateFromModelTemplateResponse
+   */
+  async removeProviderTemplateFromModelTemplateWithOptions(request: $_model.RemoveProviderTemplateFromModelTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveProviderTemplateFromModelTemplateResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.modelTemplateId)) {
+      query["ModelTemplateId"] = request.modelTemplateId;
+    }
+
+    if (!$dara.isNull(request.providerTemplateId)) {
+      query["ProviderTemplateId"] = request.providerTemplateId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveProviderTemplateFromModelTemplate",
+      version: "2021-09-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveProviderTemplateFromModelTemplateResponse>(await this.callApi(params, req, runtime), new $_model.RemoveProviderTemplateFromModelTemplateResponse({}));
+  }
+
+  /**
+   * Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+   * 
+   * @param request - RemoveProviderTemplateFromModelTemplateRequest
+   * @returns RemoveProviderTemplateFromModelTemplateResponse
+   */
+  async removeProviderTemplateFromModelTemplate(request: $_model.RemoveProviderTemplateFromModelTemplateRequest): Promise<$_model.RemoveProviderTemplateFromModelTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.removeProviderTemplateFromModelTemplateWithOptions(request, runtime);
   }
 
   /**
@@ -10440,10 +10600,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.
+   * Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.
    * 
    * @remarks
-   * This operation expands the disks of a WUYING workstation.
+   * This operation expands the disks of a WUYING Workspace.
    * 
    * @param tmpReq - ResizeWuyingServerDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10492,10 +10652,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.
+   * Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.
    * 
    * @remarks
-   * This operation expands the disks of a WUYING workstation.
+   * This operation expands the disks of a WUYING Workspace.
    * 
    * @param request - ResizeWuyingServerDiskRequest
    * @returns ResizeWuyingServerDiskResponse
@@ -10563,12 +10723,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
+   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
    * 
    * @remarks
-   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-   * The delivery scope supports two methods:
-   * - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
+   * Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+   * You can specify the delivery scope in two ways:
+   * - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
    * - Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
    * You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
    * This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.
@@ -10642,12 +10802,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
+   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
    * 
    * @remarks
-   * Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-   * The delivery scope supports two methods:
-   * - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
+   * Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+   * You can specify the delivery scope in two ways:
+   * - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
    * - Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
    * You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
    * This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.
@@ -10661,16 +10821,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.
+   * Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.
    * 
    * @remarks
-   * You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+   * You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
    * Usage notes:
-   * - Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
-   * - Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.
-   * - The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.
-   * - If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.
-   * - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
+   * - Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
+   * - Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.
+   * - The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.
+   * - If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.
+   * - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
    * 
    * @param request - SendRuntimeQrCodeConfigChannelMessageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10717,16 +10877,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.
+   * Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.
    * 
    * @remarks
-   * You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+   * You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
    * Usage notes:
-   * - Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
-   * - Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.
-   * - The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.
-   * - If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.
-   * - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
+   * - Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
+   * - Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.
+   * - The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.
+   * - If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.
+   * - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
    * 
    * @param request - SendRuntimeQrCodeConfigChannelMessageRequest
    * @returns SendRuntimeQrCodeConfigChannelMessageResponse
@@ -11251,6 +11411,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+   * 
+   * @param request - TestModelProviderConnectionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TestModelProviderConnectionResponse
+   */
+  async testModelProviderConnectionWithOptions(request: $_model.TestModelProviderConnectionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TestModelProviderConnectionResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.providerTemplateId)) {
+      query["ProviderTemplateId"] = request.providerTemplateId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "TestModelProviderConnection",
+      version: "2021-09-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TestModelProviderConnectionResponse>(await this.callApi(params, req, runtime), new $_model.TestModelProviderConnectionResponse({}));
+  }
+
+  /**
+   * Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+   * 
+   * @param request - TestModelProviderConnectionRequest
+   * @returns TestModelProviderConnectionResponse
+   */
+  async testModelProviderConnection(request: $_model.TestModelProviderConnectionRequest): Promise<$_model.TestModelProviderConnectionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.testModelProviderConnectionWithOptions(request, runtime);
+  }
+
+  /**
    * Disassociates secondary private IP addresses from a development host.
    * 
    * @param request - UnassignWuyingServerPrivateAddressesRequest
@@ -11644,12 +11846,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the image of a delivery group.
+   * Updates the image of an app instance group.
    * 
    * @remarks
-   * >Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-   * > Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-   * > After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.
+   * ## Before you begin
+   * Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:
+   * - `PUBLISHED` (Published successfully).
+   * - `DEPLOYED` (Deployed successfully, pending publish).
+   * - `MAINTAIN_FAILED` (Update failed).
+   * Other states such as `DEPLOYING` do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the `DEPLOYING` state to any of the preceding updatable states.
+   * ## Call sequence and state exception handling
+   * 1. Call [GetAppInstanceGroup](~~GetAppInstanceGroup~~) and pass the `AppInstanceGroupId` and `ProductType` of the target app instance group to query the `AppInstanceGroupModels.Status` in the response.
+   * 2. Call this operation to update the image only when the state is `PUBLISHED`, `DEPLOYED`, or `MAINTAIN_FAILED`.
+   * 3. If `InvalidAppInstanceGroup.StatusInvalid` (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.
+   * 4. If the app instance group remains in the `DEPLOYING` state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.
+   * ## Precautions
+   * >Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+   * > After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.
    * 
    * @param request - UpdateAppInstanceGroupImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11692,12 +11905,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the image of a delivery group.
+   * Updates the image of an app instance group.
    * 
    * @remarks
-   * >Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-   * > Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-   * > After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.
+   * ## Before you begin
+   * Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:
+   * - `PUBLISHED` (Published successfully).
+   * - `DEPLOYED` (Deployed successfully, pending publish).
+   * - `MAINTAIN_FAILED` (Update failed).
+   * Other states such as `DEPLOYING` do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the `DEPLOYING` state to any of the preceding updatable states.
+   * ## Call sequence and state exception handling
+   * 1. Call [GetAppInstanceGroup](~~GetAppInstanceGroup~~) and pass the `AppInstanceGroupId` and `ProductType` of the target app instance group to query the `AppInstanceGroupModels.Status` in the response.
+   * 2. Call this operation to update the image only when the state is `PUBLISHED`, `DEPLOYED`, or `MAINTAIN_FAILED`.
+   * 3. If `InvalidAppInstanceGroup.StatusInvalid` (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.
+   * 4. If the app instance group remains in the `DEPLOYING` state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.
+   * ## Precautions
+   * >Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+   * > After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.
    * 
    * @param request - UpdateAppInstanceGroupImageRequest
    * @returns UpdateAppInstanceGroupImageResponse
@@ -11861,8 +12085,8 @@ export default class Client extends OpenApi {
    * Updates a model provider template.
    * 
    * @remarks
-   * You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-   * Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.
+   * You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param tmpReq - UpdateModelProviderTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11920,8 +12144,8 @@ export default class Client extends OpenApi {
    * Updates a model provider template.
    * 
    * @remarks
-   * You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-   * Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.
+   * You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+   * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
    * 
    * @param request - UpdateModelProviderTemplateRequest
    * @returns UpdateModelProviderTemplateResponse
