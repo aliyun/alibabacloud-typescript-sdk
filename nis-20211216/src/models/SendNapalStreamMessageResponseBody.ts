@@ -85,7 +85,7 @@ export class SendNapalStreamMessageResponseBodyMessageParts extends $dara.Model 
 export class SendNapalStreamMessageResponseBodyMessage extends $dara.Model {
   /**
    * @remarks
-   * The session context ID.
+   * The conversation context ID.
    * 
    * @example
    * context-07b0**bcc2
@@ -132,7 +132,7 @@ export class SendNapalStreamMessageResponseBodyMessage extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * Reserved field. A directly returned Message does not create a task, so this field is empty. This API does not currently return a top-level Message.
+   * Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.
    * 
    * @example
    * task-reserved
@@ -223,7 +223,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactsParts extends $dara.
    * The report text fragment.
    * 
    * @example
-   * Diagnostic results
+   * Diagnostic result
    */
   text?: string;
   /**
@@ -279,7 +279,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifacts extends $dara.Model
    * The description of the artifact.
    * 
    * @example
-   * Instance health inspection results
+   * Instance health inspection result
    */
   description?: string;
   /**
@@ -431,7 +431,7 @@ export class SendNapalStreamMessageResponseBodyTaskHistoryParts extends $dara.Mo
 export class SendNapalStreamMessageResponseBodyTaskHistory extends $dara.Model {
   /**
    * @remarks
-   * The session context ID.
+   * The conversation context ID.
    * 
    * @example
    * context-07b0**bcc2
@@ -664,15 +664,15 @@ export class SendNapalStreamMessageResponseBodyTaskStatusMessage extends $dara.M
 export class SendNapalStreamMessageResponseBodyTaskStatus extends $dara.Model {
   /**
    * @remarks
-   * The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this message is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This API does not currently return a top-level Message. This field is reserved for protocol compatibility only.
+   * The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.
    */
   message?: SendNapalStreamMessageResponseBodyTaskStatusMessage;
   /**
    * @remarks
-   * The task state. Valid values:
-   * - TASK_STATE_SUBMITTED: The task has been submitted.
+   * The task status. Valid values:
+   * - TASK_STATE_SUBMITTED: The task is submitted.
    * - TASK_STATE_WORKING: The task is being executed.
-   * - TASK_STATE_COMPLETED: The task has been completed.
+   * - TASK_STATE_COMPLETED: The task is completed.
    * - TASK_STATE_FAILED: The task has failed.
    * 
    * @example
@@ -723,7 +723,7 @@ export class SendNapalStreamMessageResponseBodyTask extends $dara.Model {
   artifacts?: SendNapalStreamMessageResponseBodyTaskArtifacts[];
   /**
    * @remarks
-   * The session context ID. Used to maintain context continuity in multi-turn conversations.
+   * The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.
    * 
    * @example
    * context-07b0**bcc2
@@ -744,7 +744,7 @@ export class SendNapalStreamMessageResponseBodyTask extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The extended metadata, used to pass additional context information.
+   * The extended metadata used to pass additional context information.
    * 
    * @example
    * {"usage":"{totalTokens=327672}"}
@@ -798,6 +798,33 @@ export class SendNapalStreamMessageResponseBodyTask extends $dara.Model {
   }
 }
 
+export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether the content is a thinking process.
+   */
+  thought?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      thought: 'Thought',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      thought: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts extends $dara.Model {
   /**
    * @remarks
@@ -823,6 +850,11 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts e
    * application/octet-stream
    */
   mediaType?: string;
+  /**
+   * @remarks
+   * Metadata
+   */
+  metadata?: SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata;
   /**
    * @remarks
    * Reserved field. This parameter is not returned by the current operation.
@@ -852,6 +884,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts e
       data: 'Data',
       filename: 'Filename',
       mediaType: 'MediaType',
+      metadata: 'Metadata',
       raw: 'Raw',
       text: 'Text',
       url: 'Url',
@@ -863,6 +896,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts e
       data: 'any',
       filename: 'string',
       mediaType: 'string',
+      metadata: SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata,
       raw: 'string',
       text: 'string',
       url: 'string',
@@ -870,6 +904,9 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts e
   }
 
   validate() {
+    if(this.metadata && typeof (this.metadata as any).validate === 'function') {
+      (this.metadata as any).validate();
+    }
     super.validate();
   }
 
@@ -964,7 +1001,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifact extend
 export class SendNapalStreamMessageResponseBodyTaskArtifactUpdate extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the content is appended. A value of `true` indicates that the current Text is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
+   * Specifies whether the content is appended. A value of `true` indicates that the Text in this update is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
    * 
    * @example
    * true
@@ -977,7 +1014,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdate extends $dara.
   artifact?: SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifact;
   /**
    * @remarks
-   * The session context ID.
+   * The conversation context ID.
    * 
    * @example
    * context-07b0**bcc2
@@ -1034,7 +1071,7 @@ export class SendNapalStreamMessageResponseBodyTaskArtifactUpdate extends $dara.
 export class SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep extends $dara.Model {
   /**
    * @remarks
-   * The execution duration of the step. Unit: milliseconds.
+   * The execution duration of the step. Unit: milliseconds (ms).
    * 
    * @example
    * 203
@@ -1090,7 +1127,7 @@ export class SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep exte
   retryCount?: number;
   /**
    * @remarks
-   * The content displayed on the frontend.
+   * The frontend display content.
    * 
    * @example
    * load_skill
@@ -1299,11 +1336,7 @@ export class SendNapalStreamMessageResponseBodyTaskStatusUpdateStatus extends $d
   message?: SendNapalStreamMessageResponseBodyTaskStatusUpdateStatusMessage;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - TASK_STATE_WORKING: The task is running.
-   * - TASK_STATE_COMPLETED: The task is completed.
-   * - TASK_STATE_FAILED: The task has failed.
-   * - TASK_STATE_CANCELED: The task is canceled.
+   * The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).
    * 
    * @example
    * TASK_STATE_WORKING
@@ -1348,7 +1381,7 @@ export class SendNapalStreamMessageResponseBodyTaskStatusUpdateStatus extends $d
 export class SendNapalStreamMessageResponseBodyTaskStatusUpdate extends $dara.Model {
   /**
    * @remarks
-   * The session context ID.
+   * The conversation context ID.
    * 
    * @example
    * context-07b0**bcc2
@@ -1356,7 +1389,7 @@ export class SendNapalStreamMessageResponseBodyTaskStatusUpdate extends $dara.Mo
   contextId?: string;
   /**
    * @remarks
-   * Indicates whether this is a final event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed after this.
+   * Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.
    * 
    * @example
    * false
@@ -1418,7 +1451,7 @@ export class SendNapalStreamMessageResponseBodyTaskStatusUpdate extends $dara.Mo
 export class SendNapalStreamMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This API does not currently return this type. This field is reserved for protocol compatibility only.
+   * This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.
    */
   message?: SendNapalStreamMessageResponseBodyMessage;
   /**

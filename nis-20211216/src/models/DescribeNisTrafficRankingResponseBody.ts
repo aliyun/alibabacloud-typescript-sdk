@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.Model {
   /**
    * @remarks
-   * The instance resource to which the EIP is bound.
-   *    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+   * The instance resource attached to the EIP.
+   *    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
    * 
    * @example
    * ngw-ufwerthgvc*****
@@ -14,15 +14,15 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   bindingResourceId?: string;
   /**
    * @remarks
-   * The type of the instance resource to which the EIP is attached.
-   *    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+   * The type of the instance resource attached to the EIP.
+   *    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
    *    - Valid values:
-   *       - EIP_ECS: Elastic Compute Service (ECS) instance type.
-   *       - EIP_ENI: Server Load Balancer (SLB) instance type.
-   *       - EIP_NAT: NAT gateway instance type.
-   *       - EIP_SLB: elastic network interface (ENI) instance type.
-   *       - HAVIP_ECS: high availability (HA) virtual IP address type.
-   *       - TARGET_IP: IP address type.
+   *       - EIP_ECS: ECS instance
+   *       - EIP_ENI: Server Load Balancer (SLB) instance
+   *       - EIP_NAT: NAT gateway
+   *       - EIP_SLB: elastic network interface controller (NIC) instance
+   *       - HAVIP_ECS: high-availability (active) virtual IP
+   *       - TARGET_IP: IP address
    * 
    * @example
    * EIP_NAT
@@ -31,7 +31,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The bandwidth.
-   *    - This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.
+   *    - This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.
    * 
    * @example
    * 100
@@ -39,8 +39,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   bytes?: number;
   /**
    * @remarks
-   * The bandwidth increase.
-   *    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+   * The bandwidth increment.
+   *    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
    * 
    * @example
    * 12345
@@ -48,8 +48,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   bytesIncrease?: number;
   /**
    * @remarks
-   * The bandwidth increase ratio.
-   *    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+   * The bandwidth growth rate.
+   *    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
    * 
    * @example
    * 0.5
@@ -58,7 +58,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The traffic proportion.
-   *    - This field is returned only when TR or VPC flow log analysis is performed.
+   *    - This field is returned only for TR and VPC flow log analysis.
    * 
    * @example
    * 0.2
@@ -66,13 +66,16 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   bytesRate?: number;
   /**
    * @remarks
-   * The CEN instance ID.
+   * The Cloud Enterprise Network (CEN) instance ID.
+   * 
+   * @example
+   * cen-ia8kw1zjv4hyal****
    */
   cenId?: string;
   /**
    * @remarks
-   * The autonomous system number.
-   *   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+   * The autonomous system number (ASN).
+   *   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
    * 
    * @example
    * 45102
@@ -80,44 +83,44 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   clientAsn?: string;
   /**
    * @remarks
-   * The city where the client is located.
-   *   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+   * The city of the client.
+   *   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
    * 
    * @example
-   * Kowloon.
+   * Kowloon
    */
   clientCity?: string;
   /**
    * @remarks
-   * The country where the client is located.
-   *   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+   * The country or region of the client.
+   *   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
    * 
    * @example
-   * China.
+   * China
    */
   clientCountry?: string;
   /**
    * @remarks
-   * The network service provider.
-   *   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+   * The Internet service provider (ISP).
+   *   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
    * 
    * @example
-   * Alibaba Cloud.
+   * Alibaba Cloud
    */
   clientIsp?: string;
   /**
    * @remarks
-   * The province where the client is located.
-   *   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+   * The province of the client.
+   *   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
    * 
    * @example
-   * Hong Kong Special Administrative Region.
+   * Hong Kong SAR
    */
   clientProvince?: string;
   /**
    * @remarks
    * The destination IP address.
-   *    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+   *    - This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.
    * 
    * @example
    * 192.168.***.0
@@ -126,7 +129,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The destination port.
-   *    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+   *    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
    * 
    * @example
    * 23
@@ -135,7 +138,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The destination region ID.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * cn-hangzhou
@@ -144,8 +147,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
-   * - **in**: inbound traffic.
-   * - **out**: outbound traffic.
+   * - **in**: Inbound traffic.
+   * - **out**: Outbound traffic.
    * 
    * @example
    * in
@@ -153,8 +156,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   direction?: string;
   /**
    * @remarks
-   * The Differentiated Services Code Point (DSCP) value.
-   *    - This field is returned only when TR flow log analysis is performed.
+   * The differentiated services code point (DSCP).
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 0
@@ -162,7 +165,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   dscp?: string;
   /**
    * @remarks
-   * The ECS instance ID of the management node.
+   * The management node ECS instance ID.
    *    - This field is returned only when VPC flow log analysis is performed.
    * 
    * @example
@@ -171,8 +174,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   ecsId?: string;
   /**
    * @remarks
-   * The EIP ID associated with the Internet Shared Bandwidth instance.
-   *    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+   * The EIP ID attached to the Internet Shared Bandwidth.
+   *    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
    * 
    * @example
    * eip-fb6wzjl9hm****
@@ -180,7 +183,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   instanceId?: string;
   /**
    * @remarks
-   * The elastic network interface (ENI) ID.
+   * The elastic network interface controller (NIC) ID.
    *    - This field is returned only when VPC flow log analysis is performed.
    * 
    * @example
@@ -190,18 +193,32 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The number of packets.
-   *    - This field is returned for VPC, TR, or CBWP flow log analysis.
+   *    - This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.
    * 
    * @example
    * 100
    */
   packets?: number;
+  /**
+   * @remarks
+   * The packet count increment.
+   * 
+   * @example
+   * 0
+   */
   packetsIncrease?: number;
+  /**
+   * @remarks
+   * The packet count growth rate.
+   * 
+   * @example
+   * 0
+   */
   packetsIncreaseRatio?: number;
   /**
    * @remarks
-   * The number of packets dropped due to blackhole routing.
-   *    - This field is returned only when TR flow log analysis is performed.
+   * The packet loss count due to blackhole routing.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 4
@@ -210,7 +227,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The number of packets dropped due to no route.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 2
@@ -219,7 +236,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The number of packets dropped due to TTL expiration.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 7
@@ -228,7 +245,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The network protocol.
-   *    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+   *    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
    * 
    * @example
    * TCP
@@ -236,8 +253,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   protocol?: string;
   /**
    * @remarks
-   * The public IP address of the associated EIP.
-   *    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+   * The public IP address of the attached EIP.
+   *    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
    * 
    * @example
    * 118.31.***.86
@@ -245,7 +262,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   publicIpAddress?: string;
   /**
    * @remarks
-   * The region where the flow log resides.
+   * The region of the flow log.
    *   - This field is returned only when VPC flow log analysis is performed.
    * 
    * @example
@@ -254,18 +271,25 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   regionId?: string;
   /**
    * @remarks
-   * The TCP RTT.
-   *    - This field is returned only when VPC flow log analysis is performed.
+   * The TCP round-trip time (RTT).
+   *    - This field is returned only for VPC flow log analysis.
    * 
    * @example
    * 2
    */
   roundTripTime?: number;
+  /**
+   * @remarks
+   * The round-trip time (RTT) increment.
+   * 
+   * @example
+   * 0
+   */
   roundTripTimeIncrease?: number;
   /**
    * @remarks
    * The source IP address.
-   *    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+   *    - This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.
    * 
    * @example
    * 47.92.245.***
@@ -274,7 +298,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The source port.
-   *    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+   *    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
    * 
    * @example
    * 5432
@@ -283,7 +307,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The source region ID.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * cn-hangzhou
@@ -292,7 +316,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The traffic path.
-   *    - This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.
+   *    - This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.
    * 
    * @example
    * all
@@ -301,7 +325,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The network instance connection ID.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * tr-attach-bfde1cd4cj***
@@ -310,7 +334,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The account ID of the destination cloud resource instance connected to the transit router.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 1906814138****
@@ -318,8 +342,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterDestinationAccountId?: string;
   /**
    * @remarks
-   * The zone of the destination resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   * The zone ID of the destination resource connected to the transit router.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * cn-hangzhou-j
@@ -327,8 +351,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterDestinationAvailableZone?: string;
   /**
    * @remarks
-   * The ENI ID of the destination resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   * The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * eni-fdbf2jxulm***
@@ -337,7 +361,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The ID of the destination cloud resource instance connected to the transit router.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * tr-attach-bfve1cd4cjp****
@@ -346,7 +370,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The vSwitch ID of the destination resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * vsw-2zeekevlhxpqxu****
@@ -354,8 +378,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterDestinationVSwitchId?: string;
   /**
    * @remarks
-   * The transit router instance ID.
-   *    - This field is returned only when TR flow log analysis is performed.
+   * The ID of the transit router instance used for forward routing.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * tr-2zefvwy2fz3444***
@@ -363,8 +387,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterId?: string;
   /**
    * @remarks
-   * The transit router peering connection instance ID.
-   *    - This field is returned only when TR flow log analysis is performed.
+   * The ID of the transit router peering connection.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * tr-attach-okvj1cd4cjp***
@@ -373,7 +397,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The account ID of the source cloud resource instance connected to the transit router.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * 1906814138***
@@ -381,8 +405,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterSourceAccountId?: string;
   /**
    * @remarks
-   * The zone of the source resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   * The zone ID of the source resource connected to the transit router.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * cn-hangzhou-j
@@ -390,8 +414,8 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   transitRouterSourceAvailableZone?: string;
   /**
    * @remarks
-   * The ENI ID of the source resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   * The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * eni-8vbf2jxulma***
@@ -400,7 +424,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The ID of the source cloud resource instance connected to the transit router.
-   *    - This field is returned only when TR flow log analysis is performed.
+   *    - This field is returned only for TR flow log analysis.
    * 
    * @example
    * tr-attach-hvve1cd4cjpj***
@@ -409,7 +433,7 @@ export class DescribeNisTrafficRankingResponseBodyFlowRankingList extends $dara.
   /**
    * @remarks
    * The vSwitch ID of the source resource connected to the transit router.
-   *    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+   *    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
    * 
    * @example
    * vsw-ikfdkevlhxpqxuz****
@@ -592,7 +616,7 @@ export class DescribeNisTrafficRankingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task running status.
+   * The status of the task.
    * 
    * @example
    * Complete
@@ -600,7 +624,7 @@ export class DescribeNisTrafficRankingResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 72

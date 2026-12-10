@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNetworkReachableAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Result of operation.
+   * The deletion result. A value of true indicates that the deletion was successful.
    * 
-   * - **true**: Delete Success.
-   * 
-   * - **false**: Delete Fail.
+   * @example
+   * true
    */
   data?: boolean;
   /**

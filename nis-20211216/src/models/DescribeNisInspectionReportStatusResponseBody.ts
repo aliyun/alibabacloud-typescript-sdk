@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNisInspectionReportStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The end time.
+   * The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
    * 
    * @example
-   * 2024-07-18 15:13:07
+   * 2026-08-18T04:06:43Z
    */
   endTime?: string;
   /**
    * @remarks
-   * The type of inspection plan used for the task.
+   * The category of the inspection plan used by the inspection task.
    * 
    * @example
    * basic
@@ -45,7 +45,7 @@ export class DescribeNisInspectionReportStatusResponseBody extends $dara.Model {
   inspectionTaskName?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A7F0D6EC-E19E-58AC-AC9F-08036763960F
@@ -53,10 +53,10 @@ export class DescribeNisInspectionReportStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
    * 
    * @example
-   * 2024-07-18 15:12:28
+   * 2026-08-18T04:00:12Z
    */
   startTime?: string;
   /**

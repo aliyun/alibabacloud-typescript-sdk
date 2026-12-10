@@ -21,7 +21,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   bandwithPackageId?: string;
   /**
    * @remarks
-   * The total volume of traffic in the specified time range.
+   * The total traffic volume within the specified time period.
    * 
    * @example
    * 188
@@ -37,7 +37,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   cenId?: string;
   /**
    * @remarks
-   * The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The end time.
    * 
    * @example
    * 2023-01-31T06:40:00Z
@@ -45,7 +45,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   endTime?: string;
   /**
    * @remarks
-   * The remote IP address.
+   * The peer IP address.
    * 
    * @example
    * 47.216.XX.XX
@@ -53,7 +53,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   otherIp?: string;
   /**
    * @remarks
-   * The remote port.
+   * The peer port number.
    * 
    * @example
    * 53470
@@ -61,7 +61,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   otherPort?: string;
   /**
    * @remarks
-   * The remote region where the **remote IP address** resides.
+   * The destination region, which is the region where **OtherIp** is located.
    * 
    * @example
    * ap-southeast-1
@@ -69,7 +69,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   otherRegion?: string;
   /**
    * @remarks
-   * The total number of packets in the specified time range.
+   * The total number of packets within the specified time period.
    * 
    * @example
    * 88
@@ -85,7 +85,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   protocol?: string;
   /**
    * @remarks
-   * The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The start time.
    * 
    * @example
    * 2023-01-31T05:40:00Z
@@ -101,7 +101,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   thisIp?: string;
   /**
    * @remarks
-   * The local port.
+   * The local port number.
    * 
    * @example
    * 80
@@ -109,7 +109,7 @@ export class GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN extends $
   thisPort?: string;
   /**
    * @remarks
-   * The local region where the **local IP address** resides.
+   * The local region, which is the region where **ThisIp** is located.
    * 
    * @example
    * cn-shanghai
@@ -173,7 +173,7 @@ export class GetTransitRouterFlowTopNResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ranking result of inter-region traffic data.
+   * The ranking list of cross-region traffic details.
    */
   transitRouterFlowTopN?: GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN[];
   static names(): { [key: string]: string } {

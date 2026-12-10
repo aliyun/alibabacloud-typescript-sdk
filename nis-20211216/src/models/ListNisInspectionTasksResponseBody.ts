@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was created.
+   * The creation time.
    * 
    * @example
    * 2024-06-18 00:14:46
@@ -13,7 +13,7 @@ export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.
   createTime?: string;
   /**
    * @remarks
-   * The name of the network inspection task.
+   * The name of the inspection task.
    * 
    * @example
    * NIS inspection
@@ -21,7 +21,7 @@ export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.
   inspectionName?: string;
   /**
    * @remarks
-   * The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+   * The category of the inspection plan used by the inspection task. Valid values: basic and customized.
    * 
    * @example
    * basic
@@ -29,7 +29,7 @@ export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.
   inspectionProject?: string;
   /**
    * @remarks
-   * The ID of the network inspection task.
+   * The ID of the inspection task.
    * 
    * @example
    * ni-8svm******hzr7fh79
@@ -47,13 +47,13 @@ export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.
    * @remarks
    * The running status of the task. Valid values:
    * 
-   * Creating: The task is being created.
+   * - Creating: The task is being created.
    * 
-   * - Active
+   * - Active: The task is enabled.
    * 
-   * - Running
+   * - Running: The task is running.
    * 
-   * - Inactive
+   * - Inactive: The task is disabled.
    * 
    * @example
    * Active
@@ -93,7 +93,7 @@ export class ListNisInspectionTasksResponseBodyInspectionTaskList extends $dara.
 export class ListNisInspectionTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of network inspection tasks.
+   * The list of inspection tasks.
    */
   inspectionTaskList?: ListNisInspectionTasksResponseBodyInspectionTaskList[];
   /**
@@ -106,7 +106,7 @@ export class ListNisInspectionTasksResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If the value of this parameter is not empty, it indicates that there are more results to retrieve. If this parameter is empty, all results have been returned.
+   * Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj
@@ -122,7 +122,7 @@ export class ListNisInspectionTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 5

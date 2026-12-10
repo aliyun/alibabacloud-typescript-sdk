@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNetworkReachableAnalysisShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the tasks for analyzing network reachability.
+   * The IDs of the network reachability analysis tasks.
    * 
    * This parameter is required.
    */
   networkReachableAnalysisIdsShrink?: string;
   /**
    * @remarks
-   * The ID of the region for which you want to delete a task for analyzing network reachability.
+   * The region ID of the network reachability analysis task.
    * 
    * @example
    * cn-shanghai

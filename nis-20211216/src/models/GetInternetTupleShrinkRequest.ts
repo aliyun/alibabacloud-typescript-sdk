@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetInternetTupleShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of member accounts.
+   * The list of IDs of the member accounts.
    */
   accountIds?: number[];
   /**
    * @remarks
-   * The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start time of the query. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -20,7 +20,7 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   beginTime?: number;
   /**
    * @remarks
-   * The local IP address.
+   * The IP address on the Alibaba Cloud side.
    * 
    * @example
    * 112.74.XX.XX
@@ -28,24 +28,22 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   cloudIp?: string;
   /**
    * @remarks
-   * The local IP addresses for filtering.
+   * The list of cloud IP addresses for batch filtering.
    */
   cloudIpListShrink?: string;
   /**
    * @remarks
-   * The local Internet service provider (ISP).
-   * 
-   * >  In most cases, the value is Alibaba or Alibaba Cloud.
+   * The ISP on the Alibaba Cloud side.
+   * > Typically, the value is Alibaba or Alibaba Cloud.
    * 
    * @example
-   * 阿里巴巴
+   * Alibaba
    */
   cloudIsp?: string;
   /**
    * @remarks
-   * The local port.
-   * 
-   * >  This parameter is required only if you set GroupBy to CloudPort.
+   * The port on the Alibaba Cloud side. 
+   * > This parameter is required only when **TupleType** is set to **5**.
    * 
    * @example
    * 443
@@ -53,10 +51,10 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   cloudPort?: string;
   /**
    * @remarks
-   * The direction of the Internet traffic that you want to query. Valid values:
+   * The traffic direction to query. Valid values:
    * 
-   * *   **in**: inbound
-   * *   **out**: outbound
+   * - **in**: inbound traffic to Alibaba Cloud.
+   * - **out**: outbound traffic from Alibaba Cloud.
    * 
    * This parameter is required.
    * 
@@ -66,7 +64,7 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end time of the query. The value is a UNIX timestamp in milliseconds.
    * 
    * This parameter is required.
    * 
@@ -76,7 +74,7 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud instance.
+   * The instance ID on the Alibaba Cloud side.
    * 
    * @example
    * eip-sample*
@@ -84,19 +82,12 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The instance IDs for filtering.
+   * The list of instance IDs for batch filtering.
    */
   instanceListShrink?: string;
   /**
    * @remarks
-   * The metric for data ranking. Default value: **ByteCount**. This value indicates that Internet traffic data is ranked by traffic volume.
-   * 
-   * Valid values:
-   * 
-   * *   Rtt
-   * *   ByteCount
-   * *   PacketCount
-   * *   RetransmitRate
+   * The metric by which to sort the data. Default value: **ByteCount**, which indicates sorting by traffic volume.
    * 
    * @example
    * ByteCount
@@ -104,29 +95,26 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The remote city.
-   * 
-   * >  This parameter is required only if you set **TupleType** to **2** or **5**.
+   * The city of the peer.
+   * > This parameter is required only when **TupleType** is set to **2** or **5**.
    * 
    * @example
-   * 杭州市
+   * Hangzhou
    */
   otherCity?: string;
   /**
    * @remarks
-   * The remote country.
-   * 
-   * >  This parameter is required only if you set **TupleType** to **2** or **5**.
+   * The country of the peer.
+   * > This parameter is required only when **TupleType** is set to **2** or **5**.
    * 
    * @example
-   * 中国
+   * China
    */
   otherCountry?: string;
   /**
    * @remarks
-   * The remote IP address.
-   * 
-   * > This parameter is required only when you set **TupleType** to **2** or **5**.
+   * The IP address of the peer.
+   *  > This parameter is required only when **TupleType** is set to **2** or **5**.
    * 
    * @example
    * 122.112.XX.XX
@@ -134,19 +122,17 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   otherIp?: string;
   /**
    * @remarks
-   * The remote ISP.
-   * 
-   * > This parameter is required if you want to view the information about the remote ISP.
+   * The ISP of the peer. 
+   * > Specify this parameter when you want to view ISP information.
    * 
    * @example
-   * 移动
+   * China Mobile
    */
   otherIsp?: string;
   /**
    * @remarks
-   * The remote port.
-   * 
-   * > This parameter is required only when you set **TupleType** to **5**.
+   * The port of the peer.
+   *  > This parameter is required only when **TupleType** is set to **5**.
    * 
    * @example
    * 40002
@@ -154,9 +140,8 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   otherPort?: string;
   /**
    * @remarks
-   * The protocol number.
-   * 
-   * > All protocols are supported. This parameter is required only when you set **TupleType** to **5**.
+   * The protocol number. All protocols are supported. 
+   * > This parameter is required only when **TupleType** is set to **5**.
    * 
    * @example
    * 6
@@ -164,7 +149,7 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The ID of the region for which you want to query the Internet traffic.
+   * The region ID of the public network traffic to query.
    * 
    * This parameter is required.
    * 
@@ -174,10 +159,9 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The order in which instances are ranked by Internet traffic. Valid values:
-   * 
-   * *   **desc**: the descending order
-   * *   **asc**: the ascending order
+   * The sort order of the traffic data. Valid values: 
+   * - **desc**: descending order. 
+   * - **asc**: ascending order.
    * 
    * @example
    * desc
@@ -185,7 +169,7 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   sort?: string;
   /**
    * @remarks
-   * Specifies top-N traffic data to display. Default value: **10**. This value specifies to display top-10 traffic data by default. Max value: **100**.
+   * The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
    * 
    * @example
    * 10
@@ -193,11 +177,10 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   topN?: number;
   /**
    * @remarks
-   * The type of the tuple. Valid values:
-   * 
-   * *   **1**: 1-tuple
-   * *   **2**: 2-tuple
-   * *   **5**: 5-tuple
+   * The tuple type to query. Valid values: 
+   * - **1**: 1-tuple. 
+   * - **2**: 2-tuple. 
+   * - **5**: 5-tuple.
    * 
    * This parameter is required.
    * 
@@ -207,9 +190,8 @@ export class GetInternetTupleShrinkRequest extends $dara.Model {
   tupleType?: number;
   /**
    * @remarks
-   * Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
-   * 
-   * >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+   * Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used. 
+   * > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
    * 
    * @example
    * false

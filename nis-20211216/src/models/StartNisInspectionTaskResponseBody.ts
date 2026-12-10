@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartNisInspectionTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The inspection report ID.
+   * The ID of the inspection report.
    * 
    * @example
    * nir-9923e262c106461d****

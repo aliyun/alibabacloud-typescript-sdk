@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The start timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default.
+   * The start timestamp in milliseconds. If not specified, the default query range is the last 1 hour.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,10 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   beginTime?: number;
   /**
    * @remarks
-   * The network traffic direction based on Alibaba Cloud resources.
+   * The direction of network traffic based on Alibaba Cloud resources. Valid values:
    * 
-   * In: traffic flowing into the target resource.
-   * Out: traffic flowing out of the target resource.
+   * - In: The inbound traffic direction to the target resource.
+   * - Out: The outbound traffic direction from the target resource.
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The end timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried.
+   * The end timestamp in milliseconds. If not specified, the default query range is the last 1 hour. If only BeginTime is specified, the query range is 1 hour after BeginTime.
    * 
    * This parameter is required.
    * 
@@ -38,12 +38,12 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Specifies additional filter conditions for the traffic to perform focused network traffic analysis.
+   * Specifies the filter conditions for traffic to perform focused network traffic analysis.
    */
   filterShrink?: string;
   /**
    * @remarks
-   * In VPC scenarios, this parameter specifies the paging size. In TR and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend defaults to 1440.
+   * The maximum number of results to return. In VPC scenarios, this parameter specifies the paging size. In transit router and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend Settings default to 1440.
    * 
    * @example
    * 1440
@@ -53,27 +53,27 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
    * @remarks
    * The metric name.
    * Common parameters supported in network traffic analysis scenarios:
-   *   bps: bits per second.
-   *   pps: packets per second.
+   * - bps: Bits per second.
+   * - pps: Packets per second.
    * Parameters specific to the Internet scenario:
-   *   rtt: round-trip time when establishing a TCP protocol connection.
-   *   RetransmitRate: retransmission rate.
+   * - rtt: The round-trip time when a TCP protocol connection is established.
+   * - RetransmitRate: The retransmission rate.
    * Parameters specific to the area-level bandwidth scenario:
-   *   RatelimitDropPps: rate of packet loss due to rate limiting.
-   *   BandwidthUtilization: bandwidth utilization.
+   * - RatelimitDropPps: The packet loss rate due to throttling.
+   * - BandwidthUtilization: The bandwidth utilization.
    * Parameters specific to the NAT scenario:
-   *   ActiveSessionCount: number of concurrent sessions.
-   *   NewSessionPerSecond: number of new sessions per second.
+   * - ActiveSessionCount: The number of concurrent sessions.
+   * - NewSessionPerSecond: The number of new sessions per second.
    * 
    * This parameter is required.
    * 
    * @example
-   * bps
+   * BandwidthUtilization
    */
   metricName?: string;
   /**
    * @remarks
-   * The token for the next query. You do not need to specify this parameter for the first query or when no more results exist. If a next page exists, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios. TR and Internet Shared Bandwidth scenarios do not use this parameter.
+   * The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios and is not used in transit router and Internet Shared Bandwidth scenarios.
    * 
    * @example
    * f7zUd3gArYj/xjPttJo5L5dK0R+gSbfHElLqi8C2IPWMQxtV8XckOg5lk7F2bhC+
@@ -92,8 +92,8 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order. Valid values:
-   * TimestampAscending: sorts by time in ascending order.
-   * TimestampDescending: sorts by time in descending order.
+   * - TimestampAscending: Sorts in ascending order of time.
+   * - TimestampDescending: Sorts in descending order of time.
    * 
    * @example
    * TimestampAscending
@@ -101,7 +101,7 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
   scanBy?: string;
   /**
    * @remarks
-   * The aggregation step for time series data, in minutes. The final query granularity is the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated by (EndTime-BeginTime)/StepMinutes cannot exceed 1440.
+   * The time series data aggregation step, in minutes. The final query granularity takes the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated as (EndTime-BeginTime)/StepMinutes cannot exceed 1440.
    * 
    * @example
    * 10
@@ -111,21 +111,21 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
    * @remarks
    * The storage bucket precision property.
    * 
-   * The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis analyzer.
+   * The storage bucket precision is used to query a specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day) precision. The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.
    * 
-   * - The storage precisions active for the corresponding tuples of the network traffic analysis analyzer are:
-   *   - `1`: in minutes (1 minute)
-   *   - `10`: in minutes (10 minutes)
-   *   - `60`: in minutes (60 minutes, i.e., 1 hour)
-   *   - `1440`: in minutes (1440 minutes, i.e., 1 day)
+   * - The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:
+   *   - `1`: In minutes (1 minute).
+   *   - `10`: In minutes (10 minutes).
+   *   - `60`: In minutes (60 minutes, or 1 hour).
+   *   - `1440`: In minutes (1440 minutes, or 1 day).
    * 
-   * - The storage bucket precision can be used for two typical purposes:
-   *   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation
-   *   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation
+   * - The storage bucket precision can be active for two typical purposes:
+   *   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
    * 
-   * - Specify a value for this field during the query to select the storage aggregation epoch. For example:
-   *   - Pass `10`: queries short-epoch data with a 10-minute aggregation granularity
-   *   - Pass `1440`: queries long-epoch data with a 1-day aggregation granularity
+   * - Pass a value for this field during a query to specify the storage aggregation epoch to query. For example:
+   *   - Pass `10`: Queries short-epoch data with a 10-minute aggregation granularity.
+   *   - Pass `1440`: Queries long-epoch data with a 1-day aggregation granularity.
    * 
    * @example
    * 10
@@ -147,7 +147,7 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
    * 
    * - All VPC flow log analysis
    * - Internet VPC flow log analysis
-   * - All TR flow log analysis
+   * - All transit router flow log analysis
    * - Internet Shared Bandwidth metric analysis
    * 
    * This parameter is required.
@@ -162,9 +162,9 @@ export class GetNisTrafficMetricsShrinkRequest extends $dara.Model {
    * 
    * Based on the TrafficScenario:
    * 
-   * - VpcFlowLogAll/VpcFlowLog: required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
+   * - VpcFlowLogAll/VpcFlowLog: Required. Used to specify a specific storage aggregation view for querying, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
    * 
-   * - TRFlowLog/CbwpMetric: optional. Automatically adapts based on the storage aggregation property of the network traffic analysis analyzer.
+   * - TRFlowLog/CbwpMetric: Optional. Adapts automatically based on the storage aggregation property of the network traffic analysis analyzer.
    * 
    * @example
    * Tuple2

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNisInspectionReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the deletion.
+   * The deletion result.
    * 
    * @example
    * True

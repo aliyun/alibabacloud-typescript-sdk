@@ -13,7 +13,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   accountId?: string;
   /**
    * @remarks
-   * The CEN connection ID.
+   * The ID of the CEN connection.
    * 
    * @example
    * tr-attach-u6v1j3jre0fe9h****
@@ -21,7 +21,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   attachmentId?: string;
   /**
    * @remarks
-   * The total volume of traffic in the specified time range.
+   * The total traffic volume within the specified time period.
    * 
    * @example
    * 108
@@ -29,7 +29,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   bytes?: number;
   /**
    * @remarks
-   * The local IP address.
+   * The cloud IP address.
    * 
    * @example
    * 120.24.X.X
@@ -37,7 +37,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   cloudIp?: string;
   /**
    * @remarks
-   * The local port.
+   * The cloud port.
    * 
    * @example
    * 80
@@ -45,7 +45,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   cloudPort?: string;
   /**
    * @remarks
-   * The local region where the local IP address resides.
+   * The cloud region corresponding to the cloud IP address.
    * 
    * @example
    * cn-shanghai
@@ -53,7 +53,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   cloudRegion?: string;
   /**
    * @remarks
-   * The remote IP address.
+   * The data center IP address.
    * 
    * @example
    * 222.85.X.X
@@ -61,7 +61,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   otherIp?: string;
   /**
    * @remarks
-   * The remote port.
+   * The data center port.
    * 
    * @example
    * 10965
@@ -69,7 +69,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   otherPort?: string;
   /**
    * @remarks
-   * The total number of packets in the specified time range.
+   * The total number of packets sent within the specified time period.
    * 
    * @example
    * 66
@@ -85,7 +85,7 @@ export class GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN extends $d
   protocol?: string;
   /**
    * @remarks
-   * The ID of the VBR that is associated with the Express Connect circuit.
+   * The ID of the Virtual Border Router (VBR).
    * 
    * @example
    * vbr-k1atj46citwuek42j****
@@ -143,7 +143,7 @@ export class GetVbrFlowTopNResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ranking result of hybrid cloud traffic data.
+   * The list of hybrid cloud traffic detail rankings.
    */
   virtualBorderRouterFlowlogTopN?: GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN[];
   static names(): { [key: string]: string } {

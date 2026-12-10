@@ -10,7 +10,7 @@ export class SendNapalStreamMessageRequestConfiguration extends $dara.Model {
   acceptedOutputModes?: string[];
   /**
    * @remarks
-   * The history message length. Controls the number of historical messages carried in multi-turn conversations. Default value: 20.
+   * The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.
    * 
    * @example
    * 20
@@ -19,7 +19,6 @@ export class SendNapalStreamMessageRequestConfiguration extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to return immediately. Valid values:
-   * 
    * - false (default): Returns responses in streaming mode.
    * - true: Returns the task ID immediately and processes the request asynchronously.
    * 
@@ -58,7 +57,7 @@ export class SendNapalStreamMessageRequestConfiguration extends $dara.Model {
 export class SendNapalStreamMessageRequestMessageParts extends $dara.Model {
   /**
    * @remarks
-   * The structured data, used to pass JSON-formatted structured content.
+   * The structured data used to pass JSON-formatted structured content.
    * 
    * @example
    * {"key":"value"}
@@ -82,7 +81,7 @@ export class SendNapalStreamMessageRequestMessageParts extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * The raw content, used to pass non-text data.
+   * The raw content used to pass non-text data.
    * 
    * @example
    * cmVzZXJ2ZWQ=
@@ -98,7 +97,7 @@ export class SendNapalStreamMessageRequestMessageParts extends $dara.Model {
   text?: string;
   /**
    * @remarks
-   * The file URL, used to pass file-type content.
+   * The file URL used to pass file-type content.
    * 
    * @example
    * https://example.com/file.txt
@@ -138,7 +137,7 @@ export class SendNapalStreamMessageRequestMessageParts extends $dara.Model {
 export class SendNapalStreamMessageRequestMessage extends $dara.Model {
   /**
    * @remarks
-   * The session context ID. Do not specify this parameter for the first conversation. The server creates a new session. For multi-turn conversations, pass the contextId from the previous response to maintain context continuity.
+   * The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.
    * 
    * @example
    * context-xxx
@@ -159,7 +158,7 @@ export class SendNapalStreamMessageRequestMessage extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The extended metadata, used to pass additional context information.
+   * The extended metadata used to pass additional context information.
    * 
    * @example
    * {}
@@ -172,7 +171,7 @@ export class SendNapalStreamMessageRequestMessage extends $dara.Model {
   parts?: SendNapalStreamMessageRequestMessageParts[];
   /**
    * @remarks
-   * The list of referenced historical task IDs, used for context association.
+   * The list of referenced historical task IDs used for context association.
    */
   referenceTaskIds?: string[];
   /**
@@ -185,7 +184,7 @@ export class SendNapalStreamMessageRequestMessage extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The task ID. Pass the ID of the previous task in follow-up conversation scenarios.
+   * The task ID. Specify the ID of the previous task for follow-up conversations.
    * 
    * @example
    * task-xxx
@@ -246,12 +245,15 @@ export class SendNapalStreamMessageRequest extends $dara.Model {
   configuration?: SendNapalStreamMessageRequestConfiguration;
   /**
    * @remarks
-   * The message object that contains user input and session context information.
+   * The message body object that contains user input and conversation context information.
    */
   message?: SendNapalStreamMessageRequestMessage;
   /**
    * @remarks
    * The additional request information.
+   * 
+   * @example
+   * {"tenantId":"t-10001"}
    */
   metadata?: { [key: string]: string };
   static names(): { [key: string]: string } {

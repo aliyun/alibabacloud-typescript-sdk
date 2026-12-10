@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNetworkReachableAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task for analyzing network reachability.
+   * The ID of the network reachability analysis task.
    * 
    * @example
    * nra-2fede05617494417****

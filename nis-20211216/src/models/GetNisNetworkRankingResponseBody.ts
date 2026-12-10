@@ -21,7 +21,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   asn?: string;
   /**
    * @remarks
-   * The transit router attachment ID.
+   * The ID of the transit router attachment.
    * 
    * @example
    * tr-sample*
@@ -29,7 +29,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   attachmentId?: string;
   /**
    * @remarks
-   * The bandwidth package instance ID.
+   * The bandwidth plan instance ID.
    * 
    * @example
    * cbwp-sample*
@@ -48,7 +48,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * The city where the client is located.
    * 
    * @example
-   * Chengdu.
+   * Chengdu
    */
   city?: string;
   /**
@@ -56,7 +56,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * The country where the client is located.
    * 
    * @example
-   * China.
+   * China
    */
   country?: string;
   /**
@@ -72,7 +72,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * The destination ISP.
    * 
    * @example
-   * Alibaba Cloud.
+   * Alibaba Cloud
    */
   destinationIsp?: string;
   /**
@@ -99,7 +99,21 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * cn-hangzhou-b
    */
   destinationZone?: string;
+  /**
+   * @remarks
+   * The global country code.
+   * 
+   * @example
+   * CHN
+   */
   globalCountryCode?: string;
+  /**
+   * @remarks
+   * The global province code.
+   * 
+   * @example
+   * 330000
+   */
   globalProvinceCode?: string;
   /**
    * @remarks
@@ -111,7 +125,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   IP?: string;
   /**
    * @remarks
-   * The inbound bandwidth. Unit: bit/s.
+   * The inbound bandwidth, in bit/s.
    * 
    * @example
    * 10
@@ -119,7 +133,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   inBps?: number;
   /**
    * @remarks
-   * The inbound packet rate. Unit: packets per second.
+   * The inbound packet rate, in packets per second.
    * 
    * @example
    * 3
@@ -127,7 +141,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   inPps?: number;
   /**
    * @remarks
-   * The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.
+   * The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.
    * 
    * @example
    * eip-sample*
@@ -138,9 +152,16 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * The ISP of the client.
    * 
    * @example
-   * China Mobile.
+   * China Mobile
    */
   isp?: string;
+  /**
+   * @remarks
+   * The line type.
+   * 
+   * @example
+   * BGP
+   */
   lineType?: string;
   /**
    * @remarks
@@ -152,7 +173,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   newSessionPerSecond?: number;
   /**
    * @remarks
-   * The outbound bandwidth. Unit: bit/s.
+   * The outbound bandwidth, in bit/s.
    * 
    * @example
    * 88
@@ -160,7 +181,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   outBps?: number;
   /**
    * @remarks
-   * The outbound packet rate. Unit: packets per second.
+   * The outbound packet rate, in packets per second.
    * 
    * @example
    * 8
@@ -168,7 +189,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   outPps?: number;
   /**
    * @remarks
-   * The number of traffic packets.
+   * The number of packets.
    * 
    * @example
    * 66
@@ -187,12 +208,12 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * The province or state where the client is located.
    * 
    * @example
-   * Sichuan.
+   * Sichuan Province
    */
   province?: string;
   /**
    * @remarks
-   * The latency. Unit: ms.
+   * The latency, in **ms**.
    * 
    * @example
    * 23
@@ -224,10 +245,10 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The source Internet Service Provider (ISP).
+   * The source ISP.
    * 
    * @example
-   * China Mobile.
+   * China Mobile
    */
   sourceIsp?: string;
   /**
@@ -238,6 +259,13 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
    * 443
    */
   sourcePort?: string;
+  /**
+   * @remarks
+   * The source region.
+   * 
+   * @example
+   * cn-hangzhou
+   */
   sourceRegion?: string;
   /**
    * @remarks
@@ -249,7 +277,7 @@ export class GetNisNetworkRankingResponseBodyData extends $dara.Model {
   sourceZone?: string;
   /**
    * @remarks
-   * The instance ID of the virtual border router (VBR).
+   * The virtual border routing device (VBR) instance ID.
    * 
    * @example
    * vbr-sample*

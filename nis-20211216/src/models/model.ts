@@ -36,6 +36,7 @@ export { SendNapalStreamMessageResponseBodyTaskStatusMessageParts } from './Send
 export { SendNapalStreamMessageResponseBodyTaskStatusMessage } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTaskStatus } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTask } from './SendNapalStreamMessageResponseBody';
+export { SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifact } from './SendNapalStreamMessageResponseBody';
 export { SendNapalStreamMessageResponseBodyTaskArtifactUpdate } from './SendNapalStreamMessageResponseBody';

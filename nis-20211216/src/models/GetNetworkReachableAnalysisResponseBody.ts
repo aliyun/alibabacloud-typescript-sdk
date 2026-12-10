@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID (UID) of the Alibaba Cloud account.
+   * The user UID.
    * 
    * @example
    * 123147627844****
@@ -13,7 +13,7 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   aliUid?: number;
   /**
    * @remarks
-   * The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The creation time in ISO 8601 format (UTC).
    * 
    * @example
    * 2023-03-16T07:11:27Z
@@ -21,7 +21,7 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The network path ID.
+   * The path ID of the created network instance.
    * 
    * @example
    * np-2a1332214fa346b6****
@@ -29,7 +29,7 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   networkPathId?: string;
   /**
    * @remarks
-   * The parameters of the network path.
+   * The detailed parameters of the network path.
    * 
    * @example
    * {
@@ -42,7 +42,7 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   networkPathParameter?: string;
   /**
    * @remarks
-   * The ID of the task for analyzing network reachability.
+   * The ID of the network reachability analysis task.
    * 
    * @example
    * nra-8607514e71c1484****
@@ -50,7 +50,7 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   networkReachableAnalysisId?: string;
   /**
    * @remarks
-   * The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.
+   * The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.
    * 
    * @example
    * {
@@ -333,15 +333,11 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   networkReachableAnalysisResult?: string;
   /**
    * @remarks
-   * The state of the task for analyzing network reachability. Valid values:
-   * 
-   * - **init**: The task is in progress.
-   * 
-   * - **finish**: The task is complete.
-   * 
-   * - **error**: An analysis error occurred.
-   * 
-   * - **timeout**: The task timed out.
+   * The status of the network reachability analysis task. Valid values:
+   * - **init**: initializing.
+   * - **finish**: complete.
+   * - **error**: analysis error.
+   * - **timeout**: timed out.
    * 
    * @example
    * finish
@@ -350,10 +346,8 @@ export class GetNetworkReachableAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the network path is reachable. Valid values:
-   * 
-   * - **true**: The network path is reachable.
-   * 
-   * - **false**: The network path is unreachable.
+   * - **true**: reachable.
+   * - **false**: not reachable.
    * 
    * @example
    * true

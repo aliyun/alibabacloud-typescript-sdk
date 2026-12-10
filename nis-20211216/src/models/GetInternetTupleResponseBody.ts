@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetInternetTupleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The access point of Alibaba Cloud.
-   * 
-   * >  This parameter is valid only if you set **InstanceId** to the instance ID of an Anycast elastic IP address (EIP).
+   * The access point where traffic enters Alibaba Cloud. 
+   * > This parameter is valid only when **InstanceId** is an Anycast elastic IP address.
    * 
    * @example
    * cn-hongkong-pop
@@ -15,7 +14,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   accessRegion?: string;
   /**
    * @remarks
-   * The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The data timestamp in milliseconds.
    * 
    * @example
    * 1684373600099
@@ -23,7 +22,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   beginTime?: string;
   /**
    * @remarks
-   * The traffic volume. Unit: bytes.
+   * The traffic volume in bytes.
    * 
    * @example
    * 88
@@ -31,23 +30,23 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   byteCount?: number;
   /**
    * @remarks
-   * The local city.
+   * The city on the Alibaba Cloud side.
    * 
    * @example
-   * 南京市
+   * Hangzhou
    */
   cloudCity?: string;
   /**
    * @remarks
-   * The local country or region.
+   * The country or region on the Alibaba Cloud side.
    * 
    * @example
-   * 中国
+   * China
    */
   cloudCountry?: string;
   /**
    * @remarks
-   * The local IP address.
+   * The IP address on the Alibaba Cloud side.
    * 
    * @example
    * 112.74.XX.XX
@@ -55,15 +54,15 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   cloudIp?: string;
   /**
    * @remarks
-   * The local ISP.
+   * The Internet service provider (ISP) on the Alibaba Cloud side.
    * 
    * @example
-   * 移动
+   * China Mobile
    */
   cloudIsp?: string;
   /**
    * @remarks
-   * The local port.
+   * The port on the Alibaba Cloud side.
    * 
    * @example
    * 443
@@ -71,7 +70,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   cloudPort?: string;
   /**
    * @remarks
-   * The service code of the instance to which the local IP address belongs.
+   * The product code of the instance associated with the Alibaba Cloud IP address.
    * 
    * @example
    * EIP
@@ -79,18 +78,17 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   cloudProduct?: string;
   /**
    * @remarks
-   * The local province.
+   * The province on the Alibaba Cloud side.
    * 
    * @example
-   * 江苏省
+   * Zhejiang
    */
   cloudProvince?: string;
   /**
    * @remarks
-   * The direction of Internet traffic. Valid values:
-   * 
-   * *   **in**: inbound
-   * *   **out**: outbound
+   * The traffic direction. Valid values:
+   * - **in**: Inbound traffic to Alibaba Cloud. 
+   * - **out**: Outbound traffic from Alibaba Cloud.
    * 
    * @example
    * in
@@ -98,7 +96,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The inbound traffic volume. Unit: bytes.
+   * The inbound traffic volume to Alibaba Cloud. Unit: bytes.
    * 
    * @example
    * 88
@@ -106,7 +104,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   inByteCount?: number;
   /**
    * @remarks
-   * The number of inbound disordered packets.
+   * The number of inbound out-of-order packets to Alibaba Cloud.
    * 
    * @example
    * 2
@@ -114,7 +112,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   inOutOrderCount?: number;
   /**
    * @remarks
-   * The number of inbound packets.
+   * The number of inbound traffic packets to Alibaba Cloud.
    * 
    * @example
    * 33
@@ -122,7 +120,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   inPacketCount?: number;
   /**
    * @remarks
-   * The number of inbound repeated packets.
+   * The number of inbound retransmitted packets to Alibaba Cloud.
    * 
    * @example
    * 0
@@ -130,7 +128,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   inRetranCount?: number;
   /**
    * @remarks
-   * The ID of the instance to which the local IP address belongs.
+   * The instance ID associated with the Alibaba Cloud IP address.
    * 
    * @example
    * eip-sample*
@@ -138,23 +136,23 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The remote city. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+   * The peer city. This value is mostly empty when **OtherCountry** is outside China.
    * 
    * @example
-   * 奥斯汀
+   * Austin
    */
   otherCity?: string;
   /**
    * @remarks
-   * The remote country or region.
+   * The peer country or region.
    * 
    * @example
-   * 美国
+   * United States
    */
   otherCountry?: string;
   /**
    * @remarks
-   * The remote IP address.
+   * The peer IP address.
    * 
    * @example
    * 122.112.XX.XX
@@ -162,7 +160,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   otherIp?: string;
   /**
    * @remarks
-   * The remote ISP.
+   * The peer ISP.
    * 
    * @example
    * amazon.com
@@ -170,7 +168,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   otherIsp?: string;
   /**
    * @remarks
-   * The remote port.
+   * The peer port.
    * 
    * @example
    * 40002
@@ -178,7 +176,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   otherPort?: string;
   /**
    * @remarks
-   * The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.
+   * The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.
    * 
    * @example
    * ECS
@@ -186,15 +184,15 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   otherProduct?: string;
   /**
    * @remarks
-   * The remote province. In most cases, this parameter is empty if you set **OtherCountry** to a country except China.
+   * The peer province. This value is mostly empty when **OtherCountry** is outside China.
    * 
    * @example
-   * 得克萨斯州
+   * Texas
    */
   otherProvince?: string;
   /**
    * @remarks
-   * The outbound traffic volume. Unit: bytes.
+   * The outbound traffic volume from Alibaba Cloud. Unit: bytes.
    * 
    * @example
    * 66
@@ -202,7 +200,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   outByteCount?: number;
   /**
    * @remarks
-   * The number of disordered packets.
+   * The number of out-of-order packets.
    * 
    * @example
    * 1
@@ -210,7 +208,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   outOrderCount?: number;
   /**
    * @remarks
-   * The number of outbound disordered packets.
+   * The number of outbound out-of-order packets from Alibaba Cloud.
    * 
    * @example
    * 1
@@ -218,7 +216,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   outOutOrderCount?: number;
   /**
    * @remarks
-   * The number of outbound packets.
+   * The number of outbound traffic packets from Alibaba Cloud.
    * 
    * @example
    * 22
@@ -226,7 +224,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   outPacketCount?: number;
   /**
    * @remarks
-   * The number of outbound repeated packets.
+   * The number of outbound retransmitted packets from Alibaba Cloud.
    * 
    * @example
    * 1
@@ -234,7 +232,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   outRetranCount?: number;
   /**
    * @remarks
-   * The number of packets.
+   * The number of traffic packets.
    * 
    * @example
    * 66
@@ -258,7 +256,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
   retransmitRate?: number;
   /**
    * @remarks
-   * The round-trip time (RTT). Unit: milliseconds.
+   * The round-trip time (RTT). Unit: us.
    * 
    * @example
    * 10000
@@ -350,7 +348,7 @@ export class GetInternetTupleResponseBodyData extends $dara.Model {
 export class GetInternetTupleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ranking result of Internet traffic data.
+   * The ranked list of Internet traffic details.
    */
   data?: GetInternetTupleResponseBodyData[];
   /**

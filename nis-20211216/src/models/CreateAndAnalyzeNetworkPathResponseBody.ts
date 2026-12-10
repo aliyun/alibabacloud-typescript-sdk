@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAndAnalyzeNetworkPathResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task for analyzing network reachability that you initiated.
+   * The ID of the initiated network reachability analysis task.
    * 
    * @example
    * nra-dfe9e53d2b524568****
@@ -53,7 +53,7 @@ export class CreateAndAnalyzeNetworkPathResponseBody extends $dara.Model {
   sourcePort?: string;
   /**
    * @remarks
-   * The type of the source resource.
+   * The source resource type.
    * 
    * @example
    * ecs
@@ -85,7 +85,7 @@ export class CreateAndAnalyzeNetworkPathResponseBody extends $dara.Model {
   targetPort?: string;
   /**
    * @remarks
-   * The type of the destination resource.
+   * The destination resource type.
    * 
    * @example
    * ecs

@@ -23,7 +23,7 @@ export class DescribeNisInspectionReportCheckItemsShrinkRequest extends $dara.Mo
   inspectionReportId?: string;
   /**
    * @remarks
-   * The language of the content. Valid values: zh-CN and en-US.
+   * The language. Valid values: zh-CN and en-US.
    * 
    * @example
    * zh-CN
@@ -31,7 +31,7 @@ export class DescribeNisInspectionReportCheckItemsShrinkRequest extends $dara.Mo
   language?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+   * The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -39,7 +39,7 @@ export class DescribeNisInspectionReportCheckItemsShrinkRequest extends $dara.Mo
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Set this parameter to the NextToken value returned from the previous call.
+   * The query token. The value is the NextToken parameter value returned by the previous API call.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve
@@ -52,7 +52,7 @@ export class DescribeNisInspectionReportCheckItemsShrinkRequest extends $dara.Mo
   resourceTypeShrink?: string;
   /**
    * @remarks
-   * A collection of risk levels.
+   * The risk levels.
    */
   riskLevelShrink?: string;
   static names(): { [key: string]: string } {

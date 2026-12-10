@@ -15,7 +15,7 @@ export class ListNisInspectionTaskReportsRequest extends $dara.Model {
   inspectionTaskId?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class ListNisInspectionTaskReportsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first query.
+   * The pagination token returned from the previous request. Do not specify this parameter for the first request.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj

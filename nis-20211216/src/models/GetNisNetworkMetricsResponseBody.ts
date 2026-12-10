@@ -45,7 +45,7 @@ export class GetNisNetworkMetricsResponseBodyDataMetrics extends $dara.Model {
 export class GetNisNetworkMetricsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The collection of metric trends data.
+   * The metric trends collection.
    */
   metrics?: GetNisNetworkMetricsResponseBodyDataMetrics[];
   /**

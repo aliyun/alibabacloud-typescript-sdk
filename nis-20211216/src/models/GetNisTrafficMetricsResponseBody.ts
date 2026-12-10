@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNisTrafficMetricsResponseBodyMetricStatics extends $dara.Model {
   /**
    * @remarks
-   * The timestamp of the data point, in milliseconds.
+   * The millisecond timestamp of the data.
    * 
    * @example
    * 1785219000000
@@ -45,7 +45,7 @@ export class GetNisTrafficMetricsResponseBodyMetricStatics extends $dara.Model {
 export class GetNisTrafficMetricsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned per page or per query. In VPC scenarios, this represents the paging size. In TR and Internet Shared Bandwidth scenarios, this represents the SQL query limit.
+   * The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.
    * 
    * @example
    * 1440
@@ -58,7 +58,7 @@ export class GetNisTrafficMetricsResponseBody extends $dara.Model {
   metricStatics?: GetNisTrafficMetricsResponseBodyMetricStatics[];
   /**
    * @remarks
-   * The paging token for the next page. Paging is supported only in VPC scenarios. An empty value indicates that no more pages exist. This field is typically not returned in TR and Internet Shared Bandwidth scenarios.
+   * The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.
    * 
    * @example
    * qqt9NJ3/AWeMXCntK4Kyhrt0QclAmfbtYB4899hEUzVNEo/F148UPCh2itDku111
@@ -82,15 +82,15 @@ export class GetNisTrafficMetricsResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * **Unit and MetricName mapping**
+   * **Mapping between Unit and MetricName**
    * 
    * - Bandwidth  
    *   - Unit: Bits/Second  
-   *   - Description: bits per second.
+   *   - Description: Bits per second.
    * 
    * - PacketsRate  
    *   - Unit: Packets/Second  
-   *   - Description: packets per second.
+   *   - Description: Packets per second.
    * 
    * - RoundTripTime  
    *   - Unit: MicroSecond  
@@ -98,19 +98,19 @@ export class GetNisTrafficMetricsResponseBody extends $dara.Model {
    * 
    * - BandwidthUtilization  
    *   - Unit: Percent  
-   *   - Description: bandwidth utilization.
+   *   - Description: Bandwidth utilization.
    * 
    * - PacketsLostNoRouteRate  
    *   - Unit: PacketsLostNoRouteRate  
-   *   - Description: rate of packets dropped due to no route.
+   *   - Description: Rate of packets dropped due to no route.
    * 
    * - PacketsLostBlackholeRate  
    *   - Unit: PacketsLostBlackholeRate  
-   *   - Description: rate of packets dropped due to blackhole routing.
+   *   - Description: Rate of packets dropped due to blackhole routing.
    * 
    * - PacketsLostTTLExpiredRate  
    *   - Unit: PacketsLostTTLExpiredRate  
-   *   - Description: rate of packets dropped due to TTL expiration.
+   *   - Description: Rate of packets dropped due to TTL expiration.
    * 
    * @example
    * Bits/Second

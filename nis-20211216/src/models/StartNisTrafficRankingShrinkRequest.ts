@@ -17,20 +17,20 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
    * @remarks
    * The network traffic direction based on Alibaba Cloud resources.
    * 
-   * In: Traffic flowing into the target resource.
-   * Out: Traffic flowing out of the target resource.
+   * In: inbound traffic to the destination resource.
+   * Out: outbound traffic from the destination resource.
    * 
-   * - VPC flow log scenario (`TraffficScenario = VpcFlowLogAll` / `VpcFlowLogInternet`):
-   *   - In: Traffic flowing into the ENI.
-   *   - Out: Traffic flowing out of the ENI.
+   * - VPC flow log scenario (TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet):
+   *   - In: inbound traffic to the ENI.
+   *   - Out: outbound traffic from the ENI.
    * 
-   * - TR flow log scenario (`TraffficScenario = TRFlowlog`):
-   *   - In: Traffic flowing into the TR.
-   *   - Out: Traffic flowing out of the TR.
+   * - TR flow log scenario (TrafficScenario = TRFlowLog):
+   *   - In: inbound traffic to the transit router.
+   *   - Out: outbound traffic from the transit router.
    * 
-   * - Internet Shared Bandwidth metric analysis scenario (`TraffficScenario = CbwpMetric`):
-   *   - In: Traffic flowing into the EIP.
-   *   - Out: Traffic flowing out of the EIP.
+   * - Internet Shared Bandwidth metric analysis scenario (TrafficScenario = CbwpMetric):
+   *   - In: inbound traffic to the EIP.
+   *   - Out: outbound traffic from the EIP.
    * 
    * This parameter is required.
    * 
@@ -50,17 +50,17 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Specifies additional filter conditions for focused network traffic analysis.
+   * The filter conditions used to perform focused network traffic analysis.
    */
   filterShrink?: string;
   /**
    * @remarks
-   * Specifies multiple traffic dimensions for aggregation and sorting.
+   * The dimensions based on which traffic is aggregated and sorted.
    */
   groupByShrink?: string;
   /**
    * @remarks
-   * The language. Valid values: zh-CN, en-US.
+   * The language. Valid values: zh-CN and en-US.
    * 
    * @example
    * zh-CN
@@ -68,7 +68,7 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The page size. Valid values: 1 to 100. Default value: 20.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -76,7 +76,7 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. Leave this parameter empty for the first query or when no more results are available. If a next query exists, set this value to the NextToken value returned by the previous API call.
+   * The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+
@@ -84,25 +84,25 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Based on the `TrafficScenario` field, the following metrics are supported for ranking traffic:
+   * You can rank traffic by the following metrics based on the TrafficScenario parameter:
    * 
-   * - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
-   *   - `Bytes`: Bandwidth
-   *   - `Packets`: Packets
-   *   - `RoundTripTime`: TCP RTT
+   * - TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
+   *   - Bytes: bandwidth.
+   *   - Packets: number of packets.
+   *   - RoundTripTime: TCP RTT.
    * 
-   * - `TrafficScenario = TRFlowlog` (TR flow log scenario):
-   *   - `Bytes`: Bandwidth
-   *   - `Packets`: Packets
-   *   - `PacketsLostNoRoute`: Packet loss due to no routing
-   *   - `PacketsLostBlackhole`: Packet loss due to blackhole routing
-   *   - `PacketsLostTTLExpired`: Packet loss due to TTL timeout
-   *   - `BytesIncrease`: Bandwidth increase
-   *   - `BytesIncreaseRatio`: Bandwidth increase ratio
+   * - TrafficScenario = TRFlowLog (TR flow log scenario):
+   *   - Bytes: bandwidth.
+   *   - Packets: number of packets.
+   *   - PacketsLostNoRoute: packet loss due to missing routing.
+   *   - PacketsLostBlackhole: packet loss due to blackhole routing.
+   *   - PacketsLostTTLExpired: packet loss due to TTL timeout.
+   *   - BytesIncrease: bandwidth increase.
+   *   - BytesIncreaseRatio: bandwidth increase ratio.
    * 
-   * - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
-   *   - `Bytes`: Bandwidth
-   *   - `Packets`: Packets
+   * - TrafficScenario = CbwpMetric (Internet Shared Bandwidth metric analysis scenario):
+   *   - Bytes: bandwidth.
+   *   - Packets: number of packets.
    * 
    * This parameter is required.
    * 
@@ -112,7 +112,7 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The region where the resource resides.
+   * The region where the resource is deployed.
    * 
    * This parameter is required.
    * 
@@ -122,9 +122,9 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   regionNo?: string;
   /**
    * @remarks
-   * The sorting method for network traffic analysis. Valid values:
-   * - ASC: Sorts in ascending order.
-   * - DESC: Sorts in descending order.
+   * The sorting order for network traffic analysis. Valid values:
+   * - ASC: Ascending order.
+   * - DESC: Descending order.
    * 
    * @example
    * Desc
@@ -134,23 +134,21 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
    * @remarks
    * The storage bucket precision property.
    * 
-   * The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) and long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis instance.
+   * The storage bucket precision is used to query the specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.
    * 
-   * - The storage precision supported by the corresponding tuple of the network traffic analysis instance:
-   *   - `1`: In minutes (1 minute)
-   *   - `10`: In minutes (10 minutes)
-   *   - `60`: In minutes (60 minutes, or 1 hour)
-   *   - `1440`: In minutes (1440 minutes, or 1 day)
+   * - The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:
+   *   - `1`: Minutes (1 minute).
+   *   - `10`: Minutes (10 minutes).
+   *   - `60`: Minutes (60 minutes, or 1 hour).
+   *   - `1440`: Minutes (1440 minutes, or 1 day).
    * 
-   * - The storage bucket precision can be used for two typical purposes:
-   *   - High-precision traffic statistics: Aggregation at 1-minute, 10-minute, or 60-minute intervals.
-   *   - Long-epoch traffic statistics: Aggregation at 1440-minute (1-day) intervals.
+   * - The storage bucket precision is active for two typical purposes:
+   *   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
    * 
-   * - Pass a value for this field during the query to specify the storage aggregation epoch. For example:
-   *   - Pass `10`: Queries short-epoch data aggregated at 10-minute granularity.
-   *   - Pass `1440`: Queries long-epoch data aggregated at 1-day granularity.
-   * 
-   * Note: The active storage precision values depend on the configuration of the network traffic analysis instance.
+   * - When querying, pass a value to this field to specify the storage aggregation epoch to query. Examples:
+   *   - Pass `10`: Query short-epoch data with a 10-minute aggregation granularity.
+   *   - Pass `1440`: Query long-epoch data with a 1-day aggregation granularity.
    * 
    * @example
    * 10
@@ -158,9 +156,7 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   storageInterval?: number;
   /**
    * @remarks
-   * The number of entries for the network traffic analysis sorting query.
-   * 
-   * You can specify a custom number. If this field is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance capacity of the network traffic analysis feature.
+   * The number of entries to return for the traffic sorting query. You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance support range of network traffic analysis data.
    * 
    * @example
    * 10
@@ -168,7 +164,7 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   topN?: number;
   /**
    * @remarks
-   * The ID of the network traffic analysis instance.
+   * The ID of the network traffic analysis analyzer.
    * 
    * This parameter is required.
    * 
@@ -178,11 +174,11 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   trafficAnalyzerId?: string;
   /**
    * @remarks
-   * Supported analysis scenarios: 
+   * The supported analysis scenarios: 
    * 
    * - All VPC flow log analysis
-   * - Public VPC flow log analysis
-   * - All TR flow log analysis
+   * - Public network VPC flow log analysis
+   * - All transit router (TR) flow log analysis
    * - Internet Shared Bandwidth metric analysis
    * 
    * This parameter is required.
@@ -193,13 +189,13 @@ export class StartNisTrafficRankingShrinkRequest extends $dara.Model {
   trafficScenario?: string;
   /**
    * @remarks
-   * The storage aggregation dimension of the network traffic analysis instance.
+   * The traffic storage aggregation dimension.
    * 
-   * Based on the TraffficScenario:
+   * Based on the TrafficScenario parameter:
    * 
-   * - VpcFlowLogAll/VpcFlowLog: Required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis instance.
+   * - VpcFlowLogAll or VpcFlowLog: required. This parameter is used to specify a specific storage aggregation view, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
    * 
-   * - TRFlowLog/CbwpMetric: Optional. Automatically adapts based on the storage aggregation property of the network traffic analysis instance.
+   * - TRFlowLog or CbwpMetric: optional. The dimension is automatically adapted based on the storage aggregation property of the network traffic analysis analyzer.
    * 
    * @example
    * Tuple1

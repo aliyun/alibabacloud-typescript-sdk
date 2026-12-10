@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartNisTrafficRankingResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result ID of this traffic ranking analysis. Call the DescribeNisTrafficRanking operation to obtain the final analysis result.
+   * The result ID of the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.
    * 
    * @example
    * task-6462a7b4c4a54b****

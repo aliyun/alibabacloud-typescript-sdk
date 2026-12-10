@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   /**
    * @remarks
-   * The number of concurrent connections. Unit: connections.
+   * The number of Concurrent Connections.
    * 
    * @example
    * 8
@@ -13,7 +13,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   activeSessionCount?: number;
   /**
    * @remarks
-   * The inbound data transfer. Unit: bit/s.
+   * The inbound traffic. Unit: bit/s.
    * 
    * @example
    * 100
@@ -21,7 +21,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   inBps?: number;
   /**
    * @remarks
-   * This field is reserved and not in use.
+   * A reserved field. Not currently in use.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   inFlowPerMinute?: number;
   /**
    * @remarks
-   * The inbound packet forwarding rate. Unit: packets per second.
+   * The inbound packet rate. Unit: packets per second.
    * 
    * @example
    * 10
@@ -45,7 +45,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The new connection creation rate. Unit: connections per second.
+   * The number of New Connections. Unit: connections per second.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   newSessionPerSecond?: number;
   /**
    * @remarks
-   * The outbound data transfer. Unit: bit/s.
+   * The outbound traffic. Unit: bit/s.
    * 
    * @example
    * 200
@@ -61,7 +61,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   outBps?: number;
   /**
    * @remarks
-   * This field is reserved and not in use.
+   * A reserved field. Not currently in use.
    * 
    * @example
    * 10
@@ -69,7 +69,7 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
   outFlowPerMinute?: number;
   /**
    * @remarks
-   * The outbound packet forwarding rate. Unit: packets per second.
+   * The outbound packet rate. Unit: packets per second.
    * 
    * @example
    * 20
@@ -115,10 +115,9 @@ export class GetNatTopNResponseBodyNatGatewayTopN extends $dara.Model {
 export class GetNatTopNResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.
-   * 
-   * *   **true**: activated
-   * *   **false**: not activated
+   * Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.
+   * - **true**: Enabled.
+   * - **false**: Not enabled.
    * 
    * @example
    * true
@@ -126,12 +125,12 @@ export class GetNatTopNResponseBody extends $dara.Model {
   isTopNOpen?: boolean;
   /**
    * @remarks
-   * An array of statistics about real-time SNAT performance ranking.
+   * The array of real-time SNAT forwarding data rankings for the NAT gateway.
    */
   natGatewayTopN?: GetNatTopNResponseBodyNatGatewayTopN[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 77C512B5-12f3-f892-BD94-88A98271C1A0

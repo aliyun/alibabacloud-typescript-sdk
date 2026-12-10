@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNisInspectionTaskResponseBodyCheckResourceList extends $dara.Model {
   /**
    * @remarks
-   * The inspection rule.
+   * The inspection rules.
    * 
    * @example
    * CheckAll
@@ -13,7 +13,7 @@ export class DescribeNisInspectionTaskResponseBodyCheckResourceList extends $dar
   checkScope?: string;
   /**
    * @remarks
-   * The resource type.
+   * The type of the resource.
    * 
    * @example
    * EIP
@@ -45,20 +45,20 @@ export class DescribeNisInspectionTaskResponseBodyCheckResourceList extends $dar
 export class DescribeNisInspectionTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the inspected resources.
+   * The resource configurations for the inspection.
    */
   checkResourceList?: DescribeNisInspectionTaskResponseBodyCheckResourceList[];
   /**
    * @remarks
-   * The time when the task was created.
+   * The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
    * 
    * @example
-   * 2024-07-01 10:00:57
+   * 2025-04-15T03:20:03Z
    */
   createTime?: string;
   /**
    * @remarks
-   * The inspection interval. The unit is **day**.
+   * The execution interval of the inspection. Unit: **days**.
    * 
    * @example
    * 1
@@ -74,7 +74,7 @@ export class DescribeNisInspectionTaskResponseBody extends $dara.Model {
   inspectionName?: string;
   /**
    * @remarks
-   * The type of inspection plan for the task. Valid values: basic and customized.
+   * The category of the inspection plan used by the inspection task. Valid values: basic and customized.
    * 
    * @example
    * basic
@@ -90,10 +90,10 @@ export class DescribeNisInspectionTaskResponseBody extends $dara.Model {
   inspectionTaskId?: string;
   /**
    * @remarks
-   * The time when the inspection task was triggered.
+   * The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
    * 
    * @example
-   * 2024-07-01 15:15:57
+   * 2025-04-15T03:20:04Z
    */
   inspectionTriggerTime?: string;
   /**
@@ -106,15 +106,15 @@ export class DescribeNisInspectionTaskResponseBody extends $dara.Model {
   lastUpdateReportId?: string;
   /**
    * @remarks
-   * The time when the task was last updated.
+   * The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
    * 
    * @example
-   * 2024-07-01 10:00:59
+   * 2026-08-18T04:06:42Z
    */
   lastUpdateTime?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A7F0D6EC-E19E-58AC-AC9F-08036763960F
@@ -122,15 +122,15 @@ export class DescribeNisInspectionTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The running status of the task.
+   * The running status of the task. Valid values:
    * 
-   * Creating
+   * - Creating: The task is being created.
    * 
-   * Active
+   * - Active: The task is enabled.
    * 
-   * Running
+   * - Running: The task is running.
    * 
-   * Inactive
+   * - Inactive: The task is disabled.
    * 
    * @example
    * Active

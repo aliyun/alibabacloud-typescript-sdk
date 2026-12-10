@@ -35,7 +35,7 @@ export class ListNisInspectionResourceTypeResponseBodyResourceTypeList extends $
 export class ListNisInspectionResourceTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D5E98683-355B-5867-8D3D-A24755F6895B
@@ -43,7 +43,7 @@ export class ListNisInspectionResourceTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource types for inspection.
+   * The inspection resource types.
    */
   resourceTypeList?: ListNisInspectionResourceTypeResponseBodyResourceTypeList[];
   static names(): { [key: string]: string } {

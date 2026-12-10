@@ -6,12 +6,11 @@ export class CreateAndAnalyzeNetworkPathRequest extends $dara.Model {
   /**
    * @remarks
    * The protocol type. Valid values:
+   * - **tcp**: Transmission Control Protocol (TCP).
+   * - **udp**: User Datagram Protocol (UDP).
+   * - **icmp**: Internet Control Message Protocol (ICMP).
    * 
-   * - **tcp**: Transmission Control Protocol (TCP)
-   * 
-   * - **udp**: User Datagram Protocol (UDP)
-   * 
-   * - **icmp**: Internet Control Message Protocol (ICMP)
+   * > The Protocol parameter is required when you call this operation.
    * 
    * @example
    * tcp
@@ -19,7 +18,7 @@ export class CreateAndAnalyzeNetworkPathRequest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The ID of the region for which you want to initiate a task for analyzing network reachability.
+   * The ID of the region where you want to initiate the network reachability analysis task.
    * 
    * @example
    * cn-shanghai
@@ -53,17 +52,12 @@ export class CreateAndAnalyzeNetworkPathRequest extends $dara.Model {
   sourcePort?: number;
   /**
    * @remarks
-   * The type of the source resource. Valid values:
-   * 
-   * - **ecs**: the Elastic Compute Service (ECS) instance
-   * 
-   * - **internetIp**: the public IP address
-   * 
-   * - **vsw**: the vSwitch
-   * 
-   * - **vpn**: the VPN gateway
-   * 
-   * - **vbr**: the virtual border router (VBR)
+   * The source resource type. Valid values:
+   * - **ecs**: Elastic Compute Service (ECS) instance.
+   * - **internetIp**: public IP address.
+   * - **vsw**: vSwitch.
+   * - **vpn**: VPN gateway.
+   * - **vbr**: virtual border router (VBR).
    * 
    * This parameter is required.
    * 
@@ -74,6 +68,8 @@ export class CreateAndAnalyzeNetworkPathRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the destination resource.
+   * 
+   * > The TargetId parameter is required when you call this operation.
    * 
    * @example
    * i-m5eactvw7wtpktv5****
@@ -97,19 +93,15 @@ export class CreateAndAnalyzeNetworkPathRequest extends $dara.Model {
   targetPort?: number;
   /**
    * @remarks
-   * The type of the destination resource. Valid values:
+   * The destination resource type. Valid values:
+   * - **ecs**: Elastic Compute Service (ECS) instance. 
+   * - **internetIp**: public IP address.
+   * - **vsw**: vSwitch.
+   * - **vpn**: VPN gateway.
+   * - **vbr**: virtual border router (VBR).
+   * - **clb**: Classic Load Balancer (CLB).
    * 
-   * - **ecs**: the ECS instance
-   * 
-   * - **internetIp**: the public IP address
-   * 
-   * - **vsw**: the vSwitch
-   * 
-   * - **vpn**: the VPN gateway
-   * 
-   * - **vbr**: the VBR
-   * 
-   * - **clb**: the Classic Load Balancer (CLB) instance
+   * > The TargetType parameter is required when you call this operation.
    * 
    * @example
    * ecs

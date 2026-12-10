@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNisInspectionRecommendationResourcesResponseBodyResourceList extends $dara.Model {
   /**
    * @remarks
-   * The details of the abnormal item.
+   * The details of the exception information.
    * 
    * @example
    * {ResourceId: "ngw-p0wn04hi4****q2us6q7q"}
@@ -13,7 +13,7 @@ export class DescribeNisInspectionRecommendationResourcesResponseBodyResourceLis
   analysisData?: string;
   /**
    * @remarks
-   * The ID of the abnormal instance.
+   * The instance ID.
    * 
    * @example
    * ngw-p0wn04hi4****q2us6q7q
@@ -24,7 +24,7 @@ export class DescribeNisInspectionRecommendationResourcesResponseBodyResourceLis
    * The name of the instance.
    * 
    * @example
-   * Public NAT gateway
+   * Internet NAT gateway
    */
   resourceName?: string;
   static names(): { [key: string]: string } {
@@ -63,7 +63,7 @@ export class DescribeNisInspectionRecommendationResourcesResponseBody extends $d
   inspectionReportId?: string;
   /**
    * @remarks
-   * The maximum number of entries returned on each page. Maximum value: 100. Default value: 20.
+   * The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -71,7 +71,7 @@ export class DescribeNisInspectionRecommendationResourcesResponseBody extends $d
   maxResults?: number;
   /**
    * @remarks
-   * The token to start the next query.
+   * The token used to start the next query.
    * 
    * @example
    * qt0DqY2lXxwBt9/ROQoS/7J9p90D1vF2vFbwzb/1oSWr3AxcM6/KpObZ7Z1PZdcV

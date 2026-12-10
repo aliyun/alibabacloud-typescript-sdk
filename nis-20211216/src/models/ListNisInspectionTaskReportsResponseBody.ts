@@ -40,7 +40,7 @@ export class ListNisInspectionTaskReportsResponseBody extends $dara.Model {
   inspectionReportList?: ListNisInspectionTaskReportsResponseBodyInspectionReportList[];
   /**
    * @remarks
-   * The number of entries returned per page. Valid values: 1 to 100. Default value: 20.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -48,7 +48,7 @@ export class ListNisInspectionTaskReportsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that no more results are available.
+   * The pagination token for the next query. This field is empty if it is the first query or no more results are available. If more results are available, this field contains the NextToken value returned from the previous API call.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj
@@ -56,7 +56,7 @@ export class ListNisInspectionTaskReportsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0D213AF9-7B8A-51A8-B411-2D797A1A447B
@@ -64,7 +64,7 @@ export class ListNisInspectionTaskReportsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 34

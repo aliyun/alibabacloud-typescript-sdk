@@ -7,9 +7,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNetworkPathRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+   * The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
-   * You can add up to 20 tags in each call.
+   * You can add up to 20 tags in a single call.
    * 
    * @example
    * role
@@ -17,9 +17,9 @@ export class CreateNetworkPathRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+   * The tag value. You can specify up to 20 tag values. The value can be an empty string.
    * 
-   * The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `aliyun` or `acs:`.
+   * The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * ops
@@ -54,12 +54,12 @@ export class CreateNetworkPathRequest extends $dara.Model {
    * The description of the network path.
    * 
    * @example
-   * Analysis ECS to ECS path
+   * Analyze ECS-to-ECS path
    */
   networkPathDescription?: string;
   /**
    * @remarks
-   * The name of the network path.
+   * The name of the path.
    * 
    * This parameter is required.
    * 
@@ -70,12 +70,11 @@ export class CreateNetworkPathRequest extends $dara.Model {
   /**
    * @remarks
    * The protocol type. Valid values:
+   * - **tcp**: Transmission Control Protocol (TCP).
+   * - **udp**: User Datagram Protocol (UDP).
+   * - **icmp**: Internet Control Message Protocol (ICMP).
    * 
-   * - **tcp**: Transmission Control Protocol (TCP)
-   * 
-   * - **udp**: User Datagram Protocol (UDP)
-   * 
-   * - **icmp**: Internet Control Message Protocol (ICMP)
+   * > You must specify the Protocol parameter when you call this operation.
    * 
    * @example
    * tcp
@@ -83,7 +82,7 @@ export class CreateNetworkPathRequest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The region ID of the network path that you want to create.
+   * The ID of the region where the network analysis path is created.
    * 
    * @example
    * cn-hangzhou
@@ -91,12 +90,20 @@ export class CreateNetworkPathRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The resource group to which the path belongs.
    * 
    * @example
    * rg-acfm27qsxjj****
    */
   resourceGroupId?: string;
+  /**
+   * @remarks
+   * The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  sourceAliUid?: number;
   /**
    * @remarks
    * The ID of the source resource.
@@ -112,7 +119,7 @@ export class CreateNetworkPathRequest extends $dara.Model {
    * The source IP address.
    * 
    * @example
-   * 172.17.XX.XX
+   * 172.17.0.10
    */
   sourceIpAddress?: string;
   /**
@@ -126,16 +133,11 @@ export class CreateNetworkPathRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the source resource. Valid values:
-   * 
-   * - **ecs**: the Elastic Compute Service (ECS) instance
-   * 
-   * - **internetIp**: the public IP address
-   * 
-   * - **vsw**: the vSwitch
-   * 
-   * - **vpn**: the VPN gateway
-   * 
-   * - **vbr**: the virtual border router (VBR)
+   * - **ecs**: Elastic Compute Service (ECS) instance.
+   * - **internetIp**: public IP address.
+   * - **vsw**: vSwitch.
+   * - **vpn**: VPN gateway.
+   * - **vbr**: Virtual Border Router (VBR).
    * 
    * This parameter is required.
    * 
@@ -145,12 +147,24 @@ export class CreateNetworkPathRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The tags to add to the resource.
+   * The list of tags.
+   * 
+   * @example
+   * [{"Key":"role","Value":"ops"}]
    */
   tag?: CreateNetworkPathRequestTag[];
   /**
    * @remarks
+   * The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+   * 
+   * @example
+   * 1234567890123457
+   */
+  targetAliUid?: number;
+  /**
+   * @remarks
    * The ID of the destination resource.
+   * > You must specify the TargetId parameter when you call this operation.
    * 
    * @example
    * i-bp13d0e064gubm****
@@ -161,7 +175,7 @@ export class CreateNetworkPathRequest extends $dara.Model {
    * The destination IP address.
    * 
    * @example
-   * 192.168.XX.XX
+   * 192.168.0.20
    */
   targetIpAddress?: string;
   /**
@@ -175,23 +189,27 @@ export class CreateNetworkPathRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the destination resource. Valid values:
+   * - **ecs**: Elastic Compute Service (ECS) instance. 
+   * - **internetIp**: public IP address.
+   * - **vsw**: vSwitch.
+   * - **vpn**: VPN gateway.
+   * - **vbr**: Virtual Border Router (VBR).
+   * - **clb**: Classic Load Balancer (CLB) instance.
    * 
-   * - **ecs**: the ECS instance
-   * 
-   * - **internetIp**: the public IP address
-   * 
-   * - **vsw**: the vSwitch
-   * 
-   * - **vpn**: the VPN gateway
-   * 
-   * - **vbr**: the VBR
-   * 
-   * - **clb**: the Classic Load Balancer (CLB) instance
+   * > You must specify the TargetType parameter when you call this operation.
    * 
    * @example
    * ecs
    */
   targetType?: string;
+  /**
+   * @remarks
+   * Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.
+   * 
+   * @example
+   * true
+   */
+  useMultiAccount?: boolean;
   static names(): { [key: string]: string } {
     return {
       networkPathDescription: 'NetworkPathDescription',
@@ -199,15 +217,18 @@ export class CreateNetworkPathRequest extends $dara.Model {
       protocol: 'Protocol',
       regionId: 'RegionId',
       resourceGroupId: 'ResourceGroupId',
+      sourceAliUid: 'SourceAliUid',
       sourceId: 'SourceId',
       sourceIpAddress: 'SourceIpAddress',
       sourcePort: 'SourcePort',
       sourceType: 'SourceType',
       tag: 'Tag',
+      targetAliUid: 'TargetAliUid',
       targetId: 'TargetId',
       targetIpAddress: 'TargetIpAddress',
       targetPort: 'TargetPort',
       targetType: 'TargetType',
+      useMultiAccount: 'UseMultiAccount',
     };
   }
 
@@ -218,15 +239,18 @@ export class CreateNetworkPathRequest extends $dara.Model {
       protocol: 'string',
       regionId: 'string',
       resourceGroupId: 'string',
+      sourceAliUid: 'number',
       sourceId: 'string',
       sourceIpAddress: 'string',
       sourcePort: 'number',
       sourceType: 'string',
       tag: { 'type': 'array', 'itemType': CreateNetworkPathRequestTag },
+      targetAliUid: 'number',
       targetId: 'string',
       targetIpAddress: 'string',
       targetPort: 'number',
       targetType: 'string',
+      useMultiAccount: 'boolean',
     };
   }
 

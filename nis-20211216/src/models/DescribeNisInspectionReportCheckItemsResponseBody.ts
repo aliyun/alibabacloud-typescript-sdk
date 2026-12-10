@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultList extends $dara.Model {
   /**
    * @remarks
-   * The number of risks at the specified risk level in the inspection report.
+   * The number of risks at the corresponding level in the inspection report.
    * 
    * @example
    * 0
@@ -14,14 +14,10 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheck
   /**
    * @remarks
    * The risk level. Valid values:
-   * 
-   * - **HighRisk**
-   * 
-   * - **MediumRisk**
-   * 
-   * - **LowRisk**
-   * 
-   * - **NoRisk**
+   * - **HighRisk**: High risk.
+   * - **MediumRisk**: Medium risk.
+   * - **LowRisk**: Low risk.
+   * - **NoRisk**: No risk.
    * 
    * @example
    * LowRisk
@@ -56,15 +52,15 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecom
    * The description of the abnormal item.
    * 
    * @example
-   * Multiple cross-zone resources share a single NAT gateway.
+   * Multiple cross-zone resources share a single NAT gateway
    */
   abnormality?: string;
   /**
    * @remarks
-   * The metadata of the resource that corresponds to the abnormal item.
+   * The metadata of the resources corresponding to the abnormal item.
    * 
    * @example
-   * {"Columns":[{"ColumnType":"id","ColumnTitle":"Resource ID","ColumnValue":"ResourceId"},{"ColumnType":"az","ColumnTitle":"NAT Deployment Zone","ColumnValue":"NatAZ"},{"ColumnType":"array.az","ColumnTitle":"Resource Deployment Zone","ColumnValue":"ForwardsAZs"},{"ColumnType":"region","ColumnTitle":"Region","ColumnValue":"RegionNo"}]}
+   * {"Columns":[{"ColumnType":"id","ColumnTitle":"Resource ID","ColumnValue":"ResourceId"},{"ColumnType":"az","ColumnTitle":"NAT deployment zone","ColumnValue":"NatAZ"},{"ColumnType":"array.az","ColumnTitle":"Resource deployment zone","ColumnValue":"ForwardsAZs"},{"ColumnType":"region","ColumnTitle":"Region","ColumnValue":"RegionNo"}]}
    */
   metadata?: string;
   /**
@@ -72,13 +68,20 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecom
    * The cause of the abnormality.
    * 
    * @example
-   * Multiple cross-zone resources share a single NAT gateway.
+   * Multiple cross-zone resources share a single NAT gateway
    */
   reason?: string;
+  /**
+   * @remarks
+   * The code of the cause.
+   * 
+   * @example
+   * vbr_bgp_status_fail_reason
+   */
   reasonCode?: string;
   /**
    * @remarks
-   * The inspection item is abnormal.
+   * The code of the recommendation.
    * 
    * @example
    * nat_snat_cross_az_warn
@@ -87,14 +90,10 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecom
   /**
    * @remarks
    * The risk level. Valid values:
-   * 
-   * - **HighRisk**
-   * 
-   * - **MediumRisk**
-   * 
-   * - **LowRisk**
-   * 
-   * - **NoRisk**
+   * - **HighRisk**: High risk.
+   * - **MediumRisk**: Medium risk.
+   * - **LowRisk**: Low risk.
+   * - **NoRisk**: No risk.
    * 
    * @example
    * LowRisk
@@ -105,9 +104,16 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecom
    * The optimization suggestions.
    * 
    * @example
-   * Deploy NAT gateways in all zones where resources reside.
+   * Deploy a NAT gateway in each zone where your resources reside and configure your SNAT and DNAT rules to ensure that resources use the NAT gateway in the same zone. This ensures that resources in other zones can maintain network communication even if a zone fails
    */
   suggestion?: string;
+  /**
+   * @remarks
+   * The code of the suggestion.
+   * 
+   * @example
+   * vbr_bgp_status_fail_suggestion
+   */
   suggestionCode?: string;
   static names(): { [key: string]: string } {
     return {
@@ -166,12 +172,12 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList exte
    * The name of the check item.
    * 
    * @example
-   * NAT high-availability deployment check
+   * NAT gateway high-availability deployment check
    */
   checkItemName?: string;
   /**
    * @remarks
-   * The list of check results that indicates the number of risks at each risk level.
+   * The list of check results grouped by risk level.
    */
   checkResultList?: DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultList[];
   /**
@@ -179,17 +185,20 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList exte
    * The description of the check item.
    * 
    * @example
-   * 无
+   * None
    */
   description?: string;
   /**
+   * @remarks
+   * The description code of the check item.
+   * 
    * @example
    * item_ep_high_availability_check_description
    */
   descriptionCode?: string;
   /**
    * @remarks
-   * The list of results for abnormal check items.
+   * The list of recommendations for abnormal items.
    */
   recommendationList?: DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendationList[];
   /**
@@ -244,7 +253,7 @@ export class DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList exte
 export class DescribeNisInspectionReportCheckItemsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of check items.
+   * The list of check items in the inspection report.
    */
   checkItemList?: DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList[];
   /**
@@ -257,7 +266,7 @@ export class DescribeNisInspectionReportCheckItemsResponseBody extends $dara.Mod
   inspectionReportId?: string;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100. Default value: 20.
+   * The page size. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -265,7 +274,7 @@ export class DescribeNisInspectionReportCheckItemsResponseBody extends $dara.Mod
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+   * The token for the next query. If NextToken is empty, no subsequent queries are available. If NextToken is returned, the value is the token used to start the next query.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj
@@ -281,7 +290,7 @@ export class DescribeNisInspectionReportCheckItemsResponseBody extends $dara.Mod
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned entries.
    * 
    * @example
    * 11

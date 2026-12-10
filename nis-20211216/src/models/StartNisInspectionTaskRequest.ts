@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartNisInspectionTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The inspection task ID.
+   * The ID of the inspection task.
    * 
    * This parameter is required.
    * 

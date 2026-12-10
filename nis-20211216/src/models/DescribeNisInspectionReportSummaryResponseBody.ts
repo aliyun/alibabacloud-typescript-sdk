@@ -13,7 +13,7 @@ export class DescribeNisInspectionReportSummaryResponseBodySummaryPassRateSummar
   passRate?: number;
   /**
    * @remarks
-   * The scope of the pass rate.
+   * The pass rate scope.
    * 
    * @example
    * Stability
@@ -45,7 +45,7 @@ export class DescribeNisInspectionReportSummaryResponseBodySummaryPassRateSummar
 export class DescribeNisInspectionReportSummaryResponseBodySummaryRiskSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of resources associated with the risk.
+   * The resource count associated with the risk.
    * 
    * @example
    * 0
@@ -113,7 +113,7 @@ export class DescribeNisInspectionReportSummaryResponseBodySummary extends $dara
   checkItemCount?: number;
   /**
    * @remarks
-   * The number of inspected resources.
+   * The inspected resource count.
    * 
    * @example
    * 123
@@ -165,10 +165,10 @@ export class DescribeNisInspectionReportSummaryResponseBodySummary extends $dara
 export class DescribeNisInspectionReportSummaryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The end time.
+   * The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
-   * 2024-06-03 09:36:00
+   * 2024-06-03T09:36:00Z
    */
   endTime?: string;
   /**
@@ -197,23 +197,23 @@ export class DescribeNisInspectionReportSummaryResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
-   * 2024-06-03 09:35:00
+   * 2024-06-03T09:35:00Z
    */
   startTime?: string;
   /**
    * @remarks
-   * The status of the task. Valid values:
+   * The running status of the task. Valid values:
    * 
-   * - Creating
+   * Creating: The task is being created.
    * 
-   * - Active
+   * Active: The task is enabled.
    * 
-   * - Running
+   * Running: The task is running.
    * 
-   * - Inactive
+   * Inactive: The task is disabled.
    * 
    * @example
    * Active

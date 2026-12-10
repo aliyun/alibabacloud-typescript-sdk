@@ -15,7 +15,7 @@ export class DescribeNisInspectionRecommendationResourcesRequest extends $dara.M
   inspectionReportId?: string;
   /**
    * @remarks
-   * The language to use.
+   * The language.
    * 
    * @example
    * zh-CN
@@ -23,7 +23,7 @@ export class DescribeNisInspectionRecommendationResourcesRequest extends $dara.M
   language?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+   * The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
    * 
    * @example
    * 20
@@ -31,7 +31,7 @@ export class DescribeNisInspectionRecommendationResourcesRequest extends $dara.M
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to query the next page of results. Set this parameter to the NextToken value returned from the last API call.
+   * The query token. The value is the NextToken parameter value returned by the previous API call.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve
@@ -39,7 +39,7 @@ export class DescribeNisInspectionRecommendationResourcesRequest extends $dara.M
   nextToken?: string;
   /**
    * @remarks
-   * The recommendation code for the abnormal item.
+   * The exception recommendation code.
    * 
    * This parameter is required.
    * 

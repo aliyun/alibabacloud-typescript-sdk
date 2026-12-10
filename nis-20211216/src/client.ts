@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "nis";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this._endpointMap = {
       'cn-shanghai': "nis.aliyuncs.com",
@@ -34,10 +38,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a task for analyzing network reachability.
+   * Initiates a network reachability analysis task.
    * 
    * @remarks
-   * You can call this operation to initiate a task for analyzing network reachability by specifying only the information about the source and destination. You do not need to create a network path for reachability analysis. The analysis result is not recorded in the system. If you want to record the path parameters and analysis result in the Network Intelligence Service (NIS) console, we recommend that you call the **createNetworkReachableAnalysis** operation.
+   * This operation initiates a reachability analysis task directly based on the specified source and destination information without creating a network analysis path. The analysis results are not recorded in the system. To retain the network path or reachability analysis task results in Network Intelligence Service (NIS), use the **CreateNetworkReachableAnalysis** operation.
    * 
    * @param request - CreateAndAnalyzeNetworkPathRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -64,10 +68,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a task for analyzing network reachability.
+   * Initiates a network reachability analysis task.
    * 
    * @remarks
-   * You can call this operation to initiate a task for analyzing network reachability by specifying only the information about the source and destination. You do not need to create a network path for reachability analysis. The analysis result is not recorded in the system. If you want to record the path parameters and analysis result in the Network Intelligence Service (NIS) console, we recommend that you call the **createNetworkReachableAnalysis** operation.
+   * This operation initiates a reachability analysis task directly based on the specified source and destination information without creating a network analysis path. The analysis results are not recorded in the system. To retain the network path or reachability analysis task results in Network Intelligence Service (NIS), use the **CreateNetworkReachableAnalysis** operation.
    * 
    * @param request - CreateAndAnalyzeNetworkPathRequest
    * @returns CreateAndAnalyzeNetworkPathResponse
@@ -78,11 +82,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a network path for reachability analysis.
+   * Creates a network analysis path for reachability analysis of cloud network paths.
    * 
    * @remarks
-   * - You can call the **CreateNetworkPath** operation to create network paths in multiple networking scenarios and between multiple resources. After a path is created, the path parameters are saved for repeated analysis.
-   * - You can create up to 100 network paths within one Alibaba Cloud account.
+   * - The **CreateNetworkPath** operation supports path creation across various networking scenarios and between multiple resources. After a path is created, its parameters are saved for repeated analysis.
+   * - A single Alibaba Cloud account supports a maximum of 100 paths.
    * 
    * @param request - CreateNetworkPathRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -111,6 +115,10 @@ export default class Client extends OpenApi {
       query["ResourceGroupId"] = request.resourceGroupId;
     }
 
+    if (!$dara.isNull(request.sourceAliUid)) {
+      query["SourceAliUid"] = request.sourceAliUid;
+    }
+
     if (!$dara.isNull(request.sourceId)) {
       query["SourceId"] = request.sourceId;
     }
@@ -131,6 +139,10 @@ export default class Client extends OpenApi {
       query["Tag"] = request.tag;
     }
 
+    if (!$dara.isNull(request.targetAliUid)) {
+      query["TargetAliUid"] = request.targetAliUid;
+    }
+
     if (!$dara.isNull(request.targetId)) {
       query["TargetId"] = request.targetId;
     }
@@ -145,6 +157,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.targetType)) {
       query["TargetType"] = request.targetType;
+    }
+
+    if (!$dara.isNull(request.useMultiAccount)) {
+      query["UseMultiAccount"] = request.useMultiAccount;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -165,11 +181,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a network path for reachability analysis.
+   * Creates a network analysis path for reachability analysis of cloud network paths.
    * 
    * @remarks
-   * - You can call the **CreateNetworkPath** operation to create network paths in multiple networking scenarios and between multiple resources. After a path is created, the path parameters are saved for repeated analysis.
-   * - You can create up to 100 network paths within one Alibaba Cloud account.
+   * - The **CreateNetworkPath** operation supports path creation across various networking scenarios and between multiple resources. After a path is created, its parameters are saved for repeated analysis.
+   * - A single Alibaba Cloud account supports a maximum of 100 paths.
    * 
    * @param request - CreateNetworkPathRequest
    * @returns CreateNetworkPathResponse
@@ -180,12 +196,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a task for analyzing network reachability.
+   * Creates a network reachability analysis task.
    * 
    * @remarks
-   * - The **CreateNetworkReachableAnalysis** operation is used to create a task for analyzing the reachability of the network path that is created by calling the **CreateNetworkPath** operation and record the analysis results.
-   * - The **CreateNetworkReachableAnalysis** operation can be called to repeatedly analyze the reachability of a network path.
-   * - You can create up to 1,000 reachability analysis records within one Alibaba Cloud account.
+   * - The **CreateNetworkReachableAnalysis** operation creates a reachability analysis task for the network path returned by the **CreateNetworkPath** operation and records the analysis results.
+   *  - The **CreateNetworkReachableAnalysis** operation supports multiple analyses on the same network path.
+   *  - An Alibaba Cloud account can create up to 1,000 reachability analysis records.
    * 
    * @param request - CreateNetworkReachableAnalysisRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -224,12 +240,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a task for analyzing network reachability.
+   * Creates a network reachability analysis task.
    * 
    * @remarks
-   * - The **CreateNetworkReachableAnalysis** operation is used to create a task for analyzing the reachability of the network path that is created by calling the **CreateNetworkPath** operation and record the analysis results.
-   * - The **CreateNetworkReachableAnalysis** operation can be called to repeatedly analyze the reachability of a network path.
-   * - You can create up to 1,000 reachability analysis records within one Alibaba Cloud account.
+   * - The **CreateNetworkReachableAnalysis** operation creates a reachability analysis task for the network path returned by the **CreateNetworkPath** operation and records the analysis results.
+   *  - The **CreateNetworkReachableAnalysis** operation supports multiple analyses on the same network path.
+   *  - An Alibaba Cloud account can create up to 1,000 reachability analysis records.
    * 
    * @param request - CreateNetworkReachableAnalysisRequest
    * @returns CreateNetworkReachableAnalysisResponse
@@ -240,7 +256,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a network path.
+   * Deletes a network analysis path.
    * 
    * @param tmpReq - DeleteNetworkPathRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -281,7 +297,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a network path.
+   * Deletes a network analysis path.
    * 
    * @param request - DeleteNetworkPathRequest
    * @returns DeleteNetworkPathResponse
@@ -292,7 +308,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a task for analyzing network reachability.
+   * Deletes a network reachability analysis task.
    * 
    * @param tmpReq - DeleteNetworkReachableAnalysisRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -333,7 +349,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a task for analyzing network reachability.
+   * Deletes a network reachability analysis task.
    * 
    * @param request - DeleteNetworkReachableAnalysisRequest
    * @returns DeleteNetworkReachableAnalysisResponse
@@ -428,7 +444,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the instances of abnormal items identified in an inspection report.
+   * Queries the list of instances with exceptions in an inspection report.
    * 
    * @param request - DescribeNisInspectionRecommendationResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -475,7 +491,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the instances of abnormal items identified in an inspection report.
+   * Queries the list of instances with exceptions in an inspection report.
    * 
    * @param request - DescribeNisInspectionRecommendationResourcesRequest
    * @returns DescribeNisInspectionRecommendationResourcesResponse
@@ -486,7 +502,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the details of check items in an inspection report.
+   * Queries the details of check items in an inspection report.
    * 
    * @param tmpReq - DescribeNisInspectionReportCheckItemsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -551,7 +567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the details of check items in an inspection report.
+   * Queries the details of check items in an inspection report.
    * 
    * @param request - DescribeNisInspectionReportCheckItemsRequest
    * @returns DescribeNisInspectionReportCheckItemsResponse
@@ -562,7 +578,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the status of an inspection report.
+   * Queries the status of an inspection report.
    * 
    * @param request - DescribeNisInspectionReportStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -593,7 +609,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Describes the status of an inspection report.
+   * Queries the status of an inspection report.
    * 
    * @param request - DescribeNisInspectionReportStatusRequest
    * @returns DescribeNisInspectionReportStatusResponse
@@ -604,7 +620,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an inspection report summary.
+   * Queries the summary of an inspection report.
    * 
    * @param request - DescribeNisInspectionReportSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -635,7 +651,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an inspection report summary.
+   * Queries the summary of an inspection report.
    * 
    * @param request - DescribeNisInspectionReportSummaryRequest
    * @returns DescribeNisInspectionReportSummaryResponse
@@ -688,287 +704,404 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the results of NIS traffic ranking analysis.
+   * Queries the NIS traffic ranking analysis results.
    * 
    * @remarks
-   * [Before using this operation, make sure that you fully understand the billing method and pricing of the NIS Traffic Analyzer.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
+   * [Make sure that you fully understand the billing methods and pricing of NIS Traffic Analysis before you call this operation.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
    * Supported analysis scenarios: 
-   * - All VPC network traffic analysis
-   * - Public VPC network traffic analysis
-   * - All TR network traffic analysis
+   * - All VPC flow log network traffic analysis
+   * - Public network VPC flow log network traffic analysis
+   * - All TR flow log network traffic analysis
    * - Internet Shared Bandwidth metric analysis
-   * ## VPC flow log - All VPC flow log query and analysis results
+   * ## VPC flow logs - All VPC flow log query and analysis results
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name               | Type   | Description                                                                                       | Example            | Valid values   |
-   * |--------------------|--------|---------------------------------------------------------------------------------------------------|--------------------|----------|
-   * | RegionId           | string | The region where the flow log resides.                                                            | ap-southeast-1     |          |
-   * | VpcId              | string | The VPC ID.                                                                                       | vpc-m5ec6i0h5xss*** |         |
-   * | VSwitchId          | string | The vSwitch ID.                                                                                   | vsw-2zeekevlh****  |          |
-   * | NetworkInterfaceId | string | The elastic network interface (ENI) ID.                                                           | eni-8vbf2jxul***   |          |
-   * | EcsId              | string | The ECS instance ID of the management node.                                                       | i-uf6i1zi6yhq7h*** |          |
+   * | Name               | Type   | Description                                                                                       | Example             | Valid values   |
+   * |--------------------|--------|--------------------------------------------------------------------------------------------|--------------------|----------|
+   * | RegionId           | string | The region where the flow log resides.                                                                           | cn-hangzhou        |          |
+   * | VpcId              | string | The virtual private cloud (VPC) ID.                                                                        | vpc-m5ec6i0h5xss*** |         |
+   * | VSwitchId          | string | The vSwitch ID.                                                                                | vsw-2zeekevlh****  |          |
+   * | NetworkInterfaceId | string | The elastic network interface controller (NIC) ID.                                                                              | eni-8vbf2jxul***   |          |
+   * | EcsId              | string | The ID of the management node ECS instance.                                                                     | i-uf6i1zi6yhq7h*** |          |
    * | TrafficPath        | string | The traffic path.                                                                                 | all                |          |
-   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Direction          | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                 | -in / -out |
+   * ● out: outbound traffic.             | in                 | -in / -out |
    * | SourceIp           | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***      |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***      |          |
    * | SourcePort         | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432               |          |
    * | DestinationIp      | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0      |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0      |          |
    * | DestinationPort    | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                 |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                 |          |
    * | Protocol           | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                |          |
-   * | Bytes              | number | The bandwidth.                                                                                    | 100                |          |
-   * | Packets            | number | The number of packets.                                                                            | 100                |          |
-   * | RoundTripTime      | number | The TCP RTT.                                                                                      | 2                  |          |
-   * | BytesRate          | number | The traffic ratio.                                                                                | 0.2                |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                |          |
+   * | Bytes              | number | The bandwidth.                                                                                     | 100                |          |
+   * | Packets            | number | The number of packets.                                                                                     | 100                |          |
+   * | RoundTripTime      | number | The TCP round-trip time (RTT).                                                                                  | 2                  |          |
+   * | BytesRate          | number | The traffic proportion.                                                                                 | 0.2                |          |
    * ---
-   * ## VPC flow log - Public VPC flow log query and analysis results
+   * ## VPC flow logs - Public network VPC flow log query and analysis results
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name               | Type   | Description                                                                                       | Example                | Valid values   |
-   * |--------------------|--------|---------------------------------------------------------------------------------------------------|------------------------|----------|
-   * | RegionId           | string | The region where the flow log resides.                                                            | ap-southeast-1         |          |
-   * | VpcId              | string | The VPC ID.                                                                                       | vpc-m5ec6i0h5xss***    |          |
-   * | VSwitchId          | string | The vSwitch ID.                                                                                   | vsw-2zeekevlh****      |          |
-   * | NetworkInterfaceId | string | The elastic network interface (ENI) ID.                                                           | eni-8vbf2jxul***       |          |
-   * | EcsId              | string | The ECS instance ID of the management node.                                                       | i-uf6i1zi6yhq7h***     |          |
+   * | Name               | Type   | Description                                                                                       | Example                 | Valid values   |
+   * |--------------------|--------|--------------------------------------------------------------------------------------------|------------------------|----------|
+   * | RegionId           | string | The region where the flow log resides.                                                                           | cn-hangzhou            |          |
+   * | VpcId              | string | The virtual private cloud (VPC) ID.                                                                        | vpc-m5ec6i0h5xss***    |          |
+   * | VSwitchId          | string | The vSwitch ID.                                                                                | vsw-2zeekevlh****      |          |
+   * | NetworkInterfaceId | string | The elastic network interface controller (NIC) ID.                                                                              | eni-8vbf2jxul***       |          |
+   * | EcsId              | string | The ID of the management node ECS instance.                                                                     | i-uf6i1zi6yhq7h***     |          |
    * | TrafficPath        | string | The traffic path.                                                                                 | all                    |          |
-   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Direction          | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                     | -in / -out |
+   * ● out: outbound traffic.             | in                     | -in / -out |
    * | SourceIp           | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***          |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***          |          |
    * | SourcePort         | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                   |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                   |          |
    * | DestinationIp      | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0          |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0          |          |
    * | DestinationPort    | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                     |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                     |          |
    * | Protocol           | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                    |          |
-   * | ClientCountry      | string | The country of the client.                                                                        | China                  |          |
-   * | ClientProvince     | string | The province of the client.                                                                       | Hong Kong SAR          |          |
-   * | ClientCity         | string | The city of the client.                                                                           | Kowloon                |          |
-   * | ClientIsp          | string | The network service provider.                                                                     | Alibaba Cloud          |          |
-   * | ClientAsn          | string | The autonomous system number.                                                                     | 45102                  |          |
-   * | Bytes              | number | The bandwidth.                                                                                    | 100                    |          |
-   * | Packets            | number | The number of packets.                                                                            | 100                    |          |
-   * | RoundTripTime      | number | The TCP RTT.                                                                                      | 2                      |          |
-   * | BytesRate          | number | The traffic ratio.                                                                                | 0.2                    |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                    |          |
+   * | ClientCountry      | string | The country or region of the client.                                                                     | China                   |          |
+   * | ClientProvince     | string | The province of the client.                                                                           | Hong Kong SAR         |          |
+   * | ClientCity         | string | The city of the client.                                                                           | Kowloon                   |          |
+   * | ClientIsp          | string | The Internet service provider (ISP).                                                                           | Alibaba Cloud                 |          |
+   * | ClientAsn          | string | The autonomous system number (ASN).                                                                             | 45102                  |          |
+   * | Bytes              | number | The bandwidth.                                                                                     | 100                    |          |
+   * | Packets            | number | The number of packets.                                                                                     | 100                    |          |
+   * | RoundTripTime      | number | The TCP round-trip time (RTT).                                                                                  | 2                      |          |
+   * | BytesRate          | number | The traffic proportion.                                                                                 | 0.2                    |          |
    * ---
-   * ## TR flow log - TR cross-region scenario analysis results.
+   * ## TR flow logs - TR cross-region scenario analysis results.
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                      | Type   | Description                                                                                       | Example                 | Valid values   |
-   * |---------------------------|--------|---------------------------------------------------------------------------------------------------|-------------------------|----------|
-   * | Direction                 | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Name                      | Type   | Description                                                                                       | Example                  | Valid values   |
+   * |---------------------------|--------|--------------------------------------------------------------------------------------------|-------------------------|----------|
+   * | Direction                 | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                      | -in / -out |
+   * ● out: outbound traffic.             | in                      | -in / -out |
    * | SourceIp                  | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***           |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***           |          |
    * | SourcePort                | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                    |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                    |          |
    * | DestinationIp             | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0           |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0           |          |
    * | DestinationPort           | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                      |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                      |          |
    * | Protocol                  | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                     |          |
-   * | Dscp                      | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                       |          |
-   * | DestinationRegionNo       | string | The destination region ID.                                                                        | ap-southeast-1          |          |
-   * | SourceRegionNo            | string | The source region ID.                                                                             | ap-southeast-1          |          |
-   * | TransitRouterAttachmentId | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj*** |          |
-   * | TransitRouterId           | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***    |          |
-   * | TransitRouterPairAttachmentId | string | The transit router peering connection instance ID.                                            | tr-attach-okvj1cd4cjp*** |         |
-   * | Bytes                     | number | The bandwidth.                                                                                    | 100                     |          |
-   * | Packets                   | number | The number of packets.                                                                            | 100                     |          |
-   * | BytesRate                 | number | The traffic ratio.                                                                                | 0.2                     |          |
-   * | PacketsLostNoRoute        | number | The number of packets dropped due to no route.                                                    | 2                       |          |
-   * | PacketsLostBlackhole      | number | The number of packets dropped due to blackhole routes.                                            | 4                       |          |
-   * | PacketsLostTTLExpired     | number | The number of packets dropped due to TTL expiration.                                              | 7                       |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                     |          |
+   * | Dscp                      | string | The differentiated services code point (DSCP).                                                                           | 0                       |          |
+   * | DestinationRegionNo       | string | The destination region ID.                                                                            | cn-hangzhou             |          |
+   * | SourceRegionNo            | string | The source region ID.                                                                               | cn-hangzhou             |          |
+   * | TransitRouterAttachmentId | string | The network instance connection ID.                                                                          | tr-attach-bfde1cd4cj*** |          |
+   * | TransitRouterId           | string | The forward router instance ID.                                                                        | tr-2zefvwy2fz3444***    |          |
+   * | TransitRouterPairAttachmentId | string | The forward router peer connection instance ID.                                                              | tr-attach-okvj1cd4cjp*** |         |
+   * | Bytes                     | number | The bandwidth.                                                                                     | 100                     |          |
+   * | Packets                   | number | The number of packets.                                                                                     | 100                     |          |
+   * | BytesRate                 | number | The traffic proportion.                                                                                 | 0.2                     |          |
+   * | PacketsLostNoRoute        | number | The packet loss due to no routing.                                                                             | 2                       |          |
+   * | PacketsLostBlackhole      | number | The packet loss due to blackhole routing.                                                                           | 4                       |          |
+   * | PacketsLostTTLExpired     | number | The packet loss due to TTL timeout.                                                                           | 7                       |          |
    * ---
-   * ## TR flow log - VPC connection traffic scenario analysis results.
+   * ## TR flow logs - VPC connection traffic scenario analysis results.
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                                   | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |----------------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Name                                   | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |----------------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
    * | Direction                              | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                              | -in / -out |
+   * ● out: outbound traffic.             | in                              | -in / -out |
    * | SourceIp                               | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
    * | SourcePort                             | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                            |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
    * | DestinationIp                          | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
    * | DestinationPort                        | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                              |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
    * | Protocol                               | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                             |          |
-   * | Dscp                                   | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                               |          |
-   * | DestinationRegionNo                    | string | The destination region ID.                                                                        | ap-southeast-1                  |          |
-   * | SourceRegionNo                         | string | The source region ID.                                                                             | ap-southeast-1                  |          |
-   * | TransitRouterAttachmentId              | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj***         |          |
-   * | TransitRouterId                        | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***            |          |
-   * | TransitRouterPairAttachmentId          | string | The transit router peering connection instance ID.                                                 | tr-attach-okvj1cd4cjp***        |          |
-   * | TransitRouterSourceResourceId          | string | The source network instance ID.                                                                   | tr-attach-hvve1cd4cjpj***       |          |
-   * | TransitRouterSourceAccountId           | string | The account ID of the source network instance.                                                    | 1906814138***                   |          |
-   * | TransitRouterSourceVSwitchId           | string | The vSwitch ID of the source TR ENI.                                                              | vsw-ikfdkevlhxpqxuz****         |          |
-   * | TransitRouterSourceNetworkInterface    | string | The source TR ENI.                                                                                | eni-8vbf2jxulma***              |          |
-   * | TransitRouterSourceAvailableZone       | string | The source zone ID.                                                                               | ap-southeast-1-j                |          |
-   * | TransitRouterDestinationResourceId     | string | The destination network instance ID.                                                              | tr-attach-bfve1cd4cjp****       |          |
-   * | TransitRouterDestinationAccountId      | string | The account ID of the destination network instance.                                               | 1906814138***                   |          |
-   * | TransitRouterDestinationVSwitchId      | string | The vSwitch ID of the destination TR ENI.                                                         | vsw-ikfdkevlhxpqxuz****         |          |
-   * | TransitRouterDestinationNetworkInterface | string | The destination TR ENI.                                                                         | eni-7kcf2jxulma***              |          |
-   * | TransitRouterDestinationAvailableZone  | string | The destination zone ID.                                                                          | ap-southeast-1-j                |          |
-   * | Bytes                                  | number | The bandwidth.                                                                                    | 100                             |          |
-   * | Packets                                | number | The number of packets.                                                                            | 100                             |          |
-   * | BytesRate                              | number | The traffic ratio.                                                                                | 0.2                             |          |
-   * | PacketsLostNoRoute                     | number | The number of packets dropped due to no route.                                                    | 2                               |          |
-   * | PacketsLostBlackhole                   | number | The number of packets dropped due to blackhole routes.                                            | 4                               |          |
-   * | PacketsLostTTLExpired                  | number | The number of packets dropped due to TTL expiration.                                              | 7                               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                                   | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo                    | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                         | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId              | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                        | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId          | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId          | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId           | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterSourceVSwitchId           | string | The ID of the vSwitch to which the source transit router ENI belongs.                                                                 | vsw-ikfdkevlhxpqxuz****         |          |
+   * | TransitRouterSourceNetworkInterface    | string | The source transit router ENI.                                                                                 | eni-8vbf2jxulma***              |          |
+   * | TransitRouterSourceAvailableZone       | string | The source zone ID.                                                                                  | cn-hangzhou-j                   |          |
+   * | TransitRouterDestinationResourceId     | string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId      | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | TransitRouterDestinationVSwitchId      | string | The ID of the vSwitch to which the destination transit router ENI belongs.                                                               | vsw-ikfdkevlhxpqxuz****         |          |
+   * | TransitRouterDestinationNetworkInterface | string | The destination transit router ENI.                                                                              | eni-7kcf2jxulma***              |          |
+   * | TransitRouterDestinationAvailableZone  | string | The destination zone ID.                                                                                | cn-hangzhou-j                   |          |
+   * | Bytes                                  | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                                | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                              | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                     | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole                   | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired                  | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
    * ---
-   * ## TR flow log - VBR traffic scenario analysis results.
+   * ## TR flow log - VBR access traffic scenario analysis results.
    * ### Request parameters
-   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example value                                      | Enum values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
    * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                              | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |-----------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Name                              | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
    * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                              | -in / -out |
+   * ● out: outbound traffic.             | in                              | -in / -out |
    * | SourceIp                          | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
    * | SourcePort                        | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                            |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
    * | DestinationIp                     | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
    * | DestinationPort                   | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                              |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
    * | Protocol                          | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                             |          |
-   * | Dscp                              | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                               |          |
-   * | DestinationRegionNo               | string | The destination region ID.                                                                        | ap-southeast-1                  |          |
-   * | SourceRegionNo                    | string | The source region ID.                                                                             | ap-southeast-1                  |          |
-   * | TransitRouterAttachmentId         | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj***         |          |
-   * | TransitRouterId                   | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***            |          |
-   * | TransitRouterPairAttachmentId     | string | The transit router peering connection instance ID.                                                 | tr-attach-okvj1cd4cjp***        |          |
-   * | TransitRouterSourceResourceId     | string | The source network instance ID.                                                                   | tr-attach-hvve1cd4cjpj***       |          |
-   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                    | 1906814138***                   |          |
-   * | TransitRouterDestinationResourceId| string | The destination network instance ID.                                                              | tr-attach-bfve1cd4cjp****       |          |
-   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                               | 1906814138***                   |          |
-   * | Bytes                             | number | The bandwidth.                                                                                    | 100                             |          |
-   * | Packets                           | number | The number of packets.                                                                            | 100                             |          |
-   * | BytesRate                         | number | The traffic ratio.                                                                                | 0.2                             |          |
-   * | PacketsLostNoRoute                | number | The number of packets dropped due to no route.                                                    | 2                               |          |
-   * | PacketsLostBlackhole              | number | The number of packets dropped due to blackhole routes.                                            | 4                               |          |
-   * | PacketsLostTTLExpired             | number | The number of packets dropped due to TTL expiration.                                              | 7                               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
    * ---
-   * ## TR flow log - ECR traffic scenario analysis results.
+   * ## TR flow log - ECR access traffic scenario analysis results.
    * ### Request parameters
-   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example value                                      | Enum values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
    * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                              | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |-----------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
-   * | Direction                         | string | The traffic direction based on the
+   * | Name                              | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: inbound traffic.
+   * ● out: outbound traffic.             | in                              | -in / -out |
+   * | SourceIp                          | string | The source IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
+   * | SourcePort                        | string | The source port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
+   * | DestinationIp                     | string | The destination IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
+   * | DestinationPort                   | string | The destination port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
+   * | Protocol                          | string | The network protocol.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
+   * ---
+   * ## TR flow log - VPN access traffic scenario analysis results.
+   * ### Request parameters
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
+   * ### Response parameters
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
+   * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
+   * | -                   | object  | RpcResponse                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
+   * #### FlowRankingList element structure
+   * | Name                              | Type   | Description                                                                                       | Example                          | Valid values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: Inbound traffic.
+   * ● out: Outbound traffic.             | in                              | -in / -out |
+   * | SourceIp                          | string | The source IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
+   * | SourcePort                        | string | The source port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
+   * | DestinationIp                     | string | The destination IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
+   * | DestinationPort                   | string | The destination port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
+   * | Protocol                          | string | The network protocol.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point (DSCP).                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The network instance connection ID.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance used for forward routing.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection used for forward routing.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The source network instance ID.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The destination network instance ID.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no route.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
+   * ---
+   * ## Internet Shared Bandwidth metric analysis (CBWP metric analysis)
+   * ### Request parameters
+   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
+   * ### Response parameters
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
+   * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
+   * | -                   | object  | RpcResponse                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
+   * #### FlowRankingList element structure
+   * | Name               | Type   | Description                                                                                               | Example                | Valid values                                                                 |
+   * |--------------------|--------|----------------------------------------------------------------------------------------------------|-----------------------|------------------------------------------------------------------------|
+   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: Inbound traffic.
+   * ● out: Outbound traffic.                     | in                    | -in / -out                                                             |
+   * | PublicIpAddress    | string | The public IP address of the attached EIP.                                                                        | 118.31.***.86         |                                                                        |
+   * | InstanceId         | string | The EIP ID attached to the Internet Shared Bandwidth.                                                                          | eip-fb6wzjl9hm****    |                                                                        |
+   * | BindingResourceType| string | The type of the instance resource attached to the EIP.
+   * ● Valid values:
+   *   ○ EIP_ECS: ECS instance
+   *   ○ EIP_ENI: Server Load Balancer (SLB) instance
+   *   ○ EIP_NAT: NAT gateway
+   *   ○ EIP_SLB: elastic network interface controller (NIC) instance
+   *   ○ HAVIP_ECS: high-availability (active) virtual IP
+   *   ○ TARGET_IP: IP address | EIP_NAT               | EIP_ECS / EIP_ENI / EIP_NAT / EIP_SLB / HAVIP_ECS / TARGET_IP         |
+   * | BindingResourceId  | string | The instance resource attached to the EIP.                                                                             | ngw-ufwerthgvc*****   |                                                                        |
+   * | Bytes              | number | The bandwidth.                                                                                             | 100                   |                                                                        |
+   * | Packets            | number | The number of packets.                                                                                             | 100                   |                                                                        |
    * 
    * @param request - DescribeNisTrafficRankingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1007,287 +1140,404 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the results of NIS traffic ranking analysis.
+   * Queries the NIS traffic ranking analysis results.
    * 
    * @remarks
-   * [Before using this operation, make sure that you fully understand the billing method and pricing of the NIS Traffic Analyzer.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
+   * [Make sure that you fully understand the billing methods and pricing of NIS Traffic Analysis before you call this operation.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
    * Supported analysis scenarios: 
-   * - All VPC network traffic analysis
-   * - Public VPC network traffic analysis
-   * - All TR network traffic analysis
+   * - All VPC flow log network traffic analysis
+   * - Public network VPC flow log network traffic analysis
+   * - All TR flow log network traffic analysis
    * - Internet Shared Bandwidth metric analysis
-   * ## VPC flow log - All VPC flow log query and analysis results
+   * ## VPC flow logs - All VPC flow log query and analysis results
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name               | Type   | Description                                                                                       | Example            | Valid values   |
-   * |--------------------|--------|---------------------------------------------------------------------------------------------------|--------------------|----------|
-   * | RegionId           | string | The region where the flow log resides.                                                            | ap-southeast-1     |          |
-   * | VpcId              | string | The VPC ID.                                                                                       | vpc-m5ec6i0h5xss*** |         |
-   * | VSwitchId          | string | The vSwitch ID.                                                                                   | vsw-2zeekevlh****  |          |
-   * | NetworkInterfaceId | string | The elastic network interface (ENI) ID.                                                           | eni-8vbf2jxul***   |          |
-   * | EcsId              | string | The ECS instance ID of the management node.                                                       | i-uf6i1zi6yhq7h*** |          |
+   * | Name               | Type   | Description                                                                                       | Example             | Valid values   |
+   * |--------------------|--------|--------------------------------------------------------------------------------------------|--------------------|----------|
+   * | RegionId           | string | The region where the flow log resides.                                                                           | cn-hangzhou        |          |
+   * | VpcId              | string | The virtual private cloud (VPC) ID.                                                                        | vpc-m5ec6i0h5xss*** |         |
+   * | VSwitchId          | string | The vSwitch ID.                                                                                | vsw-2zeekevlh****  |          |
+   * | NetworkInterfaceId | string | The elastic network interface controller (NIC) ID.                                                                              | eni-8vbf2jxul***   |          |
+   * | EcsId              | string | The ID of the management node ECS instance.                                                                     | i-uf6i1zi6yhq7h*** |          |
    * | TrafficPath        | string | The traffic path.                                                                                 | all                |          |
-   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Direction          | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                 | -in / -out |
+   * ● out: outbound traffic.             | in                 | -in / -out |
    * | SourceIp           | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***      |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***      |          |
    * | SourcePort         | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432               |          |
    * | DestinationIp      | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0      |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0      |          |
    * | DestinationPort    | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                 |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                 |          |
    * | Protocol           | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                |          |
-   * | Bytes              | number | The bandwidth.                                                                                    | 100                |          |
-   * | Packets            | number | The number of packets.                                                                            | 100                |          |
-   * | RoundTripTime      | number | The TCP RTT.                                                                                      | 2                  |          |
-   * | BytesRate          | number | The traffic ratio.                                                                                | 0.2                |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                |          |
+   * | Bytes              | number | The bandwidth.                                                                                     | 100                |          |
+   * | Packets            | number | The number of packets.                                                                                     | 100                |          |
+   * | RoundTripTime      | number | The TCP round-trip time (RTT).                                                                                  | 2                  |          |
+   * | BytesRate          | number | The traffic proportion.                                                                                 | 0.2                |          |
    * ---
-   * ## VPC flow log - Public VPC flow log query and analysis results
+   * ## VPC flow logs - Public network VPC flow log query and analysis results
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name               | Type   | Description                                                                                       | Example                | Valid values   |
-   * |--------------------|--------|---------------------------------------------------------------------------------------------------|------------------------|----------|
-   * | RegionId           | string | The region where the flow log resides.                                                            | ap-southeast-1         |          |
-   * | VpcId              | string | The VPC ID.                                                                                       | vpc-m5ec6i0h5xss***    |          |
-   * | VSwitchId          | string | The vSwitch ID.                                                                                   | vsw-2zeekevlh****      |          |
-   * | NetworkInterfaceId | string | The elastic network interface (ENI) ID.                                                           | eni-8vbf2jxul***       |          |
-   * | EcsId              | string | The ECS instance ID of the management node.                                                       | i-uf6i1zi6yhq7h***     |          |
+   * | Name               | Type   | Description                                                                                       | Example                 | Valid values   |
+   * |--------------------|--------|--------------------------------------------------------------------------------------------|------------------------|----------|
+   * | RegionId           | string | The region where the flow log resides.                                                                           | cn-hangzhou            |          |
+   * | VpcId              | string | The virtual private cloud (VPC) ID.                                                                        | vpc-m5ec6i0h5xss***    |          |
+   * | VSwitchId          | string | The vSwitch ID.                                                                                | vsw-2zeekevlh****      |          |
+   * | NetworkInterfaceId | string | The elastic network interface controller (NIC) ID.                                                                              | eni-8vbf2jxul***       |          |
+   * | EcsId              | string | The ID of the management node ECS instance.                                                                     | i-uf6i1zi6yhq7h***     |          |
    * | TrafficPath        | string | The traffic path.                                                                                 | all                    |          |
-   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Direction          | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                     | -in / -out |
+   * ● out: outbound traffic.             | in                     | -in / -out |
    * | SourceIp           | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***          |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***          |          |
    * | SourcePort         | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                   |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                   |          |
    * | DestinationIp      | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0          |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0          |          |
    * | DestinationPort    | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                     |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                     |          |
    * | Protocol           | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                    |          |
-   * | ClientCountry      | string | The country of the client.                                                                        | China                  |          |
-   * | ClientProvince     | string | The province of the client.                                                                       | Hong Kong SAR          |          |
-   * | ClientCity         | string | The city of the client.                                                                           | Kowloon                |          |
-   * | ClientIsp          | string | The network service provider.                                                                     | Alibaba Cloud          |          |
-   * | ClientAsn          | string | The autonomous system number.                                                                     | 45102                  |          |
-   * | Bytes              | number | The bandwidth.                                                                                    | 100                    |          |
-   * | Packets            | number | The number of packets.                                                                            | 100                    |          |
-   * | RoundTripTime      | number | The TCP RTT.                                                                                      | 2                      |          |
-   * | BytesRate          | number | The traffic ratio.                                                                                | 0.2                    |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                    |          |
+   * | ClientCountry      | string | The country or region of the client.                                                                     | China                   |          |
+   * | ClientProvince     | string | The province of the client.                                                                           | Hong Kong SAR         |          |
+   * | ClientCity         | string | The city of the client.                                                                           | Kowloon                   |          |
+   * | ClientIsp          | string | The Internet service provider (ISP).                                                                           | Alibaba Cloud                 |          |
+   * | ClientAsn          | string | The autonomous system number (ASN).                                                                             | 45102                  |          |
+   * | Bytes              | number | The bandwidth.                                                                                     | 100                    |          |
+   * | Packets            | number | The number of packets.                                                                                     | 100                    |          |
+   * | RoundTripTime      | number | The TCP round-trip time (RTT).                                                                                  | 2                      |          |
+   * | BytesRate          | number | The traffic proportion.                                                                                 | 0.2                    |          |
    * ---
-   * ## TR flow log - TR cross-region scenario analysis results.
+   * ## TR flow logs - TR cross-region scenario analysis results.
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                      | Type   | Description                                                                                       | Example                 | Valid values   |
-   * |---------------------------|--------|---------------------------------------------------------------------------------------------------|-------------------------|----------|
-   * | Direction                 | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * | Name                      | Type   | Description                                                                                       | Example                  | Valid values   |
+   * |---------------------------|--------|--------------------------------------------------------------------------------------------|-------------------------|----------|
+   * | Direction                 | string | The traffic direction based on Alibaba Cloud network resource instances. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                      | -in / -out |
+   * ● out: outbound traffic.             | in                      | -in / -out |
    * | SourceIp                  | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***           |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***           |          |
    * | SourcePort                | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                    |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                    |          |
    * | DestinationIp             | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0           |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0           |          |
    * | DestinationPort           | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                      |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                      |          |
    * | Protocol                  | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                     |          |
-   * | Dscp                      | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                       |          |
-   * | DestinationRegionNo       | string | The destination region ID.                                                                        | ap-southeast-1          |          |
-   * | SourceRegionNo            | string | The source region ID.                                                                             | ap-southeast-1          |          |
-   * | TransitRouterAttachmentId | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj*** |          |
-   * | TransitRouterId           | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***    |          |
-   * | TransitRouterPairAttachmentId | string | The transit router peering connection instance ID.                                            | tr-attach-okvj1cd4cjp*** |         |
-   * | Bytes                     | number | The bandwidth.                                                                                    | 100                     |          |
-   * | Packets                   | number | The number of packets.                                                                            | 100                     |          |
-   * | BytesRate                 | number | The traffic ratio.                                                                                | 0.2                     |          |
-   * | PacketsLostNoRoute        | number | The number of packets dropped due to no route.                                                    | 2                       |          |
-   * | PacketsLostBlackhole      | number | The number of packets dropped due to blackhole routes.                                            | 4                       |          |
-   * | PacketsLostTTLExpired     | number | The number of packets dropped due to TTL expiration.                                              | 7                       |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                     |          |
+   * | Dscp                      | string | The differentiated services code point (DSCP).                                                                           | 0                       |          |
+   * | DestinationRegionNo       | string | The destination region ID.                                                                            | cn-hangzhou             |          |
+   * | SourceRegionNo            | string | The source region ID.                                                                               | cn-hangzhou             |          |
+   * | TransitRouterAttachmentId | string | The network instance connection ID.                                                                          | tr-attach-bfde1cd4cj*** |          |
+   * | TransitRouterId           | string | The forward router instance ID.                                                                        | tr-2zefvwy2fz3444***    |          |
+   * | TransitRouterPairAttachmentId | string | The forward router peer connection instance ID.                                                              | tr-attach-okvj1cd4cjp*** |         |
+   * | Bytes                     | number | The bandwidth.                                                                                     | 100                     |          |
+   * | Packets                   | number | The number of packets.                                                                                     | 100                     |          |
+   * | BytesRate                 | number | The traffic proportion.                                                                                 | 0.2                     |          |
+   * | PacketsLostNoRoute        | number | The packet loss due to no routing.                                                                             | 2                       |          |
+   * | PacketsLostBlackhole      | number | The packet loss due to blackhole routing.                                                                           | 4                       |          |
+   * | PacketsLostTTLExpired     | number | The packet loss due to TTL timeout.                                                                           | 7                       |          |
    * ---
-   * ## TR flow log - VPC connection traffic scenario analysis results.
+   * ## TR flow logs - VPC connection traffic scenario analysis results.
    * ### Request parameters
    * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The paging token. Set the value to the NextToken value returned from the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
-   * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | -                   | object  | The RPC response.                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The paging token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                                   | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |----------------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Name                                   | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |----------------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
    * | Direction                              | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                              | -in / -out |
+   * ● out: outbound traffic.             | in                              | -in / -out |
    * | SourceIp                               | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
    * | SourcePort                             | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                            |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
    * | DestinationIp                          | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
    * | DestinationPort                        | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                              |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
    * | Protocol                               | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                             |          |
-   * | Dscp                                   | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                               |          |
-   * | DestinationRegionNo                    | string | The destination region ID.                                                                        | ap-southeast-1                  |          |
-   * | SourceRegionNo                         | string | The source region ID.                                                                             | ap-southeast-1                  |          |
-   * | TransitRouterAttachmentId              | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj***         |          |
-   * | TransitRouterId                        | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***            |          |
-   * | TransitRouterPairAttachmentId          | string | The transit router peering connection instance ID.                                                 | tr-attach-okvj1cd4cjp***        |          |
-   * | TransitRouterSourceResourceId          | string | The source network instance ID.                                                                   | tr-attach-hvve1cd4cjpj***       |          |
-   * | TransitRouterSourceAccountId           | string | The account ID of the source network instance.                                                    | 1906814138***                   |          |
-   * | TransitRouterSourceVSwitchId           | string | The vSwitch ID of the source TR ENI.                                                              | vsw-ikfdkevlhxpqxuz****         |          |
-   * | TransitRouterSourceNetworkInterface    | string | The source TR ENI.                                                                                | eni-8vbf2jxulma***              |          |
-   * | TransitRouterSourceAvailableZone       | string | The source zone ID.                                                                               | ap-southeast-1-j                |          |
-   * | TransitRouterDestinationResourceId     | string | The destination network instance ID.                                                              | tr-attach-bfve1cd4cjp****       |          |
-   * | TransitRouterDestinationAccountId      | string | The account ID of the destination network instance.                                               | 1906814138***                   |          |
-   * | TransitRouterDestinationVSwitchId      | string | The vSwitch ID of the destination TR ENI.                                                         | vsw-ikfdkevlhxpqxuz****         |          |
-   * | TransitRouterDestinationNetworkInterface | string | The destination TR ENI.                                                                         | eni-7kcf2jxulma***              |          |
-   * | TransitRouterDestinationAvailableZone  | string | The destination zone ID.                                                                          | ap-southeast-1-j                |          |
-   * | Bytes                                  | number | The bandwidth.                                                                                    | 100                             |          |
-   * | Packets                                | number | The number of packets.                                                                            | 100                             |          |
-   * | BytesRate                              | number | The traffic ratio.                                                                                | 0.2                             |          |
-   * | PacketsLostNoRoute                     | number | The number of packets dropped due to no route.                                                    | 2                               |          |
-   * | PacketsLostBlackhole                   | number | The number of packets dropped due to blackhole routes.                                            | 4                               |          |
-   * | PacketsLostTTLExpired                  | number | The number of packets dropped due to TTL expiration.                                              | 7                               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                                   | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo                    | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                         | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId              | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                        | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId          | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId          | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId           | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterSourceVSwitchId           | string | The ID of the vSwitch to which the source transit router ENI belongs.                                                                 | vsw-ikfdkevlhxpqxuz****         |          |
+   * | TransitRouterSourceNetworkInterface    | string | The source transit router ENI.                                                                                 | eni-8vbf2jxulma***              |          |
+   * | TransitRouterSourceAvailableZone       | string | The source zone ID.                                                                                  | cn-hangzhou-j                   |          |
+   * | TransitRouterDestinationResourceId     | string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId      | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | TransitRouterDestinationVSwitchId      | string | The ID of the vSwitch to which the destination transit router ENI belongs.                                                               | vsw-ikfdkevlhxpqxuz****         |          |
+   * | TransitRouterDestinationNetworkInterface | string | The destination transit router ENI.                                                                              | eni-7kcf2jxulma***              |          |
+   * | TransitRouterDestinationAvailableZone  | string | The destination zone ID.                                                                                | cn-hangzhou-j                   |          |
+   * | Bytes                                  | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                                | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                              | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                     | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole                   | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired                  | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
    * ---
-   * ## TR flow log - VBR traffic scenario analysis results.
+   * ## TR flow log - VBR access traffic scenario analysis results.
    * ### Request parameters
-   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example value                                      | Enum values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
    * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                              | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |-----------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Name                              | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
    * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
    * ● in: inbound traffic.
-   * ● out: outbound traffic. | in                              | -in / -out |
+   * ● out: outbound traffic.             | in                              | -in / -out |
    * | SourceIp                          | string | The source IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.    | 47.92.245.***                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
    * | SourcePort                        | string | The source port.
-   * ● This field is returned only when 5-tuple statistics are collected.          | 5432                            |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
    * | DestinationIp                     | string | The destination IP address.
-   * ● This field is returned only when 2-tuple statistics are collected.| 192.168.***.0                   |          |
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
    * | DestinationPort                   | string | The destination port.
-   * ● This field is returned only when 5-tuple statistics are collected.     | 23                              |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
    * | Protocol                          | string | The network protocol.
-   * ● This field is returned only when 5-tuple statistics are collected.     | TCP                             |          |
-   * | Dscp                              | string | The Differentiated Services Code Point (DSCP) value.                                              | 0                               |          |
-   * | DestinationRegionNo               | string | The destination region ID.                                                                        | ap-southeast-1                  |          |
-   * | SourceRegionNo                    | string | The source region ID.                                                                             | ap-southeast-1                  |          |
-   * | TransitRouterAttachmentId         | string | The network instance connection ID.                                                               | tr-attach-bfde1cd4cj***         |          |
-   * | TransitRouterId                   | string | The transit router instance ID.                                                                   | tr-2zefvwy2fz3444***            |          |
-   * | TransitRouterPairAttachmentId     | string | The transit router peering connection instance ID.                                                 | tr-attach-okvj1cd4cjp***        |          |
-   * | TransitRouterSourceResourceId     | string | The source network instance ID.                                                                   | tr-attach-hvve1cd4cjpj***       |          |
-   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                    | 1906814138***                   |          |
-   * | TransitRouterDestinationResourceId| string | The destination network instance ID.                                                              | tr-attach-bfve1cd4cjp****       |          |
-   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                               | 1906814138***                   |          |
-   * | Bytes                             | number | The bandwidth.                                                                                    | 100                             |          |
-   * | Packets                           | number | The number of packets.                                                                            | 100                             |          |
-   * | BytesRate                         | number | The traffic ratio.                                                                                | 0.2                             |          |
-   * | PacketsLostNoRoute                | number | The number of packets dropped due to no route.                                                    | 2                               |          |
-   * | PacketsLostBlackhole              | number | The number of packets dropped due to blackhole routes.                                            | 4                               |          |
-   * | PacketsLostTTLExpired             | number | The number of packets dropped due to TTL expiration.                                              | 7                               |          |
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
    * ---
-   * ## TR flow log - ECR traffic scenario analysis results.
+   * ## TR flow log - ECR access traffic scenario analysis results.
    * ### Request parameters
-   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
-   * |---------------------|---------|----------|-----------------------------------------------------------------------------|---------------------------------------------|--------|
-   * | NisTrafficRankingId | string  | Yes      | The ID of the network traffic analysis result.                              | task-6462a7b4c4a54b****                     |        |
-   * | NextToken           | string  | No       | The paging token. Set this parameter to the NextToken value returned in the previous API call. | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | No       | The paging size. Valid values: 1 to 100. Default value: 20.                 | 20                                          |        |
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
    * ### Response parameters
-   * | Name                | Type    | Description                                    | Example                                      | Valid values |
+   * | Name                | Type    | Description                                           | Example value                                      | Enum values |
    * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
    * | -                   | object  | RpcResponse                                    |                                             |        |
-   * | RequestId           | string  | The request ID.                                | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
-   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result. | task-7619ecb1db9148bab9f4                   |        |
-   * | Status              | string  | The task running status.                       | Complete                                    |        |
-   * | NextToken           | string  | The token for the next query.                  | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
-   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20. | 20                                          |        |
-   * | TotalCount          | integer | The total number of entries returned.          | 72                                          |        |
-   * | FlowRankingList     | array   | The list of network traffic analysis results.  |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The running status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
    * #### FlowRankingList element structure
-   * | Name                              | Type   | Description                                                                                       | Example                         | Valid values   |
-   * |-----------------------------------|--------|---------------------------------------------------------------------------------------------------|---------------------------------|----------|
-   * | Direction                         | string | The traffic direction based on the
+   * | Name                              | Type   | Description                                                                                       | Example value                          | Enum values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: inbound traffic.
+   * ● out: outbound traffic.             | in                              | -in / -out |
+   * | SourceIp                          | string | The source IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
+   * | SourcePort                        | string | The source port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
+   * | DestinationIp                     | string | The destination IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
+   * | DestinationPort                   | string | The destination port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
+   * | Protocol                          | string | The network protocol.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point.                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The ID of the network instance connection.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The ID of the source network instance.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The ID of the destination network instance.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no routing.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
+   * ---
+   * ## TR flow log - VPN access traffic scenario analysis results.
+   * ### Request parameters
+   * | Name                | Type    | Required | Description                                                                 | Example value                                      | Enum values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter value returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
+   * ### Response parameters
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
+   * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
+   * | -                   | object  | RpcResponse                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
+   * #### FlowRankingList element structure
+   * | Name                              | Type   | Description                                                                                       | Example                          | Valid values   |
+   * |-----------------------------------|--------|--------------------------------------------------------------------------------------------|---------------------------------|----------|
+   * | Direction                         | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: Inbound traffic.
+   * ● out: Outbound traffic.             | in                              | -in / -out |
+   * | SourceIp                          | string | The source IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                           | 47.92.245.***                   |          |
+   * | SourcePort                        | string | The source port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | 5432                            |          |
+   * | DestinationIp                     | string | The destination IP address.
+   * ● This field is returned only when 2-tuple statistics are collected.                                         | 192.168.***.0                   |          |
+   * | DestinationPort                   | string | The destination port.
+   * ● This field is returned only when 5-tuple statistics are collected.                                        | 23                              |          |
+   * | Protocol                          | string | The network protocol.
+   * ● This field is returned only when 5-tuple statistics are collected.                                          | TCP                             |          |
+   * | Dscp                              | string | The differentiated services code point (DSCP).                                                                           | 0                               |          |
+   * | DestinationRegionNo               | string | The destination region ID.                                                                            | cn-hangzhou                     |          |
+   * | SourceRegionNo                    | string | The source region ID.                                                                               | cn-hangzhou                     |          |
+   * | TransitRouterAttachmentId         | string | The network instance connection ID.                                                                          | tr-attach-bfde1cd4cj***         |          |
+   * | TransitRouterId                   | string | The ID of the transit router instance used for forward routing.                                                                        | tr-2zefvwy2fz3444***            |          |
+   * | TransitRouterPairAttachmentId     | string | The ID of the transit router peering connection used for forward routing.                                                                | tr-attach-okvj1cd4cjp***        |          |
+   * | TransitRouterSourceResourceId     | string | The source network instance ID.                                                                            | tr-attach-hvve1cd4cjpj***       |          |
+   * | TransitRouterSourceAccountId      | string | The account ID of the source network instance.                                                                         | 1906814138***                   |          |
+   * | TransitRouterDestinationResourceId| string | The destination network instance ID.                                                                          | tr-attach-bfve1cd4cjp****       |          |
+   * | TransitRouterDestinationAccountId | string | The account ID of the destination network instance.                                                                       | 1906814138***                   |          |
+   * | Bytes                             | number | The bandwidth.                                                                                     | 100                             |          |
+   * | Packets                           | number | The number of packets.                                                                                     | 100                             |          |
+   * | BytesRate                         | number | The traffic proportion.                                                                                 | 0.2                             |          |
+   * | PacketsLostNoRoute                | number | The packet loss count due to no route.                                                                             | 2                               |          |
+   * | PacketsLostBlackhole              | number | The packet loss count due to blackhole routing.                                                                           | 4                               |          |
+   * | PacketsLostTTLExpired             | number | The packet loss count due to TTL timeout.                                                                           | 7                               |          |
+   * ---
+   * ## Internet Shared Bandwidth metric analysis (CBWP metric analysis)
+   * ### Request parameters
+   * | Name                | Type    | Required | Description                                                                 | Example                                      | Valid values |
+   * |---------------------|---------|------|----------------------------------------------------------------------|---------------------------------------------|--------|
+   * | NisTrafficRankingId | string  | Yes   | The ID of the network traffic analysis result.                                               | task-6462a7b4c4a54b****                     |        |
+   * | NextToken           | string  | No   | The query token. The value is the NextToken parameter returned by the previous API call.   | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                             | 20                                          |        |
+   * ### Response parameters
+   * | Name                | Type    | Description                                           | Example                                      | Valid values |
+   * |---------------------|---------|------------------------------------------------|---------------------------------------------|--------|
+   * | -                   | object  | RpcResponse                                    |                                             |        |
+   * | RequestId           | string  | The request ID.                                       | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941        |        |
+   * | NisTrafficRankingId | string  | The ID of the network traffic analysis result.                           | task-7619ecb1db9148bab9f4                   |        |
+   * | Status              | string  | The status of the node.                                 | Complete                                    |        |
+   * | NextToken           | string  | The token for the next query.                       | LoeJLhK0fsDqYoXkXieZUqB2vWnccJtVnsyKu9KxFFOMQxtV8XckOg5lk7F2bhC+ |        |
+   * | MaxResults          | integer | The paging size. Valid values: 1 to 100. Default value: 20.       | 20                                          |        |
+   * | TotalCount          | integer | The total number of returned entries.                               | 72                                          |        |
+   * | FlowRankingList     | array   | The list of network traffic analysis results.                         |                                             |        |
+   * #### FlowRankingList element structure
+   * | Name               | Type   | Description                                                                                               | Example                | Valid values                                                                 |
+   * |--------------------|--------|----------------------------------------------------------------------------------------------------|-----------------------|------------------------------------------------------------------------|
+   * | Direction          | string | The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
+   * ● in: Inbound traffic.
+   * ● out: Outbound traffic.                     | in                    | -in / -out                                                             |
+   * | PublicIpAddress    | string | The public IP address of the attached EIP.                                                                        | 118.31.***.86         |                                                                        |
+   * | InstanceId         | string | The EIP ID attached to the Internet Shared Bandwidth.                                                                          | eip-fb6wzjl9hm****    |                                                                        |
+   * | BindingResourceType| string | The type of the instance resource attached to the EIP.
+   * ● Valid values:
+   *   ○ EIP_ECS: ECS instance
+   *   ○ EIP_ENI: Server Load Balancer (SLB) instance
+   *   ○ EIP_NAT: NAT gateway
+   *   ○ EIP_SLB: elastic network interface controller (NIC) instance
+   *   ○ HAVIP_ECS: high-availability (active) virtual IP
+   *   ○ TARGET_IP: IP address | EIP_NAT               | EIP_ECS / EIP_ENI / EIP_NAT / EIP_SLB / HAVIP_ECS / TARGET_IP         |
+   * | BindingResourceId  | string | The instance resource attached to the EIP.                                                                             | ngw-ufwerthgvc*****   |                                                                        |
+   * | Bytes              | number | The bandwidth.                                                                                             | 100                   |                                                                        |
+   * | Packets            | number | The number of packets.                                                                                             | 100                   |                                                                        |
    * 
    * @param request - DescribeNisTrafficRankingRequest
    * @returns DescribeNisTrafficRankingResponse
@@ -1298,7 +1548,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of Internet traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Internet traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Retrieves the ranking of public network traffic details at 1-tuple, 2-tuple, and 5-tuple granularities, and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetInternetTuple is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -1425,7 +1675,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of Internet traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Internet traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Retrieves the ranking of public network traffic details at 1-tuple, 2-tuple, and 5-tuple granularities, and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetInternetTuple is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -1439,7 +1689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the real-time SNAT performance ranking of a NAT gateway.
+   * Retrieves the real-time SNAT forwarding data rankings for a NAT gateway.
    * 
    * @deprecated OpenAPI GetNatTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -1496,7 +1746,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the real-time SNAT performance ranking of a NAT gateway.
+   * Retrieves the real-time SNAT forwarding data rankings for a NAT gateway.
    * 
    * @deprecated OpenAPI GetNatTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -1510,12 +1760,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the results of network reachability analysis.
+   * Calls the GetNetworkReachableAnalysis operation to obtain the results of a network reachability analysis task.
    * 
    * @remarks
-   * *GetNetworkReachableAnalysis** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can query the state of the task for analyzing network reachability.
-   * - The **init** state indicates that the task is in progress.
-   * - The **finish** state indicates that the task is complete. In this state, you can obtain the analysis result.
+   * *GetNetworkReachableAnalysis** is an asynchronous operation. The system returns a task ID, but the network reachability analysis result has not been obtained yet because the background task is still in progress. You can query the status of the network reachability analysis task: 
+   * - When the network reachability analysis task is in the **init** state, the task is in progress.
+   * - When the network reachability analysis task is in the **finish** state, the task is complete and you can obtain the results.
    * 
    * @param request - GetNetworkReachableAnalysisRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1550,12 +1800,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains the results of network reachability analysis.
+   * Calls the GetNetworkReachableAnalysis operation to obtain the results of a network reachability analysis task.
    * 
    * @remarks
-   * *GetNetworkReachableAnalysis** is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can query the state of the task for analyzing network reachability.
-   * - The **init** state indicates that the task is in progress.
-   * - The **finish** state indicates that the task is complete. In this state, you can obtain the analysis result.
+   * *GetNetworkReachableAnalysis** is an asynchronous operation. The system returns a task ID, but the network reachability analysis result has not been obtained yet because the background task is still in progress. You can query the status of the network reachability analysis task: 
+   * - When the network reachability analysis task is in the **init** state, the task is in progress.
+   * - When the network reachability analysis task is in the **finish** state, the task is complete and you can obtain the results.
    * 
    * @param request - GetNetworkReachableAnalysisRequest
    * @returns GetNetworkReachableAnalysisResponse
@@ -1566,32 +1816,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed monitoring metric trends data for a specified NIS network analysis scenario, including traffic metric trends for network traffic analysis scenarios and performance metric trends for performance observation scenarios.
+   * Retrieves detailed metric trends for monitoring metrics in specified Network Intelligence Service (NIS) network analysis scenarios, including metric trends for traffic metrics in network traffic analysis scenarios and metric trends for performance metrics in performance observation scenarios.
    * 
    * @remarks
-   * Data query result synchronization:
-   * - API data is synchronized every 6 hours. You can query current network analysis data only after 6 hours.
+   * Synchronization description for data query results:
+   * - API data is synchronized every 6 hours. Current network analysis data can be queried only after 6 hours.
    * Supported analysis scenarios: 
    * - Cross-zone internal network performance observation dashboard scenario
    * - Cross-region internal network performance observation dashboard scenario
    * ## Cross-zone internal network performance observation dashboard scenario
    * **Description**
-   * -   If the query time span exceeds 5 days, the query result contains one data entry per day.
+   * -   If the query time span exceeds 5 days, the query result returns one data point per day.
    *     
-   * -   If the query time span exceeds 1 day, the query result contains one data entry per hour.
+   * -   If the query time span exceeds 1 day, the query result returns one data point per hour.
    *     
-   * -   If the query time span is less than 1 day, the query result contains one data entry per 5 minutes.
+   * -   If the query time span is less than 1 day, the query result returns one data point every 5 minutes.
    * ### **Request parameters**
    * | **Name** | **Type** | **Required** | **Description** |
    * | --- | --- | --- | --- |
    * | RegionNo | string | Yes | The Alibaba Cloud region. |
-   * | ResourceType | string | Yes | Set to **IntranetProbing** to query cross-zone performance monitoring trends. |
-   * | MetricName | string | Yes | The metric for which to query trends. Valid value: **rtt**, the round-trip time of probing. |
-   * | Dimensions | object[\\] | Yes | The filter information. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which specifies that cross-zone performance monitoring trends are queried. |
+   * | MetricName | string | Yes | The metric whose trends you want to query. Set the value to **rtt**, which specifies the round-trip time (RTT) of the probe. |
+   * | Dimensions | object[\\] | Yes | The filter conditions. |
    * | \\-Name | string | Yes | The filter condition. Valid values:
-   *  - **SourceZone**: the source zone of probing. This parameter is required.
-   *  - **DestinationZone**: the destination zone of probing. This parameter is required. |
-   * | \\-Value | string | Yes | The filter value corresponding to the filter condition. Examples:
+   *  - **SourceZone**: the source zone of the probe. This parameter is required.
+   *  - **DestinationZone**: the destination zone of the probe. This parameter is required. |
+   * | \\-Value | string | Yes | The value of the filter condition. Examples:
    *  - SourceZone: cn-hangzhou-j
    *  - DestinationZone: cn-hangzhou-k |
    * ### **Response parameters**
@@ -1599,38 +1849,38 @@ export default class Client extends OpenApi {
    * | --- | --- | --- |
    * | RequestId | string | The request ID. |
    * | Data | object | The cloud network metric trends data object. |
-   * | Metrics | array | The collection of metric trends data. |
+   * | Metrics | array | The metric trends collection. |
    * | \\-TimeStamp | long | The UNIX timestamp in milliseconds. |
-   * | \\-Value | double | The metric value corresponding to the input parameter **MetricName**. |
-   * | Unit | String | The unit of **Value**. |
+   * | \\-Value | double | The metric value corresponding to the **MetricName** request parameter. |
+   * | Unit | String | The unit of the **Value** parameter. |
    * ## **Cross-region internal network performance observation dashboard scenario**
    * **Description**
-   * -   If the query time span exceeds 5 days, the query result contains one data entry per day.
+   * -   If the query time span exceeds 5 days, the query result returns one data point per day.
    *     
-   * -   If the query time span exceeds 1 day, the query result contains one data entry per hour.
+   * -   If the query time span exceeds 1 day, the query result returns one data point per hour.
    *     
-   * -   If the query time span is less than 1 day, the query result contains one data entry per 5 minutes.
+   * -   If the query time span is less than 1 day, the query result returns one data point every 5 minutes.
    * ### **Request parameters**
    * | **Name** | **Type** | **Required** | **Description** |
    * | --- | --- | --- | --- |
    * | RegionNo | string | Yes | The Alibaba Cloud region. |
-   * | ResourceType | string | Yes | Set to **IntranetProbing** to query cross-region performance observation rankings. |
-   * | Direction | string | Yes | The probing direction. Valid values:
-   *  - **in**: probing with RegionNo as the destination.
-   *  - **out**: probing with RegionNo as the source. |
-   * | MetricName | string | Yes | The metric for which to query trends. Valid value: **rtt**, the round-trip time of probing. |
-   * | Dimensions | object[\\] | No | The filter information. |
-   * | \\-Name | string | No | The filter condition. Valid value: **DestinationRegionNo**, the destination region of probing. This parameter is required. |
-   * | \\-Value | string | No | The destination region ID. Example: DestinationRegionNo: cn-shenzhen |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which specifies that cross-region performance observation rankings are queried. |
+   * | Direction | string | Yes | The probe direction. Valid values:
+   *  - **in**: probes destined for the region specified by RegionNo.
+   *  - **out**: probes originating from the region specified by RegionNo. |
+   * | MetricName | string | Yes | The metric whose trends you want to query. Set the value to **rtt**, which specifies the round-trip time (RTT) of the probe. |
+   * | Dimensions | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Set the value to **DestinationRegionNo**, which specifies the destination region of the probe. This parameter is required. |
+   * | \\-Value | string | No | The ID of the destination region. Example: DestinationRegionNo: cn-shenzhen. |
    * ### **Response parameters**
    * | **Name** | **Type** | **Description** |
    * | --- | --- | --- |
    * | RequestId | string | The request ID. |
    * | Data | object | The cloud network metric trends data object. |
-   * | Metrics | array | The collection of metric trends data. |
+   * | Metrics | array | The metric trends collection. |
    * | \\-TimeStamp | long | The UNIX timestamp in milliseconds. |
-   * | \\-Value | double | The metric value corresponding to the input parameter **MetricName**. |
-   * | Unit | String | The unit of **Value**. |
+   * | \\-Value | double | The metric value corresponding to the **MetricName** request parameter. |
+   * | Unit | String | The unit of the **Value** parameter. |
    * 
    * @param tmpReq - GetNisNetworkMetricsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1703,32 +1953,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves detailed monitoring metric trends data for a specified NIS network analysis scenario, including traffic metric trends for network traffic analysis scenarios and performance metric trends for performance observation scenarios.
+   * Retrieves detailed metric trends for monitoring metrics in specified Network Intelligence Service (NIS) network analysis scenarios, including metric trends for traffic metrics in network traffic analysis scenarios and metric trends for performance metrics in performance observation scenarios.
    * 
    * @remarks
-   * Data query result synchronization:
-   * - API data is synchronized every 6 hours. You can query current network analysis data only after 6 hours.
+   * Synchronization description for data query results:
+   * - API data is synchronized every 6 hours. Current network analysis data can be queried only after 6 hours.
    * Supported analysis scenarios: 
    * - Cross-zone internal network performance observation dashboard scenario
    * - Cross-region internal network performance observation dashboard scenario
    * ## Cross-zone internal network performance observation dashboard scenario
    * **Description**
-   * -   If the query time span exceeds 5 days, the query result contains one data entry per day.
+   * -   If the query time span exceeds 5 days, the query result returns one data point per day.
    *     
-   * -   If the query time span exceeds 1 day, the query result contains one data entry per hour.
+   * -   If the query time span exceeds 1 day, the query result returns one data point per hour.
    *     
-   * -   If the query time span is less than 1 day, the query result contains one data entry per 5 minutes.
+   * -   If the query time span is less than 1 day, the query result returns one data point every 5 minutes.
    * ### **Request parameters**
    * | **Name** | **Type** | **Required** | **Description** |
    * | --- | --- | --- | --- |
    * | RegionNo | string | Yes | The Alibaba Cloud region. |
-   * | ResourceType | string | Yes | Set to **IntranetProbing** to query cross-zone performance monitoring trends. |
-   * | MetricName | string | Yes | The metric for which to query trends. Valid value: **rtt**, the round-trip time of probing. |
-   * | Dimensions | object[\\] | Yes | The filter information. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which specifies that cross-zone performance monitoring trends are queried. |
+   * | MetricName | string | Yes | The metric whose trends you want to query. Set the value to **rtt**, which specifies the round-trip time (RTT) of the probe. |
+   * | Dimensions | object[\\] | Yes | The filter conditions. |
    * | \\-Name | string | Yes | The filter condition. Valid values:
-   *  - **SourceZone**: the source zone of probing. This parameter is required.
-   *  - **DestinationZone**: the destination zone of probing. This parameter is required. |
-   * | \\-Value | string | Yes | The filter value corresponding to the filter condition. Examples:
+   *  - **SourceZone**: the source zone of the probe. This parameter is required.
+   *  - **DestinationZone**: the destination zone of the probe. This parameter is required. |
+   * | \\-Value | string | Yes | The value of the filter condition. Examples:
    *  - SourceZone: cn-hangzhou-j
    *  - DestinationZone: cn-hangzhou-k |
    * ### **Response parameters**
@@ -1736,38 +1986,38 @@ export default class Client extends OpenApi {
    * | --- | --- | --- |
    * | RequestId | string | The request ID. |
    * | Data | object | The cloud network metric trends data object. |
-   * | Metrics | array | The collection of metric trends data. |
+   * | Metrics | array | The metric trends collection. |
    * | \\-TimeStamp | long | The UNIX timestamp in milliseconds. |
-   * | \\-Value | double | The metric value corresponding to the input parameter **MetricName**. |
-   * | Unit | String | The unit of **Value**. |
+   * | \\-Value | double | The metric value corresponding to the **MetricName** request parameter. |
+   * | Unit | String | The unit of the **Value** parameter. |
    * ## **Cross-region internal network performance observation dashboard scenario**
    * **Description**
-   * -   If the query time span exceeds 5 days, the query result contains one data entry per day.
+   * -   If the query time span exceeds 5 days, the query result returns one data point per day.
    *     
-   * -   If the query time span exceeds 1 day, the query result contains one data entry per hour.
+   * -   If the query time span exceeds 1 day, the query result returns one data point per hour.
    *     
-   * -   If the query time span is less than 1 day, the query result contains one data entry per 5 minutes.
+   * -   If the query time span is less than 1 day, the query result returns one data point every 5 minutes.
    * ### **Request parameters**
    * | **Name** | **Type** | **Required** | **Description** |
    * | --- | --- | --- | --- |
    * | RegionNo | string | Yes | The Alibaba Cloud region. |
-   * | ResourceType | string | Yes | Set to **IntranetProbing** to query cross-region performance observation rankings. |
-   * | Direction | string | Yes | The probing direction. Valid values:
-   *  - **in**: probing with RegionNo as the destination.
-   *  - **out**: probing with RegionNo as the source. |
-   * | MetricName | string | Yes | The metric for which to query trends. Valid value: **rtt**, the round-trip time of probing. |
-   * | Dimensions | object[\\] | No | The filter information. |
-   * | \\-Name | string | No | The filter condition. Valid value: **DestinationRegionNo**, the destination region of probing. This parameter is required. |
-   * | \\-Value | string | No | The destination region ID. Example: DestinationRegionNo: cn-shenzhen |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which specifies that cross-region performance observation rankings are queried. |
+   * | Direction | string | Yes | The probe direction. Valid values:
+   *  - **in**: probes destined for the region specified by RegionNo.
+   *  - **out**: probes originating from the region specified by RegionNo. |
+   * | MetricName | string | Yes | The metric whose trends you want to query. Set the value to **rtt**, which specifies the round-trip time (RTT) of the probe. |
+   * | Dimensions | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Set the value to **DestinationRegionNo**, which specifies the destination region of the probe. This parameter is required. |
+   * | \\-Value | string | No | The ID of the destination region. Example: DestinationRegionNo: cn-shenzhen. |
    * ### **Response parameters**
    * | **Name** | **Type** | **Description** |
    * | --- | --- | --- |
    * | RequestId | string | The request ID. |
    * | Data | object | The cloud network metric trends data object. |
-   * | Metrics | array | The collection of metric trends data. |
+   * | Metrics | array | The metric trends collection. |
    * | \\-TimeStamp | long | The UNIX timestamp in milliseconds. |
-   * | \\-Value | double | The metric value corresponding to the input parameter **MetricName**. |
-   * | Unit | String | The unit of **Value**. |
+   * | \\-Value | double | The metric value corresponding to the **MetricName** request parameter. |
+   * | Unit | String | The unit of the **Value** parameter. |
    * 
    * @param request - GetNisNetworkMetricsRequest
    * @returns GetNisNetworkMetricsResponse
@@ -1778,19 +2028,86 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Supports ranking analysis of traffic flowing through different cloud network resources by using sorting algorithms and data processing capabilities, and sorts detection metrics of Alibaba Cloud performance observation to help you quickly identify network bottlenecks, optimize resource configurations, and improve overall network performance.
+   * Ranks and analyzes traffic flowing through different cloud network resources and sorts probing metrics for Alibaba Cloud performance observability by using sorting algorithms and data processing capabilities to help you quickly identify network bottlenecks, optimize resource allocation, and improve overall network efficiency.
    * 
    * @remarks
-   * Supported analysis scenarios:
-   * ## Internet performance observation dashboard scenario.
+   * Supported analysis scenarios: 
+   * - Internet performance observability dashboard scenario
+   * - Cross-zone internal network performance observability dashboard scenario
+   * - Cross-region internal network performance observability dashboard scenario
+   * ## Internet performance observability dashboard scenario
+   * **Note**
+   * You do not need to specify a time. The latest probing results are queried.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region where the probing source is located. |
+   * | ResourceType | string | Yes | Set the value to **InternetProbing**, which indicates querying the Internet performance observability rankings. |
+   * | Direction | string | Yes | Set the value to **out**, which indicates that the probing direction is outbound traffic. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Valid values: - **Country**: the probed country. - **CountryIsp**: the probed country and ISP. - **Province**: the probed province. - **ProvinceIsp**: the probed province and ISP. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed round-trip time (RTT). |
+   * | Filter | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Valid values:
+   *  - **Country**: the probed country.
+   *  - **Province**: the probed province. 
+   * - **Isp**: the probed ISP. |
+   * | \\-Value | string | No | The value of the filter condition. |
    * ### **Response parameters**
-   * ## Cross-zone internal network performance observation dashboard scenario.
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | Country | string | The probed country. |
+   * | Province | string | The probed province. |
+   * | Isp | string | The probed ISP. |
+   * | RTT | double | The probed RTT. Unit: ms. |
+   * ## Cross-zone internal network performance observability dashboard scenario
+   * **Note**
+   * The maximum query time span is 1 hour.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which indicates querying the cross-zone performance observability rankings. |
+   * | Direction | string | Yes | Because the probing source or destination must be specified in the **Filter** parameter, the direction is already determined. Therefore, specifying **in** or **out** has no effect. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Set the value to **ZonePair**, which indicates aggregation and analysis by zone pair. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed RTT. |
+   * | Filter | object[\\] | Yes | The filter conditions. |
+   * | \\-Name | string | Yes | The filter condition. Valid values:
+   *  - **SourceZone**: the source zone for probing.
+   *  - **DestinationZone**: the destination zone for probing.
+   *  **Note:** You must specify at least one of **SourceZone** and **DestinationZone**. |
+   * | \\-Value | string | Yes | The value of the filter condition. |
    * ### **Response parameters**
-   * ## **Cross-region internal network performance observation dashboard scenario**
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | SourceZone | string | The source zone for probing. |
+   * | DestinationZone | string | The destination zone for probing. |
+   * | RTT | double | The probed RTT. Unit: ms. |
+   * ## **Cross-region internal network performance observability dashboard scenario**
+   * **Note**
+   * The maximum query time span is 24 hours. If no time span is specified, the data of the last 1 hour is queried by default.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which indicates querying the cross-region performance observability rankings. |
+   * | Direction | string | Yes | The probing direction. Valid values: - **in**: probing with RegionNo as the destination. - **out**: probing with RegionNo as the source. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Set the value to **RegionPair**, which indicates aggregation and analysis by region pair. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed RTT. |
+   * | Filter | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Set the value to **DestinationRegionNo**. When **Direction** is set to **out**, you can specify this parameter to indicate the destination region for probing. |
+   * | \\-Value | string | No | The destination region. |
    * ### **Response parameters**
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | RegionNo | string | The source region for probing. |
+   * | DestinationRegionNo | string | The destination region for probing. |
+   * | RTT | double | The probed RTT. Unit: ms. |
    * 
    * @param tmpReq - GetNisNetworkRankingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1871,19 +2188,86 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Supports ranking analysis of traffic flowing through different cloud network resources by using sorting algorithms and data processing capabilities, and sorts detection metrics of Alibaba Cloud performance observation to help you quickly identify network bottlenecks, optimize resource configurations, and improve overall network performance.
+   * Ranks and analyzes traffic flowing through different cloud network resources and sorts probing metrics for Alibaba Cloud performance observability by using sorting algorithms and data processing capabilities to help you quickly identify network bottlenecks, optimize resource allocation, and improve overall network efficiency.
    * 
    * @remarks
-   * Supported analysis scenarios:
-   * ## Internet performance observation dashboard scenario.
+   * Supported analysis scenarios: 
+   * - Internet performance observability dashboard scenario
+   * - Cross-zone internal network performance observability dashboard scenario
+   * - Cross-region internal network performance observability dashboard scenario
+   * ## Internet performance observability dashboard scenario
+   * **Note**
+   * You do not need to specify a time. The latest probing results are queried.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region where the probing source is located. |
+   * | ResourceType | string | Yes | Set the value to **InternetProbing**, which indicates querying the Internet performance observability rankings. |
+   * | Direction | string | Yes | Set the value to **out**, which indicates that the probing direction is outbound traffic. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Valid values: - **Country**: the probed country. - **CountryIsp**: the probed country and ISP. - **Province**: the probed province. - **ProvinceIsp**: the probed province and ISP. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed round-trip time (RTT). |
+   * | Filter | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Valid values:
+   *  - **Country**: the probed country.
+   *  - **Province**: the probed province. 
+   * - **Isp**: the probed ISP. |
+   * | \\-Value | string | No | The value of the filter condition. |
    * ### **Response parameters**
-   * ## Cross-zone internal network performance observation dashboard scenario.
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | Country | string | The probed country. |
+   * | Province | string | The probed province. |
+   * | Isp | string | The probed ISP. |
+   * | RTT | double | The probed RTT. Unit: ms. |
+   * ## Cross-zone internal network performance observability dashboard scenario
+   * **Note**
+   * The maximum query time span is 1 hour.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which indicates querying the cross-zone performance observability rankings. |
+   * | Direction | string | Yes | Because the probing source or destination must be specified in the **Filter** parameter, the direction is already determined. Therefore, specifying **in** or **out** has no effect. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Set the value to **ZonePair**, which indicates aggregation and analysis by zone pair. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed RTT. |
+   * | Filter | object[\\] | Yes | The filter conditions. |
+   * | \\-Name | string | Yes | The filter condition. Valid values:
+   *  - **SourceZone**: the source zone for probing.
+   *  - **DestinationZone**: the destination zone for probing.
+   *  **Note:** You must specify at least one of **SourceZone** and **DestinationZone**. |
+   * | \\-Value | string | Yes | The value of the filter condition. |
    * ### **Response parameters**
-   * ## **Cross-region internal network performance observation dashboard scenario**
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | SourceZone | string | The source zone for probing. |
+   * | DestinationZone | string | The destination zone for probing. |
+   * | RTT | double | The probed RTT. Unit: ms. |
+   * ## **Cross-region internal network performance observability dashboard scenario**
+   * **Note**
+   * The maximum query time span is 24 hours. If no time span is specified, the data of the last 1 hour is queried by default.
    * ### **Request parameters**
+   * | **Name** | **Type** | **Required** | **Description** |
+   * | --- | --- | --- | --- |
+   * | RegionNo | string | Yes | The Alibaba Cloud region. |
+   * | ResourceType | string | Yes | Set the value to **IntranetProbing**, which indicates querying the cross-region performance observability rankings. |
+   * | Direction | string | Yes | The probing direction. Valid values: - **in**: probing with RegionNo as the destination. - **out**: probing with RegionNo as the source. |
+   * | GroupBy | string | Yes | The dimension for metric ranking. Set the value to **RegionPair**, which indicates aggregation and analysis by region pair. |
+   * | OrderBy | string | Yes | The metric to be ranked. Set the value to **rtt**, which indicates the probed RTT. |
+   * | Filter | object[\\] | No | The filter conditions. |
+   * | \\-Name | string | No | The filter condition. Set the value to **DestinationRegionNo**. When **Direction** is set to **out**, you can specify this parameter to indicate the destination region for probing. |
+   * | \\-Value | string | No | The destination region. |
    * ### **Response parameters**
+   * | **Name** | **Type** | **Description** |
+   * | --- | --- | --- |
+   * | RequestId | string | The request ID. |
+   * | Data | array | The collection of cloud network metric ranking data. |
+   * | RegionNo | string | The source region for probing. |
+   * | DestinationRegionNo | string | The destination region for probing. |
+   * | RTT | double | The probed RTT. Unit: ms. |
    * 
    * @param request - GetNisNetworkRankingRequest
    * @returns GetNisNetworkRankingResponse
@@ -1894,7 +2278,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the metric trends for network traffic analysis.
+   * Retrieves the metric trends of network traffic analysis.
    * 
    * @param tmpReq - GetNisTrafficMetricsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1983,7 +2367,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the metric trends for network traffic analysis.
+   * Retrieves the metric trends of network traffic analysis.
    * 
    * @param request - GetNisTrafficMetricsRequest
    * @returns GetNisTrafficMetricsResponse
@@ -1994,7 +2378,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of inter-region traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Inter-region traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Queries the ranking of cross-region traffic details. The query covers 1-tuple, 2-tuple, and 5-tuple granularities and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetTransitRouterFlowTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -2101,7 +2485,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of inter-region traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Inter-region traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Queries the ranking of cross-region traffic details. The query covers 1-tuple, 2-tuple, and 5-tuple granularities and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetTransitRouterFlowTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -2115,7 +2499,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of hybrid cloud traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Hybrid cloud traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Queries the ranking of hybrid cloud traffic details. The ranking covers 1-tuple, 2-tuple, and 5-tuple granularities and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetVbrFlowTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -2222,7 +2606,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the rankings of hybrid cloud traffic data in the form of 1-tuple, 2-tuple, or 5-tuple. Hybrid cloud traffic data can be ranked by metrics such as traffic volumes and the number of packets.
+   * Queries the ranking of hybrid cloud traffic details. The ranking covers 1-tuple, 2-tuple, and 5-tuple granularities and supports sorting by metrics such as traffic volume and packet count.
    * 
    * @deprecated OpenAPI GetVbrFlowTopN is deprecated, please use nis::2021-12-16::GetNisNetworkRanking instead.
    * 
@@ -2236,7 +2620,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the resource types available for inspection.
+   * Queries the list of product types for inspection objects.
    * 
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListNisInspectionResourceTypeResponse
@@ -2258,7 +2642,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the resource types available for inspection.
+   * Queries the list of product types for inspection objects.
    * @returns ListNisInspectionResourceTypeResponse
    */
   async listNisInspectionResourceType(): Promise<$_model.ListNisInspectionResourceTypeResponse> {
@@ -2267,7 +2651,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of inspection task reports.
+   * Queries inspection task reports.
    * 
    * @param request - ListNisInspectionTaskReportsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2306,7 +2690,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of inspection task reports.
+   * Queries inspection task reports.
    * 
    * @param request - ListNisInspectionTaskReportsRequest
    * @returns ListNisInspectionTaskReportsResponse
@@ -2317,7 +2701,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the network inspection tasks.
+   * Lists network inspection tasks.
    * 
    * @param request - ListNisInspectionTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2368,7 +2752,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the network inspection tasks.
+   * Lists network inspection tasks.
    * 
    * @param request - ListNisInspectionTasksRequest
    * @returns ListNisInspectionTasksResponse
@@ -2510,7 +2894,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an inspection task to generate an inspection report.
+   * Triggers an inspection task to generate an inspection report.
    * 
    * @param request - StartNisInspectionTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2541,7 +2925,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an inspection task to generate an inspection report.
+   * Triggers an inspection task to generate an inspection report.
    * 
    * @param request - StartNisInspectionTaskRequest
    * @returns StartNisInspectionTaskResponse
@@ -2552,59 +2936,59 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers the NIS traffic analyzer to execute a traffic sorting task within a specified scope.
+   * Triggers Network Intelligence Service (NIS) network traffic analysis to execute a traffic sorting node within a specified scope.
    * 
    * @remarks
-   * [Before using this operation, make sure that you fully understand the billing method and pricing of the NIS traffic analyzer.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
-   * Before using this operation, create a traffic analyzer and add a data source.
+   * [Make sure that you fully understand the billing methods and pricing of NIS Traffic Analyzer before you call this operation.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
+   * Before you call this operation, you must create a traffic analyzer and add a data source.
    * [Create a traffic analyzer](https://www.alibabacloud.com/help/en/nis/user-guide/traffic-analyzer-management#39d1693bce6yp)
    * [Add a data source](https://www.alibabacloud.com/help/en/nis/user-guide/data-source-management#73845748bfstv)
    * Supported analysis scenarios: 
    * - All VPC network traffic analysis
    * - Internet VPC network traffic analysis
-   * - All TR network traffic analysis
+   * - All transit router network traffic analysis
    * - Internet Shared Bandwidth metric analysis
    * ## All VPC flow log analysis.
    * ### Request parameters
    * | Name              | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Example                                     | Valid values                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
    * |-------------------|----------|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   * | RegionNo          | string   | Yes   | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | TrafficAnalyzerId | string   | Yes   | The traffic analyzer ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | RegionNo          | string   | Yes   | The region where the resource is located.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | TrafficAnalyzerId | string   | Yes   | The network traffic analysis ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
    * | TrafficScenario   | string   | Yes   | The supported analysis scenario:
-   * ● All VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Fixed value: VpcFlowLogAll                    | VpcFlowLogAll                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-   * | Direction         | string   | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: Traffic flowing into the elastic network interface (ENI).
-   * ● Out: Traffic flowing out of the elastic network interface (ENI).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | In                         |  - In 
+   * ● All VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Fixed value: VpcFlowLogAll                    | VpcFlowLogAll                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+   * | Direction         | string   | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: inbound traffic to the elastic network interface (ENI).
+   * ● Out: outbound traffic from the ENI.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | In                         |  - In 
    * - Out                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-   * | TupleDimension    | string   | Yes   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Tuple1                 | - Tuple1 
+   * | TupleDimension    | string   | Yes   | The aggregation dimension for traffic storage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Tuple1                 | - Tuple1 
    * - Tuple2 
    * - Tuple5                                                                                                                                                                                                                                                                                                                                                                                                                              |
-   * | GroupBy           | array    | No   | Specifies multiple traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |  | -                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-   * |                   | string   | No   | Based on the TupleDimension field, you can specify the following aggregation dimensions:
-   * ● When TupleDimension = Tuple1:
-   * 　■  VpcId: VPC ID
-   * 　■  VSwitchId: vSwitch ID
-   * 　■  NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■  EcsId: ECS instance ID
-   * 　■  CloudIp: Cloud IP
-   * ● When TupleDimension = Tuple2:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * ● When TupleDimension = Tuple5:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ SourcePort: Source port
-   * 　■ DestinationPort: Destination port
-   * 　■ Protocol: Network protocol | ["VpcId"]                                | - VpcId
+   * | GroupBy           | array    | No   | The dimensions for traffic aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |  | -                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+   * |                   | string   | No   | Specifies the traffic aggregation dimension based on the TupleDimension field. Valid values:
+   * When TupleDimension is set to Tuple1, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  CloudIp: the cloud IP address.
+   * When TupleDimension is set to Tuple2, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path.
+   * When TupleDimension is set to Tuple5, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path.
+   *  SourcePort: the source port.
+   *  DestinationPort: the destination port.
+   *  Protocol: the network protocol. | ["VpcId"]                                | - VpcId
    * - VSwitchId
    * - CloudIp
    * - SourceIp
@@ -2618,51 +3002,51 @@ export default class Client extends OpenApi {
    * - City
    * - Isp
    * - Asn                                                                                                                                                                                                                                          |
-   * | OrderBy           | string   | Yes   | Based on the TrafficScenario field, the following traffic metrics are supported for sorting:
-   * TrafficScenario = VpcFlowLogAll / VpcFlowLogInternet (VPC flow log scenario):
-   * ● Bytes: Bandwidth
-   * ● Packets: Packet count
-   * ● RoundTripTime: TCP RTT                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Bytes                                    | - Bytes
+   * | OrderBy           | string   | Yes   | Specifies the metric for sorting traffic based on the TrafficScenario field. Valid values:
+   * When TrafficScenario is set to VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
+   * Bytes: the bandwidth.
+   * Packets: the number of packets.
+   * RoundTripTime: the TCP round-trip time (RTT).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Bytes                                    | - Bytes
    * - Packets
    * - RoundTripTime                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Filter            | array    | No   | Specifies additional filter conditions for focused traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * |                   | object   | No   | The filter condition for traffic, a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | key               | string   | No   | The supported filter condition label keys are as follows:
-   * - When `TupleDimension` is 1-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `CloudIp`: Cloud IP (the corresponding value supports multiple selections)
-   * - When `TupleDimension` is 2-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP (the corresponding value supports multiple selections)
-   * 　- `DestinationIp`: Destination IP (the corresponding value supports multiple selections)
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * - When `TupleDimension` is 5-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP
-   * 　- `DestinationIp`: Destination IP
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `SourcePort`: Source port (the corresponding value supports multiple selections)
-   * 　- `DestinationPort`: Destination port (the corresponding value supports multiple selections)
-   * 　- `Protocol`: Network protocol (the corresponding value supports multiple selections)
-   * - In VPC scenarios, you can also filter by traffic metrics:
-   * 　- `MinBytes`: The minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-   * 　- `MaxBytes`: The maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-   * 　- `MinRoundTripTime`: The minimum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-   * 　- `MaxRoundTripTime`: The maximum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-   * 　- `MinPackages`: The minimum packet count for sorting (the corresponding value does not support multiple selections)
-   * 　- `MaxPackages`: The maximum packet count for sorting (the corresponding value does not support multiple selections) | FlowAction                               | - FlowAction
+   * | Filter            | array    | No   | Specifies the conditional filters for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * |                   | object   | No   | The key-value-operator object that specifies the conditional filters for traffic.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | key               | string   | No   | The conditional label key for filtering. Valid values:
+   * When TupleDimension is set to a 1-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  CloudIp: the cloud IP address. (Multiple values are supported.)
+   * When TupleDimension is set to a 2-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  SourceIp: the source IP address. (Multiple values are supported.)
+   *  DestinationIp: the destination IP address. (Multiple values are supported.)
+   *  TrafficPath: the traffic path. (Multiple values are supported.)
+   * When TupleDimension is set to a 5-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path. (Multiple values are supported.)
+   *  SourcePort: the source port. (Multiple values are supported.)
+   *  DestinationPort: the destination port. (Multiple values are supported.)
+   *  Protocol: the network protocol. (Multiple values are supported.)
+   * In VPC scenarios, you can also filter by traffic metrics:
+   *  MinBytes: the minimum traffic volume for sorting, in bytes. (Only one value is supported.)
+   *  MaxBytes: the maximum traffic volume for sorting, in bytes. (Only one value is supported.)
+   *  MinRoundTripTime: the minimum RTT for sorting, in milliseconds. (Only one value is supported.)
+   *  MaxRoundTripTime: the maximum RTT for sorting, in milliseconds. (Only one value is supported.)
+   *  MinPackages: the minimum number of packets for sorting. (Only one value is supported.)
+   *  MaxPackages: the maximum number of packets for sorting. (Only one value is supported.) | FlowAction                               | - FlowAction
    * - VpcId
    * - VSwitchId
    * - NetworkInterfaceId
@@ -2680,109 +3064,110 @@ export default class Client extends OpenApi {
    * - MaxRoundTripTime
    * - MinPackages
    * - MaxPackages                                                                                                                |
-   * | value             | array    | No   | The filter condition values.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * |                   | string   | No   | The filter value corresponding to the specified key type.
-   * When the key is `FlowAction`, the valid values are:
-   * 　- `ACCEPT` (default: `Accept`): Traffic allowed by security groups and network ACLs
-   * 　- `REJECT`: Traffic denied by security groups and network ACLs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Accept                                   | When the key is FlowAction: ACCEPT / REJECT                                                                                                                                                                                                                                                                                                                                                              |
-   * | Operator          | string   | No   | For specified key types, some support operators for character string matching on the passed value. The supported values are as follows (default: in):
-   * ● in: Equals
-   * ● not in: Not equals
-   * ● like: Contains
-   * Based on the TupleDimension and TrafficScenario fields, the support for `like` is as follows:
-   * TrafficScenario = VpcFlowLogAll / VpcFlowLogInternet (VPC flow log scenario):
-   * The following keys support `like`:
-   * 　○ CloudIp
-   * 　○ SourceIp
-   * 　○ DestinationIp
-   * All other keys support only `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                           | in                                       | - not in
+   * | value             | array    | No   | The values of the conditional filter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * |                   | string   | No   | The conditional filter value corresponding to the key type.
+   * When the key is FlowAction, valid values are:
+   *  ACCEPT (default value: Accept): the traffic allowed by security groups and network ACLs.
+   *  REJECT: traffic that security groups and network ACLs deny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Accept                                   | When the key is FlowAction: ACCEPT or REJECT.                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | Operator          | string   | No   | The operator used for character string matching on the specified value based on the key type. Default value: in. Valid values:
+   * in: equal to.
+   * not in: not equal to.
+   * like: contains.
+   * The support for the like operator depends on the TupleDimension and TrafficScenario fields:
+   * When TrafficScenario is set to VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
+   * The like operator is supported when the key is set to one of the following fields:
+   *  CloudIp
+   *  SourceIp
+   *  DestinationIp
+   * For other fields, only the in and not in operators are supported.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | in                                       | - not in
    * - in
    * - like                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-   * | BeginTime         | long     | Yes   | The start time of the query as a millisecond UNIX timestamp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | EndTime           | long     | Yes   | The end time of the query as a millisecond UNIX timestamp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Sort              | string   | No   | The sorting order for traffic analysis:
-   * ● ASC: Ascending order.
-   * ● DESC: Descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Desc                                     | - Desc
+   * | BeginTime         | long     | Yes   | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | EndTime           | long     | Yes   | The millisecond timestamp of the end time of the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Sort              | string   | No   | The sorting method for traffic analysis. Valid values:
+   * ● ASC: sorts in ascending order.
+   * ● DESC: sorts in descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Desc                                     | - Desc
    * - Asc                                                                                                                                                                                                                                                                                                                                                                                                                                           |
    * | TopN              | integer  | No   | The number of entries to return for the traffic sorting query.
-   * You can specify a custom number. If this field is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of traffic analysis data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Language          | string   | No   | The language. Valid values: zh-CN, en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
+   * You can specify a custom number. If you do not specify this parameter, all traffic data is sorted and analyzed based on the specified conditions within the performance limits of network traffic analysis data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Language          | string   | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
    * - en-US                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-   * | NextToken         | string   | No   | The pagination token. Leave this parameter empty for the first query or when no more results are available. If more results exist, set this to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | MaxResults        | integer  | No   | The page size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-   * | StorageInterval   | integer  | No   | The storage bucket granularity property.
-   * The storage bucket granularity specifies the storage aggregation period for the query. Two granularity levels are supported: high-precision (such as 1 minute) and long-period (such as 1 day). The specific granularity is determined by the traffic analysis sampling interval configured for high-precision or long-period traffic statistics when creating or editing the traffic analyzer.
-   * - The supported storage granularity values for the traffic analyzer tuple are:
-   * 　- `1`: In minutes (1 minute)
-   * 　- `10`: In minutes (10 minutes)
-   * 　- `60`: In minutes (60 minutes, i.e., 1 hour)
-   * 　- `1440`: In minutes (1440 minutes, i.e., 1 day)
-   * - The storage bucket granularity serves two typical purposes:
-   * 　- High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation
-   * 　- Long-period traffic statistics: such as 1440-minute (1-day) aggregation
-   * - Specify this field during the query to select the storage aggregation period. For example:
-   * 　- Pass `10`: Query short-period data aggregated at 10-minute granularity
-   * 　- Pass `1440`: Query long-period data aggregated at 1-day granularity | 10                                       | - 1
+   * | NextToken         | string   | No   | The token used to start the next query. Leave this parameter empty for the first query or when no subsequent query is required. For subsequent queries, set this parameter to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | MaxResults        | integer  | No   | The number of entries per page. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+   * | StorageInterval   | integer  | No   | The precision of the storage bucket.
+   * The storage bucket precision is used to query data for a specified storage aggregation period. It supports high precision (such as 1 minute) or long periods (such as 1 day). The specific precision is determined by network traffic analysis sampling interval for high-precision traffic statistics or long-period traffic statistics when you create or edit a traffic analyzer.
+   * - The storage precision supported by the tuples of the traffic analyzer includes:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision can be used for two typical purposes:
+   *   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *   - Long-period traffic statistics: such as 1440-minute (1-day) aggregation.
+   * - Specify a value for this parameter in a query to specify the storage aggregation period. Examples:
+   *   - Set to `10`: queries short-period data aggregated at a 10-minute granularity.
+   *   - Set to `1440`: queries long-period data aggregated at a 1-day granularity. | 10                                       | - 1
    * - 10
    * - 60
    * - 1440                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-   * ### Response elements
-   * | Name                | Type   | Description                                                                                       | Example value                    | Valid values |
+   * ### Response parameters
+   * | Parameter           | Type   | Description                                                                                       | Example                    | Valid values |
    * |---------------------|--------|--------------------------------------------------------------------------------------------|---------------------------|--------|
    * |       | object | RpcResponse <ArrayList>                                                                    |                           | -      |
    * | RequestId           | string | The request ID.                                                                                   | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941 | -      |
-   * | NisTrafficRankingId | string | The result ID of this traffic ranking analysis. Call the DescribeNisTrafficRanking operation to obtain the final analysis results.    | task-6462a7b4c4a54b****   | -      |
+   * | NisTrafficRankingId | string | The ID of the result for the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.    | task-6462a7b4c4a54b****   | -      |
    * ## Internet VPC flow log analysis.
    * ### Request parameters
-   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Example                                     | Valid values                                                                                                                                                                                                                                                                                                           |
-   * |-------------------|---------|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   * | RegionNo          | string  | Yes   | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                |
-   * | TrafficAnalyzerId | string  | Yes   | The traffic analyzer ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                |
-   * | TrafficScenario   | string  | Yes   | The supported analysis scenario:
-   * ● Internet VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Fixed value: VpcFlowLogInternet              | VpcFlowLogInternet                                                                                                                                                                                                                                                                                               |
-   * | Direction         | string  | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: Traffic flowing into the elastic network interfaces (ENIs).
-   * ● Out: Traffic flowing out of the elastic network interfaces (ENIs).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | In                                       | - In
-   * - Out                                                                                                                                                                                                                                                                                                      |
-   * | TupleDimension    | string  | Yes   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Tuple1                                   | - Tuple1
+   * | Name | Type | Required | Description | Example | Valid values |
+   * |---|---|---|---|---|---|
+   * | RegionNo | string | Yes | The region where the resource is located. | cn-shanghai | - |
+   * | TrafficAnalyzerId | string | Yes | The network traffic analysis ID. | nta-262****ca07f | - |
+   * | TrafficScenario | string | Yes | The supported analysis scenario:
+   * ● VPC flow log analysis for the Internet | Fixed value: VpcFlowLogInternet | VpcFlowLogInternet |
+   * | Direction | string | Yes | The traffic direction based on Alibaba Cloud resources.
+   * ● In: inbound traffic to the ENI.
+   * ● Out: outbound traffic from the ENI. | In | - In
+   * - Out |
+   * | TupleDimension | string | Yes | The aggregation dimension for traffic storage. | Tuple1 | - Tuple1
    * - Tuple2
-   * - Tuple5                                                                                                                                                                                                                                                                                    |
-   * | GroupBy           | array   | No   | Specifies multiple traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * |                   | string  | No   | Based on the TupleDimension field, you can specify the following aggregation dimensions:
-   * ● When TupleDimension = Tuple1:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ CloudIp: Cloud IP
-   * ● When TupleDimension = Tuple2:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ `Country`: Client country
-   * 　■ `Province`: Client province
-   * 　■ `City`: Client city
-   * 　■ `Isp`: Internet service provider
-   * 　■ `Asn`: Autonomous system number
-   * ● When TupleDimension = Tuple5:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ SourcePort: Source port
-   * 　■ DestinationPort: Destination port
-   * 　■ Protocol: Network protocol
-   * 　■ Country: Client country
-   * 　■ Province: Client province
-   * 　■ City: Client city
-   * 　■ Isp: Internet service provider
-   * 　■ Asn: Autonomous system number | ["VpcId"]                                | - VpcId
+   * - Tuple5 |
+   * | GroupBy | array | No | The traffic dimensions used for aggregation and sorting. | | - |
+   * | | string | No | The aggregation dimensions for traffic. The valid values vary based on the TupleDimension parameter:
+   * ● If TupleDimension is set to Tuple1, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ CloudIp: the cloud IP address.
+   * ● If TupleDimension is set to Tuple2, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ SourceIp: the source IP address.
+   *  ■ DestinationIp: the destination IP address.
+   *  ■ TrafficPath: the traffic path.
+   *  ■ `Country`: the country of the client.
+   *  ■ `Province`: the province of the client.
+   *  ■ `City`: the city of the client.
+   *  ■ `Isp`: the ISP.
+   *  ■ `Asn`: the autonomous system number.
+   * ● If TupleDimension is set to Tuple5, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ SourceIp: the source IP address.
+   *  ■ DestinationIp: the destination IP address.
+   *  ■ TrafficPath: the traffic path.
+   *  ■ SourcePort: the source port.
+   *  ■ DestinationPort: the destination port.
+   *  ■ Protocol: the network protocol.
+   *  ■ Country: the country of the client.
+   *  ■ Province: the province of the client.
+   *  ■ City: the city of the client.
+   *  ■ Isp: the ISP.
+   *  ■ Asn: the autonomous system number. | ["VpcId"] | - VpcId
    * - VSwitchId
    * - CloudIp
    * - SourceIp
@@ -2795,44 +3180,351 @@ export default class Client extends OpenApi {
    * - Province
    * - City
    * - Isp
-   * - Asn                                                                                         |
-   * | OrderBy           | string  | Yes   | The following traffic metrics are supported for sorting: Bytes, Packets, RoundTripTime.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Bytes                                    | - Bytes
+   * - Asn |
+   * | OrderBy | string | Yes | The metric used to rank traffic. Valid values: Bytes, Packets, and RoundTripTime. | Bytes | - Bytes
    * - Packets
-   * - RoundTripTime                                                                                                                                                                                                                                                                         |
-   * | Filter            | array   | No   | Specifies additional filter conditions for focused traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * |                   | object  | No   | The filter condition for traffic, a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * | key               | string  | No   | The supported filter condition label keys are as follows:
+   * - RoundTripTime |
+   * | Filter            | array   | No   | The filters for focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * |                   | object  | No   | The Key-Value-Operator object that specifies the filtering criteria for traffic.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * | key               | string  | No   | The condition label key for filtering. Valid values:
    * - When `TupleDimension` is 1-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `CloudIp`: Cloud IP (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `CloudIp`: the cloud IP address. Multiple values are supported.
    * - When `TupleDimension` is 2-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP (the corresponding value supports multiple selections)
-   * 　- `DestinationIp`: Destination IP (the corresponding value supports multiple selections)
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `ClientCountry`: Filter traffic analysis scope by country (the corresponding value supports multiple selections)
-   * 　- `ClientCity`: Filter traffic analysis scope by city (the corresponding value supports multiple selections)
-   * 　- `ClientAsn`: Filter traffic analysis scope by ASN (the corresponding value supports multiple selections)
-   * 　- `ClientIsp`: Filter traffic analysis scope by client ISP (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `SourceIp`: the source IP address. Multiple values are supported.
+   *  - `DestinationIp`: the destination IP address. Multiple values are supported.
+   *  - `TrafficPath`: the traffic path. Multiple values are supported.
+   *  - `ClientCountry`: filters network traffic analysis scope by country. Multiple values are supported.
+   *  - `ClientCity`: filters network traffic analysis scope by city. Multiple values are supported.
+   *  - `ClientAsn`: filters network traffic analysis scope by ASN. Multiple values are supported.
+   *  - `ClientIsp`: filters network traffic analysis scope by client ISP. Multiple values are supported.
    * - When `TupleDimension` is 5-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP
-   * 　- `DestinationIp`: Destination IP
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `SourcePort`: Source port (the corresponding value supports multiple selections)
-   * 　- `DestinationPort`: Destination port (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `SourceIp`: the source IP address.
+   *  - `DestinationIp`: the destination IP address.
+   *  - `TrafficPath`: the traffic path. Multiple values are supported.
+   *  - `SourcePort`: the source port. Multiple values are supported.
+   *  - `DestinationPort`: the destination port. Multiple values are supported.
+   *  - `Protocol`: the network protocol. Multiple values are supported.
+   *  - `ClientCountry`: filters network traffic analysis scope by country. Multiple values are supported.
+   *  - `ClientCity`: filters network traffic analysis scope by city. Multiple values are supported.
+   *  - `ClientAsn`: filters network traffic analysis scope by ASN. Multiple values are supported.
+   *  - `ClientIsp`: filters network traffic analysis scope by client ISP. Multiple values are supported.
+   * - In VPC scenarios, you can also filter by traffic metrics:
+   *  - `MinBytes`: the minimum traffic volume for sorting, in bytes. Does not support multiple values.
+   *  - `MaxBytes`: the maximum traffic volume for sorting, in bytes. Does not support multiple values.
+   *  - `MinRoundTripTime`: the minimum RTT for sorting, in milliseconds. Does not support multiple values.
+   *  - `MaxRoundTripTime`: the maximum RTT for sorting, in milliseconds. Does not support multiple values.
+   *  - `MinPackages`: the minimum number of packets for sorting. Does not support multiple values.
+   *  - `MaxPackages`: the maximum number of packets for sorting. Does not support multiple values. | FlowAction                               | - FlowAction
+   * - VpcId
+   * - VSwitchId
+   * - NetworkInterfaceId
+   * - CloudIp
+   * - DestinationIp
+   * - SourceIp
+   * - EcsId
+   * - TrafficPath
+   * - ClientCountry
+   * - ClientCity
+   * - ClientAsn
+   * - ClientIsp
+   * - SourcePort
+   * - DestinationPort
+   * - Protocol
+   * - MinBytes
+   * - MaxBytes
+   * - MinRoundTripTime
+   * - MaxRoundTripTime
+   * - MinPackages
+   * - MaxPackages |
+   * | value             | array   | No   | The values of the filter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * |                   | string  | No   | The filter value corresponding to the filter key type.
+   *  - When the key is `FlowAction`, valid values are:
+   *  - `ACCEPT` (default value is `Accept`): traffic allowed by security groups and network ACLs.
+   *  - `REJECT`: traffic that security groups and network ACLs deny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Accept                                   | -                                                                                                                                                                                                                                                                                                                |
+   * | Operator          | string  | No   | The operator used for character string matching on the specified value based on the key type. Valid values (default value: in):
+   * ● in: equal to.
+   * ● not in: not equal to.
+   * ● like: contains.
+   * ● The `like` operator is supported only when the key is one of the following fields:
+   *  ○ CloudIp
+   *  ○ SourceIp
+   *  ○ DestinationIp
+   * Other fields support only the `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | in                                       | -  not in  
+   *   - in 
+   *  - like                                                                                                                                                                                                                                                                                                     |
+   * | BeginTime         | long    | Yes  | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                |
+   * | EndTime           | long    | Yes  | The end time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                |
+   * | Sort              | string  | No   | The sorting method for network traffic analysis. Valid values:
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Desc                                     | - Desc
+   * - Asc                                                                                                                                                                                                                                                                                                   |
+   * | TopN              | integer | No   | The number of entries to return for the traffic sorting query. You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of the network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 10                                       | -                                                                                                                                                                                                                                                                                                                |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                                                                                                                                                               |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                |
+   * | MaxResults        | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 20                                       | -                                                                                                                                                                                                                                                                                                                |
+   * | StorageInterval   | integer | No   | The storage bucket precision property.
+   * The storage bucket precision is used to query the specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epochs (such as 1 day). The specific precision is determined by the traffic analysis sampling interval for high-precision traffic statistics or long-epoch traffic statistics when you create or edit a network traffic analysis analyzer.
+   * - The storage precisions supported by the tuples of the network traffic analysis analyzer are:
+   *  - `1`: 1 minute.
+   *  - `10`: 10 minutes.
+   *  - `60`: 60 minutes (1 hour).
+   *  - `1440`: 1440 minutes (1 day).
+   * - The storage bucket precision can be used for two typical purposes:
+   *  - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *  - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
+   * - You can specify a value for this parameter during a query to specify the storage aggregation epoch to query. Examples:
+   *  - Set the value to `10` to query short-epoch data aggregated at a 10-minute granularity.
+   *  - Set the value to `1440` to query long-epoch data aggregated at a 1-day granularity. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                                                                                                                                                                       |
+   * ### Response elements
+   * | Name                | Type   | Description                                                                                   | Example                    | Enum values |
+   * |---------------------|--------|-----------------------------------------------------------------------------------------------|----------------------------|-------------|
+   * |                     | object | RpcResponse<ArrayList>                                                                        |                            | -           |
+   * | RequestId           | string | The request ID.                                                                               |                            | -           |
+   * | NisTrafficRankingId | string | The ID of the result for the current traffic ranking analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -           |
+   * ## All TR flow log analysis - cross-region TR.
+   * ### Request parameters
+   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Example                                     | Enum values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+   * |-------------------|---------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+   * | RegionNo          | string  | Yes      | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | cn-shanghai                                 | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | TrafficAnalyzerId | string  | Yes      | The ID of the network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | nta-262****ca07f                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | TrafficScenario   | string  | Yes      | The supported analysis scenario:
+   * ● All TR flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Fixed value: TRFlowLog                      | TRFlowLog                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Direction         | string  | Yes      | The traffic direction based on Alibaba Cloud resources. Valid values:
+   * ● In: inbound traffic to the transit router (TR).
+   * ● Out: outbound traffic from the TR.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | In                                          | - In 
+   * - Out                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+   * | TupleDimension    | string  | No       | The aggregation dimension for traffic storage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Tuple2                                      | - Tuple2 
+   * - Tuple5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+   * | GroupBy           | array   | No   | Specifies the traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | string  | No   | (In the forwarding router (TR) flow log scenario with adaptive tuples, `TupleDimension` is not required.) Valid values:
+   * - `TransitRouterAttachmentId`: the ID of the network instance connection. This parameter is required.
+   *   - `TransitRouterId`: the ID of the forwarding router instance.
+   *   - `SourceIp`: the source IP address.
+   *   - `DestinationIp`: the destination IP address.
+   *   - `Dscp`: the Differentiated Services Code Point (DSCP).
+   *   - `Protocol`: the network protocol.
+   *   - `SourcePort`: the source port.
+   *   - `DestinationPort`: the destination port.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | ["TransitRouterAttachmentId"]            |  - TransitRouterAttachmentId
+   *   - TransitRouterId
+   *   - SourceIp
+   *   - DestinationIp
+   *   - Dscp
+   *   - Protocol
+   *   - SourcePort
+   *   - DestinationPort                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+   * | OrderBy           | string  | Yes   | Specifies the metric used to rank traffic. Valid values: 
+   *  - `Bytes`: bandwidth.
+   *   - `Packets`: number of packets.
+   *   - `PacketsLostNoRoute`: packet loss due to no route.
+   *   - `PacketsLostBlackhole`: packet loss due to blackhole route.
+   *   - `PacketsLostTTLExpired`: packet loss due to TTL timeout.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Bytes                                    | - Bytes
+   * - Packets
+   * - PacketsLostNoRoute
+   * - PacketsLostBlackhole
+   * - PacketsLostTTLExpired                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Filter            | array   | No   | Specifies the filter conditions for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | object  | No   | Specifies the filter conditions for traffic as a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | key               | string  | No   | The conditional label key used for filtering. Valid values:
+   * - When querying 2-tuples or when adaptive tuples resolve to 2-tuples, the following keys are supported:
+   *     - `TransitRouterAttachmentId`: the ID of the network instance connection. This parameter is required. Multiple values are not supported.
+   *     - `TransitRouterPairAttachmentId`: the ID of the peer forwarding router connection. Multiple values are supported.
+   *     - `TransitRouterId`: the ID of the forwarding router instance. Multiple values are supported.
+   *     - `SourceIp`: the source IP address. If Operator is set to like, multiple values are not supported. If Operator is not set to like, multiple values are supported.
+   *     - `DestinationIp`: the destination IP address. If Operator is set to like, multiple values are not supported. If Operator is not set to like, multiple values are supported.
+   *     - `Dscp`: the Differentiated Services Code Point (DSCP). Multiple values are supported.
+   *   - When querying 5-tuples or when adaptive tuples resolve to 5-tuples, the following keys are supported in addition to the 2-tuple keys:
+   *     - `Protocol`: the network protocol. Multiple values are supported.
+   *     - `SourcePort`: the source port. Multiple values are supported.
+   *     - `DestinationPort`: the destination port. Multiple values are supported.
+   *  - In the forwarding router scenario, you can also filter by traffic metrics:
+   *     - `MinBytes`: the minimum traffic volume for sorting, in bytes. Multiple values are not supported.
+   *     - `MaxBytes`: the maximum traffic volume for sorting, in bytes. Multiple values are not supported.
+   *     - `MinPackages`: the minimum number of packets for sorting. Multiple values are not supported.
+   *     - `MaxPackages`: the maximum number of packets for sorting. Multiple values are not supported.
+   *     - `MinPacketsLostNoRoute`: minimum packet loss due to no route. Multiple values are not supported.
+   *     - `MinPacketsLostBlackhole`: minimum packet loss due to blackhole route. Multiple values are not supported.
+   *     - `MinPacketsLostTTLExpired`: minimum packet loss due to TTL timeout. Multiple values are not supported.
+   *     - `MaxPacketsLostNoRoute`: maximum packet loss due to no route. Multiple values are not supported.
+   *     - `MaxPacketsLostBlackhole`: maximum packet loss due to blackhole route. Multiple values are not supported.
+   *     - `MaxPacketsLostTTLExpired`: maximum packet loss due to TTL timeout. Multiple values are not supported. | TransitRouterAttachmentId                | - TransitRouterAttachmentId
+   * - TransitRouterPairAttachmentId
+   * - TransitRouterId
+   * - SourceIp
+   * - DestinationIp
+   * - Dscp
+   * - Protocol
+   * - SourcePort
+   * - DestinationPort
+   * - MinBytes
+   * - MaxBytes
+   * - MinPackages
+   * - MaxPackages
+   * - MinPacketsLostBlackhole
+   * - MaxPacketsLostBlackhole
+   * - MinPacketsLostNoRoute
+   * - MaxPacketsLostNoRoute
+   * - MinPacketsLostTTLExpired
+   * - MaxPacketsLostTTLExpired |
+   * | value             | array   | No   | The conditional value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | string  | No   | The filter value corresponding to the filter key.
+   * If the key is set to TransitRouterAttachmentId, this parameter is required, and the corresponding value is also required.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | tr-attach-dsvbe32hr***                   | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Operator          | string  | No   | Specifies the operator used for character string matching on the specified value based on the key type. Some keys support operators. Valid values (default value: in):
+   * ● in: equal to
+   * ● not in: not equal to
+   * ● like: contains
+   * ● The like operator is supported only when the key is one of the following fields:
+   *   ○ SourceIp
+   *   ○ DestinationIp
+   * Other fields support only the in and not in operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | in                                       | - not in
+   * - in
+   * - like                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+   * | BeginTime         | long    | Yes   | The millisecond UNIX timestamp of the start time for the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | EndTime           | long    | Yes   | The millisecond UNIX timestamp of the end time for the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Sort              | string  | No   | Specifies the sorting order for network traffic analysis.
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Desc                                     | - Desc
+   * - Asc                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+   * | TopN              | integer | No   | Specifies the number of entries to return for the traffic sorting query.
+   * You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of the network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned in the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | MaxResults        | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | StorageInterval   | integer | No   | The storage bucket precision property.
+   * The storage bucket precision is used to query data aggregated over a specified storage epoch. Two precision levels are supported: high precision (for example, 1 minute) and long epoch (for example, 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision or long-epoch traffic statistics when you create or edit a traffic analyzer.
+   * - The storage precisions supported by the tuples of a traffic analyzer are:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision is active for two typical purposes:
+   *   - High-precision traffic statistics: aggregation over 1 minute, 10 minutes, or 60 minutes.
+   *   - Long-epoch traffic statistics: aggregation over 1440 minutes (1 day).
+   * - You can specify a value for this parameter in a query to define the storage aggregation epoch. Examples:
+   *   - Set the value to `10` to query short-epoch data aggregated at a 10-minute granularity.
+   *   - Set the value to `1440` to query long-epoch data aggregated at a 1-day granularity. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+   * ### Response parameters
+   * | Name                | Type   | Description                                                                                   | Example                    | Valid values |
+   * |---------------------|--------|----------------------------------------------------------------------------------------|---------------------------|--------|
+   * |       | object | RpcResponse<ArrayList>                                                                |                           | -      |
+   * | RequestId           | string | The request ID.                                                                              |                           | -      |
+   * | NisTrafficRankingId | string | The ID of the traffic sorting analysis result. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -      |
+   * ## Internet Shared Bandwidth metric analysis.
+   * ### Request parameters
+   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Example                                     | Valid values                                                                                                                                                                  |
+   * |-------------------|---------|------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+   * | RegionNo          | string  | Yes   | The region where the resource is located.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | cn-shanghai                              | -                                                                                                                                                                       |
+   * | TrafficAnalyzerId | string  | Yes   | The ID of the traffic analyzer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | nta-262****ca07f                         | -                                                                                                                                                                       |
+   * | TrafficScenario   | string  | Yes   | The supported analysis scenarios:
+   * ● Shared bandwidth metric analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Fixed value: CbwpMetric                       | CbwpMetric                                                                                                                                                              |
+   * | Direction         | string  | Yes   | The traffic direction based on Alibaba Cloud resources.
+   * ● In: inbound traffic to the EIP.
+   * ● Out: outbound traffic from the EIP.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | In                                       | -In 
+   * -Out                                                                                                                                                            |
+   * | TupleDimension    | string  | No   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Tuple1                                   | -Tuple1                                                                                                                                                                 |
+   * | GroupBy           | array   | No   | Supports aggregation and sorting based on multiple specified traffic dimensions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |                                          | -                                                                                                                                                                       |
+   * |                   | string  | No   | In the CBWP metric analysis scenario (where `TupleDimension` is not required), the following dimensions are supported:
+   *   - `PublicIpAddress`: the public IP address of the attached EIP.
+   *   - `BindingResourceType`: the type of the instance resource attached to the EIP.
+   *   - `BindingResourceId`: the ID of the instance resource attached to the EIP.
+   *   - `CbwpId`: the ID of the Internet Shared Bandwidth instance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | ["BindingResourceId"]                    | - BindingResourceId
+   * - BindingResourceType
+   * - CbwpId
+   * - PublicIpAddress                                                                                           |
+   * | OrderBy           | string  | Yes   | Supports ranking traffic by the following metrics: 
+   *  - `Bytes`: bandwidth
+   *   - `Packets`: number of packets                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Bytes                                    | - Bytes
+   * - Packets                                                                                                                                                    |
+   * | Filter            | array   | No   | Specifies further filtering conditions for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |                                          | -                                                                                                                                                                       |
+   * |                   | object  | No   | The filtering conditions for traffic, which is a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                          | -                                                                                                                                                                       |
+   * | key               | string  | No   | The supported condition label keys for filtering are as follows:
+   *   - Filter by condition. Supported keys:
+   *     - `PublicIpAddress`: the public IP address of the attached EIP. If Operator is set to like, you can specify only one value. If Operator is not set to like, you can specify multiple values.
+   *     - `BindingResourceType`: the type of the instance resource attached to the EIP. You can specify multiple values.
+   *     - `BindingResourceId`: the ID of the instance resource attached to the EIP. You can specify multiple values.
+   *     - `CbwpId`: the ID of the Internet Shared Bandwidth instance. This key is required. You can specify only one value.
+   *     - `InstanceId`: the ID of the EIP attached to the Internet Shared Bandwidth instance. You can specify multiple values.
+   *   - In the CBWP scenario, you can also filter by traffic metrics:
+   *     - `MinBytes`: the minimum traffic volume for sorting, in bytes. You can specify only one value.
+   *     - `MaxBytes`: the maximum traffic volume for sorting, in bytes. You can specify only one value.
+   *     - `MinPackages`: the minimum number of packets for sorting. You can specify only one value.
+   *     - `MaxPackages`: the maximum number of packets for sorting. You can specify only one value. | CbwpId                                   | - PublicIpAddress
+   * - InstanceId
+   * - BindingResourceType
+   * - BindingResourceId
+   * - CbwpId
+   * - MinBytes
+   * - MaxBytes
+   * - MinPackages
+   * - MaxPackages             |
+   * | value             | array   | No   | The values of the filter condition.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                          | -                                                                                                                                                                       |
+   * |                   | string  | No   | The filter value that corresponds to the filter key.
+   *  This parameter is required when the key is `CbwpId`. In this case, the value is also required and specifies the ID of a specific Internet Shared Bandwidth instance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | cbwp-advb35j2jn3***                      | -                                                                                                                                                                       |
+   * | Operator          | string  | No   | The operator used for string matching on the specified value based on the key type. Some keys support specific operators. Default value: in.
+   * ● in: equal to
+   * ● not in: not equal to
+   * ● like: contains
+   * ● The `like` operator is supported only when the key is one of the following fields:
+   *     - `PublicIpAddress`
+   * Other fields support only the `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | in                                       | - not in
+   * - in
+   * - like                                                                                                                                              |
+   * | BeginTime         | long    | Yes  | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 1638239092000                            | -                                                                                                                                                                       |
+   * | EndTime           | long    | Yes  | The end time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1684373700099                            | -                                                                                                                                                                       |
+   * | Sort              | string  | No   | The sorting order for traffic analysis.
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Desc                                     | - Desc
+   * - Asc                                                                                                                                                         |
+   * | TopN              | integer | No   | The number of entries to return for the traffic sorting query.
+   * You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 10                                       | -                                                                                                                                                                       |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                      |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                       |
+   * | MaxResults        | integer | No   | The number of entries per page. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 20                                       | -                                                                                                                                                                       |
+   * | StorageInterval   | integer | No   | The storage bucket precision.
+   * The storage bucket precision is used to query data within a specified storage aggregation period. Two precision levels are supported: high precision (for example, 1 minute) and long period (for example, 1 day). The specific precision is determined by network traffic analysis sampling interval configured for high-precision or long-period traffic statistics when you create or modify a traffic analyzer.
+   * - The supported storage precisions for the tuples of a traffic analyzer are:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision is typically used in the following two scenarios:
+   *   - High-precision traffic statistics: aggregation by 1 minute, 10 minutes, or 60 minutes.
+   *   - Long-period traffic statistics: aggregation by 1440 minutes (1 day).
+   * - You can specify a value for this parameter in a query to define the storage aggregation period. Examples:
+   *   - Set the value to `10` to query short-period data aggregated by 10 minutes.
+   *   - Set the value to `1440` to query long-period data aggregated by 1 day. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                        |
+   * ### Response parameters
+   * | Name                | Type   | Description                                                                            | Example                   | Valid values |
+   * |---------------------|--------|----------------------------------------------------------------------------------------|---------------------------|--------|
+   * |       | object | RpcResponse<ArrayList>                                                                |                           | -      |
+   * | RequestId           | string | The request ID.                                                                       |                           | -      |
+   * | NisTrafficRankingId | string | The ID of the traffic ranking analysis result. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -      |
    * 
    * @param tmpReq - StartNisTrafficRankingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2933,59 +3625,59 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Triggers the NIS traffic analyzer to execute a traffic sorting task within a specified scope.
+   * Triggers Network Intelligence Service (NIS) network traffic analysis to execute a traffic sorting node within a specified scope.
    * 
    * @remarks
-   * [Before using this operation, make sure that you fully understand the billing method and pricing of the NIS traffic analyzer.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
-   * Before using this operation, create a traffic analyzer and add a data source.
+   * [Make sure that you fully understand the billing methods and pricing of NIS Traffic Analyzer before you call this operation.](https://www.alibabacloud.com/help/en/nis/product-overview/billing-method-new-version)
+   * Before you call this operation, you must create a traffic analyzer and add a data source.
    * [Create a traffic analyzer](https://www.alibabacloud.com/help/en/nis/user-guide/traffic-analyzer-management#39d1693bce6yp)
    * [Add a data source](https://www.alibabacloud.com/help/en/nis/user-guide/data-source-management#73845748bfstv)
    * Supported analysis scenarios: 
    * - All VPC network traffic analysis
    * - Internet VPC network traffic analysis
-   * - All TR network traffic analysis
+   * - All transit router network traffic analysis
    * - Internet Shared Bandwidth metric analysis
    * ## All VPC flow log analysis.
    * ### Request parameters
    * | Name              | Type     | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Example                                     | Valid values                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
    * |-------------------|----------|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   * | RegionNo          | string   | Yes   | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | TrafficAnalyzerId | string   | Yes   | The traffic analyzer ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | RegionNo          | string   | Yes   | The region where the resource is located.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | TrafficAnalyzerId | string   | Yes   | The network traffic analysis ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
    * | TrafficScenario   | string   | Yes   | The supported analysis scenario:
-   * ● All VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Fixed value: VpcFlowLogAll                    | VpcFlowLogAll                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-   * | Direction         | string   | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: Traffic flowing into the elastic network interface (ENI).
-   * ● Out: Traffic flowing out of the elastic network interface (ENI).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | In                         |  - In 
+   * ● All VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Fixed value: VpcFlowLogAll                    | VpcFlowLogAll                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+   * | Direction         | string   | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: inbound traffic to the elastic network interface (ENI).
+   * ● Out: outbound traffic from the ENI.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | In                         |  - In 
    * - Out                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-   * | TupleDimension    | string   | Yes   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Tuple1                 | - Tuple1 
+   * | TupleDimension    | string   | Yes   | The aggregation dimension for traffic storage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Tuple1                 | - Tuple1 
    * - Tuple2 
    * - Tuple5                                                                                                                                                                                                                                                                                                                                                                                                                              |
-   * | GroupBy           | array    | No   | Specifies multiple traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |  | -                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-   * |                   | string   | No   | Based on the TupleDimension field, you can specify the following aggregation dimensions:
-   * ● When TupleDimension = Tuple1:
-   * 　■  VpcId: VPC ID
-   * 　■  VSwitchId: vSwitch ID
-   * 　■  NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■  EcsId: ECS instance ID
-   * 　■  CloudIp: Cloud IP
-   * ● When TupleDimension = Tuple2:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * ● When TupleDimension = Tuple5:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ SourcePort: Source port
-   * 　■ DestinationPort: Destination port
-   * 　■ Protocol: Network protocol | ["VpcId"]                                | - VpcId
+   * | GroupBy           | array    | No   | The dimensions for traffic aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |  | -                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+   * |                   | string   | No   | Specifies the traffic aggregation dimension based on the TupleDimension field. Valid values:
+   * When TupleDimension is set to Tuple1, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  CloudIp: the cloud IP address.
+   * When TupleDimension is set to Tuple2, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path.
+   * When TupleDimension is set to Tuple5, the following values are supported:
+   *  VpcId: the VPC ID.
+   *  VSwitchId: the vSwitch (branch) ID.
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID.
+   *  EcsId: the cloud server ECS ID.
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path.
+   *  SourcePort: the source port.
+   *  DestinationPort: the destination port.
+   *  Protocol: the network protocol. | ["VpcId"]                                | - VpcId
    * - VSwitchId
    * - CloudIp
    * - SourceIp
@@ -2999,51 +3691,51 @@ export default class Client extends OpenApi {
    * - City
    * - Isp
    * - Asn                                                                                                                                                                                                                                          |
-   * | OrderBy           | string   | Yes   | Based on the TrafficScenario field, the following traffic metrics are supported for sorting:
-   * TrafficScenario = VpcFlowLogAll / VpcFlowLogInternet (VPC flow log scenario):
-   * ● Bytes: Bandwidth
-   * ● Packets: Packet count
-   * ● RoundTripTime: TCP RTT                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Bytes                                    | - Bytes
+   * | OrderBy           | string   | Yes   | Specifies the metric for sorting traffic based on the TrafficScenario field. Valid values:
+   * When TrafficScenario is set to VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
+   * Bytes: the bandwidth.
+   * Packets: the number of packets.
+   * RoundTripTime: the TCP round-trip time (RTT).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Bytes                                    | - Bytes
    * - Packets
    * - RoundTripTime                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Filter            | array    | No   | Specifies additional filter conditions for focused traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * |                   | object   | No   | The filter condition for traffic, a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | key               | string   | No   | The supported filter condition label keys are as follows:
-   * - When `TupleDimension` is 1-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `CloudIp`: Cloud IP (the corresponding value supports multiple selections)
-   * - When `TupleDimension` is 2-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP (the corresponding value supports multiple selections)
-   * 　- `DestinationIp`: Destination IP (the corresponding value supports multiple selections)
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * - When `TupleDimension` is 5-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (**required**, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP
-   * 　- `DestinationIp`: Destination IP
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `SourcePort`: Source port (the corresponding value supports multiple selections)
-   * 　- `DestinationPort`: Destination port (the corresponding value supports multiple selections)
-   * 　- `Protocol`: Network protocol (the corresponding value supports multiple selections)
-   * - In VPC scenarios, you can also filter by traffic metrics:
-   * 　- `MinBytes`: The minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-   * 　- `MaxBytes`: The maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)
-   * 　- `MinRoundTripTime`: The minimum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-   * 　- `MaxRoundTripTime`: The maximum RTT for sorting, in ms (the corresponding value does not support multiple selections)
-   * 　- `MinPackages`: The minimum packet count for sorting (the corresponding value does not support multiple selections)
-   * 　- `MaxPackages`: The maximum packet count for sorting (the corresponding value does not support multiple selections) | FlowAction                               | - FlowAction
+   * | Filter            | array    | No   | Specifies the conditional filters for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * |                   | object   | No   | The key-value-operator object that specifies the conditional filters for traffic.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | key               | string   | No   | The conditional label key for filtering. Valid values:
+   * When TupleDimension is set to a 1-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  CloudIp: the cloud IP address. (Multiple values are supported.)
+   * When TupleDimension is set to a 2-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  SourceIp: the source IP address. (Multiple values are supported.)
+   *  DestinationIp: the destination IP address. (Multiple values are supported.)
+   *  TrafficPath: the traffic path. (Multiple values are supported.)
+   * When TupleDimension is set to a 5-tuple:
+   *  FlowAction: the action type to execute on the traffic after it matches a rule or policy. (**Required**. Only one value is supported.)
+   *  VpcId: the VPC ID. (Multiple values are supported.)
+   *  VSwitchId: the vSwitch (branch) ID. (Multiple values are supported.)
+   *  NetworkInterfaceId: the elastic network interface controller (NIC) ID. (Multiple values are supported.)
+   *  EcsId: the cloud server ECS ID. (Multiple values are supported.)
+   *  SourceIp: the source IP address.
+   *  DestinationIp: the destination IP address.
+   *  TrafficPath: the traffic path. (Multiple values are supported.)
+   *  SourcePort: the source port. (Multiple values are supported.)
+   *  DestinationPort: the destination port. (Multiple values are supported.)
+   *  Protocol: the network protocol. (Multiple values are supported.)
+   * In VPC scenarios, you can also filter by traffic metrics:
+   *  MinBytes: the minimum traffic volume for sorting, in bytes. (Only one value is supported.)
+   *  MaxBytes: the maximum traffic volume for sorting, in bytes. (Only one value is supported.)
+   *  MinRoundTripTime: the minimum RTT for sorting, in milliseconds. (Only one value is supported.)
+   *  MaxRoundTripTime: the maximum RTT for sorting, in milliseconds. (Only one value is supported.)
+   *  MinPackages: the minimum number of packets for sorting. (Only one value is supported.)
+   *  MaxPackages: the maximum number of packets for sorting. (Only one value is supported.) | FlowAction                               | - FlowAction
    * - VpcId
    * - VSwitchId
    * - NetworkInterfaceId
@@ -3061,109 +3753,110 @@ export default class Client extends OpenApi {
    * - MaxRoundTripTime
    * - MinPackages
    * - MaxPackages                                                                                                                |
-   * | value             | array    | No   | The filter condition values.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * |                   | string   | No   | The filter value corresponding to the specified key type.
-   * When the key is `FlowAction`, the valid values are:
-   * 　- `ACCEPT` (default: `Accept`): Traffic allowed by security groups and network ACLs
-   * 　- `REJECT`: Traffic denied by security groups and network ACLs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Accept                                   | When the key is FlowAction: ACCEPT / REJECT                                                                                                                                                                                                                                                                                                                                                              |
-   * | Operator          | string   | No   | For specified key types, some support operators for character string matching on the passed value. The supported values are as follows (default: in):
-   * ● in: Equals
-   * ● not in: Not equals
-   * ● like: Contains
-   * Based on the TupleDimension and TrafficScenario fields, the support for `like` is as follows:
-   * TrafficScenario = VpcFlowLogAll / VpcFlowLogInternet (VPC flow log scenario):
-   * The following keys support `like`:
-   * 　○ CloudIp
-   * 　○ SourceIp
-   * 　○ DestinationIp
-   * All other keys support only `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                           | in                                       | - not in
+   * | value             | array    | No   | The values of the conditional filter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * |                   | string   | No   | The conditional filter value corresponding to the key type.
+   * When the key is FlowAction, valid values are:
+   *  ACCEPT (default value: Accept): the traffic allowed by security groups and network ACLs.
+   *  REJECT: traffic that security groups and network ACLs deny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Accept                                   | When the key is FlowAction: ACCEPT or REJECT.                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | Operator          | string   | No   | The operator used for character string matching on the specified value based on the key type. Default value: in. Valid values:
+   * in: equal to.
+   * not in: not equal to.
+   * like: contains.
+   * The support for the like operator depends on the TupleDimension and TrafficScenario fields:
+   * When TrafficScenario is set to VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
+   * The like operator is supported when the key is set to one of the following fields:
+   *  CloudIp
+   *  SourceIp
+   *  DestinationIp
+   * For other fields, only the in and not in operators are supported.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | in                                       | - not in
    * - in
    * - like                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-   * | BeginTime         | long     | Yes   | The start time of the query as a millisecond UNIX timestamp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | EndTime           | long     | Yes   | The end time of the query as a millisecond UNIX timestamp.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Sort              | string   | No   | The sorting order for traffic analysis:
-   * ● ASC: Ascending order.
-   * ● DESC: Descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Desc                                     | - Desc
+   * | BeginTime         | long     | Yes   | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | EndTime           | long     | Yes   | The millisecond timestamp of the end time of the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Sort              | string   | No   | The sorting method for traffic analysis. Valid values:
+   * ● ASC: sorts in ascending order.
+   * ● DESC: sorts in descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Desc                                     | - Desc
    * - Asc                                                                                                                                                                                                                                                                                                                                                                                                                                           |
    * | TopN              | integer  | No   | The number of entries to return for the traffic sorting query.
-   * You can specify a custom number. If this field is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of traffic analysis data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | Language          | string   | No   | The language. Valid values: zh-CN, en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
+   * You can specify a custom number. If you do not specify this parameter, all traffic data is sorted and analyzed based on the specified conditions within the performance limits of network traffic analysis data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Language          | string   | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
    * - en-US                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-   * | NextToken         | string   | No   | The pagination token. Leave this parameter empty for the first query or when no more results are available. If more results exist, set this to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-   * | MaxResults        | integer  | No   | The page size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-   * | StorageInterval   | integer  | No   | The storage bucket granularity property.
-   * The storage bucket granularity specifies the storage aggregation period for the query. Two granularity levels are supported: high-precision (such as 1 minute) and long-period (such as 1 day). The specific granularity is determined by the traffic analysis sampling interval configured for high-precision or long-period traffic statistics when creating or editing the traffic analyzer.
-   * - The supported storage granularity values for the traffic analyzer tuple are:
-   * 　- `1`: In minutes (1 minute)
-   * 　- `10`: In minutes (10 minutes)
-   * 　- `60`: In minutes (60 minutes, i.e., 1 hour)
-   * 　- `1440`: In minutes (1440 minutes, i.e., 1 day)
-   * - The storage bucket granularity serves two typical purposes:
-   * 　- High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation
-   * 　- Long-period traffic statistics: such as 1440-minute (1-day) aggregation
-   * - Specify this field during the query to select the storage aggregation period. For example:
-   * 　- Pass `10`: Query short-period data aggregated at 10-minute granularity
-   * 　- Pass `1440`: Query long-period data aggregated at 1-day granularity | 10                                       | - 1
+   * | NextToken         | string   | No   | The token used to start the next query. Leave this parameter empty for the first query or when no subsequent query is required. For subsequent queries, set this parameter to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | MaxResults        | integer  | No   | The number of entries per page. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+   * | StorageInterval   | integer  | No   | The precision of the storage bucket.
+   * The storage bucket precision is used to query data for a specified storage aggregation period. It supports high precision (such as 1 minute) or long periods (such as 1 day). The specific precision is determined by network traffic analysis sampling interval for high-precision traffic statistics or long-period traffic statistics when you create or edit a traffic analyzer.
+   * - The storage precision supported by the tuples of the traffic analyzer includes:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision can be used for two typical purposes:
+   *   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *   - Long-period traffic statistics: such as 1440-minute (1-day) aggregation.
+   * - Specify a value for this parameter in a query to specify the storage aggregation period. Examples:
+   *   - Set to `10`: queries short-period data aggregated at a 10-minute granularity.
+   *   - Set to `1440`: queries long-period data aggregated at a 1-day granularity. | 10                                       | - 1
    * - 10
    * - 60
    * - 1440                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-   * ### Response elements
-   * | Name                | Type   | Description                                                                                       | Example value                    | Valid values |
+   * ### Response parameters
+   * | Parameter           | Type   | Description                                                                                       | Example                    | Valid values |
    * |---------------------|--------|--------------------------------------------------------------------------------------------|---------------------------|--------|
    * |       | object | RpcResponse <ArrayList>                                                                    |                           | -      |
    * | RequestId           | string | The request ID.                                                                                   | 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941 | -      |
-   * | NisTrafficRankingId | string | The result ID of this traffic ranking analysis. Call the DescribeNisTrafficRanking operation to obtain the final analysis results.    | task-6462a7b4c4a54b****   | -      |
+   * | NisTrafficRankingId | string | The ID of the result for the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.    | task-6462a7b4c4a54b****   | -      |
    * ## Internet VPC flow log analysis.
    * ### Request parameters
-   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Example                                     | Valid values                                                                                                                                                                                                                                                                                                           |
-   * |-------------------|---------|------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   * | RegionNo          | string  | Yes   | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | cn-shanghai                              | -                                                                                                                                                                                                                                                                                                                |
-   * | TrafficAnalyzerId | string  | Yes   | The traffic analyzer ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | nta-262****ca07f                         | -                                                                                                                                                                                                                                                                                                                |
-   * | TrafficScenario   | string  | Yes   | The supported analysis scenario:
-   * ● Internet VPC flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Fixed value: VpcFlowLogInternet              | VpcFlowLogInternet                                                                                                                                                                                                                                                                                               |
-   * | Direction         | string  | Yes   | The network traffic direction based on Alibaba Cloud resources. ● In: Traffic flowing into the elastic network interfaces (ENIs).
-   * ● Out: Traffic flowing out of the elastic network interfaces (ENIs).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | In                                       | - In
-   * - Out                                                                                                                                                                                                                                                                                                      |
-   * | TupleDimension    | string  | Yes   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Tuple1                                   | - Tuple1
+   * | Name | Type | Required | Description | Example | Valid values |
+   * |---|---|---|---|---|---|
+   * | RegionNo | string | Yes | The region where the resource is located. | cn-shanghai | - |
+   * | TrafficAnalyzerId | string | Yes | The network traffic analysis ID. | nta-262****ca07f | - |
+   * | TrafficScenario | string | Yes | The supported analysis scenario:
+   * ● VPC flow log analysis for the Internet | Fixed value: VpcFlowLogInternet | VpcFlowLogInternet |
+   * | Direction | string | Yes | The traffic direction based on Alibaba Cloud resources.
+   * ● In: inbound traffic to the ENI.
+   * ● Out: outbound traffic from the ENI. | In | - In
+   * - Out |
+   * | TupleDimension | string | Yes | The aggregation dimension for traffic storage. | Tuple1 | - Tuple1
    * - Tuple2
-   * - Tuple5                                                                                                                                                                                                                                                                                    |
-   * | GroupBy           | array   | No   | Specifies multiple traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * |                   | string  | No   | Based on the TupleDimension field, you can specify the following aggregation dimensions:
-   * ● When TupleDimension = Tuple1:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ CloudIp: Cloud IP
-   * ● When TupleDimension = Tuple2:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ `Country`: Client country
-   * 　■ `Province`: Client province
-   * 　■ `City`: Client city
-   * 　■ `Isp`: Internet service provider
-   * 　■ `Asn`: Autonomous system number
-   * ● When TupleDimension = Tuple5:
-   * 　■ VpcId: VPC ID
-   * 　■ VSwitchId: vSwitch ID
-   * 　■ NetworkInterfaceId: elastic network interfaces (ENIs) ID
-   * 　■ EcsId: ECS instance ID
-   * 　■ SourceIp: Source IP
-   * 　■ DestinationIp: Destination IP
-   * 　■ TrafficPath: Traffic path
-   * 　■ SourcePort: Source port
-   * 　■ DestinationPort: Destination port
-   * 　■ Protocol: Network protocol
-   * 　■ Country: Client country
-   * 　■ Province: Client province
-   * 　■ City: Client city
-   * 　■ Isp: Internet service provider
-   * 　■ Asn: Autonomous system number | ["VpcId"]                                | - VpcId
+   * - Tuple5 |
+   * | GroupBy | array | No | The traffic dimensions used for aggregation and sorting. | | - |
+   * | | string | No | The aggregation dimensions for traffic. The valid values vary based on the TupleDimension parameter:
+   * ● If TupleDimension is set to Tuple1, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ CloudIp: the cloud IP address.
+   * ● If TupleDimension is set to Tuple2, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ SourceIp: the source IP address.
+   *  ■ DestinationIp: the destination IP address.
+   *  ■ TrafficPath: the traffic path.
+   *  ■ `Country`: the country of the client.
+   *  ■ `Province`: the province of the client.
+   *  ■ `City`: the city of the client.
+   *  ■ `Isp`: the ISP.
+   *  ■ `Asn`: the autonomous system number.
+   * ● If TupleDimension is set to Tuple5, valid values are:
+   *  ■ VpcId: the VPC ID.
+   *  ■ VSwitchId: the vSwitch ID.
+   *  ■ NetworkInterfaceId: the ID of the elastic network interface controller (NIC).
+   *  ■ EcsId: the ECS server ID.
+   *  ■ SourceIp: the source IP address.
+   *  ■ DestinationIp: the destination IP address.
+   *  ■ TrafficPath: the traffic path.
+   *  ■ SourcePort: the source port.
+   *  ■ DestinationPort: the destination port.
+   *  ■ Protocol: the network protocol.
+   *  ■ Country: the country of the client.
+   *  ■ Province: the province of the client.
+   *  ■ City: the city of the client.
+   *  ■ Isp: the ISP.
+   *  ■ Asn: the autonomous system number. | ["VpcId"] | - VpcId
    * - VSwitchId
    * - CloudIp
    * - SourceIp
@@ -3176,44 +3869,351 @@ export default class Client extends OpenApi {
    * - Province
    * - City
    * - Isp
-   * - Asn                                                                                         |
-   * | OrderBy           | string  | Yes   | The following traffic metrics are supported for sorting: Bytes, Packets, RoundTripTime.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Bytes                                    | - Bytes
+   * - Asn |
+   * | OrderBy | string | Yes | The metric used to rank traffic. Valid values: Bytes, Packets, and RoundTripTime. | Bytes | - Bytes
    * - Packets
-   * - RoundTripTime                                                                                                                                                                                                                                                                         |
-   * | Filter            | array   | No   | Specifies additional filter conditions for focused traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * |                   | object  | No   | The filter condition for traffic, a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                          | -                                                                                                                                                                                                                                                                                                                |
-   * | key               | string  | No   | The supported filter condition label keys are as follows:
+   * - RoundTripTime |
+   * | Filter            | array   | No   | The filters for focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * |                   | object  | No   | The Key-Value-Operator object that specifies the filtering criteria for traffic.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * | key               | string  | No   | The condition label key for filtering. Valid values:
    * - When `TupleDimension` is 1-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `CloudIp`: Cloud IP (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `CloudIp`: the cloud IP address. Multiple values are supported.
    * - When `TupleDimension` is 2-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP (the corresponding value supports multiple selections)
-   * 　- `DestinationIp`: Destination IP (the corresponding value supports multiple selections)
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `ClientCountry`: Filter traffic analysis scope by country (the corresponding value supports multiple selections)
-   * 　- `ClientCity`: Filter traffic analysis scope by city (the corresponding value supports multiple selections)
-   * 　- `ClientAsn`: Filter traffic analysis scope by ASN (the corresponding value supports multiple selections)
-   * 　- `ClientIsp`: Filter traffic analysis scope by client ISP (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `SourceIp`: the source IP address. Multiple values are supported.
+   *  - `DestinationIp`: the destination IP address. Multiple values are supported.
+   *  - `TrafficPath`: the traffic path. Multiple values are supported.
+   *  - `ClientCountry`: filters network traffic analysis scope by country. Multiple values are supported.
+   *  - `ClientCity`: filters network traffic analysis scope by city. Multiple values are supported.
+   *  - `ClientAsn`: filters network traffic analysis scope by ASN. Multiple values are supported.
+   *  - `ClientIsp`: filters network traffic analysis scope by client ISP. Multiple values are supported.
    * - When `TupleDimension` is 5-tuple:
-   * 　- `FlowAction`: The action type executed on traffic after matching the corresponding rule or policy (required, the corresponding value does not support multiple selections)
-   * 　- `VpcId`: VPC ID (the corresponding value supports multiple selections)
-   * 　- `VSwitchId`: vSwitch ID (the corresponding value supports multiple selections)
-   * 　- `NetworkInterfaceId`: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)
-   * 　- `EcsId`: ECS instance ID (the corresponding value supports multiple selections)
-   * 　- `SourceIp`: Source IP
-   * 　- `DestinationIp`: Destination IP
-   * 　- `TrafficPath`: Traffic path (the corresponding value supports multiple selections)
-   * 　- `SourcePort`: Source port (the corresponding value supports multiple selections)
-   * 　- `DestinationPort`: Destination port (the corresponding value supports multiple selections)
+   *  - `FlowAction`: the action type to execute on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
+   *  - `VpcId`: the VPC ID. Multiple values are supported.
+   *  - `VSwitchId`: the vSwitch ID. Multiple values are supported.
+   *  - `NetworkInterfaceId`: the ID of the ENI. Multiple values are supported.
+   *  - `EcsId`: the cloud server ECS ID. Multiple values are supported.
+   *  - `SourceIp`: the source IP address.
+   *  - `DestinationIp`: the destination IP address.
+   *  - `TrafficPath`: the traffic path. Multiple values are supported.
+   *  - `SourcePort`: the source port. Multiple values are supported.
+   *  - `DestinationPort`: the destination port. Multiple values are supported.
+   *  - `Protocol`: the network protocol. Multiple values are supported.
+   *  - `ClientCountry`: filters network traffic analysis scope by country. Multiple values are supported.
+   *  - `ClientCity`: filters network traffic analysis scope by city. Multiple values are supported.
+   *  - `ClientAsn`: filters network traffic analysis scope by ASN. Multiple values are supported.
+   *  - `ClientIsp`: filters network traffic analysis scope by client ISP. Multiple values are supported.
+   * - In VPC scenarios, you can also filter by traffic metrics:
+   *  - `MinBytes`: the minimum traffic volume for sorting, in bytes. Does not support multiple values.
+   *  - `MaxBytes`: the maximum traffic volume for sorting, in bytes. Does not support multiple values.
+   *  - `MinRoundTripTime`: the minimum RTT for sorting, in milliseconds. Does not support multiple values.
+   *  - `MaxRoundTripTime`: the maximum RTT for sorting, in milliseconds. Does not support multiple values.
+   *  - `MinPackages`: the minimum number of packets for sorting. Does not support multiple values.
+   *  - `MaxPackages`: the maximum number of packets for sorting. Does not support multiple values. | FlowAction                               | - FlowAction
+   * - VpcId
+   * - VSwitchId
+   * - NetworkInterfaceId
+   * - CloudIp
+   * - DestinationIp
+   * - SourceIp
+   * - EcsId
+   * - TrafficPath
+   * - ClientCountry
+   * - ClientCity
+   * - ClientAsn
+   * - ClientIsp
+   * - SourcePort
+   * - DestinationPort
+   * - Protocol
+   * - MinBytes
+   * - MaxBytes
+   * - MinRoundTripTime
+   * - MaxRoundTripTime
+   * - MinPackages
+   * - MaxPackages |
+   * | value             | array   | No   | The values of the filter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |                                          | -                                                                                                                                                                                                                                                                                                                |
+   * |                   | string  | No   | The filter value corresponding to the filter key type.
+   *  - When the key is `FlowAction`, valid values are:
+   *  - `ACCEPT` (default value is `Accept`): traffic allowed by security groups and network ACLs.
+   *  - `REJECT`: traffic that security groups and network ACLs deny.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Accept                                   | -                                                                                                                                                                                                                                                                                                                |
+   * | Operator          | string  | No   | The operator used for character string matching on the specified value based on the key type. Valid values (default value: in):
+   * ● in: equal to.
+   * ● not in: not equal to.
+   * ● like: contains.
+   * ● The `like` operator is supported only when the key is one of the following fields:
+   *  ○ CloudIp
+   *  ○ SourceIp
+   *  ○ DestinationIp
+   * Other fields support only the `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | in                                       | -  not in  
+   *   - in 
+   *  - like                                                                                                                                                                                                                                                                                                     |
+   * | BeginTime         | long    | Yes  | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                |
+   * | EndTime           | long    | Yes  | The end time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                |
+   * | Sort              | string  | No   | The sorting method for network traffic analysis. Valid values:
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Desc                                     | - Desc
+   * - Asc                                                                                                                                                                                                                                                                                                   |
+   * | TopN              | integer | No   | The number of entries to return for the traffic sorting query. You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of the network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 10                                       | -                                                                                                                                                                                                                                                                                                                |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                                                                                                                                                               |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                |
+   * | MaxResults        | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 20                                       | -                                                                                                                                                                                                                                                                                                                |
+   * | StorageInterval   | integer | No   | The storage bucket precision property.
+   * The storage bucket precision is used to query the specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epochs (such as 1 day). The specific precision is determined by the traffic analysis sampling interval for high-precision traffic statistics or long-epoch traffic statistics when you create or edit a network traffic analysis analyzer.
+   * - The storage precisions supported by the tuples of the network traffic analysis analyzer are:
+   *  - `1`: 1 minute.
+   *  - `10`: 10 minutes.
+   *  - `60`: 60 minutes (1 hour).
+   *  - `1440`: 1440 minutes (1 day).
+   * - The storage bucket precision can be used for two typical purposes:
+   *  - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
+   *  - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
+   * - You can specify a value for this parameter during a query to specify the storage aggregation epoch to query. Examples:
+   *  - Set the value to `10` to query short-epoch data aggregated at a 10-minute granularity.
+   *  - Set the value to `1440` to query long-epoch data aggregated at a 1-day granularity. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                                                                                                                                                                       |
+   * ### Response elements
+   * | Name                | Type   | Description                                                                                   | Example                    | Enum values |
+   * |---------------------|--------|-----------------------------------------------------------------------------------------------|----------------------------|-------------|
+   * |                     | object | RpcResponse<ArrayList>                                                                        |                            | -           |
+   * | RequestId           | string | The request ID.                                                                               |                            | -           |
+   * | NisTrafficRankingId | string | The ID of the result for the current traffic ranking analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -           |
+   * ## All TR flow log analysis - cross-region TR.
+   * ### Request parameters
+   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Example                                     | Enum values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+   * |-------------------|---------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+   * | RegionNo          | string  | Yes      | The region where the resource resides.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | cn-shanghai                                 | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | TrafficAnalyzerId | string  | Yes      | The ID of the network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | nta-262****ca07f                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+   * | TrafficScenario   | string  | Yes      | The supported analysis scenario:
+   * ● All TR flow log analysis                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Fixed value: TRFlowLog                      | TRFlowLog                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Direction         | string  | Yes      | The traffic direction based on Alibaba Cloud resources. Valid values:
+   * ● In: inbound traffic to the transit router (TR).
+   * ● Out: outbound traffic from the TR.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | In                                          | - In 
+   * - Out                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+   * | TupleDimension    | string  | No       | The aggregation dimension for traffic storage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Tuple2                                      | - Tuple2 
+   * - Tuple5                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+   * | GroupBy           | array   | No   | Specifies the traffic dimensions for aggregation and sorting.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | string  | No   | (In the forwarding router (TR) flow log scenario with adaptive tuples, `TupleDimension` is not required.) Valid values:
+   * - `TransitRouterAttachmentId`: the ID of the network instance connection. This parameter is required.
+   *   - `TransitRouterId`: the ID of the forwarding router instance.
+   *   - `SourceIp`: the source IP address.
+   *   - `DestinationIp`: the destination IP address.
+   *   - `Dscp`: the Differentiated Services Code Point (DSCP).
+   *   - `Protocol`: the network protocol.
+   *   - `SourcePort`: the source port.
+   *   - `DestinationPort`: the destination port.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | ["TransitRouterAttachmentId"]            |  - TransitRouterAttachmentId
+   *   - TransitRouterId
+   *   - SourceIp
+   *   - DestinationIp
+   *   - Dscp
+   *   - Protocol
+   *   - SourcePort
+   *   - DestinationPort                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+   * | OrderBy           | string  | Yes   | Specifies the metric used to rank traffic. Valid values: 
+   *  - `Bytes`: bandwidth.
+   *   - `Packets`: number of packets.
+   *   - `PacketsLostNoRoute`: packet loss due to no route.
+   *   - `PacketsLostBlackhole`: packet loss due to blackhole route.
+   *   - `PacketsLostTTLExpired`: packet loss due to TTL timeout.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Bytes                                    | - Bytes
+   * - Packets
+   * - PacketsLostNoRoute
+   * - PacketsLostBlackhole
+   * - PacketsLostTTLExpired                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | Filter            | array   | No   | Specifies the filter conditions for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | object  | No   | Specifies the filter conditions for traffic as a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | key               | string  | No   | The conditional label key used for filtering. Valid values:
+   * - When querying 2-tuples or when adaptive tuples resolve to 2-tuples, the following keys are supported:
+   *     - `TransitRouterAttachmentId`: the ID of the network instance connection. This parameter is required. Multiple values are not supported.
+   *     - `TransitRouterPairAttachmentId`: the ID of the peer forwarding router connection. Multiple values are supported.
+   *     - `TransitRouterId`: the ID of the forwarding router instance. Multiple values are supported.
+   *     - `SourceIp`: the source IP address. If Operator is set to like, multiple values are not supported. If Operator is not set to like, multiple values are supported.
+   *     - `DestinationIp`: the destination IP address. If Operator is set to like, multiple values are not supported. If Operator is not set to like, multiple values are supported.
+   *     - `Dscp`: the Differentiated Services Code Point (DSCP). Multiple values are supported.
+   *   - When querying 5-tuples or when adaptive tuples resolve to 5-tuples, the following keys are supported in addition to the 2-tuple keys:
+   *     - `Protocol`: the network protocol. Multiple values are supported.
+   *     - `SourcePort`: the source port. Multiple values are supported.
+   *     - `DestinationPort`: the destination port. Multiple values are supported.
+   *  - In the forwarding router scenario, you can also filter by traffic metrics:
+   *     - `MinBytes`: the minimum traffic volume for sorting, in bytes. Multiple values are not supported.
+   *     - `MaxBytes`: the maximum traffic volume for sorting, in bytes. Multiple values are not supported.
+   *     - `MinPackages`: the minimum number of packets for sorting. Multiple values are not supported.
+   *     - `MaxPackages`: the maximum number of packets for sorting. Multiple values are not supported.
+   *     - `MinPacketsLostNoRoute`: minimum packet loss due to no route. Multiple values are not supported.
+   *     - `MinPacketsLostBlackhole`: minimum packet loss due to blackhole route. Multiple values are not supported.
+   *     - `MinPacketsLostTTLExpired`: minimum packet loss due to TTL timeout. Multiple values are not supported.
+   *     - `MaxPacketsLostNoRoute`: maximum packet loss due to no route. Multiple values are not supported.
+   *     - `MaxPacketsLostBlackhole`: maximum packet loss due to blackhole route. Multiple values are not supported.
+   *     - `MaxPacketsLostTTLExpired`: maximum packet loss due to TTL timeout. Multiple values are not supported. | TransitRouterAttachmentId                | - TransitRouterAttachmentId
+   * - TransitRouterPairAttachmentId
+   * - TransitRouterId
+   * - SourceIp
+   * - DestinationIp
+   * - Dscp
+   * - Protocol
+   * - SourcePort
+   * - DestinationPort
+   * - MinBytes
+   * - MaxBytes
+   * - MinPackages
+   * - MaxPackages
+   * - MinPacketsLostBlackhole
+   * - MaxPacketsLostBlackhole
+   * - MinPacketsLostNoRoute
+   * - MaxPacketsLostNoRoute
+   * - MinPacketsLostTTLExpired
+   * - MaxPacketsLostTTLExpired |
+   * | value             | array   | No   | The conditional value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |                                          | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * |                   | string  | No   | The filter value corresponding to the filter key.
+   * If the key is set to TransitRouterAttachmentId, this parameter is required, and the corresponding value is also required.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | tr-attach-dsvbe32hr***                   | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Operator          | string  | No   | Specifies the operator used for character string matching on the specified value based on the key type. Some keys support operators. Valid values (default value: in):
+   * ● in: equal to
+   * ● not in: not equal to
+   * ● like: contains
+   * ● The like operator is supported only when the key is one of the following fields:
+   *   ○ SourceIp
+   *   ○ DestinationIp
+   * Other fields support only the in and not in operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | in                                       | - not in
+   * - in
+   * - like                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+   * | BeginTime         | long    | Yes   | The millisecond UNIX timestamp of the start time for the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1638239092000                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | EndTime           | long    | Yes   | The millisecond UNIX timestamp of the end time for the query.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 1684373700099                            | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Sort              | string  | No   | Specifies the sorting order for network traffic analysis.
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Desc                                     | - Desc
+   * - Asc                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+   * | TopN              | integer | No   | Specifies the number of entries to return for the traffic sorting query.
+   * You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of the network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 10                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned in the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | MaxResults        | integer | No   | The paging size. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 20                                       | -                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+   * | StorageInterval   | integer | No   | The storage bucket precision property.
+   * The storage bucket precision is used to query data aggregated over a specified storage epoch. Two precision levels are supported: high precision (for example, 1 minute) and long epoch (for example, 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision or long-epoch traffic statistics when you create or edit a traffic analyzer.
+   * - The storage precisions supported by the tuples of a traffic analyzer are:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision is active for two typical purposes:
+   *   - High-precision traffic statistics: aggregation over 1 minute, 10 minutes, or 60 minutes.
+   *   - Long-epoch traffic statistics: aggregation over 1440 minutes (1 day).
+   * - You can specify a value for this parameter in a query to define the storage aggregation epoch. Examples:
+   *   - Set the value to `10` to query short-epoch data aggregated at a 10-minute granularity.
+   *   - Set the value to `1440` to query long-epoch data aggregated at a 1-day granularity. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+   * ### Response parameters
+   * | Name                | Type   | Description                                                                                   | Example                    | Valid values |
+   * |---------------------|--------|----------------------------------------------------------------------------------------|---------------------------|--------|
+   * |       | object | RpcResponse<ArrayList>                                                                |                           | -      |
+   * | RequestId           | string | The request ID.                                                                              |                           | -      |
+   * | NisTrafficRankingId | string | The ID of the traffic sorting analysis result. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -      |
+   * ## Internet Shared Bandwidth metric analysis.
+   * ### Request parameters
+   * | Name              | Type    | Required | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Example                                     | Valid values                                                                                                                                                                  |
+   * |-------------------|---------|------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+   * | RegionNo          | string  | Yes   | The region where the resource is located.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | cn-shanghai                              | -                                                                                                                                                                       |
+   * | TrafficAnalyzerId | string  | Yes   | The ID of the traffic analyzer.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | nta-262****ca07f                         | -                                                                                                                                                                       |
+   * | TrafficScenario   | string  | Yes   | The supported analysis scenarios:
+   * ● Shared bandwidth metric analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Fixed value: CbwpMetric                       | CbwpMetric                                                                                                                                                              |
+   * | Direction         | string  | Yes   | The traffic direction based on Alibaba Cloud resources.
+   * ● In: inbound traffic to the EIP.
+   * ● Out: outbound traffic from the EIP.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | In                                       | -In 
+   * -Out                                                                                                                                                            |
+   * | TupleDimension    | string  | No   | The traffic storage aggregation dimension.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Tuple1                                   | -Tuple1                                                                                                                                                                 |
+   * | GroupBy           | array   | No   | Supports aggregation and sorting based on multiple specified traffic dimensions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |                                          | -                                                                                                                                                                       |
+   * |                   | string  | No   | In the CBWP metric analysis scenario (where `TupleDimension` is not required), the following dimensions are supported:
+   *   - `PublicIpAddress`: the public IP address of the attached EIP.
+   *   - `BindingResourceType`: the type of the instance resource attached to the EIP.
+   *   - `BindingResourceId`: the ID of the instance resource attached to the EIP.
+   *   - `CbwpId`: the ID of the Internet Shared Bandwidth instance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | ["BindingResourceId"]                    | - BindingResourceId
+   * - BindingResourceType
+   * - CbwpId
+   * - PublicIpAddress                                                                                           |
+   * | OrderBy           | string  | Yes   | Supports ranking traffic by the following metrics: 
+   *  - `Bytes`: bandwidth
+   *   - `Packets`: number of packets                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Bytes                                    | - Bytes
+   * - Packets                                                                                                                                                    |
+   * | Filter            | array   | No   | Specifies further filtering conditions for traffic to perform focused network traffic analysis.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |                                          | -                                                                                                                                                                       |
+   * |                   | object  | No   | The filtering conditions for traffic, which is a Key-Value-Operator object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                          | -                                                                                                                                                                       |
+   * | key               | string  | No   | The supported condition label keys for filtering are as follows:
+   *   - Filter by condition. Supported keys:
+   *     - `PublicIpAddress`: the public IP address of the attached EIP. If Operator is set to like, you can specify only one value. If Operator is not set to like, you can specify multiple values.
+   *     - `BindingResourceType`: the type of the instance resource attached to the EIP. You can specify multiple values.
+   *     - `BindingResourceId`: the ID of the instance resource attached to the EIP. You can specify multiple values.
+   *     - `CbwpId`: the ID of the Internet Shared Bandwidth instance. This key is required. You can specify only one value.
+   *     - `InstanceId`: the ID of the EIP attached to the Internet Shared Bandwidth instance. You can specify multiple values.
+   *   - In the CBWP scenario, you can also filter by traffic metrics:
+   *     - `MinBytes`: the minimum traffic volume for sorting, in bytes. You can specify only one value.
+   *     - `MaxBytes`: the maximum traffic volume for sorting, in bytes. You can specify only one value.
+   *     - `MinPackages`: the minimum number of packets for sorting. You can specify only one value.
+   *     - `MaxPackages`: the maximum number of packets for sorting. You can specify only one value. | CbwpId                                   | - PublicIpAddress
+   * - InstanceId
+   * - BindingResourceType
+   * - BindingResourceId
+   * - CbwpId
+   * - MinBytes
+   * - MaxBytes
+   * - MinPackages
+   * - MaxPackages             |
+   * | value             | array   | No   | The values of the filter condition.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |                                          | -                                                                                                                                                                       |
+   * |                   | string  | No   | The filter value that corresponds to the filter key.
+   *  This parameter is required when the key is `CbwpId`. In this case, the value is also required and specifies the ID of a specific Internet Shared Bandwidth instance.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | cbwp-advb35j2jn3***                      | -                                                                                                                                                                       |
+   * | Operator          | string  | No   | The operator used for string matching on the specified value based on the key type. Some keys support specific operators. Default value: in.
+   * ● in: equal to
+   * ● not in: not equal to
+   * ● like: contains
+   * ● The `like` operator is supported only when the key is one of the following fields:
+   *     - `PublicIpAddress`
+   * Other fields support only the `in` and `not in` operators.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | in                                       | - not in
+   * - in
+   * - like                                                                                                                                              |
+   * | BeginTime         | long    | Yes  | The start time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 1638239092000                            | -                                                                                                                                                                       |
+   * | EndTime           | long    | Yes  | The end time of the query. The value is a UNIX timestamp in milliseconds.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 1684373700099                            | -                                                                                                                                                                       |
+   * | Sort              | string  | No   | The sorting order for traffic analysis.
+   * ● ASC: ascending order.
+   * ● DESC: descending order.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Desc                                     | - Desc
+   * - Asc                                                                                                                                                         |
+   * | TopN              | integer | No   | The number of entries to return for the traffic sorting query.
+   * You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance limits of network traffic analysis feature.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 10                                       | -                                                                                                                                                                       |
+   * | Language          | string  | No   | The language. Valid values: zh-CN and en-US.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | zh-CN                                    | - zh-CN
+   * - en-US                                                                                                                                                      |
+   * | NextToken         | string  | No   | The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+ | -                                                                                                                                                                       |
+   * | MaxResults        | integer | No   | The number of entries per page. Valid values: 1 to 100. Default value: 20.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 20                                       | -                                                                                                                                                                       |
+   * | StorageInterval   | integer | No   | The storage bucket precision.
+   * The storage bucket precision is used to query data within a specified storage aggregation period. Two precision levels are supported: high precision (for example, 1 minute) and long period (for example, 1 day). The specific precision is determined by network traffic analysis sampling interval configured for high-precision or long-period traffic statistics when you create or modify a traffic analyzer.
+   * - The supported storage precisions for the tuples of a traffic analyzer are:
+   *   - `1`: 1 minute
+   *   - `10`: 10 minutes
+   *   - `60`: 60 minutes (1 hour)
+   *   - `1440`: 1440 minutes (1 day)
+   * - The storage bucket precision is typically used in the following two scenarios:
+   *   - High-precision traffic statistics: aggregation by 1 minute, 10 minutes, or 60 minutes.
+   *   - Long-period traffic statistics: aggregation by 1440 minutes (1 day).
+   * - You can specify a value for this parameter in a query to define the storage aggregation period. Examples:
+   *   - Set the value to `10` to query short-period data aggregated by 10 minutes.
+   *   - Set the value to `1440` to query long-period data aggregated by 1 day. | 10                                       | - 1
+   * - 10
+   * - 60
+   * - 1440                                                                                                                                        |
+   * ### Response parameters
+   * | Name                | Type   | Description                                                                            | Example                   | Valid values |
+   * |---------------------|--------|----------------------------------------------------------------------------------------|---------------------------|--------|
+   * |       | object | RpcResponse<ArrayList>                                                                |                           | -      |
+   * | RequestId           | string | The request ID.                                                                       |                           | -      |
+   * | NisTrafficRankingId | string | The ID of the traffic ranking analysis result. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result. | task-6462a7b4c4a54b****   | -      |
    * 
    * @param request - StartNisTrafficRankingRequest
    * @returns StartNisTrafficRankingResponse

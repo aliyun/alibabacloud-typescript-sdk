@@ -10,12 +10,15 @@ export class SendNapalStreamMessageShrinkRequest extends $dara.Model {
   configurationShrink?: string;
   /**
    * @remarks
-   * The message object that contains user input and session context information.
+   * The message body object that contains user input and conversation context information.
    */
   messageShrink?: string;
   /**
    * @remarks
    * The additional request information.
+   * 
+   * @example
+   * {"tenantId":"t-10001"}
    */
   metadataShrink?: string;
   static names(): { [key: string]: string } {

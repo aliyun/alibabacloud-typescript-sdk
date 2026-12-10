@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNisInspectionTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the deletion.
+   * The deletion result.
    * 
    * @example
    * True
@@ -13,7 +13,7 @@ export class DeleteNisInspectionTaskResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * A7F0D6EC-E19E-58AC-AC9F-08036763960F

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNisInspectionTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the network inspection task.
+   * The name of the inspection task.
    * 
    * @example
    * NIS inspection
@@ -13,7 +13,7 @@ export class ListNisInspectionTasksRequest extends $dara.Model {
   inspectionName?: string;
   /**
    * @remarks
-   * The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+   * The category of the inspection plan used by the inspection task. Valid values: basic and customized.
    * 
    * @example
    * basic
@@ -21,7 +21,7 @@ export class ListNisInspectionTasksRequest extends $dara.Model {
   inspectionProject?: string;
   /**
    * @remarks
-   * The ID of the network inspection task.
+   * The ID of the inspection task.
    * 
    * @example
    * ni-8svm******hzr7fh79
@@ -37,7 +37,7 @@ export class ListNisInspectionTasksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. Set this parameter to the NextToken value returned from a previous call.
+   * The query token. The value is the NextToken value returned by the previous API call.
    * 
    * @example
    * hKrS+MVXkuOgztXnvdml1/R9jhHkiH8eW3CfaOYU0CEL7yiT0zae6J8v1zYNg+d1
@@ -47,13 +47,13 @@ export class ListNisInspectionTasksRequest extends $dara.Model {
    * @remarks
    * The running status of the task. Valid values:
    * 
-   * - Creating
+   * - Creating: The task is being created.
    * 
-   * - Active
+   * - Active: The task is enabled.
    * 
-   * - Running
+   * - Running: The task is running.
    * 
-   * - Inactive
+   * - Inactive: The task is disabled.
    * 
    * @example
    * Active

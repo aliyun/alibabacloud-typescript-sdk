@@ -18,7 +18,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   bandwithPackageId?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+   * The start time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.
    * 
    * This parameter is required.
    * 
@@ -36,10 +36,9 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   cenId?: string;
   /**
    * @remarks
-   * The direction of the inter-region traffic in the local regions or for the local IP addresses. Valid values:
-   * 
-   * *   **in**: inbound traffic
-   * *   **out**: outbound traffic
+   * The traffic direction relative to the current region or IP address. Valid values:
+   * - **in**: inbound traffic.
+   * - **out**: outbound traffic.
    * 
    * This parameter is required.
    * 
@@ -49,7 +48,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+   * The end time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.
    * 
    * This parameter is required.
    * 
@@ -59,15 +58,14 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The dimension for ranking inter-region traffic data. The value of this parameter is case-sensitive. Valid values:
-   * 
-   * *   **1Tuple**: queries the rankings of inter-region traffic data for the local regions, Cloud Enterprise Network (CEN) instances, and IP addresses.
-   * *   **2Tuple**: queries the rankings of inter-region traffic data for the local and remote regions, and the local and remote IP addresses.
-   * *   **5Tuple**: queries the rankings of inter-region traffic data for the local and remote IP addresses, local and remote ports, and protocols.
-   * *   **Cen**: queries the rankings of inter-region traffic data for CEN instances.
-   * *   **RegionPair**: queries the rankings of inter-region traffic data for the local and remote regions.
-   * *   **Port**: queries the rankings of inter-region traffic data for the local and remote ports.
-   * *   **Protocol**: queries the rankings of inter-region traffic data for the protocols.
+   * The dimension by which to rank cross-region traffic. The value is case-sensitive. Valid values:
+   * - **1Tuple**: ranks cross-region traffic by current region, Cloud Enterprise Network (CEN), and IP address.
+   * - **2Tuple**: ranks cross-region traffic by source and destination regions, and source and destination IP addresses.
+   * - **5Tuple**: ranks cross-region traffic by source and destination IP addresses, source and destination ports, and protocol.
+   * - **Cen**: ranks cross-region traffic by CEN instance.
+   * - **RegionPair**: ranks cross-region traffic by source and destination regions.
+   * - **Port**: ranks cross-region traffic by port.
+   * - **Protocol**: ranks cross-region traffic by protocol.
    * 
    * This parameter is required.
    * 
@@ -77,7 +75,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   groupBy?: string;
   /**
    * @remarks
-   * The metric for ranking inter-region traffic data. Default value: Bytes. This value specifies that inter-region traffic data is ranked by traffic volume.
+   * The metric by which to sort data. Default value: Bytes, which indicates sorting by traffic volume.
    * 
    * @example
    * Bytes
@@ -85,7 +83,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The remote IP address.
+   * The peer IP address.
    * 
    * @example
    * 122.112.XX.XX
@@ -93,7 +91,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   otherIp?: string;
   /**
    * @remarks
-   * The remote port.
+   * The peer port.
    * 
    * @example
    * 10869
@@ -101,7 +99,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   otherPort?: string;
   /**
    * @remarks
-   * The remote region.
+   * The peer region.
    * 
    * @example
    * ap-southeast-1
@@ -109,9 +107,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   otherRegion?: string;
   /**
    * @remarks
-   * The protocol number.
-   * 
-   * >  All protocols are supported. This parameter is required only if you set **GroupBy** to **5Tuple** or **Protocol**.
+   * The protocol number. All protocols are supported. You only need to configure this parameter when **GroupBy** is set to **5Tuple** or **Protocol**.
    * 
    * @example
    * 6
@@ -119,10 +115,9 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The order for ranking inter-region traffic data. Valid values:
-   * 
-   * *   **desc**: descending order
-   * *   **asc**: ascending order
+   * The sorting order for traffic data. Valid values:
+   * - **desc**: descending order.
+   * - **asc**: ascending order.
    * 
    * @example
    * desc
@@ -146,7 +141,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   thisPort?: string;
   /**
    * @remarks
-   * The local region where the **local IP address** resides.
+   * The current region, which is the region where **ThisIp** is located.
    * 
    * @example
    * cn-shanghai
@@ -154,7 +149,7 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   thisRegion?: string;
   /**
    * @remarks
-   * Specifies the maximum number of data entries to display. Default value: **10**. Maximum value: 100.
+   * The maximum number of entries to return. Default value: **10**. Maximum value: **100**.
    * 
    * @example
    * 20
@@ -162,9 +157,8 @@ export class GetTransitRouterFlowTopNShrinkRequest extends $dara.Model {
   topN?: number;
   /**
    * @remarks
-   * Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
-   * 
-   * >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+   * Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used. 
+   * > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
    * 
    * @example
    * false
