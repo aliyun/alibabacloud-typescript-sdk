@@ -4,7 +4,7 @@ export declare class GetServiceCredentialResponseBodyServiceCredential extends $
      * @remarks
      * The creation time.
      *
-     * Format: RFC 3339 (UTC), for example, 2026-03-15T09:20:58Z.
+     * Format: RFC 3339 (UTC). Example: 2026-03-15T09:20:58Z.
      *
      * @example
      * 2026-03-15T09:20:58Z
@@ -12,10 +12,9 @@ export declare class GetServiceCredentialResponseBodyServiceCredential extends $
     createTime?: string;
     /**
      * @remarks
-     * The expiration time.
-     * This field is not returned for permanent service credentials.
+     * The expiration time. This field is not returned for permanently valid service credentials.
      *
-     * Format: RFC 3339 (UTC), for example, 2026-04-15T09:20:58Z.
+     * Format: RFC 3339 (UTC). Example: 2026-04-15T09:20:58Z.
      *
      * @example
      * 2026-04-15T09:20:58Z
@@ -23,7 +22,7 @@ export declare class GetServiceCredentialResponseBodyServiceCredential extends $
     expirationTime?: string;
     /**
      * @remarks
-     * The service credential ID.
+     * The ID of the service credential.
      *
      * @example
      * SC***************
@@ -31,7 +30,7 @@ export declare class GetServiceCredentialResponseBodyServiceCredential extends $
     serviceCredentialId?: string;
     /**
      * @remarks
-     * The service credential name.
+     * The name of the service credential.
      *
      * @example
      * test
@@ -47,7 +46,7 @@ export declare class GetServiceCredentialResponseBodyServiceCredential extends $
     serviceName?: string;
     /**
      * @remarks
-     * The service credential status.
+     * The status of the service credential.
      *
      * @example
      * Active

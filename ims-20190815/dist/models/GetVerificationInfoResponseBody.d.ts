@@ -79,11 +79,15 @@ export declare class GetVerificationInfoResponseBody extends $dara.Model {
     /**
      * @remarks
      * The security email address information.
+     *
+     * This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.
      */
     securityEmailDevice?: GetVerificationInfoResponseBodySecurityEmailDevice;
     /**
      * @remarks
      * The secure phone information.
+     *
+     * This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.
      */
     securityPhoneDevice?: GetVerificationInfoResponseBodySecurityPhoneDevice;
     static names(): {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveFingerprintFromOIDCProviderRequest extends $dara.Model {
   /**
    * @remarks
-   * The fingerprint that you want to remove.
+   * The verification fingerprint to remove.
    * 
    * @example
    * 6938fd4d98bab03faadb97b34396831e3780****

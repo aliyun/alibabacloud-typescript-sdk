@@ -29,6 +29,18 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
   createDate?: string;
   /**
    * @remarks
+   * The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+   * 
+   * Claim name: The name can contain letters, digits, and the following special characters: `._-`. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+   * 
+   * Claim format: The format can be a string (string) or a string array (array).
+   * 
+   * @example
+   * [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+   */
+  customConditionClaims?: string;
+  /**
+   * @remarks
    * The description of the OIDC IdP.
    * 
    * @example
@@ -45,7 +57,7 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
   fingerprints?: string;
   /**
    * @remarks
-   * The creation time as a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1636613763000
@@ -53,7 +65,7 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
   gmtCreate?: string;
   /**
    * @remarks
-   * The update time as a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1636706309000
@@ -61,7 +73,7 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
   gmtModified?: string;
   /**
    * @remarks
-   * The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+   * The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
    * Unit: hours. Valid values: 1 to 168.
    * 
    * @example
@@ -97,6 +109,7 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
       arn: 'Arn',
       clientIds: 'ClientIds',
       createDate: 'CreateDate',
+      customConditionClaims: 'CustomConditionClaims',
       description: 'Description',
       fingerprints: 'Fingerprints',
       gmtCreate: 'GmtCreate',
@@ -113,6 +126,7 @@ export class RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider extends $dar
       arn: 'string',
       clientIds: 'string',
       createDate: 'string',
+      customConditionClaims: 'string',
       description: 'string',
       fingerprints: 'string',
       gmtCreate: 'string',

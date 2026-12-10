@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateServiceCredentialRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the service credential.
+     * The service credential ID.
      *
      * This parameter is required.
      *
@@ -20,7 +20,7 @@ export declare class UpdateServiceCredentialRequest extends $dara.Model {
     serviceCredentialName?: string;
     /**
      * @remarks
-     * The status of the service credential. Valid values: Active, Inactive. You must specify at least one of Status and ServiceCredentialName.
+     * The status of the service credential. Valid values: Active and Inactive. You must specify at least one of Status and ServiceCredentialName.
      *
      * @example
      * Active
@@ -28,7 +28,7 @@ export declare class UpdateServiceCredentialRequest extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The logon name of the Resource Access Management (RAM) user. If not specified, the service credential of the current invoke identity is updated.
+     * The logon name of the RAM user. If you do not specify this parameter, the service credential of the current identity used to invoke the API is modified.
      *
      * @example
      * test@example.onaliyun.com

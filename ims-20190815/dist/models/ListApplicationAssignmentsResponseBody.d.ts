@@ -32,7 +32,7 @@ export declare class ListApplicationAssignmentsResponseBody extends $dara.Model 
     applicationAssignment?: ListApplicationAssignmentsResponseBodyApplicationAssignment;
     /**
      * @remarks
-     * The maximum number of items per page.
+     * The maximum number of entries per page.
      *
      * @example
      * 20
@@ -40,7 +40,7 @@ export declare class ListApplicationAssignmentsResponseBody extends $dara.Model 
     maxResults?: number;
     /**
      * @remarks
-     * This parameter is returned only when the response is truncated. To retrieve the remaining content in subsequent API calls, use the NextToken value.
+     * This parameter is returned only when the results are truncated. To retrieve the remaining results, use the NextToken value in the next call.
      *
      * @example
      * caeba0bbb2be03f84eb48b699f0a****

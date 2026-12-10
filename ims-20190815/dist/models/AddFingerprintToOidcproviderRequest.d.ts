@@ -2,11 +2,11 @@ import * as $dara from '@darabonba/typescript';
 export declare class AddFingerprintToOIDCProviderRequest extends $dara.Model {
     /**
      * @remarks
-     * The fingerprint of the HTTPS CA certificate.
+     * The verification fingerprint of the HTTPS CA certificate.
      *
-     * The fingerprint can contain letters and digits.
+     * Format: Only letters and digits are allowed.
      *
-     * The fingerprint can be up to 128 characters in length.
+     * Length: Up to 128 characters.
      *
      * @example
      * 902ef2deeb3c5b13ea4c3d5193629309e231****

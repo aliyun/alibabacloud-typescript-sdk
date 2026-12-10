@@ -201,7 +201,7 @@ export class GetSecurityPreferenceResponseBodySecurityPreferenceMFAPreference ex
 export class GetSecurityPreferenceResponseBodySecurityPreferenceMaxIdleDays extends $dara.Model {
   /**
    * @remarks
-   * The maximum idle period, in days, for a RAM user\\"s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.
+   * The maximum idle period, in days, for a RAM user\"s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.
    * 
    * @example
    * 730

@@ -7,7 +7,7 @@ export class SetAccessKeyPolicyRequest extends $dara.Model {
    * @remarks
    * The network access restriction policy.
    * 
-   * A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.
+   * The value is a JSON string. For more information, see the AccessKeyPolicy structure description.
    * 
    * This parameter is required.
    * 
@@ -29,7 +29,7 @@ export class SetAccessKeyPolicyRequest extends $dara.Model {
    * @remarks
    * The logon name of the RAM user. 
    * 
-   * If this parameter is left empty, the network access restriction policy is set for the specified access key of the current user by default.
+   * If this parameter is left empty, the network access restriction policy is configured for the specified access key of the current user by default.
    * 
    * @example
    * test@example.onaliyun.com

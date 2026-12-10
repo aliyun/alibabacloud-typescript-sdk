@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+   * The ARN of the OIDC IdP.
    * 
    * @example
    * acs:ram::177242285274****:oidc-provider/TestOIDCProvider
@@ -23,12 +23,24 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
   clientIds?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was created. The time is displayed in UTC.
+   * The creation time in UTC.
    * 
    * @example
    * 2021-11-11T06:56:03Z
    */
   createDate?: string;
+  /**
+   * @remarks
+   * The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.
+   * 
+   * Claim name: The value can contain letters, digits, and the following special characters: `._-`. The value can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+   * 
+   * Claim format: Valid values: string and array.
+   * 
+   * @example
+   * [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+   */
+  customConditionClaims?: string;
   /**
    * @remarks
    * The description of the OIDC IdP.
@@ -47,7 +59,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
   fingerprints?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was created. The value is a UNIX timestamp.
+   * The creation timestamp.
    * 
    * @example
    * 1636613763000
@@ -55,7 +67,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was modified. The value is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1636706309000
@@ -63,7 +75,8 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
   gmtModified?: string;
   /**
    * @remarks
-   * The earliest time when an external IdP is allowed to issue an ID token. If the value of the iat field in the ID token is greater than the current time by more than this value, the request is rejected. Unit: hours. Valid values: 1 to 168.
+   * The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+   * Unit: hours. Valid values: 1 to 168.
    * 
    * @example
    * 12
@@ -87,7 +100,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
   OIDCProviderName?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was modified. The time is displayed in UTC.
+   * The update time in UTC.
    * 
    * @example
    * 2021-11-12T08:38:29Z
@@ -98,6 +111,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
       arn: 'Arn',
       clientIds: 'ClientIds',
       createDate: 'CreateDate',
+      customConditionClaims: 'CustomConditionClaims',
       description: 'Description',
       fingerprints: 'Fingerprints',
       gmtCreate: 'GmtCreate',
@@ -114,6 +128,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
       arn: 'string',
       clientIds: 'string',
       createDate: 'string',
+      customConditionClaims: 'string',
       description: 'string',
       fingerprints: 'string',
       gmtCreate: 'string',
@@ -137,7 +152,7 @@ export class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends $dara.Mod
 export class AddClientIdToOIDCProviderResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the OIDC IdP.
+   * The OIDC IdP information.
    */
   OIDCProvider?: AddClientIdToOIDCProviderResponseBodyOIDCProvider;
   /**

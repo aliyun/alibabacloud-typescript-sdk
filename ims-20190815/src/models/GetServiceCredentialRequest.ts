@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetServiceCredentialRequest extends $dara.Model {
   /**
    * @remarks
-   * The service credential ID.
+   * The ID of the service credential.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,7 @@ export class GetServiceCredentialRequest extends $dara.Model {
   serviceCredentialId?: string;
   /**
    * @remarks
-   * The logon name of the Resource Access Management (RAM) user.
-   * If not specified, the service credential of the current identity that invokes this operation is retrieved.
+   * The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential for the identity that invokes the API is retrieved.
    * 
    * @example
    * test@example.onaliyun.com

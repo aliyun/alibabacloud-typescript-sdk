@@ -30,6 +30,7 @@ class CreateOIDCProviderRequest extends $dara.Model {
     static names() {
         return {
             clientIds: 'ClientIds',
+            customConditionClaims: 'CustomConditionClaims',
             description: 'Description',
             fingerprints: 'Fingerprints',
             issuanceLimitTime: 'IssuanceLimitTime',
@@ -40,6 +41,7 @@ class CreateOIDCProviderRequest extends $dara.Model {
     static types() {
         return {
             clientIds: 'string',
+            customConditionClaims: 'string',
             description: 'string',
             fingerprints: 'string',
             issuanceLimitTime: 'number',

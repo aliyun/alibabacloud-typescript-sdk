@@ -13,7 +13,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   arn?: string;
   /**
    * @remarks
-   * The ID of the client.
+   * The client IDs.
    * 
    * @example
    * 498469743454717****
@@ -21,12 +21,24 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   clientIds?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was created. The time is displayed in UTC.
+   * The time when the OIDC identity provider was created. The time is displayed in UTC.
    * 
    * @example
    * 2021-11-11T06:56:03Z
    */
   createDate?: string;
+  /**
+   * @remarks
+   * The custom claims that are used as conditions for the Resource Access Management (RAM) access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.
+   * 
+   * Claim name: The name can contain letters, digits, and special characters such as periods (.), underscores (_), and hyphens (-). The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+   * 
+   * Claim format: Valid values: string and array.
+   * 
+   * @example
+   * [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+   */
+  customConditionClaims?: string;
   /**
    * @remarks
    * The description of the OIDC IdP.
@@ -37,7 +49,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The fingerprint of the HTTPS certificate.
+   * The verification fingerprints of the HTTPS CA certificate.
    * 
    * @example
    * 902ef2deeb3c5b13ea4c3d5193629309e231****
@@ -45,7 +57,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   fingerprints?: string;
   /**
    * @remarks
-   * The timestamp when the OIDC IdP was created.
+   * The time when the OIDC identity provider was created. The time is a UNIX timestamp.
    * 
    * @example
    * 1636613763000
@@ -53,7 +65,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The timestamp when the OIDC IdP was modified.
+   * The time when the OIDC identity provider was updated. The time is a UNIX timestamp.
    * 
    * @example
    * 1636613763000
@@ -61,7 +73,8 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+   * The earliest allowed issuance time for the external IdP to issue an ID token. If the difference between the current time and the `iat` field in the ID token exceeds this value, the request is rejected.
+   * Unit: hours. Valid values: 1 to 168.
    * 
    * @example
    * 6
@@ -69,7 +82,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   issuanceLimitTime?: number;
   /**
    * @remarks
-   * The URL of the issuer.
+   * The issuer URL.
    * 
    * @example
    * https://xxxxxx.example.com
@@ -85,7 +98,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   OIDCProviderName?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was modified. The time is displayed in UTC.
+   * The time when the OIDC identity provider was updated. The time is displayed in UTC.
    * 
    * @example
    * 2021-11-11T06:56:03Z
@@ -96,6 +109,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
       arn: 'Arn',
       clientIds: 'ClientIds',
       createDate: 'CreateDate',
+      customConditionClaims: 'CustomConditionClaims',
       description: 'Description',
       fingerprints: 'Fingerprints',
       gmtCreate: 'GmtCreate',
@@ -112,6 +126,7 @@ export class CreateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
       arn: 'string',
       clientIds: 'string',
       createDate: 'string',
+      customConditionClaims: 'string',
       description: 'string',
       fingerprints: 'string',
       gmtCreate: 'string',
@@ -140,7 +155,7 @@ export class CreateOIDCProviderResponseBody extends $dara.Model {
   OIDCProvider?: CreateOIDCProviderResponseBodyOIDCProvider;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 64B11B41-636D-51E3-A39B-C8703CD2218C

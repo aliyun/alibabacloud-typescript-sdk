@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+   * The ARN of the OIDC IdP.
    * 
    * @example
    * acs:ram::177242285274****:oidc-provider/TestOIDCProvider
@@ -13,7 +13,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   arn?: string;
   /**
    * @remarks
-   * The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).
+   * The client IDs. Separate multiple client IDs with commas (,).
    * 
    * @example
    * 498469743454717****
@@ -21,12 +21,24 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   clientIds?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was created. The time is displayed in UTC.
+   * The time when the OIDC identity provider was created. The time is in UTC.
    * 
    * @example
    * 2021-11-11T06:56:03Z
    */
   createDate?: string;
+  /**
+   * @remarks
+   * The custom claims used as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. Valid values for Format: string and array. You can specify up to 10 claims, and the claim names must be unique.
+   * 
+   * Claim name: The name can contain letters, digits, and the special characters `.`, `_`, and `-`. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+   * 
+   * Claim format: Valid values are string and array.
+   * 
+   * @example
+   * [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+   */
+  customConditionClaims?: string;
   /**
    * @remarks
    * The description of the OIDC IdP.
@@ -37,7 +49,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).
+   * The verification fingerprints of the HTTPS CA certificate. Separate multiple fingerprints with commas (,).
    * 
    * @example
    * 902ef2deeb3c5b13ea4c3d5193629309e231****
@@ -45,7 +57,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   fingerprints?: string;
   /**
    * @remarks
-   * The timestamp when the OIDC IdP was created.
+   * The time when the OIDC identity provider was created. The value is a UNIX timestamp.
    * 
    * @example
    * 1636613763000
@@ -53,7 +65,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The timestamp when the OIDC IdP was modified.
+   * The time when the OIDC identity provider was updated. The value is a UNIX timestamp.
    * 
    * @example
    * 1636706309000
@@ -61,7 +73,8 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+   * The earliest allowed issuance time for ID tokens issued by the external IdP. If the time elapsed since the value of the `iat` field in the ID token exceeds this value, the request is rejected.
+   * Unit: hours. Valid values: 1 to 168.
    * 
    * @example
    * 6
@@ -85,7 +98,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
   OIDCProviderName?: string;
   /**
    * @remarks
-   * The time when the OIDC IdP was modified. The time is displayed in UTC.
+   * The time when the OIDC identity provider was updated. The time is in UTC.
    * 
    * @example
    * 2021-11-12T08:38:29Z
@@ -96,6 +109,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
       arn: 'Arn',
       clientIds: 'ClientIds',
       createDate: 'CreateDate',
+      customConditionClaims: 'CustomConditionClaims',
       description: 'Description',
       fingerprints: 'Fingerprints',
       gmtCreate: 'GmtCreate',
@@ -112,6 +126,7 @@ export class UpdateOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
       arn: 'string',
       clientIds: 'string',
       createDate: 'string',
+      customConditionClaims: 'string',
       description: 'string',
       fingerprints: 'string',
       gmtCreate: 'string',

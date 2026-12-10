@@ -4,6 +4,8 @@ export declare class UpdatePasskeyRequest extends $dara.Model {
      * @remarks
      * The ID of the passkey.
      *
+     * This parameter is required. If you do not specify this parameter, the call fails and returns the error code `MissingPasskeyId`.
+     *
      * @example
      * PASSKEY-CuZjEHhWcr7GIQOMGvkS
      */
@@ -19,6 +21,8 @@ export declare class UpdatePasskeyRequest extends $dara.Model {
     /**
      * @remarks
      * The logon name of the Resource Access Management (RAM) user.
+     *
+     * This parameter is required. If you do not specify this parameter, the invoke operation failed and a 400 fault is returned.
      *
      * @example
      * test@example.onaliyun.com

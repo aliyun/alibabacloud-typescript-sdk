@@ -30,6 +30,7 @@ class UpdateOIDCProviderRequest extends $dara.Model {
     static names() {
         return {
             clientIds: 'ClientIds',
+            customConditionClaims: 'CustomConditionClaims',
             issuanceLimitTime: 'IssuanceLimitTime',
             newDescription: 'NewDescription',
             OIDCProviderName: 'OIDCProviderName',
@@ -38,6 +39,7 @@ class UpdateOIDCProviderRequest extends $dara.Model {
     static types() {
         return {
             clientIds: 'string',
+            customConditionClaims: 'string',
             issuanceLimitTime: 'number',
             newDescription: 'string',
             OIDCProviderName: 'string',

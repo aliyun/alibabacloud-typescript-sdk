@@ -2,13 +2,11 @@ import * as $dara from '@darabonba/typescript';
 export declare class UntagResourcesRequest extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to remove all tags from the resource. Valid values:
+     * Specifies whether to remove all tags from the resources. Valid values:
+     * - true: removes all tags.
+     * - false: does not remove all tags. This is the default value.
      *
-     * - true: remove all tags from the resources.
-     *
-     * - false (default): does not remove all tags from the resources.
-     *
-     * > This parameter takes effect only when TagKey.N is not set in the request.
+     * > This parameter takes effect only when TagKey is not specified in the request.
      *
      * @example
      * false
@@ -16,30 +14,26 @@ export declare class UntagResourcesRequest extends $dara.Model {
     all?: boolean;
     /**
      * @remarks
-     * The IDs of resources.
+     * The resource ID.
      *
-     * Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.
+     * Valid values of N: 1 to 50. If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.
      *
-     * > You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.
-     *
-     * @example
-     * UntagResources
+     * > You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.
      */
     resourceId?: string[];
     /**
      * @remarks
-     * The names of resources.
+     * The resource name.
      *
-     * Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.
-     *
-     * > You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.
+     * Valid values of N: 1 to 50. If the resource type is user, the resource name is the Resource Access Management (RAM) username.
+     * > You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.
      */
     resourcePrincipalName?: string[];
     /**
      * @remarks
-     * The type of the resource. Valid value:
+     * The resource type. Valid values:
      *
-     * - user: a RAM user
+     * - user: Resource Access Management (RAM) user.
      *
      * @example
      * user
@@ -47,9 +41,9 @@ export declare class UntagResourcesRequest extends $dara.Model {
     resourceType?: string;
     /**
      * @remarks
-     * The tag keys of resources.
+     * The tag key of the resources.
      *
-     * Valid values of N: 1 to 20. N must be consecutive.
+     * Valid values of N: 1 to 20. The value of N must be consecutive.
      */
     tagKey?: string[];
     static names(): {

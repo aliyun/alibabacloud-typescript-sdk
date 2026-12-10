@@ -2,9 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListServiceCredentialsRequest extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to query service credentials for all Resource Access Management (RAM) users under the Alibaba Cloud account.
-     *
-     * When the value is true, you cannot specify UserPrincipalName at the same time.
+     * Specifies whether to query the service credentials of all Resource Access Management (RAM) users under the Alibaba Cloud account. If you set this parameter to true, you cannot specify UserPrincipalName.
      *
      * @example
      * true
@@ -26,7 +24,7 @@ export declare class ListServiceCredentialsRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The token used to retrieve the next page of results. This parameter is not required for the first API call.
+     * The token used to retrieve the next page of results. You do not need to specify this parameter for the first API call.
      *
      * @example
      * EXAMPLE*******
@@ -45,9 +43,7 @@ export declare class ListServiceCredentialsRequest extends $dara.Model {
     serviceName?: string;
     /**
      * @remarks
-     * The logon name of the Resource Access Management (RAM) user.
-     *
-     * Queries the service credentials of the specified RAM user.
+     * The logon name of the Resource Access Management (RAM) user. Specify this parameter to query the service credentials of a specific Resource Access Management (RAM) user.
      *
      * @example
      * test@example.onaliyun.com

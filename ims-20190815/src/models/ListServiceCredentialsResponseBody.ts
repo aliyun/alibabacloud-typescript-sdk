@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServiceCredentialsResponseBodyServiceCredentials extends $dara.Model {
   /**
    * @remarks
-   * The time when the service credential was created.
-   * 
-   * Format: RFC 3339 (UTC). Example: 2026-05-07T05:49:57Z.
+   * The creation time. The time follows the RFC 3339 standard in UTC, for example, 2026-05-07T05:49:57Z.
    * 
    * @example
    * 2026-05-07T05:49:57Z
@@ -15,9 +13,7 @@ export class ListServiceCredentialsResponseBodyServiceCredentials extends $dara.
   createTime?: string;
   /**
    * @remarks
-   * The expiration time. This field is not returned for permanent service credentials.
-   * 
-   * Format: RFC 3339 (UTC). Example: 2026-06-07T05:49:57Z.
+   * The expiration time. This field is not returned for service credentials that never expire. The time follows the RFC 3339 standard in UTC, for example, 2026-06-07T05:49:57Z.
    * 
    * @example
    * 2026-06-07T05:49:57Z
@@ -102,7 +98,7 @@ export class ListServiceCredentialsResponseBodyServiceCredentials extends $dara.
 export class ListServiceCredentialsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether more results are available.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteServiceCredentialRequest extends $dara.Model {
   /**
    * @remarks
-   * The service credential ID.
+   * The ID of the service credential.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteServiceCredentialRequest extends $dara.Model {
   serviceCredentialId?: string;
   /**
    * @remarks
-   * The logon name of the Resource Access Management (RAM) user. If this parameter is not specified, the service credential of the identity that invokes this operation is deleted.
+   * The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential under the identity used to invoke the operation is deleted.
    * 
    * @example
    * test@example.onaliyun.com

@@ -9,11 +9,11 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, endpoint: string): string;
     /**
-     * Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+     * Adds a specified client ID to an OIDC IdP.
      *
      * @remarks
      * ### Usage notes
-     * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+     * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - AddClientIdToOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -21,22 +21,22 @@ export default class Client extends OpenApi {
      */
     addClientIdToOIDCProviderWithOptions(request: $_model.AddClientIdToOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddClientIdToOIDCProviderResponse>;
     /**
-     * Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+     * Adds a specified client ID to an OIDC IdP.
      *
      * @remarks
      * ### Usage notes
-     * This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+     * This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - AddClientIdToOIDCProviderRequest
      * @returns AddClientIdToOIDCProviderResponse
      */
     addClientIdToOIDCProvider(request: $_model.AddClientIdToOIDCProviderRequest): Promise<$_model.AddClientIdToOIDCProviderResponse>;
     /**
-     * Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+     * Adds a verification fingerprint to an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - AddFingerprintToOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -44,11 +44,11 @@ export default class Client extends OpenApi {
      */
     addFingerprintToOIDCProviderWithOptions(request: $_model.AddFingerprintToOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddFingerprintToOIDCProviderResponse>;
     /**
-     * Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+     * Adds a verification fingerprint to an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - AddFingerprintToOIDCProviderRequest
      * @returns AddFingerprintToOIDCProviderResponse
@@ -151,7 +151,7 @@ export default class Client extends OpenApi {
      */
     createApplication(request: $_model.CreateApplicationRequest): Promise<$_model.CreateApplicationResponse>;
     /**
-     * Creates an application assignment record to grant a specified principal the permissions to use a specified application.
+     * Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
      *
      * @param request - CreateApplicationAssignmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -159,7 +159,7 @@ export default class Client extends OpenApi {
      */
     createApplicationAssignmentWithOptions(request: $_model.CreateApplicationAssignmentRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateApplicationAssignmentResponse>;
     /**
-     * Creates an application assignment record to grant a specified principal the permissions to use a specified application.
+     * Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
      *
      * @param request - CreateApplicationAssignmentRequest
      * @returns CreateApplicationAssignmentResponse
@@ -196,17 +196,17 @@ export default class Client extends OpenApi {
      */
     createLoginProfile(request: $_model.CreateLoginProfileRequest): Promise<$_model.CreateLoginProfileResponse>;
     /**
-     * Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+     * Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
      *
      * @remarks
-     * ### [](#)Prerequisites
-     * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
-     * ### [](#)Limits
-     * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
-     * - You can add a maximum of 50 client IDs to an OIDC IdP.
-     * - You can add a maximum of five fingerprints to an OIDC IdP.
-     * ### [](#)Operation description
-     * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+     * ### Before you begin
+     * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+     * ### Limits
+     * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+     * - Maximum number of client IDs per OIDC identity provider: 50.
+     * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+     * ### Usage notes
+     * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
      *
      * @param request - CreateOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -214,17 +214,17 @@ export default class Client extends OpenApi {
      */
     createOIDCProviderWithOptions(request: $_model.CreateOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateOIDCProviderResponse>;
     /**
-     * Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+     * Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
      *
      * @remarks
-     * ### [](#)Prerequisites
-     * Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
-     * ### [](#)Limits
-     * - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
-     * - You can add a maximum of 50 client IDs to an OIDC IdP.
-     * - You can add a maximum of five fingerprints to an OIDC IdP.
-     * ### [](#)Operation description
-     * This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+     * ### Before you begin
+     * Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
+     * ### Limits
+     * - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
+     * - Maximum number of client IDs per OIDC identity provider: 50.
+     * - Maximum number of verification fingerprints per OIDC identity provider: 5.
+     * ### Usage notes
+     * This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
      *
      * @param request - CreateOIDCProviderRequest
      * @returns CreateOIDCProviderResponse
@@ -351,7 +351,7 @@ export default class Client extends OpenApi {
      */
     deleteApplication(request: $_model.DeleteApplicationRequest): Promise<$_model.DeleteApplicationResponse>;
     /**
-     * Deletes an application assignment record and revokes the access of a specified principal to a specified application.
+     * Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
      *
      * @param request - DeleteApplicationAssignmentRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -359,7 +359,7 @@ export default class Client extends OpenApi {
      */
     deleteApplicationAssignmentWithOptions(request: $_model.DeleteApplicationAssignmentRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteApplicationAssignmentResponse>;
     /**
-     * Deletes an application assignment record and revokes the access of a specified principal to a specified application.
+     * Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
      *
      * @param request - DeleteApplicationAssignmentRequest
      * @returns DeleteApplicationAssignmentResponse
@@ -458,8 +458,8 @@ export default class Client extends OpenApi {
      * Deletes the service credential of a Resource Access Management (RAM) user.
      *
      * @remarks
-     * ### 使用说明
-     * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+     * ### Usage notes
+     * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
      *
      * @param request - DeleteServiceCredentialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -470,8 +470,8 @@ export default class Client extends OpenApi {
      * Deletes the service credential of a Resource Access Management (RAM) user.
      *
      * @remarks
-     * ### 使用说明
-     * 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+     * ### Usage notes
+     * Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
      *
      * @param request - DeleteServiceCredentialRequest
      * @returns DeleteServiceCredentialResponse
@@ -630,7 +630,7 @@ export default class Client extends OpenApi {
      */
     getAccessKeyLastUsed(request: $_model.GetAccessKeyLastUsedRequest): Promise<$_model.GetAccessKeyLastUsedResponse>;
     /**
-     * Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+     * Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
      *
      * @param request - GetAccessKeyPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -638,7 +638,7 @@ export default class Client extends OpenApi {
      */
     getAccessKeyPolicyWithOptions(request: $_model.GetAccessKeyPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAccessKeyPolicyResponse>;
     /**
-     * Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+     * Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
      *
      * @param request - GetAccessKeyPolicyRequest
      * @returns GetAccessKeyPolicyResponse
@@ -867,8 +867,8 @@ export default class Client extends OpenApi {
      * Queries the information about an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - GetOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -879,8 +879,8 @@ export default class Client extends OpenApi {
      * Queries the information about an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - GetOIDCProviderRequest
      * @returns GetOIDCProviderResponse
@@ -926,7 +926,7 @@ export default class Client extends OpenApi {
      */
     getSecurityPreference(): Promise<$_model.GetSecurityPreferenceResponse>;
     /**
-     * Retrieves a specific service credential of a Resource Access Management (RAM) user.
+     * Retrieves a service credential for a Resource Access Management (RAM) user.
      *
      * @param request - GetServiceCredentialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -934,7 +934,7 @@ export default class Client extends OpenApi {
      */
     getServiceCredentialWithOptions(request: $_model.GetServiceCredentialRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetServiceCredentialResponse>;
     /**
-     * Retrieves a specific service credential of a Resource Access Management (RAM) user.
+     * Retrieves a service credential for a Resource Access Management (RAM) user.
      *
      * @param request - GetServiceCredentialRequest
      * @returns GetServiceCredentialResponse
@@ -1073,7 +1073,7 @@ export default class Client extends OpenApi {
      */
     listApplicationAssignments(request: $_model.ListApplicationAssignmentsRequest): Promise<$_model.ListApplicationAssignmentsResponse>;
     /**
-     * Lists the application assignment records for a specified identity principal.
+     * Lists the application assignment records for a specified principal.
      *
      * @param request - ListApplicationAssignmentsForPrincipalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1081,7 +1081,7 @@ export default class Client extends OpenApi {
      */
     listApplicationAssignmentsForPrincipalWithOptions(request: $_model.ListApplicationAssignmentsForPrincipalRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListApplicationAssignmentsForPrincipalResponse>;
     /**
-     * Lists the application assignment records for a specified identity principal.
+     * Lists the application assignment records for a specified principal.
      *
      * @param request - ListApplicationAssignmentsForPrincipalRequest
      * @returns ListApplicationAssignmentsForPrincipalResponse
@@ -1163,11 +1163,11 @@ export default class Client extends OpenApi {
      */
     listGroupsForUser(request: $_model.ListGroupsForUserRequest): Promise<$_model.ListGroupsForUserResponse>;
     /**
-     * Queries OIDC IdPs.
+     * Queries the list of OIDC IdPs.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - ListOIDCProvidersRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1175,18 +1175,18 @@ export default class Client extends OpenApi {
      */
     listOIDCProvidersWithOptions(request: $_model.ListOIDCProvidersRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListOIDCProvidersResponse>;
     /**
-     * Queries OIDC IdPs.
+     * Queries the list of OIDC IdPs.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - ListOIDCProvidersRequest
      * @returns ListOIDCProvidersResponse
      */
     listOIDCProviders(request: $_model.ListOIDCProvidersRequest): Promise<$_model.ListOIDCProvidersResponse>;
     /**
-     * Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+     * Queries the passkeys bound to a user.
      *
      * @param request - ListPasskeysRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1194,7 +1194,7 @@ export default class Client extends OpenApi {
      */
     listPasskeysWithOptions(request: $_model.ListPasskeysRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListPasskeysResponse>;
     /**
-     * Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+     * Queries the passkeys bound to a user.
      *
      * @param request - ListPasskeysRequest
      * @returns ListPasskeysResponse
@@ -1243,7 +1243,7 @@ export default class Client extends OpenApi {
      */
     listSAMLProviders(request: $_model.ListSAMLProvidersRequest): Promise<$_model.ListSAMLProvidersResponse>;
     /**
-     * Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+     * Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
      *
      * @param request - ListServiceCredentialsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1251,7 +1251,7 @@ export default class Client extends OpenApi {
      */
     listServiceCredentialsWithOptions(request: $_model.ListServiceCredentialsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListServiceCredentialsResponse>;
     /**
-     * Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+     * Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
      *
      * @param request - ListServiceCredentialsRequest
      * @returns ListServiceCredentialsResponse
@@ -1414,7 +1414,7 @@ export default class Client extends OpenApi {
      */
     provisionExternalApplication(request: $_model.ProvisionExternalApplicationRequest): Promise<$_model.ProvisionExternalApplicationResponse>;
     /**
-     * Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+     * Removes a specified client ID from an OIDC IdP.
      *
      * @remarks
      * ### Usage notes
@@ -1426,7 +1426,7 @@ export default class Client extends OpenApi {
      */
     removeClientIdFromOIDCProviderWithOptions(request: $_model.RemoveClientIdFromOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveClientIdFromOIDCProviderResponse>;
     /**
-     * Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+     * Removes a specified client ID from an OIDC IdP.
      *
      * @remarks
      * ### Usage notes
@@ -1437,11 +1437,11 @@ export default class Client extends OpenApi {
      */
     removeClientIdFromOIDCProvider(request: $_model.RemoveClientIdFromOIDCProviderRequest): Promise<$_model.RemoveClientIdFromOIDCProviderResponse>;
     /**
-     * Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+     * Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - RemoveFingerprintFromOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1449,11 +1449,11 @@ export default class Client extends OpenApi {
      */
     removeFingerprintFromOIDCProviderWithOptions(request: $_model.RemoveFingerprintFromOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveFingerprintFromOIDCProviderResponse>;
     /**
-     * Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+     * Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+     * ### Usage notes
+     * This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
      *
      * @param request - RemoveFingerprintFromOIDCProviderRequest
      * @returns RemoveFingerprintFromOIDCProviderResponse
@@ -1505,7 +1505,7 @@ export default class Client extends OpenApi {
      */
     restoreUserFromRecycleBin(request: $_model.RestoreUserFromRecycleBinRequest): Promise<$_model.RestoreUserFromRecycleBinResponse>;
     /**
-     * Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+     * Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
      *
      * @param request - SetAccessKeyPolicyRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1513,7 +1513,7 @@ export default class Client extends OpenApi {
      */
     setAccessKeyPolicyWithOptions(request: $_model.SetAccessKeyPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SetAccessKeyPolicyResponse>;
     /**
-     * Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+     * Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
      *
      * @param request - SetAccessKeyPolicyRequest
      * @returns SetAccessKeyPolicyResponse
@@ -1610,7 +1610,7 @@ export default class Client extends OpenApi {
      */
     setVerificationInfo(request: $_model.SetVerificationInfoRequest): Promise<$_model.SetVerificationInfoResponse>;
     /**
-     * Adds tags to resources.
+     * Tags resources.
      *
      * @param request - TagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1618,7 +1618,7 @@ export default class Client extends OpenApi {
      */
     tagResourcesWithOptions(request: $_model.TagResourcesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.TagResourcesResponse>;
     /**
-     * Adds tags to resources.
+     * Tags resources.
      *
      * @param request - TagResourcesRequest
      * @returns TagResourcesResponse
@@ -1655,7 +1655,7 @@ export default class Client extends OpenApi {
      */
     unbindVerification(request: $_model.UnbindVerificationRequest): Promise<$_model.UnbindVerificationResponse>;
     /**
-     * Removes tags from a resource.
+     * Removes tags from resources.
      *
      * @param request - UntagResourcesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1663,7 +1663,7 @@ export default class Client extends OpenApi {
      */
     untagResourcesWithOptions(request: $_model.UntagResourcesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UntagResourcesResponse>;
     /**
-     * Removes tags from a resource.
+     * Removes tags from resources.
      *
      * @param request - UntagResourcesRequest
      * @returns UntagResourcesResponse
@@ -1730,11 +1730,11 @@ export default class Client extends OpenApi {
      */
     updateLoginProfile(request: $_model.UpdateLoginProfileRequest): Promise<$_model.UpdateLoginProfileResponse>;
     /**
-     * Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+     * Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+     * ### Usage notes
+     * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
      *
      * @param request - UpdateOIDCProviderRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1742,11 +1742,11 @@ export default class Client extends OpenApi {
      */
     updateOIDCProviderWithOptions(request: $_model.UpdateOIDCProviderRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateOIDCProviderResponse>;
     /**
-     * Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+     * Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
      *
      * @remarks
-     * ###
-     * This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+     * ### Usage notes
+     * This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
      *
      * @param request - UpdateOIDCProviderRequest
      * @returns UpdateOIDCProviderResponse
@@ -1789,7 +1789,7 @@ export default class Client extends OpenApi {
      */
     updateSAMLProvider(request: $_model.UpdateSAMLProviderRequest): Promise<$_model.UpdateSAMLProviderResponse>;
     /**
-     * Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+     * Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
      *
      * @param request - UpdateServiceCredentialRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1797,7 +1797,7 @@ export default class Client extends OpenApi {
      */
     updateServiceCredentialWithOptions(request: $_model.UpdateServiceCredentialRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateServiceCredentialResponse>;
     /**
-     * Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+     * Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
      *
      * @param request - UpdateServiceCredentialRequest
      * @returns UpdateServiceCredentialResponse

@@ -6,6 +6,7 @@ export class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider extends $dar
   arn?: string;
   clientIds?: string;
   createDate?: string;
+  customConditionClaims?: string;
   description?: string;
   fingerprints?: string;
   gmtCreate?: string;
@@ -19,6 +20,7 @@ export class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider extends $dar
       arn: 'Arn',
       clientIds: 'ClientIds',
       createDate: 'CreateDate',
+      customConditionClaims: 'CustomConditionClaims',
       description: 'Description',
       fingerprints: 'Fingerprints',
       gmtCreate: 'GmtCreate',
@@ -35,6 +37,7 @@ export class ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider extends $dar
       arn: 'string',
       clientIds: 'string',
       createDate: 'string',
+      customConditionClaims: 'string',
       description: 'string',
       fingerprints: 'string',
       gmtCreate: 'string',
@@ -84,11 +87,11 @@ export class ListOIDCProvidersResponseBodyOIDCProviders extends $dara.Model {
 export class ListOIDCProvidersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the response is truncated. Valid values:
+   * Specifies whether the response is truncated.
    * 
-   * - true
-   * 
-   * - false
+   * Valid values:
+   * - true: The response is truncated.
+   * - false: The response is not truncated.
    * 
    * @example
    * false
@@ -96,7 +99,7 @@ export class ListOIDCProvidersResponseBody extends $dara.Model {
   isTruncated?: boolean;
   /**
    * @remarks
-   * The `marker`. This parameter is returned only if the value of `IsTruncated` is `true`. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\\`\\`
+   * The marker for the next page of results. This parameter is returned only when `IsTruncated` is set to `true`. If this parameter is returned, you must call this operation again and use the `Marker` value to retrieve the remaining results.
    * 
    * @example
    * EXAMPLE
@@ -105,7 +108,7 @@ export class ListOIDCProvidersResponseBody extends $dara.Model {
   OIDCProviders?: ListOIDCProvidersResponseBodyOIDCProviders;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * D2148337-B86A-57F0-8B31-EB7BE0125226

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListPasskeysResponseBodyPasskeys extends $dara.Model {
     /**
      * @remarks
-     * The time when the passkey was created. The value is a timestamp.
+     * The creation timestamp of the passkey.
      *
      * @example
      * 1737450279
@@ -10,7 +10,7 @@ export declare class ListPasskeysResponseBodyPasskeys extends $dara.Model {
     createDate?: string;
     /**
      * @remarks
-     * The time when the passkey was last used. The value is a timestamp.
+     * The timestamp when the passkey was last used.
      *
      * @example
      * 1737450390
@@ -46,7 +46,7 @@ export declare class ListPasskeysResponseBodyPasskeys extends $dara.Model {
 export declare class ListPasskeysResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The information about the passkeys.
+     * The list of passkeys.
      */
     passkeys?: ListPasskeysResponseBodyPasskeys[];
     /**

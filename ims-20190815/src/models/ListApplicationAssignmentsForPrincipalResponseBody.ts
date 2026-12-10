@@ -64,7 +64,7 @@ export class ListApplicationAssignmentsForPrincipalResponseBody extends $dara.Mo
   applicationAssignment?: ListApplicationAssignmentsForPrincipalResponseBodyApplicationAssignment;
   /**
    * @remarks
-   * The maximum number of entries per page.
+   * The maximum number of results per page.
    * 
    * @example
    * 20
@@ -72,7 +72,7 @@ export class ListApplicationAssignmentsForPrincipalResponseBody extends $dara.Mo
   maxResults?: number;
   /**
    * @remarks
-   * This parameter is returned only when the results are truncated. To retrieve the subsequent results, use NextToken in the next call.
+   * This parameter is returned only when the results are truncated. To retrieve the remaining results, use the NextToken value in the subsequent call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****

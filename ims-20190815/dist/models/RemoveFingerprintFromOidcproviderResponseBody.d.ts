@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider extends $dara.Model {
     /**
      * @remarks
-     * The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+     * The ARN of the OIDC IdP.
      *
      * @example
      * acs:ram::177242285274****:oidc-provider/TestOIDCProvider
@@ -10,7 +10,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     arn?: string;
     /**
      * @remarks
-     * The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).
+     * The client IDs. Multiple IDs are separated by commas (,).
      *
      * @example
      * 0oa4u6l8x5WoaVbd****
@@ -18,12 +18,24 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     clientIds?: string;
     /**
      * @remarks
-     * The time when the OIDC IdP was created. The time is displayed in UTC.
+     * The creation time in UTC.
      *
      * @example
      * 2021-11-11T06:56:03Z
      */
     createDate?: string;
+    /**
+     * @remarks
+     * The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+     *
+     * Claim name: The name can contain letters, digits, and the following special characters: . _ -. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+     *
+     * Claim format: Valid values are string and array.
+     *
+     * @example
+     * [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+     */
+    customConditionClaims?: string;
     /**
      * @remarks
      * The description of the OIDC IdP.
@@ -34,7 +46,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     description?: string;
     /**
      * @remarks
-     * The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).
+     * The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
      *
      * @example
      * 5938fd4d98bab03faadb97b34396831e3780****
@@ -42,7 +54,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     fingerprints?: string;
     /**
      * @remarks
-     * The timestamp when the OIDC IdP was created.
+     * The creation timestamp.
      *
      * @example
      * 1636613763000
@@ -50,7 +62,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     gmtCreate?: string;
     /**
      * @remarks
-     * The timestamp when the OIDC IdP was modified.
+     * The update timestamp.
      *
      * @example
      * 1636706309000
@@ -58,7 +70,8 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     gmtModified?: string;
     /**
      * @remarks
-     * The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+     * The earliest issuance time allowed for an external IdP to issue an ID token. If the difference between the current time and the value of the iat field in the ID token is greater than this value, the request is rejected.
+     * Unit: hours. Valid values: 1 to 168.
      *
      * @example
      * 12
@@ -66,7 +79,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     issuanceLimitTime?: number;
     /**
      * @remarks
-     * The URL of the issuer.
+     * The issuer URL of the OIDC IdP.
      *
      * @example
      * https://xxxxxx.example.com
@@ -82,7 +95,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
     OIDCProviderName?: string;
     /**
      * @remarks
-     * The time when the OIDC IdP was modified. The time is displayed in UTC.
+     * The update time in UTC.
      *
      * @example
      * 2021-11-12T08:38:29Z
@@ -102,7 +115,7 @@ export declare class RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider e
 export declare class RemoveFingerprintFromOIDCProviderResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The information about the OIDC IdP.
+     * The OIDC IdP information.
      */
     OIDCProvider?: RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider;
     /**
