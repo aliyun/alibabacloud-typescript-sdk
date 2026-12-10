@@ -64,9 +64,9 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   bandwidth?: number;
   /**
    * @remarks
-   * Endpoint connection status of the endpoint. Valid values:
+   * The endpoint connection status. Valid values:
    * 
-   * - **Pending**: Endpoint connection is being modified.
+   * - **Pending**: The connection is being modified.
    * 
    * - **Connecting**: The endpoint is being connected.
    * 
@@ -76,7 +76,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
    * 
    * - **Disconnected**: The endpoint is disconnected.
    * 
-   * - **Deleting**: Endpoint connection is being deleted.
+   * - **Deleting**: The connection is being deleted.
    * 
    * - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
    * 
@@ -106,7 +106,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
    * 
    * - **Normal**: normal.
    * 
-   * - **FinancialLocked**: financial lock due to overdue payment.
+   * - **FinancialLocked**: financial lock.
    * 
    * @example
    * Normal
@@ -175,6 +175,16 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   endpointType?: string;
   /**
    * @remarks
+   * The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+   * - Platinum: Platinum.
+   * - Gold: Gold.
+   * 
+   * @example
+   * Gold
+   */
+  linkType?: string;
+  /**
+   * @remarks
    * The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
@@ -183,7 +193,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   policyDocument?: string;
   /**
    * @remarks
-   * Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
+   * Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
    * 
    * - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
    * 
@@ -198,6 +208,14 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
    * cn-huhehaote
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the resource configuration associated with the endpoint.
+   * 
+   * @example
+   * rcfg-ec1gw8vn30u2kkpr6i3r****
+   */
+  resourceConfigurationId?: string;
   /**
    * @remarks
    * The resource instance ID.
@@ -257,7 +275,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+   * Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
    * - **true**: yes.
    * 
    * - **false**: no.
@@ -280,9 +298,11 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
       endpointName: 'EndpointName',
       endpointStatus: 'EndpointStatus',
       endpointType: 'EndpointType',
+      linkType: 'LinkType',
       policyDocument: 'PolicyDocument',
       protectedEnabled: 'ProtectedEnabled',
       regionId: 'RegionId',
+      resourceConfigurationId: 'ResourceConfigurationId',
       resourceGroupId: 'ResourceGroupId',
       resourceOwner: 'ResourceOwner',
       serviceId: 'ServiceId',
@@ -308,9 +328,11 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
       endpointName: 'string',
       endpointStatus: 'string',
       endpointType: 'string',
+      linkType: 'string',
       policyDocument: 'string',
       protectedEnabled: 'boolean',
       regionId: 'string',
+      resourceConfigurationId: 'string',
       resourceGroupId: 'string',
       resourceOwner: 'boolean',
       serviceId: 'string',
@@ -337,7 +359,7 @@ export class ListVpcEndpointsResponseBodyEndpoints extends $dara.Model {
 export class ListVpcEndpointsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The endpoint information.
+   * The endpoints.
    */
   endpoints?: ListVpcEndpointsResponseBodyEndpoints[];
   /**
@@ -351,7 +373,7 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The pagination token for the next query. Valid values:
-   * - If **NextToken** is empty, no subsequent query is required.
+   * - If **NextToken** is empty, no next query is required.
    * - If **NextToken** is returned, the value indicates the token for the next query.
    * 
    * @example
@@ -360,7 +382,7 @@ export class ListVpcEndpointsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0ED8D006-F706-4D23-88ED-E11ED28DCAC0

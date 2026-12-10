@@ -60,9 +60,9 @@ export class ListVpcEndpointsRequest extends $dara.Model {
   addressIpVersion?: string;
   /**
    * @remarks
-   * Endpoint connection status of the endpoint. Valid values:
+   * The endpoint connection status. Valid values:
    * 
-   * - **Pending**: Endpoint connection is being modified.
+   * - **Pending**: The connection is being modified.
    * 
    * - **Connecting**: The endpoint is being connected.
    * 
@@ -72,7 +72,7 @@ export class ListVpcEndpointsRequest extends $dara.Model {
    * 
    * - **Disconnected**: The endpoint is disconnected.
    * 
-   * - **Deleting**: Endpoint connection is being deleted.
+   * - **Deleting**: The connection is being deleted.
    * 
    * - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
    * 
@@ -136,8 +136,8 @@ export class ListVpcEndpointsRequest extends $dara.Model {
   /**
    * @remarks
    * The pagination token for the next query. Valid values:
-   * - For the first query or when no subsequent query is required, leave this parameter empty.
-   * - For a subsequent query, set the value to the **NextToken** value returned from the previous API call.
+   * - If this is the first query or no next query is required, leave this parameter empty.
+   * - If a next query is required, set this parameter to the value of **NextToken** returned from the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -145,9 +145,7 @@ export class ListVpcEndpointsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The region ID of the endpoints to query.
-   * 
-   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+   * The region ID of the endpoints to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -155,6 +153,14 @@ export class ListVpcEndpointsRequest extends $dara.Model {
    * cn-huhehaote
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the resource configuration associated with the endpoint to query.
+   * 
+   * @example
+   * rcfg-ec1gw8vn30u2kkpr6i3r****
+   */
+  resourceConfigurationId?: string;
   /**
    * @remarks
    * The ID of the resource group.
@@ -203,6 +209,7 @@ export class ListVpcEndpointsRequest extends $dara.Model {
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
       regionId: 'RegionId',
+      resourceConfigurationId: 'ResourceConfigurationId',
       resourceGroupId: 'ResourceGroupId',
       serviceName: 'ServiceName',
       serviceRegionId: 'ServiceRegionId',
@@ -222,6 +229,7 @@ export class ListVpcEndpointsRequest extends $dara.Model {
       maxResults: 'number',
       nextToken: 'string',
       regionId: 'string',
+      resourceConfigurationId: 'string',
       resourceGroupId: 'string',
       serviceName: 'string',
       serviceRegionId: 'string',

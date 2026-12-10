@@ -27,17 +27,17 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The endpoint connection status. Valid values:
    * 
-   * - **Pending**: The endpoint is being modified.
+   * - **Pending**: Updating.
    * 
-   * - **Connecting**: The endpoint is being connected.
+   * - **Connecting**: Connecting.
    * 
-   * - **Connected**: The endpoint is connected.
+   * - **Connected**: Connected.
    * 
-   * - **Disconnecting**: The endpoint is being disconnected.
+   * - **Disconnecting**: Disconnecting.
    * 
-   * - **Disconnected**: The endpoint is disconnected.
+   * - **Disconnected**: Disconnected.
    * 
-   * - **Deleting**: The endpoint is being deleted.
+   * - **Deleting**: Deleting.
    * 
    * - **ServiceDeleted**: The associated endpoint service is deleted.
    * 
@@ -67,7 +67,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * 
    * - **Normal**: Normal.
    * 
-   * - **FinancialLocked**: Locked due to overdue payments.
+   * - **FinancialLocked**: Locked due to an overdue payment.
    * 
    * @example
    * Normal
@@ -83,7 +83,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   endpointDescription?: string;
   /**
    * @remarks
-   * The domain name of the endpoint.
+   * The endpoint domain name.
    * 
    * @example
    * ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
@@ -91,7 +91,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   endpointDomain?: string;
   /**
    * @remarks
-   * The ID of the endpoint.
+   * The endpoint ID.
    * 
    * @example
    * ep-hp33b2e43fays7s8****
@@ -109,13 +109,13 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * @remarks
    * The status of the endpoint. Valid values:
    * 
-   * - **Creating**: The endpoint is being created.
+   * - **Creating**: Creating.
    * 
-   * - **Active**: The endpoint is active.
+   * - **Active**: Active.
    * 
-   * - **Pending**: The endpoint is being modified.
+   * - **Pending**: Updating.
    * 
-   * - **Deleting**: The endpoint is being deleted.
+   * - **Deleting**: Deleting.
    * 
    * @example
    * Active
@@ -129,12 +129,24 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
    * 
    * - **Reverse**: Reverse endpoint.
    * 
-   * - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
+   * - **GatewayLoadBalancer**: Gateway Load Balancer endpoint.
    * 
    * @example
    * Interface
    */
   endpointType?: string;
+  /**
+   * @remarks
+   * The link type of the cross-region bandwidth for the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+   * 
+   * - **Platinum**: Platinum.
+   * 
+   * - **Gold**: Gold.
+   * 
+   * @example
+   * Gold
+   */
+  linkType?: string;
   /**
    * @remarks
    * The payer. Valid values:
@@ -149,7 +161,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   payer?: string;
   /**
    * @remarks
-   * The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+   * The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
    * 
    * @example
    * {
@@ -177,7 +189,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   policyDocument?: string;
   /**
    * @remarks
-   * Indicates whether managed protection is enabled for STS calls. Valid values:
+   * Indicates whether managed protection is enabled. This takes effect only for Security Token Service (STS) calls. Valid values:
    * 
    * - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
    * 
@@ -188,7 +200,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   protectedEnabled?: boolean;
   /**
    * @remarks
-   * The region ID of the endpoint.
+   * The ID of the region to which the endpoint belongs.
    * 
    * @example
    * cn-huhehaote
@@ -204,7 +216,15 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The ID of the resource configuration associated with the endpoint.
+   * 
+   * @example
+   * rcfg-ec1gw8vn30u2kkpr6i3r****
+   */
+  resourceConfigurationId?: string;
+  /**
+   * @remarks
+   * The resource group ID.
    * 
    * @example
    * rg-acfmz7nocpei***
@@ -240,7 +260,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The region ID of the endpoint service associated with the endpoint.
+   * The ID of the region to which the endpoint service associated with the endpoint belongs.
    * 
    * @example
    * cn-hangzhou
@@ -256,7 +276,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   vpcId?: string;
   /**
    * @remarks
-   * Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
+   * Indicates whether nearest resolution is supported for the endpoint domain name. Valid values:
    * 
    * - **true**: Yes.
    * 
@@ -268,7 +288,7 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
   zoneAffinityEnabled?: boolean;
   /**
    * @remarks
-   * The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
+   * The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
    * 
    * @example
    * 1
@@ -288,11 +308,13 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
       endpointName: 'EndpointName',
       endpointStatus: 'EndpointStatus',
       endpointType: 'EndpointType',
+      linkType: 'LinkType',
       payer: 'Payer',
       policyDocument: 'PolicyDocument',
       protectedEnabled: 'ProtectedEnabled',
       regionId: 'RegionId',
       requestId: 'RequestId',
+      resourceConfigurationId: 'ResourceConfigurationId',
       resourceGroupId: 'ResourceGroupId',
       resourceOwner: 'ResourceOwner',
       serviceId: 'ServiceId',
@@ -318,11 +340,13 @@ export class GetVpcEndpointAttributeResponseBody extends $dara.Model {
       endpointName: 'string',
       endpointStatus: 'string',
       endpointType: 'string',
+      linkType: 'string',
       payer: 'string',
       policyDocument: 'string',
       protectedEnabled: 'boolean',
       regionId: 'string',
       requestId: 'string',
+      resourceConfigurationId: 'string',
       resourceGroupId: 'string',
       resourceOwner: 'boolean',
       serviceId: 'string',
