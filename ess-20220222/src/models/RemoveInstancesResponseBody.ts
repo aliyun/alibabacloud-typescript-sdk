@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveInstancesResponseBodyIgnoredInstances extends $dara.Model {
   /**
    * @remarks
-   * The code of the reason why the instance is ignored.
+   * The code for the reason why the instance was ignored.
    * 
    * @example
    * IncorrectInstanceStatus
@@ -21,7 +21,7 @@ export class RemoveInstancesResponseBodyIgnoredInstances extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The description of the reason why the instance is ignored.
+   * The description of the reason why the instance was ignored.
    * 
    * @example
    * The current status of instance "i-28wt4****" does not support this action.
@@ -55,7 +55,7 @@ export class RemoveInstancesResponseBodyIgnoredInstances extends $dara.Model {
 export class RemoveInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of ignored invalid instance information in the request.
+   * The list of information about the ignored invalid instances in the request.
    */
   ignoredInstances?: RemoveInstancesResponseBodyIgnoredInstances[];
   /**

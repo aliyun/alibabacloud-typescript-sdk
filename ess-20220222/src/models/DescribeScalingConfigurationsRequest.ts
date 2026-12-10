@@ -7,7 +7,7 @@ export class DescribeScalingConfigurationsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number of the scaling configuration list. The starting value is 1.
+   * The page number of the scaling configuration list. Pages start from 1.
    * 
    * Default value: 1.
    * 
@@ -17,7 +17,7 @@ export class DescribeScalingConfigurationsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page set in the paging Settings for a paged query. Maximum value: 50.
+   * The paging Settings for the number of entries per page in a paged query. Maximum value: 50.
    * 
    * Default value: 10.
    * 
@@ -39,16 +39,16 @@ export class DescribeScalingConfigurationsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the scaling configuration to be queried.
+   * The IDs of the scaling configurations that you want to query.
    * 
-   * The query results include both active and inactive scaling configurations. The response parameter LifecycleState identifies the state.
+   * The query results include both active and inactive scaling configurations, which are identified by the `LifecycleState` response parameter.
    */
   scalingConfigurationIds?: string[];
   /**
    * @remarks
-   * The name of the scaling configuration to be queried.
+   * The names of the scaling configurations that you want to query.
    * 
-   * The query results ignore invalid scaling configuration names and do not return an error.
+   * Invalid scaling configuration names are ignored in the query results, and no error is returned.
    */
   scalingConfigurationNames?: string[];
   /**
