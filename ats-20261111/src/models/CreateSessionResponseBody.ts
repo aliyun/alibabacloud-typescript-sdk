@@ -40,6 +40,14 @@ export class CreateSessionResponseBodyData extends $dara.Model {
   lifecycleETag?: string;
   /**
    * @remarks
+   * 会话的新任务使用的模型档位。无法确定时省略。
+   * 
+   * @example
+   * fast
+   */
+  modelTier?: string;
+  /**
+   * @remarks
    * 修订版本。
    * 
    * This parameter is required.
@@ -58,6 +66,14 @@ export class CreateSessionResponseBodyData extends $dara.Model {
    * b2a5b118-684c-513f-80c0-5265081790a8
    */
   sessionId?: string;
+  /**
+   * @remarks
+   * 会话的新任务使用的思考选项。无法确定时省略。
+   * 
+   * @example
+   * default
+   */
+  thinkingOption?: string;
   /**
    * @remarks
    * 标题。
@@ -84,8 +100,10 @@ export class CreateSessionResponseBodyData extends $dara.Model {
       archivedAt: 'ArchivedAt',
       createdAt: 'CreatedAt',
       lifecycleETag: 'LifecycleETag',
+      modelTier: 'ModelTier',
       revision: 'Revision',
       sessionId: 'SessionId',
+      thinkingOption: 'ThinkingOption',
       title: 'Title',
       updatedAt: 'UpdatedAt',
     };
@@ -97,8 +115,10 @@ export class CreateSessionResponseBodyData extends $dara.Model {
       archivedAt: 'string',
       createdAt: 'string',
       lifecycleETag: 'string',
+      modelTier: 'string',
       revision: 'number',
       sessionId: 'string',
+      thinkingOption: 'string',
       title: 'string',
       updatedAt: 'string',
     };

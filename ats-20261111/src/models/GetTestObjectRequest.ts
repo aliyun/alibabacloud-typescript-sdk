@@ -81,6 +81,14 @@ export class GetTestObjectRequestTestObjectRef extends $dara.Model {
 export class GetTestObjectRequest extends $dara.Model {
   /**
    * @remarks
+   * 请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。
+   * 
+   * @example
+   * true
+   */
+  includeOverviewMetrics?: boolean;
+  /**
+   * @remarks
    * 测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。
    * 
    * This parameter is required.
@@ -98,6 +106,7 @@ export class GetTestObjectRequest extends $dara.Model {
   workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
+      includeOverviewMetrics: 'IncludeOverviewMetrics',
       testObjectRef: 'TestObjectRef',
       workspaceId: 'WorkspaceId',
     };
@@ -105,6 +114,7 @@ export class GetTestObjectRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      includeOverviewMetrics: 'boolean',
       testObjectRef: GetTestObjectRequestTestObjectRef,
       workspaceId: 'string',
     };

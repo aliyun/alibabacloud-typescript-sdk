@@ -13,7 +13,7 @@ export class StartSessionRunRequestMessage extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * 用户的非空白问题，1–200000 个字符。
+   * 用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。
    * 
    * This parameter is required.
    * 
@@ -140,6 +140,102 @@ export class StartSessionRunRequestResourcesKnowledgeRefs extends $dara.Model {
   }
 }
 
+export class StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions extends $dara.Model {
+  /**
+   * @remarks
+   * 每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。
+   * 
+   * @example
+   * 124f1851-aa33-5046-9089-7cbf1149338e
+   */
+  featureId?: string;
+  /**
+   * @remarks
+   * 每个 FeatureRevisions 条目必填。填写预期的功能点修订号。
+   * 
+   * @example
+   * 3
+   */
+  revision?: number;
+  static names(): { [key: string]: string } {
+    return {
+      featureId: 'FeatureId',
+      revision: 'Revision',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      featureId: 'string',
+      revision: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class StartSessionRunRequestResourcesTestObjectRefsSelection extends $dara.Model {
+  /**
+   * @remarks
+   * Mode 为 features 时使用。传入所选功能点的 ID 列表。
+   */
+  featureIds?: string[];
+  featureRevisions?: StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions[];
+  /**
+   * @remarks
+   * 提交 Selection 时必填。modules 按模块选择，features 按功能点选择。
+   * 
+   * @example
+   * modules
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * Mode 为 modules 时使用。传入所选模块的 ID 列表。
+   */
+  moduleIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      featureIds: 'FeatureIds',
+      featureRevisions: 'FeatureRevisions',
+      mode: 'Mode',
+      moduleIds: 'ModuleIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      featureIds: { 'type': 'array', 'itemType': 'string' },
+      featureRevisions: { 'type': 'array', 'itemType': StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions },
+      mode: 'string',
+      moduleIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.featureIds)) {
+      $dara.Model.validateArray(this.featureIds);
+    }
+    if(Array.isArray(this.featureRevisions)) {
+      $dara.Model.validateArray(this.featureRevisions);
+    }
+    if(Array.isArray(this.moduleIds)) {
+      $dara.Model.validateArray(this.moduleIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class StartSessionRunRequestResourcesTestObjectRefs extends $dara.Model {
   /**
    * @remarks
@@ -187,6 +283,11 @@ export class StartSessionRunRequestResourcesTestObjectRefs extends $dara.Model {
    * 1
    */
   revision?: number;
+  /**
+   * @remarks
+   * 为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。
+   */
+  selection?: StartSessionRunRequestResourcesTestObjectRefsSelection;
   static names(): { [key: string]: string } {
     return {
       digest: 'Digest',
@@ -194,6 +295,7 @@ export class StartSessionRunRequestResourcesTestObjectRefs extends $dara.Model {
       objectType: 'ObjectType',
       refType: 'RefType',
       revision: 'Revision',
+      selection: 'Selection',
     };
   }
 
@@ -204,10 +306,14 @@ export class StartSessionRunRequestResourcesTestObjectRefs extends $dara.Model {
       objectType: 'string',
       refType: 'string',
       revision: 'number',
+      selection: StartSessionRunRequestResourcesTestObjectRefsSelection,
     };
   }
 
   validate() {
+    if(this.selection && typeof (this.selection as any).validate === 'function') {
+      (this.selection as any).validate();
+    }
     super.validate();
   }
 

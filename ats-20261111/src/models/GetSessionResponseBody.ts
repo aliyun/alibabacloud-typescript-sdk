@@ -746,6 +746,492 @@ export class GetSessionResponseBodyDataRequestedRunBusinessTaskRefs extends $dar
   }
 }
 
+export class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis extends $dara.Model {
+  /**
+   * @remarks
+   * 该接口操作绑定的接入配置键，有值时返回。
+   * 
+   * @example
+   * daily
+   */
+  accessConfigKey?: string;
+  /**
+   * @remarks
+   * 该接口操作绑定的接入配置 ID，有值时返回。
+   * 
+   * @example
+   * de608ced-5ecb-4bd9-94b4-6eb1f7613d10
+   */
+  configId?: string;
+  documentedOnly?: boolean;
+  /**
+   * @remarks
+   * 该接口操作的 HTTP 方法。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * GET
+   */
+  method?: string;
+  /**
+   * @remarks
+   * 关联接口操作的标识，有值时返回。
+   * 
+   * @example
+   * GetOrder
+   */
+  operationId?: string;
+  /**
+   * @remarks
+   * 该接口操作的相对路径，可以包含路径参数。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * /orders/{orderId}
+   */
+  path?: string;
+  /**
+   * @remarks
+   * 该接口操作绑定的目标 ID，有值时返回。
+   * 
+   * @example
+   * de608ced-5ecb-4b9b-94b4-6eb1f7613d09
+   */
+  targetId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      accessConfigKey: 'AccessConfigKey',
+      configId: 'ConfigId',
+      documentedOnly: 'DocumentedOnly',
+      method: 'Method',
+      operationId: 'OperationId',
+      path: 'Path',
+      targetId: 'TargetId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      accessConfigKey: 'string',
+      configId: 'string',
+      documentedOnly: 'boolean',
+      method: 'string',
+      operationId: 'string',
+      path: 'string',
+      targetId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations extends $dara.Model {
+  /**
+   * @remarks
+   * 该接口操作绑定的接入配置键，有值时返回。
+   * 
+   * @example
+   * daily
+   */
+  accessConfigKey?: string;
+  /**
+   * @remarks
+   * 该接口操作绑定的接入配置 ID，有值时返回。
+   * 
+   * @example
+   * de608ced-5ecb-4bd9-94b4-6eb1f7613d10
+   */
+  configId?: string;
+  documentedOnly?: boolean;
+  /**
+   * @remarks
+   * 该接口操作的 HTTP 方法。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * GET
+   */
+  method?: string;
+  /**
+   * @remarks
+   * 关联接口操作的标识，有值时返回。
+   * 
+   * @example
+   * GetOrder
+   */
+  operationId?: string;
+  /**
+   * @remarks
+   * 该接口操作的相对路径，可以包含路径参数。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * /orders/{orderId}
+   */
+  path?: string;
+  /**
+   * @remarks
+   * 该接口操作绑定的目标 ID，有值时返回。
+   * 
+   * @example
+   * de608ced-5ecb-4b9b-94b4-6eb1f7613d09
+   */
+  targetId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      accessConfigKey: 'AccessConfigKey',
+      configId: 'ConfigId',
+      documentedOnly: 'DocumentedOnly',
+      method: 'Method',
+      operationId: 'OperationId',
+      path: 'Path',
+      targetId: 'TargetId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      accessConfigKey: 'string',
+      configId: 'string',
+      documentedOnly: 'boolean',
+      method: 'string',
+      operationId: 'string',
+      path: 'string',
+      targetId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios extends $dara.Model {
+  /**
+   * @remarks
+   * 该业务场景的执行约束列表。
+   */
+  constraints?: string[];
+  /**
+   * @remarks
+   * 业务场景的预期结果，有值时返回。
+   * 
+   * @example
+   * 返回指定订单的详情
+   */
+  expected?: string;
+  /**
+   * @remarks
+   * 本轮固定的业务场景 ID。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * order-query-by-id
+   */
+  id?: string;
+  /**
+   * @remarks
+   * 本轮固定的业务场景名称。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 查询已存在的订单
+   */
+  name?: string;
+  operations?: GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations[];
+  /**
+   * @remarks
+   * 该业务场景必须验证的断言列表。
+   */
+  requiredAssertions?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      constraints: 'Constraints',
+      expected: 'Expected',
+      id: 'Id',
+      name: 'Name',
+      operations: 'Operations',
+      requiredAssertions: 'RequiredAssertions',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      constraints: { 'type': 'array', 'itemType': 'string' },
+      expected: 'string',
+      id: 'string',
+      name: 'string',
+      operations: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations },
+      requiredAssertions: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.constraints)) {
+      $dara.Model.validateArray(this.constraints);
+    }
+    if(Array.isArray(this.operations)) {
+      $dara.Model.validateArray(this.operations);
+    }
+    if(Array.isArray(this.requiredAssertions)) {
+      $dara.Model.validateArray(this.requiredAssertions);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope extends $dara.Model {
+  apis?: GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis[];
+  /**
+   * @remarks
+   * 固定范围引用的接入配置 ID 列表。
+   */
+  configIds?: string[];
+  scenarios?: GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios[];
+  /**
+   * @remarks
+   * 固定范围引用的目标 ID 列表。
+   */
+  targetIds?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      apis: 'Apis',
+      configIds: 'ConfigIds',
+      scenarios: 'Scenarios',
+      targetIds: 'TargetIds',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      apis: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis },
+      configIds: { 'type': 'array', 'itemType': 'string' },
+      scenarios: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios },
+      targetIds: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.apis)) {
+      $dara.Model.validateArray(this.apis);
+    }
+    if(Array.isArray(this.configIds)) {
+      $dara.Model.validateArray(this.configIds);
+    }
+    if(Array.isArray(this.scenarios)) {
+      $dara.Model.validateArray(this.scenarios);
+    }
+    if(Array.isArray(this.targetIds)) {
+      $dara.Model.validateArray(this.targetIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures extends $dara.Model {
+  /**
+   * @remarks
+   * 本轮固定的功能点 ID。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 124f1851-aa33-5046-9089-7cbf1149338e
+   */
+  featureId?: string;
+  /**
+   * @remarks
+   * 该功能点所属的模块 ID。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 9a8f246e-2767-4c38-bf44-b20b617a51c6
+   */
+  moduleId?: string;
+  /**
+   * @remarks
+   * 本轮受理时记录的模块名称。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 订单查询
+   */
+  moduleName?: string;
+  /**
+   * @remarks
+   * 本轮受理时记录的功能点名称。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 按订单号查询
+   */
+  name?: string;
+  /**
+   * @remarks
+   * 本轮受理时固定的功能点修订号。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 3
+   */
+  revision?: number;
+  /**
+   * @remarks
+   * This parameter is required.
+   */
+  targetScope?: GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope;
+  static names(): { [key: string]: string } {
+    return {
+      featureId: 'FeatureId',
+      moduleId: 'ModuleId',
+      moduleName: 'ModuleName',
+      name: 'Name',
+      revision: 'Revision',
+      targetScope: 'TargetScope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      featureId: 'string',
+      moduleId: 'string',
+      moduleName: 'string',
+      name: 'string',
+      revision: 'number',
+      targetScope: GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope,
+    };
+  }
+
+  validate() {
+    if(this.targetScope && typeof (this.targetScope as any).validate === 'function') {
+      (this.targetScope as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetSessionResponseBodyDataRequestedRunResolvedScopes extends $dara.Model {
+  /**
+   * @remarks
+   * 本轮受理时的对象功能目录修订号。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * 12
+   */
+  catalogRevision?: number;
+  /**
+   * @remarks
+   * This parameter is required.
+   */
+  features?: GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures[];
+  /**
+   * @remarks
+   * 提交轮次时选用的范围模式，取值为 modules 或 features。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * modules
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * 固定范围包含的模块 ID 列表。
+   * 
+   * This parameter is required.
+   */
+  moduleIds?: string[];
+  /**
+   * @remarks
+   * 本轮固定范围所关联的测试对象 ID。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * de608ced-5ecb-48d9-94b4-6eb1f7613d12
+   */
+  objectId?: string;
+  /**
+   * @remarks
+   * 本轮固定范围所关联的对象类型。
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * service
+   */
+  objectType?: string;
+  static names(): { [key: string]: string } {
+    return {
+      catalogRevision: 'CatalogRevision',
+      features: 'Features',
+      mode: 'Mode',
+      moduleIds: 'ModuleIds',
+      objectId: 'ObjectId',
+      objectType: 'ObjectType',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      catalogRevision: 'number',
+      features: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures },
+      mode: 'string',
+      moduleIds: { 'type': 'array', 'itemType': 'string' },
+      objectId: 'string',
+      objectType: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.features)) {
+      $dara.Model.validateArray(this.features);
+    }
+    if(Array.isArray(this.moduleIds)) {
+      $dara.Model.validateArray(this.moduleIds);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetSessionResponseBodyDataRequestedRunTaskRefs extends $dara.Model {
   /**
    * @remarks
@@ -838,6 +1324,11 @@ export class GetSessionResponseBodyDataRequestedRun extends $dara.Model {
   outcome?: string;
   /**
    * @remarks
+   * 此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。
+   */
+  resolvedScopes?: GetSessionResponseBodyDataRequestedRunResolvedScopes[];
+  /**
+   * @remarks
    * 运行 ID。
    * 
    * This parameter is required.
@@ -866,6 +1357,7 @@ export class GetSessionResponseBodyDataRequestedRun extends $dara.Model {
       businessTaskRefs: 'BusinessTaskRefs',
       lastSequence: 'LastSequence',
       outcome: 'Outcome',
+      resolvedScopes: 'ResolvedScopes',
       runId: 'RunId',
       status: 'Status',
       taskRefs: 'TaskRefs',
@@ -877,6 +1369,7 @@ export class GetSessionResponseBodyDataRequestedRun extends $dara.Model {
       businessTaskRefs: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunBusinessTaskRefs },
       lastSequence: 'string',
       outcome: 'string',
+      resolvedScopes: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunResolvedScopes },
       runId: 'string',
       status: 'string',
       taskRefs: { 'type': 'array', 'itemType': GetSessionResponseBodyDataRequestedRunTaskRefs },
@@ -886,6 +1379,9 @@ export class GetSessionResponseBodyDataRequestedRun extends $dara.Model {
   validate() {
     if(Array.isArray(this.businessTaskRefs)) {
       $dara.Model.validateArray(this.businessTaskRefs);
+    }
+    if(Array.isArray(this.resolvedScopes)) {
+      $dara.Model.validateArray(this.resolvedScopes);
     }
     if(Array.isArray(this.taskRefs)) {
       $dara.Model.validateArray(this.taskRefs);
@@ -1411,6 +1907,14 @@ export class GetSessionResponseBodyData extends $dara.Model {
   messages?: GetSessionResponseBodyDataMessages[];
   /**
    * @remarks
+   * 会话的新任务使用的模型档位。无法确定时省略。
+   * 
+   * @example
+   * fast
+   */
+  modelTier?: string;
+  /**
+   * @remarks
    * HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。
    * 
    * @example
@@ -1463,6 +1967,14 @@ export class GetSessionResponseBodyData extends $dara.Model {
   tasks?: GetSessionResponseBodyDataTasks[];
   /**
    * @remarks
+   * 会话的新任务使用的思考选项。无法确定时省略。
+   * 
+   * @example
+   * default
+   */
+  thinkingOption?: string;
+  /**
+   * @remarks
    * 标题。
    * 
    * This parameter is required.
@@ -1493,6 +2005,7 @@ export class GetSessionResponseBodyData extends $dara.Model {
       latestRunId: 'LatestRunId',
       lifecycleETag: 'LifecycleETag',
       messages: 'Messages',
+      modelTier: 'ModelTier',
       nextToken: 'NextToken',
       pendingInterrupt: 'PendingInterrupt',
       requestedRun: 'RequestedRun',
@@ -1500,6 +2013,7 @@ export class GetSessionResponseBodyData extends $dara.Model {
       revision: 'Revision',
       sessionId: 'SessionId',
       tasks: 'Tasks',
+      thinkingOption: 'ThinkingOption',
       title: 'Title',
       updatedAt: 'UpdatedAt',
     };
@@ -1517,6 +2031,7 @@ export class GetSessionResponseBodyData extends $dara.Model {
       latestRunId: 'string',
       lifecycleETag: 'string',
       messages: { 'type': 'array', 'itemType': GetSessionResponseBodyDataMessages },
+      modelTier: 'string',
       nextToken: 'string',
       pendingInterrupt: GetSessionResponseBodyDataPendingInterrupt,
       requestedRun: GetSessionResponseBodyDataRequestedRun,
@@ -1524,6 +2039,7 @@ export class GetSessionResponseBodyData extends $dara.Model {
       revision: 'number',
       sessionId: 'string',
       tasks: { 'type': 'array', 'itemType': GetSessionResponseBodyDataTasks },
+      thinkingOption: 'string',
       title: 'string',
       updatedAt: 'string',
     };

@@ -226,6 +226,14 @@ export default class Client extends OpenApi {
       query["ClientToken"] = request.clientToken;
     }
 
+    if (!$dara.isNull(request.modelTier)) {
+      query["ModelTier"] = request.modelTier;
+    }
+
+    if (!$dara.isNull(request.thinkingOption)) {
+      query["ThinkingOption"] = request.thinkingOption;
+    }
+
     if (!$dara.isNull(request.title)) {
       query["Title"] = request.title;
     }
@@ -810,6 +818,10 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
+    if (!$dara.isNull(request.includeOverviewMetrics)) {
+      query["IncludeOverviewMetrics"] = request.includeOverviewMetrics;
+    }
+
     if (!$dara.isNull(request.testObjectRefShrink)) {
       query["TestObjectRef"] = request.testObjectRefShrink;
     }
@@ -847,6 +859,76 @@ export default class Client extends OpenApi {
   async getTestObject(request: $_model.GetTestObjectRequest): Promise<$_model.GetTestObjectResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getTestObjectWithOptions(request, runtime);
+  }
+
+  /**
+   * 读取测试对象的固定版本用例
+   * 
+   * @remarks
+   * 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+   * 
+   * @param tmpReq - GetTestObjectCaseRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetTestObjectCaseResponse
+   */
+  async getTestObjectCaseWithOptions(tmpReq: $_model.GetTestObjectCaseRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetTestObjectCaseResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetTestObjectCaseShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.caseId)) {
+      query["CaseId"] = request.caseId;
+    }
+
+    if (!$dara.isNull(request.caseVersion)) {
+      query["CaseVersion"] = request.caseVersion;
+    }
+
+    if (!$dara.isNull(request.contentDigest)) {
+      query["ContentDigest"] = request.contentDigest;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetTestObjectCase",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetTestObjectCaseResponse>(await this.callApi(params, req, runtime), new $_model.GetTestObjectCaseResponse({}));
+  }
+
+  /**
+   * 读取测试对象的固定版本用例
+   * 
+   * @remarks
+   * 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+   * 
+   * @param request - GetTestObjectCaseRequest
+   * @returns GetTestObjectCaseResponse
+   */
+  async getTestObjectCase(request: $_model.GetTestObjectCaseRequest): Promise<$_model.GetTestObjectCaseResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getTestObjectCaseWithOptions(request, runtime);
   }
 
   /**
@@ -914,6 +996,10 @@ export default class Client extends OpenApi {
   async getWorkspaceWithOptions(request: $_model.GetWorkspaceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetWorkspaceResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.refreshRuntime)) {
+      query["RefreshRuntime"] = request.refreshRuntime;
+    }
+
     if (!$dara.isNull(request.workspaceId)) {
       query["WorkspaceId"] = request.workspaceId;
     }
@@ -947,6 +1033,150 @@ export default class Client extends OpenApi {
   async getWorkspace(request: $_model.GetWorkspaceRequest): Promise<$_model.GetWorkspaceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getWorkspaceWithOptions(request, runtime);
+  }
+
+  /**
+   * 分页查询功能点关联的设计用例
+   * 
+   * @remarks
+   * 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+   * 
+   * @param tmpReq - ListFeatureDesignCasesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListFeatureDesignCasesResponse
+   */
+  async listFeatureDesignCasesWithOptions(tmpReq: $_model.ListFeatureDesignCasesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListFeatureDesignCasesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListFeatureDesignCasesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.featureId)) {
+      query["FeatureId"] = request.featureId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListFeatureDesignCases",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListFeatureDesignCasesResponse>(await this.callApi(params, req, runtime), new $_model.ListFeatureDesignCasesResponse({}));
+  }
+
+  /**
+   * 分页查询功能点关联的设计用例
+   * 
+   * @remarks
+   * 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+   * 
+   * @param request - ListFeatureDesignCasesRequest
+   * @returns ListFeatureDesignCasesResponse
+   */
+  async listFeatureDesignCases(request: $_model.ListFeatureDesignCasesRequest): Promise<$_model.ListFeatureDesignCasesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listFeatureDesignCasesWithOptions(request, runtime);
+  }
+
+  /**
+   * 分页查询功能点关联的测试引用
+   * 
+   * @remarks
+   * 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+   * 
+   * @param tmpReq - ListFeatureTestingReferencesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListFeatureTestingReferencesResponse
+   */
+  async listFeatureTestingReferencesWithOptions(tmpReq: $_model.ListFeatureTestingReferencesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListFeatureTestingReferencesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListFeatureTestingReferencesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.featureId)) {
+      query["FeatureId"] = request.featureId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.referenceType)) {
+      query["ReferenceType"] = request.referenceType;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListFeatureTestingReferences",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListFeatureTestingReferencesResponse>(await this.callApi(params, req, runtime), new $_model.ListFeatureTestingReferencesResponse({}));
+  }
+
+  /**
+   * 分页查询功能点关联的测试引用
+   * 
+   * @remarks
+   * 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+   * 
+   * @param request - ListFeatureTestingReferencesRequest
+   * @returns ListFeatureTestingReferencesResponse
+   */
+  async listFeatureTestingReferences(request: $_model.ListFeatureTestingReferencesRequest): Promise<$_model.ListFeatureTestingReferencesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listFeatureTestingReferencesWithOptions(request, runtime);
   }
 
   /**
@@ -1202,6 +1432,216 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 分页查询测试对象的用例集
+   * 
+   * @remarks
+   * 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+   * 
+   * @param tmpReq - ListTestObjectCaseSetsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTestObjectCaseSetsResponse
+   */
+  async listTestObjectCaseSetsWithOptions(tmpReq: $_model.ListTestObjectCaseSetsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListTestObjectCaseSetsResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListTestObjectCaseSetsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTestObjectCaseSets",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTestObjectCaseSetsResponse>(await this.callApi(params, req, runtime), new $_model.ListTestObjectCaseSetsResponse({}));
+  }
+
+  /**
+   * 分页查询测试对象的用例集
+   * 
+   * @remarks
+   * 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+   * 
+   * @param request - ListTestObjectCaseSetsRequest
+   * @returns ListTestObjectCaseSetsResponse
+   */
+  async listTestObjectCaseSets(request: $_model.ListTestObjectCaseSetsRequest): Promise<$_model.ListTestObjectCaseSetsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listTestObjectCaseSetsWithOptions(request, runtime);
+  }
+
+  /**
+   * 分页查询测试对象的用例
+   * 
+   * @remarks
+   * 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+   * 
+   * @param tmpReq - ListTestObjectCasesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTestObjectCasesResponse
+   */
+  async listTestObjectCasesWithOptions(tmpReq: $_model.ListTestObjectCasesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListTestObjectCasesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListTestObjectCasesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.caseSetId)) {
+      query["CaseSetId"] = request.caseSetId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTestObjectCases",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTestObjectCasesResponse>(await this.callApi(params, req, runtime), new $_model.ListTestObjectCasesResponse({}));
+  }
+
+  /**
+   * 分页查询测试对象的用例
+   * 
+   * @remarks
+   * 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+   * 
+   * @param request - ListTestObjectCasesRequest
+   * @returns ListTestObjectCasesResponse
+   */
+  async listTestObjectCases(request: $_model.ListTestObjectCasesRequest): Promise<$_model.ListTestObjectCasesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listTestObjectCasesWithOptions(request, runtime);
+  }
+
+  /**
+   * 分页查询测试对象的功能目录
+   * 
+   * @remarks
+   * 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+   * 
+   * @param tmpReq - ListTestObjectFeaturesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTestObjectFeaturesResponse
+   */
+  async listTestObjectFeaturesWithOptions(tmpReq: $_model.ListTestObjectFeaturesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListTestObjectFeaturesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListTestObjectFeaturesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.testObjectRef)) {
+      request.testObjectRefShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.moduleId)) {
+      query["ModuleId"] = request.moduleId;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.targetId)) {
+      query["TargetId"] = request.targetId;
+    }
+
+    if (!$dara.isNull(request.testObjectRefShrink)) {
+      query["TestObjectRef"] = request.testObjectRefShrink;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTestObjectFeatures",
+      version: "2026-11-11",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTestObjectFeaturesResponse>(await this.callApi(params, req, runtime), new $_model.ListTestObjectFeaturesResponse({}));
+  }
+
+  /**
+   * 分页查询测试对象的功能目录
+   * 
+   * @remarks
+   * 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+   * 
+   * @param request - ListTestObjectFeaturesRequest
+   * @returns ListTestObjectFeaturesResponse
+   */
+  async listTestObjectFeatures(request: $_model.ListTestObjectFeaturesRequest): Promise<$_model.ListTestObjectFeaturesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listTestObjectFeaturesWithOptions(request, runtime);
+  }
+
+  /**
    * 查询工作空间中的测试对象及智能体快照。
    * 
    * @remarks
@@ -1272,6 +1712,9 @@ export default class Client extends OpenApi {
   /**
    * 查询当前阿里云主账号可用的 ATS 工作空间
    * 
+   * @remarks
+   * 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+   * 
    * @param request - ListWorkspacesRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ListWorkspacesResponse
@@ -1306,6 +1749,9 @@ export default class Client extends OpenApi {
 
   /**
    * 查询当前阿里云主账号可用的 ATS 工作空间
+   * 
+   * @remarks
+   * 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
    * 
    * @param request - ListWorkspacesRequest
    * @returns ListWorkspacesResponse
@@ -1342,10 +1788,6 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
-    if (!$dara.isNull(request.messageShrink)) {
-      query["Message"] = request.messageShrink;
-    }
-
     if (!$dara.isNull(request.resourcesShrink)) {
       query["Resources"] = request.resourcesShrink;
     }
@@ -1366,8 +1808,14 @@ export default class Client extends OpenApi {
       query["WorkspaceId"] = request.workspaceId;
     }
 
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.messageShrink)) {
+      body["Message"] = request.messageShrink;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
       action: "StartSessionRun",
@@ -1424,10 +1872,6 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
-    if (!$dara.isNull(request.messageShrink)) {
-      query["Message"] = request.messageShrink;
-    }
-
     if (!$dara.isNull(request.resourcesShrink)) {
       query["Resources"] = request.resourcesShrink;
     }
@@ -1448,8 +1892,14 @@ export default class Client extends OpenApi {
       query["WorkspaceId"] = request.workspaceId;
     }
 
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.messageShrink)) {
+      body["Message"] = request.messageShrink;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
     });
     let params = new $OpenApiUtil.Params({
       action: "StartSessionRun",

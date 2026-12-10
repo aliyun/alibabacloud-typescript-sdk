@@ -15,6 +15,22 @@ export class CreateSessionRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
+   * 会话的新任务使用的模型档位。省略时采用当前部署的默认档位。
+   * 
+   * @example
+   * fast
+   */
+  modelTier?: string;
+  /**
+   * @remarks
+   * 模型档位下的思考选项。省略时采用该档默认值，可用组合由当前部署决定。
+   * 
+   * @example
+   * high
+   */
+  thinkingOption?: string;
+  /**
+   * @remarks
    * 用户输入的非空白会话标题。创建时省略则采用默认标题。
    * 
    * @example
@@ -34,6 +50,8 @@ export class CreateSessionRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clientToken: 'ClientToken',
+      modelTier: 'ModelTier',
+      thinkingOption: 'ThinkingOption',
       title: 'Title',
       workspaceId: 'WorkspaceId',
     };
@@ -42,6 +60,8 @@ export class CreateSessionRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clientToken: 'string',
+      modelTier: 'string',
+      thinkingOption: 'string',
       title: 'string',
       workspaceId: 'string',
     };

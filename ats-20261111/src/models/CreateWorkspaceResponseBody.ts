@@ -434,6 +434,14 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
+   * 工作空间运行环境的汇总状态。
+   * 
+   * @example
+   * READY
+   */
+  runtimeStatus?: string;
+  /**
+   * @remarks
    * 测试网络。
    */
   testNetwork?: CreateWorkspaceResponseBodyDataTestNetwork;
@@ -454,6 +462,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
       description: 'Description',
       name: 'Name',
       regionId: 'RegionId',
+      runtimeStatus: 'RuntimeStatus',
       testNetwork: 'TestNetwork',
       workspaceId: 'WorkspaceId',
     };
@@ -466,6 +475,7 @@ export class CreateWorkspaceResponseBodyData extends $dara.Model {
       description: 'string',
       name: 'string',
       regionId: 'string',
+      runtimeStatus: 'string',
       testNetwork: CreateWorkspaceResponseBodyDataTestNetwork,
       workspaceId: 'string',
     };
