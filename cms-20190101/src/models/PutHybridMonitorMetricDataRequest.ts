@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class PutHybridMonitorMetricDataRequestMetricListLabels extends $dara.Model {
   /**
    * @remarks
-   * The label key of the metric.
+   * The label key of the monitoring metrics.
    * 
    * Valid values of N: 1 to 100.
    * 
    * Format: The key can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase letter, a lowercase letter, or an underscore.
    * 
-   * > You must specify both Key and Value.
+   * > You must specify the Settings for both Key and Value.
    * 
    * @example
    * IP
@@ -19,11 +19,11 @@ export class PutHybridMonitorMetricDataRequestMetricListLabels extends $dara.Mod
   key?: string;
   /**
    * @remarks
-   * The label value of the metric.
+   * The label value of the monitoring metrics.
    * 
    * Valid values of N: 1 to 100.
    * 
-   * > You must specify both Key and Value.
+   * > You must specify the Settings for both Key and Value.
    * 
    * @example
    * 192.168.XX.XX
@@ -55,11 +55,11 @@ export class PutHybridMonitorMetricDataRequestMetricListLabels extends $dara.Mod
 export class PutHybridMonitorMetricDataRequestMetricList extends $dara.Model {
   /**
    * @remarks
-   * The list of labels for the metric.
+   * The list of labels for the monitoring metrics.
    * 
    * Valid values of N: 1 to 100.
    * 
-   * Identifiers such as app, ip, and hostName.
+   * Identity information such as app, ip, and hostName.
    * 
    * @example
    * [{"Key":"IP","Value":"192.168.XX.XX"}]
@@ -67,7 +67,7 @@ export class PutHybridMonitorMetricDataRequestMetricList extends $dara.Model {
   labels?: PutHybridMonitorMetricDataRequestMetricListLabels[];
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the monitoring metrics.
    * 
    * Valid values of N: 1 to 100.
    * 
@@ -93,7 +93,7 @@ export class PutHybridMonitorMetricDataRequestMetricList extends $dara.Model {
   TS?: number;
   /**
    * @remarks
-   * The value of the metric.
+   * The value of the monitoring metrics.
    * 
    * Valid values of N: 1 to 100.
    * 
@@ -147,9 +147,9 @@ export class PutHybridMonitorMetricDataRequest extends $dara.Model {
   metricList?: PutHybridMonitorMetricDataRequestMetricList[];
   /**
    * @remarks
-   * The name of the metric namespace.
+   * The name of the metric repository.
    * 
-   * For more information about how to obtain the name of a metric namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+   * For information about how to obtain the name of a metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
    * 
    * This parameter is required.
    * 

@@ -31,11 +31,11 @@ export class DisableEventRulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: Success.
    * 
-   * - false: Failed.
+   * - false: Failure.
    * 
    * @example
    * true

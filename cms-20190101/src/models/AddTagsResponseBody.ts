@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class AddTagsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
-   * > 200 indicates success.
+   * The status code.
+   * >A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -30,11 +30,11 @@ export class AddTagsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The call was successful.
+   * - true: Successful.
    * 
-   * - false: The call failed.
+   * - false: Failed.
    * 
    * @example
    * true

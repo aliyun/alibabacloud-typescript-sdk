@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateMetricRuleBlackListRequestMetrics extends $dara.Model {
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the monitoring metrics.
    * 
    * Valid values of N: 1 to 10.
    * 
@@ -17,7 +17,7 @@ export class CreateMetricRuleBlackListRequestMetrics extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * The extended dimension information of the instance. For example, `{"device":"C:"}` indicates that the blacklist policy applies to all C drives of the ECS instance.
+   * The extension dimension information of the instance. For example, `{"device":"C:"}` indicates that the blacklist policy applies to all C drives of the server in the ECS instance of the Alibaba Cloud service.
    * 
    * Valid values of N: 1 to 10.
    * 
@@ -51,7 +51,7 @@ export class CreateMetricRuleBlackListRequestMetrics extends $dara.Model {
 export class CreateMetricRuleBlackListRequest extends $dara.Model {
   /**
    * @remarks
-   * The category of the Alibaba Cloud service. For example, Redis includes `kvstore_standard` (Standard Edition), `kvstore_sharding` (Cluster Edition), and `kvstore_splitrw` (Read/Write Splitting Edition).
+   * The category of the Alibaba Cloud service. For example, ApsaraDB for Redis has categories such as `kvstore_standard` (Standard Edition), `kvstore_sharding` (Cluster Edition), and `kvstore_splitrw` (Read/Write Splitting Edition).
    * 
    * This parameter is required.
    * 
@@ -63,11 +63,11 @@ export class CreateMetricRuleBlackListRequest extends $dara.Model {
    * @remarks
    * The effective period of the alert blacklist policy.
    * 
-   * - If you do not specify this parameter, the alert blacklist policy is permanently valid.
+   * - If you do not specify the Settings for this parameter, the alert blacklist policy is permanently valid.
    * 
-   * - If you specify this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two formats:
+   * - If you specify the Settings for this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two format examples:
    *     - `03:00-04:59`: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) local time.
-   *     - `03:00-04:59 UTC+0700`: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+07:00.
+   *     - `03:00-04:59 UTC+0700`: The alert blacklist policy is valid from 03:00 to 04:59 (excluding 05:00) UTC+7.
    * 
    * @example
    * 03:00-04:59
@@ -102,11 +102,11 @@ export class CreateMetricRuleBlackListRequest extends $dara.Model {
   instances?: string[];
   /**
    * @remarks
-   * The metrics of the instances.
+   * The monitoring metrics of the instance.
    * 
-   * - If you do not specify this parameter, the alert blacklist policy applies to all metrics of the specified Alibaba Cloud service.
+   * - If you do not specify the Settings for this parameter, the alert blacklist policy applies to all monitoring metrics of the specified Alibaba Cloud service.
    * 
-   * - If you specify this parameter, the blacklist policy applies only to the specified metrics.
+   * - If you specify the Settings for this parameter, the blacklist policy applies only to the current monitoring metrics.
    */
   metrics?: CreateMetricRuleBlackListRequestMetrics[];
   /**
@@ -136,9 +136,9 @@ export class CreateMetricRuleBlackListRequest extends $dara.Model {
    * @remarks
    * The effective scope of the alert blacklist policy. Valid values:
    * 
-   * - USER: The alert blacklist policy takes effect only within the current Alibaba Cloud account. This is the default value.
+   * - USER (default): The alert blacklist policy takes effect only within the current Alibaba Cloud account.
    * 
-   * - GROUP: The alert blacklist policy takes effect within the specified application group. You must specify an application group. For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+   * - GROUP: The alert blacklist policy takes effect within the specified application group. You must select a specific application group. For more information about how to obtain the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
    * 
    * @example
    * USER

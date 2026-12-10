@@ -7,7 +7,7 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
    * @remarks
    * The end time.
    * 
-   * This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1552220485596
@@ -16,8 +16,7 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
   /**
    * @remarks
    * The event type.
-   * 
-   * > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the types of system events.
+   * For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
    * @example
    * Exception
@@ -33,13 +32,11 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The level of the event. Valid values:
+   * The event level. Valid values:
    * 
-   * - CRITICAL
-   * 
-   * - WARN
-   * 
-   * - INFO
+   * - CRITICAL: Critical.
+   * - WARN: Warning.
+   * - INFO: Information.
    * 
    * @example
    * CRITICAL
@@ -48,8 +45,7 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
   /**
    * @remarks
    * The event name.
-   * 
-   * > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the names of system events.
+   * For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
    * @example
    * BucketIngressBandwidth
@@ -57,9 +53,8 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The abbreviation of the service name.
-   * 
-   * > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the abbreviations of service names.
+   * The abbreviation of the cloud service name.
+   * For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
    * @example
    * OSS
@@ -68,11 +63,11 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The keywords that are used to search for the system event. Valid values:
+   * The keywords used to search for event content. Valid values:
    * 
-   * - If you want to search for the system event whose content contains a and b, set the value to `a and b`.
+   * - To search for events whose content includes both a and b, search for `a and b`.
    * 
-   * - If you want to search for the system event whose content contains a or b, set the value to `a or b`.
+   * - To search for events whose content includes either a or b, search for `a or b`.
    * 
    * @example
    * cms
@@ -82,7 +77,7 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
    * @remarks
    * The start time.
    * 
-   * This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1552209685596
@@ -92,7 +87,7 @@ export class DescribeSystemEventHistogramRequest extends $dara.Model {
    * @remarks
    * The event status.
    * 
-   * > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the status of system events.
+   * For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
    * @example
    * normal

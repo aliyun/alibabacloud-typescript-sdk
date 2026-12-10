@@ -45,7 +45,7 @@ export class ModifySiteMonitorResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The details of the node modification task result.
+   * The task result details of the node modification.
    */
   data?: ModifySiteMonitorResponseBodyData;
   /**

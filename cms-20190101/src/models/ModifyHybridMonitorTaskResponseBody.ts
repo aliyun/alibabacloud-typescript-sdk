@@ -7,7 +7,7 @@ export class ModifyHybridMonitorTaskResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -33,8 +33,8 @@ export class ModifyHybridMonitorTaskResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: successful
-   * - false: failed
+   * - true: The operation is successful.
+   * - false: The operation fails.
    * 
    * @example
    * true

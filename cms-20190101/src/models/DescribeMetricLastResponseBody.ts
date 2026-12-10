@@ -14,7 +14,7 @@ export class DescribeMetricLastResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The monitoring data list.
+   * The list of monitoring data.
    * 
    * @example
    * [{"timestamp":1548777660000,"userId":"123456789876****","instanceId":"i-abcdefgh12****","Minimum":93.1,"Average":99.52,"Maximum":100}]
@@ -30,10 +30,10 @@ export class DescribeMetricLastResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination cursor.
+   * The pagination token.
    * 
    * @example
-   * xxxxxx
+   * 15761432850009dd70bb64cff1f0fff6c0b08ffff073be5fb1e785e2b020f7fed9b5e137bd810a6d6cff5ae****
    */
   nextToken?: string;
   /**

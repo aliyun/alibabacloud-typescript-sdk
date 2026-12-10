@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutCustomEventRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The alert contact group. Separate multiple contact groups with commas (,).
+   * The alert contact groups. Separate multiple alert contact groups with commas (,).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   contactGroups?: string;
   /**
    * @remarks
-   * The time period during which the alert rule is effective. Valid values: 00:00-23:59.
+   * The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.
    * 
    * @example
    * 00:00-23:59
@@ -31,7 +31,7 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   emailSubject?: string;
   /**
    * @remarks
-   * The name of the custom event. For information about how to obtain the name, see [DescribeCustomEventAttribute](https://help.aliyun.com/document_detail/115262.html).
+   * The name of the custom event. For more information about how to obtain the name, see [DescribeCustomEventAttribute](https://help.aliyun.com/document_detail/115262.html).
    * 
    * This parameter is required.
    * 
@@ -41,9 +41,9 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The ID of the application group. For information about how to obtain the ID, see [DescribeCustomEventAttribute](https://help.aliyun.com/document_detail/115262.html).
+   * The ID of the application group. For more information about how to obtain the ID, see [DescribeCustomEventAttribute](https://help.aliyun.com/document_detail/115262.html).
    * 
-   * > A value of 0 indicates that the reported custom event does not belong to any application group.
+   * > 0 indicates that the reported custom event does not belong to any application group.
    * 
    * This parameter is required.
    * 
@@ -54,9 +54,9 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The alert level. Valid values:
-   * - CRITICAL
-   * - WARN
-   * - INFO
+   * - CRITICAL: critical.
+   * - WARN: warning.
+   * - INFO: information.
    * 
    * This parameter is required.
    * 
@@ -66,7 +66,7 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * The aggregation period of the monitoring data for the custom event. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.
+   * The aggregation period of the event monitoring data for custom events. Unit: seconds. The value must be 60 or a multiple of 60. Default value: 300.
    * 
    * @example
    * 60
@@ -76,7 +76,7 @@ export class PutCustomEventRuleRequest extends $dara.Model {
    * @remarks
    * The ID of the alert rule.
    * 
-   * > If the alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.
+   * > If the specified alert rule ID already exists, the alert rule is modified. If the alert rule ID does not exist, an alert rule is created.
    * 
    * This parameter is required.
    * 
@@ -106,7 +106,7 @@ export class PutCustomEventRuleRequest extends $dara.Model {
   threshold?: string;
   /**
    * @remarks
-   * The callback URL to which a POST request is sent when an alert is triggered.
+   * The webhook URL to which a POST request is sent when an alert is triggered.
    * 
    * @example
    * https://www.aliyun.com

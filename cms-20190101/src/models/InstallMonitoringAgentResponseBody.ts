@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class InstallMonitoringAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The HTTP status code.
    * 
-   * > A status code of 200 indicates success.
+   * > A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -31,11 +31,11 @@ export class InstallMonitoringAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
+   * - true: The operation was successful.
    * 
-   * - false: The operation fails.
+   * - false: The operation failed.
    * 
    * @example
    * true

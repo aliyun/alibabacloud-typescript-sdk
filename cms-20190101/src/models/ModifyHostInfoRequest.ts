@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyHostInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The host name.
+   * The hostname.
    * 
    * @example
    * portalHost

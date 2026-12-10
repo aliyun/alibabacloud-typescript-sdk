@@ -7,7 +7,7 @@ export class CreateMonitoringAgentProcessResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > The status code 200 indicates that the request was successful.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -15,7 +15,7 @@ export class CreateMonitoringAgentProcessResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The process ID.
+   * The ID of the process.
    * 
    * @example
    * 12345
@@ -31,7 +31,7 @@ export class CreateMonitoringAgentProcessResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0DFCB47D-E7E1-4CBE-A381-8339F7B300EF
@@ -39,11 +39,11 @@ export class CreateMonitoringAgentProcessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true
+   * - true: The operation was successful.
    * 
-   * - false
+   * - false: The operation failed.
    * 
    * @example
    * true

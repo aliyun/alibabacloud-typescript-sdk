@@ -3,16 +3,58 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class PutExporterRuleRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The description of the export rules.
+   * 
+   * @example
+   * desc_******
+   */
   describe?: string;
   /**
    * @remarks
+   * The destination for data export.
+   * 
    * This parameter is required.
    */
   dstNames?: string[];
+  /**
+   * @remarks
+   * The name of the metric. > For more information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * 
+   * @example
+   * CPUUtilization
+   */
   metricName?: string;
+  /**
+   * @remarks
+   * The data namespace of the Alibaba Cloud service. For more information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * 
+   * @example
+   * acs_ecs_dashboard
+   */
   namespace?: string;
   regionId?: string;
+  /**
+   * @remarks
+   * The name of the rule.
+   * 
+   * > If the rule name is the same as an existing name, the rule is modified. Otherwise, a new rule is created.
+   * 
+   * @example
+   * rule1_****
+   */
   ruleName?: string;
+  /**
+   * @remarks
+   * The time window for exporting data. Unit: seconds.
+   * 
+   * > - To export data for multiple windows, separate the values with commas (,).
+   * - Data export for a time window of less than 60 seconds is not supported.
+   * 
+   * @example
+   * 60,300
+   */
   targetWindows?: string;
   static names(): { [key: string]: string } {
     return {

@@ -61,8 +61,7 @@ export class DescribeCustomEventHistogramResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * 
-   * > The status code 200 indicates that the request was successful.
+   * A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -71,7 +70,7 @@ export class DescribeCustomEventHistogramResponseBody extends $dara.Model {
   eventHistograms?: DescribeCustomEventHistogramResponseBodyEventHistograms;
   /**
    * @remarks
-   * The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.
+   * The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.
    * 
    * @example
    * success
@@ -87,7 +86,7 @@ export class DescribeCustomEventHistogramResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values: true and false.
+   * Indicates whether the operation was successful. A value of true indicates success, and a value of false indicates failure.
    * 
    * @example
    * true

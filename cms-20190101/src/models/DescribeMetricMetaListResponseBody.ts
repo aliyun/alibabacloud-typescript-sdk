@@ -75,9 +75,9 @@ export class DescribeMetricMetaListResponseBodyResources extends $dara.Model {
 export class DescribeMetricMetaListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The status code.
    * 
-   * > The status code 200 indicates that the request was successful.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -85,7 +85,7 @@ export class DescribeMetricMetaListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message.
+   * The error message.
    * 
    * @example
    * The Request is not authorization.
@@ -102,11 +102,10 @@ export class DescribeMetricMetaListResponseBody extends $dara.Model {
   resources?: DescribeMetricMetaListResponseBodyResources;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true
-   * 
-   * - false
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true
@@ -114,7 +113,7 @@ export class DescribeMetricMetaListResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 10

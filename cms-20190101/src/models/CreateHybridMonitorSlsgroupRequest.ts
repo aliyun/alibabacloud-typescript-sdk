@@ -41,13 +41,13 @@ export class CreateHybridMonitorSLSGroupRequestSLSGroupConfig extends $dara.Mode
   SLSRegion?: string;
   /**
    * @remarks
-   * The ID of the member.
+   * The member ID.
    * 
    * Valid values of N: 1 to 25.
    * 
-   * When you invoke this API operation by using a management account, you can use the cloud native mode for the Alibaba Cloud services of any member in the resource folder for Hybrid Cloud Monitoring. This allows you to monitor the Alibaba Cloud services across accounts in an enterprise by using the resource folder.
+   * When you call the API by using a management account, you can integrate the Alibaba Cloud services of any member in a resource directory into Hybrid Cloud Monitoring in cloud native mode. This allows you to monitor the target Alibaba Cloud services across accounts in an enterprise by using a resource directory.
    * 
-   * > If the member uses CloudMonitor for the first time, make sure that the member has completed the authorization to associate the CloudMonitor service-linked role (AliyunServiceRoleForCloudMonitor). For more information, see [CloudMonitor service-linked role](https://help.aliyun.com/document_detail/170423.html).
+   * > If the target member uses CloudMonitor for the first time, make sure that the member has authorized the CloudMonitor service-linked role (AliyunServiceRoleForCloudMonitor). For more information, see [CloudMonitor service-linked role](https://help.aliyun.com/document_detail/170423.html).
    * 
    * @example
    * 120886317861****
@@ -96,14 +96,14 @@ export class CreateHybridMonitorSLSGroupRequest extends $dara.Model {
    * The description of the Logstore group.
    * 
    * @example
-   * The Logstore group to which Alibaba Cloud services belong
+   * The Logstore group for Alibaba Cloud services
    */
   SLSGroupDescription?: string;
   /**
    * @remarks
    * The name of the Logstore group.
    * 
-   * The name must be 2 to 32 characters in length, and can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with a letter.
+   * The name must be 2 to 32 characters in length and can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with a letter.
    * 
    * This parameter is required.
    * 

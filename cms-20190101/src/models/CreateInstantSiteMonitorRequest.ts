@@ -15,7 +15,7 @@ export class CreateInstantSiteMonitorRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed broadband detection point. MOBILE indicates a mobile detection point. Default value: PC.
+   * The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed-network detection point. MOBILE indicates a mobile detection point. Default value: PC.
    * 
    * @example
    * PC
@@ -25,13 +25,13 @@ export class CreateInstantSiteMonitorRequest extends $dara.Model {
    * @remarks
    * The information about the detection points. If this parameter is left empty, the system randomly selects three detection points.
    * 
-   * The value is a JSON array. Example: [{"city":"546","isp":"465", "type":"IDC"},{"city":"572","isp":"465", "type":"LASTMILE"},{"city":"738","isp":"465"}], which correspond to Beijing, Hangzhou, and Qingdao.
+   * The value is a JSON array. Example: [{"city":"546","isp":"465", "type":"IDC"},{"city":"572","isp":"465", "type":"LASTMILE"},{"city":"738","isp":"465"}]. The values correspond to Beijing, Hangzhou, and Qingdao.
    * 
-   * type indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a residential area that uses a fixed broadband network. type is optional and defaults to IDC. When AgentGroup is set to MOBILE, you do not need to specify type.
+   * The type field indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a user\"s home that uses a fixed network. The type field is optional and defaults to IDC. When AgentGroup is set to MOBILE, this field is not required.
    * 
-   * For more information about how to obtain detection point information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html).
+   * For more information about how to obtain the detection point information, see [DescribeSiteMonitorISPCityList](https://help.aliyun.com/document_detail/115045.html).
    * 
-   * > You must specify either IspCities or RandomIspCity.
+   * > You must specify one of `IspCities` and `RandomIspCity`.
    * 
    * @example
    * [{"city":"546","isp":"465"},{"city":"572","isp":"465"},{"city":"738","isp":"465"}]
@@ -39,7 +39,7 @@ export class CreateInstantSiteMonitorRequest extends $dara.Model {
   ispCities?: string;
   /**
    * @remarks
-   * The advanced extension options for the protocol type of the detection task. Different protocol types correspond to different extension options.
+   * The advanced extended options for the protocol type of the detection task. Different protocol types correspond to different extended options.
    * 
    * @example
    * {"time_out":5000}
@@ -49,7 +49,7 @@ export class CreateInstantSiteMonitorRequest extends $dara.Model {
    * @remarks
    * The number of detection points.
    * 
-   * > - You must specify either IspCities or RandomIspCity. - If you specify RandomIspCity, IspCities automatically becomes invalid.
+   * > - You must specify one of `IspCities` and `RandomIspCity`. - If you specify the `RandomIspCity` parameter, the `IspCities` parameter automatically becomes invalid.
    * 
    * @example
    * 1

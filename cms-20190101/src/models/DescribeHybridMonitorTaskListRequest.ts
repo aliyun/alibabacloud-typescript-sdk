@@ -7,7 +7,7 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
    * @remarks
    * The ID of the application group.
    * 
-   * For information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+   * For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
    * 
    * @example
    * 3607****
@@ -15,11 +15,10 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * Specifies whether the returned result includes metric import tasks for Alibaba Cloud services. Valid values:
+   * Specifies whether the response includes data import tasks for Alibaba Cloud services. Valid values:
    * 
-   * - true (default): The returned result includes metric import tasks for Alibaba Cloud services.
-   * 
-   * - false: The returned result excludes metric import tasks for Alibaba Cloud services.
+   * - true: The response includes data import tasks for Alibaba Cloud services. This is the default value.
+   * - false: The response does not include data import tasks for Alibaba Cloud services.
    * 
    * @example
    * true
@@ -27,7 +26,7 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   includeAliyunTask?: boolean;
   /**
    * @remarks
-   * The keyword that is used for the search.
+   * The search keyword.
    * 
    * @example
    * task
@@ -37,7 +36,7 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
    * @remarks
    * The name of the namespace.
    * 
-   * For information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+   * For more information about how to obtain the name of a namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
    * 
    * @example
    * aliyun
@@ -47,7 +46,7 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
    * @remarks
    * The page number.
    * 
-   * Pages start from page 1. Default value: 1.
+   * Minimum value: 1. Default value: 1.
    * 
    * @example
    * 1
@@ -55,9 +54,9 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
-   * Pages start from page 1. Default value: 10.
+   * Minimum value: 1. Default value: 10.
    * 
    * @example
    * 10
@@ -66,9 +65,9 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the member account.
+   * The ID of the member.
    * 
-   * > This parameter is required only if you use a management account to call this operation to delete the metric import tasks that belong to a member in a resource directory. In this case, the `TaskType` parameter is set to `aliyun_fc`.
+   * > This parameter is required only when you use a management account to call this operation to delete an Alibaba Cloud data import task (where TaskType is aliyun_fc) of a member.
    * 
    * @example
    * 120886317861****
@@ -76,7 +75,7 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   targetUserId?: number;
   /**
    * @remarks
-   * The ID of the metric import task.
+   * The ID of the monitoring task.
    * 
    * @example
    * 36****
@@ -84,11 +83,10 @@ export class DescribeHybridMonitorTaskListRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The type of the metric import task. Valid values:
+   * The type of the monitoring task. Valid values:
    * 
-   * - aliyun_fc: metric import tasks for Alibaba Cloud services
-   * 
-   * - aliyun_sls: metrics for logs imported from Log Service
+   * - aliyun_fc: data import tasks for Alibaba Cloud services.
+   * - aliyun_sls: metrics for Simple Log Service (SLS) logs.
    * 
    * @example
    * aliyun_fc

@@ -85,7 +85,7 @@ export class DescribeSystemEventCountResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * >A value of 200 indicates success.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -95,7 +95,7 @@ export class DescribeSystemEventCountResponseBody extends $dara.Model {
    * @remarks
    * The returned message.
    * 
-   * If the request is successful, a success message is returned. If the request fails, the failure reason is returned.
+   * If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.
    * 
    * @example
    * success
@@ -111,9 +111,9 @@ export class DescribeSystemEventCountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
+   * - true: The operation was successful.
    * 
    * - false: The operation failed.
    * 

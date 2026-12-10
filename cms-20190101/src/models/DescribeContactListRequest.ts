@@ -39,7 +39,7 @@ export class DescribeContactListRequest extends $dara.Model {
   contactName?: string;
   /**
    * @remarks
-   * The current page number.
+   * The page number.
    * 
    * Default value: 1.
    * 
@@ -49,7 +49,7 @@ export class DescribeContactListRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return on each page.
    * 
    * Default value: 100.
    * 

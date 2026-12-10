@@ -6,7 +6,7 @@ export class CreateMetricRuleResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * > The value 200 indicates success.
+   * > A value of 200 indicates success.
    * >
    * 
    * @example
@@ -31,7 +31,7 @@ export class CreateMetricRuleResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. The value true indicates success, and the value false indicates failure.
+   * Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
    * 
    * @example
    * true

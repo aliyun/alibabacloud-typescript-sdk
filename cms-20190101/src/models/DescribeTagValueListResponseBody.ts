@@ -31,9 +31,7 @@ export class DescribeTagValueListResponseBodyTagValues extends $dara.Model {
 export class DescribeTagValueListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
-   * 
-   * > A status code of 200 indicates a successful response.
+   * The status code. 200 indicates success.
    * 
    * @example
    * 200
@@ -59,9 +57,9 @@ export class DescribeTagValueListResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: Successful.
    * 
-   * - false: The operation failed.
+   * - false: Failed.
    * 
    * @example
    * true

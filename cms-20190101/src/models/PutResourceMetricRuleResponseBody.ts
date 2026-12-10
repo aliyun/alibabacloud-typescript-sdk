@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class PutResourceMetricRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
-   * > 200 indicates success.
+   * > A status code of 200 indicates success.
    * 
    * @example
    * 200
@@ -33,9 +33,9 @@ export class PutResourceMetricRuleResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: successful.
+   * - true: The operation was successful.
    * 
-   * - false: failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

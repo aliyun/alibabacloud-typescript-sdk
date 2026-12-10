@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutCustomMetricRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
    * > A value of 200 indicates success.
    * 
@@ -15,7 +15,7 @@ export class PutCustomMetricRuleResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. If the call is successful, this parameter is empty. If the call fails, the error message is returned.
+   * The returned message. If the call is successful, this parameter is left empty. If the call fails, the cause of the failure is returned.
    * 
    * @example
    * ComparisonOperator is mandatory for this action.
@@ -31,11 +31,11 @@ export class PutCustomMetricRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: successful.
+   * - true: The operation was successful.
    * 
-   * - false: failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

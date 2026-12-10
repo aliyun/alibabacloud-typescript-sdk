@@ -13,7 +13,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+   * The ID of the alert rule. This is the ID of an existing alert rule in CloudMonitor. You can call the DescribeMetricRuleList operation to query the ID. For more information, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
    * 
    * @example
    * 49f7c317-7645-4cc9-94fd-ea42e122****
@@ -21,7 +21,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   alertIds?: string;
   /**
    * @remarks
-   * The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+   * The custom probing cycle. You can only select a specific time period from Monday to Sunday for probing.
    * 
    * @example
    * {"start_hour":0,"end_hour":24, "days":[0], "time_zone":"Local"}
@@ -29,10 +29,7 @@ export class ModifySiteMonitorRequest extends $dara.Model {
   customSchedule?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
-   * - true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.
-   * - false: Performs the actual operation.
-   * Default value: false.
+   * Specifies whether to perform a dry run. Valid values: true: The system validates parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the validation passes, HTTP 400 and DryRunOperation are returned. If the validation fails, an actual business error is returned. false: The system performs the actual operation. Default value: false.
    */
   dryRun?: boolean;
   /**

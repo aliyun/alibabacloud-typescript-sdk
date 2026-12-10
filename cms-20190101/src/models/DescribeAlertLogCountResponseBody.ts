@@ -45,7 +45,7 @@ export class DescribeAlertLogCountResponseBodyAlertLogCountLogs extends $dara.Mo
 export class DescribeAlertLogCountResponseBodyAlertLogCount extends $dara.Model {
   /**
    * @remarks
-   * The number of alert history records.
+   * The total number of alert history records.
    * 
    * @example
    * 1
@@ -85,14 +85,14 @@ export class DescribeAlertLogCountResponseBodyAlertLogCount extends $dara.Model 
 export class DescribeAlertLogCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The statistics of the alert history count.
+   * The alert history statistics.
    */
   alertLogCount?: DescribeAlertLogCountResponseBodyAlertLogCount[];
   /**
    * @remarks
-   * The status code.
+   * The HTTP status code.
    * 
-   * > 200 indicates success.
+   * > A status code of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -118,9 +118,9 @@ export class DescribeAlertLogCountResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: The operation is successful.
    * 
-   * - false: Failed.
+   * - false: The operation fails.
    * 
    * @example
    * true

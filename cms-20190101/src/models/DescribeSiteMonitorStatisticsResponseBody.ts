@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSiteMonitorStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
-   * > The value 200 indicates that the call is successful.
+   * The status code.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -14,7 +14,7 @@ export class DescribeSiteMonitorStatisticsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The statistical result.
+   * The statistical results.
    * 
    * @example
    * 100
@@ -30,7 +30,7 @@ export class DescribeSiteMonitorStatisticsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 3AD2724D-E317-4BFB-B422-D6691D071BE1
@@ -38,11 +38,11 @@ export class DescribeSiteMonitorStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The call is successful.
+   * - true: The operation was successful.
    * 
-   * - false: The call failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

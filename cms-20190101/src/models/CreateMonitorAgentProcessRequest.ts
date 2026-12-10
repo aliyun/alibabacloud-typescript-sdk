@@ -25,7 +25,7 @@ export class CreateMonitorAgentProcessRequest extends $dara.Model {
   processName?: string;
   /**
    * @remarks
-   * The user who launches the process.
+   * The user that runs the process.
    * 
    * @example
    * admin

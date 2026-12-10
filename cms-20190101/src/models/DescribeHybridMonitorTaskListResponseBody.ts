@@ -45,19 +45,14 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListAttachLabels exten
 export class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress extends $dara.Model {
   /**
    * @remarks
-   * The method that is used to match the instance name. Valid values:
+   * The matching method for the instance name. Valid values:
    * 
-   * - startWith: starts with a prefix
-   * 
-   * - endWith: ends with a suffix
-   * 
-   * - all: matches all
-   * 
-   * - equals: equals
-   * 
-   * - contains: contains
-   * 
-   * - notContains: does not contain
+   * - startWith: prefix match.
+   * - endWith: suffix match.
+   * - all: matches all.
+   * - equals: exact match.
+   * - contains: includes.
+   * - notContains: does not include.
    * 
    * @example
    * all
@@ -65,7 +60,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress exten
   function?: string;
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * name
@@ -73,7 +68,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress exten
   name?: string;
   /**
    * @remarks
-   * The keyword that corresponds to the instance name.
+   * The value of the instance name.
    * 
    * @example
    * ECS_instance1
@@ -107,7 +102,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress exten
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigExpress extends $dara.Model {
   /**
    * @remarks
-   * The alias of the extended field that indicates the result of basic operations that are performed on aggregation results.
+   * The alias of the arithmetic operation result of the extended fields in the SLS log statistical results.
    * 
    * @example
    * SuccRate
@@ -115,7 +110,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigEx
   alias?: string;
   /**
    * @remarks
-   * The extended field that indicates the result of basic operations that are performed on aggregation results.
+   * The arithmetic operation result of the extended fields in the SLS log statistical results.
    * 
    * @example
    * success_count
@@ -147,23 +142,15 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigEx
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFilters extends $dara.Model {
   /**
    * @remarks
-   * The method that is used to filter logs imported from Log Service. Valid values:
-   * 
-   * - `contain`: contains
-   * 
-   * - `notContain`: does not contain
-   * 
-   * - `>`: greater than
-   * 
-   * - `<`: less than
-   * 
-   * - `=`: equal to
-   * 
-   * - `! =`: not equal to
-   * 
-   * - `>=`: greater than or equal to
-   * 
-   * - `<=`: less than or equal to
+   * The filtering method for the parameter value in SLS logs. Valid values:
+   * - contain: includes.
+   * - notContain: does not include.
+   * - >: greater than.
+   * - <: less than.
+   * - =: equal to.
+   * - !=: not equal to.
+   * - >=: greater than or equal to.
+   * - <=: less than or equal to.
    * 
    * @example
    * =
@@ -171,7 +158,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFi
   operator?: string;
   /**
    * @remarks
-   * The name of the key that is used to filter logs imported from Log Service.
+   * The name of the parameter to be filtered in SLS logs.
    * 
    * @example
    * host
@@ -179,7 +166,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFi
   SLSKeyName?: string;
   /**
    * @remarks
-   * The value of the key that is used to filter logs imported from Log Service.
+   * The filtering value of the parameter in SLS logs.
    * 
    * @example
    * 200
@@ -213,16 +200,15 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFi
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilter extends $dara.Model {
   /**
    * @remarks
-   * The conditions that are used to filter logs imported from Log Service.
+   * The filtering conditions for parameters in SLS logs.
    */
   filters?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilterFilters[];
   /**
    * @remarks
-   * The relationship between multiple filter conditions. Valid values:
+   * The logical relationship between multiple parameter filtering conditions. Valid values:
    * 
-   * - and (default): Logs are processed only if all filter conditions are met.
-   * 
-   * - or: Logs are processed if one of the filter conditions is met.
+   * - and: Logs are processed only when all filtering conditions are met. This is the default value.
+   * - or: Logs are processed when any filtering condition is met.
    * 
    * @example
    * and
@@ -257,7 +243,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFi
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy extends $dara.Model {
   /**
    * @remarks
-   * The alias of the aggregation result.
+   * The alias of the SLS log statistical result.
    * 
    * @example
    * ApiResult
@@ -265,7 +251,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGr
   alias?: string;
   /**
    * @remarks
-   * The name of the key that is used to aggregate logs imported from Log Service.
+   * The name of the parameter for SLS log statistics.
    * 
    * @example
    * code
@@ -297,7 +283,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGr
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics extends $dara.Model {
   /**
    * @remarks
-   * The alias of the aggregation result.
+   * The alias of the SLS log statistical result.
    * 
    * @example
    * level_count
@@ -305,29 +291,18 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigSt
   alias?: string;
   /**
    * @remarks
-   * The function that is used to aggregate log data within a statistical period. Valid values:
-   * 
-   * - count: counts the number.
-   * 
-   * - sum: calculates the total value.
-   * 
+   * The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
+   * - count: counts the occurrences.
+   * - sum: calculates the sum.
    * - avg: calculates the average value.
-   * 
    * - max: calculates the maximum value.
-   * 
    * - min: calculates the minimum value.
-   * 
-   * - value: collects samples within the statistical period.
-   * 
-   * - countps: calculates the average number of the specified field per second by using the following formula: Counted number of the specified field/Total number of seconds within the statistical period.
-   * 
-   * - sumps: calculates the average number of the specified field per second by using the following formula: Total value of the specified field/Total number of seconds within the statistical period.
-   * 
-   * - distinct: counts the number of logs where the specified field appears within the statistical period.
-   * 
-   * - distribution: counts the number of logs that meet a specified condition within the statistical period.
-   * 
-   * - percentile: sorts the values of the specified field in ascending order, and then returns the value that is at the specified percentile within the statistical period. Example: P50.
+   * - value: samples data within the period.
+   * - countps: calculates the average number of occurrences per second for a specified field within the statistical period.
+   * - sumps: calculates the average sum per second for a specified field within the statistical period.
+   * - distinct: counts the number of times a specified field appears after deduplication within the statistical period.
+   * - distribution: calculates the number of times a field value falls within a specific range.
+   * - percentile: calculates the percentile of a field value, such as P50.
    * 
    * @example
    * count
@@ -335,11 +310,11 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigSt
   function?: string;
   /**
    * @remarks
-   * The value of the function that is used to aggregate logs imported from Log Service.
+   * The statistical value of SLS logs.
    * 
-   * - If the `Function` parameter is set to `distribution`, this parameter indicates the lower limit of the statistical interval. For example, 200 indicates that the number of HTTP requests whose status code is 2XX is calculated.
+   * - If Function is distribution, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.
    * 
-   * - If the `Function` parameter is set to `percentile`, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.
+   * - If Function is percentile, this parameter specifies the percentile of the statistical distribution. For example, 0.5 represents P50.
    * 
    * @example
    * 200
@@ -347,9 +322,9 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigSt
   parameter1?: string;
   /**
    * @remarks
-   * The value of the function that is used to aggregate logs imported from Log Service.
+   * The statistical value of SLS logs.
    * 
-   * > This parameter is returned only if the `Function` parameter is set to `distribution`. This parameter indicates the upper limit of the statistical interval. For example, 299 indicates that the number of HTTP requests whose status code is 2XX is calculated.
+   * > This parameter is required only when Function is distribution. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.
    * 
    * @example
    * 299
@@ -357,7 +332,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigSt
   parameter2?: string;
   /**
    * @remarks
-   * The name of the key that is used to aggregate logs imported from Log Service.
+   * The name of the parameter for SLS log statistics.
    * 
    * @example
    * name
@@ -395,22 +370,22 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigSt
 export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig extends $dara.Model {
   /**
    * @remarks
-   * The extended fields that indicate the results of basic operations that are performed on aggregation results.
+   * The arithmetic operation result of the extended fields in the SLS log statistical results.
    */
   express?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigExpress[];
   /**
    * @remarks
-   * The conditions that are used to filter logs imported from Log Service.
+   * The filtering conditions for parameters in SLS logs.
    */
   filter?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigFilter;
   /**
    * @remarks
-   * The dimensions based on which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL.
+   * Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL.
    */
   groupBy?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigGroupBy[];
   /**
    * @remarks
-   * The methods that are used to aggregate logs imported from Log Service.
+   * The statistical method for SLS logs.
    */
   statistics?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfigStatistics[];
   static names(): { [key: string]: string } {
@@ -455,7 +430,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig e
 export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Model {
   /**
    * @remarks
-   * The tags of the metric import task.
+   * The tags of the monitoring task.
    */
   attachLabels?: DescribeHybridMonitorTaskListResponseBodyTaskListAttachLabels[];
   /**
@@ -463,9 +438,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
    * The interval at which the CloudMonitor agent collects host monitoring data. Valid values:
    * 
    * - 15
-   * 
    * - 30
-   * 
    * - 60
    * 
    * Unit: seconds.
@@ -476,7 +449,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   collectInterval?: number;
   /**
    * @remarks
-   * The URL of the destination from which the CloudMonitor agent collects host monitoring data.
+   * The endpoint from which the CloudMonitor agent collects host monitoring data.
    * 
    * @example
    * http://localhost
@@ -484,7 +457,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   collectTargetEndpoint?: string;
   /**
    * @remarks
-   * The relative path from which the CloudMonitor agent collects monitoring data.
+   * The relative path used by the CloudMonitor agent for data collection.
    * 
    * @example
    * /metrics
@@ -492,7 +465,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   collectTargetPath?: string;
   /**
    * @remarks
-   * The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.
+   * The type of the collection target, such as Spring, Tomcat, Nginx, Tengine, JVM, Redis, and MySQL.
    * 
    * @example
    * nginx
@@ -500,14 +473,11 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   collectTargetType?: string;
   /**
    * @remarks
-   * The timeout period during which the CloudMonitor agent collects host monitoring data. Valid values:
+   * The timeout period for the CloudMonitor agent to collect host monitoring data. Valid values:
    * 
    * - 0
-   * 
    * - 15
-   * 
    * - 30
-   * 
    * - 60
    * 
    * Unit: seconds.
@@ -518,7 +488,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   collectTimout?: number;
   /**
    * @remarks
-   * The timestamp when the metric import task was created.
+   * The timestamp when the monitoring task was created.
    * 
    * Unit: milliseconds.
    * 
@@ -528,7 +498,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   createTime?: string;
   /**
    * @remarks
-   * The description of the metric import task.
+   * The description of the monitoring task.
    * 
    * @example
    * aliyun
@@ -552,7 +522,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   groupId?: string;
   /**
    * @remarks
-   * The instances where monitoring data is collected in batches.
+   * The list of instances from which monitoring data is collected in batches.
    */
   instances?: string[];
   /**
@@ -562,7 +532,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   logFilePath?: string;
   /**
    * @remarks
-   * The method that is used to aggregate on-premises log data.
+   * The calculation method for local log monitoring.
    * 
    * @example
    * [{"metric": "metric1","filters": [{"column": "filed2","type": "include","values": ["222222"]}],"groupBys": [{"column": "filed3","name": "filed3"}],"calculates": [{"column": "field1","name": "avg","type": "avg"}]},{"metric": "metric2","filters": [{"column": "field1","type": "include","values": ["11111"]}],"groupBys": [{"column": "filed2","name": "filed2"}],"calculates": [{"column": "field1","name": "avg","type": "avg"}]}]
@@ -570,7 +540,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   logProcess?: string;
   /**
    * @remarks
-   * The sample on-premises log.
+   * The sample of local log data.
    * 
    * @example
    * {"logContent":"100.116.134.26 1119 - [13/Aug/2019:16:55:46 +0800] POST metrichub-cn-hongkong.aliyun.com /agent/metrics/putLines 200 0 \"-\" \"127.0.0.1:7001\" \"Go-http-client/1.1\" \"-\" \"-\" \"0a98a21a15656865460656276e\"","addData":{"field1":["1119","1119"],"filed2":["POSTx","POST"],"filed3":["true","200"]}}
@@ -578,9 +548,9 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   logSample?: string;
   /**
    * @remarks
-   * The result that is returned after on-premises log data is split based on the specified matching mode.
+   * The splitting results of binary log data based on different matching modes.
    * 
-   * > The matching modes of on-premises log data include full regex mode, delimiter mode, and JSON mode.
+   * > The matching modes for binary log data include the full regex mode, delimiter mode, and JSON mode.
    * 
    * @example
    * {"type": "regex","regex": "\\d+\\.\\d+\\.\\d+\\.\\d+\\s+(\\d+)\\s+\\S+\\s+\[\\d+/\\S+/\\d+:\\d+:\\d+:\\d+\\s+\\+\\d+\\]\\s+(\\S+)\\s+\\S+\\s+/\\S+/\\S+/\\S+\\s+(\\d+)","columns": [{"name": "field1"},{"name": "filed2","translate": {"default": "-","mappings": [{"from": "(\\w+)","to": "$1x","type": "regex"}]}},{"name": "filed3","translate": {"default": "-","mappings": [{"from": "NumberRange(100,300)","to": "true","type": "function"}]}}]}
@@ -588,16 +558,15 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   logSplit?: string;
   /**
    * @remarks
-   * The conditions that are used to match the instances in the application group.
+   * The matching conditions for instances in the application group.
    */
   matchExpress?: DescribeHybridMonitorTaskListResponseBodyTaskListMatchExpress[];
   /**
    * @remarks
-   * The relationship between the conditions that are used to filter metric import tasks. Valid values:
+   * The logical relationship between the instance filtering conditions of the monitoring task. Valid values:
    * 
-   * - or
-   * 
-   * - and
+   * - or: OR.
+   * - and: AND.
    * 
    * @example
    * or
@@ -615,9 +584,8 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
    * @remarks
    * The network type of the host. Valid values:
    * 
-   * - `vpc`
-   * 
-   * - `Internet`
+   * - vpc: Virtual Private Cloud (VPC).
+   * - Internet: Internet.
    * 
    * @example
    * vpc
@@ -625,7 +593,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   networkType?: string;
   /**
    * @remarks
-   * The configurations of the logs that are imported from Log Service.
+   * The configuration information of Simple Log Service (SLS) log data.
    * 
    * @example
    * {"express": [],"filter": {"filters": [{"key": "task_type","operator": "=","value": "1"}]},"groupby": [{"alias": "isp","key": "isp","sqlKey": "t.`isp`","valueKey": "isp"}],"interval": 60,"labels": [{"name": "__cms_app__","type": 0,"value": "sitemonitor"}],"statistics": [{"alias": "http_dns_time_avg","function": "avg","key": "http_dns_time"}]}
@@ -633,16 +601,16 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   SLSProcess?: string;
   /**
    * @remarks
-   * The configurations of the logs that are imported from Log Service.
+   * The SLS log configuration.
    * 
-   * > This parameter is returned only if the `TaskType` parameter is set to `aliyun_sls`.
+   * > This parameter is returned only when TaskType is aliyun_sls.
    */
   SLSProcessConfig?: DescribeHybridMonitorTaskListResponseBodyTaskListSLSProcessConfig;
   /**
    * @remarks
-   * The ID of the member account.
+   * The ID of the member.
    * 
-   * > This parameter is displayed only when you call this operation by using a management account.
+   * > This parameter is returned only when you use a management account to call this operation.
    * 
    * @example
    * 120886317861****
@@ -650,7 +618,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   targetUserId?: string;
   /**
    * @remarks
-   * The ID of the metric import task.
+   * The ID of the monitoring task.
    * 
    * @example
    * 36****
@@ -658,7 +626,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   taskId?: string;
   /**
    * @remarks
-   * The name of the metric import task.
+   * The name of the monitoring task.
    * 
    * @example
    * aliyun_task
@@ -666,11 +634,10 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   taskName?: string;
   /**
    * @remarks
-   * The type of the metric import task. Valid values:
+   * The type of the monitoring task. Valid values:
    * 
-   * - aliyun_fc: metric import tasks for Alibaba Cloud services
-   * 
-   * - aliyun_sls: metrics for logs imported from Log Service
+   * - aliyun_fc: data import tasks for Alibaba Cloud services.
+   * - aliyun_sls: metrics for Simple Log Service (SLS) logs.
    * 
    * @example
    * aliyun_sls
@@ -678,7 +645,7 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   taskType?: string;
   /**
    * @remarks
-   * The region where the host resides.
+   * The region to which the host belongs.
    * 
    * @example
    * cn-hangzhou
@@ -686,10 +653,9 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
   uploadRegion?: string;
   /**
    * @remarks
-   * The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+   * The configuration file of the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.
    * 
    * - namespace: the namespace of the Alibaba Cloud service.
-   * 
    * - metric_list: the metrics of the Alibaba Cloud service.
    * 
    * @example
@@ -784,9 +750,9 @@ export class DescribeHybridMonitorTaskListResponseBodyTaskList extends $dara.Mod
 export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The HTTP status code.
    * 
-   * > The status code 200 indicates that the request was successful.
+   * > A status code of 200 indicates that the operation was successful.
    * 
    * @example
    * 200
@@ -796,9 +762,8 @@ export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
    * @remarks
    * The returned message.
    * 
-   * - If the request was successful, the value `successful` is returned.
-   * 
-   * - If the request failed, an error message is returned.
+   * - If the operation is successful, success is returned.
+   * - If the operation fails, an error message is returned.
    * 
    * @example
    * success
@@ -814,7 +779,7 @@ export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -822,7 +787,7 @@ export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 11145B76-566A-5D80-A8A3-FAD98D310079
@@ -830,11 +795,11 @@ export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true
+   * - true: The operation was successful.
    * 
-   * - false
+   * - false: The operation failed.
    * 
    * @example
    * true
@@ -842,12 +807,12 @@ export class DescribeHybridMonitorTaskListResponseBody extends $dara.Model {
   success?: string;
   /**
    * @remarks
-   * The metric import tasks.
+   * The list of monitoring tasks.
    */
   taskList?: DescribeHybridMonitorTaskListResponseBodyTaskList[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAlertLogListResponseBodyAlertLogListDimensions extends $dara.Model {
   /**
    * @remarks
-   * The key of the alerting resource.
+   * The key of the alerted resource.
    * 
    * @example
    * instanceId
@@ -13,7 +13,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListDimensions extends $dar
   key?: string;
   /**
    * @remarks
-   * The value of the alerting resource.
+   * The value of the alerted resource.
    * 
    * @example
    * i-m5e1qg6uo38rztr4****
@@ -45,9 +45,9 @@ export class DescribeAlertLogListResponseBodyAlertLogListDimensions extends $dar
 export class DescribeAlertLogListResponseBodyAlertLogListEscalation extends $dara.Model {
   /**
    * @remarks
-   * The description of the rule that triggers the alert.
+   * The description of the rule that triggered the alert.
    * 
-   * > The body of the alert rule. An alert rule is triggered when the monitoring data meets the alert conditions.
+   * > This is the main body of the alert rule. When the monitoring data meets the alert conditions, the alert rule is triggered.
    * 
    * @example
    * $Average<90
@@ -55,23 +55,23 @@ export class DescribeAlertLogListResponseBodyAlertLogListEscalation extends $dar
   expression?: string;
   /**
    * @remarks
-   * The alert level and notification methods. Valid values:
+   * The alert level and alert notification method. Valid values:
    * 
-   * <props="china">- P2: phone calls, text messages, emails, and DingTalk chatbots.
+   * <props="china">- P2: Phone call, text message, email, and DingTalk chatbot.
    * 
-   * <props="china">- P3: text messages, emails, and DingTalk chatbots.
+   * <props="china">- P3: Text message, email, and DingTalk chatbot.
    * 
-   * <props="china">- P4: emails and DingTalk chatbots.
+   * <props="china">- P4: Email and DingTalk chatbot.
    * 
-   * <props="china">- OK: no alerts.
+   * <props="china">- OK: No alert.
    * 
-   * <props="intl">- P4: emails and DingTalk chatbots.
+   * <props="intl">- P4: Email and DingTalk chatbot.
    * 
-   * <props="intl">- OK: no alerts.
+   * <props="intl">- OK: No alert.
    * 
-   * <props="partner">- P4: emails and DingTalk chatbots.
+   * <props="partner">- P4: Email and DingTalk chatbot.
    * 
-   * <props="partner">- OK: no alerts.
+   * <props="partner">- OK: No alert.
    * 
    * @example
    * P4
@@ -79,7 +79,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListEscalation extends $dar
   level?: string;
   /**
    * @remarks
-   * The number of times that the alert is retried.
+   * The number of alert retries.
    * 
    * @example
    * 1
@@ -113,7 +113,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListEscalation extends $dar
 export class DescribeAlertLogListResponseBodyAlertLogListExtendedInfo extends $dara.Model {
   /**
    * @remarks
-   * The name of the extension field.
+   * The name of the extended field.
    * 
    * @example
    * userId
@@ -121,7 +121,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListExtendedInfo extends $d
   name?: string;
   /**
    * @remarks
-   * The value of the extension field.
+   * The value of the extended field.
    * 
    * @example
    * 100931896542****
@@ -157,7 +157,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
    * 
    * - If `Channel` is set to `WEBHOOK`, the status code is 200 or 500.
    * 
-   * - If `Channel` is set to `MAIL`, `SMS`, `SLS`, `ONCALL`, `FC`, or `MNS`, this parameter is unavailable or empty.
+   * - If `Channel` is set to `MAIL`, `SMS`, `SLS`, `ONCALL`, `FC`, or `MNS`, this parameter is not returned or is empty.
    * 
    * @example
    * 200
@@ -173,7 +173,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
   detail?: string;
   /**
    * @remarks
-   * The request ID returned by calling another cloud service.
+   * The request ID returned when other Alibaba Cloud services are called.
    * 
    * @example
    * 0BDAF8A8-04DC-5F0C-90E4-724D42C4****
@@ -181,11 +181,11 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
   requestId?: string;
   /**
    * @remarks
-   * The result of calling the target.
+   * Indicates whether the call to the target is successful. Valid values:
    * 
-   * - true: The call was successful.
+   * - true: Successful.
    * 
-   * - false: The call failed.
+   * - false: Failed.
    * 
    * @example
    * true
@@ -193,7 +193,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
   success?: boolean;
   /**
    * @remarks
-   * The list of channel notifications.
+   * The list of notification targets for the channel.
    */
   notifyTargetList?: string[];
   static names(): { [key: string]: string } {
@@ -231,21 +231,21 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
 export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResultList extends $dara.Model {
   /**
    * @remarks
-   * The alert pushing channel. Valid values:
+   * The alert push channel. Valid values:
    * 
-   * - MAIL: email.
+   * - MAIL: Email.
    * 
-   * - SMS: text message.
+   * - SMS: Text message.
    * 
-   * - WEBHOOK: alert callback.
+   * - WEBHOOK: Alert callback.
    * 
-   * - SLS: Log Service.
+   * - SLS: Simple Log Service.
    * 
-   * - ONCALL: phone call.
+   * - ONCALL: Phone call.
    * 
    * - FC: Function Compute.
    * 
-   * - MNS: Message Service (MNS).
+   * - MNS: MSMQ.
    * 
    * @example
    * MAIL
@@ -253,7 +253,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
   channel?: string;
   /**
    * @remarks
-   * The list of alert information results that CloudMonitor sends to the alert channel.
+   * The list of alert notification results sent by CloudMonitor to the channel.
    */
   resultList?: DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResultListResultList[];
   static names(): { [key: string]: string } {
@@ -285,16 +285,16 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResult
 export class DescribeAlertLogListResponseBodyAlertLogListSendDetail extends $dara.Model {
   /**
    * @remarks
-   * The list of alert pushing results by alert channel.
+   * The list of alert notification results by channel.
    */
   channelResultList?: DescribeAlertLogListResponseBodyAlertLogListSendDetailChannelResultList[];
   /**
    * @remarks
-   * The pushing status of the alert information.
+   * The status of the alert notification. Valid values:
    * 
-   * - success: The alert was pushed.
+   * - success: The notification is sent successfully.
    * 
-   * - error code: If a configuration error occurs and the pushing list is empty, an error code is displayed.
+   * - Error code: If a configuration error occurs, no notification list is generated and an error code is displayed.
    * 
    * @example
    * success
@@ -329,13 +329,13 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendDetail extends $dar
 export class DescribeAlertLogListResponseBodyAlertLogListSendResultList extends $dara.Model {
   /**
    * @remarks
-   * The channel that sends the alert. Valid values:
-   * - MAIL: email.
-   * - ALIIM: Wangwang.
-   * - SMS: text message.
-   * - CALL: phone call.
+   * The alert notification channel. Valid values:
+   * - MAIL: Email.
+   * - ALIIM: TradeManager.
+   * - SMS: Text message.
+   * - CALL: Phone call.
    * - DING: DingTalk chatbot.
-   * - Merged: alert combination.
+   * - Merged: Merged alert.
    * 
    * @example
    * MAIL
@@ -343,7 +343,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendResultList extends 
   key?: string;
   /**
    * @remarks
-   * The notification target that corresponds to the alert channel.
+   * The Notification Recipient for the alert channel.
    */
   value?: string[];
   static names(): { [key: string]: string } {
@@ -375,7 +375,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListSendResultList extends 
 export class DescribeAlertLogListResponseBodyAlertLogListWebhookList extends $dara.Model {
   /**
    * @remarks
-   * The status code returned for the alert callback.
+   * The status code of the alert callback.
    * 
    * @example
    * 200
@@ -383,7 +383,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListWebhookList extends $da
   code?: string;
   /**
    * @remarks
-   * The information returned for the alert callback.
+   * The response message of the alert callback.
    * 
    * @example
    * success
@@ -391,7 +391,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListWebhookList extends $da
   message?: string;
   /**
    * @remarks
-   * The URL that is called back when the alert is triggered.
+   * The URL of the alert callback.
    * 
    * @example
    * https://www.aliyun.com/webhook.html
@@ -425,7 +425,7 @@ export class DescribeAlertLogListResponseBodyAlertLogListWebhookList extends $da
 export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   /**
    * @remarks
-   * The timestamp when the alert was triggered.
+   * The timestamp when the alert is triggered.
    * 
    * Unit: milliseconds.
    * 
@@ -459,12 +459,12 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   blackListUUID?: string;
   /**
    * @remarks
-   * The list of Wangwang IDs of the alert contact.
+   * The list of alert contacts to be notified by TradeManager.
    */
   contactALIIWWList?: string[];
   /**
    * @remarks
-   * The list of DingTalk accounts of the alert contact.
+   * The list of alert contacts to be notified by DingTalk.
    */
   contactDingList?: string[];
   /**
@@ -474,32 +474,32 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   contactGroups?: string[];
   /**
    * @remarks
-   * The list of email addresses of the alert contact.
+   * The list of alert contacts to be notified by email.
    */
   contactMailList?: string[];
   /**
    * @remarks
-   * The list of phone numbers of the alert contact.
+   * The list of alert contacts to be notified by phone call.
    */
   contactOnCallList?: string[];
   /**
    * @remarks
-   * The list of phone numbers that receive text messages of the alert contact.
+   * The list of alert contacts to be notified by text message.
    */
   contactSMSList?: string[];
   /**
    * @remarks
-   * The dimensions of the resource for which the alert is triggered.
+   * The dimensions of the alerted resource.
    */
   dimensions?: DescribeAlertLogListResponseBodyAlertLogListDimensions[];
   /**
    * @remarks
-   * The list of webhook URLs of DingTalk chatbots for the alert contact.
+   * The list of webhook URLs for alert contacts.
    */
   dingdingWebhookList?: string[];
   /**
    * @remarks
-   * The rule that triggers the alert.
+   * The rule that triggered the alert.
    */
   escalation?: DescribeAlertLogListResponseBodyAlertLogListEscalation;
   /**
@@ -549,23 +549,23 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The alert level and notification methods. Valid values:
+   * The alert level and alert notification method. Valid values:
    * 
-   * <props="china">- P2: phone calls, text messages, emails, and DingTalk chatbots.
+   * <props="china">- P2: Phone call, text message, email, and DingTalk chatbot.
    * 
-   * <props="china">- P3: text messages, emails, and DingTalk chatbots.
+   * <props="china">- P3: Text message, email, and DingTalk chatbot.
    * 
-   * <props="china">- P4: emails and DingTalk chatbots.
+   * <props="china">- P4: Email and DingTalk chatbot.
    * 
-   * <props="china">- OK: no alerts.
+   * <props="china">- OK: No alert.
    * 
-   * <props="intl">- P4: emails and DingTalk chatbots.
+   * <props="intl">- P4: Email and DingTalk chatbot.
    * 
-   * <props="intl">- OK: no alerts.
+   * <props="intl">- OK: No alert.
    * 
-   * <props="partner">- P4: emails and DingTalk chatbots.
+   * <props="partner">- P4: Email and DingTalk chatbot.
    * 
-   * <props="partner">- OK: no alerts.
+   * <props="partner">- OK: No alert.
    * 
    * @example
    * P4
@@ -573,9 +573,9 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * The change of the alert level. Valid values:
-   * - `P4->OK`: The alert level changes from P4 to OK, which indicates that the alert is cleared.
-   * - `P4->P4`: indicates a P4-level alert.
+   * The change in the alert level. Valid values:
+   * - `P4->OK`: The alert is cleared from the P4 level.
+   * - `P4->P4`: The alert is triggered at the P4 level.
    * 
    * @example
    * P4->OK
@@ -615,11 +615,11 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The cloud service identifier. Valid values:
+   * The identifier of the cloud service. Valid values:
    * 
-   * - For an Alibaba Cloud service, the value is the abbreviation of the cloud service name. Example: ECS.
+   * - If the service is an Alibaba Cloud service, the value is the abbreviation of the service name, such as ECS.
    * 
-   * - For a non-Alibaba Cloud service, the value is in the format of `acs_Product keyword`. Example: acs_networkmonitor.
+   * - If the service is not an Alibaba Cloud service, the value is in the `acs_keyword` format, such as acs_networkmonitor.
    * 
    * @example
    * ECS
@@ -638,31 +638,31 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
    * The name of the alert rule.
    * 
    * @example
-   * CPU使用率
+   * CPU utilization
    */
   ruleName?: string;
   /**
    * @remarks
-   * The details of the alert pushing result.
+   * The details of the alert notification result.
    */
   sendDetail?: DescribeAlertLogListResponseBodyAlertLogListSendDetail;
   /**
    * @remarks
-   * The list of alert sending results.
+   * The list of alert notification results.
    */
   sendResultList?: DescribeAlertLogListResponseBodyAlertLogListSendResultList[];
   /**
    * @remarks
    * The alert status. Valid values:
-   * - 0: An alert is triggered or cleared.
-   * - 1: The current time is not within the effective period of the alert.
-   * - 2: The current time is within the channel silence period.
-   * - 3: The host is being restarted.
-   * - 4: No alerts are sent.
+   * - 0: An alert is triggered or recovers to Normal.
+   * - 1: Outside the effective period.
+   * - 2: Mute period.
+   * - 3: The host is restarting.
+   * - 4: The system does not send alert notifications.
    * 
-   * <props="china">When the alert status is 0, an alert is triggered if Level is set to P2, P3, or P4; the alert is cleared if Level is set to OK.
-   * <props="intl">When the alert status is 0, an alert is triggered if Level is set to P4; the alert is cleared if Level is set to OK.
-   * <props="partner">When the alert status is 0, an alert is triggered if Level is set to P4; the alert is cleared if Level is set to OK.
+   * <props="china">If the alert status is 0 and the Level parameter is set to P2, P3, or P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.
+   * <props="intl">If the alert status is 0 and the Level parameter is set to P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.
+   * <props="partner">If the alert status is 0 and the Level parameter is set to P4, an alert is triggered. If the Level parameter is set to OK, the alert recovers to Normal.
    * 
    * @example
    * 0
@@ -670,7 +670,7 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
   sendStatus?: string;
   /**
    * @remarks
-   * The list of URLs that are called back when the alert is triggered.
+   * The list of webhook URLs for the alert callback.
    */
   webhookList?: DescribeAlertLogListResponseBodyAlertLogListWebhookList[];
   static names(): { [key: string]: string } {
@@ -798,14 +798,14 @@ export class DescribeAlertLogListResponseBodyAlertLogList extends $dara.Model {
 export class DescribeAlertLogListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of alert history entries.
+   * The alert history list.
    */
   alertLogList?: DescribeAlertLogListResponseBodyAlertLogList[];
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
-   * > The status code 200 indicates that the call was successful.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -829,7 +829,7 @@ export class DescribeAlertLogListResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -845,11 +845,11 @@ export class DescribeAlertLogListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The call was successful.
+   * - true: Successful.
    * 
-   * - false: The call failed.
+   * - false: Failed.
    * 
    * @example
    * true

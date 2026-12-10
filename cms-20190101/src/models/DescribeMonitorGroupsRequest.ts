@@ -45,7 +45,7 @@ export class DescribeMonitorGroupsRequestTag extends $dara.Model {
 export class DescribeMonitorGroupsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the intelligent tag rule.
+   * The ID of the dynamic tag rule.
    * 
    * @example
    * 6b882d9a-5117-42e2-9d0c-4749a0c6****
@@ -53,7 +53,7 @@ export class DescribeMonitorGroupsRequest extends $dara.Model {
   dynamicTagRuleId?: string;
   /**
    * @remarks
-   * The tag key used to create the application group by using intelligent tags.
+   * The tag key used to create the application group by using dynamic tags.
    * 
    * @example
    * GroupKey1
@@ -61,7 +61,7 @@ export class DescribeMonitorGroupsRequest extends $dara.Model {
   groupFounderTagKey?: string;
   /**
    * @remarks
-   * The tag value used to create the application group by using intelligent tags.
+   * The tag value used to create the application group by using dynamic tags.
    * 
    * @example
    * GroupValue1
@@ -149,12 +149,12 @@ export class DescribeMonitorGroupsRequest extends $dara.Model {
    * @remarks
    * The type of the application group. Valid values:
    * - custom: custom application group
-   * - ehpc_cluster: application group from EHPC cluster synchronization
-   * - kubernetes: application group from Container Service for Kubernetes synchronization
-   * - tag: application group from automatic creation by using labels
+   * - ehpc_cluster: application group created through synchronization with an EHPC cluster
+   * - kubernetes: application group created through synchronization with Container Service for Kubernetes
+   * - tag: application group created through automatic creation by using labels
    * - resMgr: application group created by using resource groups
-   * - ess: application group from elastic scaling synchronization
-   * - aone_group: application group synchronized from or associated with an Aone application
+   * - ess: application group created through synchronization with elastic scaling (ESS)
+   * - aone_group: application group created through synchronization with or associated with an Aone application
    * 
    * @example
    * custom
@@ -165,12 +165,12 @@ export class DescribeMonitorGroupsRequest extends $dara.Model {
    * The types of the application groups. Valid values:
    * 
    * - custom: custom application group
-   * - ehpc_cluster: application group from EHPC cluster synchronization
-   * - kubernetes: application group from Container Service for Kubernetes synchronization
-   * - tag: application group from automatic creation by using labels
+   * - ehpc_cluster: application group created through synchronization with an EHPC cluster
+   * - kubernetes: application group created through synchronization with Container Service for Kubernetes
+   * - tag: application group created through automatic creation by using labels
    * - resMgr: application group created by using resource groups
-   * - ess: application group from elastic scaling synchronization
-   * - aone_group: application group synchronized from or associated with an Aone application
+   * - ess: application group created through synchronization with elastic scaling (ESS)
+   * - aone_group: application group created through synchronization with or associated with an Aone application
    * 
    * @example
    * custom

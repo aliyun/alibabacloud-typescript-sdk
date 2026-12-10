@@ -128,11 +128,11 @@ export class DescribeContactListByContactGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: Success.
+   * - true: The operation was successful.
    * 
-   * - false: Failure.
+   * - false: The operation failed.
    * 
    * @example
    * true

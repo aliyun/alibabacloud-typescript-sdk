@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeMonitoringAgentConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the CloudMonitor agent is automatically installed on existing Elastic Compute Service (ECS) instances. Valid values:
+   * Indicates whether the CloudMonitor agent is automatically installed on existing ECS instances. Valid values:
    * 
    * - true
    * 
@@ -19,7 +19,7 @@ export class DescribeMonitoringAgentConfigResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > The status code 200 indicates that the request was successful.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -27,7 +27,7 @@ export class DescribeMonitoringAgentConfigResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The cloud services for which proactive alerting is enabled.
+   * The Alibaba Cloud services for which one-click alerting is enabled.
    * 
    * @example
    * redis,rds,ecs
@@ -63,11 +63,11 @@ export class DescribeMonitoringAgentConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true
+   * - true: The operation is successful.
    * 
-   * - false
+   * - false: The operation failed.
    * 
    * @example
    * true

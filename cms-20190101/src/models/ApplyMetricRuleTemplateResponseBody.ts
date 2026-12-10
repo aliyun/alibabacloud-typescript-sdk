@@ -6,7 +6,7 @@ export class ApplyMetricRuleTemplateResponseBodyResourceAlertResults extends $da
   /**
    * @remarks
    * The HTTP status code.
-   * >200 indicates success.
+   * > A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -121,7 +121,7 @@ export class ApplyMetricRuleTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
    * The HTTP status code.
-   * >200 indicates success.
+   * > A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200

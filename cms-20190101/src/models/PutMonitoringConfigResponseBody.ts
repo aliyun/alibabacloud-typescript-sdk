@@ -7,7 +7,7 @@ export class PutMonitoringConfigResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -33,7 +33,7 @@ export class PutMonitoringConfigResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The operation succeeded.
+   * - true: The operation is successful.
    * 
    * - false: The operation failed.
    * 

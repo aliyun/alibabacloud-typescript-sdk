@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SendDryRunSystemEventRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the system event.
+   * The content of the event.
    * 
-   * > The value of this parameter is a JSON object. We recommend that you include the `product`, `resourceId`, and `regionId` fields in the JSON object.
+   * > The value of this parameter can be any valid JSON string. We recommend that the JSON string include the `product`, `resourceId`, and `regionId` keys.
    * 
    * @example
    * {"product":"CloudMonitor","resourceId":"acs:ecs:cn-hongkong:173651113438****:instance/{instanceId}","level":"CRITICAL","instanceName":"instanceName","regionId":"cn-hangzhou","name":"Agent_Status_Stopped","content":{"ipGroup":"0.0.0.0,0.0.0.1","tianjimonVersion":"1.2.11"},"status":"stopped"}
@@ -15,7 +15,7 @@ export class SendDryRunSystemEventRequest extends $dara.Model {
   eventContent?: string;
   /**
    * @remarks
-   * The name of the system event.
+   * The name of the event.
    * 
    * > For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
@@ -35,9 +35,9 @@ export class SendDryRunSystemEventRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The name of the cloud service.
+   * The name of the Alibaba Cloud service.
    * 
-   * > For information about the Alibaba Cloud services that are supported by CloudMonitor, see [Supported cloud services and their system events](https://help.aliyun.com/document_detail/167388.html).
+   * > For more information about the Alibaba Cloud services that support events, see [System events for Alibaba Cloud services](https://help.aliyun.com/document_detail/167388.html).
    * 
    * This parameter is required.
    * 

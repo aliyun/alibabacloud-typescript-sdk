@@ -6,8 +6,7 @@ export class SendDryRunSystemEventResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * 
-   * > The status code 200 indicates that the request was successful.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -23,7 +22,7 @@ export class SendDryRunSystemEventResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 486029C9-53E1-44B4-85A8-16A571A043FD
@@ -31,11 +30,11 @@ export class SendDryRunSystemEventResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true
+   * - true: The operation was successful.
    * 
-   * - false
+   * - false: The operation failed.
    * 
    * @example
    * true

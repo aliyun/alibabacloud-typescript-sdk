@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateHybridMonitorNamespaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The call result.
+   * The result of the call.
    * 
    * @example
    * Success
@@ -29,10 +29,10 @@ export class CreateHybridMonitorNamespaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
-   * - false: The operation fails.
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

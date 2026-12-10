@@ -112,9 +112,7 @@ export class DescribeUnhealthyHostAvailabilityResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * Indicates whether the operation is successful. Valid values: - true: Successful. - false: Failed.
    * 
    * @example
    * true

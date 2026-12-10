@@ -225,7 +225,7 @@ export class DescribeDynamicTagRuleListResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > A status code of 200 indicates that the operation was successful.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -249,7 +249,7 @@ export class DescribeDynamicTagRuleListResponseBody extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 30

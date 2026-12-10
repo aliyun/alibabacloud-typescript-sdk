@@ -126,7 +126,8 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule 
   days?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomScheduleDays;
   /**
    * @remarks
-   * The end time of the custom detection.
+   * The end time of the custom detection schedule.
+   * 
    * Unit: hours.
    * 
    * @example
@@ -135,7 +136,8 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule 
   endHour?: number;
   /**
    * @remarks
-   * The start time of the custom detection.
+   * The start time of the custom detection schedule.
+   * 
    * Unit: hours.
    * 
    * @example
@@ -144,7 +146,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule 
   startHour?: number;
   /**
    * @remarks
-   * The time zone for the custom detection.
+   * The time zone for the custom detection schedule.
    * 
    * @example
    * local
@@ -328,7 +330,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
 export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo extends $dara.Model {
   /**
    * @remarks
-   * Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+   * Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
    * 
    * @example
    * testAk
@@ -336,7 +338,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   accessKeyId?: string;
   /**
    * @remarks
-   * Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+   * Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
    * 
    * @example
    * testSk
@@ -344,7 +346,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   accessKeySecret?: string;
   /**
    * @remarks
-   * Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.
+   * Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.
    * 
    * @example
    * example_api
@@ -352,7 +354,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   apiAction?: string;
   /**
    * @remarks
-   * Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.
+   * Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.
    * 
    * @example
    * 2019-01-01
@@ -384,7 +386,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   clientSecret?: string;
   /**
    * @remarks
-   * The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
+   * The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
    * 
    * @example
    * password
@@ -400,7 +402,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   password?: string;
   /**
    * @remarks
-   * Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.
+   * Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.
    * 
    * @example
    * cn-hangzhou
@@ -409,7 +411,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   scopes?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfoScopes;
   /**
    * @remarks
-   * The service name when using AWS authentication.
+   * The service name requested when AWS authentication is used.
    * 
    * @example
    * example_service_name
@@ -425,7 +427,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   sessionToken?: string;
   /**
    * @remarks
-   * The authentication server address in OAuth 2.0.
+   * The authorization server URL in OAuth 2.0.
    * 
    * @example
    * https://www.example.com
@@ -441,7 +443,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   type?: string;
   /**
    * @remarks
-   * In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.
+   * Specifies whether the key is stored in the client cookie during digest authentication.
    * 
    * @example
    * false
@@ -457,7 +459,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthI
   username?: string;
   /**
    * @remarks
-   * Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.
+   * Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.
    * 
    * @example
    * false
@@ -1030,8 +1032,9 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   /**
    * @remarks
    * Specifies whether to ignore certificate errors. Valid values:
-   * - false: do not ignore certificate errors
-   * - true: ignore certificate errors
+   * 
+   * - false: Do not ignore certificate errors.
+   * - true: Ignore certificate errors.
    * 
    * @example
    * false
@@ -1039,9 +1042,9 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   browserInsecure?: boolean;
   /**
    * @remarks
-   * The browser monitoring version. Valid values:
-   * - 1: Single-page monitoring.
-   * - 2: Multi-page monitoring.
+   * The browser probing version. Valid values:
+   * - 1: Single-page probing.
+   * - 2: Multi-page probing.
    * 
    * @example
    * 1
@@ -1078,7 +1081,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   diagnosisPing?: boolean;
   /**
    * @remarks
-   * The DNS hijacking whitelist.
+   * The DNS hijacking configuration list.
    * 
    * @example
    * www.taobao.com:www.taobao.com.danuoyi.tbcache.com
@@ -1100,7 +1103,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
    * @remarks
    * The IP address of the DNS server.
    * 
-   * > This parameter applies only to the DNS monitoring type.
+   * > This parameter applies only to the DNS probing type.
    * 
    * @example
    * 192.168.XX.XX
@@ -1108,8 +1111,8 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   dnsServer?: string;
   /**
    * @remarks
-   * The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:
-   * - A: Specifies the IP address that corresponds to a hostname or domain name.
+   * The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:
+   * - A: Specifies the IP address corresponding to a hostname or domain name.
    * - CNAME: Maps multiple domain names to another domain name.
    * - NS: Specifies the DNS server that resolves a domain name.
    * - MX: Points a domain name to a mail server address.
@@ -1143,7 +1146,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
    * @remarks
    * The alias or address to be resolved.
    * 
-   * > This parameter applies only to the DNS monitoring type.
+   * > This parameter applies only to the DNS probing type.
    * 
    * @example
    * dns_server
@@ -1153,7 +1156,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
    * @remarks
    * The packet loss rate.
    * 
-   * > This parameter applies only to the PING monitoring type.
+   * > This parameter applies only to the PING probing type.
    * 
    * @example
    * 0.4
@@ -1161,7 +1164,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   failureRate?: number;
   /**
    * @remarks
-   * The HTTP request header.
+   * The HTTP request headers.
    * 
    * @example
    * testKey:testValue
@@ -1177,7 +1180,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   hops?: number;
   /**
    * @remarks
-   * The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
+   * The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
    * 
    * @example
    * 127.0.0.1:www.aliyun.com
@@ -1185,7 +1188,9 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   hostBinding?: string;
   /**
    * @remarks
-   * Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.
+   * The effective method of the custom host. Valid values:
+   * - 0: Random.
+   * - 1: Round-robin.
    * 
    * @example
    * 0
@@ -1212,7 +1217,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   icmpTimeoutMillis?: number;
   /**
    * @remarks
-   * The network type of the task. Valid values: v4, v6, and auto. Default value: v4.
+   * The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.
    * 
    * @example
    * v4
@@ -1220,9 +1225,9 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   ipNetwork?: string;
   /**
    * @remarks
-   * Specifies whether to store the password in Base64 encoding. Valid values:
-   * - true: The password is stored in Base64 encoding.
-   * - false: The password is not stored in Base64 encoding.
+   * Specifies whether to decode and store the password in Base64. Valid values:
+   * - true: The password is decoded and stored in Base64.
+   * - false: The password is not decoded and stored in Base64.
    * 
    * @example
    * false
@@ -1256,7 +1261,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   minTlsVersion?: string;
   /**
    * @remarks
-   * The password for the SMTP, POP3, or FTP monitoring type.
+   * The password for the SMTP, POP3, or FTP probing type.
    * 
    * @example
    * 123****
@@ -1264,7 +1269,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   password?: string;
   /**
    * @remarks
-   * The heartbeat for the PING monitoring type.
+   * The heartbeat for the PING probing type.
    * 
    * @example
    * 29
@@ -1291,7 +1296,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   pingType?: string;
   /**
    * @remarks
-   * The port for the TCP, UDP, SMTP, or POP3 monitoring type.
+   * The port for the TCP, UDP, SMTP, or POP3 probing type.
    * 
    * @example
    * 110
@@ -1307,7 +1312,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   privateCrtFileName?: string;
   /**
    * @remarks
-   * The monitoring protocol.
+   * The probing protocol.
    * 
    * @example
    * TCP
@@ -1315,7 +1320,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   protocol?: string;
   /**
    * @remarks
-   * Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:
+   * Specifies whether the browser probing task uses the QUIC protocol. Valid values:
    * - true: The QUIC protocol is used.
    * - false: The QUIC protocol is not used.
    * Default value: false.
@@ -1327,7 +1332,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   quicTarget?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonQuicTarget;
   /**
    * @remarks
-   * The request content for the HTTP monitoring type.
+   * The request content for the HTTP probing type.
    * 
    * @example
    * aa=bb
@@ -1345,7 +1350,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   requestFormat?: string;
   /**
    * @remarks
-   * The expected response content to match.
+   * The matched response content.
    * 
    * @example
    * txt
@@ -1363,7 +1368,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   responseFormat?: string;
   /**
    * @remarks
-   * The number of retries after a monitoring task fails.
+   * The number of retries after a probing failure.
    * 
    * @example
    * 0
@@ -1371,7 +1376,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   retryDelay?: number;
   /**
    * @remarks
-   * This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.
+   * Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.
    * 
    * @example
    * 0
@@ -1387,7 +1392,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   screenShot?: boolean;
   /**
    * @remarks
-   * Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.
+   * Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.
    * 
    * @example
    * false
@@ -1430,7 +1435,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   timeOut?: number;
   /**
    * @remarks
-   * The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.
+   * The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.
    * 
    * @example
    * cn-hangzhou
@@ -1438,7 +1443,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   traceRegion?: string;
   /**
    * @remarks
-   * The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:
+   * The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:
    * - OpenTelemetry
    * - Zipkin
    * - Jaeger
@@ -1467,7 +1472,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
    * Specifies whether to use an SSL connection when executing a TCP task.
    * 
    * @example
-   * tlsv1.0
+   * true
    */
   useSsl?: boolean;
   /**
@@ -1480,7 +1485,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson exte
   username?: string;
   /**
    * @remarks
-   * The additional waiting time after the page is opened in a browser monitoring task.
+   * The additional waiting time after the page is opened in a browser probing task.
    * 
    * @example
    * 3
@@ -1748,8 +1753,10 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitors extends $dara.
   /**
    * @remarks
    * The type of the detection point. Default value: PC. Valid values:
-   * - PC: fixed network
-   * - MOBILE: mobile network
+   * 
+   * - PC: Fixed broadband.
+   * 
+   * - MOBILE: Mobile network.
    * 
    * @example
    * PC
@@ -1757,7 +1764,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitors extends $dara.
   agentGroup?: string;
   /**
    * @remarks
-   * The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+   * The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.
    */
   customSchedule?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule;
   /**
@@ -1776,7 +1783,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitors extends $dara.
   optionJson?: DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson;
   /**
    * @remarks
-   * The ID of the site monitoring task.
+   * The ID of the monitoring task.
    * 
    * @example
    * cc641dff-c19d-45f3-ad0a-818a0c4f****
@@ -1792,7 +1799,7 @@ export class DescribeSiteMonitorAttributeResponseBodySiteMonitors extends $dara.
   taskName?: string;
   /**
    * @remarks
-   * The state of the monitoring task. Valid values:
+   * The status of the monitoring task. Valid values:
    * 
    * - 1: Enabled.
    * - 2: Disabled.
@@ -1871,7 +1878,7 @@ export class DescribeSiteMonitorAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * >A value of 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -1901,11 +1908,11 @@ export class DescribeSiteMonitorAttributeResponseBody extends $dara.Model {
   siteMonitors?: DescribeSiteMonitorAttributeResponseBodySiteMonitors;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: The operation was successful.
    * 
-   * - false: Failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

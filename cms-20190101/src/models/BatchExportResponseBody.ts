@@ -14,9 +14,9 @@ export class BatchExportResponseBody extends $dara.Model {
   anchor?: number;
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
-   * > A status code of 200 indicates that the call was successful.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -26,7 +26,7 @@ export class BatchExportResponseBody extends $dara.Model {
    * @remarks
    * The cursor used for the next call to this operation.
    * 
-   * > If the value is null, the monitoring data export is complete.
+   * > If the return value is `null`, the monitoring data export is complete.
    * 
    * @example
    * v2.5eyJidWNrZXRzIjo0LCJjdXJzb3IiOiIxNjQxNDU0ODAwMDAwMWUxY2YxNWY0NTU0MTliZjllYTY4OWQ2ODI1OTU1Yzc1NmZjMDQ2OTMxMzczMzM2MzUzMTMxMzEzMzM0MzMzODM5MzEzMTMwMjQyYzY5MmQzMjdhNjU2MjY3N2E2NjZhNzczOTY2NmM3Mjc0NjM3MzY5Njg3NDcyMjQyYyIsImN1cnNvclZlcnNpb24iOiJxdWVyeSIsImVuZFRpbWUiOjE2NDE0NTUyMzYxMTIsImV4cG9ydEVuZFRpbWUiOjE2NDE0NTUyMzYxMTIsImV4cG9ydFN0YXJ0VGltZSI6MTY0MTQ1NDYzNjExMiwiZXhwcmVzc1JhbmdlIjpmYWxzZSwiaGFzTmV4dCI6dHJ1ZSwiaW5wdXRNZXRyaWMiOiJDUFVVdGlsaXphdGlvbiIsImlucHV0TmFtZXNwYWNlIjoiYWNzX2Vjc19kYXNoYm9hcmQiLCJsaW1pdCI6MTAwMCwibG9nVGltZU1vZGUiOnRydWUsIm1hdGNoZXJzIjp7ImNoYWluIjpbeyJsYWJlbCI6InVzZXJJZCIsIm9wZXJhdG9yIjoiRVFVQUxTIiwidmFsdWUiOiIxNzM2NTExMTM0Mzg5MTEwIn1dfSwibWV0cmljIjoiQ1BVVXRpbGl6YXRpb24iLCJtZXRyaWNUeXBlIjoiTUVUUklDIiwibmFtZXNwYWNlIjoiYWNzX2Vjc19kYXNoYm9hcmQiLCJuZXh0UGtBZGFwdGVyIjp7fSwib2Zmc2V0IjowLCJwYXJlbnRVaWQiOjEyNzA2NzY2Nzk1NDY3MDQsInN0YXJ0VGltZSI6MTY0MTQ1NDYzNjExMiwic3RlcCI6LTEsInRpbWVvdXQiOjEyMCwid2luZG93Ijo2MH0***
@@ -34,14 +34,14 @@ export class BatchExportResponseBody extends $dara.Model {
   cursor?: string;
   /**
    * @remarks
-   * The data returned in the current call.
+   * The data returned by the current call.
    */
   dataResults?: MetricStat[];
   /**
    * @remarks
    * Indicates whether the data export is complete. Valid values:
    * 
-   * - true: The data export is not complete.
+   * - true: The data export is incomplete.
    * 
    * - false: The data export is complete.
    * 
@@ -75,11 +75,11 @@ export class BatchExportResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The call was successful.
+   * - true: The operation is successful.
    * 
-   * - false: The call failed.
+   * - false: The operation fails.
    * 
    * @example
    * true

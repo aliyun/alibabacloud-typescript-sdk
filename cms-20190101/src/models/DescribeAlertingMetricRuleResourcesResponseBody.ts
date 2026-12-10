@@ -249,7 +249,7 @@ export class DescribeAlertingMetricRuleResourcesResponseBody extends $dara.Model
   /**
    * @remarks
    * The status code.
-   * >A value of 200 indicates success.
+   * >200 indicates success.
    * 
    * @example
    * 200
@@ -286,7 +286,7 @@ export class DescribeAlertingMetricRuleResourcesResponseBody extends $dara.Model
   success?: boolean;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 2

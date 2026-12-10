@@ -15,7 +15,7 @@ export class DescribeDynamicTagRuleListRequest extends $dara.Model {
    * @remarks
    * The page number.
    * 
-   * Start value: 1. Default value: 1.
+   * Starting value: 1. Default value: 1.
    * 
    * @example
    * 1
@@ -23,9 +23,9 @@ export class DescribeDynamicTagRuleListRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries per page.
    * 
-   * Start value: 1. Default value: 30.
+   * Starting value: 1. Default value: 30.
    * 
    * @example
    * 30
@@ -43,7 +43,7 @@ export class DescribeDynamicTagRuleListRequest extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The region ID of the tag.
+   * The region ID to which the tag belongs.
    * 
    * @example
    * cn-hangzhou

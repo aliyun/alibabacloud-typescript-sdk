@@ -41,9 +41,9 @@ export class CreateMonitorGroupResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Success.
+   * - true: The operation is successful.
    * 
-   * - false: Failure.
+   * - false: The operation fails.
    * 
    * @example
    * true

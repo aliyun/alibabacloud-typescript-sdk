@@ -32,7 +32,7 @@ export class DescribeTagKeyListResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * >A value of 200 indicates success.
+   * >200 indicates success.
    * 
    * @example
    * 200

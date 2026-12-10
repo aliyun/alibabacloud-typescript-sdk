@@ -8,12 +8,12 @@ export class PutEventRuleTargetsRequestContactParameters extends $dara.Model {
    * The name of the alert contact group. Valid values of N: 1 to 5.
    * 
    * @example
-   * 默认报警联系组
+   * Default alert contact group
    */
   contactGroupName?: string;
   /**
    * @remarks
-   * The unique identifier of the rule target. Valid values of N: 1 to 5.
+   * The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
    * 
    * @example
    * 2
@@ -31,7 +31,7 @@ export class PutEventRuleTargetsRequestContactParameters extends $dara.Model {
    * 
    * <props="intl">4: DingTalk and email
    * 
-   * <props="partner">4: DingTalk and email.
+   * <props="partner">4: DingTalk and email
    * 
    * @example
    * 4
@@ -73,7 +73,7 @@ export class PutEventRuleTargetsRequestFcParameters extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The unique identifier of the rule target. Valid values of N: 1 to 5.
+   * The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
    * 
    * @example
    * 1
@@ -125,7 +125,7 @@ export class PutEventRuleTargetsRequestFcParameters extends $dara.Model {
 export class PutEventRuleTargetsRequestMnsParameters extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the rule target. Valid values of N: 1 to 5.
+   * The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
    * 
    * @example
    * 3
@@ -185,7 +185,7 @@ export class PutEventRuleTargetsRequestMnsParameters extends $dara.Model {
 export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   /**
    * @remarks
-   * The API name.
+   * The name of the API operation.
    * 
    * @example
    * PutLogs
@@ -193,7 +193,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+   * The ARN of the resource. Valid values of N: 1 to 5.
    * Format: `arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}`. The fields are described as follows:
    *   - Service: the Alibaba Cloud service.
    *   - Region: the region ID.
@@ -212,7 +212,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-formatted parameters of the alert callback.
+   * The JSON-formatted parameters for the alert callback.
    * 
    * @example
    * {"customField1":"value1","customField2":"$.name"}
@@ -220,7 +220,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   jsonParams?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud service to which the API belongs.
+   * The ID of the Alibaba Cloud service corresponding to the API operation.
    * 
    * @example
    * log
@@ -236,7 +236,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The role name.
+   * The name of the role.
    * 
    * @example
    * MyRole
@@ -244,7 +244,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The API version.
+   * The version of the API operation.
    * 
    * @example
    * 2019-01-01
@@ -288,7 +288,7 @@ export class PutEventRuleTargetsRequestOpenApiParameters extends $dara.Model {
 export class PutEventRuleTargetsRequestSlsParameters extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the rule target. Valid values of N: 1 to 5.
+   * The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
    * 
    * @example
    * 5
@@ -348,7 +348,7 @@ export class PutEventRuleTargetsRequestSlsParameters extends $dara.Model {
 export class PutEventRuleTargetsRequestWebhookParameters extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the rule target. Valid values of N: 1 to 5.
+   * The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
    * 
    * @example
    * 4
@@ -356,7 +356,7 @@ export class PutEventRuleTargetsRequestWebhookParameters extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The request method of the HTTP callback. Valid values of N: 1 to 5.
+   * The HTTP request method for the webhook. Valid values of N: 1 to 5.
    * 
    * Only GET and POST are supported.
    * 
@@ -366,11 +366,11 @@ export class PutEventRuleTargetsRequestWebhookParameters extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * The protocol name. Valid values of N: 1 to 5. Valid values:
+   * The name of the protocol. Valid values of N: 1 to 5. Valid values:
    * 
    * - http
    * - telnet
-   * - ping.
+   * - ping
    * 
    * @example
    * http
@@ -378,7 +378,7 @@ export class PutEventRuleTargetsRequestWebhookParameters extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The callback URL. Valid values of N: 1 to 5.
+   * The webhook URL. Valid values of N: 1 to 5.
    * 
    * @example
    * http://www.aliyun.com
@@ -445,12 +445,12 @@ export class PutEventRuleTargetsRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The Simple Log Service notification method.
+   * The Simple Log Service (SLS) notification method.
    */
   slsParameters?: PutEventRuleTargetsRequestSlsParameters[];
   /**
    * @remarks
-   * The URL callback notification method.
+   * The webhook URL notification method.
    */
   webhookParameters?: PutEventRuleTargetsRequestWebhookParameters[];
   static names(): { [key: string]: string } {

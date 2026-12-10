@@ -287,7 +287,9 @@ export class DescribeEventRuleListResponseBodyEventRules extends $dara.Model {
 export class DescribeEventRuleListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 indicates success.
+   * The status code.
+   * 
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -312,11 +314,11 @@ export class DescribeEventRuleListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: The operation is successful.
    * 
-   * - false: The operation failed.
+   * - false: The operation fails.
    * 
    * @example
    * true
@@ -324,7 +326,7 @@ export class DescribeEventRuleListResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 21

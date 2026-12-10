@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutContactRequestChannels extends $dara.Model {
   /**
    * @remarks
-   * The TradeManager contact.
+   * The TradeManager account.
    * 
    * <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
    * <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
@@ -17,7 +17,7 @@ export class PutContactRequestChannels extends $dara.Model {
   aliIM?: string;
   /**
    * @remarks
-   * The DingTalk chatbot.
+   * The webhook URL of the DingTalk chatbot.
    * 
    * <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
    * <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
@@ -29,7 +29,7 @@ export class PutContactRequestChannels extends $dara.Model {
   dingWebHook?: string;
   /**
    * @remarks
-   * The email address. The email address receives an activation link. The contact is added only after the link is activated.
+   * The email address. An activation link is sent to this email address, and the contact is added only after the link is activated.
    * 
    * <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
    * <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
@@ -41,7 +41,7 @@ export class PutContactRequestChannels extends $dara.Model {
   mail?: string;
   /**
    * @remarks
-   * The mobile phone number. The mobile phone number receives an activation link. The contact is added only after the link is activated.
+   * The mobile phone number. An activation link is sent to this number, and the contact is added only after the link is activated.
    * 
    * <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
    * <props="intl">You must specify at least one of the following contact methods: email address and DingTalk chatbot.
@@ -102,7 +102,7 @@ export class PutContactRequest extends $dara.Model {
   describe?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run.
+   * Specifies whether to perform a dry run on the request.
    * 
    * @example
    * false
@@ -110,11 +110,11 @@ export class PutContactRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The language of the alert notification. Valid values:
+   * The language of alert notifications. Valid values:
    * - zh-cn: Simplified Chinese.
    * - en: English.
    * 
-   * > If you do not specify this parameter, the system automatically determines the language based on the region of the account.
+   * > If you do not specify this parameter, the system automatically determines the language based on the region to which the account belongs.
    * 
    * @example
    * zh-cn

@@ -5,19 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class PutGroupMetricRuleRequestEscalationsCritical extends $dara.Model {
   /**
    * @remarks
-   * The threshold comparison operator for Critical alerts. Valid values:
+   * The comparison operator for the Critical-level threshold. Valid values:
    * 
-   * - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
-   * - GreaterThanThreshold: greater than the threshold.
-   * - LessThanOrEqualToThreshold: less than or equal to the threshold.
-   * - LessThanThreshold: less than the threshold.
-   * - NotEqualToThreshold: not equal to the threshold.
-   * - GreaterThanYesterday: greater than the metric value at the same time yesterday.
-   * - LessThanYesterday: less than the metric value at the same time yesterday.
-   * - GreaterThanLastWeek: greater than the metric value at the same time last week.
-   * - LessThanLastWeek: less than the metric value at the same time last week.
-   * - GreaterThanLastPeriod: greater than the metric value in the last period.
-   * - LessThanLastPeriod: less than the metric value in the last period.
+   * - GreaterThanOrEqualToThreshold: greater than or equal to.
+   * - GreaterThanThreshold: greater than.
+   * - LessThanOrEqualToThreshold: less than or equal to.
+   * - LessThanThreshold: less than.
+   * - NotEqualToThreshold: not equal to.
+   * - GreaterThanYesterday: greater than the value at the same time yesterday.
+   * - LessThanYesterday: less than the value at the same time yesterday.
+   * - GreaterThanLastWeek: greater than the value at the same time last week.
+   * - LessThanLastWeek: less than the value at the same time last week.
+   * - GreaterThanLastPeriod: greater than the value in the last period.
+   * - LessThanLastPeriod: less than the value in the last period.
    * 
    * @example
    * GreaterThanOrEqualToThreshold
@@ -25,9 +25,9 @@ export class PutGroupMetricRuleRequestEscalationsCritical extends $dara.Model {
   comparisonOperator?: string;
   /**
    * @remarks
-   * The statistical method for Critical alerts. Separate multiple statistical methods with commas (,).
+   * The statistical method for Critical-level alerts. Separate multiple statistical methods with commas (,).
    * 
-   * The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+   * The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * Average
@@ -35,7 +35,7 @@ export class PutGroupMetricRuleRequestEscalationsCritical extends $dara.Model {
   statistics?: string;
   /**
    * @remarks
-   * The threshold for Critical alerts.
+   * The threshold for Critical-level alerts.
    * 
    * @example
    * 90
@@ -43,7 +43,7 @@ export class PutGroupMetricRuleRequestEscalationsCritical extends $dara.Model {
   threshold?: string;
   /**
    * @remarks
-   * The number of retries for Critical alerts.
+   * The number of retries for Critical-level alerts.
    * 
    * @example
    * 3
@@ -79,19 +79,19 @@ export class PutGroupMetricRuleRequestEscalationsCritical extends $dara.Model {
 export class PutGroupMetricRuleRequestEscalationsInfo extends $dara.Model {
   /**
    * @remarks
-   * The threshold comparison operator for Info alerts. Valid values:
+   * The comparison operator for the Info-level threshold. Valid values:
    * 
-   * - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
-   * - GreaterThanThreshold: greater than the threshold.
-   * - LessThanOrEqualToThreshold: less than or equal to the threshold.
-   * - LessThanThreshold: less than the threshold.
-   * - NotEqualToThreshold: not equal to the threshold.
-   * - GreaterThanYesterday: greater than the metric value at the same time yesterday.
-   * - LessThanYesterday: less than the metric value at the same time yesterday.
-   * - GreaterThanLastWeek: greater than the metric value at the same time last week.
-   * - LessThanLastWeek: less than the metric value at the same time last week.
-   * - GreaterThanLastPeriod: greater than the metric value in the last period.
-   * - LessThanLastPeriod: less than the metric value in the last period.
+   * - GreaterThanOrEqualToThreshold: greater than or equal to.
+   * - GreaterThanThreshold: greater than.
+   * - LessThanOrEqualToThreshold: less than or equal to.
+   * - LessThanThreshold: less than.
+   * - NotEqualToThreshold: not equal to.
+   * - GreaterThanYesterday: greater than the value at the same time yesterday.
+   * - LessThanYesterday: less than the value at the same time yesterday.
+   * - GreaterThanLastWeek: greater than the value at the same time last week.
+   * - LessThanLastWeek: less than the value at the same time last week.
+   * - GreaterThanLastPeriod: greater than the value in the last period.
+   * - LessThanLastPeriod: less than the value in the last period.
    * 
    * @example
    * GreaterThanOrEqualToThreshold
@@ -99,9 +99,9 @@ export class PutGroupMetricRuleRequestEscalationsInfo extends $dara.Model {
   comparisonOperator?: string;
   /**
    * @remarks
-   * The statistical method for Info alerts. Separate multiple statistical methods with commas (,).
+   * The statistical method for Info-level alerts. Separate multiple statistical methods with commas (,).
    * 
-   * The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+   * The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * Average
@@ -109,7 +109,7 @@ export class PutGroupMetricRuleRequestEscalationsInfo extends $dara.Model {
   statistics?: string;
   /**
    * @remarks
-   * The threshold for Info alerts.
+   * The threshold for Info-level alerts.
    * 
    * @example
    * 90
@@ -117,7 +117,7 @@ export class PutGroupMetricRuleRequestEscalationsInfo extends $dara.Model {
   threshold?: string;
   /**
    * @remarks
-   * The number of retries for Info alerts.
+   * The number of retries for Info-level alerts.
    * 
    * @example
    * 3
@@ -153,19 +153,19 @@ export class PutGroupMetricRuleRequestEscalationsInfo extends $dara.Model {
 export class PutGroupMetricRuleRequestEscalationsWarn extends $dara.Model {
   /**
    * @remarks
-   * The threshold comparison operator for Warn alerts. Valid values:
+   * The comparison operator for the Warn-level threshold. Valid values:
    * 
-   * - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
-   * - GreaterThanThreshold: greater than the threshold.
-   * - LessThanOrEqualToThreshold: less than or equal to the threshold.
-   * - LessThanThreshold: less than the threshold.
-   * - NotEqualToThreshold: not equal to the threshold.
-   * - GreaterThanYesterday: greater than the metric value at the same time yesterday.
-   * - LessThanYesterday: less than the metric value at the same time yesterday.
-   * - GreaterThanLastWeek: greater than the metric value at the same time last week.
-   * - LessThanLastWeek: less than the metric value at the same time last week.
-   * - GreaterThanLastPeriod: greater than the metric value in the last period.
-   * - LessThanLastPeriod: less than the metric value in the last period.
+   * - GreaterThanOrEqualToThreshold: greater than or equal to.
+   * - GreaterThanThreshold: greater than.
+   * - LessThanOrEqualToThreshold: less than or equal to.
+   * - LessThanThreshold: less than.
+   * - NotEqualToThreshold: not equal to.
+   * - GreaterThanYesterday: greater than the value at the same time yesterday.
+   * - LessThanYesterday: less than the value at the same time yesterday.
+   * - GreaterThanLastWeek: greater than the value at the same time last week.
+   * - LessThanLastWeek: less than the value at the same time last week.
+   * - GreaterThanLastPeriod: greater than the value in the last period.
+   * - LessThanLastPeriod: less than the value in the last period.
    * 
    * @example
    * GreaterThanOrEqualToThreshold
@@ -173,9 +173,9 @@ export class PutGroupMetricRuleRequestEscalationsWarn extends $dara.Model {
   comparisonOperator?: string;
   /**
    * @remarks
-   * The statistical method for Warn alerts. Separate multiple statistical methods with commas (,).
+   * The statistical method for Warn-level alerts. Separate multiple statistical methods with commas (,).
    * 
-   * The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+   * The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * Average
@@ -183,7 +183,7 @@ export class PutGroupMetricRuleRequestEscalationsWarn extends $dara.Model {
   statistics?: string;
   /**
    * @remarks
-   * The threshold for Warn alerts.
+   * The threshold for Warn-level alerts.
    * 
    * @example
    * 90
@@ -191,7 +191,7 @@ export class PutGroupMetricRuleRequestEscalationsWarn extends $dara.Model {
   threshold?: string;
   /**
    * @remarks
-   * The number of retries for Warn alerts.
+   * The number of retries for Warn-level alerts.
    * 
    * @example
    * 3
@@ -308,7 +308,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
    * @remarks
    * The abbreviation of the Alibaba Cloud service name.
    * 
-   * For information about how to obtain the abbreviation of the Alibaba Cloud service name, see `metricCategory` in the `Labels` response parameter of the [DescribeProjectMeta](https://help.aliyun.com/document_detail/114916.html) operation.
+   * For more information about how to obtain the abbreviation of an Alibaba Cloud service name, see the `metricCategory` field in the `Labels` response parameter of the [DescribeProjectMeta](https://help.aliyun.com/document_detail/114916.html) operation.
    * 
    * @example
    * ECS
@@ -316,10 +316,10 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * Ensures the idempotence of the request. You can generate a unique value for this parameter from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+   * The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
    * 
    * @example
-   * xxxx
+   * 550e8400-e29b-41d4-a716-446655440000
    */
   clientToken?: string;
   /**
@@ -343,8 +343,8 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to only precheck the request. Valid values:
-   * - **true**: sends a precheck request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the `DryRunOperation` error code.
-   * - **false**: sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
+   * - **true**: A check request is sent, and no security group is associated with the instance. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, an error is returned. If the check succeeds, the error code `DryRunOperation` is returned.
+   * - **false**: A normal request is sent. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed. This is the default value.
    * 
    * @example
    * false
@@ -380,9 +380,9 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   extraDimensionJson?: string;
   /**
    * @remarks
-   * The application group ID.
+   * The ID of the application group.
    * 
-   * For information about how to obtain the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+   * For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
    * 
    * This parameter is required.
    * 
@@ -394,7 +394,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
    * @remarks
    * The detection period of the alert rule. Unit: seconds.
    * 
-   * > Set the detection period of the alert rule to the same value as the data reporting period. If the detection period is shorter than the data reporting period, alerts cannot be triggered due to insufficient data.
+   * > Set the detection period of the alert rule to the same as the data reporting period. If the detection period is shorter than the data reporting period, alerts may not be triggered due to insufficient data.
    * 
    * @example
    * 60
@@ -409,9 +409,9 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   labels?: PutGroupMetricRuleRequestLabels[];
   /**
    * @remarks
-   * The metric name.
+   * The name of the metric.
    * 
-   * For information about how to obtain the metric name, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+   * For more information about how to obtain the name of a metric, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * This parameter is required.
    * 
@@ -423,7 +423,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
    * @remarks
    * The namespace of the Alibaba Cloud service.
    * 
-   * For information about how to obtain the namespace of the Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+   * For more information about how to obtain the namespace of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
    * 
    * This parameter is required.
    * 
@@ -434,9 +434,9 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The action to take when no monitoring data is available. Valid values:
-   * - KEEP_LAST_STATE: no action is taken. This is the default value.
-   * - INSUFFICIENT_DATA: an alert indicating no data is triggered.
-   * - OK: normal.
+   * - KEEP_LAST_STATE: No action is taken. This is the default value.
+   * - INSUFFICIENT_DATA: An alert indicating that no data is available is triggered.
+   * - OK: A normal status is reported.
    * 
    * @example
    * KEEP_LAST_STATE
@@ -444,7 +444,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   noDataPolicy?: string;
   /**
    * @remarks
-   * The time range during which the alert rule is inactive.
+   * The inactive time range of the alert rule.
    * 
    * @example
    * 00:00-05:30
@@ -454,7 +454,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
    * @remarks
    * The advanced settings.
    * 
-   * Format: `{"key1":"value1","key2":"value2"}`. Example: `{"NotSendOK":true}`, which specifies whether to send alert recovery notifications. The key is `NotSendOK`, and the value is `true` (do not send) or `false` (send, default).
+   * Format: `{"key1":"value1","key2":"value2"}`. Example: `{"NotSendOK":true}`, which specifies whether to send alert recovery notifications. The key is `NotSendOK`, and the value is `true` (do not send) or `false` (send, which is the default).
    * 
    * @example
    * {"NotSendOK":true}
@@ -472,11 +472,11 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   period?: string;
   /**
    * @remarks
-   * The alert rule ID.
+   * The ID of the alert rule.
    * 
-   * - When you create an alert rule for the application group, enter the alert rule ID.
+   * - If you create an alert rule for the application group, enter the ID of the alert rule.
    * 
-   * - When you modify a specified alert rule in the application group, you must obtain the alert rule ID. For information about how to obtain the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+   * - If you modify a specified alert rule in the application group, you must obtain the ID of the alert rule. For more information about how to obtain the ID of an alert rule, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
    * 
    * This parameter is required.
    * 
@@ -486,11 +486,11 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   ruleId?: string;
   /**
    * @remarks
-   * The alert rule name.
+   * The name of the alert rule.
    * 
-   * - When you create an alert rule for the application group, enter the alert rule name.
+   * - If you create an alert rule for the application group, enter the name of the alert rule.
    * 
-   * - When you modify a specified alert rule in the application group, you must obtain the alert rule name. For information about how to obtain the alert rule name, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+   * - If you modify a specified alert rule in the application group, you must obtain the name of the alert rule. For more information about how to obtain the name of an alert rule, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
    * 
    * This parameter is required.
    * 
@@ -500,7 +500,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The mute period.
+   * The mute for epoch.
    * 
    * Unit: seconds. Default value: 86400.
    * 
@@ -510,7 +510,7 @@ export class PutGroupMetricRuleRequest extends $dara.Model {
   silenceTime?: number;
   /**
    * @remarks
-   * The alert callback URL.
+   * The webhook URL that is called when an alert is triggered.
    * 
    * Enter a publicly accessible URL. CloudMonitor pushes alert notifications to this URL by sending POST requests. Only HTTP is supported.
    * 

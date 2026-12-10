@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutEventRuleRequestEventPattern extends $dara.Model {
   /**
    * @remarks
-   * The keyword for event filtering. When the event content contains this keyword, an alert is automatically triggered.
+   * The event filter keywords. If the event content contains the keyword, an alert is automatically triggered.
    * 
    * @example
    * Stopping
@@ -13,49 +13,40 @@ export class PutEventRuleRequestEventPattern extends $dara.Model {
   customFilters?: string;
   /**
    * @remarks
-   * The type of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+   * The event types of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
    * 
-   * - StatusNotification: fault notification.
+   * - StatusNotification: fault notification
    * 
-   * - Exception: exception.
+   * - Exception: exception
    * 
-   * - Maintenance: O&M.
+   * - Maintenance: O&M
    * 
-   * - \*: unlimited.
-   * 
-   * @example
-   * Exception
+   * - *: unlimited
    */
   eventTypeList?: string[];
   /**
    * @remarks
-   * The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+   * The levels of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
    * 
-   * - CRITICAL: critical.
+   * - CRITICAL: critical
    * 
-   * - WARN: warning.
+   * - WARN: warning
    * 
-   * - INFO: information.
+   * - INFO: information
    * 
-   * - \*: all levels.
-   * 
-   * @example
-   * CRITICAL
+   * - *: all levels
    */
   levelList?: string[];
   /**
    * @remarks
-   * The name of the event-triggered alert rule. Valid values of N: 1 to 50.
-   * 
-   * @example
-   * Agent_Status_Stopped
+   * The names of the event-triggered alert rules. Valid values of N: 1 to 50.
    */
   nameList?: string[];
   /**
    * @remarks
-   * The Alibaba Cloud service type. Valid values of N: 1 to 50.
+   * The types of Alibaba Cloud services. Valid values of N: 1 to 50.
    * 
-   * >For information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+   * > For more information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
    * 
    * This parameter is required.
    * 
@@ -65,8 +56,8 @@ export class PutEventRuleRequestEventPattern extends $dara.Model {
   product?: string;
   /**
    * @remarks
-   * The SQL filter for events. When the event content meets the SQL condition, an alert is automatically triggered.
-   * > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service (SLS).
+   * The SQL event filter. If the event content meets the SQL conditions, an alert is automatically triggered.
+   * > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service.
    * 
    * @example
    * 192.168.XX.XX and Executed
@@ -74,10 +65,7 @@ export class PutEventRuleRequestEventPattern extends $dara.Model {
   SQLFilter?: string;
   /**
    * @remarks
-   * The status of the event-triggered alert rule. Valid values of N: 1 to 50.
-   * 
-   * @example
-   * Failed
+   * The statuses of the event-triggered alert rule. Valid values of N: 1 to 50.
    */
   statusList?: string[];
   static names(): { [key: string]: string } {
@@ -136,7 +124,7 @@ export class PutEventRuleRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The pattern of the event-triggered alert rule.
+   * The event pattern of the event-triggered alert rule.
    * 
    * This parameter is required.
    */
@@ -145,8 +133,8 @@ export class PutEventRuleRequest extends $dara.Model {
    * @remarks
    * The type of the event-triggered alert rule. Valid values:
    * 
-   * - SYSTEM: system event.
-   * - CUSTOM: custom event.
+   * - SYSTEM: system event
+   * - CUSTOM: custom event
    * 
    * @example
    * SYSTEM
@@ -183,8 +171,8 @@ export class PutEventRuleRequest extends $dara.Model {
    * @remarks
    * The status of the event-triggered alert rule. Valid values:
    * 
-   * - ENABLED: Enabled.
-   * - DISABLED: Disabled.
+   * - ENABLED: enabled
+   * - DISABLED: disabled
    * 
    * @example
    * ENABLED

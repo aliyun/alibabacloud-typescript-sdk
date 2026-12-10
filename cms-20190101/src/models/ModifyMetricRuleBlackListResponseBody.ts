@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyMetricRuleBlackListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
    * > 200 indicates success.
    * 
@@ -41,9 +41,9 @@ export class ModifyMetricRuleBlackListResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: Successful.
    * 
-   * - false: The operation failed.
+   * - false: Failed.
    * 
    * @example
    * true

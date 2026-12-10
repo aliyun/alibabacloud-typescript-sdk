@@ -45,9 +45,9 @@ export class PutHybridMonitorMetricDataResponseBodyErrorDetail extends $dara.Mod
 export class PutHybridMonitorMetricDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
-   * > A status code of 200 indicates a successful call.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -57,12 +57,12 @@ export class PutHybridMonitorMetricDataResponseBody extends $dara.Model {
    * @remarks
    * The details of the invalid parameters.
    * 
-   * If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.
+   * If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.
    */
   errorDetail?: PutHybridMonitorMetricDataResponseBodyErrorDetail[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5DB1CBCA-D14A-55FA-814F-B4DBD9735F68

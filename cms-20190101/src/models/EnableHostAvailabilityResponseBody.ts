@@ -31,7 +31,7 @@ export class EnableHostAvailabilityResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. true indicates success, and false indicates failure.
+   * Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

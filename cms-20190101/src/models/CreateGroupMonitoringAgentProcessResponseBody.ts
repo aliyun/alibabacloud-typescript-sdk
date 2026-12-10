@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupMonitoringAgentProcessResponseBodyResource extends $dara.Model {
   /**
    * @remarks
-   * The group process ID.
+   * The ID of the group process.
    * 
    * @example
    * 7F2B0024-4F21-48B9-A764-211CEC48****
@@ -68,9 +68,9 @@ export class CreateGroupMonitoringAgentProcessResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: Successful.
    * 
-   * - false: The operation failed.
+   * - false: Failed.
    * 
    * @example
    * true

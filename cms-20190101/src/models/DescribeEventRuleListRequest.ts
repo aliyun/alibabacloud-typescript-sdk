@@ -15,9 +15,9 @@ export class DescribeEventRuleListRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable the event-triggered alert rule. Valid values:
    * 
-   * - true: enabled. This is the default value.
+   * - true (default): The rule is enabled.
    * 
-   * - false: disabled.
+   * - false: The rule is disabled.
    * 
    * @example
    * true
@@ -33,7 +33,9 @@ export class DescribeEventRuleListRequest extends $dara.Model {
   namePrefix?: string;
   /**
    * @remarks
-   * The page number. Minimum value: 1. Default value: 1.
+   * The page number.
+   * 
+   * Starting value: 1. Default value: 1.
    * 
    * @example
    * 1
@@ -41,7 +43,9 @@ export class DescribeEventRuleListRequest extends $dara.Model {
   pageNumber?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Minimum value: 1. Default value: 10.
+   * The number of entries to return on each page.
+   * 
+   * Starting value: 1. Default value: 10.
    * 
    * @example
    * 10

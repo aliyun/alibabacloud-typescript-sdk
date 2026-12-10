@@ -173,8 +173,7 @@ export class PutEventRuleTargetsResponseBodyFailedMnsParameters extends $dara.Mo
 export class PutEventRuleTargetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
-   * >The value 200 indicates success.
+   * The status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -185,7 +184,7 @@ export class PutEventRuleTargetsResponseBody extends $dara.Model {
   failedMnsParameters?: PutEventRuleTargetsResponseBodyFailedMnsParameters;
   /**
    * @remarks
-   * The number of failed parameters.
+   * The number of invalid parameters.
    * 
    * @example
    * 2
@@ -209,7 +208,7 @@ export class PutEventRuleTargetsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. The value true indicates success. The value false indicates failure.
+   * Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.
    * 
    * @example
    * true

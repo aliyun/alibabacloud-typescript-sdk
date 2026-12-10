@@ -7,7 +7,7 @@ export class DescribeCustomEventAttributeRequest extends $dara.Model {
    * @remarks
    * The end time.
    * 
-   * The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+   * The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
    * 
    * @example
    * 1552227965971
@@ -69,7 +69,7 @@ export class DescribeCustomEventAttributeRequest extends $dara.Model {
    * @remarks
    * The start time.
    * 
-   * The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+   * The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
    * 
    * @example
    * 1552224365971

@@ -17,7 +17,7 @@ export class DeleteMonitoringAgentProcessRequest extends $dara.Model {
    * @remarks
    * The process ID.
    * 
-   * > You must specify either ProcessId or ProcessName.
+   * > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessId from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
    * 
    * @example
    * 123****
@@ -27,7 +27,7 @@ export class DeleteMonitoringAgentProcessRequest extends $dara.Model {
    * @remarks
    * The process name.
    * 
-   * > You must specify either ProcessId or ProcessName.
+   * > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessName from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
    * 
    * @example
    * http

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DisableSiteMonitorsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of detection point records.
+   * The number of records of detection points.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > A value of 200 indicates success.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -45,7 +45,7 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of detection point records affected by the site monitoring tasks.
+   * The number of records of detection points affected by the site monitoring tasks.
    */
   data?: DisableSiteMonitorsResponseBodyData;
   /**
@@ -68,9 +68,9 @@ export class DisableSiteMonitorsResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: The operation is successful.
    * 
-   * - false: Failed.
+   * - false: The operation fails.
    * 
    * @example
    * true

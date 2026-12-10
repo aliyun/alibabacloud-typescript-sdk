@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutLogMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code.
    * 
    * > 200 indicates success.
    * 
@@ -15,7 +15,7 @@ export class PutLogMonitorResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the log monitoring metric.
+   * The ID of the log monitoring task.
    * 
    * @example
    * 16****
@@ -23,7 +23,7 @@ export class PutLogMonitorResponseBody extends $dara.Model {
   logId?: string;
   /**
    * @remarks
-   * The returned message. Results:
+   * The returned message. The results are as follows:
    * 
    * - If the operation is successful, `successful` is returned.
    * 
@@ -45,9 +45,9 @@ export class PutLogMonitorResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The operation is successful.
+   * - true: successful.
    * 
-   * - false: The operation failed.
+   * - false: failed.
    * 
    * @example
    * true

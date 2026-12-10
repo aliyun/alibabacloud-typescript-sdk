@@ -31,10 +31,10 @@ export class DeleteMonitorGroupInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
-   * - false: The operation fails.
+   * - true: The operation was successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

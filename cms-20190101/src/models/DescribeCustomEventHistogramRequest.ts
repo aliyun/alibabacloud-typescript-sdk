@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomEventHistogramRequest extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range to query.
+   * The end time.
    * 
-   * This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
    * 
    * @example
    * 1552220485596
@@ -23,7 +23,7 @@ export class DescribeCustomEventHistogramRequest extends $dara.Model {
   eventId?: string;
   /**
    * @remarks
-   * The ID of the application group.
+   * The application group ID.
    * 
    * @example
    * 12345
@@ -31,13 +31,10 @@ export class DescribeCustomEventHistogramRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The severity level of the event. Valid values:
-   * 
-   * - CRITICAL
-   * 
-   * - WARN
-   * 
-   * - INFO
+   * The event level. Valid values:
+   * - CRITICAL: Critical.
+   * - WARN: Warning.
+   * - INFO: Information.
    * 
    * @example
    * CRITICAL
@@ -54,11 +51,10 @@ export class DescribeCustomEventHistogramRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The keywords that are used to search for the event.
+   * The keywords used to search the event content.
    * 
-   * - If you need to query the custom event whose content contains a and b, set the value to "a and b".
-   * 
-   * - If you need to query the custom event whose content contains a or b, set the value to "a or b".
+   * - If the event content you want to search contains A and B, you can search for A and B.
+   * - If the event content you want to search contains A or B, you can search for A or B.
    * 
    * @example
    * cms
@@ -66,9 +62,9 @@ export class DescribeCustomEventHistogramRequest extends $dara.Model {
   searchKeywords?: string;
   /**
    * @remarks
-   * The beginning of the time range to query.
+   * The start time.
    * 
-   * This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.
    * 
    * @example
    * 1552209685596

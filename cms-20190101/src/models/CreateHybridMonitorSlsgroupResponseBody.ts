@@ -7,7 +7,7 @@ export class CreateHybridMonitorSLSGroupResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * > 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -33,8 +33,8 @@ export class CreateHybridMonitorSLSGroupResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: Successful.
-   * - false: Failed.
+   * - true: The operation is successful.
+   * - false: The operation failed.
    * 
    * @example
    * true

@@ -13,7 +13,7 @@ export class DescribeAlertLogHistogramResponseBodyAlertLogHistogramList extends 
   count?: number;
   /**
    * @remarks
-   * The start timestamp of the queried alert history.
+   * The start timestamp for querying alert history.
    * 
    * Unit: seconds.
    * 
@@ -23,7 +23,7 @@ export class DescribeAlertLogHistogramResponseBodyAlertLogHistogramList extends 
   from?: number;
   /**
    * @remarks
-   * The end timestamp of the queried alert history.
+   * The end timestamp for querying alert history.
    * 
    * Unit: seconds.
    * 
@@ -59,7 +59,7 @@ export class DescribeAlertLogHistogramResponseBodyAlertLogHistogramList extends 
 export class DescribeAlertLogHistogramResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The histogram list of the queried alert history.
+   * The histogram list of alert history.
    */
   alertLogHistogramList?: DescribeAlertLogHistogramResponseBodyAlertLogHistogramList[];
   /**
@@ -90,11 +90,11 @@ export class DescribeAlertLogHistogramResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: The operation is successful.
+   * - true: The operation was successful.
    * 
-   * - false: The operation fails.
+   * - false: The operation failed.
    * 
    * @example
    * true

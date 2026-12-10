@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyMetricRuleBlackListRequestMetrics extends $dara.Model {
   /**
    * @remarks
-   * The name of the metric.
+   * The name of the monitoring metrics.
    * 
    * Valid values of N: 1 to 10.
    * 
@@ -17,7 +17,7 @@ export class ModifyMetricRuleBlackListRequestMetrics extends $dara.Model {
   metricName?: string;
   /**
    * @remarks
-   * The extended dimension information of the instance. For example, {"device":"C:"} indicates that the blacklist policy applies to all C drives of the ECS instance.
+   * The extended dimension information of the instance. For example, `{"device":"C:"}` indicates that the blacklist policy applies to all C drives of the Alibaba Cloud service server ECS instance.
    * 
    * Valid values of N: 1 to 10.
    * 
@@ -61,13 +61,13 @@ export class ModifyMetricRuleBlackListRequest extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The effective time range of the alert blacklist policy. The behavior varies based on whether you specify this parameter:
+   * The effective period of the alert blacklist policy. The implications of specifying this parameter are as follows:
    * 
    * - If you do not specify this parameter, the alert blacklist policy is permanently valid.
    * 
-   * - If you specify this parameter, the alert blacklist policy is valid only within the specified time range. This parameter supports the following formats:
+   * - If you specify this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two formats:
    *     - `03:00-04:59`: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) local time.
-   *     - `03:00-04:59 UTC+0700`: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) UTC+7.
+   *     - `03:00-04:59 UTC+0700`: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) in the UTC+7 time zone.
    * 
    * @example
    * 03:00-04:59
@@ -118,7 +118,7 @@ export class ModifyMetricRuleBlackListRequest extends $dara.Model {
    * 
    * - If you do not specify this parameter, the alert blacklist policy applies to all monitoring metrics of the specified Alibaba Cloud service.
    * 
-   * - If you specify this parameter, the alert blacklist policy applies only to the specified monitoring metrics.
+   * - If you specify this parameter, the blacklist policy applies only to the current monitoring metrics.
    */
   metrics?: ModifyMetricRuleBlackListRequestMetrics[];
   /**

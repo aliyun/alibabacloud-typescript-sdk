@@ -13,7 +13,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi e
   quotaLimit?: number;
   /**
    * @remarks
-   * The API quota included in the plan. Unit: 10,000 calls.
+   * The API quota within the plan. Unit: 10,000 calls.
    * 
    * @example
    * 500
@@ -21,7 +21,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi e
   quotaPackage?: number;
   /**
    * @remarks
-   * The used API quota in the plan. Unit: calls.
+   * The used API quota within the plan. Unit: calls.
    * 
    * @example
    * 9987
@@ -55,7 +55,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi e
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCustomMonitor extends $dara.Model {
   /**
    * @remarks
-   * The total quota of custom monitoring time series. Unit: time series.
+   * The total quota for custom monitoring time series. Unit: time series.
    * 
    * @example
    * 1200
@@ -63,7 +63,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCusto
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of custom monitoring time series included in the plan. Unit: time series.
+   * The quota for custom monitoring time series within the plan. Unit: time series.
    * 
    * @example
    * 1000
@@ -71,7 +71,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCusto
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of custom monitoring time series in the plan. Unit: time series.
+   * The used quota for custom monitoring time series within the plan. Unit: time series.
    * 
    * @example
    * 8
@@ -145,7 +145,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEnter
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEventMonitor extends $dara.Model {
   /**
    * @remarks
-   * The total quota of event monitoring. Unit: 10,000 events.
+   * The total quota for event monitoring. Unit: 10,000.
    * 
    * @example
    * 55
@@ -153,7 +153,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEvent
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of event monitoring included in the plan. Unit: 10,000 events.
+   * The quota for event monitoring within the plan. Unit: 10,000.
    * 
    * @example
    * 50
@@ -161,7 +161,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEvent
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of event monitoring in the plan. Unit: 10,000 events.
+   * The used quota for event monitoring within the plan. Unit: 10,000.
    * 
    * @example
    * 2
@@ -195,7 +195,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEvent
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMonitor extends $dara.Model {
   /**
    * @remarks
-   * The total quota of Log Monitoring. Unit: MByte/Min.
+   * The total quota for log monitoring. Unit: MByte/min.
    * 
    * @example
    * 150
@@ -203,7 +203,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMo
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of Log Monitoring included in the plan. Unit: MByte/Min.
+   * The quota for log monitoring within the plan. Unit: MByte/min.
    * 
    * @example
    * 150
@@ -211,7 +211,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMo
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of Log Monitoring in the plan. Unit: MByte/Min.
+   * The used quota for log monitoring within the plan. Unit: MByte/min.
    * 
    * @example
    * 80
@@ -245,7 +245,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMo
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone extends $dara.Model {
   /**
    * @remarks
-   * The total quota of alert phone calls. Unit: calls.
+   * The total quota for alert phone calls. Unit: calls.
    * 
    * @example
    * 550
@@ -253,7 +253,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of alert phone call packages. Unit: calls.
+   * The quota for alert phone call packages. Unit: calls.
    * 
    * @example
    * 500
@@ -261,7 +261,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of alert phone call packages. Unit: calls.
+   * The used quota for alert phone call packages. Unit: calls.
    * 
    * @example
    * 100
@@ -295,7 +295,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS extends $dara.Model {
   /**
    * @remarks
-   * The total quota of alert text messages. Unit: messages.
+   * The total quota for alert text messages. Unit: messages.
    * 
    * @example
    * 550
@@ -303,7 +303,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS e
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of alert text message packages. Unit: messages.
+   * The quota for alert text message packages. Unit: messages.
    * 
    * @example
    * 500
@@ -311,7 +311,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS e
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of alert text message packages. Unit: messages.
+   * The used quota for alert text message packages. Unit: messages.
    * 
    * @example
    * 38
@@ -345,7 +345,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS e
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorBrowser extends $dara.Model {
   /**
    * @remarks
-   * The total quota of browser-based monitoring tasks. Unit: tasks.
+   * The total quota for browser probing tasks. Unit: tasks.
    * 
    * @example
    * 50
@@ -353,7 +353,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of browser-based monitoring tasks included in the plan. Unit: tasks.
+   * The quota for browser probing tasks within the plan. Unit: tasks.
    * 
    * @example
    * 50
@@ -361,7 +361,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of browser-based monitoring tasks in the plan. Unit: tasks.
+   * The used quota for browser probing tasks within the plan. Unit: tasks.
    * 
    * @example
    * 15
@@ -395,7 +395,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorEcsProbe extends $dara.Model {
   /**
    * @remarks
-   * The total quota of ECS detection points for site monitoring.
+   * The total quota for ECS detection points in site monitoring.
    * 
    * > The maximum number of ECS detection points that can be selected for a single site monitoring task.
    * 
@@ -405,7 +405,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of ECS detection points for site monitoring included in the plan.
+   * The quota for ECS detection points in site monitoring within the plan.
    * 
    * @example
    * 5
@@ -413,9 +413,9 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of ECS detection points for site monitoring in the plan.
+   * The used quota for ECS detection points in site monitoring within the plan.
    * 
-   * > The total number of ECS detection points across all site monitoring tasks that have been created.
+   * > The total number of ECS detection points for all created site monitoring tasks.
    * 
    * @example
    * 20
@@ -449,7 +449,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorMobile extends $dara.Model {
   /**
    * @remarks
-   * The total quota of mobile monitoring tasks. Unit: tasks.
+   * The total quota for mobile probing tasks. Unit: tasks.
    * 
    * @example
    * 50
@@ -457,7 +457,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of mobile monitoring tasks included in the plan. Unit: tasks.
+   * The quota for mobile probing tasks within the plan. Unit: tasks.
    * 
    * @example
    * 50
@@ -465,7 +465,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of mobile monitoring tasks in the plan. Unit: tasks.
+   * The used quota for mobile probing tasks within the plan. Unit: tasks.
    * 
    * @example
    * 15
@@ -499,7 +499,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorOperatorProbe extends $dara.Model {
   /**
    * @remarks
-   * The total quota of carrier detection points for site monitoring.
+   * The total quota for carrier detection points in site monitoring.
    * 
    * @example
    * 5
@@ -507,7 +507,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of carrier detection points for site monitoring included in the plan.
+   * The quota for carrier detection points in site monitoring within the plan.
    * 
    * @example
    * 5
@@ -515,7 +515,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of carrier detection points for site monitoring in the plan.
+   * The used quota for carrier detection points in site monitoring within the plan.
    * 
    * @example
    * 0
@@ -549,7 +549,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
 export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorTask extends $dara.Model {
   /**
    * @remarks
-   * The total quota of site monitoring tasks. Unit: tasks.
+   * The total quota for site monitoring tasks. Unit: tasks.
    * 
    * @example
    * 25
@@ -557,7 +557,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaLimit?: number;
   /**
    * @remarks
-   * The quota of site monitoring tasks included in the plan. Unit: tasks.
+   * The quota for site monitoring tasks within the plan. Unit: tasks.
    * 
    * @example
    * 20
@@ -565,7 +565,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteM
   quotaPackage?: number;
   /**
    * @remarks
-   * The used quota of site monitoring tasks in the plan. Unit: tasks.
+   * The used quota for site monitoring tasks within the plan. Unit: tasks.
    * 
    * @example
    * 15
@@ -604,7 +604,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuota exte
   api?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi;
   /**
    * @remarks
-   * The quota of custom monitoring.
+   * The quota for custom monitoring.
    */
   customMonitor?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCustomMonitor;
   /**
@@ -614,12 +614,12 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuota exte
   enterpriseQuota?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEnterpriseQuota;
   /**
    * @remarks
-   * The quota of event monitoring.
+   * The quota for event monitoring.
    */
   eventMonitor?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEventMonitor;
   /**
    * @remarks
-   * The expiration time of the plan. The time follows the ISO 8601 standard in the YYYY-MM-DD format. The default time zone is UTC+8.
+   * The expiration time of the plan. The time is in the ISO 8601 standard YYYY-MM-DD format. The default time zone is UTC+8 (Beijing time).
    * 
    * @example
    * 2021-02-28
@@ -627,7 +627,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuota exte
   expireTime?: string;
   /**
    * @remarks
-   * The subscription plan ID.
+   * The ID of the subscription plan.
    * 
    * @example
    * cms_edition-cn-n6w20rn****
@@ -635,49 +635,49 @@ export class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuota exte
   instanceId?: string;
   /**
    * @remarks
-   * The quota of Log Monitoring.
+   * The quota for log monitoring.
    */
   logMonitor?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMonitor;
   /**
    * @remarks
-   * The quota of alert phone call packages.
+   * The quota for alert phone call packages.
    */
   phone?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone;
   /**
    * @remarks
-   * The quota of alert text message packages.
+   * The quota for alert text message packages.
    */
   SMS?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS;
   /**
    * @remarks
-   * The quota of browser-based monitoring tasks.
+   * The quota for browser probing tasks.
    */
   siteMonitorBrowser?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorBrowser;
   /**
    * @remarks
-   * The quota of ECS detection points for site monitoring.
+   * The quota for ECS detection points in site monitoring.
    */
   siteMonitorEcsProbe?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorEcsProbe;
   /**
    * @remarks
-   * The quota of mobile monitoring tasks.
+   * The quota for mobile probing tasks.
    */
   siteMonitorMobile?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorMobile;
   /**
    * @remarks
-   * The quota of carrier detection points for site monitoring.
+   * The quota for carrier detection points in site monitoring.
    */
   siteMonitorOperatorProbe?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorOperatorProbe;
   /**
    * @remarks
-   * The quota of site monitoring tasks.
+   * The quota for site monitoring tasks.
    */
   siteMonitorTask?: DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorTask;
   /**
    * @remarks
    * The current edition of CloudMonitor. Valid values:
    * - free: Free Edition.
-   * - pro: Pro Edition.
+   * - pro: Professional Edition.
    * - cms_post: Pay-as-you-go.
    * 
    * @example
@@ -774,7 +774,7 @@ export class DescribeMonitorResourceQuotaAttributeResponseBody extends $dara.Mod
    * @remarks
    * The status code.
    * 
-   * > 200 indicates success.
+   * > A value of 200 indicates success.
    * 
    * @example
    * 200

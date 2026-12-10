@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateHostAvailabilityRequestAlertConfig extends $dara.Model {
   /**
    * @remarks
-   * The end time of the effective period for alerts.
+   * The end time of the effective period for alert notifications.
    * 
-   * The value must be an integer ranging from 0 to 23. Unit: hours. The value specifies the hour when the effective period ends. The actual end time is 00:00:00 of the specified hour. For example, if you set this parameter to 22, the effective period ends at 22:00:00. The time zone is UTC+8 (Beijing time).
+   * The value is an integer ranging from 0 to 23. Unit: hours. The value indicates the hour when the effective period ends. The actual end time is 00:00:00 of the specified hour. For example, if you set this parameter to 22, the effective period ends at 22:00:00. The time zone is UTC+8 (Beijing time).
    * 
    * > Note: If the current time is not within the effective time window, the system does not send alert notifications even if the threshold is exceeded.
    * 
@@ -17,18 +17,18 @@ export class CreateHostAvailabilityRequestAlertConfig extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The alert notification type. Valid values:
+   * The alert notification method. Valid values:
    * 
-   * <props="china">- 2: Phone call, text message, email, and DingTalk chatbot.
+   * <props="china">- 2: Phone call + text message + email + DingTalk chatbot.
    * 
-   * <props="china">- 1: Text message, email, and DingTalk chatbot.
+   * <props="china">- 1: Text message + email + DingTalk chatbot.
    * 
-   * <props="china">- 0: Email and DingTalk chatbot.
+   * <props="china">- 0: Email + DingTalk chatbot.
    * 
    * 
-   * <props="intl">0: Email and DingTalk chatbot.
+   * <props="intl">0: Email + DingTalk chatbot.
    * 
-   * <props="partner">0: Email and DingTalk chatbot.
+   * <props="partner">0: Email + DingTalk chatbot.
    * 
    * This parameter is required.
    * 
@@ -46,9 +46,9 @@ export class CreateHostAvailabilityRequestAlertConfig extends $dara.Model {
   silenceTime?: number;
   /**
    * @remarks
-   * The start time of the effective period for alerts.
+   * The start time of the effective period for alert notifications.
    * 
-   * The value must be an integer ranging from 0 to 23. Unit: hours. The value specifies the hour when the effective period starts. The actual start time is 00:00:00 of the specified hour. For example, if you set this parameter to 0, the effective period starts at 00:00:00. The time zone is UTC+8 (Beijing time).
+   * The value is an integer ranging from 0 to 23. Unit: hours. The value indicates the hour when the effective period starts. The actual start time is 00:00:00 of the specified hour. For example, if you set this parameter to 0, the effective period starts at 00:00:00. The time zone is UTC+8 (Beijing time).
    * 
    * > Note: If the current time is not within the effective time window, the system does not send alert notifications even if the threshold is exceeded.
    * 
@@ -96,7 +96,7 @@ export class CreateHostAvailabilityRequestAlertConfig extends $dara.Model {
 export class CreateHostAvailabilityRequestTaskOption extends $dara.Model {
   /**
    * @remarks
-   * The headers of the HTTP request. The format is `Parameter name:Parameter value`. Separate multiple headers with carriage returns. Example:
+   * The header of the HTTP request. The format is `Parameter name:Parameter value`. Separate multiple parameters with carriage returns. Example:
    * ```
    * params1:value1
    * params2:value2
@@ -123,8 +123,8 @@ export class CreateHostAvailabilityRequestTaskOption extends $dara.Model {
   /**
    * @remarks
    * The alert rule for matching the HTTP response content. Valid values:
-   * - true: An alert is triggered if the HTTP response content contains the specified string.
-   * - false: An alert is triggered if the HTTP response content does not contain the specified string.
+   * - true: An alert is triggered if the HTTP response content contains the specified alert rule.
+   * - false: An alert is triggered if the HTTP response content does not contain the specified alert rule.
    * 
    * > This parameter takes effect only when the probe type is HTTP.
    * 
@@ -152,7 +152,7 @@ export class CreateHostAvailabilityRequestTaskOption extends $dara.Model {
   httpResponseCharset?: string;
   /**
    * @remarks
-   * The content to be matched in the response.
+   * The content to match in the response.
    * 
    * @example
    * ok
@@ -226,7 +226,7 @@ export class CreateHostAvailabilityRequestTaskOption extends $dara.Model {
 export class CreateHostAvailabilityRequestAlertConfigEscalationList extends $dara.Model {
   /**
    * @remarks
-   * The aggregation method for the alert. Valid values of N: 1 to 21. Valid values vary based on the metric:
+   * The statistical method for the alert. Valid values of N: 1 to 21. Valid values for different metrics:
    * 
    * - HttpStatus: Value.
    * - HttpLatency: Average.
@@ -234,7 +234,7 @@ export class CreateHostAvailabilityRequestAlertConfigEscalationList extends $dar
    * - TelnetLatency: Average.
    * - PingLostRate: Average.
    * 
-   * > The aggregation method for status codes is the original value (Value). The aggregation method for response time or packet loss rate is the average value (Average).
+   * > The statistical method for status codes is the original value (Value), and the statistical method for response time or packet loss rate is the average value (Average).
    * 
    * @example
    * Value
@@ -318,15 +318,15 @@ export class CreateHostAvailabilityRequestAlertConfigEscalationList extends $dar
 export class CreateHostAvailabilityRequestAlertConfigTargetList extends $dara.Model {
   /**
    * @remarks
-   * The ARN of the resource. Format: `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. Parameter descriptions:
+   * The Alibaba Cloud Resource Name (ARN) of the resource. Format: `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. Parameter description:
    * 
-   * - {service abbreviation}: The abbreviation of the cloud service. Only Simple Message Queue (formerly MNS) is supported.
+   * - {service abbreviation}: The abbreviation of the Alibaba Cloud service. Only Simple Message Queue (formerly MNS) is supported.
    * 
    * - {userId}: The Alibaba Cloud account ID.
    * 
    * - {regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.
    * 
-   * - {resource type}: The type of the resource that accepts alert notifications. Valid values:
+   * - {resource type}: The type of the resource that accepts alerts. Valid values:
    * 
    *   - **queues**: queue.
    *   - **topics**: topic.
@@ -342,7 +342,7 @@ export class CreateHostAvailabilityRequestAlertConfigTargetList extends $dara.Mo
   arn?: string;
   /**
    * @remarks
-   * The ID of the alert trigger target.
+   * The ID of the alert target.
    * 
    * @example
    * 1
@@ -407,7 +407,7 @@ export class CreateHostAvailabilityRequest extends $dara.Model {
   alertConfigEscalationList?: CreateHostAvailabilityRequestAlertConfigEscalationList[];
   /**
    * @remarks
-   * The alert trigger targets.
+   * The alert targets.
    */
   alertConfigTargetList?: CreateHostAvailabilityRequestAlertConfigTargetList[];
   /**
@@ -424,10 +424,7 @@ export class CreateHostAvailabilityRequest extends $dara.Model {
    * @remarks
    * The list of ECS instances that initiate the probes. Valid values of N: 1 to 21.
    * 
-   * > You must set this parameter when TaskScope is set to GROUP_SPEC_INSTANCE.
-   * 
-   * @example
-   * i-absdfkwl321****
+   * > You must set this parameter when `TaskScope` is set to `GROUP_SPEC_INSTANCE`.
    */
   instanceList?: string[];
   regionId?: string;
@@ -445,7 +442,7 @@ export class CreateHostAvailabilityRequest extends $dara.Model {
    * @remarks
    * The probe scope of the availability monitoring task. Valid values:
    * 
-   * - GROUP: All ECS instances in the current application group are used as probes for the monitoring task.
+   * - GROUP: All Elastic Compute Service (ECS) instances in the current application group are used as probes for the monitoring task.
    * - GROUP_SPEC_INSTANCE: Specified ECS instances in the current application group are used as probes for the monitoring task. If you set this parameter to GROUP_SPEC_INSTANCE, you must also set the InstanceList parameter, which specifies the list of ECS instances that initiate the probes.
    * 
    * @example

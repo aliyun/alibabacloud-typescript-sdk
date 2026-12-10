@@ -50,7 +50,7 @@ export class DeleteSiteMonitorsResponseBody extends $dara.Model {
   data?: DeleteSiteMonitorsResponseBodyData;
   /**
    * @remarks
-   * The returned message. If the request succeeds, a success message is returned. If the request fails, the cause of the failure is returned, such as `TaskId not found`.
+   * The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned, such as `TaskId not found`.
    * 
    * @example
    * Request succeeded
@@ -58,7 +58,7 @@ export class DeleteSiteMonitorsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 123BCC5D-8B63-48EA-B747-9A8995BE7AA6

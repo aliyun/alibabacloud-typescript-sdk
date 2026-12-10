@@ -7,7 +7,7 @@ export class PutEventRuleResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * 
-   * >A value of 200 indicates success.
+   * > 200 indicates success.
    * 
    * @example
    * 200
@@ -15,7 +15,7 @@ export class PutEventRuleResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The number of rows affected when the event-triggered alert rule is created or modified.
+   * The number of affected rows returned when the event-triggered alert rule is created or modified.
    * 
    * @example
    * 1
@@ -39,11 +39,11 @@ export class PutEventRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful. Valid values:
+   * Indicates whether the operation is successful. Valid values:
    * 
-   * - true: The operation was successful.
+   * - true: successful
    * 
-   * - false: The operation failed.
+   * - false: failed
    * 
    * @example
    * true

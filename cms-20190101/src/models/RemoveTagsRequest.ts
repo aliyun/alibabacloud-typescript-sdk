@@ -6,7 +6,6 @@ export class RemoveTagsRequestTag extends $dara.Model {
   /**
    * @remarks
    * The tag key.
-   * 
    * > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
    * 
    * This parameter is required.
@@ -18,7 +17,6 @@ export class RemoveTagsRequestTag extends $dara.Model {
   /**
    * @remarks
    * The tag value.
-   * 
    * > You must specify both the tag key (`Tag.N.Key`) and the tag value (`Tag.N.Value`).
    * 
    * This parameter is required.
@@ -53,12 +51,9 @@ export class RemoveTagsRequestTag extends $dara.Model {
 export class RemoveTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the application group.
+   * The IDs of the application groups.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 12345
    */
   groupIds?: string[];
   regionId?: string;

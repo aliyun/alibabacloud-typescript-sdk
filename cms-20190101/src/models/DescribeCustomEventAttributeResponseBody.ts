@@ -67,7 +67,7 @@ export class DescribeCustomEventAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * A value of 200 indicates success.
+   * >A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -92,11 +92,11 @@ export class DescribeCustomEventAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
+   * Indicates whether the operation was successful. Valid values:
    * 
-   * - true: Successful.
+   * - true: The operation was successful.
    * 
-   * - false: Failed.
+   * - false: The operation failed.
    * 
    * @example
    * true

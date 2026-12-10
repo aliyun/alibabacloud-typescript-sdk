@@ -76,9 +76,9 @@ export class CreateInstantSiteMonitorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values:
-   * * true: Successful.
-   * * false: Failed.
+   * Indicates whether the operation was successful. Valid values:
+   * * true: The operation was successful.
+   * * false: The operation failed.
    * 
    * @example
    * true

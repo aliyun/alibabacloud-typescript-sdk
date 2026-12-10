@@ -20,9 +20,9 @@ export class DescribeSiteMonitorStatisticsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The beginning of the time range to query.
+   * The start timestamp.
    * 
-   * Unit: milliseconds. Default value: 1 hour before the current time.
+   * Unit: milliseconds. Default value: the time one hour before the current time.
    * 
    * @example
    * 1576142850527
@@ -32,7 +32,7 @@ export class DescribeSiteMonitorStatisticsRequest extends $dara.Model {
    * @remarks
    * The ID of the site monitoring task.
    * 
-   * For information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
+   * For more information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
    * 
    * This parameter is required.
    * 
@@ -44,8 +44,7 @@ export class DescribeSiteMonitorStatisticsRequest extends $dara.Model {
    * @remarks
    * The statistical period.
    * 
-   * 
-   * Unit: minutes. Default value: 1440 (1 day). Maximum value: 43200 (30 days).
+   * Unit: minutes. Default value: 1440, which indicates one day. Maximum value: 43200, which indicates 30 days.
    * 
    * @example
    * 1440

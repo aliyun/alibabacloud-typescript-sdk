@@ -18,7 +18,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
    * Unit: milliseconds.
    * 
    * > - You can only query the alert history of the last year.
-   * > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+   * > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
    * 
    * @example
    * 1609989009694
@@ -26,7 +26,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The alert type. Valid values:
+   * The Alarm Metric. Valid values:
    * 
    * - TRIGGERED: The alert is triggered.
    * - RESOLVED: The alert recovers.
@@ -37,12 +37,12 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The dimension for data aggregation, which is equivalent to the GROUP BY clause in SQL. Valid values:
-   * - `product`: Aggregates data by cloud service.
-   * - `level`: Aggregates data by alert level.
-   * - `groupId`: Aggregates data by application group.
-   * - `contactGroup`: Aggregates data by alert contact group.
-   * - `product,metricName`: Aggregates data by cloud service and metric.
+   * Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:
+   * - `product`: Statistics by cloud service.
+   * - `level`: Statistics by alert level.
+   * - `groupId`: Statistics by application group.
+   * - `contactGroup`: Statistics by alert contact group.
+   * - `product,metricName`: Statistics by cloud service and metric.
    * 
    * @example
    * product
@@ -58,7 +58,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The period for retrieving logs. Unit: minutes.
+   * The time period for retrieving logs. Unit: minutes.
    * 
    * @example
    * 360
@@ -92,7 +92,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
    * @remarks
    * The name of the metric.
    * 
-   * > For more information about the metrics of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * > For more information about the metrics of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * cpu_total
@@ -102,7 +102,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
    * @remarks
    * The namespace of the cloud service.
    * 
-   * > For more information about the namespaces of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+   * > For more information about the namespaces of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
    * 
    * @example
    * acs_ecs_dashboard
@@ -171,11 +171,11 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
    * - 1: Outside the effective period.
    * - 2: Mute epoch.
    * - 3: The host is restarting.
-   * - 4: Does not send alert notifications.
+   * - 4: Do not send alerts.
    * 
-   * <props="china">If the alert status is 0 and the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-   * <props="intl">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-   * <props="partner">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+   * <props="china">When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+   * <props="intl">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+   * <props="partner">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
    * 
    * @example
    * 0
@@ -183,7 +183,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
   sendStatus?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated. You do not need to specify this parameter.
+   * **[Deprecated]** This parameter is deprecated and can be ignored.
    * 
    * @example
    * None
@@ -198,7 +198,7 @@ export class DescribeAlertLogHistogramRequest extends $dara.Model {
    * Unit: milliseconds.
    * 
    * > - You can only query the alert history of the last year.
-   * > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+   * > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
    * 
    * @example
    * 1609988009694
