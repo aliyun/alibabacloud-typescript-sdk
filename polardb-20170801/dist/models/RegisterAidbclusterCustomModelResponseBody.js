@@ -36,7 +36,11 @@ class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
             modelName: 'ModelName',
             modelType: 'ModelType',
             ossPath: 'OssPath',
+            pfsInstanceId: 'PfsInstanceId',
+            pfsPath: 'PfsPath',
+            publicWeightId: 'PublicWeightId',
             requestId: 'RequestId',
+            source: 'Source',
         };
     }
     static types() {
@@ -48,7 +52,11 @@ class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
             modelName: 'string',
             modelType: 'string',
             ossPath: 'string',
+            pfsInstanceId: 'string',
+            pfsPath: 'string',
+            publicWeightId: 'string',
             requestId: 'string',
+            source: 'string',
         };
     }
     validate() {

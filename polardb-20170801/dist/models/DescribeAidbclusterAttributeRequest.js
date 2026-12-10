@@ -30,8 +30,11 @@ class DescribeAIDBClusterAttributeRequest extends $dara.Model {
     static names() {
         return {
             DBClusterId: 'DBClusterId',
+            modelSpaceName: 'ModelSpaceName',
             ownerAccount: 'OwnerAccount',
             ownerId: 'OwnerId',
+            pageNumber: 'PageNumber',
+            pageSize: 'PageSize',
             resourceOwnerAccount: 'ResourceOwnerAccount',
             resourceOwnerId: 'ResourceOwnerId',
         };
@@ -39,8 +42,11 @@ class DescribeAIDBClusterAttributeRequest extends $dara.Model {
     static types() {
         return {
             DBClusterId: 'string',
+            modelSpaceName: 'string',
             ownerAccount: 'string',
             ownerId: 'number',
+            pageNumber: 'number',
+            pageSize: 'number',
             resourceOwnerAccount: 'string',
             resourceOwnerId: 'number',
         };

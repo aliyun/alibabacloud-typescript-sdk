@@ -29,16 +29,24 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class DescribeAvailableModelsRequest extends $dara.Model {
     static names() {
         return {
+            deployForm: 'DeployForm',
             kubeType: 'KubeType',
+            modelName: 'ModelName',
             modelType: 'ModelType',
+            pricingOnly: 'PricingOnly',
             regionId: 'RegionId',
+            tuneArch: 'TuneArch',
         };
     }
     static types() {
         return {
+            deployForm: 'string',
             kubeType: 'string',
+            modelName: 'string',
             modelType: 'string',
+            pricingOnly: 'boolean',
             regionId: 'string',
+            tuneArch: 'string',
         };
     }
     validate() {

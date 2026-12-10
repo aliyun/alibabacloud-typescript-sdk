@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribePolarFsQuotaResponseBodyPolicyItems extends $dara.Model {
     /**
      * @remarks
-     * The time-to-live (TTL) for the access time. Unit: seconds.
+     * The time-to-live (TTL) corresponding to the access time. Unit: seconds.
      *
      * @example
      * 7200
@@ -10,7 +10,7 @@ export declare class DescribePolarFsQuotaResponseBodyPolicyItems extends $dara.M
     accessTTL?: number;
     /**
      * @remarks
-     * The time-to-live (TTL) for the change time. Unit: seconds.
+     * The TTL corresponding to the change time. Unit: seconds.
      *
      * @example
      * 7200
@@ -36,8 +36,8 @@ export declare class DescribePolarFsQuotaResponseBodyPolicyItems extends $dara.M
     enabled?: boolean;
     /**
      * @remarks
-     * The matching rule for excluding specific paths.
-     * - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+     * The matching rules for excluding specific paths.
+     * - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
      *
      * @example
      * NULL
@@ -62,7 +62,7 @@ export declare class DescribePolarFsQuotaResponseBodyPolicyItems extends $dara.M
     /**
      * @remarks
      * The wildcard pattern for matching paths.
-     * - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+     * - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
      *
      * @example
      * /a*
@@ -87,7 +87,7 @@ export declare class DescribePolarFsQuotaResponseBodyPolicyItems extends $dara.M
     /**
      * @remarks
      * The total capacity limit for files in the directory. Unit: GB.
-     * - Note: The value must be at least 1 GB.
+     * - Note: Not less than 1 GB.
      *
      * @example
      * 1
@@ -115,7 +115,7 @@ export declare class DescribePolarFsQuotaResponseBodyQuotaItems extends $dara.Mo
     capacity?: number;
     /**
      * @remarks
-     * The inode quota of the file system.
+     * The file system inode quota.
      *
      * @example
      * 100

@@ -10,7 +10,7 @@ export declare class DescribePolarFsMappingResponseBodyPathMappingItems extends 
     bucket?: string;
     /**
      * @remarks
-     * The AccessKey ID for the storage bucket.
+     * The AccessKey ID of the storage bucket.
      *
      * @example
      * LTAI5tExample1234
@@ -38,7 +38,7 @@ export declare class DescribePolarFsMappingResponseBodyPathMappingItems extends 
 export declare class DescribePolarFsMappingResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The default AccessKey ID for the instance.
+     * The default AccessKey ID at the instance level.
      *
      * @example
      * LTAI5tExample1234

@@ -55,10 +55,14 @@ class CreateAIDBClusterRequest extends $dara.Model {
             autoUseCoupon: 'AutoUseCoupon',
             capacity: 'Capacity',
             clientToken: 'ClientToken',
+            containerEnv: 'ContainerEnv',
             createPublicEndpoint: 'CreatePublicEndpoint',
             DBClusterDescription: 'DBClusterDescription',
             DBClusterId: 'DBClusterId',
             DBNodeClass: 'DBNodeClass',
+            deployForm: 'DeployForm',
+            directCommand: 'DirectCommand',
+            displayModelName: 'DisplayModelName',
             extension: 'Extension',
             inferenceEngine: 'InferenceEngine',
             kubeClusterId: 'KubeClusterId',
@@ -95,10 +99,14 @@ class CreateAIDBClusterRequest extends $dara.Model {
             autoUseCoupon: 'boolean',
             capacity: 'number',
             clientToken: 'string',
+            containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             createPublicEndpoint: 'string',
             DBClusterDescription: 'string',
             DBClusterId: 'string',
             DBNodeClass: 'string',
+            deployForm: 'string',
+            directCommand: 'string',
+            displayModelName: 'string',
             extension: 'string',
             inferenceEngine: 'string',
             kubeClusterId: 'string',
@@ -129,6 +137,9 @@ class CreateAIDBClusterRequest extends $dara.Model {
         };
     }
     validate() {
+        if (this.containerEnv) {
+            $dara.Model.validateMap(this.containerEnv);
+        }
         if (Array.isArray(this.timeSlices)) {
             $dara.Model.validateArray(this.timeSlices);
         }

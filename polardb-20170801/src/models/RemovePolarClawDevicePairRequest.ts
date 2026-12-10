@@ -15,7 +15,7 @@ export class RemovePolarClawDevicePairRequest extends $dara.Model {
   applicationId?: string;
   /**
    * @remarks
-   * The ID of the paired device to be removed. The physical device must first initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs, from which you can obtain the DeviceId. Pairing initiation cannot be completed solely through API calls.
+   * The ID of the paired device to remove. The physical device must first initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. You can obtain the DeviceId from this list. Pairing initiation cannot be completed by using API calls alone.
    * 
    * This parameter is required.
    * 

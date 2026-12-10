@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePolarFsMappingRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID. This parameter is required. If you do not specify this parameter, the API returns InvalidDBClusterId.Malformed (HTTP 400). You can call the DescribeDBClusters operation to query the cluster IDs within your account.
+   * The cluster ID. This parameter is required. If you do not specify this parameter, the API returns the InvalidDBClusterId.Malformed error (HTTP 400). You can call the DescribeDBClusters operation to query the cluster IDs within your account.
    * 
    * @example
    * pc-**************

@@ -43,7 +43,7 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The ID of the generated order.
+     * The generated order ID.
      *
      * @example
      * 2148126708*****
@@ -67,12 +67,20 @@ export declare class CreateApplicationResponseBody extends $dara.Model {
     resourceAvailable?: boolean;
     /**
      * @remarks
-     * The ID of the resource group.
+     * The resource group ID.
      *
      * @example
      * rg-********************
      */
     resourceGroupId?: string;
+    /**
+     * @remarks
+     * Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+     *
+     * @example
+     * true
+     */
+    useModelSpace?: boolean;
     static names(): {
         [key: string]: string;
     };

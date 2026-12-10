@@ -4,7 +4,7 @@ export declare class ModifyPolarFsInstanceDescriptionRequest extends $dara.Model
      * @remarks
      * The cluster ID.
      *
-     * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the specified region, including cluster IDs.
+     * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the target region, including cluster IDs.
      *
      * @example
      * pc-**************
@@ -22,7 +22,7 @@ export declare class ModifyPolarFsInstanceDescriptionRequest extends $dara.Model
     polarFsInstanceDescription?: string;
     /**
      * @remarks
-     * The PolarFS instance ID.
+     * The ID of the PolarFS instance.
      *
      * This parameter is required.
      *

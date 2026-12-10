@@ -29,7 +29,7 @@ export declare class DescribePolarFsQuotaRequest extends $dara.Model {
     polarFsInstanceId?: string;
     /**
      * @remarks
-     * The type of the quota to query.
+     * The type of quota to query.
      *
      * @example
      * quotaPolicy
@@ -39,7 +39,7 @@ export declare class DescribePolarFsQuotaRequest extends $dara.Model {
      * @remarks
      * The region ID.
      *
-     * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including the region IDs.
+     * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including region IDs.
      *
      * @example
      * cn-beijing

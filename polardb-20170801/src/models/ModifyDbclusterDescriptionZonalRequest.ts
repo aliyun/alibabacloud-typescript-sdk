@@ -13,7 +13,7 @@ export class ModifyDBClusterDescriptionZonalRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The cluster name. The cluster name must meet the following requirements:
+   * The cluster name. The name must meet the following requirements:
    * 
    * - It cannot start with `http://` or `https://`.
    * - It must be 2 to 256 characters in length.
@@ -28,7 +28,7 @@ export class ModifyDBClusterDescriptionZonalRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > Note: This API operation applies only to edge clusters. Edge clusters must be created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx) and can be queried by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.
+   * > Note: This API operation applies only to edge clusters. You must create an edge cluster by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx), and you can query it by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.
    * 
    * This parameter is required.
    * 

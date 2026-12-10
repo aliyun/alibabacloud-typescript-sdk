@@ -62,7 +62,7 @@ export declare class CheckPolarFsQuotaConsistencyResponseBody extends $dara.Mode
     polarFsInstanceId?: string;
     /**
      * @remarks
-     * The quota consistency check.
+     * The quota item.
      *
      * @example
      * {}

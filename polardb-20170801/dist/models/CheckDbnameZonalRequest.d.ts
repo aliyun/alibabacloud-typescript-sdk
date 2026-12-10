@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CheckDBNameZonalRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Standard PolarDB cluster IDs are not supported.
+     * The ID of the edge cluster. You must first create an edge cluster in the MyBase console, call DescribeDBClustersZonal to obtain the cluster ID, and then call CheckDBNameZonal. Regular PolarDB cluster IDs are not supported.
      *
      * This parameter is required.
      *

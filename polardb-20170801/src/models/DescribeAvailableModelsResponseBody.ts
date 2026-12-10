@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableModelsResponseBodyItemsGpuRequired extends $dara.Model {
   /**
    * @remarks
-   * The minimum number of GPUs.
+   * The minimum number of GPU cards.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeAvailableModelsResponseBodyItemsGpuRequired extends $dara.M
   gpuMinCount?: string;
   /**
    * @remarks
-   * The GPU model.
+   * The GPU card type.
    * 
    * @example
    * NVIDIA A10
@@ -45,7 +45,23 @@ export class DescribeAvailableModelsResponseBodyItemsGpuRequired extends $dara.M
 export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The container startup environment variables registered for the custom model.
+   * The registered foundation model.
+   * 
+   * @example
+   * qwen3.6-plus
+   */
+  baseModelName?: string;
+  /**
+   * @remarks
+   * The preview of the full startup command for the default deployment configuration of the model. After selecting the specification and engine, use the corresponding CommandPreview in DescribeModelClassList.
+   * 
+   * @example
+   * vllm serve /model/Qwen3-32B --tensor-parallel-size 4 --port 5000
+   */
+  commandPreview?: string;
+  /**
+   * @remarks
+   * The container startup environment variables of the custom model registration.
    * 
    * @example
    * {"HF_HOME":"/cache/hf"}
@@ -69,7 +85,23 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   customModelName?: string;
   /**
    * @remarks
-   * The deployment specifications registered for the custom model.
+   * The name of the source OSS bucket.
+   * 
+   * @example
+   * model-bucket
+   */
+  customOssBucketName?: string;
+  /**
+   * @remarks
+   * The path in the source OSS bucket.
+   * 
+   * @example
+   * /models
+   */
+  customOssBucketPath?: string;
+  /**
+   * @remarks
+   * The deployment specification of the custom model registration.
    * 
    * @example
    * polardb.gpu.gn8is.4xlarge
@@ -77,7 +109,15 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   DBInstanceClass?: string;
   /**
    * @remarks
-   * The direct startup command registered for the custom model.
+   * The default input range code returned by the model catalog. Do not infer this value.
+   * 
+   * @example
+   * 32k
+   */
+  defaultModelInputRange?: string;
+  /**
+   * @remarks
+   * The direct startup command of the custom model registration.
    * 
    * @example
    * python -m vllm.entrypoints.openai.api_server
@@ -101,7 +141,7 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The supported GPU models.
+   * The supported GPU card types.
    */
   gpuRequired?: DescribeAvailableModelsResponseBodyItemsGpuRequired[];
   /**
@@ -114,7 +154,7 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   imageImportStatus?: string;
   /**
    * @remarks
-   * The model service image address registered by the customer.
+   * The image address of the model service registered by the customer.
    * 
    * @example
    * registry.example.com/customer/model:v1
@@ -122,7 +162,7 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The inference engine registered for the custom model.
+   * The inference engine of the custom model registration.
    * 
    * @example
    * vllm
@@ -130,7 +170,7 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   inferenceEngine?: string;
   /**
    * @remarks
-   * The minimum CPU requirement.
+   * The minimum CPU.
    * 
    * @example
    * 8
@@ -138,12 +178,28 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   minimumCpu?: number;
   /**
    * @remarks
-   * The minimum memory requirement.
+   * The minimum memory.
    * 
    * @example
    * 16384
    */
   minimumMemory?: number;
+  /**
+   * @remarks
+   * The registration ID of the custom model.
+   * 
+   * @example
+   * 1024
+   */
+  modelId?: number;
+  /**
+   * @remarks
+   * The full list of input range codes returned by the model catalog.
+   * 
+   * @example
+   * ["32k","128k"]
+   */
+  modelInputRanges?: string[];
   /**
    * @remarks
    * The model name.
@@ -154,7 +210,7 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The startup parameters registered for the custom model.
+   * The startup parameters of the custom model registration.
    * 
    * @example
    * {"--max-model-len":"32768"}
@@ -168,6 +224,14 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
    * BERT
    */
   modelSeries?: string;
+  /**
+   * @remarks
+   * The model billing specification, which may differ from the deployed model name.
+   * 
+   * @example
+   * qwen3-32b
+   */
+  modelSpec?: string;
   /**
    * @remarks
    * The model type.
@@ -186,6 +250,54 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   ossPath?: string;
   /**
    * @remarks
+   * The ID of the AI cache instance for the PFS source.
+   * 
+   * @example
+   * pfs-example
+   */
+  pfsInstanceId?: string;
+  /**
+   * @remarks
+   * The absolute weight directory for the PFS source.
+   * 
+   * @example
+   * /weights/my-qwen
+   */
+  pfsPath?: string;
+  /**
+   * @remarks
+   * The model name in the public weight directory.
+   * 
+   * @example
+   * qwen3.6-plus
+   */
+  publicWeightId?: string;
+  /**
+   * @remarks
+   * The registered storage region.
+   * 
+   * @example
+   * cn-beijing
+   */
+  regionId?: string;
+  /**
+   * @remarks
+   * The registration version fingerprint of the model-level configuration. Pass this value as is to ExpectedRegistrationVersion when modifying the model-level configuration.
+   * 
+   * @example
+   * dd606c9aabc677d318dcd242e17418bd
+   */
+  registrationVersion?: string;
+  /**
+   * @remarks
+   * The weight source. Valid values: oss, pfs, and public.
+   * 
+   * @example
+   * pfs
+   */
+  source?: string;
+  /**
+   * @remarks
    * The supported GPU models.
    */
   supportedGpuModels?: string[];
@@ -199,10 +311,15 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
   tuneArch?: string;
   static names(): { [key: string]: string } {
     return {
+      baseModelName: 'BaseModelName',
+      commandPreview: 'CommandPreview',
       containerEnv: 'ContainerEnv',
       customImageSource: 'CustomImageSource',
       customModelName: 'CustomModelName',
+      customOssBucketName: 'CustomOssBucketName',
+      customOssBucketPath: 'CustomOssBucketPath',
       DBInstanceClass: 'DBInstanceClass',
+      defaultModelInputRange: 'DefaultModelInputRange',
       directCommand: 'DirectCommand',
       displayModelName: 'DisplayModelName',
       gmtModified: 'GmtModified',
@@ -212,11 +329,20 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
       inferenceEngine: 'InferenceEngine',
       minimumCpu: 'MinimumCpu',
       minimumMemory: 'MinimumMemory',
+      modelId: 'ModelId',
+      modelInputRanges: 'ModelInputRanges',
       modelName: 'ModelName',
       modelParams: 'ModelParams',
       modelSeries: 'ModelSeries',
+      modelSpec: 'ModelSpec',
       modelType: 'ModelType',
       ossPath: 'OssPath',
+      pfsInstanceId: 'PfsInstanceId',
+      pfsPath: 'PfsPath',
+      publicWeightId: 'PublicWeightId',
+      regionId: 'RegionId',
+      registrationVersion: 'RegistrationVersion',
+      source: 'Source',
       supportedGpuModels: 'SupportedGpuModels',
       tuneArch: 'TuneArch',
     };
@@ -224,10 +350,15 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      baseModelName: 'string',
+      commandPreview: 'string',
       containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       customImageSource: 'string',
       customModelName: 'string',
+      customOssBucketName: 'string',
+      customOssBucketPath: 'string',
       DBInstanceClass: 'string',
+      defaultModelInputRange: 'string',
       directCommand: 'string',
       displayModelName: 'string',
       gmtModified: 'string',
@@ -237,11 +368,20 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
       inferenceEngine: 'string',
       minimumCpu: 'number',
       minimumMemory: 'number',
+      modelId: 'number',
+      modelInputRanges: { 'type': 'array', 'itemType': 'string' },
       modelName: 'string',
       modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       modelSeries: 'string',
+      modelSpec: 'string',
       modelType: 'string',
       ossPath: 'string',
+      pfsInstanceId: 'string',
+      pfsPath: 'string',
+      publicWeightId: 'string',
+      regionId: 'string',
+      registrationVersion: 'string',
+      source: 'string',
       supportedGpuModels: { 'type': 'array', 'itemType': 'string' },
       tuneArch: 'string',
     };
@@ -253,6 +393,9 @@ export class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
     }
     if(Array.isArray(this.gpuRequired)) {
       $dara.Model.validateArray(this.gpuRequired);
+    }
+    if(Array.isArray(this.modelInputRanges)) {
+      $dara.Model.validateArray(this.modelInputRanges);
     }
     if(this.modelParams) {
       $dara.Model.validateMap(this.modelParams);

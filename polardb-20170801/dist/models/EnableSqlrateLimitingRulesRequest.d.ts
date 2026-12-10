@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class EnableSQLRateLimitingRulesRequest extends $dara.Model {
     /**
      * @remarks
-     * The cluster ID. Notes on invoking: The SQL throttling feature is supported only for clusters that have the database proxy enabled. Currently, the Oracle-compatible engine is verified to support this feature. For MySQL clusters, confirm whether the database proxy and the SQL throttling feature are enabled.
+     * The cluster ID. Usage notes: The SQL throttling feature is supported only for clusters that have the database proxy enabled. Currently, the Oracle-compatible engine is verified to support this feature. For MySQL clusters, confirm whether the database proxy and the SQL throttling feature are enabled.
      *
      * This parameter is required.
      *
@@ -14,8 +14,8 @@ export declare class EnableSQLRateLimitingRulesRequest extends $dara.Model {
      * @remarks
      * Specifies whether to enable or disable the specified SQL throttling rules. Valid values:
      *
-     * - **true**: enables the rules.
-     * - **false**: disables the rules.
+     * - **true**: Enables the rules.
+     * - **false**: Disables the rules.
      *
      * > This parameter takes effect only when **RuleNameList** is specified.
      *
@@ -31,7 +31,7 @@ export declare class EnableSQLRateLimitingRulesRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The names of the SQL throttling rules to enable or disable. You can specify multiple rule names for batch operations. Separate multiple names with commas (,).
+     * The names of the SQL throttling rules to be enabled. You can enter multiple rule names for batch queries. Separate multiple names with commas (,).
      *
      * > You can view all SQL throttling rule information, including rule names, on the **SQL Firewall** tab of the **Security Management** page in the cluster console.
      *

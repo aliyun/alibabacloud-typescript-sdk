@@ -55,6 +55,7 @@ class CreateApplicationResponseBody extends $dara.Model {
             requestId: 'RequestId',
             resourceAvailable: 'ResourceAvailable',
             resourceGroupId: 'ResourceGroupId',
+            useModelSpace: 'UseModelSpace',
         };
     }
     static types() {
@@ -66,6 +67,7 @@ class CreateApplicationResponseBody extends $dara.Model {
             requestId: 'string',
             resourceAvailable: 'boolean',
             resourceGroupId: 'string',
+            useModelSpace: 'boolean',
         };
     }
     validate() {

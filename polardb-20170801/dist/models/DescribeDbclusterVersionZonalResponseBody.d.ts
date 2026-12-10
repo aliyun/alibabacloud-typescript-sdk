@@ -30,7 +30,7 @@ export declare class DescribeDBClusterVersionZonalResponseBodyDBRevisionVersionL
     revisionVersionCode?: string;
     /**
      * @remarks
-     * The revision version number of the database engine.
+     * The revision version of the database engine.
      *
      * @example
      * 8.0.1.1.35.1
@@ -59,7 +59,7 @@ export declare class DescribeDBClusterVersionZonalResponseBodyProxyRevisionVersi
     /**
      * @remarks
      * The release type. Valid values:
-     * * **LTS**: Long-term support version.
+     * * **LTS**: Long-Term Support (LTS) version.
      * * **BETA**: Preview version.
      *
      * @example
@@ -104,7 +104,7 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     DBClusterId?: string;
     /**
      * @remarks
-     * The latest version of the database kernel engine.
+     * The latest database engine version.
      *
      * @example
      * 8.0.1.1.16
@@ -112,13 +112,13 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     DBLatestVersion?: string;
     /**
      * @remarks
-     * The minor version number of the database engine.
-     * * If `DBVersion` is **8.0**, valid values are:
+     * The minor version of the database engine.
+     * * When `DBVersion` is **8.0**, valid values are:
      *     * **8.0.2**
      *     * **8.0.1**
-     * * If `DBVersion` is **5.7**, the value is **5.7.28**.
+     * * When `DBVersion` is **5.7**, the value is **5.7.28**.
      *
-     * * If `DBVersion` is **5.6**, the value is **5.6.16**.
+     * * When `DBVersion` is **5.6**, the value is **5.6.16**.
      *
      * @example
      * 8.0.1
@@ -126,7 +126,7 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     DBMinorVersion?: string;
     /**
      * @remarks
-     * The revision version number of the database engine.
+     * The revision version of the database engine.
      *
      * @example
      * 8.0.1.1.7
@@ -139,13 +139,13 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     DBRevisionVersionList?: DescribeDBClusterVersionZonalResponseBodyDBRevisionVersionList[];
     /**
      * @remarks
-     * The major version number of the database engine. Valid values:
+     * The major version of the database engine. Valid values:
      *
-     * - 8.0
+     * - 8.0.
      *
-     * - 5.7
+     * - 5.7.
      *
-     * - 5.6
+     * - 5.6.
      *
      * @example
      * 5.6
@@ -169,11 +169,11 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     DBVersionStatus?: string;
     /**
      * @remarks
-     * Indicates whether the current database kernel engine version is the latest version. Valid values:
+     * Indicates whether the current database engine version is the latest version. Valid values:
      *
-     * - true
+     * - true.
      *
-     * - false
+     * - false.
      *
      * @example
      * true
@@ -181,11 +181,11 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     isLatestVersion?: string;
     /**
      * @remarks
-     * Indicates whether the current database kernel engine version is the latest version. Valid values:
+     * Indicates whether the current database engine version is the latest version. Valid values:
      *
-     * - true
+     * - true.
      *
-     * - false
+     * - false.
      *
      * @example
      * true
@@ -193,7 +193,7 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     isProxyLatestVersion?: string;
     /**
      * @remarks
-     * The latest version of PolarProxy.
+     * The latest PolarProxy version.
      *
      * @example
      * 2.4.17
@@ -201,7 +201,7 @@ export declare class DescribeDBClusterVersionZonalResponseBody extends $dara.Mod
     proxyLatestVersion?: string;
     /**
      * @remarks
-     * The version of PolarProxy.
+     * The PolarProxy version.
      *
      * @example
      * 2.4.15

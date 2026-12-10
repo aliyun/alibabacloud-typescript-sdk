@@ -30,7 +30,7 @@ export declare class DescribeDBClusterPriceRequestDBNodes extends $dara.Model {
 export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     /**
      * @remarks
-     * The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node Edition), ArchiveNormal (Archive Database Cluster Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).
+     * The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node), ArchiveNormal (Archive Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).
      *
      * @example
      * Normal
@@ -54,7 +54,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     DBNodeClass?: string;
     /**
      * @remarks
-     * The list of node IDs to delete. Used when ModifyType is set to DELETE.
+     * The list of node IDs to be deleted. Used when ModifyType is set to DELETE.
      *
      * @example
      * ["pi-***************"]
@@ -62,7 +62,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     DBNodeIds?: string[];
     /**
      * @remarks
-     * The number of nodes. Valid for the BUY scenario. This number includes read/write nodes. Minimum value: 1. Default value: 1.
+     * The number of nodes. Valid for the BUY scenario. This includes read/write nodes. Minimum value: 1. Default value: 1.
      *
      * @example
      * 2
@@ -91,7 +91,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     DBVersion?: string;
     /**
      * @remarks
-     * Specifies whether to enable the hot standby cluster. Valid values: ON and OFF. Valid for the BUY and specification change scenarios.
+     * Specifies whether to enable the hot standby cluster. Valid values: ON (enable) and OFF (disable). Valid for the BUY and specification change scenarios.
      *
      * @example
      * ON
@@ -99,7 +99,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     hotStandbyCluster?: string;
     /**
      * @remarks
-     * The modification type. Valid values: ADD (add nodes), DELETE (remove nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).
+     * The specification change direction. Valid values: ADD (add nodes), DELETE (delete nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).
      *
      * @example
      * UPGRADE
@@ -107,7 +107,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     modifyType?: string;
     /**
      * @remarks
-     * The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or remove nodes).
+     * The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or delete nodes).
      *
      * This parameter is required.
      *
@@ -125,7 +125,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     payType?: string;
     /**
      * @remarks
-     * The subscription period. Valid values: Month and Year.
+     * The purchase cycle. Valid values: Month and Year.
      *
      * @example
      * Month
@@ -151,7 +151,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The Serverless type. Valid value: AgileServerless.
+     * The Serverless type. Valid values: AgileServerless.
      *
      * @example
      * AgileServerless
@@ -167,7 +167,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     storageChargeType?: string;
     /**
      * @remarks
-     * The storage space. Unit: GB. Used for prepaid storage or storage specification change scenarios.
+     * The storage space, in GB. Used for prepaid storage or storage specification change scenarios.
      *
      * @example
      * 50
@@ -175,7 +175,7 @@ export declare class DescribeDBClusterPriceRequest extends $dara.Model {
     storageSpace?: string;
     /**
      * @remarks
-     * The storage type. Valid values: PSL5 (premium performance), PSL4 (standard performance), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.
+     * The storage type. Valid values: PSL5 (high-performance), PSL4 (standard), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.
      *
      * @example
      * PSL5

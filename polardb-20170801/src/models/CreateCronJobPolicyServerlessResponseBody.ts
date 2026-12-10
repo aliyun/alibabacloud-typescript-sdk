@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The action of the scheduled task. The value is fixed as `ModifyDBClusterServerlessConf`.
+   * The system-defined parameter. Valid value: **ModifyDBClusterServerlessConf**.
    * 
    * @example
    * ModifyDBClusterServerlessConf
@@ -13,7 +13,7 @@ export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The Cron expression.
+   * The cron expression.
    * 
    * @example
    * 0 0 8 * * ?
@@ -29,7 +29,7 @@ export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+   * The end time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
    * 
    * @example
    * 2021-04-07T04:00Z
@@ -53,7 +53,7 @@ export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 45D24263-7E3A-4140-9472-************
@@ -61,7 +61,7 @@ export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The start time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+   * The start time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
    * 
    * @example
    * 2020-05-01T00:00Z
@@ -69,11 +69,10 @@ export class CreateCronJobPolicyServerlessResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The status of the task. Valid values:
+   * The task status. Valid values:
    * 
-   * - `working`: The scheduled task is running.
-   * 
-   * - `finish`: The scheduled task is complete.
+   * * **working**: The periodic task is in effect.
+   * * **finish**: The periodic task is completed.
    * 
    * @example
    * working

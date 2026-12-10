@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DescribeAIDBClusterAttributeResponseBody = exports.DescribeAIDBClusterAttributeResponseBodyVolumes = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfig = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigTaints = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigLabels = exports.DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo = exports.DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices = exports.DescribeAIDBClusterAttributeResponseBodyEndpointList = exports.DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems = exports.DescribeAIDBClusterAttributeResponseBodyDBNodes = exports.DescribeAIDBClusterAttributeResponseBodyDBNodesSupportedApis = exports.DescribeAIDBClusterAttributeResponseBodyDBNodesChildVolumes = void 0;
+exports.DescribeAIDBClusterAttributeResponseBody = exports.DescribeAIDBClusterAttributeResponseBodyVolumes = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfig = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigTaints = exports.DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigLabels = exports.DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo = exports.DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices = exports.DescribeAIDBClusterAttributeResponseBodySupportedApis = exports.DescribeAIDBClusterAttributeResponseBodySecurityIPGroups = exports.DescribeAIDBClusterAttributeResponseBodyItems = exports.DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis = exports.DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes = exports.DescribeAIDBClusterAttributeResponseBodyEndpointList = exports.DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems = exports.DescribeAIDBClusterAttributeResponseBodyDBNodes = exports.DescribeAIDBClusterAttributeResponseBodyDBNodesSupportedApis = exports.DescribeAIDBClusterAttributeResponseBodyDBNodesChildVolumes = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class DescribeAIDBClusterAttributeResponseBodyDBNodesChildVolumes extends $dara.Model {
@@ -83,18 +83,32 @@ class DescribeAIDBClusterAttributeResponseBodyDBNodes extends $dara.Model {
         return {
             childVolumes: 'ChildVolumes',
             command: 'Command',
+            containerEnv: 'ContainerEnv',
             cpuCores: 'CpuCores',
             creationTime: 'CreationTime',
+            currentCapacity: 'CurrentCapacity',
+            customModelName: 'CustomModelName',
+            DBInstanceClass: 'DBInstanceClass',
+            DBInstanceStatus: 'DBInstanceStatus',
+            DBInstanceStatusDesc: 'DBInstanceStatusDesc',
             DBNodeClass: 'DBNodeClass',
             DBNodeDescription: 'DBNodeDescription',
             DBNodeId: 'DBNodeId',
             DBNodeStatus: 'DBNodeStatus',
+            dedicatedHostModel: 'DedicatedHostModel',
+            deployForm: 'DeployForm',
+            directCommand: 'DirectCommand',
+            displayModelName: 'DisplayModelName',
             GPU: 'GPU',
+            imageName: 'ImageName',
             linkIP: 'LinkIP',
             logIndex: 'LogIndex',
             memorySize: 'MemorySize',
+            modelId: 'ModelId',
             modelName: 'ModelName',
+            modelParams: 'ModelParams',
             modelSpaceName: 'ModelSpaceName',
+            modelType: 'ModelType',
             publicIp: 'PublicIp',
             supportedApis: 'SupportedApis',
             VNodeId: 'VNodeId',
@@ -107,18 +121,32 @@ class DescribeAIDBClusterAttributeResponseBodyDBNodes extends $dara.Model {
         return {
             childVolumes: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyDBNodesChildVolumes },
             command: 'string',
+            containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             cpuCores: 'string',
             creationTime: 'string',
+            currentCapacity: 'number',
+            customModelName: 'string',
+            DBInstanceClass: 'string',
+            DBInstanceStatus: 'string',
+            DBInstanceStatusDesc: 'string',
             DBNodeClass: 'string',
             DBNodeDescription: 'string',
             DBNodeId: 'string',
             DBNodeStatus: 'string',
+            dedicatedHostModel: 'boolean',
+            deployForm: 'string',
+            directCommand: 'string',
+            displayModelName: 'string',
             GPU: 'string',
+            imageName: 'string',
             linkIP: 'string',
             logIndex: 'string',
             memorySize: 'string',
+            modelId: 'any',
             modelName: 'string',
+            modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             modelSpaceName: 'string',
+            modelType: 'string',
             publicIp: 'string',
             supportedApis: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyDBNodesSupportedApis },
             VNodeId: 'string',
@@ -130,6 +158,12 @@ class DescribeAIDBClusterAttributeResponseBodyDBNodes extends $dara.Model {
     validate() {
         if (Array.isArray(this.childVolumes)) {
             $dara.Model.validateArray(this.childVolumes);
+        }
+        if (this.containerEnv) {
+            $dara.Model.validateMap(this.containerEnv);
+        }
+        if (this.modelParams) {
+            $dara.Model.validateMap(this.modelParams);
         }
         if (Array.isArray(this.supportedApis)) {
             $dara.Model.validateArray(this.supportedApis);
@@ -186,6 +220,203 @@ class DescribeAIDBClusterAttributeResponseBodyEndpointList extends $dara.Model {
     }
 }
 exports.DescribeAIDBClusterAttributeResponseBodyEndpointList = DescribeAIDBClusterAttributeResponseBodyEndpointList;
+class DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes extends $dara.Model {
+    static names() {
+        return {
+            mountPath: 'MountPath',
+            name: 'Name',
+            sizeGB: 'SizeGB',
+            storageCategory: 'StorageCategory',
+            storageType: 'StorageType',
+        };
+    }
+    static types() {
+        return {
+            mountPath: 'string',
+            name: 'string',
+            sizeGB: 'string',
+            storageCategory: 'string',
+            storageType: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes = DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes;
+class DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis extends $dara.Model {
+    static names() {
+        return {
+            apiName: 'ApiName',
+            generationMode: 'GenerationMode',
+            path: 'Path',
+            protocol: 'Protocol',
+        };
+    }
+    static types() {
+        return {
+            apiName: 'string',
+            generationMode: 'string',
+            path: 'string',
+            protocol: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis = DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis;
+class DescribeAIDBClusterAttributeResponseBodyItems extends $dara.Model {
+    static names() {
+        return {
+            childVolumes: 'ChildVolumes',
+            command: 'Command',
+            containerEnv: 'ContainerEnv',
+            cpuCores: 'CpuCores',
+            creationTime: 'CreationTime',
+            currentCapacity: 'CurrentCapacity',
+            customModelName: 'CustomModelName',
+            DBInstanceClass: 'DBInstanceClass',
+            DBInstanceStatus: 'DBInstanceStatus',
+            DBInstanceStatusDesc: 'DBInstanceStatusDesc',
+            DBNodeClass: 'DBNodeClass',
+            DBNodeDescription: 'DBNodeDescription',
+            DBNodeId: 'DBNodeId',
+            DBNodeStatus: 'DBNodeStatus',
+            dedicatedHostModel: 'DedicatedHostModel',
+            deployForm: 'DeployForm',
+            directCommand: 'DirectCommand',
+            displayModelName: 'DisplayModelName',
+            GPU: 'GPU',
+            imageName: 'ImageName',
+            linkIP: 'LinkIP',
+            logIndex: 'LogIndex',
+            memorySize: 'MemorySize',
+            modelId: 'ModelId',
+            modelName: 'ModelName',
+            modelParams: 'ModelParams',
+            modelSpaceName: 'ModelSpaceName',
+            modelType: 'ModelType',
+            publicIp: 'PublicIp',
+            supportedApis: 'SupportedApis',
+            VNodeId: 'VNodeId',
+            VPCId: 'VPCId',
+            vSwitchId: 'VSwitchId',
+            zoneId: 'ZoneId',
+        };
+    }
+    static types() {
+        return {
+            childVolumes: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes },
+            command: 'string',
+            containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+            cpuCores: 'string',
+            creationTime: 'string',
+            currentCapacity: 'number',
+            customModelName: 'string',
+            DBInstanceClass: 'string',
+            DBInstanceStatus: 'string',
+            DBInstanceStatusDesc: 'string',
+            DBNodeClass: 'string',
+            DBNodeDescription: 'string',
+            DBNodeId: 'string',
+            DBNodeStatus: 'string',
+            dedicatedHostModel: 'boolean',
+            deployForm: 'string',
+            directCommand: 'string',
+            displayModelName: 'string',
+            GPU: 'string',
+            imageName: 'string',
+            linkIP: 'string',
+            logIndex: 'string',
+            memorySize: 'string',
+            modelId: 'any',
+            modelName: 'string',
+            modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+            modelSpaceName: 'string',
+            modelType: 'string',
+            publicIp: 'string',
+            supportedApis: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis },
+            VNodeId: 'string',
+            VPCId: 'string',
+            vSwitchId: 'string',
+            zoneId: 'string',
+        };
+    }
+    validate() {
+        if (Array.isArray(this.childVolumes)) {
+            $dara.Model.validateArray(this.childVolumes);
+        }
+        if (this.containerEnv) {
+            $dara.Model.validateMap(this.containerEnv);
+        }
+        if (this.modelParams) {
+            $dara.Model.validateMap(this.modelParams);
+        }
+        if (Array.isArray(this.supportedApis)) {
+            $dara.Model.validateArray(this.supportedApis);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DescribeAIDBClusterAttributeResponseBodyItems = DescribeAIDBClusterAttributeResponseBodyItems;
+class DescribeAIDBClusterAttributeResponseBodySecurityIPGroups extends $dara.Model {
+    static names() {
+        return {
+            DBInstanceIPArrayAttribute: 'DBInstanceIPArrayAttribute',
+            DBInstanceIPArrayName: 'DBInstanceIPArrayName',
+            securityIps: 'SecurityIps',
+        };
+    }
+    static types() {
+        return {
+            DBInstanceIPArrayAttribute: 'string',
+            DBInstanceIPArrayName: 'string',
+            securityIps: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DescribeAIDBClusterAttributeResponseBodySecurityIPGroups = DescribeAIDBClusterAttributeResponseBodySecurityIPGroups;
+class DescribeAIDBClusterAttributeResponseBodySupportedApis extends $dara.Model {
+    static names() {
+        return {
+            apiName: 'ApiName',
+            generationMode: 'GenerationMode',
+            path: 'Path',
+            protocol: 'Protocol',
+        };
+    }
+    static types() {
+        return {
+            apiName: 'string',
+            generationMode: 'string',
+            path: 'string',
+            protocol: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DescribeAIDBClusterAttributeResponseBodySupportedApis = DescribeAIDBClusterAttributeResponseBodySupportedApis;
 class DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices extends $dara.Model {
     static names() {
         return {
@@ -332,9 +563,14 @@ class DescribeAIDBClusterAttributeResponseBody extends $dara.Model {
         return {
             aiNodeType: 'AiNodeType',
             apiKey: 'ApiKey',
+            baseModelName: 'BaseModelName',
             command: 'Command',
+            containerEnv: 'ContainerEnv',
             creationTime: 'CreationTime',
             currentCapacity: 'CurrentCapacity',
+            customModelName: 'CustomModelName',
+            customOssBucketName: 'CustomOssBucketName',
+            customOssBucketPath: 'CustomOssBucketPath',
             customOssPath: 'CustomOssPath',
             DBClusterDescription: 'DBClusterDescription',
             DBClusterId: 'DBClusterId',
@@ -343,28 +579,44 @@ class DescribeAIDBClusterAttributeResponseBody extends $dara.Model {
             DBNodes: 'DBNodes',
             DBVersion: 'DBVersion',
             dedicatedHostModel: 'DedicatedHostModel',
+            deployForm: 'DeployForm',
+            directCommand: 'DirectCommand',
+            displayModelName: 'DisplayModelName',
             ecsSecurityGroupId: 'EcsSecurityGroupId',
             endpointList: 'EndpointList',
+            engineMetricCollectEnabled: 'EngineMetricCollectEnabled',
             expireTime: 'ExpireTime',
             expired: 'Expired',
             gatewayId: 'GatewayId',
+            gpuMetricCollectEnabled: 'GpuMetricCollectEnabled',
+            imageName: 'ImageName',
             inferenceEngine: 'InferenceEngine',
             internalIp: 'InternalIp',
+            items: 'Items',
             KVCacheInstanceId: 'KVCacheInstanceId',
             kubeClusterId: 'KubeClusterId',
             lockMode: 'LockMode',
             maxQPM: 'MaxQPM',
             maxTPM: 'MaxTPM',
+            modelId: 'ModelId',
             modelName: 'ModelName',
+            modelParams: 'ModelParams',
             modelSpaceName: 'ModelSpaceName',
             modelType: 'ModelType',
+            ossPath: 'OssPath',
             payType: 'PayType',
+            pfsInstanceId: 'PfsInstanceId',
+            pfsPath: 'PfsPath',
             previousCustomOssPath: 'PreviousCustomOssPath',
             publicIp: 'PublicIp',
+            publicWeightId: 'PublicWeightId',
             regionId: 'RegionId',
             requestId: 'RequestId',
             runType: 'RunType',
+            securityIPGroups: 'SecurityIPGroups',
+            source: 'Source',
             storageType: 'StorageType',
+            supportedApis: 'SupportedApis',
             timeSlicesInfo: 'TimeSlicesInfo',
             timeSlicesType: 'TimeSlicesType',
             VPCId: 'VPCId',
@@ -379,9 +631,14 @@ class DescribeAIDBClusterAttributeResponseBody extends $dara.Model {
         return {
             aiNodeType: 'string',
             apiKey: 'string',
+            baseModelName: 'string',
             command: 'string',
+            containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             creationTime: 'string',
             currentCapacity: 'number',
+            customModelName: 'string',
+            customOssBucketName: 'string',
+            customOssBucketPath: 'string',
             customOssPath: 'string',
             DBClusterDescription: 'string',
             DBClusterId: 'string',
@@ -390,28 +647,44 @@ class DescribeAIDBClusterAttributeResponseBody extends $dara.Model {
             DBNodes: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyDBNodes },
             DBVersion: 'string',
             dedicatedHostModel: 'boolean',
+            deployForm: 'string',
+            directCommand: 'string',
+            displayModelName: 'string',
             ecsSecurityGroupId: 'string',
             endpointList: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyEndpointList },
+            engineMetricCollectEnabled: 'boolean',
             expireTime: 'string',
             expired: 'boolean',
             gatewayId: 'string',
+            gpuMetricCollectEnabled: 'boolean',
+            imageName: 'string',
             inferenceEngine: 'string',
             internalIp: 'string',
+            items: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodyItems },
             KVCacheInstanceId: 'string',
             kubeClusterId: 'string',
             lockMode: 'string',
             maxQPM: 'string',
             maxTPM: 'string',
+            modelId: 'any',
             modelName: 'string',
+            modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             modelSpaceName: 'string',
             modelType: 'string',
+            ossPath: 'string',
             payType: 'string',
+            pfsInstanceId: 'string',
+            pfsPath: 'string',
             previousCustomOssPath: 'string',
             publicIp: 'string',
+            publicWeightId: 'string',
             regionId: 'string',
             requestId: 'string',
             runType: 'string',
+            securityIPGroups: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodySecurityIPGroups },
+            source: 'string',
             storageType: 'string',
+            supportedApis: { 'type': 'array', 'itemType': DescribeAIDBClusterAttributeResponseBodySupportedApis },
             timeSlicesInfo: DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo,
             timeSlicesType: 'string',
             VPCId: 'string',
@@ -423,11 +696,26 @@ class DescribeAIDBClusterAttributeResponseBody extends $dara.Model {
         };
     }
     validate() {
+        if (this.containerEnv) {
+            $dara.Model.validateMap(this.containerEnv);
+        }
         if (Array.isArray(this.DBNodes)) {
             $dara.Model.validateArray(this.DBNodes);
         }
         if (Array.isArray(this.endpointList)) {
             $dara.Model.validateArray(this.endpointList);
+        }
+        if (Array.isArray(this.items)) {
+            $dara.Model.validateArray(this.items);
+        }
+        if (this.modelParams) {
+            $dara.Model.validateMap(this.modelParams);
+        }
+        if (Array.isArray(this.securityIPGroups)) {
+            $dara.Model.validateArray(this.securityIPGroups);
+        }
+        if (Array.isArray(this.supportedApis)) {
+            $dara.Model.validateArray(this.supportedApis);
         }
         if (this.timeSlicesInfo && typeof this.timeSlicesInfo.validate === 'function') {
             this.timeSlicesInfo.validate();

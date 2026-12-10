@@ -1,4 +1,48 @@
 import * as $dara from '@darabonba/typescript';
+export declare class ResizeAIDBClusterModelResponseBodyPricingPreview extends $dara.Model {
+    /**
+     * @remarks
+     * The currency of the quote.
+     *
+     * @example
+     * CNY
+     */
+    currency?: string;
+    /**
+     * @remarks
+     * The discounted monthly price for the current capacity, in CNY.
+     *
+     * @example
+     * 20700.00
+     */
+    currentPrice?: string;
+    /**
+     * @remarks
+     * The discounted monthly price for the planned capacity, in CNY.
+     *
+     * @example
+     * 20700.00
+     */
+    plannedPrice?: string;
+    /**
+     * @remarks
+     * The pricing cycle.
+     *
+     * @example
+     * month
+     */
+    pricingCycle?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class ResizeAIDBClusterModelResponseBody extends $dara.Model {
     /**
      * @remarks
@@ -18,7 +62,7 @@ export declare class ResizeAIDBClusterModelResponseBody extends $dara.Model {
     DBClusterId?: string;
     /**
      * @remarks
-     * Indicates whether this request performs only a capacity dry run.
+     * Indicates whether the current request performs a capacity trial run only.
      *
      * @example
      * true
@@ -26,7 +70,15 @@ export declare class ResizeAIDBClusterModelResponseBody extends $dara.Model {
     dryRun?: boolean;
     /**
      * @remarks
-     * The capacity that can be directly borrowed from the large pool without reshaping. This parameter is returned only when DryRun is set to true.
+     * The total planned capacity. This parameter may be returned for both trial runs and formal submissions. A null value indicates that planning is unavailable.
+     *
+     * @example
+     * 12500
+     */
+    plannedCapacity?: number;
+    /**
+     * @remarks
+     * The capacity that can be directly borrowed from the resource pool without reshaping. This parameter is returned only when DryRun is set to true.
      *
      * @example
      * 3000
@@ -34,12 +86,17 @@ export declare class ResizeAIDBClusterModelResponseBody extends $dara.Model {
     poolHitCapacity?: number;
     /**
      * @remarks
-     * The direct hit ratio of the large pool. Valid values: 0 to 1. This parameter is returned only when DryRun is set to true.
+     * The direct hit ratio of the resource pool. Valid values: 0 to 1. This parameter is returned only when DryRun is set to true.
      *
      * @example
      * 0.75
      */
     poolHitRatio?: number;
+    /**
+     * @remarks
+     * The monthly pricing preview for the current and planned capacities. This parameter is returned only when DryRun is set to true and a reliable quote is available.
+     */
+    pricingPreview?: ResizeAIDBClusterModelResponseBodyPricingPreview;
     /**
      * @remarks
      * The request ID.

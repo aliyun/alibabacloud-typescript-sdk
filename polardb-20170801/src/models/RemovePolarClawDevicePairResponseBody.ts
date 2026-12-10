@@ -21,7 +21,7 @@ export class RemovePolarClawDevicePairResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The unique identifier of the device.
+   * The unique device ID.
    * 
    * @example
    * device-mac-789

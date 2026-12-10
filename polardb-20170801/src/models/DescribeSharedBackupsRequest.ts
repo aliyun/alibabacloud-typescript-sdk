@@ -28,7 +28,7 @@ export class DescribeSharedBackupsRequest extends $dara.Model {
    * 
    * Separate multiple types with commas (,).
    * 
-   * > This parameter is required for the API call. Omitting it will result in an InvalidDBType.Malformed (HTTP 400) error.
+   * > This parameter is required for the call. Omitting it returns an InvalidDBType.Malformed (HTTP 400) error.
    * 
    * @example
    * MySQL,PostgreSQL,Oracle
@@ -46,7 +46,7 @@ export class DescribeSharedBackupsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Valid values: positive integers up to the maximum value of the Integer type. Default value: **1**.
+   * The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer type. Default value: **1**.
    * 
    * @example
    * 1
@@ -64,9 +64,9 @@ export class DescribeSharedBackupsRequest extends $dara.Model {
    * @remarks
    * The region ID.
    * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query the available regions for the target account, including region IDs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view the available regions for the target account, including region IDs.
    * 
-   * > This parameter is required for the API call. Omitting it may result in an InternalFailure (HTTP 500) error.
+   * > This parameter is required for the call. Omitting it may return an InternalFailure (HTTP 500) error.
    * 
    * @example
    * cn-hangzhou

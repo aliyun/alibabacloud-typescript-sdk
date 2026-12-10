@@ -23,17 +23,44 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ResizeAIDBClusterModelResponseBody = void 0;
+exports.ResizeAIDBClusterModelResponseBody = exports.ResizeAIDBClusterModelResponseBodyPricingPreview = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class ResizeAIDBClusterModelResponseBodyPricingPreview extends $dara.Model {
+    static names() {
+        return {
+            currency: 'Currency',
+            currentPrice: 'CurrentPrice',
+            plannedPrice: 'PlannedPrice',
+            pricingCycle: 'PricingCycle',
+        };
+    }
+    static types() {
+        return {
+            currency: 'string',
+            currentPrice: 'string',
+            plannedPrice: 'string',
+            pricingCycle: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ResizeAIDBClusterModelResponseBodyPricingPreview = ResizeAIDBClusterModelResponseBodyPricingPreview;
 class ResizeAIDBClusterModelResponseBody extends $dara.Model {
     static names() {
         return {
             currentCapacity: 'CurrentCapacity',
             DBClusterId: 'DBClusterId',
             dryRun: 'DryRun',
+            plannedCapacity: 'PlannedCapacity',
             poolHitCapacity: 'PoolHitCapacity',
             poolHitRatio: 'PoolHitRatio',
+            pricingPreview: 'PricingPreview',
             requestId: 'RequestId',
             requiredDelta: 'RequiredDelta',
             targetCapacity: 'TargetCapacity',
@@ -44,14 +71,19 @@ class ResizeAIDBClusterModelResponseBody extends $dara.Model {
             currentCapacity: 'number',
             DBClusterId: 'string',
             dryRun: 'boolean',
+            plannedCapacity: 'number',
             poolHitCapacity: 'number',
             poolHitRatio: 'number',
+            pricingPreview: ResizeAIDBClusterModelResponseBodyPricingPreview,
             requestId: 'string',
             requiredDelta: 'number',
             targetCapacity: 'number',
         };
     }
     validate() {
+        if (this.pricingPreview && typeof this.pricingPreview.validate === 'function') {
+            this.pricingPreview.validate();
+        }
         super.validate();
     }
     constructor(map) {

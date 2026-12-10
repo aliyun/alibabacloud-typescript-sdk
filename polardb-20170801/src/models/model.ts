@@ -4,6 +4,7 @@ export { ApprovePolarClawDevicePairResponseBodyDevice } from './ApprovePolarClaw
 export { BindPolarClawAgentResponseBodyBinding } from './BindPolarClawAgentResponseBody';
 export { CheckPolarFsQuotaConsistencyResponseBodyQuotaItem } from './CheckPolarFsQuotaConsistencyResponseBody';
 export { CreateAIDBClusterRequestTimeSlices } from './CreateAidbclusterRequest';
+export { CreateAIDBClusterShrinkRequestTimeSlices } from './CreateAidbclusterShrinkRequest';
 export { CreateAIDBClusterApiKeyResponseBodyApiKey } from './CreateAidbclusterApiKeyResponseBody';
 export { CreateAINodesRequestDBNodes } from './CreateAinodesRequest';
 export { CreateApplicationRequestAgenticDBBranchSpec } from './CreateApplicationRequest';
@@ -48,6 +49,11 @@ export { DescribeAIDBClusterAttributeResponseBodyDBNodesSupportedApis } from './
 export { DescribeAIDBClusterAttributeResponseBodyDBNodes } from './DescribeAidbclusterAttributeResponseBody';
 export { DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems } from './DescribeAidbclusterAttributeResponseBody';
 export { DescribeAIDBClusterAttributeResponseBodyEndpointList } from './DescribeAidbclusterAttributeResponseBody';
+export { DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes } from './DescribeAidbclusterAttributeResponseBody';
+export { DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis } from './DescribeAidbclusterAttributeResponseBody';
+export { DescribeAIDBClusterAttributeResponseBodyItems } from './DescribeAidbclusterAttributeResponseBody';
+export { DescribeAIDBClusterAttributeResponseBodySecurityIPGroups } from './DescribeAidbclusterAttributeResponseBody';
+export { DescribeAIDBClusterAttributeResponseBodySupportedApis } from './DescribeAidbclusterAttributeResponseBody';
 export { DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices } from './DescribeAidbclusterAttributeResponseBody';
 export { DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo } from './DescribeAidbclusterAttributeResponseBody';
 export { DescribeAIDBClusterAttributeResponseBodyVnodeKubernetesConfigLabels } from './DescribeAidbclusterAttributeResponseBody';
@@ -366,6 +372,7 @@ export { DescribeLogBackupPolicyResponseBodyAdvancedLogPolicies } from './Descri
 export { DescribeMaskingRulesResponseBodyData } from './DescribeMaskingRulesResponseBody';
 export { DescribeMetaListResponseBodyItems } from './DescribeMetaListResponseBody';
 export { DescribeModelApisResponseBodyItems } from './DescribeModelApisResponseBody';
+export { DescribeModelClassListResponseBodyItems } from './DescribeModelClassListResponseBody';
 export { DescribeModelServicesResponseBodyItems } from './DescribeModelServicesResponseBody';
 export { DescribeModifyParameterLogResponseBodyItems } from './DescribeModifyParameterLogResponseBody';
 export { DescribeNetworkChannelResponseBodyChannelInfos } from './DescribeNetworkChannelResponseBody';
@@ -476,6 +483,8 @@ export { ListTagResourcesResponseBodyTagResourcesTagResource } from './ListTagRe
 export { ListTagResourcesResponseBodyTagResources } from './ListTagResourcesResponseBody';
 export { ListTagResourcesForRegionResponseBodyTagResourcesTagResource } from './ListTagResourcesForRegionResponseBody';
 export { ListTagResourcesForRegionResponseBodyTagResources } from './ListTagResourcesForRegionResponseBody';
+export { ModifyAIDBClusterModelResponseBodyHeadDiffs } from './ModifyAidbclusterModelResponseBody';
+export { ModifyAIDBClusterModelResponseBodyWorkerDiffs } from './ModifyAidbclusterModelResponseBody';
 export { ModifyApplicationEndpointAddressRequestNewPorts } from './ModifyApplicationEndpointAddressRequest';
 export { ModifyApplicationParameterRequestParameters } from './ModifyApplicationParameterRequest';
 export { ModifyApplicationServerlessConfRequestServerlessConfList } from './ModifyApplicationServerlessConfRequest';
@@ -487,6 +496,7 @@ export { ModifyGlobalSecurityIPGroupNameResponseBodyGlobalSecurityIPGroup } from
 export { ModifyGlobalSecurityIPGroupRelationResponseBodyGlobalSecurityIPGroupRel } from './ModifyGlobalSecurityIpgroupRelationResponseBody';
 export { ModifyLogBackupPolicyRequestAdvancedLogPolicies } from './ModifyLogBackupPolicyRequest';
 export { MovePolarFsObjectsRequestObjectsToMove } from './MovePolarFsObjectsRequest';
+export { ResizeAIDBClusterModelResponseBodyPricingPreview } from './ResizeAidbclusterModelResponseBody';
 export { RetrievalKnowledgeBaseResponseBodyResultsImageResources } from './RetrievalKnowledgeBaseResponseBody';
 export { RetrievalKnowledgeBaseResponseBodyResults } from './RetrievalKnowledgeBaseResponseBody';
 export { RetryKnowledgeBaseFilesResponseBodyItems } from './RetryKnowledgeBaseFilesResponseBody';
@@ -525,6 +535,7 @@ export { UpdatePolarClawCronJobResponseBodyJobSchedule } from './UpdatePolarClaw
 export { UpdatePolarClawCronJobResponseBodyJobState } from './UpdatePolarClawCronJobResponseBody';
 export { UpdatePolarClawCronJobResponseBodyJob } from './UpdatePolarClawCronJobResponseBody';
 export { UpdatePolarClawSkillResponseBodyConfig } from './UpdatePolarClawSkillResponseBody';
+export { ItemsEngineConfigsValue } from './ItemsEngineConfigsValue';
 export { AbortDBClusterMigrationRequest } from './AbortDbclusterMigrationRequest';
 export { AbortDBClusterMigrationResponseBody } from './AbortDbclusterMigrationResponseBody';
 export { AbortDBClusterMigrationResponse } from './AbortDbclusterMigrationResponse';
@@ -624,6 +635,7 @@ export { ContinueDBClusterMigrationRequest } from './ContinueDbclusterMigrationR
 export { ContinueDBClusterMigrationResponseBody } from './ContinueDbclusterMigrationResponseBody';
 export { ContinueDBClusterMigrationResponse } from './ContinueDbclusterMigrationResponse';
 export { CreateAIDBClusterRequest } from './CreateAidbclusterRequest';
+export { CreateAIDBClusterShrinkRequest } from './CreateAidbclusterShrinkRequest';
 export { CreateAIDBClusterResponseBody } from './CreateAidbclusterResponseBody';
 export { CreateAIDBClusterResponse } from './CreateAidbclusterResponse';
 export { CreateAIDBClusterApiKeyRequest } from './CreateAidbclusterApiKeyRequest';
@@ -1473,6 +1485,9 @@ export { DescribeMetaListResponse } from './DescribeMetaListResponse';
 export { DescribeModelApisRequest } from './DescribeModelApisRequest';
 export { DescribeModelApisResponseBody } from './DescribeModelApisResponseBody';
 export { DescribeModelApisResponse } from './DescribeModelApisResponse';
+export { DescribeModelClassListRequest } from './DescribeModelClassListRequest';
+export { DescribeModelClassListResponseBody } from './DescribeModelClassListResponseBody';
+export { DescribeModelClassListResponse } from './DescribeModelClassListResponse';
 export { DescribeModelServicesRequest } from './DescribeModelServicesRequest';
 export { DescribeModelServicesResponseBody } from './DescribeModelServicesResponseBody';
 export { DescribeModelServicesResponse } from './DescribeModelServicesResponse';
@@ -1777,6 +1792,7 @@ export { ModifyAIDBClusterDescriptionRequest } from './ModifyAidbclusterDescript
 export { ModifyAIDBClusterDescriptionResponseBody } from './ModifyAidbclusterDescriptionResponseBody';
 export { ModifyAIDBClusterDescriptionResponse } from './ModifyAidbclusterDescriptionResponse';
 export { ModifyAIDBClusterModelRequest } from './ModifyAidbclusterModelRequest';
+export { ModifyAIDBClusterModelShrinkRequest } from './ModifyAidbclusterModelShrinkRequest';
 export { ModifyAIDBClusterModelResponseBody } from './ModifyAidbclusterModelResponseBody';
 export { ModifyAIDBClusterModelResponse } from './ModifyAidbclusterModelResponse';
 export { ModifyAIDBClusterTaskRequest } from './ModifyAidbclusterTaskRequest';

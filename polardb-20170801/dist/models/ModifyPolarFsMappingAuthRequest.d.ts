@@ -12,17 +12,17 @@ export declare class ModifyPolarFsMappingAuthRequest extends $dara.Model {
     bucket?: string;
     /**
      * @remarks
-     * The AccessKey ID of the storage bucket.
+     * The AccessKey ID of the bucket.
      *
      * This parameter is required.
      *
      * @example
-     * LTAI5tExampleAccessKeyId
+     * LTAI5tExam****ccessKeyId
      */
     bucketAccessKeyId?: string;
     /**
      * @remarks
-     * The AccessKey secret of the storage bucket.
+     * The AccessKey secret of the bucket.
      *
      * This parameter is required.
      *
@@ -32,7 +32,7 @@ export declare class ModifyPolarFsMappingAuthRequest extends $dara.Model {
     bucketAccessKeySecret?: string;
     /**
      * @remarks
-     * The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.
+     * The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.
      *
      * @example
      * pc-******************

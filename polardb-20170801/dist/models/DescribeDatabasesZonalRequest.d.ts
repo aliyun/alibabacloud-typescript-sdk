@@ -20,7 +20,7 @@ export declare class DescribeDatabasesZonalRequest extends $dara.Model {
     DBName?: string;
     /**
      * @remarks
-     * The maximum number of entries to return in this call.
+     * The maximum number of entries to return for the current request.
      *
      * @example
      * 10
@@ -38,7 +38,7 @@ export declare class DescribeDatabasesZonalRequest extends $dara.Model {
     ownerId?: number;
     /**
      * @remarks
-     * The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+     * The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
      *
      * @example
      * 1

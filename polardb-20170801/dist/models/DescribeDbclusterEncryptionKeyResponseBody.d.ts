@@ -18,9 +18,9 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     creator?: string;
     /**
      * @remarks
-     * The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+     * The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
      *
-     * - This field is empty if the key is not scheduled for deletion.
+     * - If you have not scheduled the key for deletion, this field is empty.
      *
      * @example
      * 2026-05-08T08:14:16Z
@@ -45,10 +45,8 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     /**
      * @remarks
      * The status of the key. Valid values:
-     *
      * - Enabled: The key is enabled.
-     *
-     * - Disabled: The key is not enabled.
+     * - Disabled: The key is disabled.
      *
      * @example
      * Enabled
@@ -57,10 +55,8 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     /**
      * @remarks
      * The type of the key. Valid values:
-     *
-     * - CMK: customer master key
-     *
-     * - ServiceKey: service key
+     * - CMK: Customer master key.
+     * - ServiceKey: Service key.
      *
      * @example
      * ServiceKey
@@ -68,7 +64,7 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     keyType?: string;
     /**
      * @remarks
-     * The purpose of the key.
+     * The usage of the key.
      *
      * @example
      * ENCRYPT/DECRYPT
@@ -76,7 +72,7 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     keyUsage?: string;
     /**
      * @remarks
-     * The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+     * The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
      *
      * @example
      * 2025-10-18T08:14:16Z
@@ -84,7 +80,7 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     materialExpireTime?: string;
     /**
      * @remarks
-     * The source of the key.
+     * The origin of the key.
      *
      * @example
      * Aliyun_KMS
@@ -92,11 +88,9 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
     origin?: string;
     /**
      * @remarks
-     * The service that uses the key. Valid values:
-     *
-     * - TDE: transparent data encryption (TDE).
-     *
-     * - DiskEncryption: disk encryption.
+     * The usage scenario of the key. Valid values:
+     * - TDE: Transparent data encryption.
+     * - DiskEncryption: Cloud disk encryption.
      *
      * @example
      * DiskEncryption
@@ -116,7 +110,7 @@ export declare class DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList
 export declare class DescribeDBClusterEncryptionKeyResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The list of keys.
+     * The list of encryption keys.
      */
     encryptionKeyList?: DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList[];
     /**

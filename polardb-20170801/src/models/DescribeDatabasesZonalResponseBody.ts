@@ -17,11 +17,11 @@ export class DescribeDatabasesZonalResponseBodyDatabasesAccounts extends $dara.M
    * @remarks
    * The permissions of the account. Valid values:
    * 
-   * * **ReadWrite**: read and write
-   * * **ReadOnly**: read-only 
-   * * **DMLOnly**: DML only
-   * * **DDLOnly**: DDL only
-   * * **ReadIndex**: read and index
+   * * **ReadWrite**: read and write permissions
+   * * **ReadOnly**: read-only permissions 
+   * * **DMLOnly**: DML-only permissions
+   * * **DDLOnly**: DDL-only permissions
+   * * **ReadIndex**: read-only and index permissions
    * 
    * @example
    * ReadOnly
@@ -43,8 +43,8 @@ export class DescribeDatabasesZonalResponseBodyDatabasesAccounts extends $dara.M
    * @remarks
    * The authorization status. Valid values: 
    * 
-   * - **Empowering**: The account is being authorized.
-   * - **Empowered**: The account is authorized.
+   * - **Empowering**: The authorization is in progress.
+   * - **Empowered**: The authorization is complete.
    * - **Removing**: The permissions are being revoked.
    * 
    * @example
@@ -135,7 +135,7 @@ export class DescribeDatabasesZonalResponseBodyDatabases extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.
+   * The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.
    * 
    * @example
    * 2
@@ -185,7 +185,7 @@ export class DescribeDatabasesZonalResponseBody extends $dara.Model {
   databases?: DescribeDatabasesZonalResponseBodyDatabases[];
   /**
    * @remarks
-   * The maximum number of entries to return in this call.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 10

@@ -30,8 +30,8 @@ export class DescribeSharedBackupsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The backup mode. Valid values: 
-   * * **Automated**: automatic backup
-   * * **Manual**: manual backup
+   * * **Automated**: automatic backup.
+   * * **Manual**: manual backup.
    * 
    * @example
    * Manual
@@ -74,8 +74,8 @@ export class DescribeSharedBackupsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The backup set level. Valid values:
-   * * **Level-1**: level-1 backup
-   * * **Level-2**: level-2 backup
+   * * **Level-1**: level-1 backup.
+   * * **Level-2**: level-2 backup.
    * 
    * @example
    * Level-2
@@ -116,8 +116,8 @@ export class DescribeSharedBackupsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * * **Postpaid**: pay-as-you-go
-   * * **Prepaid**: subscription
+   * * **Postpaid**: pay-as-you-go.
+   * * **Prepaid**: subscription.
    * 
    * @example
    * Postpaid
@@ -133,7 +133,7 @@ export class DescribeSharedBackupsResponseBodyItems extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The Serverless type. A value of **AgileServerless** indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
+   * The serverless type. A value of **AgileServerless** indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
    * 
    * @example
    * AgileServerless

@@ -29,6 +29,7 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class RegisterAIDBClusterCustomModelShrinkRequest extends $dara.Model {
     static names() {
         return {
+            baseModel: 'BaseModel',
             containerEnvShrink: 'ContainerEnv',
             customOssBucketName: 'CustomOssBucketName',
             customOssBucketPath: 'CustomOssBucketPath',
@@ -39,13 +40,18 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends $dara.Model {
             inferenceEngine: 'InferenceEngine',
             modelName: 'ModelName',
             modelParamsShrink: 'ModelParams',
+            pfsInstanceId: 'PfsInstanceId',
+            pfsPath: 'PfsPath',
+            publicWeightId: 'PublicWeightId',
             regionId: 'RegionId',
             registryPassword: 'RegistryPassword',
             registryUsername: 'RegistryUsername',
+            source: 'Source',
         };
     }
     static types() {
         return {
+            baseModel: 'string',
             containerEnvShrink: 'string',
             customOssBucketName: 'string',
             customOssBucketPath: 'string',
@@ -56,9 +62,13 @@ class RegisterAIDBClusterCustomModelShrinkRequest extends $dara.Model {
             inferenceEngine: 'string',
             modelName: 'string',
             modelParamsShrink: 'string',
+            pfsInstanceId: 'string',
+            pfsPath: 'string',
+            publicWeightId: 'string',
             regionId: 'string',
             registryPassword: 'string',
             registryUsername: 'string',
+            source: 'string',
         };
     }
     validate() {

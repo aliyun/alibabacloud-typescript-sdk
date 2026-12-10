@@ -10,7 +10,7 @@ export declare class GetLakebaseTenantTokenRequest extends $dara.Model {
     DBClusterId?: string;
     /**
      * @remarks
-     * The PolarFS instance ID. The CreationCategory of the instance must be basic (Basic Edition). Other categories are not supported by this operation.
+     * The ID of the PolarFS instance. The CreationCategory of the instance must be basic (Basic Edition). Other categories are not supported by this operation.
      *
      * This parameter is required.
      *

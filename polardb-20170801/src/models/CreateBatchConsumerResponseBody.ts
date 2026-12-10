@@ -13,7 +13,7 @@ export class CreateBatchConsumerResponseBodyItems extends $dara.Model {
   active?: boolean;
   /**
    * @remarks
-   * The complete API key. This value is returned only in this response.
+   * The complete API key. This value is returned only in the current response.
    * 
    * @example
    * 6c4b1f0317cd4fd7a5b446d3503d**
@@ -53,7 +53,7 @@ export class CreateBatchConsumerResponseBodyItems extends $dara.Model {
   budgetLimit?: number;
   /**
    * @remarks
-   * The ID of the budget policy. Each key has an independent budget policy.
+   * The ID of the budget policy. Each key has an independent policy.
    * 
    * @example
    * 023aacc1effc4b56bb154bfbec6ba9**
@@ -61,7 +61,7 @@ export class CreateBatchConsumerResponseBodyItems extends $dara.Model {
   budgetPolicyId?: string;
   /**
    * @remarks
-   * The used budget.
+   * The used quota.
    * 
    * @example
    * 0
@@ -77,7 +77,7 @@ export class CreateBatchConsumerResponseBodyItems extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the consumer.
    * 
    * @example
    * c-mqveroemc***
@@ -103,7 +103,7 @@ export class CreateBatchConsumerResponseBodyItems extends $dara.Model {
    * @remarks
    * The expiration time.
    * 
-   * The time is in ISO 8601 format and UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+   * The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
    * 
    * @example
    * 2025-06-25T09:37:10Z
@@ -251,7 +251,7 @@ export class CreateBatchConsumerResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A7E6A8FD-C50B-46B2-BA85-D8B8D3******

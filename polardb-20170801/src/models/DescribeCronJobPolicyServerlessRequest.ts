@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCronJobPolicyServerlessRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the serverless cluster.
+   * The ID of the Serverless cluster.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeCronJobPolicyServerlessRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The page number for paging in a paged query. Default value: 1.
    * 
    * @example
    * 1
@@ -33,13 +33,10 @@ export class DescribeCronJobPolicyServerlessRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of records to return on each page. Valid values:
-   * 
-   * - **30**
-   * 
-   * - **50**
-   * 
-   * - **100**
+   * The number of entries per page. Valid values:
+   * * **30**
+   * * **50**
+   * * **100**
    * 
    * Default value: **30**.
    * 

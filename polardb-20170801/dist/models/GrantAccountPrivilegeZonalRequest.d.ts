@@ -12,12 +12,12 @@ export declare class GrantAccountPrivilegeZonalRequest extends $dara.Model {
     accountName?: string;
     /**
      * @remarks
-     * The privileges of the account. Valid values:
-     * - ReadWrite: read and write
-     * - ReadOnly: read-only
-     * - DMLOnly: DML only
-     * - DDLOnly: DDL only
-     * - ReadIndex: read-only and index
+     * The permissions of the account. Valid values:
+     * - ReadWrite: Read and write.
+     * - ReadOnly: Read-only.
+     * - DMLOnly: DML only.
+     * - DDLOnly: DDL only.
+     * - ReadIndex: Read and index.
      *
      * This parameter is required.
      *
@@ -27,7 +27,7 @@ export declare class GrantAccountPrivilegeZonalRequest extends $dara.Model {
     accountPrivilege?: string;
     /**
      * @remarks
-     * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token is case-sensitive and up to 64 ASCII characters in length.
+     * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
      *
      * @example
      * 6000170000591aed949d0f5********************
@@ -35,7 +35,7 @@ export declare class GrantAccountPrivilegeZonalRequest extends $dara.Model {
     clientToken?: string;
     /**
      * @remarks
-     * The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying EnsRegionId.
+     * The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying the EnsRegionId parameter.
      *
      * This parameter is required.
      *
@@ -45,7 +45,7 @@ export declare class GrantAccountPrivilegeZonalRequest extends $dara.Model {
     DBClusterId?: string;
     /**
      * @remarks
-     * The name of the database to which privileges are granted. You can grant privileges to one or more databases at a time. Separate multiple database names with commas (,).
+     * The name of the database to which you want to grant permissions. You can grant permissions on one or more databases at a time. Separate multiple database names with commas (,).
      *
      * This parameter is required.
      *

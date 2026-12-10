@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   /**
    * @remarks
-   * The startup environment variables of the container. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
+   * The foundation model. Required for new registrations. If omitted during an update, the original value is retained.
+   * 
+   * @example
+   * qwen3.6-plus
+   */
+  baseModel?: string;
+  /**
+   * @remarks
+   * The container startup environment variables. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.
    * 
    * @example
    * {"HF_HOME":"/cache/hf","EMPTY_VALUE":""}
@@ -13,9 +21,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   containerEnv?: { [key: string]: string };
   /**
    * @remarks
-   * The name of the OSS bucket.
-   * 
-   * This parameter is required.
+   * The name of the OSS bucket. Required only when Source is set to oss.
    * 
    * @example
    * my-model-bucket
@@ -23,9 +29,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   customOssBucketName?: string;
   /**
    * @remarks
-   * The path of the model in the OSS bucket.
-   * 
-   * This parameter is required.
+   * The model path in the OSS bucket. Required only when Source is set to oss. The path must start with a forward slash (/).
    * 
    * @example
    * models/qwen3
@@ -33,7 +37,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   customOssBucketPath?: string;
   /**
    * @remarks
-   * The GPU instance type used for model deployment. This parameter is required when configuring deployment parameters.
+   * The GPU instance type used for model deployment. Required when configuring deployment parameters.
    * 
    * @example
    * polardb.gpu.gn8is.4xlarge
@@ -49,7 +53,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   directCommand?: string;
   /**
    * @remarks
-   * The display name in the candidate list and the initial client invocation name.
+   * The display name in the candidate list and the initial name for client invocation.
    * 
    * @example
    * my-qwen3
@@ -57,7 +61,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   displayModelName?: string;
   /**
    * @remarks
-   * The full reference of the custom inference image, in the format of registry/repository:tag.
+   * The full reference of the customer-owned inference image, in the format of registry/repository:tag.
    * 
    * @example
    * registry.example.com/customer/model:v1
@@ -65,7 +69,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The inference engine. This parameter is required when configuring deployment parameters. Valid values: vllm and sglang.
+   * The inference engine. Required when configuring deployment parameters. Valid values: vllm and sglang.
    * 
    * @example
    * vllm
@@ -73,7 +77,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   inferenceEngine?: string;
   /**
    * @remarks
-   * The registration key and directory name of the custom model.
+   * The custom model registration key and model directory name.
    * 
    * This parameter is required.
    * 
@@ -83,12 +87,36 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The startup parameters of the model. Parameter keys must start with --.
+   * The model startup parameters. Parameter keys must start with --.
    * 
    * @example
    * {"--max-model-len":"32768"}
    */
   modelParams?: { [key: string]: string };
+  /**
+   * @remarks
+   * The ID of the AI cache instance for the PFS source.
+   * 
+   * @example
+   * pfs-example
+   */
+  pfsInstanceId?: string;
+  /**
+   * @remarks
+   * The absolute weight directory for the PFS source.
+   * 
+   * @example
+   * /weights/my-qwen
+   */
+  pfsPath?: string;
+  /**
+   * @remarks
+   * The exact model name in the public weight directory.
+   * 
+   * @example
+   * qwen3.6-plus
+   */
+  publicWeightId?: string;
   /**
    * @remarks
    * The region ID.
@@ -101,7 +129,7 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The password or temporary token for the image repository. This parameter is required when ImageName is specified.
+   * The password or temporary token for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the username.
    * 
    * @example
    * temporary-token
@@ -109,14 +137,23 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
   registryPassword?: string;
   /**
    * @remarks
-   * The username for the image repository. This parameter is required when ImageName is specified.
+   * The username for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the password.
    * 
    * @example
    * temporary-user
    */
   registryUsername?: string;
+  /**
+   * @remarks
+   * The source of the model weights. Valid values: oss, pfs, and public. If omitted, the default value is oss.
+   * 
+   * @example
+   * pfs
+   */
+  source?: string;
   static names(): { [key: string]: string } {
     return {
+      baseModel: 'BaseModel',
       containerEnv: 'ContainerEnv',
       customOssBucketName: 'CustomOssBucketName',
       customOssBucketPath: 'CustomOssBucketPath',
@@ -127,14 +164,19 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
       inferenceEngine: 'InferenceEngine',
       modelName: 'ModelName',
       modelParams: 'ModelParams',
+      pfsInstanceId: 'PfsInstanceId',
+      pfsPath: 'PfsPath',
+      publicWeightId: 'PublicWeightId',
       regionId: 'RegionId',
       registryPassword: 'RegistryPassword',
       registryUsername: 'RegistryUsername',
+      source: 'Source',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      baseModel: 'string',
       containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       customOssBucketName: 'string',
       customOssBucketPath: 'string',
@@ -145,9 +187,13 @@ export class RegisterAIDBClusterCustomModelRequest extends $dara.Model {
       inferenceEngine: 'string',
       modelName: 'string',
       modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      pfsInstanceId: 'string',
+      pfsPath: 'string',
+      publicWeightId: 'string',
       regionId: 'string',
       registryPassword: 'string',
       registryUsername: 'string',
+      source: 'string',
     };
   }
 

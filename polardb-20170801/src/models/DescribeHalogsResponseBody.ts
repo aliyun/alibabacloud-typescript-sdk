@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHALogsResponseBodyHaLogItems extends $dara.Model {
   /**
    * @remarks
-   * The switchover cause code.
+   * The cause code of the switchover.
    * 
    * @example
    * Platform.Ha.AuroraService.ManualOperations
@@ -13,7 +13,7 @@ export class DescribeHALogsResponseBodyHaLogItems extends $dara.Model {
   switchCauseCode?: string;
   /**
    * @remarks
-   * The switchover cause.
+   * The cause of the switchover.
    * 
    * @example
    * Platform.Ha.ManuallyTriggered
@@ -23,7 +23,7 @@ export class DescribeHALogsResponseBodyHaLogItems extends $dara.Model {
    * @remarks
    * The end time of the switchover.
    * 
-   * The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+   * The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
    * 
    * @example
    * 2025-05-20T03:09:56Z
@@ -41,7 +41,7 @@ export class DescribeHALogsResponseBodyHaLogItems extends $dara.Model {
    * @remarks
    * The start time of the switchover.
    * 
-   * The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+   * The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
    * 
    * @example
    * 2025-05-20T03:09:45Z
@@ -98,14 +98,14 @@ export class DescribeHALogsResponseBody extends $dara.Model {
   DBInstanceType?: string;
   /**
    * @remarks
-   * The list of primary/secondary switchover logs.
+   * The primary/secondary switchover log list.
    */
   haLogItems?: DescribeHALogsResponseBodyHaLogItems[];
   /**
    * @remarks
    * Indicates whether primary/secondary switchover records exist. Valid values:
-   * - **1**: No records exist.
-   * - **0**: Records exist.
+   * - **1**: The records do not exist.
+   * - **0**: The records exist.
    * 
    * @example
    * 1
@@ -121,7 +121,7 @@ export class DescribeHALogsResponseBody extends $dara.Model {
   itemsNumbers?: number;
   /**
    * @remarks
-   * The page number. The value is a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.
+   * The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
    * 
    * @example
    * 1

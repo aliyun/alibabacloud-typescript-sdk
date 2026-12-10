@@ -29,27 +29,55 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class ModifyAIDBClusterModelRequest extends $dara.Model {
     static names() {
         return {
+            customOssBucketName: 'CustomOssBucketName',
+            customOssBucketPath: 'CustomOssBucketPath',
             DBClusterId: 'DBClusterId',
+            directCommand: 'DirectCommand',
             displayModelName: 'DisplayModelName',
             dryRun: 'DryRun',
+            environmentVariables: 'EnvironmentVariables',
+            expectedRegistrationVersion: 'ExpectedRegistrationVersion',
             modelName: 'ModelName',
             regionId: 'RegionId',
+            registryPassword: 'RegistryPassword',
+            registryUsername: 'RegistryUsername',
+            removeEnvironmentVariables: 'RemoveEnvironmentVariables',
+            resetInstanceOverride: 'ResetInstanceOverride',
             restartMode: 'RestartMode',
+            scope: 'Scope',
+            userImage: 'UserImage',
             workerBatchSize: 'WorkerBatchSize',
         };
     }
     static types() {
         return {
+            customOssBucketName: 'string',
+            customOssBucketPath: 'string',
             DBClusterId: 'string',
+            directCommand: 'string',
             displayModelName: 'string',
             dryRun: 'boolean',
+            environmentVariables: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+            expectedRegistrationVersion: 'string',
             modelName: 'string',
             regionId: 'string',
+            registryPassword: 'string',
+            registryUsername: 'string',
+            removeEnvironmentVariables: { 'type': 'array', 'itemType': 'string' },
+            resetInstanceOverride: 'boolean',
             restartMode: 'string',
+            scope: 'string',
+            userImage: 'string',
             workerBatchSize: 'number',
         };
     }
     validate() {
+        if (this.environmentVariables) {
+            $dara.Model.validateMap(this.environmentVariables);
+        }
+        if (Array.isArray(this.removeEnvironmentVariables)) {
+            $dara.Model.validateArray(this.removeEnvironmentVariables);
+        }
         super.validate();
     }
     constructor(map) {

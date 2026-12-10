@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableAIDBClusterDatasetServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the dataset management service.
+   * The dataset management service instance ID.
    * 
    * @example
    * pcs-2ze26***

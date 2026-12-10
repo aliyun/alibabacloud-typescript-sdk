@@ -24,7 +24,7 @@ export declare class CheckPolarFsQuotaConsistencyRequest extends $dara.Model {
     enableStrictCalculate?: boolean;
     /**
      * @remarks
-     * The directory.
+     * The directory path.
      *
      * @example
      * /test

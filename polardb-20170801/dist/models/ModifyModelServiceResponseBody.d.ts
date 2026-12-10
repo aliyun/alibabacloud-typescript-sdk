@@ -10,7 +10,7 @@ export declare class ModifyModelServiceResponseBody extends $dara.Model {
     modelServiceId?: string;
     /**
      * @remarks
-     * Id of the request
+     * The request ID.
      *
      * @example
      * 6A2EE5B4-CC9F-46E1-A747-E43BC9******
@@ -18,7 +18,7 @@ export declare class ModifyModelServiceResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The model service status.
+     * The status of the model service.
      *
      * @example
      * Enable

@@ -95,7 +95,7 @@ export class DescribeDBClusterPriceResponseBodyPriceInfo extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The discount amount.
+   * The discount.
    * 
    * @example
    * 1978.2
@@ -222,7 +222,7 @@ export class DescribeDBClusterPriceResponseBody extends $dara.Model {
   orderType?: string;
   /**
    * @remarks
-   * The pricing details.
+   * The detailed pricing information.
    */
   priceInfo?: DescribeDBClusterPriceResponseBodyPriceInfo;
   /**
@@ -236,7 +236,7 @@ export class DescribeDBClusterPriceResponseBody extends $dara.Model {
   rules?: DescribeDBClusterPriceResponseBodyRules;
   /**
    * @remarks
-   * Indicates whether discounts are allowed.
+   * Specifies whether discounts are allowed.
    * 
    * @example
    * False

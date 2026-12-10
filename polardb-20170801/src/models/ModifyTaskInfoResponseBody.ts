@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyTaskInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the task modification fails.
+   * The error code returned when the task update fails.
    * 
    * @example
    * InvalidParameter
@@ -13,7 +13,7 @@ export class ModifyTaskInfoResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The ID of the task that failed to be modified.
+   * The ID of the task that failed to be updated.
    * 
    * @example
    * 32077061
@@ -29,7 +29,7 @@ export class ModifyTaskInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of successfully modified tasks.
+   * The number of tasks that were successfully updated.
    * 
    * @example
    * 1

@@ -13,7 +13,7 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   created?: boolean;
   /**
    * @remarks
-   * The display name and the initial client invocation name.
+   * The display name and the initial name for client invocation.
    * 
    * @example
    * my-qwen3
@@ -21,7 +21,7 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   displayModelName?: string;
   /**
    * @remarks
-   * The import status of the image. The initial value is Importing after the image is registered.
+   * The image import status. The initial value is Importing after registration with an image.
    * 
    * @example
    * Importing
@@ -29,7 +29,7 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   imageImportStatus?: string;
   /**
    * @remarks
-   * The ID of the model registration.
+   * The model registration ID.
    * 
    * @example
    * 123456
@@ -37,7 +37,7 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   modelId?: number;
   /**
    * @remarks
-   * The registration key of the custom model.
+   * The custom model registration key.
    * 
    * @example
    * Qwen3-32B
@@ -45,7 +45,7 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The type of the model.
+   * The model type.
    * 
    * @example
    * custom
@@ -61,12 +61,44 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
   ossPath?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the AI cache instance for the PFS source.
+   * 
+   * @example
+   * pfs-example
+   */
+  pfsInstanceId?: string;
+  /**
+   * @remarks
+   * The absolute weight directory for the PFS source.
+   * 
+   * @example
+   * /weights/my-qwen
+   */
+  pfsPath?: string;
+  /**
+   * @remarks
+   * The model name in the public weight directory.
+   * 
+   * @example
+   * qwen3.6-plus
+   */
+  publicWeightId?: string;
+  /**
+   * @remarks
+   * The request ID.
    * 
    * @example
    * 3AA6E0E4-1234-5678-90AB-1234567890AB
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The effective weight source.
+   * 
+   * @example
+   * pfs
+   */
+  source?: string;
   static names(): { [key: string]: string } {
     return {
       created: 'Created',
@@ -76,7 +108,11 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
       modelName: 'ModelName',
       modelType: 'ModelType',
       ossPath: 'OssPath',
+      pfsInstanceId: 'PfsInstanceId',
+      pfsPath: 'PfsPath',
+      publicWeightId: 'PublicWeightId',
       requestId: 'RequestId',
+      source: 'Source',
     };
   }
 
@@ -89,7 +125,11 @@ export class RegisterAIDBClusterCustomModelResponseBody extends $dara.Model {
       modelName: 'string',
       modelType: 'string',
       ossPath: 'string',
+      pfsInstanceId: 'string',
+      pfsPath: 'string',
+      publicWeightId: 'string',
       requestId: 'string',
+      source: 'string',
     };
   }
 

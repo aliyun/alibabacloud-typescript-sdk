@@ -50,10 +50,15 @@ exports.DescribeAvailableModelsResponseBodyItemsGpuRequired = DescribeAvailableM
 class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
     static names() {
         return {
+            baseModelName: 'BaseModelName',
+            commandPreview: 'CommandPreview',
             containerEnv: 'ContainerEnv',
             customImageSource: 'CustomImageSource',
             customModelName: 'CustomModelName',
+            customOssBucketName: 'CustomOssBucketName',
+            customOssBucketPath: 'CustomOssBucketPath',
             DBInstanceClass: 'DBInstanceClass',
+            defaultModelInputRange: 'DefaultModelInputRange',
             directCommand: 'DirectCommand',
             displayModelName: 'DisplayModelName',
             gmtModified: 'GmtModified',
@@ -63,21 +68,35 @@ class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
             inferenceEngine: 'InferenceEngine',
             minimumCpu: 'MinimumCpu',
             minimumMemory: 'MinimumMemory',
+            modelId: 'ModelId',
+            modelInputRanges: 'ModelInputRanges',
             modelName: 'ModelName',
             modelParams: 'ModelParams',
             modelSeries: 'ModelSeries',
+            modelSpec: 'ModelSpec',
             modelType: 'ModelType',
             ossPath: 'OssPath',
+            pfsInstanceId: 'PfsInstanceId',
+            pfsPath: 'PfsPath',
+            publicWeightId: 'PublicWeightId',
+            regionId: 'RegionId',
+            registrationVersion: 'RegistrationVersion',
+            source: 'Source',
             supportedGpuModels: 'SupportedGpuModels',
             tuneArch: 'TuneArch',
         };
     }
     static types() {
         return {
+            baseModelName: 'string',
+            commandPreview: 'string',
             containerEnv: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             customImageSource: 'string',
             customModelName: 'string',
+            customOssBucketName: 'string',
+            customOssBucketPath: 'string',
             DBInstanceClass: 'string',
+            defaultModelInputRange: 'string',
             directCommand: 'string',
             displayModelName: 'string',
             gmtModified: 'string',
@@ -87,11 +106,20 @@ class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
             inferenceEngine: 'string',
             minimumCpu: 'number',
             minimumMemory: 'number',
+            modelId: 'number',
+            modelInputRanges: { 'type': 'array', 'itemType': 'string' },
             modelName: 'string',
             modelParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
             modelSeries: 'string',
+            modelSpec: 'string',
             modelType: 'string',
             ossPath: 'string',
+            pfsInstanceId: 'string',
+            pfsPath: 'string',
+            publicWeightId: 'string',
+            regionId: 'string',
+            registrationVersion: 'string',
+            source: 'string',
             supportedGpuModels: { 'type': 'array', 'itemType': 'string' },
             tuneArch: 'string',
         };
@@ -102,6 +130,9 @@ class DescribeAvailableModelsResponseBodyItems extends $dara.Model {
         }
         if (Array.isArray(this.gpuRequired)) {
             $dara.Model.validateArray(this.gpuRequired);
+        }
+        if (Array.isArray(this.modelInputRanges)) {
+            $dara.Model.validateArray(this.modelInputRanges);
         }
         if (this.modelParams) {
             $dara.Model.validateMap(this.modelParams);
