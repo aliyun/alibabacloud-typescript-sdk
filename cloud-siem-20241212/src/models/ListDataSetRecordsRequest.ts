@@ -15,7 +15,15 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   dataSetId?: string;
   /**
    * @remarks
-   * The JSON string for field fuzzy match. Example:
+   * The ID of the dataset record.
+   * 
+   * @example
+   * tf-t0-3-record
+   */
+  dataSetRecordId?: string;
+  /**
+   * @remarks
+   * The fuzzy match filter for fields. The value is a JSON string. Example:
    * {"field1":"value1","field2":"value2"}
    * 
    * @example
@@ -51,8 +59,8 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The sort direction. Valid values:
-   * - "desc" (default): Descending order.
-   * - "asc": Ascending order.
+   * - desc (default)
+   * - asc
    * 
    * @example
    * desc
@@ -60,9 +68,9 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The field by which to sort. Valid values:
-   * - "updatetime" (default): Update time.
-   * - "createtime": Creation time.
+   * The field by which to sort the results. Valid values:
+   * - updatetime (default)
+   * - createtime
    * 
    * @example
    * updatetime
@@ -72,8 +80,6 @@ export class ListDataSetRecordsRequest extends $dara.Model {
    * @remarks
    * The current page number.
    * 
-   * This parameter is required.
-   * 
    * @example
    * 1
    */
@@ -82,17 +88,15 @@ export class ListDataSetRecordsRequest extends $dara.Model {
    * @remarks
    * The number of entries to return on each page.
    * 
-   * This parameter is required.
-   * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
    * @remarks
-   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+   * The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland.
-   * - ap-southeast-1: Assets are located outside the Chinese mainland.
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou
@@ -109,6 +113,7 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       dataSetId: 'DataSetId',
+      dataSetRecordId: 'DataSetRecordId',
       filter: 'Filter',
       lang: 'Lang',
       maxResults: 'MaxResults',
@@ -125,6 +130,7 @@ export class ListDataSetRecordsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       dataSetId: 'string',
+      dataSetRecordId: 'string',
       filter: 'string',
       lang: 'string',
       maxResults: 'number',

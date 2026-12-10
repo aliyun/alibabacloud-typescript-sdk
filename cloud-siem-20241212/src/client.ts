@@ -653,6 +653,10 @@ export default class Client extends OpenApi {
       body["DataSetFieldKeyName"] = request.dataSetFieldKeyName;
     }
 
+    if (!$dara.isNull(request.dataSetFieldNames)) {
+      body["DataSetFieldNames"] = request.dataSetFieldNames;
+    }
+
     if (!$dara.isNull(request.dataSetFileName)) {
       body["DataSetFileName"] = request.dataSetFileName;
     }
@@ -716,6 +720,66 @@ export default class Client extends OpenApi {
   async createDataSet(request: $_model.CreateDataSetRequest): Promise<$_model.CreateDataSetResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createDataSetWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates a record in a specified dataset.
+   * 
+   * @remarks
+   * Creates a record in a specified dataset.
+   * 
+   * @param request - CreateDataSetRecordRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDataSetRecordResponse
+   */
+  async createDataSetRecordWithOptions(request: $_model.CreateDataSetRecordRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDataSetRecordResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.clientToken)) {
+      body["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.dataSetId)) {
+      body["DataSetId"] = request.dataSetId;
+    }
+
+    if (!$dara.isNull(request.dataSetRecordValues)) {
+      body["DataSetRecordValues"] = request.dataSetRecordValues;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDataSetRecord",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDataSetRecordResponse>(await this.callApi(params, req, runtime), new $_model.CreateDataSetRecordResponse({}));
+  }
+
+  /**
+   * Creates a record in a specified dataset.
+   * 
+   * @remarks
+   * Creates a record in a specified dataset.
+   * 
+   * @param request - CreateDataSetRecordRequest
+   * @returns CreateDataSetRecordResponse
+   */
+  async createDataSetRecord(request: $_model.CreateDataSetRecordRequest): Promise<$_model.CreateDataSetRecordResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDataSetRecordWithOptions(request, runtime);
   }
 
   /**
@@ -4384,6 +4448,10 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.dataSetId)) {
       body["DataSetId"] = request.dataSetId;
+    }
+
+    if (!$dara.isNull(request.dataSetRecordId)) {
+      body["DataSetRecordId"] = request.dataSetRecordId;
     }
 
     if (!$dara.isNull(request.filter)) {

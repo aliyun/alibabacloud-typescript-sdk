@@ -45,7 +45,7 @@ export class CreateDataSetResponseBodyDataSetRecordStatistic extends $dara.Model
 export class CreateDataSetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The dataset creation result.
+   * The result of the dataset creation.
    */
   dataSetRecordStatistic?: CreateDataSetResponseBodyDataSetRecordStatistic;
   /**
