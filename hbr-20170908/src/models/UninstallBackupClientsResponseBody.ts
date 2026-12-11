@@ -6,6 +6,7 @@ export class UninstallBackupClientsResponseBodyInstanceStatuses extends $dara.Mo
   /**
    * @remarks
    * The returned error code. Valid values:
+   * 
    * - Empty: The request is successful.
    * - **InstanceNotExists**: The ECS instance does not exist.
    * - **InstanceNotRunning**: The ECS instance is not in the Running state.
@@ -26,6 +27,7 @@ export class UninstallBackupClientsResponseBodyInstanceStatuses extends $dara.Mo
   /**
    * @remarks
    * Indicates whether the backup client can be installed on the ECS instance. Valid values:
+   * 
    * - true: The backup client can be installed.
    * - false: The backup client cannot be installed.
    * 
@@ -69,12 +71,12 @@ export class UninstallBackupClientsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ECS instance statuses.
+   * The ECS instance status.
    */
   instanceStatuses?: UninstallBackupClientsResponseBodyInstanceStatuses[];
   /**
    * @remarks
-   * The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
+   * The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -91,6 +93,7 @@ export class UninstallBackupClientsResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
+   * 
    * - true: The request is successful.
    * - false: The request fails.
    * 
@@ -100,7 +103,7 @@ export class UninstallBackupClientsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.
    * 
    * @example
    * t-*********************

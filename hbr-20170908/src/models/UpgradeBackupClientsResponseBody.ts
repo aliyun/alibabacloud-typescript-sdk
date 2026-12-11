@@ -7,10 +7,10 @@ export class UpgradeBackupClientsResponseBodyInstanceStatuses extends $dara.Mode
    * @remarks
    * The returned error code. Valid values:
    * 
-   * - Empty: Indicates success.
-   * - **InstanceNotExists**: Indicates that the ECS instance does not exist.
-   * - **InstanceNotRunning**: Indicates that the ECS instance is not in the Running state.
-   * - **CloudAssistNotRunningOnInstance**: Indicates that Cloud Assistant is unavailable.
+   * - Empty: The operation is successful.
+   * - **InstanceNotExists**: The ECS instance does not exist.
+   * - **InstanceNotRunning**: The ECS instance is not in the Running state.
+   * - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
    * 
    * @example
    * InstanceNotExists
@@ -26,7 +26,7 @@ export class UpgradeBackupClientsResponseBodyInstanceStatuses extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * Indicates whether the backup client can be installed on the ECS instance. Valid values:
+   * Indicates whether the backup client can be installed on the ECS instance.
    * 
    * - true: The backup client can be installed.
    * - false: The backup client cannot be installed.
@@ -76,7 +76,7 @@ export class UpgradeBackupClientsResponseBody extends $dara.Model {
   instanceStatuses?: UpgradeBackupClientsResponseBodyInstanceStatuses[];
   /**
    * @remarks
-   * The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.
+   * The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -92,7 +92,7 @@ export class UpgradeBackupClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request is successful.
    * 
    * - true: The request is successful.
    * - false: The request fails.
@@ -103,7 +103,7 @@ export class UpgradeBackupClientsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
+   * The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
    * 
    * @example
    * t-*********************

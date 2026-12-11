@@ -272,7 +272,7 @@ export class DescribeRestoreJobs2ResponseBodyRestoreJobs extends $dara.Model {
 export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. A status code of 200 indicates that the request is successful.
+   * The return code. A value of 200 indicates that the request is successful.
    * 
    * @example
    * 200
@@ -280,7 +280,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+   * The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
    * 
    * @example
    * successful
@@ -304,20 +304,17 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
    */
   requestId?: string;
-  /**
-   * @example
-   * {\"RestoreJob\": []}
-   */
   restoreJobs?: DescribeRestoreJobs2ResponseBodyRestoreJobs;
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
+   * 
    * - true: The request is successful.
    * - false: The request fails.
    * 
@@ -327,7 +324,7 @@ export class DescribeRestoreJobs2ResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

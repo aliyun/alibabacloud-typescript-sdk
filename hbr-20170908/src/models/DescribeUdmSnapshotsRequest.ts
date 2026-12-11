@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUdmSnapshotsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the disk.
+   * The ID of the cloud disk.
    * 
    * @example
    * d-bp1560750pclffpzxy70
@@ -13,7 +13,7 @@ export class DescribeUdmSnapshotsRequest extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The end of the time range to query. This value is a UNIX timestamp in seconds.
+   * The end time of the query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeUdmSnapshotsRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The ECS instance ID.
    * 
    * @example
    * i-bp18x2k7sw925ir7ofh8
@@ -39,18 +39,21 @@ export class DescribeUdmSnapshotsRequest extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The list of snapshot IDs.
+   * The list of snapshot IDs. This parameter takes effect as a list of strings. Pass it in JSON array format, such as ["s-xxx1","s-xxx2"]. Passing it in object format returns a BadRequest error. Use JobId or InstanceId to filter and query snapshots.
+   * 
+   * @example
+   * ["s-0xi5wj5*****v3j3bh2gj5","s-0xi5wj5*****v3j3bh2gj6"]
+   * 
+   * @deprecated
    */
   snapshotIds?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the data source. Valid values:
+   * The data source type. Valid values:
    * 
-   * - **UDM_ECS**: ECS instance backup
-   * 
-   * - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-   * 
-   * - **UDM_DISK**: disk backup
+   * - **UDM_ECS**: Instance backup.
+   * - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+   * - **UDM_DISK**: Cloud disk backup.
    * 
    * This parameter is required.
    * 
@@ -60,7 +63,7 @@ export class DescribeUdmSnapshotsRequest extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. This value is a UNIX timestamp in seconds.
+   * The start time of the query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -70,7 +73,7 @@ export class DescribeUdmSnapshotsRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The region ID of the ECS instance.
+   * The region ID of the instance.
    * 
    * This parameter is required.
    * 

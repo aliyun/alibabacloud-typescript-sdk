@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class InstallBackupClientsResponseBodyInstanceStatuses extends $dara.Model {
   /**
    * @remarks
-   * The error code returned. Valid values:
-   * - Empty: The request is successful.
+   * The returned error code. Valid values:
+   * - Empty: The call is successful.
    * - **InstanceNotExists**: The ECS instance does not exist.
    * - **InstanceNotRunning**: The ECS instance is not in the Running state.
    * - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
@@ -74,7 +74,7 @@ export class InstallBackupClientsResponseBody extends $dara.Model {
   instanceStatuses?: InstallBackupClientsResponseBodyInstanceStatuses[];
   /**
    * @remarks
-   * The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
+   * The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.
    * 
    * @example
    * successful

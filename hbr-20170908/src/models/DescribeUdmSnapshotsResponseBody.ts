@@ -13,7 +13,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   consistentLevel?: string;
   /**
    * @remarks
-   * Indicates whether the system disk is included.
+   * Indicates whether the system cloud disk is included.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   containOsDisk?: boolean;
   /**
    * @remarks
-   * The type of the source disk.
+   * The category of the source disk.
    * 
    * @example
    * cloud_essd
@@ -29,7 +29,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   diskCategory?: string;
   /**
    * @remarks
-   * The name of the disk device.
+   * The name of the disk.
    * 
    * @example
    * /dev/xvdb
@@ -37,7 +37,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   diskDevName?: string;
   /**
    * @remarks
-   * The mapping between devices and backup point IDs.
+   * The mapping between devices and restore point IDs.
    * 
    * @example
    * {
@@ -48,12 +48,12 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   diskHbrSnapshotIdWithDeviceMap?: { [key: string]: any };
   /**
    * @remarks
-   * The list of disk IDs that are included in the backup point.
+   * The list of cloud disk IDs backed up by the restore point.
    */
   diskIdList?: string[];
   /**
    * @remarks
-   * The reason for the downgrade.
+   * The reason for downgrade.
    * 
    * @example
    * HBR.NoRamRoleBound
@@ -69,13 +69,10 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   hostName?: string;
   /**
    * @remarks
-   * The mapping between instance IDs and disk IDs.
+   * The mapping between instance IDs and cloud disk IDs.
    * 
    * @example
-   * {
-   *     "i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvs",					 
-   *     "i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvd"
-   * }
+   * {"i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvs"}
    */
   instanceIdWithDiskIdListMap?: { [key: string]: any };
   /**
@@ -96,7 +93,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   instanceType?: string;
   /**
    * @remarks
-   * Indicates whether the backup is created for the instant clone feature.
+   * Indicates whether the backup is created by the instant clone feature.
    * 
    * @example
    * false
@@ -104,12 +101,12 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   instantAccess?: boolean;
   /**
    * @remarks
-   * The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.
+   * The list of snapshot IDs, which correspond one-to-one with DiskIdList.
    */
   nativeSnapshotIdList?: string[];
   /**
    * @remarks
-   * The ID of the system disk.
+   * The ID of the system cloud disk.
    * 
    * @example
    * d-bp1e6427vhd320hifvc
@@ -133,7 +130,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   osNameEn?: string;
   /**
    * @remarks
-   * The type of the operating system. Valid values: linux, windows.
+   * The operating system type, such as Linux or Windows.
    * 
    * @example
    * windows
@@ -149,7 +146,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   performanceLevel?: string;
   /**
    * @remarks
-   * The operating system.
+   * The system platform.
    * 
    * @example
    * CentOS
@@ -165,7 +162,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshotsDetail extends $dara.Model
   snapshotGroupId?: string;
   /**
    * @remarks
-   * Indicates whether the disk is a system disk.
+   * Indicates whether the disk is a system cloud disk.
    * 
    * @example
    * true
@@ -265,13 +262,11 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   actualBytes?: string;
   /**
    * @remarks
-   * The special retention type. This parameter is valid only for special retention backups. Valid values:
+   * The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:
    * 
-   * - **WEEKLY**: weekly special retention backup
-   * 
-   * - **MONTHLY**: monthly special retention backup
-   * 
-   * - **YEARLY**: yearly special retention backup
+   * - **WEEKLY**: Weekly advanced retention backup.
+   * - **MONTHLY**: Monthly advanced retention backup.
+   * - **YEARLY**: Yearly advanced retention backup.
    * 
    * @example
    * WEEKLY
@@ -279,7 +274,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   advancedRetentionType?: string;
   /**
    * @remarks
-   * The error message that is returned if the archiving fails.
+   * The archive error message.
    * 
    * @example
    * InternalError
@@ -287,7 +282,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   archiveErrorMessage?: string;
   /**
    * @remarks
-   * The archiving status.
+   * The archive status.
    * 
    * @example
    * ARCHIVED
@@ -295,7 +290,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   archiveStatus?: string;
   /**
    * @remarks
-   * The time when the archiving was triggered.
+   * The time when the archive is triggered.
    * 
    * @example
    * 1763373304
@@ -303,7 +298,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   archiveTriggerTime?: number;
   /**
    * @remarks
-   * The backup type. The value **COMPLETE** indicates a full backup.
+   * The backup type. A value of **COMPLETE** indicates a full backup.
    * 
    * @example
    * COMPLETE
@@ -319,7 +314,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   bytesTotal?: number;
   /**
    * @remarks
-   * Indicates whether the disk backup point can be deleted. This parameter is valid only if **SourceType** is set to **UDM_ECS_DISK**.
+   * Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.
    * 
    * @example
    * false
@@ -330,7 +325,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   canBeDeleted?: boolean;
   /**
    * @remarks
-   * The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.
+   * The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1646895666
@@ -346,7 +341,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.
+   * The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1642496679
@@ -354,12 +349,12 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   createdTime?: number;
   /**
    * @remarks
-   * The details of the snapshot.
+   * The snapshot details.
    */
   detail?: DescribeUdmSnapshotsResponseBodySnapshotsDetail;
   /**
    * @remarks
-   * The ID of the disk. The disk can be a cloud disk or a local disk.
+   * The ID of the cloud disk or local disk.
    * 
    * @example
    * d-2ze86h5fga5rfwxxa8ef
@@ -367,7 +362,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The time when the backup expires.
+   * The expiration time of the backup.
    * 
    * @example
    * 1640334062
@@ -375,7 +370,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The ID of the ECS instance.
+   * The ECS instance ID.
    * 
    * @example
    * i-bp1f0pe78dxizrsdcgxd
@@ -391,7 +386,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The ID of the native snapshot.
+   * The ID of the snapshot.
    * 
    * @example
    * s-00047mg17p26x*****b
@@ -399,7 +394,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   nativeSnapshotId?: string;
   /**
    * @remarks
-   * The information about the native snapshot.
+   * The snapshot information.
    * 
    * @example
    * {
@@ -449,7 +444,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The timestamp of the snapshot. This value is a UNIX timestamp in seconds.
+   * The timestamp of the snapshot. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1642496679
@@ -457,7 +452,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   realSnapshotTime?: number;
   /**
    * @remarks
-   * The retention period of the snapshot in days.
+   * The retention period of the snapshot. Unit: days.
    * 
    * @example
    * 7
@@ -481,13 +476,11 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The type of the data source. Valid values:
+   * The data source type. Valid values:
    * 
-   * - **UDM_ECS**: ECS instance backup
-   * 
-   * - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
-   * 
-   * - **UDM_DISK**: disk backup
+   * - **UDM_ECS**: Instance backup.
+   * - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
+   * - **UDM_DISK**: Cloud disk backup.
    * 
    * @example
    * UDM_ECS
@@ -495,7 +488,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The time when the snapshot was started. This value is a UNIX timestamp in seconds.
+   * The start time of the snapshot. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1554347313
@@ -503,13 +496,11 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The status of the backup snapshot. Valid values:
+   * The status of the backup snapshot job. Valid values:
    * 
-   * - **COMPLETE**: The backup is successful.
-   * 
-   * - **PARTIAL_COMPLETE**: The backup is partially successful.
-   * 
-   * - **FAILED**: The backup failed.
+   * - **COMPLETE**: Successful.
+   * - **PARTIAL_COMPLETE**: Partially successful.
+   * - **FAILED**: Failed.
    * 
    * @example
    * COMPLETE
@@ -517,7 +508,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.
+   * The update time of the backup snapshot. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1642496679
@@ -604,7 +595,7 @@ export class DescribeUdmSnapshotsResponseBodySnapshots extends $dara.Model {
 export class DescribeUdmSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The return code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -612,7 +603,7 @@ export class DescribeUdmSnapshotsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The message that is returned. If the request was successful, **successful** is returned. If the request failed, an error message is returned.
+   * The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.
    * 
    * @example
    * successful
@@ -628,16 +619,15 @@ export class DescribeUdmSnapshotsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the snapshots.
+   * The collection of snapshot details.
    */
   snapshots?: DescribeUdmSnapshotsResponseBodySnapshots[];
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

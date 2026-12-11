@@ -5,15 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.
+   * The list of backup client IDs. The total number of backup client IDs and ECS instance IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as ["c-xxx1","c-xxx2"]. If you pass the value as an object, a BadRequest error is returned.
    * 
    * @example
-   * ["i-0xi5wj******3j3bh2gj5"]
+   * ["c-*********************"]
+   * 
+   * @deprecated
    */
   clientIds?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the role created in the RAM of the source account for cross-account backup.
+   * The name of the RAM role created in the source account for cross-account backup.
    * 
    * @example
    * hbrcrossrole
@@ -22,8 +24,8 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   /**
    * @remarks
    * The cross-account backup type. Valid values: 
-   * - SELF_ACCOUNT: backup within the current account
-   * - CROSS_ACCOUNT: cross-account backup
+   * - SELF_ACCOUNT: Backs up data within the current account.
+   * - CROSS_ACCOUNT: Backs up data across accounts.
    * 
    * @example
    * CROSS_ACCOUNT
@@ -31,7 +33,7 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   crossAccountType?: string;
   /**
    * @remarks
-   * The ID of the source account used for the cross-account backup feature.
+   * The ID of the source account used for cross-account backup.
    * 
    * @example
    * 1283948272xxxxx
@@ -39,10 +41,12 @@ export class UpgradeBackupClientsRequest extends $dara.Model {
   crossAccountUserId?: number;
   /**
    * @remarks
-   * The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.
+   * The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as ["i-xxx1","i-xxx2"]. If you pass the value as an object, a BadRequest error is returned.
    * 
    * @example
-   * ["c-*********************"]
+   * ["i-0xi5wj******3j3bh2gj5"]
+   * 
+   * @deprecated
    */
   instanceIds?: { [key: string]: any };
   static names(): { [key: string]: string } {

@@ -14,7 +14,7 @@ export class InstallBackupClientsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The cross-account backup type. Valid values: 
-   * - SELF_ACCOUNT: backup within the current account 
+   * - SELF_ACCOUNT: current account backup 
    * - CROSS_ACCOUNT: cross-account backup
    * 
    * @example
@@ -31,12 +31,14 @@ export class InstallBackupClientsShrinkRequest extends $dara.Model {
   crossAccountUserId?: number;
   /**
    * @remarks
-   * The IDs of the ECS instances. Up to 20 instance IDs are supported.
+   * The list of ECS instance IDs. You can specify up to 20 instance IDs. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as ["i-xxx1","i-xxx2"]. If you pass the value in object format, a BadRequest error is returned.
    * 
    * This parameter is required.
    * 
    * @example
    * ["i-0xi5wj5*****v3j3bh2gj5"]
+   * 
+   * @deprecated
    */
   instanceIdsShrink?: string;
   static names(): { [key: string]: string } {

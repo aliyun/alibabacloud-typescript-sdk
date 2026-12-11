@@ -13,7 +13,7 @@ export class DeleteBackupClientResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
+   * The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
    * 
    * @example
    * successful
@@ -21,7 +21,7 @@ export class DeleteBackupClientResourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -31,8 +31,8 @@ export class DeleteBackupClientResourceResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request is successful. Valid values:
    * 
-   * - true: The request is successful.
-   * - false: The request failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true
