@@ -46,6 +46,9 @@ export class EcsSpec extends $dara.Model {
   /**
    * @remarks
    * The GPU computing unit specifications.
+   * 
+   * @example
+   * A100
    */
   gpuGUSpec?: string;
   /**
@@ -80,6 +83,9 @@ export class EcsSpec extends $dara.Model {
   /**
    * @remarks
    * The machine model.
+   * 
+   * @example
+   * ml.gu7xf.8xlarge-gu108
    */
   machineModel?: string;
   /**
@@ -93,6 +99,9 @@ export class EcsSpec extends $dara.Model {
   /**
    * @remarks
    * The network mode.
+   * 
+   * @example
+   * DPU
    */
   networkMode?: string;
   /**
@@ -106,6 +115,9 @@ export class EcsSpec extends $dara.Model {
   /**
    * @remarks
    * The planned memory size.
+   * 
+   * @example
+   * 92
    */
   plannedMemory?: number;
   /**
@@ -119,12 +131,22 @@ export class EcsSpec extends $dara.Model {
   /**
    * @remarks
    * Specifies whether GPU sharing is supported.
+   * 
+   * @example
+   * False
    */
   supportGPUShare?: boolean;
+  /**
+   * @example
+   * False
+   */
   supportRDMA?: boolean;
   /**
    * @remarks
    * Specifies whether setting the network interface controller index is supported.
+   * 
+   * @example
+   * False
    */
   supportSetNetworkCardIndex?: boolean;
   static names(): { [key: string]: string } {

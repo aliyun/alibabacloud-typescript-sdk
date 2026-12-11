@@ -6,7 +6,7 @@ import { ResourceAmount } from "./ResourceAmount";
 export class QueueMeta extends $dara.Model {
   /**
    * @remarks
-   * The time when the task was dequeued.
+   * The time when the task is dequeued.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -14,7 +14,7 @@ export class QueueMeta extends $dara.Model {
   gmtDequeuedTime?: string;
   /**
    * @remarks
-   * The time when the task was enqueued.
+   * The time when the task is enqueued.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -22,7 +22,7 @@ export class QueueMeta extends $dara.Model {
   gmtEnqueuedTime?: string;
   /**
    * @remarks
-   * The time when the position of the task in the queue was changed.
+   * The time when the position of the task in the queue changes.
    * 
    * @example
    * 2023-06-22T00:00:00Z
@@ -38,7 +38,7 @@ export class QueueMeta extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The position of the task in the queue. This parameter takes effect only when the task is queued.
+   * The position of the task in the queue. This takes effect only when the task is queued.
    * 
    * @example
    * 10
@@ -46,7 +46,7 @@ export class QueueMeta extends $dara.Model {
   position?: string;
   /**
    * @remarks
-   * The dequeue strategy.
+   * The dequeue policy.
    * 
    * @example
    * PaiStrategyIntelligent
@@ -62,12 +62,15 @@ export class QueueMeta extends $dara.Model {
   quotaId?: string;
   /**
    * @remarks
-   * The resources occupied by the task in the queue.
+   * The information about the resources occupied by the task in the queue.
    */
   resource?: ResourceAmount;
   /**
    * @remarks
-   * The scheduled resources occupied by the task in the queue.
+   * The information about the scheduled resources occupied by the task in the queue.
+   * 
+   * @example
+   * {Memory: "8Gi", CPU: "4", GPU: "0"}
    */
   scheduledResource?: string;
   /**
@@ -80,7 +83,7 @@ export class QueueMeta extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether the task uses idle resources.
+   * Indicates whether the task uses idle resources.
    */
   useOversoldResource?: boolean;
   static names(): { [key: string]: string } {

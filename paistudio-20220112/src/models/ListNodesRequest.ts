@@ -53,7 +53,7 @@ export class ListNodesRequestHealthRate extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The health rate threshold. Unit: percentage.
+   * The health rate threshold, in percentage.
    * 
    * @example
    * 50
@@ -90,7 +90,7 @@ export class ListNodesRequest extends $dara.Model {
    * - CPU
    * - GPU
    * 
-   * If this parameter is left empty, all types are queried.
+   * Default value: empty, which indicates all types.
    * 
    * @example
    * CPU
@@ -106,7 +106,10 @@ export class ListNodesRequest extends $dara.Model {
   availabilityZone?: string;
   /**
    * @remarks
-   * The clique ID.
+   * The Clique ID.
+   * 
+   * @example
+   * abcdee-fffxxx
    */
   cliqueID?: string;
   /**
@@ -135,7 +138,7 @@ export class ListNodesRequest extends $dara.Model {
   filterByResourceGroupIds?: string;
   /**
    * @remarks
-   * The GPU card type. Fuzzy match is supported.
+   * The GPU type. Fuzzy match is supported.
    * 
    * @example
    * T4
@@ -154,11 +157,14 @@ export class ListNodesRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the hypernode.
+   * 
+   * @example
+   * lingjkn6xhnqja0z-mgre9zij72hpdug4-hyper
    */
   hyperNode?: string;
   /**
    * @remarks
-   * The hyperzone where the nodes reside.
+   * The HyperZone where the nodes reside.
    * 
    * @example
    * A0
@@ -182,7 +188,7 @@ export class ListNodesRequest extends $dara.Model {
   machineGroupIds?: string;
   /**
    * @remarks
-   * The names of the nodes to display. Separate multiple names with commas.
+   * The names of the nodes to display, separated by commas.
    * 
    * @example
    * lingjxxxx
@@ -190,7 +196,7 @@ export class ListNodesRequest extends $dara.Model {
   nodeNames?: string;
   /**
    * @remarks
-   * The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.
+   * The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.
    * 
    * @example
    * Ready
@@ -198,7 +204,7 @@ export class ListNodesRequest extends $dara.Model {
   nodeStatuses?: string;
   /**
    * @remarks
-   * The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
+   * The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
    * 
    * @example
    * ecs.c6.xlarge
@@ -206,7 +212,7 @@ export class ListNodesRequest extends $dara.Model {
   nodeTypes?: string;
   /**
    * @remarks
-   * The sort order. Valid values:
+   * The sorting order. Valid values:
    * - desc: descending order.
    * - asc: ascending order.
    * 
@@ -224,7 +230,7 @@ export class ListNodesRequest extends $dara.Model {
   orderInstanceIds?: string;
   /**
    * @remarks
-   * The order status of the node.
+   * The order status of the nodes.
    * 
    * @example
    * Ready
@@ -240,7 +246,7 @@ export class ListNodesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page in a paging query.
+   * The number of entries per page in a paging query.
    * 
    * @example
    * 10
@@ -280,7 +286,10 @@ export class ListNodesRequest extends $dara.Model {
   reasonCodes?: string;
   /**
    * @remarks
-   * The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
+   * The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:
+   * 1. The user ID of the specified resource group must match the user ID of the request.
+   * 2. The resource groups in the list must be of the same type.
+   * 3. The VPCs recorded for the resource groups in the list must be the same.
    * 
    * @example
    * rg69rj0leslwdnbe
@@ -296,7 +305,7 @@ export class ListNodesRequest extends $dara.Model {
   resourceGroupName?: string;
   /**
    * @remarks
-   * The field by which to sort the results.
+   * The sorting criterion.
    * 
    * @example
    * GmtCreateTime

@@ -45,7 +45,7 @@ export class ListStorageAccessPointsResponseBodyAccessPointsRootDirectory extend
 export class ListStorageAccessPointsResponseBodyAccessPointsTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * team
@@ -53,7 +53,7 @@ export class ListStorageAccessPointsResponseBodyAccessPointsTags extends $dara.M
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * ml
@@ -85,7 +85,7 @@ export class ListStorageAccessPointsResponseBodyAccessPointsTags extends $dara.M
 export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model {
   /**
    * @remarks
-   * The ARN of the access point returned by NAS, which is the same as AccessPointArn.
+   * The access point ARN returned by NAS, which is the same as AccessPointArn.
    * 
    * @example
    * acs:nas:cn-hangzhou:1042612830144667:filesystem/bmcpfs-290tacda0jlotrqhssi:cpfsaccesspoint/ap-2hp2f5qo8qm4hhv5c
@@ -103,7 +103,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   accessPointArn?: string;
   /**
    * @remarks
-   * The ID of the access point.
+   * The access point ID.
    * 
    * This parameter is required.
    * 
@@ -113,7 +113,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   accessPointId?: string;
   /**
    * @remarks
-   * Indicates whether the role has write permissions for the access point. This write capability prompt is generated based on the RAM batch authentication result of the selected role and may come from a short-term cache. Actual write permissions must still be verified when a task is submitted.
+   * Indicates whether the role has write permissions for the access point.
    * 
    * This parameter is required.
    * 
@@ -123,7 +123,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   canWrite?: boolean;
   /**
    * @remarks
-   * The time when the NAS resource was created. The value is a UTC ISO 8601 string.
+   * The time when the NAS resource was created, in UTC ISO 8601 format.
    * 
    * @example
    * 2026-10-29T14:35:00Z
@@ -147,7 +147,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   fileSystemId?: string;
   /**
    * @remarks
-   * The time when the NAS resource was modified. The value is a UTC ISO 8601 string.
+   * The time when the NAS resource was modified, in UTC ISO 8601 format.
    * 
    * @example
    * 2026-10-29T14:35:01Z
@@ -163,7 +163,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   regionId?: string;
   /**
    * @remarks
-   * The root directory information of the NAS access point.
+   * The root directory information of the NAS resource.
    */
   rootDirectory?: ListStorageAccessPointsResponseBodyAccessPointsRootDirectory;
   /**
@@ -176,7 +176,7 @@ export class ListStorageAccessPointsResponseBodyAccessPoints extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The list of NAS tags. The value can be null if NAS does not return tags.
+   * The list of NAS tags. This value can be null if NAS does not return tags.
    */
   tags?: ListStorageAccessPointsResponseBodyAccessPointsTags[];
   static names(): { [key: string]: string } {
@@ -238,7 +238,7 @@ export class ListStorageAccessPointsResponseBody extends $dara.Model {
   accessPoints?: ListStorageAccessPointsResponseBodyAccessPoints[];
   /**
    * @remarks
-   * Always returns the actual page number used. If the page number exceeds the last page, the list is empty, but TotalCount still represents the total number of matched items.
+   * The current page number.
    * 
    * @example
    * 1
@@ -246,7 +246,7 @@ export class ListStorageAccessPointsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Always returns the actual page size used, which may be greater than the actual number of entries returned on the current page.
+   * The number of items per page.
    * 
    * @example
    * 100
@@ -254,7 +254,7 @@ export class ListStorageAccessPointsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique identifier of the request, which is used to locate and troubleshoot issues.
+   * The request ID.
    * 
    * This parameter is required.
    * 
@@ -264,7 +264,7 @@ export class ListStorageAccessPointsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of access points for which the role has mount permissions and that match the keyword.
+   * The total number of access points that have mount permissions and match the keyword.
    * 
    * This parameter is required.
    * 

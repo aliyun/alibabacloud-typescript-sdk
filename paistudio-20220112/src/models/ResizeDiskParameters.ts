@@ -6,6 +6,9 @@ export class ResizeDiskParameters extends $dara.Model {
   /**
    * @remarks
    * The target disk capacity.
+   * 
+   * @example
+   * 500
    */
   newDiskSize?: string;
   static names(): { [key: string]: string } {

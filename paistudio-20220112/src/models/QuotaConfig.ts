@@ -18,7 +18,7 @@ export class QuotaConfig extends $dara.Model {
   ACS?: ACS;
   /**
    * @remarks
-   * The ID of the cluster where the quota resides.
+   * The cluster ID of the quota.
    * 
    * @example
    * ceeb3724255364***
@@ -26,12 +26,15 @@ export class QuotaConfig extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The ID of the control plane cluster.
+   * The control plane cluster ID.
+   * 
+   * @example
+   * ceeb3724255364***
    */
   controlPlaneClusterId?: string;
   /**
    * @remarks
-   * The default driver version for the resource quota.
+   * The default GPU driver version of the resource quota.
    * 
    * @example
    * 470.199.02
@@ -44,7 +47,7 @@ export class QuotaConfig extends $dara.Model {
   enableGPUShare?: boolean;
   /**
    * @remarks
-   * Specifies whether subquota resources can be preempted.
+   * Specifies whether sub-quota resources can be preempted.
    * 
    * @example
    * false
@@ -52,12 +55,12 @@ export class QuotaConfig extends $dara.Model {
   enablePreemptSubquotaWorkloads?: boolean;
   /**
    * @remarks
-   * Specifies whether guaranteed resource preemption within the quota is enabled.
+   * Specifies whether self-quota guaranteed resource preemption is enabled.
    */
   enableSelfQuotaPreemption?: boolean;
   /**
    * @remarks
-   * Specifies whether subquota resources can be preempted.
+   * Specifies whether sub-quota resources can be preempted.
    */
   enableSubQuotaPreemption?: boolean;
   /**
@@ -68,16 +71,19 @@ export class QuotaConfig extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the resource is encrypted.
+   * 
+   * @example
+   * False
    */
   isEncryptedResource?: boolean;
   /**
    * @remarks
-   * The off-peak resource usage configuration.
+   * The oversold resource usage configuration.
    */
   oversoldUsageConfig?: OversoldUsageConfig;
   /**
    * @remarks
-   * The resource specification template.
+   * The resource specification templates.
    */
   resourceSpecs?: WorkspaceSpecs[];
   /**
@@ -87,17 +93,17 @@ export class QuotaConfig extends $dara.Model {
   sandboxCacheConfig?: SandboxCacheConfig;
   /**
    * @remarks
-   * The preemption configuration for the current quota.
+   * The self-quota preemption configuration.
    */
   selfQuotaPreemptionConfig?: SelfQuotaPreemptionConfig;
   /**
    * @remarks
-   * The subquota workload preemption configuration.
+   * The sub-quota task preemption configuration.
    */
   subQuotaPreemptionConfig?: SubQuotaPreemptionConfig;
   /**
    * @remarks
-   * The driver versions supported by the resource quota.
+   * The GPU driver versions supported by the resource quota.
    */
   supportGPUDrivers?: string[];
   /**
@@ -110,7 +116,10 @@ export class QuotaConfig extends $dara.Model {
   supportRDMA?: boolean;
   /**
    * @remarks
-   * The scenarios for the resource quota.
+   * The usage scenarios of the resource quota.
+   * 
+   * @example
+   * Normal
    */
   useCase?: string;
   /**

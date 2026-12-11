@@ -14,6 +14,9 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The ID of the capacity reservation.
+   * 
+   * @example
+   * crs-res-456
    */
   crsReservationId?: string;
   /**
@@ -27,21 +30,33 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The expiration time of the capacity reservation.
+   * 
+   * @example
+   * 2026-12-31T08:00:00Z
    */
   expireTime?: string;
   /**
    * @remarks
    * The creation time.
+   * 
+   * @example
+   * 2026-12-01T08:00:00Z
    */
   gmtCreated?: string;
   /**
    * @remarks
    * The modification time.
+   * 
+   * @example
+   * 2026-12-01T08:05:10Z
    */
   gmtModified?: string;
   /**
    * @remarks
    * The ID of the capacity reservation lock record.
+   * 
+   * @example
+   * 12345
    */
   id?: string;
   /**
@@ -55,16 +70,25 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The time of the last reconciliation attempt.
+   * 
+   * @example
+   * 2026-12-01T08:05:00Z
    */
   lastReconcileAttemptTime?: string;
   /**
    * @remarks
    * The last synchronization time.
+   * 
+   * @example
+   * 2026-12-01T08:05:10Z
    */
   lastSyncTime?: string;
   /**
    * @remarks
    * The lock service provider.
+   * 
+   * @example
+   * ICR
    */
   lockProvider?: string;
   /**
@@ -78,11 +102,17 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The operator.
+   * 
+   * @example
+   * user-admin
    */
   operator?: string;
   /**
    * @remarks
    * The billing method.
+   * 
+   * @example
+   * postpaid
    */
   paymentType?: string;
   /**
@@ -104,11 +134,17 @@ export class CapacityLock extends $dara.Model {
   /**
    * @remarks
    * The status.
+   * 
+   * @example
+   * ACTIVE
    */
   status?: string;
   /**
    * @remarks
    * The ID of the tenant.
+   * 
+   * @example
+   * 1234567890123456
    */
   tenantId?: string;
   /**

@@ -92,6 +92,9 @@ export class NodeGPUMetric extends $dara.Model {
   /**
    * @remarks
    * The total memory.
+   * 
+   * @example
+   * 40
    */
   totalMemory?: number;
   /**

@@ -14,11 +14,17 @@ export class ResourceLimitDetails extends $dara.Model {
   /**
    * @remarks
    * The resource limit details.
+   * 
+   * @example
+   * "ResourceLimitDetails": {
+   *     "CPU": "8",
+   *     "GPU": "2"
+   *   },
    */
   resourceLimit?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to ignore resource checks.
+   * Specifies whether to ignore the resource check.
    */
   shouldIgnoreResourceCheck?: boolean;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListStorageAccessPointsRequest extends $dara.Model {
   /**
    * @remarks
-   * Performs a case-insensitive inclusion match on the NAS Description (the display name of the access point) or AccessPointId. A match on either field is sufficient. Leading and trailing whitespace is removed. If the parameter is omitted or empty, no filtering is applied. The results are filtered before pagination. TotalCount represents the total number of matched items.
+   * The search keyword.
    * 
    * @example
    * data
@@ -13,7 +13,7 @@ export class ListStorageAccessPointsRequest extends $dara.Model {
   accessPointName?: string;
   /**
    * @remarks
-   * Initially supports BMCPFS file systems. Pass the actual file system ID. Do not pass a mount domain name or URI.
+   * The file system ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListStorageAccessPointsRequest extends $dara.Model {
   fileSystemId?: string;
   /**
    * @remarks
-   * Valid values: 1 to 2147483647. Default value: 1. If pagination parameters are omitted, the first page is returned with 100 entries per page.
+   * The page number.
    * 
    * @example
    * 1
@@ -31,7 +31,7 @@ export class ListStorageAccessPointsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * Valid values: 1 to 100. Default value: 100.
+   * The number of items per page.
    * 
    * @example
    * 100
@@ -39,7 +39,7 @@ export class ListStorageAccessPointsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The specific ARN of the role under the current authenticated account. Wildcards are not allowed.
+   * The ARN of the role.
    * 
    * This parameter is required.
    * 

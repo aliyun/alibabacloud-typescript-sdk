@@ -30,6 +30,9 @@ export class ResourceInfos extends $dara.Model {
   /**
    * @remarks
    * The machine model.
+   * 
+   * @example
+   * ml.gu7xf.8xlarge-gu108
    */
   machineModel?: string;
   /**
@@ -42,7 +45,10 @@ export class ResourceInfos extends $dara.Model {
   maxQuota?: number;
   /**
    * @remarks
-   * The network pod ID.
+   * The network Pod ID.
+   * 
+   * @example
+   * VM13
    */
   networkPodId?: string;
   /**
