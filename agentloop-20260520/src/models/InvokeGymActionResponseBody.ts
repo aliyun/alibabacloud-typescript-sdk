@@ -27,7 +27,7 @@ export class InvokeGymActionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The trigger ID for the action. You can use this ID to query the execution results in the gym.actions list of the GetGym response.
+   * The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
    * 
    * @example
    * smoke-001

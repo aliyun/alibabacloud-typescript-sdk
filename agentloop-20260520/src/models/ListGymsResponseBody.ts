@@ -6,12 +6,12 @@ import { Gym } from "./Gym";
 export class ListGymsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
+   * The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
    */
   gyms?: Gym[];
   /**
    * @remarks
-   * The maximum number of items per page used in the current query.
+   * The maximum number of items per page used in this query.
    * 
    * @example
    * 50
@@ -19,7 +19,7 @@ export class ListGymsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page. A valid value is returned only when more matching results exist.
+   * The token for the next page. A valid value is returned only when more matching results exist.
    * 
    * @example
    * MTIzNDU2Nzg5MA==
@@ -35,7 +35,7 @@ export class ListGymsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of training gyms that meet all filter conditions.
+   * The total number of gyms that meet all filter conditions.
    * 
    * @example
    * 1

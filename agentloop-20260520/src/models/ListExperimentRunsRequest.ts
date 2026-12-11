@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListExperimentRunsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters the results by exact dataset ID.
+   * Filters records by exact dataset ID.
    * 
    * @example
    * arms_customer_agent_level1
@@ -13,7 +13,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   datasetId?: string;
   /**
    * @remarks
-   * Filters the results by fuzzy match of the name in the experiment configuration.
+   * Filters records by fuzzy match on the name in the experiment configuration.
    * 
    * @example
    * experimentA
@@ -37,7 +37,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number. Pages start from 0. Default value: 0.
+   * The page number, starting from 0. Default value: 0.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters the results by fuzzy match of the experiment plan name.
+   * Filters records by fuzzy match on the experiment plan name.
    * 
    * @example
    * arms_agent_experiment
@@ -61,7 +61,7 @@ export class ListExperimentRunsRequest extends $dara.Model {
   planName?: string;
   /**
    * @remarks
-   * Filters the results by status.
+   * Filters records by status.
    * 
    * @example
    * evaluating

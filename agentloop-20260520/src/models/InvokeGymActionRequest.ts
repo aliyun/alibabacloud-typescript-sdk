@@ -15,15 +15,15 @@ export class InvokeGymActionRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The extended parameters for the action. When the action is set to smoke, the following parameters are supported: sampleInput (a JSON object or string) and force (a Boolean value, default value: false).
+   * The extended parameters related to the action. When the action is smoke, sampleInput (a JSON object or string) and force (a Boolean value, default value: false) are supported.
    * 
    * @example
-   * {"sampleInput":{"query":"Return the connectivity self-check response"},"force":false}
+   * {"sampleInput":{"query":"Return a connectivity self-check response"},"force":false}
    */
   params?: { [key: string]: any };
   /**
    * @remarks
-   * The optional trigger ID for the action. The ID must be 1 to 64 characters in length and is deduplicated within 24 hours. If you omit this parameter, the server generates the ID.
+   * The optional trigger ID for the action. It must be 1 to 64 characters in length and is deduplicated within 24 hours. If you do not specify this parameter, the server generates a trigger ID.
    * 
    * @example
    * smoke-001
@@ -31,7 +31,7 @@ export class InvokeGymActionRequest extends $dara.Model {
   triggerId?: string;
   /**
    * @remarks
-   * The optional client token for idempotency. The token can contain up to 64 ASCII characters.
+   * The optional idempotency token, which can contain up to 64 ASCII characters.
    * 
    * @example
    * gym-action-001

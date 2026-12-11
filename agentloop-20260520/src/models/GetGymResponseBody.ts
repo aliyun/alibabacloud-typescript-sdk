@@ -6,7 +6,7 @@ import { Gym } from "./Gym";
 export class GetGymResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.
+   * The gym details. The asset snapshot body is returned based on the value of includeAssets.
    */
   gym?: Gym;
   /**

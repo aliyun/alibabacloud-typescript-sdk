@@ -7,7 +7,7 @@ import { ExperimentConfig } from "./ExperimentConfig";
 export class GetExperimentPlanResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+   * The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.
    * 
    * @example
    * {"evaluation":{"scoringCount":3}}
@@ -34,7 +34,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
    * The description.
    * 
    * @example
-   * Compare the checkout Agent baseline with the optimized version
+   * Compare the checkout agent baseline with the optimized version
    */
   description?: string;
   /**
@@ -71,7 +71,7 @@ export class GetExperimentPlanResponseBody extends $dara.Model {
   input?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the associated data processing pipeline. This field is empty if no pipeline is associated.
+   * The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.
    * 
    * @example
    * dify-log

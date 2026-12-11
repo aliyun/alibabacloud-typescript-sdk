@@ -6,12 +6,12 @@ import { Gym } from "./Gym";
 export class UpdateGymResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The updated gym resource. The assets field is omitted.
+   * The updated gym resource. The assets are omitted.
    */
   gym?: Gym;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A

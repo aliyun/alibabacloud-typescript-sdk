@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGymRequest extends $dara.Model {
   /**
    * @remarks
-   * The type-specific extended configuration. Explicit subfields are merged.
+   * The type-specific extended configuration. The configuration is merged by explicit subfields.
    * 
    * @example
    * {}
@@ -13,7 +13,7 @@ export class UpdateGymRequest extends $dara.Model {
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The description of the gym. It can contain up to 512 characters.
+   * The description of the gym. The description can be up to 512 characters in length.
    * 
    * @example
    * Linux gym for the Q&A bot
@@ -29,7 +29,7 @@ export class UpdateGymRequest extends $dara.Model {
   desiredState?: string;
   /**
    * @remarks
-   * The display name of the gym. It must be 1 to 128 characters in length.
+   * The display name of the gym. The name must be 1 to 128 characters in length.
    * 
    * @example
    * Q&A bot gym
@@ -37,7 +37,7 @@ export class UpdateGymRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The optional idempotency token. It can contain up to 64 ASCII characters.
+   * The optional idempotency token. The token can contain up to 64 ASCII characters.
    * 
    * @example
    * gym-request-001
