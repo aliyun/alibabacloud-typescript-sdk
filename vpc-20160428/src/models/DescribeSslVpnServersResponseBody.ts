@@ -122,7 +122,7 @@ export class DescribeSslVpnServersResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for paging.
+   * The number of entries per page in a paging query.
    * 
    * @example
    * 10
@@ -139,7 +139,7 @@ export class DescribeSslVpnServersResponseBody extends $dara.Model {
   sslVpnServers?: DescribeSslVpnServersResponseBodySslVpnServers;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

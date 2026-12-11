@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpnConnectionsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. This value cannot be an empty string.
+   * The tag key. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * You can specify up to 20 tag keys at a time.
    * 
@@ -19,9 +19,9 @@ export class DescribeVpnConnectionsRequestTag extends $dara.Model {
    * @remarks
    * The tag value.
    * 
-   * The tag value can be up to 128 characters in length and can be an empty string. The tag value cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length, and can be an empty string. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
-   * Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
+   * Each tag key is paired with a tag value. You can specify up to 20 tag values at a time.
    * 
    * @example
    * TagValue
@@ -63,7 +63,7 @@ export class DescribeVpnConnectionsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number of the list. Default value: **1**.
+   * The page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class DescribeVpnConnectionsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paging query. Default value: **10**. Valid values: **1** to **50**.
+   * The number of entries to return on each page in a paging query. Default value: **10**. Valid values: **1** to **50**.
    * 
    * @example
    * 10
@@ -79,7 +79,9 @@ export class DescribeVpnConnectionsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the IPsec-VPN connection.
+   * The region ID of the IPsec-VPN connection. 
+   * 
+   * You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
    * 
    * This parameter is required.
    * 
@@ -91,6 +93,8 @@ export class DescribeVpnConnectionsRequest extends $dara.Model {
    * @remarks
    * The ID of the resource group to which the IPsec-VPN connection belongs.
    * 
+   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
+   * 
    * @example
    * rg-acfmzs372yg****
    */
@@ -99,7 +103,7 @@ export class DescribeVpnConnectionsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The list of tags bound to the IPsec-VPN connection.
+   * The list of tags added to the IPsec-VPN connection.
    * 
    * You can specify up to 20 tags at a time.
    */

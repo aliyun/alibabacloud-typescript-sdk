@@ -7,7 +7,7 @@ export class CreateVpnRouteEntryResponseBody extends $dara.Model {
    * @remarks
    * The timestamp when the destination route was created. Unit: milliseconds.
    * 
-   * The timestamp is in the UNIX format, which represents the total duration from 00:00:00 on January 1, 1970 (UTC) to the time when the destination route was created.
+   * The timestamp follows the UNIX time format. It is the total number of milliseconds that have elapsed since 00:00:00 Thursday, 1 January 1970.
    * 
    * @example
    * 1492747187000
@@ -39,7 +39,7 @@ export class CreateVpnRouteEntryResponseBody extends $dara.Model {
   overlayMode?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 5BE01CD7-5A50-472D-AC14-CA181C5C03BE
@@ -55,7 +55,7 @@ export class CreateVpnRouteEntryResponseBody extends $dara.Model {
   routeDest?: string;
   /**
    * @remarks
-   * The publish status of the destination route. Valid values:
+   * The publish status of the destination route.
    * 
    * - **published**: The destination route is published to the route table of the VPC.
    * 
@@ -77,8 +77,8 @@ export class CreateVpnRouteEntryResponseBody extends $dara.Model {
    * @remarks
    * The weight of the destination route. Valid values:
    * 
-   * - **100**: The destination route has a higher priority.
-   * - **0**: The destination route has a lower priority.
+   * - **100**: indicates that the destination route has a higher priority.
+   * - **0**: indicates that the destination route has a lower priority.
    * 
    * @example
    * 0

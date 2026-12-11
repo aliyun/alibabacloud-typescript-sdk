@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   /**
    * @remarks
-   * The authentication algorithm at the IKE stage.
+   * The IKE authentication algorithm.
    * 
    * @example
    * sha1
@@ -13,7 +13,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   ikeAuthAlg?: string;
   /**
    * @remarks
-   * The encryption algorithm at the IKE stage.
+   * The IKE encryption algorithm.
    * 
    * @example
    * aes
@@ -21,7 +21,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   ikeEncAlg?: string;
   /**
    * @remarks
-   * The lifetime of the IKE SA. Unit: seconds.
+   * The IKE SA lifetime. Unit: seconds.
    * 
    * @example
    * 86400
@@ -30,8 +30,8 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   /**
    * @remarks
    * The IKE negotiation mode. Valid values:
-   * - **main**: Main mode. The negotiation process is highly secure.
-   * - **aggressive**: Aggressive mode. The negotiation process is fast and has a high success rate.
+   * - **main**: Main mode. This mode provides high security during the negotiation process.
+   * - **aggressive**: Aggressive mode. This mode features fast negotiation and a high success rate.
    * 
    * @example
    * main
@@ -39,7 +39,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   ikeMode?: string;
   /**
    * @remarks
-   * The Diffie-Hellman (DH) group at the IKE stage.
+   * The IKE Diffie-Hellman (DH) group.
    * 
    * @example
    * group2
@@ -50,7 +50,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
    * The IKE version. Valid values:
    * - **ikev1**
    * - **ikev2**
-   * Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios where multiple CIDR blocks are used.
+   * Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.
    * 
    * @example
    * ikev1
@@ -58,7 +58,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   ikeVersion?: string;
   /**
    * @remarks
-   * The identifier on the Alibaba Cloud side of the IPsec-VPN connection.
+   * The identifier of the Alibaba Cloud side of the IPsec-VPN connection.
    * 
    * @example
    * 116.28.XX.XX
@@ -74,7 +74,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
   psk?: string;
   /**
    * @remarks
-   * The identifier of the peer on the data center side of the IPsec-VPN connection.
+   * The identifier of the data center side of the IPsec-VPN connection.
    * 
    * @example
    * 139.34.XX.XX
@@ -120,7 +120,7 @@ export class DescribeVpnConnectionResponseBodyIkeConfig extends $dara.Model {
 export class DescribeVpnConnectionResponseBodyIpsecConfig extends $dara.Model {
   /**
    * @remarks
-   * The authentication algorithm at the IPsec stage.
+   * The IPsec authentication algorithm.
    * 
    * @example
    * sha1
@@ -128,7 +128,7 @@ export class DescribeVpnConnectionResponseBodyIpsecConfig extends $dara.Model {
   ipsecAuthAlg?: string;
   /**
    * @remarks
-   * The encryption algorithm at the IPsec stage.
+   * The IPsec encryption algorithm.
    * 
    * @example
    * aes
@@ -136,7 +136,7 @@ export class DescribeVpnConnectionResponseBodyIpsecConfig extends $dara.Model {
   ipsecEncAlg?: string;
   /**
    * @remarks
-   * The lifetime of the IPsec SA. Unit: seconds.
+   * The IPsec SA lifetime. Unit: seconds.
    * 
    * @example
    * 86400
@@ -144,7 +144,7 @@ export class DescribeVpnConnectionResponseBodyIpsecConfig extends $dara.Model {
   ipsecLifetime?: number;
   /**
    * @remarks
-   * The DH group at the IPsec stage.
+   * The IPsec DH group.
    * 
    * @example
    * group2
@@ -233,17 +233,35 @@ export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOp
   bgpStatus?: string;
   localAsn?: string;
   localBgpIp?: string;
+  /**
+   * @example
+   * fd04::1/126
+   */
+  localBgpIpv6?: string;
   peerAsn?: string;
   peerBgpIp?: string;
+  /**
+   * @example
+   * fd04::2/126
+   */
+  peerBgpIpv6?: string;
   tunnelCidr?: string;
+  /**
+   * @example
+   * fd04::/126
+   */
+  tunnelIpv6Cidr?: string;
   static names(): { [key: string]: string } {
     return {
       bgpStatus: 'BgpStatus',
       localAsn: 'LocalAsn',
       localBgpIp: 'LocalBgpIp',
+      localBgpIpv6: 'LocalBgpIpv6',
       peerAsn: 'PeerAsn',
       peerBgpIp: 'PeerBgpIp',
+      peerBgpIpv6: 'PeerBgpIpv6',
       tunnelCidr: 'TunnelCidr',
+      tunnelIpv6Cidr: 'TunnelIpv6Cidr',
     };
   }
 
@@ -252,9 +270,12 @@ export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOp
       bgpStatus: 'string',
       localAsn: 'string',
       localBgpIp: 'string',
+      localBgpIpv6: 'string',
       peerAsn: 'string',
       peerBgpIp: 'string',
+      peerBgpIpv6: 'string',
       tunnelCidr: 'string',
+      tunnelIpv6Cidr: 'string',
     };
   }
 
@@ -347,6 +368,16 @@ export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOp
 }
 
 export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions extends $dara.Model {
+  /**
+   * @example
+   * Enabled
+   */
+  adminStatus?: string;
+  /**
+   * @example
+   * 1791540000000
+   */
+  autoRecoverAfter?: number;
   customerGatewayId?: string;
   enableDpd?: string;
   enableNatTraversal?: string;
@@ -363,6 +394,8 @@ export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOp
   zoneNo?: string;
   static names(): { [key: string]: string } {
     return {
+      adminStatus: 'AdminStatus',
+      autoRecoverAfter: 'AutoRecoverAfter',
       customerGatewayId: 'CustomerGatewayId',
       enableDpd: 'EnableDpd',
       enableNatTraversal: 'EnableNatTraversal',
@@ -382,6 +415,8 @@ export class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOp
 
   static types(): { [key: string]: any } {
     return {
+      adminStatus: 'string',
+      autoRecoverAfter: 'number',
       customerGatewayId: 'string',
       enableDpd: 'string',
       enableNatTraversal: 'string',
@@ -454,9 +489,10 @@ export class DescribeVpnConnectionResponseBodyVcoHealthCheck extends $dara.Model
   dip?: string;
   /**
    * @remarks
-   * Indicates whether health checks are enabled for the IPsec-VPN connection. Valid values:
-   * - **false**: Health checks are disabled.
-   * - **true**: Health checks are enabled.
+   * Specifies whether health checks are enabled for the IPsec-VPN connection.
+   * - **false**: Disabled.
+   * 
+   * - **true**: Enabled.
    * 
    * @example
    * true
@@ -472,9 +508,10 @@ export class DescribeVpnConnectionResponseBodyVcoHealthCheck extends $dara.Model
   interval?: number;
   /**
    * @remarks
-   * Indicates whether to revoke published routes when a health check fails. Valid values:
-   * - **revoke_route**: Revoke routes.
-   * - **reserve_route**: Do not revoke routes.
+   * Specifies whether to revoke published routes when a health check fails.
+   * 
+   * - **revoke_route**: Revokes the routes.
+   * - **reserve_route**: Retains the routes.
    * 
    * @example
    * revoke_route
@@ -482,7 +519,7 @@ export class DescribeVpnConnectionResponseBodyVcoHealthCheck extends $dara.Model
   policy?: string;
   /**
    * @remarks
-   * The maximum number of health check retries.
+   * The number of health check retries.
    * 
    * @example
    * 3
@@ -498,8 +535,10 @@ export class DescribeVpnConnectionResponseBodyVcoHealthCheck extends $dara.Model
   sip?: string;
   /**
    * @remarks
-   * The health check status. Valid values:
+   * The health check status.
+   * 
    * - **failed**: Abnormal.
+   * 
    * - **success**: Normal.
    * 
    * @example
@@ -550,8 +589,10 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
   authKey?: string;
   /**
    * @remarks
-   * The enabling status of the BGP routing protocol. Valid values:
+   * The enabling status of the BGP routing protocol.
+   * 
    * - **true**: Enabled.
+   * 
    * - **false**: Disabled.
    * 
    * @example
@@ -560,7 +601,7 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
   enableBgp?: string;
   /**
    * @remarks
-   * The autonomous system number on the Alibaba Cloud side.
+   * The autonomous system number (ASN) on the Alibaba Cloud side.
    * 
    * @example
    * 65531
@@ -576,7 +617,7 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
   localBgpIp?: string;
   /**
    * @remarks
-   * The autonomous system number (ASN) of the peer.
+   * The autonomous system number of the peer.
    * 
    * @example
    * 65530
@@ -592,8 +633,10 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
   peerBgpIp?: string;
   /**
    * @remarks
-   * The negotiation status of the BGP routing protocol. Valid values:
+   * The negotiation status of the BGP routing protocol.
+   * 
    * - **success**: Normal.
+   * 
    * - **failed**: Abnormal.
    * 
    * @example
@@ -602,7 +645,7 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The BGP CIDR block of the IPsec-VPN connection. The CIDR block must be a subnet of 169.254.0.0/16 with a subnet mask length of 30 bits.
+   * The BGP CIDR block of the IPsec-VPN connection. The CIDR block is a subnet with a subnet mask length of 30 within the 169.254.0.0/16 range.
    * 
    * @example
    * 169.254.11.0/30
@@ -646,6 +689,14 @@ export class DescribeVpnConnectionResponseBodyVpnBgpConfig extends $dara.Model {
 export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
+   * The administrative enable and disable status. For the single-tunnel mode, the status is returned at the connection level. For the dual-tunnel mode, the status is returned for each tunnel in TunnelOptions[].
+   * 
+   * @example
+   * Enabled
+   */
+  adminStatus?: string;
+  /**
+   * @remarks
    * The ID of the Cloud Enterprise Network (CEN) instance to which the transit router instance belongs.
    * 
    * @example
@@ -654,10 +705,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   attachInstanceId?: string;
   /**
    * @remarks
-   * The type of resource associated with the IPsec-VPN connection. Valid values:
-   * - **CEN**: The IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.
+   * The type of the resource associated with the IPsec-VPN connection. Valid values:
+   * - **CEN**: The IPsec-VPN connection is associated with a transit router instance under a CEN instance.
    * - **NO_ASSOCIATED**: The IPsec-VPN connection is not associated with any resource.
-   * - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway.
+   * - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway instance.
    * 
    * @example
    * CEN
@@ -665,8 +716,15 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   attachType?: string;
   /**
    * @remarks
-   * The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
-   * The timestamp is in UNIX timestamp format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+   * The expected automatic recovery time after the Disable operation is performed and AutoRecoverAfter is specified. The value is a UNIX timestamp in milliseconds. This parameter is not returned if automatic recovery is not configured.
+   * 
+   * @example
+   * 1791540000000
+   */
+  autoRecoverAfter?: number;
+  /**
+   * @remarks
+   * The timestamp when the IPsec-VPN connection was created. Unit: milliseconds. The timestamp is in the UNIX format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1492753817000
@@ -674,7 +732,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Indicates whether the IPsec-VPN connection is associated with a cross-account transit router. Valid values:
+   * Indicates whether the IPsec-VPN connection is associated with a cross-account transit router instance. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -693,7 +751,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
-   * - **true**: Yes. A reconnection is triggered after the configuration is changed.
+   * - **true**: Yes. A reconnection is triggered after the configuration change is completed.
    * - **false**: No. A reconnection is triggered when traffic is detected.
    * 
    * @example
@@ -702,10 +760,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   effectImmediately?: boolean;
   /**
    * @remarks
-   * Indicates whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:
-   * - **false**: DPD is disabled.
-   * - **true**: DPD is enabled.
-   * After DPD is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer device is considered disconnected. The IPsec-VPN connection deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+   * Indicates whether the dead peer detection (DPD) feature is enabled for the IPsec-VPN connection. Valid values:
+   * - **false**: Disabled.
+   * - **true**: Enabled.
+   * After the DPD feature is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the Internet Security Association and Key Management Protocol (ISAKMP) security association (SA) and the corresponding IPsec SA. The secure tunnel is also deleted.
    * 
    * @example
    * true
@@ -713,10 +771,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   enableDpd?: boolean;
   /**
    * @remarks
-   * Indicates whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:
-   * - **true**: NAT traversal is enabled.
-   * - **false**: NAT traversal is disabled.
-   * After NAT traversal is enabled, the verification of the UDP port number is skipped during the IKE negotiation process, and NAT gateway devices in the VPN tunnel can be discovered.
+   * Indicates whether the NAT traversal feature is enabled for the IPsec-VPN connection. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
+   * After the NAT traversal feature is enabled, the Internet Key Exchange (IKE) negotiation process skips the verification of the UDP port number and discovers the NAT gateway device in the VPN tunnel.
    * 
    * @example
    * true
@@ -724,8 +782,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   enableNatTraversal?: boolean;
   /**
    * @remarks
-   * The enabling status of BGP for the tunnel.
-   * 
+   * Indicates whether BGP is enabled for the tunnel. Valid values:
    * - **true**: Enabled.
    * - **false**: Disabled.
    * 
@@ -733,6 +790,14 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
    * true
    */
   enableTunnelsBgp?: boolean;
+  /**
+   * @remarks
+   * The feature tag.
+   * 
+   * @example
+   * {\"VpnEnableBgp\":\"true\"}
+   */
+  featureTag?: string;
   /**
    * @remarks
    * The configuration of Phase 1 negotiations.
@@ -753,8 +818,15 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   ipsecConfig?: DescribeVpnConnectionResponseBodyIpsecConfig;
   /**
    * @remarks
-   * The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection.
-   * If multiple CIDR blocks are specified, they are separated by commas (,).
+   * The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
+   * 
+   * @example
+   * 2001:db8::/64
+   */
+  localIpv6Subnet?: string;
+  /**
+   * @remarks
+   * The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection. Separate multiple CIDR blocks with commas (,).
    * 
    * @example
    * 10.0.0.0/8
@@ -771,7 +843,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The network type of the IPsec-VPN connection. Valid values:
-   * - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
+   * - **public**: Public network. The IPsec-VPN connection establishes an encrypted communication channel over the public network.
    * - **private**: Private network. The IPsec-VPN connection establishes an encrypted communication channel over a private network.
    * 
    * @example
@@ -788,8 +860,15 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   remoteCaCertificate?: string;
   /**
    * @remarks
-   * The CIDR block on the data center side of the IPsec-VPN connection.
-   * If multiple CIDR blocks are specified, they are separated by commas (,).
+   * The IPv6 CIDR block on the peer data center side that needs to communicate with the local side in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
+   * 
+   * @example
+   * 2001:db8:1::/64
+   */
+  remoteIpv6Subnet?: string;
+  /**
+   * @remarks
+   * The CIDR block on the data center side. Separate multiple CIDR blocks with commas (,).
    * 
    * @example
    * 192.168.0.0/16
@@ -805,9 +884,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the IPsec-VPN connection belongs.
-   * 
-   * You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+   * The ID of the resource group to which the IPsec-VPN connection belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
    * 
    * @example
    * rg-acfmzs372yg****
@@ -825,11 +902,11 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
    * @remarks
    * The association status between the IPsec-VPN connection and the transit router instance. Valid values:
    * - **active**: The IPsec-VPN connection is associated with a VPN gateway instance and is in a normal state.
-   * - **init**: The IPsec-VPN connection is not associated with any resource, and the IPsec-VPN connection is being initialized.
-   * - **attaching**: The IPsec-VPN connection is being associated with the transit router instance.
-   * - **attached**: The IPsec-VPN connection is associated with the transit router instance.
-   * - **detaching**: The IPsec-VPN connection is being disassociated from the transit router instance.
-   * - **financialLocked**: The instance is locked due to overdue payments.
+   * - **init**: The IPsec-VPN connection is not associated with any resource and is being initialized.
+   * - **attaching**: The IPsec-VPN connection is being associated with a transit router instance.
+   * - **attached**: The IPsec-VPN connection is associated with a transit router instance.
+   * - **detaching**: The IPsec-VPN connection is being disassociated from a transit router instance.
+   * - **financialLocked**: Locked due to overdue payment.
    * - **provisioning**: The resource is being prepared.
    * - **updating**: The IPsec-VPN connection is being updated.
    * - **upgrading**: The IPsec-VPN connection is being upgraded.
@@ -842,10 +919,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the IPsec-VPN connection. Valid values:
-   * - **ike_sa_not_established**: Phase 1 negotiation failed.
-   * - **ike_sa_established**: Phase 1 negotiation succeeded.
-   * - **ipsec_sa_not_established**: Phase 2 negotiation failed.
-   * - **ipsec_sa_established**: Phase 2 negotiation succeeded.
+   * - **ike_sa_not_established**: Phase 1 negotiations failed.
+   * - **ike_sa_established**: Phase 1 negotiations succeeded.
+   * - **ipsec_sa_not_established**: Phase 2 negotiations failed.
+   * - **ipsec_sa_established**: Phase 2 negotiations succeeded.
    * 
    * @example
    * ike_sa_not_established
@@ -854,7 +931,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   tags?: DescribeVpnConnectionResponseBodyTags;
   /**
    * @remarks
-   * The ID of the transit router instance associated with the IPsec-VPN connection.
+   * The instance ID of the transit router associated with the IPsec-VPN connection.
    * 
    * @example
    * tr-p0we2edef9qr44a85****
@@ -862,7 +939,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   transitRouterId?: string;
   /**
    * @remarks
-   * The name of the transit router.
+   * The name of the transit router instance.
    * 
    * @example
    * nametest
@@ -871,13 +948,21 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The bandwidth specification of a single VPN tunnel. Valid values:
-   * - Standard (default): The standard type. The default bandwidth is 1 Gbps.
-   * - Large: The large type. The default bandwidth is 3 Gbps.
+   * - **Standard**: Standard type. The default bandwidth is 1 Gbit/s. This is the default value.
+   * - **Large**: Large type. The default bandwidth is 3 Gbit/s.
    * 
    * @example
    * Standard
    */
   tunnelBandwidth?: string;
+  /**
+   * @remarks
+   * The inner IP protocol stack version of the tunnel. Valid values: **ipv4** and **ipv6**. Default value: **ipv4**. The value cannot be changed after the tunnel is created.
+   * 
+   * @example
+   * ipv6
+   */
+  tunnelInsideIpVersion?: string;
   tunnelOptionsSpecification?: DescribeVpnConnectionResponseBodyTunnelOptionsSpecification;
   /**
    * @remarks
@@ -899,7 +984,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   vpnConnectionId?: string;
   /**
    * @remarks
-   * The ID of the VPN gateway instance.
+   * The instance ID of the VPN gateway.
    * 
    * @example
    * vpn-bp1q8bgx4xnkm2ogj****
@@ -908,6 +993,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The ID of the zone where the IPsec-VPN connection is deployed.
+   * 
    * You can call the [DescribeZones](https://help.aliyun.com/document_detail/36064.html) operation to query the mapping between zone IDs and zones.
    * 
    * @example
@@ -916,8 +1002,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
   zoneNo?: string;
   static names(): { [key: string]: string } {
     return {
+      adminStatus: 'AdminStatus',
       attachInstanceId: 'AttachInstanceId',
       attachType: 'AttachType',
+      autoRecoverAfter: 'AutoRecoverAfter',
       createTime: 'CreateTime',
       crossAccountAuthorized: 'CrossAccountAuthorized',
       customerGatewayId: 'CustomerGatewayId',
@@ -925,13 +1013,16 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
       enableDpd: 'EnableDpd',
       enableNatTraversal: 'EnableNatTraversal',
       enableTunnelsBgp: 'EnableTunnelsBgp',
+      featureTag: 'FeatureTag',
       ikeConfig: 'IkeConfig',
       internetIp: 'InternetIp',
       ipsecConfig: 'IpsecConfig',
+      localIpv6Subnet: 'LocalIpv6Subnet',
       localSubnet: 'LocalSubnet',
       name: 'Name',
       networkType: 'NetworkType',
       remoteCaCertificate: 'RemoteCaCertificate',
+      remoteIpv6Subnet: 'RemoteIpv6Subnet',
       remoteSubnet: 'RemoteSubnet',
       requestId: 'RequestId',
       resourceGroupId: 'ResourceGroupId',
@@ -942,6 +1033,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
       transitRouterId: 'TransitRouterId',
       transitRouterName: 'TransitRouterName',
       tunnelBandwidth: 'TunnelBandwidth',
+      tunnelInsideIpVersion: 'TunnelInsideIpVersion',
       tunnelOptionsSpecification: 'TunnelOptionsSpecification',
       vcoHealthCheck: 'VcoHealthCheck',
       vpnBgpConfig: 'VpnBgpConfig',
@@ -953,8 +1045,10 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      adminStatus: 'string',
       attachInstanceId: 'string',
       attachType: 'string',
+      autoRecoverAfter: 'number',
       createTime: 'number',
       crossAccountAuthorized: 'boolean',
       customerGatewayId: 'string',
@@ -962,13 +1056,16 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
       enableDpd: 'boolean',
       enableNatTraversal: 'boolean',
       enableTunnelsBgp: 'boolean',
+      featureTag: 'string',
       ikeConfig: DescribeVpnConnectionResponseBodyIkeConfig,
       internetIp: 'string',
       ipsecConfig: DescribeVpnConnectionResponseBodyIpsecConfig,
+      localIpv6Subnet: 'string',
       localSubnet: 'string',
       name: 'string',
       networkType: 'string',
       remoteCaCertificate: 'string',
+      remoteIpv6Subnet: 'string',
       remoteSubnet: 'string',
       requestId: 'string',
       resourceGroupId: 'string',
@@ -979,6 +1076,7 @@ export class DescribeVpnConnectionResponseBody extends $dara.Model {
       transitRouterId: 'string',
       transitRouterName: 'string',
       tunnelBandwidth: 'string',
+      tunnelInsideIpVersion: 'string',
       tunnelOptionsSpecification: DescribeVpnConnectionResponseBodyTunnelOptionsSpecification,
       vcoHealthCheck: DescribeVpnConnectionResponseBodyVcoHealthCheck,
       vpnBgpConfig: DescribeVpnConnectionResponseBodyVpnBgpConfig,

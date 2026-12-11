@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveGlobalAccelerationInstanceIpRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the Internet Shared Bandwidth instance.
+   * The Internet Shared Bandwidth instance ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class RemoveGlobalAccelerationInstanceIpRequest extends $dara.Model {
    * @remarks
    * The ID of the EIP. 
    * 
-   * You can call the [DescribeEipAddresses](https://help.aliyun.com/document_detail/36018.html) operation to query the EIP ID.
+   * You can call the [DescribeEipAddresses](https://www.alibabacloud.com/help/en/eip/developer-reference/api-vpc-2016-04-28-describeeipaddresses-eips) operation to query the EIP ID.
    * 
    * This parameter is required.
    * 
@@ -29,7 +29,7 @@ export class RemoveGlobalAccelerationInstanceIpRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region where the Internet Shared Bandwidth instance is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+   * The region where the Internet Shared Bandwidth instance resides. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
    * 
    * This parameter is required.
    * 

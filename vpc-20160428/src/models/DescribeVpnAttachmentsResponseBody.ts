@@ -45,7 +45,7 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachmentsTags extends $dara.
 export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Model {
   /**
    * @remarks
-   * The type of resource to which the IPsec-VPN connection is attached. The value is **CEN**, which indicates that the IPsec-VPN connection is associated with a transit router instance.
+   * The type of resource to which the IPsec-VPN connection is attached. Valid value: **CEN**, which indicates that the IPsec-VPN connection is attached to a transit router instance.
    * 
    * @example
    * CEN
@@ -53,10 +53,10 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
   attachType?: string;
   /**
    * @remarks
-   * Indicates whether the IPsec-VPN connection is associated with a transit router instance that belongs to a different Alibaba Cloud account.
+   * Specifies whether the IPsec-VPN connection is attached to a cross-account transit router instance.
    * 
-   * - **true**: The IPsec-VPN connection is associated with a cross-account transit router instance.
-   * - **false**: The IPsec-VPN connection is not associated with a cross-account transit router instance.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -90,14 +90,14 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
    * @remarks
    * The system tags of the IPsec-VPN connection.
    * 
-   * You can use the system tags to check whether the IPsec-VPN connection supports BGP. You can ignore the other properties.
+   * You can use system tags to check whether the IPsec-VPN connection supports Border Gateway Protocol (BGP). You can ignore other attributes.
    * 
-   * **BGPSupport**: indicates whether the IPsec-VPN connection supports BGP.
-   *    - **true**: Supported.
-   *    - **false**: Not supported.
+   * **BGPSupport**: specifies whether the IPsec-VPN connection supports BGP.
+   *    - **true**: supported.
+   *    - **false**: not supported.
    * 
    * @example
-   * {\"description\":\"forwarding1.7.22\",\"VisuallySsl\":\"true\",\"PbrPriority\":\"true\",\"BGPSupport\":\"true\",\"IDaaSNewVersion\":\"true\"}
+   * {"description":"Forwarding 1.7.22","VisuallySsl":"true","PbrPriority":"true","BGPSupport":"true","IDaaSNewVersion":"true"}
    */
   tag?: string;
   /**
@@ -107,7 +107,7 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
   tags?: DescribeVpnAttachmentsResponseBodyVpnAttachmentsTags[];
   /**
    * @remarks
-   * The instance ID of the forward routing vRouter to which the IPsec-VPN connection is attached.
+   * The instance ID of the transit router (a vRouter used to forward traffic and manage routing) to which the IPsec-VPN connection is attached.
    * 
    * @example
    * tr-p0wkh4yryb1dnanqw****
@@ -124,13 +124,21 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
   /**
    * @remarks
    * The bandwidth specification of a single VPN tunnel. Valid values:
-   * Standard (default): Standard. The default bandwidth is 1 Gbit/s.
-   * Large: Large. The default bandwidth is 3 Gbit/s.
+   * - **Standard** (default): standard. The default bandwidth is 1 Gbps.
+   * - **Large**: large. The default bandwidth is 3 Gbps.
    * 
    * @example
    * Standard
    */
   tunnelBandwidth?: string;
+  /**
+   * @remarks
+   * The inner IP protocol stack version of the tunnel. Valid values: **ipv4** (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+   * 
+   * @example
+   * ipv6
+   */
+  tunnelInsideIpVersion?: string;
   static names(): { [key: string]: string } {
     return {
       attachType: 'AttachType',
@@ -143,6 +151,7 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
       transitRouterId: 'TransitRouterId',
       transitRouterName: 'TransitRouterName',
       tunnelBandwidth: 'TunnelBandwidth',
+      tunnelInsideIpVersion: 'TunnelInsideIpVersion',
     };
   }
 
@@ -158,6 +167,7 @@ export class DescribeVpnAttachmentsResponseBodyVpnAttachments extends $dara.Mode
       transitRouterId: 'string',
       transitRouterName: 'string',
       tunnelBandwidth: 'string',
+      tunnelInsideIpVersion: 'string',
     };
   }
 
@@ -184,7 +194,7 @@ export class DescribeVpnAttachmentsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page when using paging.
+   * The number of entries per page for paging in a paged query.
    * 
    * @example
    * 10
@@ -200,7 +210,7 @@ export class DescribeVpnAttachmentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1
@@ -208,7 +218,7 @@ export class DescribeVpnAttachmentsResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The list of IPsec-VPN connections that are associated with transit router instances.
+   * The list of IPsec-VPN connections attached to transit router instances.
    */
   vpnAttachments?: DescribeVpnAttachmentsResponseBodyVpnAttachments[];
   static names(): { [key: string]: string } {

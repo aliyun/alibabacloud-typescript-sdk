@@ -88,6 +88,7 @@ export class DescribeVSwitchesResponseBodyVSwitchesVSwitch extends $dara.Model {
   enableDns64?: boolean;
   enabledIpv6?: boolean;
   ipv6CidrBlock?: string;
+  ipv6Only?: boolean;
   isDefault?: boolean;
   networkAclId?: string;
   ownerId?: number;
@@ -109,6 +110,7 @@ export class DescribeVSwitchesResponseBodyVSwitchesVSwitch extends $dara.Model {
       enableDns64: 'EnableDns64',
       enabledIpv6: 'EnabledIpv6',
       ipv6CidrBlock: 'Ipv6CidrBlock',
+      ipv6Only: 'Ipv6Only',
       isDefault: 'IsDefault',
       networkAclId: 'NetworkAclId',
       ownerId: 'OwnerId',
@@ -133,6 +135,7 @@ export class DescribeVSwitchesResponseBodyVSwitchesVSwitch extends $dara.Model {
       enableDns64: 'boolean',
       enabledIpv6: 'boolean',
       ipv6CidrBlock: 'string',
+      ipv6Only: 'boolean',
       isDefault: 'boolean',
       networkAclId: 'string',
       ownerId: 'number',

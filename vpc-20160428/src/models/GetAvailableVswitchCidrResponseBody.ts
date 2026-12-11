@@ -15,7 +15,7 @@ export class GetAvailableVSwitchCidrResponseBodyAvailableCidrs extends $dara.Mod
    * @remarks
    * The instance ID of the IPAM applicable scope.
    * 
-   * This information is returned if the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled.
+   * If the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled, this information is included in the response.
    * 
    * @example
    * ipam-scope-glfmcyldpm8lsy****
