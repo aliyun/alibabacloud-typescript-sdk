@@ -31,7 +31,7 @@ export class GetBillDetailFileListRequest extends $dara.Model {
   ossAccessKeySecret?: string;
   /**
    * @remarks
-   * The OSS bucket.
+   * The name of the OSS bucket.
    * 
    * @example
    * yourBucketName
@@ -47,7 +47,7 @@ export class GetBillDetailFileListRequest extends $dara.Model {
   ossEndpoint?: string;
   /**
    * @remarks
-   * The region where the OSS bucket is located.
+   * The region to which the current OSS bucket belongs.
    * 
    * @example
    * cn-beijing

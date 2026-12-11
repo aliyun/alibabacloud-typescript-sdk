@@ -29,7 +29,7 @@ export class GetBillDetailFileListResponseBodyData extends $dara.Model {
   fileUrl?: string;
   /**
    * @remarks
-   * The OSS file push status. Valid values:
+   * The push status of the OSS file. Valid values:
    * - 1: Pending.
    * - 2: Processing.
    * - 3: Completed.
@@ -40,10 +40,10 @@ export class GetBillDetailFileListResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The type. Valid values: Customer Acquisition, Channel Expansion.
+   * The type, such as customer acquisition or channel expansion.
    * 
    * @example
-   * Channel Expansion
+   * Channel expansion
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -99,7 +99,7 @@ export class GetBillDetailFileListResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Same as Message.
+   * The message. This parameter is the same as the Message parameter.
    * 
    * @example
    * Success
@@ -115,7 +115,7 @@ export class GetBillDetailFileListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

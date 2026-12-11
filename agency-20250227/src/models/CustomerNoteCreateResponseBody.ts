@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CustomerNoteCreateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details returned by the POP API when RAM permissions are missing.
+   * The details about the access denial returned by the POP API when the RAM user does not have the required permissions.
    * 
    * @example
    * {}
@@ -21,10 +21,10 @@ export class CustomerNoteCreateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The ID of the created note.
    * 
    * @example
-   * true
+   * 123456
    */
   data?: number;
   /**
@@ -45,7 +45,7 @@ export class CustomerNoteCreateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Same as Message.
+   * The message. Same as Message.
    * 
    * @example
    * Success

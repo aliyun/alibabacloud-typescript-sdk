@@ -13,7 +13,7 @@ export class CustomerNoteCreateRequest extends $dara.Model {
   contactInformation?: string;
   /**
    * @remarks
-   * The contact name.
+   * The name of the contact.
    * 
    * @example
    * Zhang San
@@ -37,15 +37,15 @@ export class CustomerNoteCreateRequest extends $dara.Model {
   customerUid?: string;
   /**
    * @remarks
-   * The note content.
+   * The content of the note.
    * 
    * @example
-   * Routine customer visit to discuss the agent implementation plan for the customer
+   * Routine customer visit to discuss the agent development plan for the customer
    */
   noteContent?: string;
   /**
    * @remarks
-   * The contact time (timestamp, in milliseconds).
+   * The contact time. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1784266662000

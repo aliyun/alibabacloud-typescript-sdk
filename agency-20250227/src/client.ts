@@ -304,7 +304,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+   * Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+   * 
+   * @remarks
+   * 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+   * 2. The caller must be a valid ecosystem distribution partner.
+   * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+   * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+   * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
    * 
    * @param request - GetBillDetailFileListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -359,7 +366,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+   * Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+   * 
+   * @remarks
+   * 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+   * 2. The caller must be a valid ecosystem distribution partner.
+   * 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+   * 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+   * 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
    * 
    * @param request - GetBillDetailFileListRequest
    * @returns GetBillDetailFileListResponse
@@ -835,6 +849,124 @@ export default class Client extends OpenApi {
   async getSubPartnerOrderList(request: $_model.GetSubPartnerOrderListRequest): Promise<$_model.GetSubPartnerOrderListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getSubPartnerOrderListWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the details of a visit.
+   * 
+   * @param request - VisitDetailRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns VisitDetailResponse
+   */
+  async visitDetailWithOptions(request: $_model.VisitDetailRequest, runtime: $dara.RuntimeOptions): Promise<$_model.VisitDetailResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.visitId)) {
+      body["VisitId"] = request.visitId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "VisitDetail",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.VisitDetailResponse>(await this.callApi(params, req, runtime), new $_model.VisitDetailResponse({}));
+  }
+
+  /**
+   * Queries the details of a visit.
+   * 
+   * @param request - VisitDetailRequest
+   * @returns VisitDetailResponse
+   */
+  async visitDetail(request: $_model.VisitDetailRequest): Promise<$_model.VisitDetailResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.visitDetailWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paged query on the visit list with paging support.
+   * 
+   * @param request - VisitListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns VisitListResponse
+   */
+  async visitListWithOptions(request: $_model.VisitListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.VisitListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.creatorName)) {
+      query["CreatorName"] = request.creatorName;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.customerName)) {
+      body["CustomerName"] = request.customerName;
+    }
+
+    if (!$dara.isNull(request.customerUid)) {
+      body["CustomerUid"] = request.customerUid;
+    }
+
+    if (!$dara.isNull(request.pageNum)) {
+      body["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      body["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.visitBeginDate)) {
+      body["VisitBeginDate"] = request.visitBeginDate;
+    }
+
+    if (!$dara.isNull(request.visitEndDate)) {
+      body["VisitEndDate"] = request.visitEndDate;
+    }
+
+    if (!$dara.isNull(request.visitId)) {
+      body["VisitId"] = request.visitId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "VisitList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.VisitListResponse>(await this.callApi(params, req, runtime), new $_model.VisitListResponse({}));
+  }
+
+  /**
+   * Performs a paged query on the visit list with paging support.
+   * 
+   * @param request - VisitListRequest
+   * @returns VisitListResponse
+   */
+  async visitList(request: $_model.VisitListRequest): Promise<$_model.VisitListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.visitListWithOptions(request, runtime);
   }
 
 }
