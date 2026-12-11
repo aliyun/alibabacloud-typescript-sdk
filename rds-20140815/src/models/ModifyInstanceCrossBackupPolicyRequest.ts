@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceCrossBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:
-   * * **0**: disabled.
-   * * **1**: enabled.
+   * Specifies whether to enable the global cross-region backup switch for both data and log backups. Valid values:
+   * * **0**: disables the global cross-region backup switch.
+   * * **1**: enables the global cross-region backup switch.
    * 
    * >When you enable cross-region backup, you must specify the destination region ID.
    * 
@@ -43,11 +43,11 @@ export class ModifyInstanceCrossBackupPolicyRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether to enable the cross-region log backup switch. Valid values:
-   * * **0**: disabled.
-   * * **1**: enabled.
+   * Specifies whether to enable cross-region log backup. Valid values:
+   * * **0**: disables cross-region log backup.
+   * * **1**: enables cross-region log backup.
    * 
-   * >You can configure this parameter only when the overall cross-region backup switch is enabled.
+   * >You can configure this parameter only when the global cross-region backup switch is enabled.
    * 
    * @example
    * 1
@@ -76,7 +76,7 @@ export class ModifyInstanceCrossBackupPolicyRequest extends $dara.Model {
   retentType?: number;
   /**
    * @remarks
-   * The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+   * The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
    * 
    * @example
    * 7

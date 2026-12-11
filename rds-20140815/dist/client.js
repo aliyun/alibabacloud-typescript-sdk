@@ -3992,7 +3992,7 @@ class Client extends openapi_core_1.default {
      * Creates a data import task.
      *
      * @remarks
-     * Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+     * Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
      *
      * @param request - CreateImportTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4057,7 +4057,7 @@ class Client extends openapi_core_1.default {
      * Creates a data import task.
      *
      * @remarks
-     * Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+     * Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
      *
      * @param request - CreateImportTaskRequest
      * @returns CreateImportTaskResponse
@@ -8340,6 +8340,51 @@ class Client extends openapi_core_1.default {
         return await this.describeAuditLogSchemaWithOptions(request, runtime);
     }
     /**
+     * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+     *
+     * @param request - DescribeAuditStoragePriceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DescribeAuditStoragePriceResponse
+     */
+    async describeAuditStoragePriceWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.assumedStorageGB)) {
+            query["AssumedStorageGB"] = request.assumedStorageGB;
+        }
+        if (!$dara.isNull(request.DBInstanceId)) {
+            query["DBInstanceId"] = request.DBInstanceId;
+        }
+        if (!$dara.isNull(request.estimateHours)) {
+            query["EstimateHours"] = request.estimateHours;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "DescribeAuditStoragePrice",
+            version: "2014-08-15",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.DescribeAuditStoragePriceResponse({}));
+    }
+    /**
+     * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+     *
+     * @param request - DescribeAuditStoragePriceRequest
+     * @returns DescribeAuditStoragePriceResponse
+     */
+    async describeAuditStoragePrice(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.describeAuditStoragePriceWithOptions(request, runtime);
+    }
+    /**
      * Queries the storage usage of SQL assets.
      *
      * @remarks
@@ -11467,10 +11512,10 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11602,10 +11647,10 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancesRequest
      * @returns DescribeDBInstancesResponse
@@ -19794,15 +19839,15 @@ class Client extends openapi_core_1.default {
         return await this.grantOperatorPermissionWithOptions(request, runtime);
     }
     /**
-     * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+     * Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * ### Feature description
-     * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+     * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
      * ### Precautions
-     * **To call this operation, you must meet the following requirements:**
+     * **To call this operation, you must meet the following conditions:**
      * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      *
@@ -19881,15 +19926,15 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ImportUserBackupFileResponse({}));
     }
     /**
-     * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+     * Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * ### Feature description
-     * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+     * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
      * ### Precautions
-     * **To call this operation, you must meet the following requirements:**
+     * **To call this operation, you must meet the following conditions:**
      * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      *
@@ -24957,11 +25002,12 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ### Supported database engines
-     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for MySQL instances with local SSDs
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
+     * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
      * ### Related documentation
-     * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -25027,11 +25073,12 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ### Supported database engines
-     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for MySQL instances with local SSDs
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
+     * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
      * ### Related documentation
-     * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)

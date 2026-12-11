@@ -795,6 +795,9 @@ export { DescribeAuditLogExportResponse } from './DescribeAuditLogExportResponse
 export { DescribeAuditLogSchemaRequest } from './DescribeAuditLogSchemaRequest';
 export { DescribeAuditLogSchemaResponseBody } from './DescribeAuditLogSchemaResponseBody';
 export { DescribeAuditLogSchemaResponse } from './DescribeAuditLogSchemaResponse';
+export { DescribeAuditStoragePriceRequest } from './DescribeAuditStoragePriceRequest';
+export { DescribeAuditStoragePriceResponseBody } from './DescribeAuditStoragePriceResponseBody';
+export { DescribeAuditStoragePriceResponse } from './DescribeAuditStoragePriceResponse';
 export { DescribeAuditStorageUsageRequest } from './DescribeAuditStorageUsageRequest';
 export { DescribeAuditStorageUsageResponseBody } from './DescribeAuditStorageUsageResponseBody';
 export { DescribeAuditStorageUsageResponse } from './DescribeAuditStorageUsageResponse';

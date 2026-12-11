@@ -114,7 +114,7 @@ export declare class DescribeDBInstancesResponseBody extends $dara.Model {
     items?: DescribeDBInstancesResponseBodyItems;
     /**
      * @remarks
-     * The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page of results.
+     * The pagination token. If the response is paginated, you can pass this value to the **NextToken** parameter in the next call to retrieve the next page.
      *
      * @example
      * o7PORW5o2TJg****

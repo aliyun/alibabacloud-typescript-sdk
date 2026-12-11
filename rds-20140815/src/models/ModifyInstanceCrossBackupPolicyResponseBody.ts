@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status of the overall cross-region backup switch. Valid values:
+   * The status of the global cross-region backup switch. Valid values:
    * * **Disable**: disabled.
    * * **Enable**: enabled.
    * 
@@ -57,7 +57,7 @@ export class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 50A6059D-6DBB-46C6-A851-1EE93C9013CF
@@ -73,7 +73,7 @@ export class ModifyInstanceCrossBackupPolicyResponseBody extends $dara.Model {
   retentType?: number;
   /**
    * @remarks
-   * The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+   * The retention period of cross-region backups. Valid values: **7** to **1825**. Unit: days.
    * 
    * @example
    * 15

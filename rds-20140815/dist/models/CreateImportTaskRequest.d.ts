@@ -12,7 +12,7 @@ export declare class CreateImportTaskRequest extends $dara.Model {
     dbInstanceId?: string;
     /**
      * @remarks
-     * The estimated data size. Unit: GB.
+     * The estimated data space. Unit: GB.
      *
      * @example
      * 1000
@@ -51,7 +51,7 @@ export declare class CreateImportTaskRequest extends $dara.Model {
     port?: number;
     /**
      * @remarks
-     * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+     * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
      *
      * This parameter is required.
      *
@@ -77,7 +77,7 @@ export declare class CreateImportTaskRequest extends $dara.Model {
     sourcePlatform?: string;
     /**
      * @remarks
-     * The streaming port used to transfer backups.
+     * The streaming port used to transmit backups.
      *
      * This parameter is required.
      *
@@ -87,7 +87,7 @@ export declare class CreateImportTaskRequest extends $dara.Model {
     streamPort?: number;
     /**
      * @remarks
-     * The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:
+     * The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:
      * ```
      * -- MySQL 5.7
      * mysql> CREATE USER \"myadmin\"@\"%\" IDENTIFIED BY \"s3cret\";

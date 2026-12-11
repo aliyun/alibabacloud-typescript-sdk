@@ -26,7 +26,7 @@ export declare class DescribeDBInstancesRequest extends $dara.Model {
      * * **Standard**: standard access mode
      * * **Safe**: database proxy mode
      *
-     * By default, instances of all access modes are returned.
+     * By default, instances with all access modes are returned.
      *
      * @example
      * Standard
@@ -42,7 +42,7 @@ export declare class DescribeDBInstancesRequest extends $dara.Model {
     connectionString?: string;
     /**
      * @remarks
-     * The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
+     * The instance class. For more information, see [Instance classes](https://help.aliyun.com/document_detail/26312.html).
      *
      * @example
      * rds.mys2.small
@@ -169,7 +169,7 @@ export declare class DescribeDBInstancesRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are paginated, you can pass this value in the next call to retrieve the next page of results.
+     * The pagination token. The value is the **NextToken** parameter value returned from the previous call to the **DescribeDBInstances** operation. If the results are displayed on multiple pages, you can pass this value in the next call to display the next page.
      *
      * @example
      * o7PORW5o2TJg****
@@ -237,7 +237,7 @@ export declare class DescribeDBInstancesRequest extends $dara.Model {
     resourceOwnerId?: number;
     /**
      * @remarks
-     * The search key. You can perform a fuzzy search based on the instance ID or description.
+     * The search keyword. You can perform a fuzzy search based on the instance ID or description.
      *
      * @example
      * rm-uf6w
@@ -245,7 +245,7 @@ export declare class DescribeDBInstancesRequest extends $dara.Model {
     searchKey?: string;
     /**
      * @remarks
-     * The tags that are bound to the instances you want to query, including TagKey and TagValue. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
+     * The tags that are bound to the instances you want to query, including tag keys and tag values. You can specify up to 5 tag key-value pairs at a time in the following format: {"key1":"value1","key2":"value2"...}. If an instance matches any of the specified tags, the instance information is returned.
      *
      * @example
      * {"key1":"value1"}

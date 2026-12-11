@@ -1528,7 +1528,7 @@ export default class Client extends OpenApi {
      * Creates a data import task.
      *
      * @remarks
-     * Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+     * Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
      *
      * @param request - CreateImportTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1539,7 +1539,7 @@ export default class Client extends OpenApi {
      * Creates a data import task.
      *
      * @remarks
-     * Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+     * Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
      *
      * @param request - CreateImportTaskRequest
      * @returns CreateImportTaskResponse
@@ -3204,6 +3204,21 @@ export default class Client extends OpenApi {
      */
     describeAuditLogSchema(request: $_model.DescribeAuditLogSchemaRequest): Promise<$_model.DescribeAuditLogSchemaResponse>;
     /**
+     * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+     *
+     * @param request - DescribeAuditStoragePriceRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DescribeAuditStoragePriceResponse
+     */
+    describeAuditStoragePriceWithOptions(request: $_model.DescribeAuditStoragePriceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAuditStoragePriceResponse>;
+    /**
+     * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+     *
+     * @param request - DescribeAuditStoragePriceRequest
+     * @returns DescribeAuditStoragePriceResponse
+     */
+    describeAuditStoragePrice(request: $_model.DescribeAuditStoragePriceRequest): Promise<$_model.DescribeAuditStoragePriceResponse>;
+    /**
      * Queries the storage usage of SQL assets.
      *
      * @remarks
@@ -4497,10 +4512,10 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4512,10 +4527,10 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ### Supported engines
-     * - RDS MySQL
-     * - RDS PostgreSQL
-     * - RDS SQL Server
-     * - RDS MariaDB
+     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for PostgreSQL
+     * - ApsaraDB RDS for SQL Server
+     * - ApsaraDB RDS for MariaDB
      *
      * @param request - DescribeDBInstancesRequest
      * @returns DescribeDBInstancesResponse
@@ -7500,15 +7515,15 @@ export default class Client extends OpenApi {
      */
     grantOperatorPermission(request: $_model.GrantOperatorPermissionRequest): Promise<$_model.GrantOperatorPermissionResponse>;
     /**
-     * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+     * Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * ### Feature description
-     * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+     * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
      * ### Precautions
-     * **To call this operation, you must meet the following requirements:**
+     * **To call this operation, you must meet the following conditions:**
      * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      *
@@ -7518,15 +7533,15 @@ export default class Client extends OpenApi {
      */
     importUserBackupFileWithOptions(request: $_model.ImportUserBackupFileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ImportUserBackupFileResponse>;
     /**
-     * Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+     * Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
      *
      * @remarks
-     * ### Supported database engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * ### Feature description
-     * A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+     * A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
      * ### Precautions
-     * **To call this operation, you must meet the following requirements:**
+     * **To call this operation, you must meet the following conditions:**
      * * You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      * * You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
      *
@@ -9455,11 +9470,12 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ### Supported database engines
-     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for MySQL instances with local SSDs
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
+     * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
      * ### Related documentation
-     * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -9474,11 +9490,12 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ### Supported database engines
-     * - ApsaraDB RDS for MySQL
+     * - ApsaraDB RDS for MySQL instances with local SSDs
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
+     * >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
      * ### Related documentation
-     * >Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+     * >Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
