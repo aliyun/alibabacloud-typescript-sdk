@@ -5129,7 +5129,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+   * Queries the minute-level online time distribution for a specified endpoint device on a specified date.
    * 
    * @param request - GetDeviceOnlineHeatmapRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5168,7 +5168,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+   * Queries the minute-level online time distribution for a specified endpoint device on a specified date.
    * 
    * @param request - GetDeviceOnlineHeatmapRequest
    * @returns GetDeviceOnlineHeatmapResponse

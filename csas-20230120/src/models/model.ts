@@ -149,6 +149,7 @@ export { GetConnectorResponseBodyConnectorUpgradeTime } from './GetConnectorResp
 export { GetConnectorResponseBodyConnector } from './GetConnectorResponseBody';
 export { GetConnectorClientResponseBodyConnectorClient } from './GetConnectorClientResponseBody';
 export { GetDeviceGroupResponseBodyDeviceGroup } from './GetDeviceGroupResponseBody';
+export { GetDeviceOnlineHeatmapResponseBodyDeviceOnlineDetails } from './GetDeviceOnlineHeatmapResponseBody';
 export { GetDynamicRouteResponseBodyDynamicRoute } from './GetDynamicRouteResponseBody';
 export { GetForwardStrategyResponseBodyForwardStrategy } from './GetForwardStrategyResponseBody';
 export { GetIdpConfigResponseBodyData } from './GetIdpConfigResponseBody';
