@@ -13,7 +13,7 @@ export class UpdateSatelliteExtensionResponseBodyExtensionMcpAuth extends $dara.
   keyInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication method: bearer or basic.
+   * The authentication method. Valid values: bearer and basic.
    * 
    * @example
    * bearer
@@ -53,7 +53,7 @@ export class UpdateSatelliteExtensionResponseBodyExtensionMcp extends $dara.Mode
   auth?: UpdateSatelliteExtensionResponseBodyExtensionMcpAuth;
   /**
    * @remarks
-   * The additional request headers added when connecting to the MCP server. The key is the header name.
+   * The additional request headers used when connecting to the MCP server. The key is the header name.
    * 
    * @example
    * {"X-Custom-Header":"example-value"}
@@ -101,7 +101,7 @@ export class UpdateSatelliteExtensionResponseBodyExtensionMcp extends $dara.Mode
 export class UpdateSatelliteExtensionResponseBodyExtensionToolPolicies extends $dara.Model {
   /**
    * @remarks
-   * The target mode of the tool. Valid values: auto, hil, or disabled.
+   * The target mode of the tool. Valid values: auto, hil, and disabled.
    * 
    * @example
    * auto
@@ -141,7 +141,7 @@ export class UpdateSatelliteExtensionResponseBodyExtensionToolPolicies extends $
 export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format (UTC), accurate to seconds.
+   * The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -149,7 +149,7 @@ export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.
+   * The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.
    * 
    * @example
    * disabled
@@ -157,7 +157,7 @@ export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   defaultToolMode?: string;
   /**
    * @remarks
-   * The description of the extension. If not set, it is an empty string.
+   * The description of the extension. If not set, the value is an empty string.
    * 
    * @example
    * Internal Jira MCP service
@@ -165,7 +165,7 @@ export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The display name. If not set, it is an empty string.
+   * The display name. If not set, the value is an empty string.
    * 
    * @example
    * Jira
@@ -207,7 +207,7 @@ export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The last update time in ISO 8601 format (UTC), accurate to seconds.
+   * The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -261,7 +261,7 @@ export class UpdateSatelliteExtensionResponseBodyExtension extends $dara.Model {
 export class UpdateSatelliteExtensionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
+   * The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
    * 
    * @example
    * 8

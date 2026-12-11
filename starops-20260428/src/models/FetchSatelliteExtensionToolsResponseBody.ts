@@ -45,7 +45,7 @@ export class FetchSatelliteExtensionToolsResponseBodyMcpServerInfo extends $dara
 export class FetchSatelliteExtensionToolsResponseBodyMcp extends $dara.Model {
   /**
    * @remarks
-   * The MCP protocol version actually used.
+   * The actual MCP protocol version used.
    * 
    * @example
    * 2025-06-18
@@ -53,12 +53,12 @@ export class FetchSatelliteExtensionToolsResponseBodyMcp extends $dara.Model {
   protocolVersion?: string;
   /**
    * @remarks
-   * The service information self-reported by the MCP server.
+   * The service information reported by the MCP server.
    */
   serverInfo?: FetchSatelliteExtensionToolsResponseBodyMcpServerInfo;
   /**
    * @remarks
-   * The transport method actually used. Valid values: streamable-http, sse.
+   * The actual transport method used: streamable-http or sse.
    * 
    * @example
    * streamable-http
@@ -103,7 +103,7 @@ export class FetchSatelliteExtensionToolsResponseBodySkippedTools extends $dara.
   name?: string;
   /**
    * @remarks
-   * The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.
+   * The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.
    * 
    * @example
    * TASK_REQUIRED
@@ -143,7 +143,7 @@ export class FetchSatelliteExtensionToolsResponseBodyTools extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.
+   * The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.
    * 
    * @example
    * {"name":"search_issues","description":"Search issues.","inputSchema":{"type":"object"}}
@@ -175,7 +175,7 @@ export class FetchSatelliteExtensionToolsResponseBodyTools extends $dara.Model {
 export class FetchSatelliteExtensionToolsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.
+   * The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.
    * 
    * @example
    * STARTUP_TIMEOUT
@@ -183,7 +183,7 @@ export class FetchSatelliteExtensionToolsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.
+   * The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.
    * 
    * @example
    * failed to connect to the MCP server: connection refused
@@ -217,7 +217,7 @@ export class FetchSatelliteExtensionToolsResponseBody extends $dara.Model {
   skippedTools?: FetchSatelliteExtensionToolsResponseBodySkippedTools[];
   /**
    * @remarks
-   * The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.
+   * The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.
    * 
    * @example
    * INITIALIZE
@@ -225,7 +225,7 @@ export class FetchSatelliteExtensionToolsResponseBody extends $dara.Model {
   stage?: string;
   /**
    * @remarks
-   * The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.
+   * The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.
    * 
    * @example
    * READY
@@ -233,7 +233,7 @@ export class FetchSatelliteExtensionToolsResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The retrieved tool catalog. If the retrieval fails, an empty array is returned.
+   * The retrieved tool catalog. An empty array is returned if the retrieval fails.
    */
   tools?: FetchSatelliteExtensionToolsResponseBodyTools[];
   static names(): { [key: string]: string } {

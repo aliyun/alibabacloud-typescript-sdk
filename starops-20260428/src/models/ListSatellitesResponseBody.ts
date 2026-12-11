@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSatellitesResponseBodySatellites extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format (UTC), accurate to seconds.
+   * The creation time in ISO 8601 format (UTC), accurate to the second.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -13,15 +13,15 @@ export class ListSatellitesResponseBodySatellites extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the environment agent. If not set, the value is an empty string.
+   * The description of the satellite. If no description is set, an empty string is returned.
    * 
    * @example
-   * Environment agent in the production network
+   * Satellite in the production network
    */
   description?: string;
   /**
    * @remarks
-   * The ID of the environment agent.
+   * The satellite ID.
    * 
    * @example
    * sat-0123456789abcdef
@@ -29,7 +29,7 @@ export class ListSatellitesResponseBodySatellites extends $dara.Model {
   satelliteId?: string;
   /**
    * @remarks
-   * The name of the environment agent.
+   * The satellite name.
    * 
    * @example
    * prod-network
@@ -37,7 +37,7 @@ export class ListSatellitesResponseBodySatellites extends $dara.Model {
   satelliteName?: string;
   /**
    * @remarks
-   * The last update time in ISO 8601 format (UTC), accurate to seconds.
+   * The last update time in ISO 8601 format (UTC), accurate to the second.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -75,7 +75,7 @@ export class ListSatellitesResponseBodySatellites extends $dara.Model {
 export class ListSatellitesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries per page used for this query.
+   * The maximum number of entries returned on a single page for this request.
    * 
    * @example
    * 20
@@ -99,12 +99,12 @@ export class ListSatellitesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of environment agents. Bound tokens are not included.
+   * The list of satellites. Bound tokens are not included.
    */
   satellites?: ListSatellitesResponseBodySatellites[];
   /**
    * @remarks
-   * The total number of environment agents.
+   * The total number of satellites.
    * 
    * @example
    * 1

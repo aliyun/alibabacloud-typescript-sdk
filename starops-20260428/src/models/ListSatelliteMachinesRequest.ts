@@ -13,7 +13,7 @@ export class ListSatelliteMachinesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Leave this parameter empty for the first request. To retrieve the next page, specify the nextToken value returned in the previous response.
+   * The pagination token. Leave this parameter empty for the first request. To retrieve the next page, set this parameter to the nextToken value returned in the previous response.
    * 
    * @example
    * example-next-token

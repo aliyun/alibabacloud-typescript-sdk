@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   /**
    * @remarks
-   * A list of called agents.
+   * The list of invoked agents.
    */
   agents?: { [key: string]: any }[];
   /**
    * @remarks
-   * A list of generated artifacts.
+   * The artifact output information.
    */
   artifacts?: { [key: string]: any }[];
   /**
@@ -23,7 +23,7 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   callId?: string;
   /**
    * @remarks
-   * The contents of the message.
+   * The content information.
    */
   contents?: { [key: string]: any }[];
   /**
@@ -36,12 +36,12 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   detail?: string;
   /**
    * @remarks
-   * A list of events.
+   * The list of events.
    */
   events?: { [key: string]: any }[];
   /**
    * @remarks
-   * The parent call ID.
+   * The call ID of the parent level.
    * 
    * @example
    * 3b5287b7176360
@@ -49,7 +49,7 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   parentCallId?: string;
   /**
    * @remarks
-   * The role that initiates the message.
+   * The role that initiated the message.
    * 
    * @example
    * user
@@ -65,7 +65,7 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   seq?: number;
   /**
    * @remarks
-   * The message creation time in nanoseconds since the Unix epoch.
+   * The timestamp in nanoseconds.
    * 
    * @example
    * 1768702985000000000
@@ -73,12 +73,12 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   timestamp?: string;
   /**
    * @remarks
-   * A list of tools used to generate the message.
+   * The list of tools used.
    */
   tools?: { [key: string]: any }[];
   /**
    * @remarks
-   * The message type.
+   * The specific type of the message.
    * 
    * @example
    * task_finished
@@ -86,7 +86,7 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The message data version.
+   * The version number of the message data.
    * 
    * @example
    * v0.1.0
@@ -155,12 +155,12 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
 export class GetThreadDataResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * A list of messages in the thread.
+   * The list of messages in the session.
    */
   messages?: GetThreadDataResponseBodyDataMessages[];
   /**
    * @remarks
-   * The ID of the original request that generated this message.
+   * The first request ID in the root data of the current message request.
    * 
    * @example
    * 8FDE2569-626B-5176-9844-28877A*****
@@ -168,7 +168,7 @@ export class GetThreadDataResponseBodyData extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The unique ID that identifies the entire trace of a request.
+   * The first trace ID in the root data of the current message request.
    * 
    * @example
    * 3b5287b717636040171772050d0095
@@ -210,7 +210,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
   data?: GetThreadDataResponseBodyData[];
   /**
    * @remarks
-   * The name of the current digital employee.
+   * The current digital employee information.
    * 
    * @example
    * test
@@ -218,7 +218,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
   digitalEmployeeName?: string;
   /**
    * @remarks
-   * The maximum number of results to return.
+   * The maximum number of results.
    * 
    * @example
    * 2
@@ -226,7 +226,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If this parameter is not returned, there are no more results.
+   * The pagination token for the next page.
    * 
    * @example
    * aKUAyTHGXpEZRpRTd3OQd4HvmpjgPV****uAYTHgXPeZR5RTD32qDQhVMP-GpvJZ
@@ -234,7 +234,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The unique ID for this GetThreadData API request.
+   * The current request ID.
    * 
    * @example
    * 8FDE2569-626B-5176-9844-28877A*****
@@ -242,7 +242,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The unique ID of the thread.
+   * The current session ID.
    * 
    * @example
    * thread_id01

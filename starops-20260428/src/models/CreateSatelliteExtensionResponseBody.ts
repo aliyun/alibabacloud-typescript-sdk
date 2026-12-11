@@ -13,7 +13,7 @@ export class CreateSatelliteExtensionResponseBodyExtensionMcpAuth extends $dara.
   keyInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication method. Valid values: bearer and basic.
+   * The authentication method: bearer or basic.
    * 
    * @example
    * bearer
@@ -199,7 +199,7 @@ export class CreateSatelliteExtensionResponseBodyExtension extends $dara.Model {
   toolPolicies?: CreateSatelliteExtensionResponseBodyExtensionToolPolicies[];
   /**
    * @remarks
-   * The type of the extension. The current value is mcp.
+   * The type of the extension. Currently, the value is mcp.
    * 
    * @example
    * mcp
@@ -261,7 +261,7 @@ export class CreateSatelliteExtensionResponseBodyExtension extends $dara.Model {
 export class CreateSatelliteExtensionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
+   * The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
    * 
    * @example
    * 7

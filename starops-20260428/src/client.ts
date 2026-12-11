@@ -460,10 +460,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a mission and its scheduling and notification configurations.
+   * 
+   * @remarks
+   * Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+   * 
+   * @param request - CreateMissionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateMissionResponse
+   */
+  async createMissionWithOptions(request: $_model.CreateMissionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateMissionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.blueprint)) {
+      body["blueprint"] = request.blueprint;
+    }
+
+    if (!$dara.isNull(request.configuration)) {
+      body["configuration"] = request.configuration;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.digitalEmployeeName)) {
+      body["digitalEmployeeName"] = request.digitalEmployeeName;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enabled)) {
+      body["enabled"] = request.enabled;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.notification)) {
+      body["notification"] = request.notification;
+    }
+
+    if (!$dara.isNull(request.notificationPolicy)) {
+      body["notificationPolicy"] = request.notificationPolicy;
+    }
+
+    if (!$dara.isNull(request.variables)) {
+      body["variables"] = request.variables;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateMission",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateMissionResponse>(await this.callApi(params, req, runtime), new $_model.CreateMissionResponse({}));
+  }
+
+  /**
+   * Creates a mission and its scheduling and notification configurations.
+   * 
+   * @remarks
+   * Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+   * 
+   * @param request - CreateMissionRequest
+   * @returns CreateMissionResponse
+   */
+  async createMission(request: $_model.CreateMissionRequest): Promise<$_model.CreateMissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createMissionWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates an environment agent.
    * 
    * @remarks
-   * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+   * Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
    * 
    * @param request - CreateSatelliteRequest
    * @param headers - map
@@ -503,7 +590,7 @@ export default class Client extends OpenApi {
    * Creates an environment agent.
    * 
    * @remarks
-   * Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+   * Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
    * 
    * @param request - CreateSatelliteRequest
    * @returns CreateSatelliteResponse
@@ -870,10 +957,55 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a mission.
+   * 
+   * @remarks
+   * Deletes a specified mission and its associated scheduling configurations.
+   * 
+   * @param request - DeleteMissionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteMissionResponse
+   */
+  async deleteMissionWithOptions(name: string, request: $_model.DeleteMissionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteMissionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteMission",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission/${$dara.URL.percentEncode(name)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteMissionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteMissionResponse({}));
+  }
+
+  /**
+   * Deletes a mission.
+   * 
+   * @remarks
+   * Deletes a specified mission and its associated scheduling configurations.
+   * 
+   * @param request - DeleteMissionRequest
+   * @returns DeleteMissionResponse
+   */
+  async deleteMission(name: string, request: $_model.DeleteMissionRequest): Promise<$_model.DeleteMissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteMissionWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Deletes an environment agent.
    * 
    * @remarks
-   * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+   * Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
    * 
    * @param request - DeleteSatelliteRequest
    * @param headers - map
@@ -903,7 +1035,7 @@ export default class Client extends OpenApi {
    * Deletes an environment agent.
    * 
    * @remarks
-   * Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+   * Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
    * 
    * @param request - DeleteSatelliteRequest
    * @returns DeleteSatelliteResponse
@@ -1060,10 +1192,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+   * Retrieves the tool catalog of the environment agent extension by using the connection configuration.
    * 
    * @remarks
-   * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+   * Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
    * 
    * @param request - FetchSatelliteExtensionToolsRequest
    * @param headers - map
@@ -1100,10 +1232,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+   * Retrieves the tool catalog of the environment agent extension by using the connection configuration.
    * 
    * @remarks
-   * Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+   * Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
    * 
    * @param request - FetchSatelliteExtensionToolsRequest
    * @returns FetchSatelliteExtensionToolsResponse
@@ -1473,6 +1605,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the complete configuration information of a specified mission.
+   * 
+   * @remarks
+   * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+   * 
+   * @param request - GetMissionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMissionResponse
+   */
+  async getMissionWithOptions(name: string, request: $_model.GetMissionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetMissionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMission",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMissionResponse>(await this.callApi(params, req, runtime), new $_model.GetMissionResponse({}));
+  }
+
+  /**
+   * Queries the complete configuration information of a specified mission.
+   * 
+   * @remarks
+   * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+   * 
+   * @param request - GetMissionRequest
+   * @returns GetMissionResponse
+   */
+  async getMission(name: string, request: $_model.GetMissionRequest): Promise<$_model.GetMissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getMissionWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Queries the details of a specified environment agent.
    * 
    * @remarks
@@ -1518,10 +1695,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a Satellite extension.
+   * Retrieves the details of an environment agent extension.
    * 
    * @remarks
-   * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+   * Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
    * 
    * @param request - GetSatelliteExtensionRequest
    * @param headers - map
@@ -1548,10 +1725,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a Satellite extension.
+   * Retrieves the details of an environment agent extension.
    * 
    * @remarks
-   * Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+   * Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
    * 
    * @param request - GetSatelliteExtensionRequest
    * @returns GetSatelliteExtensionResponse
@@ -1608,10 +1785,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get session data
+   * Retrieves session data.
    * 
    * @remarks
-   * Gets session data.
+   * Retrieves session data.
    * 
    * @param request - GetThreadDataRequest
    * @param headers - map
@@ -1648,10 +1825,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Get session data
+   * Retrieves session data.
    * 
    * @remarks
-   * Gets session data.
+   * Retrieves session data.
    * 
    * @param request - GetThreadDataRequest
    * @returns GetThreadDataResponse
@@ -1966,6 +2143,65 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists missions.
+   * 
+   * @remarks
+   * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+   * 
+   * @param request - ListMissionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListMissionsResponse
+   */
+  async listMissionsWithOptions(request: $_model.ListMissionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListMissionsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.digitalEmployeeName)) {
+      query["digitalEmployeeName"] = request.digitalEmployeeName;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListMissions",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/missions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListMissionsResponse>(await this.callApi(params, req, runtime), new $_model.ListMissionsResponse({}));
+  }
+
+  /**
+   * Lists missions.
+   * 
+   * @remarks
+   * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+   * 
+   * @param request - ListMissionsRequest
+   * @returns ListMissionsResponse
+   */
+  async listMissions(request: $_model.ListMissionsRequest): Promise<$_model.ListMissionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listMissionsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Lists all extensions under the environment agent.
    * 
    * @remarks
@@ -2014,7 +2250,7 @@ export default class Client extends OpenApi {
    * Lists the machines bound to an environment agent.
    * 
    * @remarks
-   * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+   * Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
    * 
    * @param request - ListSatelliteMachinesRequest
    * @param headers - map
@@ -2054,7 +2290,7 @@ export default class Client extends OpenApi {
    * Lists the machines bound to an environment agent.
    * 
    * @remarks
-   * Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+   * Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
    * 
    * @param request - ListSatelliteMachinesRequest
    * @returns ListSatelliteMachinesResponse
@@ -2066,10 +2302,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the environment agents of a digital worker.
+   * Lists the satellites of a digital employee.
    * 
    * @remarks
-   * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+   * Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
    * 
    * @param request - ListSatellitesRequest
    * @param headers - map
@@ -2106,10 +2342,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the environment agents of a digital worker.
+   * Lists the satellites of a digital employee.
    * 
    * @remarks
-   * Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+   * Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
    * 
    * @param request - ListSatellitesRequest
    * @returns ListSatellitesResponse
@@ -2243,10 +2479,55 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Dissociates a machine from an environment proxy.
+   * Runs a Mission blueprint.
    * 
    * @remarks
-   * Dissociates the specified machine from the environment proxy.
+   * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+   * 
+   * @param request - RunMissionTaskRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RunMissionTaskResponse
+   */
+  async runMissionTaskWithOptions(name: string, blueprintId: string, request: $_model.RunMissionTaskRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RunMissionTaskResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RunMissionTask",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission/${$dara.URL.percentEncode(name)}/blueprint/${$dara.URL.percentEncode(blueprintId)}/run`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RunMissionTaskResponse>(await this.callApi(params, req, runtime), new $_model.RunMissionTaskResponse({}));
+  }
+
+  /**
+   * Runs a Mission blueprint.
+   * 
+   * @remarks
+   * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+   * 
+   * @param request - RunMissionTaskRequest
+   * @returns RunMissionTaskResponse
+   */
+  async runMissionTask(name: string, blueprintId: string, request: $_model.RunMissionTaskRequest): Promise<$_model.RunMissionTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.runMissionTaskWithOptions(name, blueprintId, request, headers, runtime);
+  }
+
+  /**
+   * Dissociates a machine from an environment agent.
+   * 
+   * @remarks
+   * Dissociates a specified machine from an environment agent.
    * 
    * @param request - UnbindSatelliteMachineRequest
    * @param headers - map
@@ -2273,10 +2554,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Dissociates a machine from an environment proxy.
+   * Dissociates a machine from an environment agent.
    * 
    * @remarks
-   * Dissociates the specified machine from the environment proxy.
+   * Dissociates a specified machine from an environment agent.
    * 
    * @param request - UnbindSatelliteMachineRequest
    * @returns UnbindSatelliteMachineResponse
@@ -2550,10 +2831,93 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the configuration of a specified mission.
+   * 
+   * @remarks
+   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+   * 
+   * @param request - UpdateMissionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateMissionResponse
+   */
+  async updateMissionWithOptions(name: string, request: $_model.UpdateMissionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateMissionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.blueprint)) {
+      body["blueprint"] = request.blueprint;
+    }
+
+    if (!$dara.isNull(request.configuration)) {
+      body["configuration"] = request.configuration;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.digitalEmployeeName)) {
+      body["digitalEmployeeName"] = request.digitalEmployeeName;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enabled)) {
+      body["enabled"] = request.enabled;
+    }
+
+    if (!$dara.isNull(request.notification)) {
+      body["notification"] = request.notification;
+    }
+
+    if (!$dara.isNull(request.notificationPolicy)) {
+      body["notificationPolicy"] = request.notificationPolicy;
+    }
+
+    if (!$dara.isNull(request.variables)) {
+      body["variables"] = request.variables;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateMission",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission/${$dara.URL.percentEncode(name)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateMissionResponse>(await this.callApi(params, req, runtime), new $_model.UpdateMissionResponse({}));
+  }
+
+  /**
+   * Updates the configuration of a specified mission.
+   * 
+   * @remarks
+   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+   * 
+   * @param request - UpdateMissionRequest
+   * @returns UpdateMissionResponse
+   */
+  async updateMission(name: string, request: $_model.UpdateMissionRequest): Promise<$_model.UpdateMissionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateMissionWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Updates the name and description of an environment agent.
    * 
    * @remarks
-   * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+   * Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
    * 
    * @param request - UpdateSatelliteRequest
    * @param headers - map
@@ -2593,7 +2957,7 @@ export default class Client extends OpenApi {
    * Updates the name and description of an environment agent.
    * 
    * @remarks
-   * Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+   * Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
    * 
    * @param request - UpdateSatelliteRequest
    * @returns UpdateSatelliteResponse
@@ -2605,10 +2969,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Fully updates the configuration of an environment agent extension.
+   * Updates the entire configuration of a satellite extension.
    * 
    * @remarks
-   * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+   * Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
    * 
    * @param request - UpdateSatelliteExtensionRequest
    * @param headers - map
@@ -2669,10 +3033,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Fully updates the configuration of an environment agent extension.
+   * Updates the entire configuration of a satellite extension.
    * 
    * @remarks
-   * Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+   * Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
    * 
    * @param request - UpdateSatelliteExtensionRequest
    * @returns UpdateSatelliteExtensionResponse

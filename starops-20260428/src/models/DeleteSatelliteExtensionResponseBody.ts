@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSatelliteExtensionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The extension configuration version after deletion.
+   * The version of the extension configuration after the deletion.
    * 
    * @example
    * 9

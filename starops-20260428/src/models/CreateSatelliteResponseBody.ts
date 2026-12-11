@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSatelliteResponseBodySatellite extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format (UTC), accurate to the second.
+   * The creation time in ISO 8601 format (UTC), accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -13,7 +13,7 @@ export class CreateSatelliteResponseBodySatellite extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the environment agent. If not set, this value is an empty string.
+   * The description of the environment agent. If not set, the value is an empty string.
    * 
    * @example
    * Environment agent in the production network
@@ -37,7 +37,7 @@ export class CreateSatelliteResponseBodySatellite extends $dara.Model {
   satelliteName?: string;
   /**
    * @remarks
-   * The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind a machine to the environment agent. Keep this token secure because anyone with the token can bind a machine to this environment agent. After a machine is unbound, you can use the same token to bind a different machine.
+   * The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind the environment agent to a machine. Anyone holding this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind another machine.
    * 
    * @example
    * st-0123456789abcdef0123456789abcdef
@@ -45,7 +45,7 @@ export class CreateSatelliteResponseBodySatellite extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The last update time in ISO 8601 format (UTC), accurate to the second.
+   * The last update time in ISO 8601 format (UTC), accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -93,7 +93,7 @@ export class CreateSatelliteResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The newly created environment agent, which includes the binding token.
+   * The newly created environment agent, including the binding token.
    */
   satellite?: CreateSatelliteResponseBodySatellite;
   static names(): { [key: string]: string } {

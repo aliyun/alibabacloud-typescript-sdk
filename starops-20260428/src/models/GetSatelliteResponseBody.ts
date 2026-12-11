@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSatelliteResponseBodySatellite extends $dara.Model {
   /**
    * @remarks
-   * The creation time in ISO 8601 format (UTC), accurate to seconds.
+   * The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z
@@ -13,7 +13,7 @@ export class GetSatelliteResponseBodySatellite extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the environment agent. If not specified, the value is an empty string.
+   * The description of the environment agent. If not set, this field is an empty string.
    * 
    * @example
    * Environment agent in the production network
@@ -37,7 +37,7 @@ export class GetSatelliteResponseBodySatellite extends $dara.Model {
   satelliteName?: string;
   /**
    * @remarks
-   * The binding token in the format of st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Anyone who holds this token can bind a machine to this environment agent. Keep the token secure. After a machine is unbound, you can use the same token to bind another machine.
+   * The binding token. The token is in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Anyone with this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind a new machine.
    * 
    * @example
    * st-0123456789abcdef0123456789abcdef
@@ -45,7 +45,7 @@ export class GetSatelliteResponseBodySatellite extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The last update time in ISO 8601 format (UTC), accurate to seconds.
+   * The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
    * 
    * @example
    * 2026-10-13T08:00:00Z

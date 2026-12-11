@@ -13,12 +13,12 @@ export class ListSatelliteMachinesResponseBodyMachines extends $dara.Model {
   boundAt?: string;
   /**
    * @remarks
-   * The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.
+   * The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.
    */
   capabilities?: { [key: string]: any }[];
   /**
    * @remarks
-   * The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.
+   * The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.
    * 
    * @example
    * 2026-10-13T08:05:00Z
@@ -42,7 +42,7 @@ export class ListSatelliteMachinesResponseBodyMachines extends $dara.Model {
   machineInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.
+   * The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.
    * 
    * @example
    * HEARTBEAT_TIMEOUT
@@ -103,7 +103,7 @@ export class ListSatelliteMachinesResponseBody extends $dara.Model {
   machines?: ListSatelliteMachinesResponseBodyMachines[];
   /**
    * @remarks
-   * The maximum number of entries per page used for this query.
+   * The maximum number of entries returned on a single page for this query.
    * 
    * @example
    * 20

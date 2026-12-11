@@ -13,7 +13,9 @@ export class GetSatelliteExtensionResponseBodyExtensionMcpAuth extends $dara.Mod
   keyInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication method. Valid values: bearer and basic.
+   * The authentication method. Valid values:
+   * - bearer: Bearer authentication.
+   * - basic: Basic authentication.
    * 
    * @example
    * bearer
@@ -53,7 +55,7 @@ export class GetSatelliteExtensionResponseBodyExtensionMcp extends $dara.Model {
   auth?: GetSatelliteExtensionResponseBodyExtensionMcpAuth;
   /**
    * @remarks
-   * The additional request headers added when connecting to the MCP server. The key is the request header name.
+   * The additional request headers used when connecting to the MCP server. The key is the request header name.
    * 
    * @example
    * {"X-Custom-Header":"example-value"}
@@ -154,7 +156,9 @@ export class GetSatelliteExtensionResponseBodyExtensionStateMcp extends $dara.Mo
   serverInfo?: GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo;
   /**
    * @remarks
-   * The actual transport method used. Valid values: streamable-http and sse.
+   * The actual transport method used. Valid values:
+   * - streamable-http: Streamable HTTP.
+   * - sse: Server-Sent Events.
    * 
    * @example
    * streamable-http
@@ -199,7 +203,12 @@ export class GetSatelliteExtensionResponseBodyExtensionStateSkippedTools extends
   name?: string;
   /**
    * @remarks
-   * The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+   * The reason why the tool is not provided. Valid values:
+   * - TASK_REQUIRED: A task is required.
+   * - INVALID_X_MCP_HEADER: The X-MCP header is invalid.
+   * - DUPLICATE_NAME: The name is duplicated.
+   * - INVALID_NAME: The name is invalid.
+   * - TOO_LARGE: The tool is too large.
    * 
    * @example
    * TASK_REQUIRED
@@ -231,7 +240,10 @@ export class GetSatelliteExtensionResponseBodyExtensionStateSkippedTools extends
 export class GetSatelliteExtensionResponseBodyExtensionStateTools extends $dara.Model {
   /**
    * @remarks
-   * The effective mode of the tool. Valid values: auto, hil, and disabled.
+   * The effective mode of the tool. Valid values:
+   * - auto: The automatic mode.
+   * - hil: The human-in-the-loop mode.
+   * - disabled: The disabled mode.
    * 
    * @example
    * hil
@@ -247,7 +259,7 @@ export class GetSatelliteExtensionResponseBodyExtensionStateTools extends $dara.
   name?: string;
   /**
    * @remarks
-   * The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.
+   * The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.
    * 
    * @example
    * {"name":"search_issues","description":"Search issues.","inputSchema":{"type":"object"}}
@@ -297,7 +309,7 @@ export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model
   errorCode?: string;
   /**
    * @remarks
-   * The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.
+   * The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.
    * 
    * @example
    * failed to connect to the MCP server: connection refused
@@ -315,7 +327,12 @@ export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model
   skippedTools?: GetSatelliteExtensionResponseBodyExtensionStateSkippedTools[];
   /**
    * @remarks
-   * The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.
+   * The current stage. Valid values:
+   * - CONFIG: The configuration stage.
+   * - START: The start stage.
+   * - INITIALIZE: The initialization stage.
+   * - LIST_TOOLS: The tool listing stage.
+   * When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the stage where the failure occurred. In other states, the value is an empty string.
    * 
    * @example
    * LIST_TOOLS
@@ -324,10 +341,10 @@ export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model
   /**
    * @remarks
    * The runtime status. Valid values:
-   * - STARTING: Connecting.
-   * - READY: Ready.
+   * - STARTING: The extension is connecting.
+   * - READY: The extension is ready.
    * - ERROR: An error occurred.
-   * - DISABLED: Disabled.
+   * - DISABLED: The extension is disabled.
    * - UNSUPPORTED_TYPE: The machine does not support the extension type.
    * 
    * @example
@@ -336,7 +353,7 @@ export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+   * The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to the catalogAt field for the exact time.
    */
   tools?: GetSatelliteExtensionResponseBodyExtensionStateTools[];
   static names(): { [key: string]: string } {
@@ -386,7 +403,10 @@ export class GetSatelliteExtensionResponseBodyExtensionState extends $dara.Model
 export class GetSatelliteExtensionResponseBodyExtensionToolPolicies extends $dara.Model {
   /**
    * @remarks
-   * The target mode for the tool. Valid values: auto, hil, and disabled.
+   * The target mode for the tool. Valid values:
+   * - auto: The automatic mode.
+   * - hil: The human-in-the-loop mode.
+   * - disabled: The disabled mode.
    * 
    * @example
    * auto
@@ -434,7 +454,10 @@ export class GetSatelliteExtensionResponseBodyExtension extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+   * The mode used for tools not listed in toolPolicies. Valid values:
+   * - auto: The automatic mode.
+   * - hil: The human-in-the-loop mode.
+   * - disabled: The disabled mode.
    * 
    * @example
    * disabled
@@ -479,7 +502,7 @@ export class GetSatelliteExtensionResponseBodyExtension extends $dara.Model {
   mcp?: GetSatelliteExtensionResponseBodyExtensionMcp;
   /**
    * @remarks
-   * The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+   * The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check the appliedConfigRevision field. The value is an empty object if the machine has not reported the extension.
    */
   state?: GetSatelliteExtensionResponseBodyExtensionState;
   /**
@@ -489,7 +512,7 @@ export class GetSatelliteExtensionResponseBodyExtension extends $dara.Model {
   toolPolicies?: GetSatelliteExtensionResponseBodyExtensionToolPolicies[];
   /**
    * @remarks
-   * The type of the extension. The current valid value is mcp.
+   * The type of the extension. The current value is mcp.
    * 
    * @example
    * mcp
@@ -556,7 +579,7 @@ export class GetSatelliteExtensionResponseBodyExtension extends $dara.Model {
 export class GetSatelliteExtensionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.
+   * The applied configuration version last reported by the machine. The value is 0 if no report is received.
    * 
    * @example
    * 6
@@ -564,7 +587,7 @@ export class GetSatelliteExtensionResponseBody extends $dara.Model {
   appliedConfigRevision?: number;
   /**
    * @remarks
-   * The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.
+   * The current extension configuration version of the environment agent. The version increases when any extension is created, updated, deleted, or rechecked.
    * 
    * @example
    * 7
@@ -585,7 +608,11 @@ export class GetSatelliteExtensionResponseBody extends $dara.Model {
   machineId?: string;
   /**
    * @remarks
-   * Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.
+   * Indicates whether the currently bound machine is online. Valid values:
+   * - ONLINE: The machine is online.
+   * - OFFLINE: The machine is offline.
+   * - UNKNOWN: The status is unknown.
+   * The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED, so you should also check this field.
    * 
    * @example
    * ONLINE
@@ -593,7 +620,7 @@ export class GetSatelliteExtensionResponseBody extends $dara.Model {
   machinePresence?: string;
   /**
    * @remarks
-   * The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.
+   * The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report is received.
    * 
    * @example
    * 2026-10-13T08:05:00Z
@@ -611,7 +638,7 @@ export class GetSatelliteExtensionResponseBody extends $dara.Model {
    * @remarks
    * The configuration synchronization status. Valid values:
    * - SYNCED: The machine has applied the current configuration.
-   * - PENDING: Waiting for the machine to apply the configuration.
+   * - PENDING: The configuration is waiting to be applied by the machine.
    * - OFFLINE: The machine is offline.
    * - NO_MACHINE: No machine is bound.
    * 
