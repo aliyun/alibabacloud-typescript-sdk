@@ -37,7 +37,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Indicates whether the session has expired, which means the creation time is more than 30 days ago.
+   * Indicates whether the creation time is more than 30 days ago.
    * 
    * @example
    * true
@@ -77,7 +77,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The operation object name.
+   * The name of the operation object.
    * 
    * @example
    * ["string"]
@@ -151,7 +151,7 @@ export class UpdateChatSessionResponseBodySession extends $dara.Model {
 export class UpdateChatSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
+   * The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -159,7 +159,7 @@ export class UpdateChatSessionResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This field is empty if the request is successful.
+   * The error message. This parameter is empty if the request is successful.
    * 
    * @example
    * successful

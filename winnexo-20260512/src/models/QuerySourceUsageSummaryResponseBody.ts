@@ -53,7 +53,7 @@ export class QuerySourceUsageSummaryResponseBody extends $dara.Model {
   sourceCount?: number;
   /**
    * @remarks
-   * The number of times the source has been used in agents.
+   * The number of times the source is used in agents.
    * 
    * @example
    * 8

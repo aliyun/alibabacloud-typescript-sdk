@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTenantDirectoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the request is executed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If this parameter is provided, the request is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -21,7 +21,7 @@ export class ListTenantDirectoryRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserId. If both are provided, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -29,7 +29,7 @@ export class ListTenantDirectoryRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -55,9 +55,9 @@ export class ListTenantDirectoryRequest extends $dara.Model {
    * @remarks
    * The field by which to sort the returned results. Valid values:
    * 
-   * - event_time: The time when the event was created.
-   * - event_execute_start_time: The time when the event execution started.
-   * - event_execute_finish_time: The time when the event execution was completed.
+   * - event_time: the creation time of the event.
+   * - event_execute_start_time: the start time of the event execution.
+   * - event_execute_finish_time: the completion time of the event execution.
    * 
    * @example
    * name
@@ -65,7 +65,7 @@ export class ListTenantDirectoryRequest extends $dara.Model {
   sortField?: string;
   /**
    * @remarks
-   * Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
+   * The sort order. This parameter takes effect only when the sorting field is specified. Valid values: ASC and DESC. The values are case-insensitive.
    * 
    * @example
    * asc
@@ -81,7 +81,7 @@ export class ListTenantDirectoryRequest extends $dara.Model {
   sourceTypes?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+   * The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
    * 
    * @example
    * 10000

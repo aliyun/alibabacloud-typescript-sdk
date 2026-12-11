@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TogglePrimaryObjectFavoriteResponseBodyResults extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the object is followed after the operation.
+   * Indicates whether the object is favorited after the operation.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class TogglePrimaryObjectFavoriteResponseBodyResults extends $dara.Model 
   message?: string;
   /**
    * @remarks
-   * The ID of the aligned object, which is the objective ID or KR ID.
+   * The ID of the aligned object: the objective ID or KR ID.
    * 
    * @example
    * exampleObjectId
@@ -73,7 +73,7 @@ export class TogglePrimaryObjectFavoriteResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The total number of follows for the user for this object type.
+   * The total number of favorites for the user (for this object type).
    * 
    * @example
    * 1

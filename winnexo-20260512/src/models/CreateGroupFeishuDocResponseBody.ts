@@ -53,7 +53,7 @@ export class CreateGroupFeishuDocResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The mirror name.
+   * The name.
    * 
    * @example
    * Project plan
@@ -86,9 +86,9 @@ export class CreateGroupFeishuDocResponseBody extends $dara.Model {
   /**
    * @remarks
    * The signing status. Valid values:
-   * - CREATED: created but not signed
-   * - SUCCESS: signed successfully
-   * - STOP: terminated
+   * - CREATED: Created but not signed.
+   * - SUCCESS: Signed successfully.
+   * - STOP: Terminated.
    * 
    * @example
    * RUNNING

@@ -53,7 +53,7 @@ export class CreateKnowledgeBasePublicUrlResponseBody extends $dara.Model {
   originalUrl?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -77,7 +77,7 @@ export class CreateKnowledgeBasePublicUrlResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.
+   * The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.
    * 
    * @example
    * RUNNING

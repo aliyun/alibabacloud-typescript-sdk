@@ -29,7 +29,7 @@ export class CheckHealthResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The name of the active digital employee. This parameter is empty if not configured.
+   * The name of the current effective digital employee. This field is empty if no digital employee is configured.
    * 
    * @example
    * pcitc-magent

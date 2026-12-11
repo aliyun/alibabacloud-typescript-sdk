@@ -53,7 +53,7 @@ export class ListActiveAnnouncementsResponseBodyItems extends $dara.Model {
   effectiveEnd?: string;
   /**
    * @remarks
-   * The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
+   * The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
    * 
    * @example
    * 2026-08-20T14:00:00+08:00
@@ -75,7 +75,7 @@ export class ListActiveAnnouncementsResponseBodyItems extends $dara.Model {
    * 
    * ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
    * 
-   * - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
+   * - User-defined priorities, as shown in the following figure, where Generally urgent is added.
    * 
    * The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
    * 
@@ -106,7 +106,7 @@ export class ListActiveAnnouncementsResponseBodyItems extends $dara.Model {
    * The title of the scheduled meeting.
    * 
    * @example
-   * System Maintenance Notice
+   * System maintenance notice
    */
   title?: string;
   static names(): { [key: string]: string } {
@@ -153,7 +153,7 @@ export class ListActiveAnnouncementsResponseBodyItems extends $dara.Model {
 export class ListActiveAnnouncementsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.
+   * The business status code. A value of 200 indicates success. A value of a backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -182,7 +182,7 @@ export class ListActiveAnnouncementsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20

@@ -23,7 +23,7 @@ export class ClearOperatingObjectFavoritesRequest extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The object type, such as customer. This parameter has a value when type is set to mention.
+   * The object type, such as customer. This parameter has a value when the type is mention.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class ClearOperatingObjectFavoritesRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -51,7 +51,7 @@ export class ClearOperatingObjectFavoritesRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -59,7 +59,7 @@ export class ClearOperatingObjectFavoritesRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The tenant ID.
    * 
    * @example
    * 10000

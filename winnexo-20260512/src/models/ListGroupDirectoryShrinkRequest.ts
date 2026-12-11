@@ -31,7 +31,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -39,7 +39,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -63,7 +63,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The field used to sort items within the group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.
+   * The field used to sort entries within a group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.
    * 
    * @example
    * name
@@ -71,7 +71,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   sortField?: string;
   /**
    * @remarks
-   * The sort order within the group. Valid values: asc and desc. Directories are always listed first.
+   * The sort order within a group. Valid values: asc and desc. Directories are always listed first.
    * 
    * @example
    * asc
@@ -79,7 +79,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   sortOrder?: string;
   /**
    * @remarks
-   * The resource status filter. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.
+   * The filter for resource status. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.
    * 
    * @example
    * READY
@@ -87,7 +87,7 @@ export class ListGroupDirectoryShrinkRequest extends $dara.Model {
   sourceStatus?: string;
   /**
    * @remarks
-   * The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, resources are not filtered by type, and the existing resource type filtering logic is used.
+   * The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, entries are not filtered by type, and the existing resource type filtering logic is used.
    * 
    * @example
    * ["TEXT"]

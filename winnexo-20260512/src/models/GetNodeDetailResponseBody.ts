@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNodeDetailResponseBodyAgentWorkProcessArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The registered artifact ID. This value may be empty only for artifacts from the result summary.
+   * The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
    * 
    * @example
    * artifact_example
@@ -21,7 +21,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessArtifacts extends $dara.Mo
   artifactKey?: string;
   /**
    * @remarks
-   * The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+   * The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
    * 
    * @example
    * {"kind":"INLINE","id":"amount_report","url":"inline://amount_report"}
@@ -32,7 +32,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessArtifacts extends $dara.Mo
    * The artifact summary, excluding inline content.
    * 
    * @example
-   * Signed contract amount statistics completed
+   * Signed amount statistics completed
    */
   summary?: string;
   /**
@@ -40,7 +40,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessArtifacts extends $dara.Mo
    * The display title of the artifact.
    * 
    * @example
-   * Signed contract amount statistical report
+   * Signed Amount Statistics Report
    */
   title?: string;
   /**
@@ -96,7 +96,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessReplies extends $dara.Mode
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+   * The saved original record content. Tool invocations and artifact metadata are JSON character strings.
    * 
    * @example
    * Data query for this turn completed
@@ -120,7 +120,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessReplies extends $dara.Mode
   nodeId?: string;
   /**
    * @remarks
-   * The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+   * The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -166,7 +166,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessSkillCalls extends $dara.M
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+   * The saved original record content. Tool invocations and artifact metadata are JSON character strings.
    * 
    * @example
    * Data query for this turn completed
@@ -190,7 +190,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessSkillCalls extends $dara.M
   nodeId?: string;
   /**
    * @remarks
-   * The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+   * The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -236,7 +236,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessThoughts extends $dara.Mod
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+   * The saved original record content. Tool invocations and artifact metadata are JSON character strings.
    * 
    * @example
    * Data query for this turn completed
@@ -260,7 +260,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessThoughts extends $dara.Mod
   nodeId?: string;
   /**
    * @remarks
-   * The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+   * The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -306,7 +306,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessToolCalls extends $dara.Mo
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+   * The saved original record content. Tool invocations and artifact metadata are JSON character strings.
    * 
    * @example
    * Data query for this turn completed
@@ -330,7 +330,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessToolCalls extends $dara.Mo
   nodeId?: string;
   /**
    * @remarks
-   * The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+   * The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -368,7 +368,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcessToolCalls extends $dara.Mo
 export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
   /**
    * @remarks
-   * The artifacts. These include the saved node work records and artifacts.
+   * The artifacts, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -376,7 +376,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
   artifacts?: GetNodeDetailResponseBodyAgentWorkProcessArtifacts[];
   /**
    * @remarks
-   * The replies. These include the saved node work records and artifacts.
+   * The replies, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -384,7 +384,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
   replies?: GetNodeDetailResponseBodyAgentWorkProcessReplies[];
   /**
    * @remarks
-   * The skill calls. These include the saved node work records and artifacts.
+   * The skill calls, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -392,7 +392,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
   skillCalls?: GetNodeDetailResponseBodyAgentWorkProcessSkillCalls[];
   /**
    * @remarks
-   * The thoughts. These include the saved node work records and artifacts.
+   * The thoughts, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -400,7 +400,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
   thoughts?: GetNodeDetailResponseBodyAgentWorkProcessThoughts[];
   /**
    * @remarks
-   * The tool calls. These include the saved node work records and artifacts.
+   * The tool calls, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -453,7 +453,7 @@ export class GetNodeDetailResponseBodyAgentWorkProcess extends $dara.Model {
 export class GetNodeDetailResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The registered artifact ID. This value may be empty only for artifacts from the result summary.
+   * The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
    * 
    * @example
    * artifact_example
@@ -469,7 +469,7 @@ export class GetNodeDetailResponseBodyArtifacts extends $dara.Model {
   artifactKey?: string;
   /**
    * @remarks
-   * The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+   * The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
    * 
    * @example
    * {"kind":"INLINE","id":"amount_report","url":"inline://amount_report"}
@@ -480,7 +480,7 @@ export class GetNodeDetailResponseBodyArtifacts extends $dara.Model {
    * The artifact summary, excluding inline content.
    * 
    * @example
-   * Signed contract amount statistics completed
+   * Signed amount statistics completed
    */
   summary?: string;
   /**
@@ -488,7 +488,7 @@ export class GetNodeDetailResponseBodyArtifacts extends $dara.Model {
    * The display title of the artifact.
    * 
    * @example
-   * Signed contract amount statistical report
+   * Signed Amount Statistics Report
    */
   title?: string;
   /**
@@ -544,7 +544,7 @@ export class GetNodeDetailResponseBodyRunLog extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+   * The saved original record content. Tool invocations and artifact metadata are JSON character strings.
    * 
    * @example
    * Data query for this turn completed
@@ -568,7 +568,7 @@ export class GetNodeDetailResponseBodyRunLog extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+   * The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -614,7 +614,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
   agentWorkProcess?: GetNodeDetailResponseBodyAgentWorkProcess;
   /**
    * @remarks
-   * The artifacts. These include the saved node work records and artifacts.
+   * The artifacts, which are saved node work records or outputs.
    * 
    * @example
    * []
@@ -646,7 +646,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
   conversationArchiveStatus?: string;
   /**
    * @remarks
-   * The timestamp when the conversation archiving is completed, in seconds.
+   * The timestamp when the conversation archiving is completed. Unit: seconds.
    * 
    * @example
    * 1735689600
@@ -662,7 +662,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * Indicates whether the current node conversation accepts further input.
+   * Specifies whether the current node conversation can continue to receive input.
    * 
    * @example
    * true
@@ -673,7 +673,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
    * The display name of the node owner. This parameter is empty if the owner is unknown.
    * 
    * @example
-   * Digital worker
+   * Digital Employee
    */
   handler?: string;
   /**
@@ -697,7 +697,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
    * The display name of the node, which shares the same source as the node list.
    * 
    * @example
-   * Query signed contract amount
+   * Query signed amount
    */
   nodeName?: string;
   /**
@@ -726,7 +726,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
   result?: { [key: string]: any };
   /**
    * @remarks
-   * Indicates whether a follow-up turn is pending dispatch.
+   * Specifies whether there is a pending follow-up turn to be dispatched.
    * 
    * @example
    * false
@@ -734,7 +734,7 @@ export class GetNodeDetailResponseBody extends $dara.Model {
   resumePending?: boolean;
   /**
    * @remarks
-   * The run log. This includes the saved node work records and artifacts.
+   * The run log, which contains saved node work records or outputs.
    * 
    * @example
    * []

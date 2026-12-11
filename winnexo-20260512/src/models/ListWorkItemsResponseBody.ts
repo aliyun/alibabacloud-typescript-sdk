@@ -21,7 +21,7 @@ export class ListWorkItemsResponseBodyItemsAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
+   * The access URL of the attachment (prefixed with OpenAPI 302).
    * 
    * @example
    * example
@@ -53,7 +53,7 @@ export class ListWorkItemsResponseBodyItemsAttachments extends $dara.Model {
   sizeBytes?: number;
   /**
    * @remarks
-   * The attachment title.
+   * The title of the attachment.
    * 
    * @example
    * example
@@ -159,7 +159,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   canRename?: boolean;
   /**
    * @remarks
-   * The collaboration space ID.
+   * The collaboration workspace ID.
    * 
    * @example
    * example
@@ -183,7 +183,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The creation time (ISO 8601).
+   * The creation time (ISO8601).
    * 
    * @example
    * example
@@ -199,7 +199,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The creation source. Valid values: DEFAULT and TASK.
+   * The creation source. Valid values: DEFAULT, TASK.
    * 
    * @example
    * DEFAULT
@@ -271,7 +271,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The time when the item last entered the processing state (ISO 8601).
+   * The time when the item last entered the processing state (ISO8601).
    * 
    * @example
    * example
@@ -295,7 +295,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   memberUserIds?: number[];
   /**
    * @remarks
-   * The modification time (ISO 8601).
+   * The modification time (ISO8601).
    * 
    * @example
    * example
@@ -311,7 +311,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   ownerUserId?: number;
   /**
    * @remarks
-   * The personal pin status for the caller.
+   * The personal pin status of the caller.
    * 
    * @example
    * false
@@ -343,7 +343,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   progressTotal?: number;
   /**
    * @remarks
-   * The execution ID of the task.
+   * The task execution ID.
    * 
    * @example
    * example
@@ -351,7 +351,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   sourceExecutionId?: string;
   /**
    * @remarks
-   * The source ID of the task.
+   * The task source ID.
    * 
    * @example
    * example
@@ -359,7 +359,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   sourceTaskId?: string;
   /**
    * @remarks
-   * The source name of the task.
+   * The task source name.
    * 
    * @example
    * example
@@ -367,7 +367,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   sourceTaskName?: string;
   /**
    * @remarks
-   * The trigger key of the task.
+   * The task trigger key.
    * 
    * @example
    * example
@@ -375,7 +375,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   sourceTriggerKey?: string;
   /**
    * @remarks
-   * The source type of the task.
+   * The task source type.
    * 
    * @example
    * example
@@ -391,7 +391,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The trigger time zone of the task.
+   * The task trigger time zone.
    * 
    * @example
    * example
@@ -399,7 +399,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The trigger time of the task (ISO 8601).
+   * The task trigger time (ISO8601).
    * 
    * @example
    * example
@@ -423,7 +423,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+   * The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
    * 
    * @example
    * SELF
@@ -439,7 +439,7 @@ export class ListWorkItemsResponseBodyItems extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The workflow status projection (four states).
+   * The four-state projection of the workflow status.
    * 
    * @example
    * example

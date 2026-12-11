@@ -75,7 +75,7 @@ export class ListGroupDirectoryResponseBodyItemsObjectBindings extends $dara.Mod
 export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The name of the directory creator or the resource submitter.
+   * The name of the user who created the directory or submitted the resource.
    * 
    * @example
    * example
@@ -83,7 +83,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The directory ownership category. The output of the service is used, such as normal.
+   * The category to which the directory belongs. The output of the service is used, such as normal.
    * 
    * @example
    * example
@@ -131,7 +131,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The name of the user who last modified the item.
+   * The name of the user who last modified the content.
    * 
    * @example
    * example
@@ -163,7 +163,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The resource ownership category. The output of the service is used.
+   * The category to which the resource belongs. The output of the service is used.
    * 
    * @example
    * example
@@ -171,7 +171,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   sourceKind?: string;
   /**
    * @remarks
-   * The resource parsing status. This parameter has a value for resource items.
+   * The parsing status of the resource. This parameter has a value only for resource items.
    * 
    * @example
    * READY
@@ -179,7 +179,7 @@ export class ListGroupDirectoryResponseBodyItems extends $dara.Model {
   sourceStatus?: string;
   /**
    * @remarks
-   * The resource type. This parameter has a value for resource items. The type display rules of the service are used.
+   * The resource type. This parameter has a value only for resource items. The type display rules of the service are used.
    * 
    * @example
    * example
@@ -286,7 +286,7 @@ export class ListGroupDirectoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of items before pagination after filtering, including matched physical content and referenced content.
+   * The total number of entries before pagination after filtering, including matched physical content and referenced content.
    * 
    * @example
    * 10

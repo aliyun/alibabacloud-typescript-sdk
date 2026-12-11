@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGraphsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The business description of the graph. This is an empty string if not configured.
+   * The business description of the graph. If not configured, an empty string is returned.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListGraphsResponseBodyItems extends $dara.Model {
   businessProfile?: string;
   /**
    * @remarks
-   * The tool display name.
+   * The display name of the tool.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ListGraphsResponseBodyItems extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * Specifies whether it is the default group.
+   * Indicates whether this is the default group.
    * 
    * This parameter is required.
    * 

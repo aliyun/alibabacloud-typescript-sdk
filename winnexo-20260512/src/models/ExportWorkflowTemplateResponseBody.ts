@@ -29,7 +29,7 @@ export class ExportWorkflowTemplateResponseBodyTemplateSteps extends $dara.Model
   ownerAgentName?: string;
   /**
    * @remarks
-   * The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
+   * The owner type. Valid values: MEMBER (human) and AGENT (agent).
    * 
    * @example
    * MEMBER
@@ -45,7 +45,7 @@ export class ExportWorkflowTemplateResponseBodyTemplateSteps extends $dara.Model
   ownerUserId?: number;
   /**
    * @remarks
-   * Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
+   * Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class ExportWorkflowTemplateResponseBodyTemplateSteps extends $dara.Model
   reviewOutput?: boolean;
   /**
    * @remarks
-   * The list of user IDs for the reviewers.
+   * The list of user IDs of the reviewers.
    * 
    * @example
    * [10001]
@@ -77,7 +77,7 @@ export class ExportWorkflowTemplateResponseBodyTemplateSteps extends $dara.Model
   specification?: string;
   /**
    * @remarks
-   * An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
+   * An ordered array of segments that supports text, mention, skill, app, files, and web_search. This preserves the referenced identities and order.
    * 
    * @example
    * [{"type":"text","content":"Organize input materials"}]
@@ -149,7 +149,7 @@ export class ExportWorkflowTemplateResponseBodyTemplate extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The node dependency edges. Each item contains from and to fields that reference stable stepIds.
+   * The node dependency edges. Each item contains from and to fields that reference stable step IDs.
    * 
    * @example
    * []
@@ -157,7 +157,7 @@ export class ExportWorkflowTemplateResponseBodyTemplate extends $dara.Model {
   edges?: { [key: string]: any }[];
   /**
    * @remarks
-   * The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
+   * The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
    * 
    * @example
    * {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
@@ -184,7 +184,7 @@ export class ExportWorkflowTemplateResponseBodyTemplate extends $dara.Model {
    * The normalized steps.
    * 
    * @example
-   * [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
+   * [{"stepId":"collect","sortOrder":1,"name":"收集客户信息"}]
    */
   steps?: ExportWorkflowTemplateResponseBodyTemplateSteps[];
   static names(): { [key: string]: string } {
@@ -238,7 +238,7 @@ export class ExportWorkflowTemplateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -257,7 +257,7 @@ export class ExportWorkflowTemplateResponseBody extends $dara.Model {
    * The simplified template definition that can be re-imported.
    * 
    * @example
-   * {"name":"Customer complaint handling process","schemaVersion":2}
+   * {"name":"客户投诉处理流程","schemaVersion":2}
    */
   template?: ExportWorkflowTemplateResponseBodyTemplate;
   static names(): { [key: string]: string } {

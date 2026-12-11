@@ -118,14 +118,172 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+   * 
+   * @remarks
+   * Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+   * 
+   * @param tmpReq - AddCollaborationGroupAgentsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddCollaborationGroupAgentsResponse
+   */
+  async addCollaborationGroupAgentsWithOptions(tmpReq: $_model.AddCollaborationGroupAgentsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AddCollaborationGroupAgentsResponse> {
+    tmpReq.validate();
+    let request = new $_model.AddCollaborationGroupAgentsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agentNames)) {
+      request.agentNamesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agentNames, "agentNames", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentNamesShrink)) {
+      body["agentNames"] = request.agentNamesShrink;
+    }
+
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddCollaborationGroupAgents",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/addCollaborationGroupAgents`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddCollaborationGroupAgentsResponse>(await this.callApi(params, req, runtime), new $_model.AddCollaborationGroupAgentsResponse({}));
+  }
+
+  /**
+   * Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+   * 
+   * @remarks
+   * Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+   * 
+   * @param request - AddCollaborationGroupAgentsRequest
+   * @returns AddCollaborationGroupAgentsResponse
+   */
+  async addCollaborationGroupAgents(request: $_model.AddCollaborationGroupAgentsRequest): Promise<$_model.AddCollaborationGroupAgentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.addCollaborationGroupAgentsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+   * 
+   * @remarks
+   * Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+   * 
+   * @param tmpReq - AddCollaborationGroupMembersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns AddCollaborationGroupMembersResponse
+   */
+  async addCollaborationGroupMembersWithOptions(tmpReq: $_model.AddCollaborationGroupMembersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.AddCollaborationGroupMembersResponse> {
+    tmpReq.validate();
+    let request = new $_model.AddCollaborationGroupMembersShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.memberUserIds)) {
+      request.memberUserIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.memberUserIds, "memberUserIds", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.memberUserIdsShrink)) {
+      body["memberUserIds"] = request.memberUserIdsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "AddCollaborationGroupMembers",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/addCollaborationGroupMembers`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.AddCollaborationGroupMembersResponse>(await this.callApi(params, req, runtime), new $_model.AddCollaborationGroupMembersResponse({}));
+  }
+
+  /**
+   * Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+   * 
+   * @remarks
+   * Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+   * 
+   * @param request - AddCollaborationGroupMembersRequest
+   * @returns AddCollaborationGroupMembersResponse
+   */
+  async addCollaborationGroupMembers(request: $_model.AddCollaborationGroupMembersRequest): Promise<$_model.AddCollaborationGroupMembersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.addCollaborationGroupMembersWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Adds multiple tenant members to a specified user group at a time.
    * 
    * @remarks
    * ## Request description
-   * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
-   * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+   * - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
+   * - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
    * - The invoker must have the required permissions to execute this operation.
-   * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+   * - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
    * 
    * @param tmpReq - AddUserGroupMembersRequest
    * @param headers - map
@@ -190,10 +348,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
-   * - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+   * - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
+   * - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
    * - The invoker must have the required permissions to execute this operation.
-   * - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+   * - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
    * 
    * @param request - AddUserGroupMembersRequest
    * @returns AddUserGroupMembersResponse
@@ -205,10 +363,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invalidates to-do items in batches.
+   * Invalidates to-do items in bulk.
    * 
    * @remarks
-   * Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+   * Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
    * 
    * @param tmpReq - BatchCancelTodosRequest
    * @param headers - map
@@ -265,10 +423,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invalidates to-do items in batches.
+   * Invalidates to-do items in bulk.
    * 
    * @remarks
-   * Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+   * Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
    * 
    * @param request - BatchCancelTodosRequest
    * @returns BatchCancelTodosResponse
@@ -616,10 +774,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks the resource permissions within applications in batches.
+   * Checks the resource permissions within an application in batches.
    * 
    * @remarks
-   * Authenticates applications in a batch and reuses constant-time service queries.
+   * Reuses constant-time service queries after authenticating applications in batches.
    * 
    * @param tmpReq - CheckAppResourcePermissionsBatchRequest
    * @param headers - map
@@ -688,10 +846,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks the resource permissions within applications in batches.
+   * Checks the resource permissions within an application in batches.
    * 
    * @remarks
-   * Authenticates applications in a batch and reuses constant-time service queries.
+   * Reuses constant-time service queries after authenticating applications in batches.
    * 
    * @param request - CheckAppResourcePermissionsBatchRequest
    * @returns CheckAppResourcePermissionsBatchResponse
@@ -837,10 +995,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears all subscriptions of the digital employee for the exact object type.
+   * Clears all followed objects of the specified object type for a digital employee.
    * 
    * @remarks
-   * Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+   * Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
    * 
    * @param request - ClearOperatingObjectFavoritesRequest
    * @param headers - map
@@ -899,10 +1057,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clears all subscriptions of the digital employee for the exact object type.
+   * Clears all followed objects of the specified object type for a digital employee.
    * 
    * @remarks
-   * Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+   * Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
    * 
    * @param request - ClearOperatingObjectFavoritesRequest
    * @returns ClearOperatingObjectFavoritesResponse
@@ -917,7 +1075,7 @@ export default class Client extends OpenApi {
    * Closes workflow to-do items in batches.
    * 
    * @remarks
-   * Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+   * Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
    * 
    * @param request - CloseWorkflowTodosRequest
    * @param headers - map
@@ -975,7 +1133,7 @@ export default class Client extends OpenApi {
    * Closes workflow to-do items in batches.
    * 
    * @remarks
-   * Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+   * Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
    * 
    * @param request - CloseWorkflowTodosRequest
    * @returns CloseWorkflowTodosResponse
@@ -1125,15 +1283,170 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a product announcement.
+   * Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+   * 
+   * @remarks
+   * Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+   * 
+   * @param tmpReq - CreateAgentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAgentResponse
+   */
+  async createAgentWithOptions(tmpReq: $_model.CreateAgentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAgentResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateAgentShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.businessAnalysis)) {
+      request.businessAnalysisShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.businessAnalysis, "businessAnalysis", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.businessLogics)) {
+      request.businessLogicsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.businessLogics, "businessLogics", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.connectionCodes)) {
+      request.connectionCodesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.connectionCodes, "connectionCodes", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.linkedDirectories)) {
+      request.linkedDirectoriesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.linkedDirectories, "linkedDirectories", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.recommendedSkills)) {
+      request.recommendedSkillsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.recommendedSkills, "recommendedSkills", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.relationObjectTypes)) {
+      request.relationObjectTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.relationObjectTypes, "relationObjectTypes", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.skills)) {
+      request.skillsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.skills, "skills", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.avatarUrl)) {
+      body["avatarUrl"] = request.avatarUrl;
+    }
+
+    if (!$dara.isNull(request.businessAnalysisShrink)) {
+      body["businessAnalysis"] = request.businessAnalysisShrink;
+    }
+
+    if (!$dara.isNull(request.businessLogicsShrink)) {
+      body["businessLogics"] = request.businessLogicsShrink;
+    }
+
+    if (!$dara.isNull(request.connectionCodesShrink)) {
+      body["connectionCodes"] = request.connectionCodesShrink;
+    }
+
+    if (!$dara.isNull(request.departmentId)) {
+      body["departmentId"] = request.departmentId;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.jobDescription)) {
+      body["jobDescription"] = request.jobDescription;
+    }
+
+    if (!$dara.isNull(request.linkedDirectoriesShrink)) {
+      body["linkedDirectories"] = request.linkedDirectoriesShrink;
+    }
+
+    if (!$dara.isNull(request.operatingObjectName)) {
+      body["operatingObjectName"] = request.operatingObjectName;
+    }
+
+    if (!$dara.isNull(request.primaryObjectType)) {
+      body["primaryObjectType"] = request.primaryObjectType;
+    }
+
+    if (!$dara.isNull(request.recommendedSkillsShrink)) {
+      body["recommendedSkills"] = request.recommendedSkillsShrink;
+    }
+
+    if (!$dara.isNull(request.relationObjectTypesShrink)) {
+      body["relationObjectTypes"] = request.relationObjectTypesShrink;
+    }
+
+    if (!$dara.isNull(request.skillsShrink)) {
+      body["skills"] = request.skillsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAgent",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/createAgent`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAgentResponse>(await this.callApi(params, req, runtime), new $_model.CreateAgentResponse({}));
+  }
+
+  /**
+   * Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+   * 
+   * @remarks
+   * Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+   * 
+   * @param request - CreateAgentRequest
+   * @returns CreateAgentResponse
+   */
+  async createAgent(request: $_model.CreateAgentRequest): Promise<$_model.CreateAgentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createAgentWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates Service notices.
    * 
    * @remarks
    * ## Request description
-   * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+   * Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
    * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
-   * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
-   * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
-   * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+   * - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+   * - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
+   * - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
    * 
    * @param tmpReq - CreateAnnouncementRequest
    * @param headers - map
@@ -1238,15 +1551,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a product announcement.
+   * Creates Service notices.
    * 
    * @remarks
    * ## Request description
-   * Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+   * Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
    * - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
-   * - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
-   * - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
-   * - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+   * - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+   * - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
+   * - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
    * 
    * @param request - CreateAnnouncementRequest
    * @returns CreateAnnouncementResponse
@@ -1255,6 +1568,97 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createAnnouncementWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+   * 
+   * @remarks
+   * Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+   * 
+   * @param tmpReq - CreateCollaborationGroupRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateCollaborationGroupResponse
+   */
+  async createCollaborationGroupWithOptions(tmpReq: $_model.CreateCollaborationGroupRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateCollaborationGroupResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateCollaborationGroupShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agentNames)) {
+      request.agentNamesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agentNames, "agentNames", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.memberUserIds)) {
+      request.memberUserIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.memberUserIds, "memberUserIds", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentNamesShrink)) {
+      body["agentNames"] = request.agentNamesShrink;
+    }
+
+    if (!$dara.isNull(request.goal)) {
+      body["goal"] = request.goal;
+    }
+
+    if (!$dara.isNull(request.memberUserIdsShrink)) {
+      body["memberUserIds"] = request.memberUserIdsShrink;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateCollaborationGroup",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/createCollaborationGroup`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateCollaborationGroupResponse>(await this.callApi(params, req, runtime), new $_model.CreateCollaborationGroupResponse({}));
+  }
+
+  /**
+   * Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+   * 
+   * @remarks
+   * Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+   * 
+   * @param request - CreateCollaborationGroupRequest
+   * @returns CreateCollaborationGroupResponse
+   */
+  async createCollaborationGroup(request: $_model.CreateCollaborationGroupRequest): Promise<$_model.CreateCollaborationGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createCollaborationGroupWithOptions(request, headers, runtime);
   }
 
   /**
@@ -1418,10 +1822,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+   * Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
    * 
    * @remarks
-   * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+   * Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
    * 
    * @param tmpReq - CreateFreeExplorationWorkItemRequest
    * @param headers - map
@@ -1498,10 +1902,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+   * Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
    * 
    * @remarks
-   * Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+   * Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
    * 
    * @param request - CreateFreeExplorationWorkItemRequest
    * @returns CreateFreeExplorationWorkItemResponse
@@ -1516,17 +1920,17 @@ export default class Client extends OpenApi {
    * Creates a semantic graph and binds a data source.
    * 
    * @remarks
-   * Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
-   *     Edit content by using the personal draft API, and publish it officially by using the product console.
+   * Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
+   *     Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
    *     Business orchestration:
-   *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
-   *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+   *     1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
+   *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
    *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
    *     Error codes:
    *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
    *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
    *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
-   *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+   *     - ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
    * 
    * @param request - CreateGraphRequest
    * @param headers - map
@@ -1592,17 +1996,17 @@ export default class Client extends OpenApi {
    * Creates a semantic graph and binds a data source.
    * 
    * @remarks
-   * Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
-   *     Edit content by using the personal draft API, and publish it officially by using the product console.
+   * Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
+   *     Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
    *     Business orchestration:
-   *     1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
-   *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+   *     1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
+   *     2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
    *     3. The graph content is subsequently edited through personal drafts and officially published in the console.
    *     Error codes:
    *     - ERR.GraphSchema.GraphNameInvalid: The graph name is invalid.
    *     - ERR.GraphSchema.GraphNameDuplicated: The graph name already exists.
    *     - ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
-   *     - ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+   *     - ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
    * 
    * @param request - CreateGraphRequest
    * @returns CreateGraphResponse
@@ -1622,7 +2026,7 @@ export default class Client extends OpenApi {
    * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
    * - groupId, chatId, and historyStartTime are required.
    * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
-   * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+   * - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
    * 
    * @param tmpReq - CreateGroupAliDingChatRequest
    * @param headers - map
@@ -1723,7 +2127,7 @@ export default class Client extends OpenApi {
    * - The resource type is fixed to ALI_DING, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
    * - groupId, chatId, and historyStartTime are required.
    * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
-   * - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+   * - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
    * 
    * @param request - CreateGroupAliDingChatRequest
    * @returns CreateGroupAliDingChatResponse
@@ -1824,15 +2228,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates common DingTalk group chat knowledge for a group.
+   * Creates standard DingTalk group chat knowledge for a group.
    * 
    * @remarks
    * ## Request description
-   * - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+   * - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
    * - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
    * - groupId, chatId, and historyStartTime are required.
-   * - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
-   * - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+   * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+   * - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
    * 
    * @param tmpReq - CreateGroupDingtalkChatRequest
    * @param headers - map
@@ -1925,15 +2329,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates common DingTalk group chat knowledge for a group.
+   * Creates standard DingTalk group chat knowledge for a group.
    * 
    * @remarks
    * ## Request description
-   * - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+   * - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
    * - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
    * - groupId, chatId, and historyStartTime are required.
-   * - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
-   * - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+   * - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
+   * - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
    * 
    * @param request - CreateGroupDingtalkChatRequest
    * @returns CreateGroupDingtalkChatResponse
@@ -1945,7 +2349,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a material directory for a collaboration workspace.
+   * Creates a material directory in a collaborative workspace.
    * 
    * @remarks
    * Valid workspace members can create physical subdirectories. If the parent directory is omitted or set to root, the internal root is used and created lazily on the first attempt. The parent directory must belong to the current workspace.
@@ -2011,7 +2415,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a material directory for a collaboration workspace.
+   * Creates a material directory in a collaborative workspace.
    * 
    * @remarks
    * Valid workspace members can create physical subdirectories. If the parent directory is omitted or set to root, the internal root is used and created lazily on the first attempt. The parent directory must belong to the current workspace.
@@ -2337,10 +2741,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Collects a public web page into a collaborative workspace.
+   * Collects public web pages into a collaboration workspace.
    * 
    * @remarks
-   * Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+   * Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
    * 
    * @param request - CreateGroupPublicUrlRequest
    * @param headers - map
@@ -2419,10 +2823,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Collects a public web page into a collaborative workspace.
+   * Collects public web pages into a collaboration workspace.
    * 
    * @remarks
-   * Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+   * Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
    * 
    * @param request - CreateGroupPublicUrlRequest
    * @returns CreateGroupPublicUrlResponse
@@ -2523,17 +2927,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+   * Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
    * 
    * @remarks
-   * ## Operation description
-   * - Adds an AliDing online document to a specified enterprise knowledge base.
-   * - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
-   * - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
-   * - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
-   * - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
-   * - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
-   * - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+   * ## Request description
+   * - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
+   * - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
+   * - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
+   * - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+   * - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
+   * - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
+   * - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
    * 
    * @param request - CreateKnowledgeBaseAliDingDocRequest
    * @param headers - map
@@ -2608,17 +3012,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+   * Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
    * 
    * @remarks
-   * ## Operation description
-   * - Adds an AliDing online document to a specified enterprise knowledge base.
-   * - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
-   * - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
-   * - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
-   * - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
-   * - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
-   * - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+   * ## Request description
+   * - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
+   * - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
+   * - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
+   * - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+   * - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
+   * - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
+   * - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
    * 
    * @param request - CreateKnowledgeBaseAliDingDocRequest
    * @returns CreateKnowledgeBaseAliDingDocResponse
@@ -2634,11 +3038,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+   * - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
    * - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
    * - The system automatically checks for issues such as name conflicts and directory depth limits.
-   * - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
-   * - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+   * - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+   * - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
    * 
    * @param request - CreateKnowledgeBaseDirectoryRequest
    * @param headers - map
@@ -2701,11 +3105,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+   * - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
    * - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
    * - The system automatically checks for issues such as name conflicts and directory depth limits.
-   * - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
-   * - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+   * - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+   * - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
    * 
    * @param request - CreateKnowledgeBaseDirectoryRequest
    * @returns CreateKnowledgeBaseDirectoryResponse
@@ -2951,10 +3355,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Collects a single public web page into the enterprise knowledge base of the current user.
+   * Ingests a single public web page into the enterprise knowledge base of the current user.
    * 
    * @remarks
-   * ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+   * ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
    * 
    * @param request - CreateKnowledgeBasePublicUrlRequest
    * @param headers - map
@@ -3029,10 +3433,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Collects a single public web page into the enterprise knowledge base of the current user.
+   * Ingests a single public web page into the enterprise knowledge base of the current user.
    * 
    * @remarks
-   * ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+   * ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
    * 
    * @param request - CreateKnowledgeBasePublicUrlRequest
    * @returns CreateKnowledgeBasePublicUrlResponse
@@ -3048,12 +3452,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
-   * - The `textContent` field is required and specifies the plain text content to be uploaded.
-   * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
-   * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
-   * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
-   * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+   * - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
+   * - The textContent field is required and represents the plain text content to be uploaded.
+   * - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
+   * - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
+   * - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
+   * - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
    * 
    * @param request - CreateKnowledgeBaseTextRequest
    * @param headers - map
@@ -3132,12 +3536,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
-   * - The `textContent` field is required and specifies the plain text content to be uploaded.
-   * - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
-   * - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
-   * - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
-   * - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+   * - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
+   * - The textContent field is required and represents the plain text content to be uploaded.
+   * - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
+   * - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
+   * - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
+   * - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
    * 
    * @param request - CreateKnowledgeBaseTextRequest
    * @returns CreateKnowledgeBaseTextResponse
@@ -3238,14 +3642,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates personal knowledge from a DingTalk group chat.
+   * Creates personal knowledge from an Alibaba DingTalk group chat.
    * 
    * @remarks
    * ## Request description
-   * - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+   * - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
    * - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
    * - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
-   * - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+   * - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
    * - chatId must be unique within the target personal scope.
    * 
    * @param tmpReq - CreatePersonalAliDingChatRequest
@@ -3335,14 +3739,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates personal knowledge from a DingTalk group chat.
+   * Creates personal knowledge from an Alibaba DingTalk group chat.
    * 
    * @remarks
    * ## Request description
-   * - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+   * - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
    * - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
    * - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
-   * - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+   * - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
    * - chatId must be unique within the target personal scope.
    * 
    * @param request - CreatePersonalAliDingChatRequest
@@ -3359,11 +3763,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
-   * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
-   * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
-   * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
-   * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+   * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
+   * - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
+   * - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
+   * - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
+   * - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
    * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
    * 
    * @param request - CreatePersonalAliDingMeetingRequest
@@ -3443,11 +3847,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
-   * - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
-   * - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
-   * - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
-   * - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+   * - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
+   * - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
+   * - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
+   * - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
+   * - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
    * - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
    * 
    * @param request - CreatePersonalAliDingMeetingRequest
@@ -3561,15 +3965,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+   * Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
    * 
    * @remarks
    * ## Request description
    * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
-   * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
-   * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
-   * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
-   * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+   * - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
+   * - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
+   * - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+   * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
    * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
    * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
    * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
@@ -3657,15 +4061,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+   * Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
    * 
    * @remarks
    * ## Request description
    * - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
-   * - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
-   * - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
-   * - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
-   * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+   * - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
+   * - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
+   * - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+   * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
    * - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
    * - The knowledge base name can be customized. If not provided, it is automatically populated after background synchronization.
    * - Multi-value object binding is supported. Related information is serialized and stored in the knowledge base metadata.
@@ -3797,14 +4201,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+   * Uploads a DingTalk meeting to the personal resource library of the current digital employee.
    * 
    * @remarks
    * ## Request description
-   * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+   * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
    * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
    * - If credentialId is not provided, the system default configurations are used.
-   * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+   * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
    * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
    * 
    * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
@@ -3882,14 +4286,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+   * Uploads a DingTalk meeting to the personal resource library of the current digital employee.
    * 
    * @remarks
    * ## Request description
-   * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+   * - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
    * - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
    * - If credentialId is not provided, the system default configurations are used.
-   * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+   * - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
    * - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
    * 
    * @deprecated OpenAPI CreatePersonalDingtalkMeeting is deprecated
@@ -4014,10 +4418,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation creates a personal directory (category) under My Resources.
-   * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
-   * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
-   * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+   * - This API creates a personal directory (category) under My Resources.
+   * - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+   * - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
+   * - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
    * 
    * @param request - CreatePersonalDirectoryRequest
    * @param headers - map
@@ -4084,10 +4488,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation creates a personal directory (category) under My Resources.
-   * - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
-   * - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
-   * - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+   * - This API creates a personal directory (category) under My Resources.
+   * - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+   * - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
+   * - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
    * 
    * @param request - CreatePersonalDirectoryRequest
    * @returns CreatePersonalDirectoryResponse
@@ -4219,7 +4623,7 @@ export default class Client extends OpenApi {
    * Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
    * 
    * @remarks
-   * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+   * ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
    * 
    * @param tmpReq - CreatePersonalFeishuDocRequest
    * @param headers - map
@@ -4315,7 +4719,7 @@ export default class Client extends OpenApi {
    * Creates a personal knowledge resource from a single Lark online document by using the current user\\"s Lark authorization.
    * 
    * @remarks
-   * ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+   * ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
    * 
    * @param request - CreatePersonalFeishuDocRequest
    * @returns CreatePersonalFeishuDocResponse
@@ -4327,20 +4731,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+   * Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
    * 
    * @remarks
    * ## Request description
-   * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
-   * - operatingObjectName: The name of the digital employee that performs the operation.
-   * - name: The display name of the resource in the system after it is uploaded.
-   * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
-   * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
-   * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
-   * - description (optional): A short description or remark for the uploaded resource.
+   * This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
+   * - `operatingObjectName`: the name of the digital worker that performs the operation.
+   * - `name`: the display name of the uploaded resource in the system.
+   * - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
+   * - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
+   * - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+   * - `description` (optional): a short description or remark for the uploaded resource.
    * Precautions:
-   * - Ensure the validity of the provided minuteToken and credentialId.
-   * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+   * - Ensure the validity of the provided `minuteToken` and `credentialId`.
+   * - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
    * 
    * @param request - CreatePersonalFeishuMinuteRequest
    * @param headers - map
@@ -4415,20 +4819,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+   * Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
    * 
    * @remarks
    * ## Request description
-   * This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
-   * - operatingObjectName: The name of the digital employee that performs the operation.
-   * - name: The display name of the resource in the system after it is uploaded.
-   * - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
-   * - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
-   * - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
-   * - description (optional): A short description or remark for the uploaded resource.
+   * This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
+   * - `operatingObjectName`: the name of the digital worker that performs the operation.
+   * - `name`: the display name of the uploaded resource in the system.
+   * - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
+   * - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
+   * - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+   * - `description` (optional): a short description or remark for the uploaded resource.
    * Precautions:
-   * - Ensure the validity of the provided minuteToken and credentialId.
-   * - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+   * - Ensure the validity of the provided `minuteToken` and `credentialId`.
+   * - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
    * 
    * @param request - CreatePersonalFeishuMinuteRequest
    * @returns CreatePersonalFeishuMinuteResponse
@@ -4758,11 +5162,11 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
-   * - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
-   * - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+   * - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
+   * - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
    * - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
-   * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
-   * - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+   * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
+   * - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
    * 
    * @param request - CreatePersonalVoiceMeetingRequest
    * @param headers - CreatePersonalVoiceMeetingHeaders
@@ -4847,11 +5251,11 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
-   * - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
-   * - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+   * - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
+   * - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
    * - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
-   * - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
-   * - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+   * - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
+   * - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
    * 
    * @param request - CreatePersonalVoiceMeetingRequest
    * @returns CreatePersonalVoiceMeetingResponse
@@ -5917,10 +6321,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除数字员工
+   * Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
    * 
    * @remarks
-   * 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+   * Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
    * 
    * @param request - DeleteAgentRequest
    * @param headers - map
@@ -5971,10 +6375,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除数字员工
+   * Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
    * 
    * @remarks
-   * 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+   * Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
    * 
    * @param request - DeleteAgentRequest
    * @returns DeleteAgentResponse
@@ -6225,9 +6629,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
-   * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
-   * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+   * - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
+   * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
+   * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
    * 
    * @param request - DeleteSourceRequest
    * @param headers - map
@@ -6282,9 +6686,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
-   * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
-   * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+   * - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
+   * - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
+   * - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
    * 
    * @param request - DeleteSourceRequest
    * @returns DeleteSourceResponse
@@ -6526,7 +6930,7 @@ export default class Client extends OpenApi {
    * Deletes a specified version of a workflow template.
    * 
    * @remarks
-   * The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+   * A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
    * 
    * @param request - DeleteWorkflowTemplateVersionRequest
    * @param headers - map
@@ -6588,7 +6992,7 @@ export default class Client extends OpenApi {
    * Deletes a specified version of a workflow template.
    * 
    * @remarks
-   * The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+   * A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
    * 
    * @param request - DeleteWorkflowTemplateVersionRequest
    * @returns DeleteWorkflowTemplateVersionResponse
@@ -6906,10 +7310,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables sharing for an output item and retrieves the share link.
+   * Enables sharing for output item details and retrieves the share link.
    * 
    * @remarks
-   * Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+   * Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
    * 
    * @param tmpReq - EnableOutputItemShareRequest
    * @param headers - map
@@ -6990,10 +7394,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables sharing for an output item and retrieves the share link.
+   * Enables sharing for output item details and retrieves the share link.
    * 
    * @remarks
-   * Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+   * Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
    * 
    * @param request - EnableOutputItemShareRequest
    * @returns EnableOutputItemShareResponse
@@ -7301,6 +7705,83 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+   * 
+   * @remarks
+   * Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+   * 
+   * @param request - GetAgentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAgentResponse
+   */
+  async getAgentWithOptions(request: $_model.GetAgentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAgentResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentId)) {
+      body["agentId"] = request.agentId;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.operatingObjectName)) {
+      body["operatingObjectName"] = request.operatingObjectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAgent",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getAgent`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAgentResponse>(await this.callApi(params, req, runtime), new $_model.GetAgentResponse({}));
+  }
+
+  /**
+   * Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+   * 
+   * @remarks
+   * Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+   * 
+   * @param request - GetAgentRequest
+   * @returns GetAgentResponse
+   */
+  async getAgent(request: $_model.GetAgentRequest): Promise<$_model.GetAgentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAgentWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Queries the workflow agent operation logs.
    * 
    * @remarks
@@ -7540,10 +8021,170 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+   * Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
    * 
    * @remarks
-   * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+   * Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+   * 
+   * @param request - GetCollaborationGroupRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCollaborationGroupResponse
+   */
+  async getCollaborationGroupWithOptions(request: $_model.GetCollaborationGroupRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetCollaborationGroupResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCollaborationGroup",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getCollaborationGroup`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCollaborationGroupResponse>(await this.callApi(params, req, runtime), new $_model.GetCollaborationGroupResponse({}));
+  }
+
+  /**
+   * Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
+   * 
+   * @remarks
+   * Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+   * 
+   * @param request - GetCollaborationGroupRequest
+   * @returns GetCollaborationGroupResponse
+   */
+  async getCollaborationGroup(request: $_model.GetCollaborationGroupRequest): Promise<$_model.GetCollaborationGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getCollaborationGroupWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the configuration candidates for the business scope of a collaboration space.
+   * 
+   * @remarks
+   * Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+   * 
+   * @param tmpReq - GetCollaborationGroupBusinessScopeOptionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetCollaborationGroupBusinessScopeOptionsResponse
+   */
+  async getCollaborationGroupBusinessScopeOptionsWithOptions(tmpReq: $_model.GetCollaborationGroupBusinessScopeOptionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetCollaborationGroupBusinessScopeOptionsResponse> {
+    tmpReq.validate();
+    let request = new $_model.GetCollaborationGroupBusinessScopeOptionsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.directRelations)) {
+      request.directRelationsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.directRelations, "directRelations", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.coreObjectType)) {
+      body["coreObjectType"] = request.coreObjectType;
+    }
+
+    if (!$dara.isNull(request.directRelationsShrink)) {
+      body["directRelations"] = request.directRelationsShrink;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.includeAttributeOptions)) {
+      body["includeAttributeOptions"] = request.includeAttributeOptions;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetCollaborationGroupBusinessScopeOptions",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/getCollaborationGroupBusinessScopeOptions`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetCollaborationGroupBusinessScopeOptionsResponse>(await this.callApi(params, req, runtime), new $_model.GetCollaborationGroupBusinessScopeOptionsResponse({}));
+  }
+
+  /**
+   * Queries the configuration candidates for the business scope of a collaboration space.
+   * 
+   * @remarks
+   * Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+   * 
+   * @param request - GetCollaborationGroupBusinessScopeOptionsRequest
+   * @returns GetCollaborationGroupBusinessScopeOptionsResponse
+   */
+  async getCollaborationGroupBusinessScopeOptions(request: $_model.GetCollaborationGroupBusinessScopeOptionsRequest): Promise<$_model.GetCollaborationGroupBusinessScopeOptionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getCollaborationGroupBusinessScopeOptionsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
+   * 
+   * @remarks
+   * Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
    * 
    * @param request - GetCollaborationGroupOutputItemPreviewRequest
    * @param headers - map
@@ -7598,10 +8239,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+   * Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
    * 
    * @remarks
-   * Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+   * Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
    * 
    * @param request - GetCollaborationGroupOutputItemPreviewRequest
    * @returns GetCollaborationGroupOutputItemPreviewResponse
@@ -7613,13 +8254,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the full schema that overlays the active schema with the personal draft.
+   * Retrieves the full schema by merging the active schema with the personal draft.
    * 
    * @remarks
-   * Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
-   *     Business orchestration:
-   *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
-   *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+   * This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
+   *     Workflow:
+   *     1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
+   *     2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
    *     Error codes:
    *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
    *     - ERR.GraphSchema.*: The graph does not exist.
@@ -7673,13 +8314,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the full schema that overlays the active schema with the personal draft.
+   * Retrieves the full schema by merging the active schema with the personal draft.
    * 
    * @remarks
-   * Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
-   *     Business orchestration:
-   *     1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
-   *     2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+   * This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
+   *     Workflow:
+   *     1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
+   *     2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
    *     Error codes:
    *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
    *     - ERR.GraphSchema.*: The graph does not exist.
@@ -7697,7 +8338,7 @@ export default class Client extends OpenApi {
    * Retrieves the active graph schema readable by the current user.
    * 
    * @remarks
-   * Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+   * Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
    * 
    * @param request - GetGraphSchemaRequest
    * @param headers - map
@@ -7751,7 +8392,7 @@ export default class Client extends OpenApi {
    * Retrieves the active graph schema readable by the current user.
    * 
    * @remarks
-   * Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+   * Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
    * 
    * @param request - GetGraphSchemaRequest
    * @returns GetGraphSchemaResponse
@@ -7763,11 +8404,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the complete schema of a graph from the management perspective.
+   * Retrieves the complete schema of a semantic graph from the management perspective.
    * 
    * @remarks
    * Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
-   *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+   *     The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
    *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
    *     Error codes:
    *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
@@ -7821,11 +8462,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the complete schema of a graph from the management perspective.
+   * Retrieves the complete schema of a semantic graph from the management perspective.
    * 
    * @remarks
    * Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
-   *     The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+   *     The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
    *     Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
    *     Error codes:
    *     - ERR.GraphSchema.GraphSchemaNotFound: The graph does not exist.
@@ -8210,7 +8851,7 @@ export default class Client extends OpenApi {
    * Queries the automatic memory collection switch.
    * 
    * @remarks
-   * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - GetMemoryAutoExtractionSwitchRequest
    * @param headers - map
@@ -8268,7 +8909,7 @@ export default class Client extends OpenApi {
    * Queries the automatic memory collection switch.
    * 
    * @remarks
-   * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - GetMemoryAutoExtractionSwitchRequest
    * @returns GetMemoryAutoExtractionSwitchResponse
@@ -8280,10 +8921,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a memory.
+   * Queries memory details.
    * 
    * @remarks
-   * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+   * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
    * 
    * @param request - GetMemoryDetailRequest
    * @param headers - map
@@ -8338,10 +8979,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a memory.
+   * Queries memory details.
    * 
    * @remarks
-   * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+   * Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
    * 
    * @param request - GetMemoryDetailRequest
    * @returns GetMemoryDetailResponse
@@ -8532,12 +9173,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation is used to upload files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
-   * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
-   * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
-   * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+   * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+   * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+   * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
+   * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+   * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
+   * - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @param request - GetScheduledTaskExecutionDetailRequest
    * @param headers - map
@@ -8591,12 +9232,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation is used to upload files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
-   * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
-   * - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
-   * - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+   * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
+   * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+   * - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
+   * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+   * - You can add tags to resources by using sourceTags for subsequent management and retrieval.
+   * - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @param request - GetScheduledTaskExecutionDetailRequest
    * @returns GetScheduledTaskExecutionDetailResponse
@@ -8612,13 +9253,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation uploads files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-   * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+   * - This API operation uploads files to the enterprise knowledge base.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
+   * - Optional parameters include the public access URL and original file name to improve the completeness of file information.
+   * - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
    * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+   * - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @param request - GetScheduledTaskExecutionRecordsRequest
    * @param headers - map
@@ -8691,13 +9332,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation uploads files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-   * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+   * - This API operation uploads files to the enterprise knowledge base.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
+   * - Optional parameters include the public access URL and original file name to improve the completeness of file information.
+   * - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
    * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+   * - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @param request - GetScheduledTaskExecutionRecordsRequest
    * @returns GetScheduledTaskExecutionRecordsResponse
@@ -8787,12 +9428,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This operation uploads files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-   * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-   * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
-   * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+   * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+   * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+   * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+   * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+   * - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @deprecated OpenAPI GetScheduledTaskUnderstandDetail is deprecated
    * 
@@ -8870,12 +9511,12 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This operation uploads files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
-   * - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
-   * - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
-   * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+   * - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
+   * - When uploading a file, you must provide the OSS persistence address of the file (filePath).
+   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+   * - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+   * - You can use sourceTags to add tags to resources for subsequent management and retrieval.
+   * - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
    * 
    * @deprecated OpenAPI GetScheduledTaskUnderstandDetail is deprecated
    * 
@@ -8988,10 +9629,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * Queries the current status and result of an asynchronous task by using RunId.
-   * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
-   * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+   * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
+   * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
    * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
-   * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+   * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
    * 
    * @param request - GetSkillRunRequest
    * @param headers - map
@@ -9051,10 +9692,10 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * Queries the current status and result of an asynchronous task by using RunId.
-   * - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
-   * - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+   * - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
+   * - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
    * - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
-   * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+   * If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
    * 
    * @param request - GetSkillRunRequest
    * @returns GetSkillRunResponse
@@ -9070,9 +9711,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
-   * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
-   * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+   * - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+   * - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
+   * - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
    * 
    * @param request - GetSourceRequest
    * @param headers - map
@@ -9131,9 +9772,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
-   * - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
-   * - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+   * - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+   * - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
+   * - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
    * 
    * @param request - GetSourceRequest
    * @returns GetSourceResponse
@@ -9149,11 +9790,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
-   * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
-   * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
-   * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
-   * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+   * This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
+   * - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+   * - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+   * - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
+   * - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
    * 
    * @param request - GetSourceUploadSignatureRequest
    * @param headers - map
@@ -9228,11 +9869,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
-   * - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
-   * - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
-   * - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
-   * - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+   * This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
+   * - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+   * - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
+   * - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
+   * - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
    * 
    * @param request - GetSourceUploadSignatureRequest
    * @returns GetSourceUploadSignatureResponse
@@ -9536,15 +10177,15 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries user details by using OpenAPI.
-   * Service orchestration:
-   * 1. Locate the user by wnUserId or accountId.
-   * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
-   * 3. Query the list of roles of the user in the current tenant.
-   * 4. Query the list of user groups to which the user belongs in the current tenant.
-   * 5. Assemble the response.
-   * Error codes:
-   * - ERR.User.NotFound: The user does not exist.
-   * - ERR.User.NotInTenant: The user is not in the current tenant.
+   *     Business orchestration:
+   *     1. Locate the user by wnUserId or accountId.
+   *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+   *     3. Query the list of roles assigned to the user in the current tenant.
+   *     4. Query the list of user groups to which the user belongs in the current tenant.
+   *     5. Assemble the response.
+   *     Error codes:
+   *     - ERR.User.NotFound: The user does not exist.
+   *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
    * 
    * @param request - GetUserRequest
    * @param headers - map
@@ -9601,15 +10242,15 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries user details by using OpenAPI.
-   * Service orchestration:
-   * 1. Locate the user by wnUserId or accountId.
-   * 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
-   * 3. Query the list of roles of the user in the current tenant.
-   * 4. Query the list of user groups to which the user belongs in the current tenant.
-   * 5. Assemble the response.
-   * Error codes:
-   * - ERR.User.NotFound: The user does not exist.
-   * - ERR.User.NotInTenant: The user is not in the current tenant.
+   *     Business orchestration:
+   *     1. Locate the user by wnUserId or accountId.
+   *     2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+   *     3. Query the list of roles assigned to the user in the current tenant.
+   *     4. Query the list of user groups to which the user belongs in the current tenant.
+   *     5. Assemble the response.
+   *     Error codes:
+   *     - ERR.User.NotFound: The user does not exist.
+   *     - ERR.User.NotInTenant: The user does not belong to the current tenant.
    * 
    * @param request - GetUserRequest
    * @returns GetUserResponse
@@ -9692,7 +10333,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified user group, including its parent group, child groups, and members.
+   * Queries the details of a specified user group, including its parent user group, child user groups, and members.
    * 
    * @remarks
    * ## Request description
@@ -9700,7 +10341,7 @@ export default class Client extends OpenApi {
    * - `userGroupId` is a required parameter and must be provided in the request body.
    * - `tenantId` is an optional parameter and can be passed as a query string.
    * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
-   * - The content type for both the request and response is `application/json`.
+   * - The content type for both requests and responses is `application/json`.
    * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
    * 
    * @param request - GetUserGroupRequest
@@ -9752,7 +10393,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified user group, including its parent group, child groups, and members.
+   * Queries the details of a specified user group, including its parent user group, child user groups, and members.
    * 
    * @remarks
    * ## Request description
@@ -9760,7 +10401,7 @@ export default class Client extends OpenApi {
    * - `userGroupId` is a required parameter and must be provided in the request body.
    * - `tenantId` is an optional parameter and can be passed as a query string.
    * - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
-   * - The content type for both the request and response is `application/json`.
+   * - The content type for both requests and responses is `application/json`.
    * - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
    * 
    * @param request - GetUserGroupRequest
@@ -9992,10 +10633,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+   * Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
    * 
    * @remarks
-   * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+   * Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
    * 
    * @param request - GetWorkItemAttachmentAccessRequest
    * @param headers - map
@@ -10052,10 +10693,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+   * Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
    * 
    * @remarks
-   * Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+   * Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
    * 
    * @param request - GetWorkItemAttachmentAccessRequest
    * @returns GetWorkItemAttachmentAccessResponse
@@ -10351,10 +10992,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current configuration of a workflow template in a collaboration space.
+   * Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
    * 
    * @remarks
-   * Retrieves the current configuration of a workflow template in a collaboration space.
+   * Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
    * 
    * @param request - GetWorkflowTemplateRequest
    * @param headers - map
@@ -10413,10 +11054,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the current configuration of a workflow template in a collaboration space.
+   * Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
    * 
    * @remarks
-   * Retrieves the current configuration of a workflow template in a collaboration space.
+   * Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
    * 
    * @param request - GetWorkflowTemplateRequest
    * @returns GetWorkflowTemplateResponse
@@ -10618,11 +11259,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries currently active service notices.
+   * Queries the currently effective service notices.
    * 
    * @remarks
    * ## Request description
-   * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+   * Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
    * 
    * @param request - ListActiveAnnouncementsRequest
    * @param headers - map
@@ -10677,11 +11318,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries currently active service notices.
+   * Queries the currently effective service notices.
    * 
    * @remarks
    * ## Request description
-   * Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+   * Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
    * 
    * @param request - ListActiveAnnouncementsRequest
    * @returns ListActiveAnnouncementsResponse
@@ -10804,16 +11445,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full list of digital employees for a tenant.
+   * Queries all digital employees of a tenant.
    * 
    * @remarks
-   * Queries the full list of digital employees under a tenant, including deactivated ones.
-   * Business logic:
-   * 1. Constructs an AuthContext from the identity.
-   * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
-   * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
-   * 4. System-level tokens are automatically allowed through ctx.skip_permission.
-   * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+   * Queries all digital employees of a tenant, including deactivated ones.
+   *     Business logic:
+   *     1. Constructs an AuthContext from the identity.
+   *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+   *     3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
+   *     4. System-level tokens are automatically allowed through ctx.skip_permission.
+   *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
    * 
    * @param request - ListAgentsRequest
    * @param headers - map
@@ -10858,16 +11499,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full list of digital employees for a tenant.
+   * Queries all digital employees of a tenant.
    * 
    * @remarks
-   * Queries the full list of digital employees under a tenant, including deactivated ones.
-   * Business logic:
-   * 1. Constructs an AuthContext from the identity.
-   * 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
-   * 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
-   * 4. System-level tokens are automatically allowed through ctx.skip_permission.
-   * Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+   * Queries all digital employees of a tenant, including deactivated ones.
+   *     Business logic:
+   *     1. Constructs an AuthContext from the identity.
+   *     2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+   *     3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
+   *     4. System-level tokens are automatically allowed through ctx.skip_permission.
+   *     Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
    * 
    * @param request - ListAgentsRequest
    * @returns ListAgentsResponse
@@ -10879,11 +11520,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+   * Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
    * 
    * @remarks
    * ## Request description
-   * - Only for use in the Winnexo lightweight workspace.
+   * - For use only with the Winnexo lightweight workspace.
    * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
    * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
    * 
@@ -10948,11 +11589,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+   * Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
    * 
    * @remarks
    * ## Request description
-   * - Only for use in the Winnexo lightweight workspace.
+   * - For use only with the Winnexo lightweight workspace.
    * - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
    * - Does not add start and end time ranges. The response does not include DWS raw objects, attachment locators, or temporary download URLs.
    * 
@@ -11350,15 +11991,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of authorized users and user groups for a digital worker.
+   * Queries the list of users and user groups authorized for a digital employee.
    * 
    * @remarks
-   * Queries the list of authorized users and user groups for a specific digital worker.
-   *     Business logic:
-   *     1. Constructs an AuthContext from the identity.
-   *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
-   *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
-   *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+   * Queries the list of users and user groups authorized for a specific digital employee.
+   * Business logic:
+   * 1. Constructs an AuthContext from the identity.
+   * 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
+   * 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
+   * 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
    * 
    * @param request - ListAuthorizedUsersRequest
    * @param headers - map
@@ -11421,15 +12062,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of authorized users and user groups for a digital worker.
+   * Queries the list of users and user groups authorized for a digital employee.
    * 
    * @remarks
-   * Queries the list of authorized users and user groups for a specific digital worker.
-   *     Business logic:
-   *     1. Constructs an AuthContext from the identity.
-   *     2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
-   *     3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
-   *     4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+   * Queries the list of users and user groups authorized for a specific digital employee.
+   * Business logic:
+   * 1. Constructs an AuthContext from the identity.
+   * 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
+   * 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
+   * 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
    * 
    * @param request - ListAuthorizedUsersRequest
    * @returns ListAuthorizedUsersResponse
@@ -12129,7 +12770,7 @@ export default class Client extends OpenApi {
    * Lists the published graphs under an identity tenant.
    *     The CLI mapping is ``winnexo graph list``. ``tenantId`` is a required common parameter and is not included in the request body.
    *     The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
-   *     Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+   *     Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
    * 
    * @param request - ListGraphsRequest
    * @param headers - map
@@ -12180,7 +12821,7 @@ export default class Client extends OpenApi {
    * Lists the published graphs under an identity tenant.
    *     The CLI mapping is ``winnexo graph list``. ``tenantId`` is a required common parameter and is not included in the request body.
    *     The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
-   *     Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+   *     Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
    * 
    * @param request - ListGraphsRequest
    * @returns ListGraphsResponse
@@ -12195,7 +12836,7 @@ export default class Client extends OpenApi {
    * Lists the directories in a collaboration workspace.
    * 
    * @remarks
-   * Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+   * Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
    * 
    * @param request - ListGroupDirectoriesRequest
    * @param headers - map
@@ -12261,7 +12902,7 @@ export default class Client extends OpenApi {
    * Lists the directories in a collaboration workspace.
    * 
    * @remarks
-   * Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+   * Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
    * 
    * @param request - ListGroupDirectoriesRequest
    * @returns ListGroupDirectoriesResponse
@@ -12273,10 +12914,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+   * Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
    * 
    * @remarks
-   * Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+   * Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
    * 
    * @param tmpReq - ListGroupDirectoryRequest
    * @param headers - map
@@ -12361,10 +13002,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+   * Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
    * 
    * @remarks
-   * Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+   * Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
    * 
    * @param request - ListGroupDirectoryRequest
    * @returns ListGroupDirectoryResponse
@@ -12376,10 +13017,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询 IM 群关联的 Winnexo 会话历史
+   * Queries the Winnexo conversation history associated with an IM group.
    * 
    * @remarks
-   * 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+   * Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
    * 
    * @param request - ListImGroupConversationMessagesRequest
    * @param headers - map
@@ -12436,10 +13077,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询 IM 群关联的 Winnexo 会话历史
+   * Queries the Winnexo conversation history associated with an IM group.
    * 
    * @remarks
-   * 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+   * Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
    * 
    * @param request - ListImGroupConversationMessagesRequest
    * @returns ListImGroupConversationMessagesResponse
@@ -12451,10 +13092,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the nodes of an instance.
+   * Queries the node list of an instance.
    * 
    * @remarks
-   * Queries the nodes of an instance.
+   * Queries the node list of an instance.
    * 
    * @param request - ListInstanceNodesRequest
    * @param headers - map
@@ -12509,10 +13150,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the nodes of an instance.
+   * Queries the node list of an instance.
    * 
    * @remarks
-   * Queries the nodes of an instance.
+   * Queries the node list of an instance.
    * 
    * @param request - ListInstanceNodesRequest
    * @returns ListInstanceNodesResponse
@@ -12993,16 +13634,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the subdirectories and resources under the resource directory of a specified digital employee.
+   * Queries the subdirectories and resources in the resource directory of a specified digital employee.
    * 
    * @remarks
    * ## Request description
-   * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
-   * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
-   * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
-   * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
-   * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
-   * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+   * - This API drills down to query the subdirectories and resources in the My Resources directory.
+   * - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
+   * - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
+   * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
+   * - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
+   * - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
    * 
    * @param tmpReq - ListPersonalDirectoryContentsRequest
    * @param headers - map
@@ -13083,16 +13724,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the subdirectories and resources under the resource directory of a specified digital employee.
+   * Queries the subdirectories and resources in the resource directory of a specified digital employee.
    * 
    * @remarks
    * ## Request description
-   * - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
-   * - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
-   * - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
-   * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
-   * - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
-   * - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+   * - This API drills down to query the subdirectories and resources in the My Resources directory.
+   * - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
+   * - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
+   * - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
+   * - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
+   * - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
    * 
    * @param request - ListPersonalDirectoryContentsRequest
    * @returns ListPersonalDirectoryContentsResponse
@@ -13270,17 +13911,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduled tasks.
+   * Retrieves a list of scheduled tasks.
    * 
    * @remarks
    * ## Request description
    * - This API operation is used to upload files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
    * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+   * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
+   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
    * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+   * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
    * 
    * @param tmpReq - ListScheduledTasksRequest
    * @param headers - map
@@ -13363,17 +14004,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scheduled tasks.
+   * Retrieves a list of scheduled tasks.
    * 
    * @remarks
    * ## Request description
    * - This API operation is used to upload files to the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
    * - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
-   * - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
-   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+   * - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
+   * - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
    * - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
-   * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+   * - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
    * 
    * @param request - ListScheduledTasksRequest
    * @returns ListScheduledTasksResponse
@@ -13389,18 +14030,18 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+   * This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
    * ### Request parameters
    * - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
-   * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+   * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
    * - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
-   * - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+   * - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
    * - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
    * - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
-   * - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+   * - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
    * - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
    * ### Response parameters
-   * The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+   * The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
    * 
    * @param tmpReq - ListSkillsRequest
    * @param headers - map
@@ -13485,18 +14126,18 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+   * This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
    * ### Request parameters
    * - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
-   * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+   * - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
    * - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
-   * - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+   * - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
    * - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
    * - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
-   * - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+   * - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
    * - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
    * ### Response parameters
-   * The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+   * The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
    * 
    * @param request - ListSkillsRequest
    * @returns ListSkillsResponse
@@ -13631,14 +14272,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of knowledge bases.
+   * Retrieves a list of knowledge bases.
    * 
    * @remarks
    * ## Request description
-   * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
-   * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+   * - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
+   * - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
    * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
-   * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+   * - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
    * - The default sorting field is name, and the default sorting order is ascending (asc).
    * 
    * @param request - ListTenantDirectoryRequest
@@ -13710,14 +14351,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of knowledge bases.
+   * Retrieves a list of knowledge bases.
    * 
    * @remarks
    * ## Request description
-   * - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
-   * - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+   * - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
+   * - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
    * - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
-   * - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+   * - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
    * - The default sorting field is name, and the default sorting order is ascending (asc).
    * 
    * @param request - ListTenantDirectoryRequest
@@ -13857,14 +14498,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns the multi-level user group tree of the current tenant.
+   * Retrieves the multi-level user group tree of the current tenant.
    * 
    * @remarks
    * ## Request description
-   * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
-   * ### Important notes
+   * This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
+   * ### Considerations
    * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
-   * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+   * - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
    * 
    * @param request - ListUserGroupsRequest
    * @param headers - map
@@ -13909,14 +14550,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns the multi-level user group tree of the current tenant.
+   * Retrieves the multi-level user group tree of the current tenant.
    * 
    * @remarks
    * ## Request description
-   * This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
-   * ### Important notes
+   * This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
+   * ### Considerations
    * - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
-   * - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+   * - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
    * 
    * @param request - ListUserGroupsRequest
    * @returns ListUserGroupsResponse
@@ -13928,13 +14569,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the content of the knowledge base directory visible to the current OpenAPI user.
+   * Queries the knowledge base directory content visible to the current OpenAPI user.
    * 
    * @remarks
    * ## Request description
    * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
    * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
-   * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+   * - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
    * 
    * @param request - ListUserVisibleKnowledgeBaseContentsRequest
    * @param headers - map
@@ -14009,13 +14650,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the content of the knowledge base directory visible to the current OpenAPI user.
+   * Queries the knowledge base directory content visible to the current OpenAPI user.
    * 
    * @remarks
    * ## Request description
    * - This operation returns the subdirectories and READY resources of a specified directory based on the frontend criteria of the enterprise knowledge base.
    * - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
-   * - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+   * - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
    * 
    * @param request - ListUserVisibleKnowledgeBaseContentsRequest
    * @returns ListUserVisibleKnowledgeBaseContentsResponse
@@ -14102,16 +14743,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the tenant member list.
+   * Performs a paging query for the list of tenant members.
    * 
    * @remarks
-   * Performs a paged query for the tenant member list by using OpenAPI.
+   * Performs a paging query for the list of tenant members by using OpenAPI.
    *     Business orchestration:
-   *     1. Parse the filter conditions (roleCodes to role_ids).
-   *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+   *     1. Parse filter conditions (roleCodes → role_ids).
+   *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
    *     3. Convert role_id in the result to roleCode and assemble the response.
    *     Error codes:
-   *     - A fault is thrown when an invalid roleCode parameter is provided.
+   *     - Throws a fault when the roleCode parameter is invalid.
    * 
    * @param tmpReq - ListUsersRequest
    * @param headers - map
@@ -14192,16 +14833,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for the tenant member list.
+   * Performs a paging query for the list of tenant members.
    * 
    * @remarks
-   * Performs a paged query for the tenant member list by using OpenAPI.
+   * Performs a paging query for the list of tenant members by using OpenAPI.
    *     Business orchestration:
-   *     1. Parse the filter conditions (roleCodes to role_ids).
-   *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+   *     1. Parse filter conditions (roleCodes → role_ids).
+   *     2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
    *     3. Convert role_id in the result to roleCode and assemble the response.
    *     Error codes:
-   *     - A fault is thrown when an invalid roleCode parameter is provided.
+   *     - Throws a fault when the roleCode parameter is invalid.
    * 
    * @param request - ListUsersRequest
    * @returns ListUsersResponse
@@ -14477,10 +15118,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+   * Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
    * 
    * @remarks
-   * Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+   * Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
    * 
    * @param tmpReq - ListWorkItemsRequest
    * @param headers - map
@@ -14581,10 +15222,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+   * Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
    * 
    * @remarks
-   * Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+   * Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
    * 
    * @param request - ListWorkItemsRequest
    * @returns ListWorkItemsResponse
@@ -14596,7 +15237,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+   * Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
    * 
    * @remarks
    * Reuses the detail projection to avoid mixing the work item list with the instance status.
@@ -14682,7 +15323,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+   * Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
    * 
    * @remarks
    * Reuses the detail projection to avoid mixing the work item list with the instance status.
@@ -14697,10 +15338,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the versions of a workflow template.
+   * Queries the list of workflow template versions.
    * 
    * @remarks
-   * Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+   * Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
    * 
    * @param request - ListWorkflowTemplateVersionsRequest
    * @param headers - map
@@ -14755,10 +15396,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the versions of a workflow template.
+   * Queries the list of workflow template versions.
    * 
    * @remarks
-   * Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+   * Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
    * 
    * @param request - ListWorkflowTemplateVersionsRequest
    * @returns ListWorkflowTemplateVersionsResponse
@@ -15024,18 +15665,18 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - **Authentication process**:
-   *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+   *   1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
    *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
-   * - **Procedure**:
-   *   1. Check that the source directory and the target directory are not the same.
+   * - **Operation steps**:
+   *   1. Check that the source directory and target directory are not the same.
    *   2. Confirm that the target directory exists.
-   *   3. Verify that the resource to be moved is located in the source directory.
+   *   3. Verify that the resource to be moved is actually located in the source directory.
    *   4. Update the directory binding relationship of the resource.
    *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
    *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
    * - **Security constraints**:
-   *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
-   *   - The caller must have knowledge base management permissions.
+   *   - `tenant_id` and `user_id` must come from the authenticated identity.
+   *   - The caller must have KB management permissions.
    * 
    * @param request - MoveKnowledgeBaseResourceRequest
    * @param headers - map
@@ -15103,18 +15744,18 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - **Authentication process**:
-   *   1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+   *   1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
    *   2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
-   * - **Procedure**:
-   *   1. Check that the source directory and the target directory are not the same.
+   * - **Operation steps**:
+   *   1. Check that the source directory and target directory are not the same.
    *   2. Confirm that the target directory exists.
-   *   3. Verify that the resource to be moved is located in the source directory.
+   *   3. Verify that the resource to be moved is actually located in the source directory.
    *   4. Update the directory binding relationship of the resource.
    *   5. Make a best-effort attempt to update `source.settings["knowledge_id"]` to the target knowledge base ID.
    *   6. Make a best-effort attempt to notify DocumentAgent to synchronize `knowledge_id` and `update_time`.
    * - **Security constraints**:
-   *   - `tenant_id` and `user_id` must be derived from the authenticated identity.
-   *   - The caller must have knowledge base management permissions.
+   *   - `tenant_id` and `user_id` must come from the authenticated identity.
+   *   - The caller must have KB management permissions.
    * 
    * @param request - MoveKnowledgeBaseResourceRequest
    * @returns MoveKnowledgeBaseResourceResponse
@@ -15217,8 +15858,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
-   * The caller identity must belong to the system O&M tenant and have announcement management permissions.
+   * Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
+   * The calling identity must belong to the system O&M tenant and have announcement management permissions.
    * 
    * @param request - OfflineAnnouncementRequest
    * @param headers - map
@@ -15273,8 +15914,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
-   * The caller identity must belong to the system O&M tenant and have announcement management permissions.
+   * Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
+   * The calling identity must belong to the system O&M tenant and have announcement management permissions.
    * 
    * @param request - OfflineAnnouncementRequest
    * @returns OfflineAnnouncementResponse
@@ -15359,10 +16000,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews the resources in a collaboration workspace.
+   * Previews materials in a collaboration workspace.
    * 
    * @remarks
-   * Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+   * Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
    * 
    * @param request - PreviewGroupSourceRequest
    * @param headers - map
@@ -15417,10 +16058,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews the resources in a collaboration workspace.
+   * Previews materials in a collaboration workspace.
    * 
    * @remarks
-   * Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+   * Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
    * 
    * @param request - PreviewGroupSourceRequest
    * @returns PreviewGroupSourceResponse
@@ -15511,10 +16152,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews an output file or a non-file output.
+   * Previews output files or non-file outputs.
    * 
    * @remarks
-   * Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+   * Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
    * 
    * @param request - PreviewOutputFileRequest
    * @param headers - map
@@ -15569,10 +16210,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews an output file or a non-file output.
+   * Previews output files or non-file outputs.
    * 
    * @remarks
-   * Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+   * Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
    * 
    * @param request - PreviewOutputFileRequest
    * @returns PreviewOutputFileResponse
@@ -15584,13 +16225,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Allows a user to preview specified knowledge content in their personal directory.
+   * Previews specified knowledge content in a user\\"s personal directory.
    * 
    * @remarks
    * ## Request description
-   * - This operation allows users to preview only resources in their own personal directories.
-   * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
-   * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+   * - This operation allows users to preview only resources in their own personal directory.
+   * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
+   * - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
    * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
    * 
    * @param request - PreviewPersonalSourceRequest
@@ -15651,13 +16292,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Allows a user to preview specified knowledge content in their personal directory.
+   * Previews specified knowledge content in a user\\"s personal directory.
    * 
    * @remarks
    * ## Request description
-   * - This operation allows users to preview only resources in their own personal directories.
-   * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
-   * - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+   * - This operation allows users to preview only resources in their own personal directory.
+   * - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
+   * - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
    * - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
    * 
    * @param request - PreviewPersonalSourceRequest
@@ -15670,13 +16311,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+   * Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
    * 
    * @remarks
    * ## Request description
-   * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
-   * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
-   * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+   * - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
+   * - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
+   * - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
    * - If the primary object type is not configured, an empty result set is returned.
    * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
    * 
@@ -15745,13 +16386,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+   * Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
    * 
    * @remarks
    * ## Request description
-   * - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
-   * - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
-   * - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+   * - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
+   * - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
+   * - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
    * - If the primary object type is not configured, an empty result set is returned.
    * - The data included in the request undergoes authentication and filtering to ensure security and accuracy.
    * 
@@ -15765,14 +16406,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries semantic knowledge related to user questions.
+   * Queries the semantic knowledge related to user queries.
    * 
    * @remarks
-   * Exposes only the schema_knowledge semantic recall capability of smart-query.
-   *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
-   *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
-   *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
-   *     and ``outputs=[schema_knowledge]`` is fixed.
+   * Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId`` is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of ``graphName + agentName``, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then ``outputs=[schema_knowledge]`` is fixed.
    * 
    * @param request - QuerySemanticKnowledgeRequest
    * @param headers - map
@@ -15831,14 +16468,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries semantic knowledge related to user questions.
+   * Queries the semantic knowledge related to user queries.
    * 
    * @remarks
-   * Exposes only the schema_knowledge semantic recall capability of smart-query.
-   *     The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
-   *     is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
-   *     the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
-   *     and ``outputs=[schema_knowledge]`` is fixed.
+   * Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId`` is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of ``graphName + agentName``, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then ``outputs=[schema_knowledge]`` is fixed.
    * 
    * @param request - QuerySemanticKnowledgeRequest
    * @returns QuerySemanticKnowledgeResponse
@@ -15853,7 +16486,7 @@ export default class Client extends OpenApi {
    * Queries the overview of source retrieval and usage.
    * 
    * @remarks
-   * Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+   * Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
    * 
    * @param tmpReq - QuerySourceUsageSummaryRequest
    * @param headers - map
@@ -15945,7 +16578,7 @@ export default class Client extends OpenApi {
    * Queries the overview of source retrieval and usage.
    * 
    * @remarks
-   * Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+   * Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
    * 
    * @param request - QuerySourceUsageSummaryRequest
    * @returns QuerySourceUsageSummaryResponse
@@ -16075,7 +16708,7 @@ export default class Client extends OpenApi {
    * Queries the organization synchronization results.
    * 
    * @remarks
-   * Queries the execution status and results of an organization synchronization task by task ID.
+   * Queries the execution status and results of an organization synchronization task based on the task ID.
    *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
    *     Recommended client polling interval: 3 to 5 seconds.
    * 
@@ -16131,7 +16764,7 @@ export default class Client extends OpenApi {
    * Queries the organization synchronization results.
    * 
    * @remarks
-   * Queries the execution status and results of an organization synchronization task by task ID.
+   * Queries the execution status and results of an organization synchronization task based on the task ID.
    *     Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
    *     Recommended client polling interval: 3 to 5 seconds.
    * 
@@ -16433,6 +17066,164 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.registerAppResourcePermissionsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+   * 
+   * @remarks
+   * Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+   * 
+   * @param tmpReq - RemoveCollaborationGroupAgentsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveCollaborationGroupAgentsResponse
+   */
+  async removeCollaborationGroupAgentsWithOptions(tmpReq: $_model.RemoveCollaborationGroupAgentsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveCollaborationGroupAgentsResponse> {
+    tmpReq.validate();
+    let request = new $_model.RemoveCollaborationGroupAgentsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agentNames)) {
+      request.agentNamesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agentNames, "agentNames", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentNamesShrink)) {
+      body["agentNames"] = request.agentNamesShrink;
+    }
+
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveCollaborationGroupAgents",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/removeCollaborationGroupAgents`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveCollaborationGroupAgentsResponse>(await this.callApi(params, req, runtime), new $_model.RemoveCollaborationGroupAgentsResponse({}));
+  }
+
+  /**
+   * Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+   * 
+   * @remarks
+   * Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+   * 
+   * @param request - RemoveCollaborationGroupAgentsRequest
+   * @returns RemoveCollaborationGroupAgentsResponse
+   */
+  async removeCollaborationGroupAgents(request: $_model.RemoveCollaborationGroupAgentsRequest): Promise<$_model.RemoveCollaborationGroupAgentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeCollaborationGroupAgentsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+   * 
+   * @remarks
+   * Removes human members in batches. Primary administrators and the caller are protected.
+   * 
+   * @param tmpReq - RemoveCollaborationGroupMembersRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RemoveCollaborationGroupMembersResponse
+   */
+  async removeCollaborationGroupMembersWithOptions(tmpReq: $_model.RemoveCollaborationGroupMembersRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveCollaborationGroupMembersResponse> {
+    tmpReq.validate();
+    let request = new $_model.RemoveCollaborationGroupMembersShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.memberUserIds)) {
+      request.memberUserIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.memberUserIds, "memberUserIds", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.memberUserIdsShrink)) {
+      body["memberUserIds"] = request.memberUserIdsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RemoveCollaborationGroupMembers",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/removeCollaborationGroupMembers`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RemoveCollaborationGroupMembersResponse>(await this.callApi(params, req, runtime), new $_model.RemoveCollaborationGroupMembersResponse({}));
+  }
+
+  /**
+   * Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+   * 
+   * @remarks
+   * Removes human members in batches. Primary administrators and the caller are protected.
+   * 
+   * @param request - RemoveCollaborationGroupMembersRequest
+   * @returns RemoveCollaborationGroupMembersResponse
+   */
+  async removeCollaborationGroupMembers(request: $_model.RemoveCollaborationGroupMembersRequest): Promise<$_model.RemoveCollaborationGroupMembersResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.removeCollaborationGroupMembersWithOptions(request, headers, runtime);
   }
 
   /**
@@ -16780,10 +17571,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reparses materials in a collaboration workspace.
+   * Reparses the materials in a collaboration workspace.
    * 
    * @remarks
-   * Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+   * Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
    * 
    * @param request - ReparseGroupSourceRequest
    * @param headers - map
@@ -16842,10 +17633,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reparses materials in a collaboration workspace.
+   * Reparses the materials in a collaboration workspace.
    * 
    * @remarks
-   * Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+   * Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
    * 
    * @param request - ReparseGroupSourceRequest
    * @returns ReparseGroupSourceResponse
@@ -16861,8 +17652,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
-   * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+   * This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
+   * - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
    * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
    * 
    * @param request - ReparseSourceRequest
@@ -16922,8 +17713,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
-   * - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+   * This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
+   * - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
    * - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
    * 
    * @param request - ReparseSourceRequest
@@ -17301,7 +18092,7 @@ export default class Client extends OpenApi {
    * Overwrites or clears manual memory.
    * 
    * @remarks
-   * Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - ReplaceManualMemoryRequest
    * @param headers - map
@@ -17363,7 +18154,7 @@ export default class Client extends OpenApi {
    * Overwrites or clears manual memory.
    * 
    * @remarks
-   * Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - ReplaceManualMemoryRequest
    * @returns ReplaceManualMemoryResponse
@@ -17551,9 +18342,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
-   * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+   * - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
    * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
-   * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+   * - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
    * 
    * @param request - ReplaceSourceFileRequest
    * @param headers - map
@@ -17629,9 +18420,9 @@ export default class Client extends OpenApi {
    * @remarks
    * ## Request description
    * - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
-   * - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+   * - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
    * - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
-   * - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+   * - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
    * 
    * @param request - ReplaceSourceFileRequest
    * @returns ReplaceSourceFileResponse
@@ -17723,7 +18514,7 @@ export default class Client extends OpenApi {
    * Reruns a workflow from a specified node of a work item.
    * 
    * @remarks
-   * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+   * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
    * 
    * @param request - RerunWorkflowNodeRequest
    * @param headers - map
@@ -17785,7 +18576,7 @@ export default class Client extends OpenApi {
    * Reruns a workflow from a specified node of a work item.
    * 
    * @remarks
-   * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+   * Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
    * 
    * @param request - RerunWorkflowNodeRequest
    * @returns RerunWorkflowNodeResponse
@@ -18522,16 +19313,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions of users or user groups to use a digital employee.
+   * Revokes the permissions of users or user groups to use an agent.
    * 
    * @remarks
-   * Revokes the permissions of users or user groups to use a specified digital employee.
+   * Revokes the permissions of users or user groups to use a specified agent.
    *     Business logic:
    *     1. Construct an AuthContext from the identity.
-   *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+   *     2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
    *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
-   *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
-   *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+   *     4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+   *     5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
    * 
    * @param tmpReq - RevokeAgentUsersRequest
    * @param headers - map
@@ -18600,16 +19391,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions of users or user groups to use a digital employee.
+   * Revokes the permissions of users or user groups to use an agent.
    * 
    * @remarks
-   * Revokes the permissions of users or user groups to use a specified digital employee.
+   * Revokes the permissions of users or user groups to use a specified agent.
    *     Business logic:
    *     1. Construct an AuthContext from the identity.
-   *     2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+   *     2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
    *     3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
-   *     4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
-   *     5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+   *     4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+   *     5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
    * 
    * @param request - RevokeAgentUsersRequest
    * @returns RevokeAgentUsersResponse
@@ -18731,11 +19522,11 @@ export default class Client extends OpenApi {
    * Saves personal semantic drafts in batches.
    * 
    * @remarks
-   * Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+   * Saves personal semantic drafts in batches. Only personal tokens are supported.
    *     Business orchestration:
-   *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
-   *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
-   *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+   *     1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
+   *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+   *     3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
    *     Error codes:
    *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
    *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
@@ -18813,11 +19604,11 @@ export default class Client extends OpenApi {
    * Saves personal semantic drafts in batches.
    * 
    * @remarks
-   * Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+   * Saves personal semantic drafts in batches. Only personal tokens are supported.
    *     Business orchestration:
-   *     1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
-   *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
-   *     3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+   *     1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
+   *     2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+   *     3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
    *     Error codes:
    *     - ERR.User.TokenUserOnly: Personal drafts support only user tokens.
    *     - ERR.Robject.Global.InvalidParameter: The saveMode parameter is invalid, or draftChangeIds is not provided for PARTIAL_YAML.
@@ -20006,6 +20797,133 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+   * 
+   * @remarks
+   * Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+   * 
+   * @param tmpReq - SetCollaborationGroupBusinessScopeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetCollaborationGroupBusinessScopeResponse
+   */
+  async setCollaborationGroupBusinessScopeWithOptions(tmpReq: $_model.SetCollaborationGroupBusinessScopeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SetCollaborationGroupBusinessScopeResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetCollaborationGroupBusinessScopeShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.coreAttributeNames)) {
+      request.coreAttributeNamesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.coreAttributeNames, "coreAttributeNames", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.coreObjectIds)) {
+      request.coreObjectIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.coreObjectIds, "coreObjectIds", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.directAnalysisViews)) {
+      request.directAnalysisViewsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.directAnalysisViews, "directAnalysisViews", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.directRelations)) {
+      request.directRelationsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.directRelations, "directRelations", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.indirectRelations)) {
+      request.indirectRelationsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.indirectRelations, "indirectRelations", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.coreAttributeNamesShrink)) {
+      body["coreAttributeNames"] = request.coreAttributeNamesShrink;
+    }
+
+    if (!$dara.isNull(request.coreObjectIdsShrink)) {
+      body["coreObjectIds"] = request.coreObjectIdsShrink;
+    }
+
+    if (!$dara.isNull(request.coreObjectType)) {
+      body["coreObjectType"] = request.coreObjectType;
+    }
+
+    if (!$dara.isNull(request.directAnalysisViewsShrink)) {
+      body["directAnalysisViews"] = request.directAnalysisViewsShrink;
+    }
+
+    if (!$dara.isNull(request.directRelationsShrink)) {
+      body["directRelations"] = request.directRelationsShrink;
+    }
+
+    if (!$dara.isNull(request.expectedScopeVersion)) {
+      body["expectedScopeVersion"] = request.expectedScopeVersion;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.indirectRelationsShrink)) {
+      body["indirectRelations"] = request.indirectRelationsShrink;
+    }
+
+    if (!$dara.isNull(request.scopeMode)) {
+      body["scopeMode"] = request.scopeMode;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetCollaborationGroupBusinessScope",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/setCollaborationGroupBusinessScope`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetCollaborationGroupBusinessScopeResponse>(await this.callApi(params, req, runtime), new $_model.SetCollaborationGroupBusinessScopeResponse({}));
+  }
+
+  /**
+   * Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+   * 
+   * @remarks
+   * Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+   * 
+   * @param request - SetCollaborationGroupBusinessScopeRequest
+   * @returns SetCollaborationGroupBusinessScopeResponse
+   */
+  async setCollaborationGroupBusinessScope(request: $_model.SetCollaborationGroupBusinessScopeRequest): Promise<$_model.SetCollaborationGroupBusinessScopeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.setCollaborationGroupBusinessScopeWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Sets the visibility scope of an enterprise knowledge base.
    * 
    * @remarks
@@ -20105,10 +21023,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the personal pin status of a work item for a member.
+   * Pins a work item for a valid member.
    * 
    * @remarks
-   * Sets the personal pin status of a work item for a member.
+   * Pins a work item for a valid member.
    * 
    * @param request - SetWorkItemPinnedRequest
    * @param headers - map
@@ -20167,10 +21085,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the personal pin status of a work item for a member.
+   * Pins a work item for a valid member.
    * 
    * @remarks
-   * Sets the personal pin status of a work item for a member.
+   * Pins a work item for a valid member.
    * 
    * @param request - SetWorkItemPinnedRequest
    * @returns SetWorkItemPinnedResponse
@@ -20532,10 +21450,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 异步提交工作流节点消息
+   * Performs an asynchronous commit of a message to a workflow streaming node.
    * 
    * @remarks
-   * 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+   * Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
    * 
    * @param request - SubmitWorkflowNodeMessageRequest
    * @param headers - map
@@ -20598,10 +21516,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 异步提交工作流节点消息
+   * Performs an asynchronous commit of a message to a workflow streaming node.
    * 
    * @remarks
-   * 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+   * Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
    * 
    * @param request - SubmitWorkflowNodeMessageRequest
    * @returns SubmitWorkflowNodeMessageResponse
@@ -20616,14 +21534,14 @@ export default class Client extends OpenApi {
    * Pushes organization structure synchronization.
    * 
    * @remarks
-   * Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+   * Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
    *     Processing flow:
    *     1. Validates platformType (only saml, oauth2, and custom are allowed).
    *     2. Validates the data volume limit (departments + members <= 50000).
    *     3. Validates the compatibility between syncMembers and platformType.
    *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
-   *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
-   *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+   *     5. Custom scenario: validates that corpId has been registered through createCustomOrg.
+   *     6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
    *     7. Returns taskId for polling.
    * 
    * @param tmpReq - SyncOrgStructureRequest
@@ -20708,14 +21626,14 @@ export default class Client extends OpenApi {
    * Pushes organization structure synchronization.
    * 
    * @remarks
-   * Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+   * Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
    *     Processing flow:
    *     1. Validates platformType (only saml, oauth2, and custom are allowed).
    *     2. Validates the data volume limit (departments + members <= 50000).
    *     3. Validates the compatibility between syncMembers and platformType.
    *     4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
-   *     5. Custom scenario: validates that corpId is registered through createCustomOrg.
-   *     6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+   *     5. Custom scenario: validates that corpId has been registered through createCustomOrg.
+   *     6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
    *     7. Returns taskId for polling.
    * 
    * @param request - SyncOrgStructureRequest
@@ -20805,19 +21723,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Follows or unfollows a specified primary object.
+   * Favorites or unfavorites a specified primary object.
    * 
    * @remarks
    * ## Request description
    * - **Precheck**:
-   *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
-   *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
-   * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
-   * - **Request frequency limit**: You can send a maximum of 100 requests per second.
-   * - **Response logging**: Enables the response log record feature.
-   * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+   *   1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
+   *   2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
+   * - **Security**: Supports AK, Bearer token, and APP authentication methods.
+   * - **Request frequency limit**: You can send up to 100 requests per second.
+   * - **Response logging**: The response log record feature is enabled.
+   * - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
    * - **Operation type**: Write operation.
-   * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+   * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
    * 
    * @param tmpReq - TogglePrimaryObjectFavoriteRequest
    * @param headers - map
@@ -20886,19 +21804,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Follows or unfollows a specified primary object.
+   * Favorites or unfavorites a specified primary object.
    * 
    * @remarks
    * ## Request description
    * - **Precheck**:
-   *   1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
-   *   2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
-   * - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
-   * - **Request frequency limit**: You can send a maximum of 100 requests per second.
-   * - **Response logging**: Enables the response log record feature.
-   * - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+   *   1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
+   *   2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
+   * - **Security**: Supports AK, Bearer token, and APP authentication methods.
+   * - **Request frequency limit**: You can send up to 100 requests per second.
+   * - **Response logging**: The response log record feature is enabled.
+   * - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
    * - **Operation type**: Write operation.
-   * - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+   * - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
    * 
    * @param request - TogglePrimaryObjectFavoriteRequest
    * @returns TogglePrimaryObjectFavoriteResponse
@@ -21186,16 +22104,175 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the authorization mode of usage permissions for a digital employee.
+   * Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
    * 
    * @remarks
-   * Switches the authorization mode of usage permissions for a digital employee.
-   * Business logic:
-   * 1. Constructs an AuthContext from the identity.
-   * 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
-   * 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
-   * 4. SPECIFIED_USERS: Explicit authorization is required for usage.
-   * 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+   * Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
+   * 
+   * @param tmpReq - UpdateAgentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAgentResponse
+   */
+  async updateAgentWithOptions(tmpReq: $_model.UpdateAgentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAgentResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateAgentShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.businessAnalysis)) {
+      request.businessAnalysisShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.businessAnalysis, "businessAnalysis", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.businessLogics)) {
+      request.businessLogicsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.businessLogics, "businessLogics", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.connectionCodes)) {
+      request.connectionCodesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.connectionCodes, "connectionCodes", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.linkedDirectories)) {
+      request.linkedDirectoriesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.linkedDirectories, "linkedDirectories", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.recommendedSkills)) {
+      request.recommendedSkillsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.recommendedSkills, "recommendedSkills", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.relationObjectTypes)) {
+      request.relationObjectTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.relationObjectTypes, "relationObjectTypes", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.skills)) {
+      request.skillsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.skills, "skills", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentId)) {
+      body["agentId"] = request.agentId;
+    }
+
+    if (!$dara.isNull(request.avatarUrl)) {
+      body["avatarUrl"] = request.avatarUrl;
+    }
+
+    if (!$dara.isNull(request.businessAnalysisShrink)) {
+      body["businessAnalysis"] = request.businessAnalysisShrink;
+    }
+
+    if (!$dara.isNull(request.businessLogicsShrink)) {
+      body["businessLogics"] = request.businessLogicsShrink;
+    }
+
+    if (!$dara.isNull(request.clearDepartment)) {
+      body["clearDepartment"] = request.clearDepartment;
+    }
+
+    if (!$dara.isNull(request.connectionCodesShrink)) {
+      body["connectionCodes"] = request.connectionCodesShrink;
+    }
+
+    if (!$dara.isNull(request.departmentId)) {
+      body["departmentId"] = request.departmentId;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.graphName)) {
+      body["graphName"] = request.graphName;
+    }
+
+    if (!$dara.isNull(request.jobDescription)) {
+      body["jobDescription"] = request.jobDescription;
+    }
+
+    if (!$dara.isNull(request.linkedDirectoriesShrink)) {
+      body["linkedDirectories"] = request.linkedDirectoriesShrink;
+    }
+
+    if (!$dara.isNull(request.primaryObjectType)) {
+      body["primaryObjectType"] = request.primaryObjectType;
+    }
+
+    if (!$dara.isNull(request.recommendedSkillsShrink)) {
+      body["recommendedSkills"] = request.recommendedSkillsShrink;
+    }
+
+    if (!$dara.isNull(request.relationObjectTypesShrink)) {
+      body["relationObjectTypes"] = request.relationObjectTypesShrink;
+    }
+
+    if (!$dara.isNull(request.skillsShrink)) {
+      body["skills"] = request.skillsShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAgent",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/updateAgent`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAgentResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAgentResponse({}));
+  }
+
+  /**
+   * Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
+   * 
+   * @remarks
+   * Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
+   * 
+   * @param request - UpdateAgentRequest
+   * @returns UpdateAgentResponse
+   */
+  async updateAgent(request: $_model.UpdateAgentRequest): Promise<$_model.UpdateAgentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAgentWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Updates the authorization mode for digital employee usage permissions.
+   * 
+   * @remarks
+   * Switches the authorization mode for digital employee usage permissions.
+   *     Business logic:
+   *     1. Constructs an AuthContext from the identity.
+   *     2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+   *     3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+   *     4. SPECIFIED_USERS: Requires explicit authorization for usage.
+   *     5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
    * 
    * @param request - UpdateAgentAuthModeRequest
    * @param headers - map
@@ -21250,16 +22327,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the authorization mode of usage permissions for a digital employee.
+   * Updates the authorization mode for digital employee usage permissions.
    * 
    * @remarks
-   * Switches the authorization mode of usage permissions for a digital employee.
-   * Business logic:
-   * 1. Constructs an AuthContext from the identity.
-   * 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
-   * 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
-   * 4. SPECIFIED_USERS: Explicit authorization is required for usage.
-   * 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+   * Switches the authorization mode for digital employee usage permissions.
+   *     Business logic:
+   *     1. Constructs an AuthContext from the identity.
+   *     2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+   *     3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+   *     4. SPECIFIED_USERS: Requires explicit authorization for usage.
+   *     5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
    * 
    * @param request - UpdateAgentAuthModeRequest
    * @returns UpdateAgentAuthModeResponse
@@ -21345,6 +22422,170 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateChatSessionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+   * 
+   * @remarks
+   * Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+   * 
+   * @param request - UpdateCollaborationGroupRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateCollaborationGroupResponse
+   */
+  async updateCollaborationGroupWithOptions(request: $_model.UpdateCollaborationGroupRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCollaborationGroupResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.expectedVersion)) {
+      body["expectedVersion"] = request.expectedVersion;
+    }
+
+    if (!$dara.isNull(request.goal)) {
+      body["goal"] = request.goal;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateCollaborationGroup",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/updateCollaborationGroup`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateCollaborationGroupResponse>(await this.callApi(params, req, runtime), new $_model.UpdateCollaborationGroupResponse({}));
+  }
+
+  /**
+   * Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+   * 
+   * @remarks
+   * Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+   * 
+   * @param request - UpdateCollaborationGroupRequest
+   * @returns UpdateCollaborationGroupResponse
+   */
+  async updateCollaborationGroup(request: $_model.UpdateCollaborationGroupRequest): Promise<$_model.UpdateCollaborationGroupResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateCollaborationGroupWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+   * 
+   * @remarks
+   * Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+   * 
+   * @param tmpReq - UpdateCollaborationGroupAgentsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateCollaborationGroupAgentsResponse
+   */
+  async updateCollaborationGroupAgentsWithOptions(tmpReq: $_model.UpdateCollaborationGroupAgentsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateCollaborationGroupAgentsResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateCollaborationGroupAgentsShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.agentNames)) {
+      request.agentNamesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.agentNames, "agentNames", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.appToken)) {
+      query["appToken"] = request.appToken;
+    }
+
+    if (!$dara.isNull(request.opsUserCode)) {
+      query["opsUserCode"] = request.opsUserCode;
+    }
+
+    if (!$dara.isNull(request.opsUserId)) {
+      query["opsUserId"] = request.opsUserId;
+    }
+
+    if (!$dara.isNull(request.tenantId)) {
+      query["tenantId"] = request.tenantId;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.agentNamesShrink)) {
+      body["agentNames"] = request.agentNamesShrink;
+    }
+
+    if (!$dara.isNull(request.collaborationGroupId)) {
+      body["collaborationGroupId"] = request.collaborationGroupId;
+    }
+
+    if (!$dara.isNull(request.expectedVersion)) {
+      body["expectedVersion"] = request.expectedVersion;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateCollaborationGroupAgents",
+      version: "2026-05-12",
+      protocol: "HTTPS",
+      pathname: `/openapi/updateCollaborationGroupAgents`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateCollaborationGroupAgentsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateCollaborationGroupAgentsResponse({}));
+  }
+
+  /**
+   * Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+   * 
+   * @remarks
+   * Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+   * 
+   * @param request - UpdateCollaborationGroupAgentsRequest
+   * @returns UpdateCollaborationGroupAgentsResponse
+   */
+  async updateCollaborationGroupAgents(request: $_model.UpdateCollaborationGroupAgentsRequest): Promise<$_model.UpdateCollaborationGroupAgentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateCollaborationGroupAgentsWithOptions(request, headers, runtime);
   }
 
   /**
@@ -21454,7 +22695,7 @@ export default class Client extends OpenApi {
    * Updates the basic information of a semantic graph.
    * 
    * @remarks
-   * Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+   * Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
    *     You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
    *     Error codes:
    *     - ERR.GraphSchema.QuickUpdateNoFieldsToUpdate: No updatable fields are specified.
@@ -21522,7 +22763,7 @@ export default class Client extends OpenApi {
    * Updates the basic information of a semantic graph.
    * 
    * @remarks
-   * Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+   * Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
    *     You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
    *     Error codes:
    *     - ERR.GraphSchema.QuickUpdateNoFieldsToUpdate: No updatable fields are specified.
@@ -21705,13 +22946,13 @@ export default class Client extends OpenApi {
    * Updates the information of a specified enterprise knowledge base directory, including the name, description, and parent directory.
    * 
    * @remarks
-   * ## Operation description
-   * - This operation modifies a directory in the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
-   * - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
-   * - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
-   * - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
-   * - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+   * ## Request description
+   * - This operation is used to modify a directory in the enterprise knowledge base.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
+   * - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
+   * - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
+   * - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
    * 
    * @param request - UpdateKnowledgeBaseDirectoryRequest
    * @param headers - map
@@ -21777,13 +23018,13 @@ export default class Client extends OpenApi {
    * Updates the information of a specified enterprise knowledge base directory, including the name, description, and parent directory.
    * 
    * @remarks
-   * ## Operation description
-   * - This operation modifies a directory in the enterprise knowledge base.
-   * - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
-   * - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
-   * - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
-   * - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
-   * - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+   * ## Request description
+   * - This operation is used to modify a directory in the enterprise knowledge base.
+   * - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+   * - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
+   * - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
+   * - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
+   * - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
    * 
    * @param request - UpdateKnowledgeBaseDirectoryRequest
    * @returns UpdateKnowledgeBaseDirectoryResponse
@@ -21886,7 +23127,7 @@ export default class Client extends OpenApi {
    * ## Request description
    * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
    * - **Note**: When the `content` field is an empty string, the original content is cleared.
-   * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+   * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
    * 
    * @param request - UpdateKnowledgeBaseSourceContentRequest
    * @param headers - map
@@ -21951,7 +23192,7 @@ export default class Client extends OpenApi {
    * ## Request description
    * This operation allows you to update the content of a specified data source in an enterprise knowledge base and choose whether to wait synchronously for the parsing to complete. By setting the `forceSync` parameter, you can control whether the parsing process is executed synchronously or asynchronously. The default value is asynchronous processing.
    * - **Note**: When the `content` field is an empty string, the original content is cleared.
-   * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+   * - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
    * 
    * @param request - UpdateKnowledgeBaseSourceContentRequest
    * @returns UpdateKnowledgeBaseSourceContentResponse
@@ -21967,13 +23208,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation updates the tags of a specific data source in an enterprise knowledge base.
-   * - You must have knowledge base management permissions to call this operation.
-   * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
-   * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
-   * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
-   * - This operation supports authentication through AK, BearerToken, or APP.
-   * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+   * - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
+   * - Knowledge base management permissions are required to invoke this API operation.
+   * - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
+   * - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
+   * - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
+   * - This API operation uses AK, BearerToken, or APP to authenticate identities.
+   * - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
    * 
    * @param request - UpdateKnowledgeBaseSourceTagsRequest
    * @param headers - map
@@ -22032,13 +23273,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - This operation updates the tags of a specific data source in an enterprise knowledge base.
-   * - You must have knowledge base management permissions to call this operation.
-   * - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
-   * - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
-   * - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
-   * - This operation supports authentication through AK, BearerToken, or APP.
-   * - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+   * - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
+   * - Knowledge base management permissions are required to invoke this API operation.
+   * - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
+   * - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
+   * - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
+   * - This API operation uses AK, BearerToken, or APP to authenticate identities.
+   * - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
    * 
    * @param request - UpdateKnowledgeBaseSourceTagsRequest
    * @returns UpdateKnowledgeBaseSourceTagsResponse
@@ -22053,7 +23294,7 @@ export default class Client extends OpenApi {
    * Updates the automatic memory collection toggle.
    * 
    * @remarks
-   * Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - UpdateMemoryAutoExtractionSwitchRequest
    * @param headers - map
@@ -22119,7 +23360,7 @@ export default class Client extends OpenApi {
    * Updates the automatic memory collection toggle.
    * 
    * @remarks
-   * Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+   * Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
    * 
    * @param request - UpdateMemoryAutoExtractionSwitchRequest
    * @returns UpdateMemoryAutoExtractionSwitchResponse
@@ -22692,7 +23933,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+   * This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
    * 
    * @param request - UpdateUserGroupRequest
    * @param headers - map
@@ -22763,7 +24004,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+   * This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
    * 
    * @param request - UpdateUserGroupRequest
    * @returns UpdateUserGroupResponse
@@ -23203,17 +24444,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+   * This API uploads temporary files for a session and uses the **file transfer upload** mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
    * ### Call methods
-   * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
-   * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+   * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
+   * - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
    * ### Request parameters
-   * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
-   * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
-   * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
-   * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+   * - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
+   * - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
+   * - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
+   * - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
    * ### Response parameters
-   * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+   * Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
    * 
    * @deprecated OpenAPI UploadChatFile is deprecated
    * 
@@ -23282,17 +24523,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API is used to upload temporary files for a session. It uses the **file transfer upload** mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+   * This API uploads temporary files for a session and uses the **file transfer upload** mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
    * ### Call methods
-   * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
-   * - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+   * - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
+   * - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
    * ### Request parameters
-   * - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
-   * - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
-   * - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
-   * - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+   * - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
+   * - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
+   * - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
+   * - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
    * ### Response parameters
-   * Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+   * Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
    * 
    * @deprecated OpenAPI UploadChatFile is deprecated
    * 

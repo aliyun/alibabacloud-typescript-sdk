@@ -21,7 +21,7 @@ export class GetSourceUploadSignatureResponseBody extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The validity period of the task, in seconds.
+   * The validity period of the task in seconds.
    * 
    * @example
    * 1

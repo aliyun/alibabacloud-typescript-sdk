@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -31,7 +31,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The URL of the document.
+   * The document URL.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The content of the meeting notes (optional), which is used for auxiliary analysis.
+   * The meeting notes content (optional), which is used for auxiliary analysis.
    * 
    * @example
    * Extract the scope of application and key clauses
@@ -62,7 +62,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   objectBindingsShrink?: string;
   /**
    * @remarks
-   * The name of the digital employee (operating object name, optional).
+   * The name of the digital employee (the name of the operating object, optional).
    * 
    * @example
    * Enterprise Knowledge Assistant
@@ -70,7 +70,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -78,7 +78,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -86,7 +86,7 @@ export class CreateKnowledgeBaseFeishuDocShrinkRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
+   * The resource tags (optional). The value is a JSON string array, such as ["tagA","tagB"].
    * 
    * @example
    * ["Policies"]

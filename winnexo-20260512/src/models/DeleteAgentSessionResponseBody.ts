@@ -22,6 +22,9 @@ export class DeleteAgentSessionResponseBody extends $dara.Model {
   /**
    * @remarks
    * CodeAgent 返回的删除结果详情；无详情时为空
+   * 
+   * @example
+   * {"success":true,"message":"Session exampleSessionId was deleted (state=Conv Idle, sandbox=sandbox-example)"}
    */
   detail?: { [key: string]: any };
   /**
@@ -35,6 +38,9 @@ export class DeleteAgentSessionResponseBody extends $dara.Model {
   /**
    * @remarks
    * 错误描述；成功时为空字符串
+   * 
+   * @example
+   * success
    */
   message?: string;
   /**

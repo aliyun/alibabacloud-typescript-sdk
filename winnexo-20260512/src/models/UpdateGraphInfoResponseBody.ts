@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGraphInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business description of the graph. If this parameter is not specified, the value is an empty string.
+   * The business description of the graph. If not configured, this parameter is an empty string.
    * 
    * @example
    * Customer domain semantic graph
@@ -24,12 +24,12 @@ export class UpdateGraphInfoResponseBody extends $dara.Model {
    * The display name.
    * 
    * @example
-   * CRM Graph
+   * CRM graph
    */
   displayName?: string;
   /**
    * @remarks
-   * The name of the graph.
+   * The graph name.
    * 
    * @example
    * crm_graph
@@ -37,7 +37,7 @@ export class UpdateGraphInfoResponseBody extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

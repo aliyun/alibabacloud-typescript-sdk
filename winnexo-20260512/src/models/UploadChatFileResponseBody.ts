@@ -14,16 +14,16 @@ export class UploadChatFileResponseBody extends $dara.Model {
   /**
    * @remarks
    * The content type of the file. Valid values:
-   * - **image**: image
-   * - **document**: general document
-   * - **alidoc**: AliDoc
-   * - **text**: text
-   * - **video**: video
-   * - **audio**: audio
-   * - **archive**: archive
-   * - **app**: application
-   * - **link**: shortcut
-   * - **other**: other
+   * - **image**: Image.
+   * - **document**: General document.
+   * - **alidoc**: AliDoc.
+   * - **text**: Text.
+   * - **video**: Video.
+   * - **audio**: Audio.
+   * - **archive**: Archive.
+   * - **app**: Application.
+   * - **link**: Shortcut.
+   * - **other**: Other.
    * 
    * @example
    * string_value
@@ -39,7 +39,7 @@ export class UploadChatFileResponseBody extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The publicly accessible URL of the DingTalk online document.
+   * The publicly accessible URL of the AliDing online document.
    * 
    * @example
    * https://example.com/winnexo/resource

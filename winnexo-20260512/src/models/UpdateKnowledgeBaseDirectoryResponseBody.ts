@@ -21,7 +21,7 @@ export class UpdateKnowledgeBaseDirectoryResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

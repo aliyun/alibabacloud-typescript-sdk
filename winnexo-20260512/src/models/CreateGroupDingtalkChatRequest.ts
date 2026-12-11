@@ -14,8 +14,8 @@ export class CreateGroupDingtalkChatRequestUpdateFrequency extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the throttling rule is enabled. Valid values:
-   * - true: Enabled.
-   * - false: Disabled.
+   * - true: The rule is enabled.
+   * - false: The rule is disabled.
    * 
    * @example
    * true
@@ -57,7 +57,7 @@ export class CreateGroupDingtalkChatRequestUpdateFrequency extends $dara.Model {
 export class CreateGroupDingtalkChatRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -65,7 +65,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The chat ID, which is generally used for JSSDK.
+   * The chat ID. This parameter is typically used for JSSDK.
    * 
    * This parameter is required.
    * 
@@ -78,7 +78,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
    * The name of the group chat.
    * 
    * @example
-   * Customer project group
+   * Customer Project Group
    */
   chatName?: string;
   /**
@@ -127,7 +127,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   notes?: string;
   /**
    * @remarks
-   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
+   * The name of the digital employee. This parameter is optional and represents the name of the operating object.
    * 
    * @example
    * my-agent
@@ -135,7 +135,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -143,7 +143,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -159,7 +159,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   sourceTags?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
+   * The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
    * 
    * @example
    * 10000
@@ -167,7 +167,7 @@ export class CreateGroupDingtalkChatRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The feature update frequency.
+   * The update frequency.
    */
   updateFrequency?: CreateGroupDingtalkChatRequestUpdateFrequency;
   static names(): { [key: string]: string } {

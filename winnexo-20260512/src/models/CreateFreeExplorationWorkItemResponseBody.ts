@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The technical names of the selected digital workers.
+   * The technical names of the selected digital employees.
    * 
    * @example
    * ["sales-agent"]
@@ -21,7 +21,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the collaboration workspace to which the work item belongs.
+   * The ID of the collaboration workspace.
    * 
    * @example
    * cg_9401
@@ -37,7 +37,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The platform user ID of the creator.
+   * The user ID of the creator on the platform.
    * 
    * @example
    * 10001
@@ -45,7 +45,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The work item mode. The value is fixed as FREE_EXPLORATION.
+   * The work item mode. The value is fixed to FREE_EXPLORATION.
    * 
    * @example
    * FREE_EXPLORATION
@@ -53,7 +53,7 @@ export class CreateFreeExplorationWorkItemResponseBody extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
+   * The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
    * 
    * @example
    * [43]

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryPrimaryObjectDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.
+   * The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class QueryPrimaryObjectDataResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of incremental information.
+   * The incremental information list.
    * 
    * @example
    * [{"name":"Sample customer"}]

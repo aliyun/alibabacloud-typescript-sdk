@@ -31,7 +31,7 @@ export class GetUserGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * **The parent user group information. This field is empty for the root node.**
+   * **The parent user group information. This is empty for the root node.**
    * 
    * @example
    * {"userGroupId":"b07fb0a4-0b7d-44a7-a3d5-a43a5964c8f0","userGroupName":"Sales Center","parentId":null,"level":1,"description":"Sales organization","childGroupCount":1,"directMemberCount":0,"sourceType":"internal","externalSyncStatus":null,"gmtCreate":"2026-08-27T08:00:00Z","gmtModified":"2026-08-27T08:00:00Z"}

@@ -29,7 +29,7 @@ export class ListSkillsResponseBodyItems extends $dara.Model {
   executeMode?: string;
   /**
    * @remarks
-   * Specifies whether global access is allowed.
+   * Specifies whether the skill is globally accessible.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class ListSkillsResponseBodyItems extends $dara.Model {
   globalAccess?: boolean;
   /**
    * @remarks
-   * Specifies whether unpublished draft modifications exist.
+   * Specifies whether unpublished draft changes exist.
    * 
    * @example
    * true
@@ -48,7 +48,7 @@ export class ListSkillsResponseBodyItems extends $dara.Model {
    * The file name.
    * 
    * @example
-   * Sample name.pdf
+   * SampleName.pdf
    */
   name?: string;
   /**
@@ -171,7 +171,7 @@ export class ListSkillsResponseBody extends $dara.Model {
   items?: ListSkillsResponseBodyItems[];
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * successful

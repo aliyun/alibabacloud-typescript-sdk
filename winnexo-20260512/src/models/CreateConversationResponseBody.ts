@@ -21,7 +21,7 @@ export class CreateConversationResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * The time when the share was created.
+   * The creation time of the share.
    * 
    * @example
    * 1784513941206

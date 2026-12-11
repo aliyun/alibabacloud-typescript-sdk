@@ -21,7 +21,7 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the folder.
+   * The directory ID.
    * 
    * @example
    * dir_tenant_kb_child
@@ -39,15 +39,15 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The name of the resource.
+   * The name.
    * 
    * @example
-   * Corporate Policy
+   * Corporate policies
    */
   name?: string;
   /**
    * @remarks
-   * The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+   * The content of the meeting notes. Optional. This content is used for auxiliary analysis.
    * 
    * @example
    * Extract the applicable scope and key terms
@@ -55,7 +55,7 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   notes?: string;
   /**
    * @remarks
-   * The name of the digital employee. This parameter is optional.
+   * The name of the digital worker (the name of the operating object). Optional.
    * 
    * @example
    * customer_assistant
@@ -63,7 +63,7 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -71,7 +71,7 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -89,15 +89,15 @@ export class CreateGroupPublicUrlRequest extends $dara.Model {
   originalUrl?: string;
   /**
    * @remarks
-   * The resource tags. This parameter is optional. Specify a JSON array of strings, such as ["tagA","tagB"].
+   * The resource tags. Optional. The value is a JSON array of strings, such as ["tagA","tagB"].
    * 
    * @example
-   * ["Important", "Meeting"]
+   * ["Important","Meeting"]
    */
   sourceTags?: string;
   /**
    * @remarks
-   * The ID of the tenant where the operation takes effect.
+   * The ID of the tenant.
    * 
    * @example
    * 10000

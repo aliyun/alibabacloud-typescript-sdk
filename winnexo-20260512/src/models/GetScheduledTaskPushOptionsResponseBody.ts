@@ -62,12 +62,12 @@ export class GetScheduledTaskPushOptionsResponseBodyChannelsMethods extends $dar
    * The reason why the option is disabled.
    * 
    * @example
-   * No push channel bound
+   * No push channel is bound
    */
   disabledReason?: string;
   /**
    * @remarks
-   * Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
+   * Indicates whether the feature is enabled. This parameter is available when type is set to web_search.
    * 
    * This parameter is required.
    * 
@@ -137,10 +137,10 @@ export class GetScheduledTaskPushOptionsResponseBodyChannels extends $dara.Model
    * @remarks
    * The notification method. Valid values:
    * 
-   * - **hdm_alarm_sms**: SMS
-   * - **dingtalk**: DingTalk chatbot
-   * - **hdm_alarm_sms_and_email**: SMS and email
-   * - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
+   * - **hdm_alarm_sms**: SMS.
+   * - **dingtalk**: DingTalk chatbot.
+   * - **hdm_alarm_sms_and_email**: SMS and email.
+   * - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
    * 
    * This parameter is required.
    * 
@@ -207,10 +207,10 @@ export class GetScheduledTaskPushOptionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The prompt message displayed when no third-party account is bound.
+   * The prompt displayed when no third-party account is bound.
    * 
    * @example
-   * No push channels available
+   * No available push channels
    */
   emptyHint?: string;
   /**

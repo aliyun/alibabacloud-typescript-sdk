@@ -6,8 +6,8 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   /**
    * @remarks
    * The operation type. Valid values:
-   * - **1**: Adds the object to the whitelist.
-   * - **2**: Removes the object from the whitelist.
+   * - **1**: Add to whitelist.
+   * - **2**: Remove from whitelist.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If you specify this parameter, the operation is performed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -25,7 +25,7 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The list of business IDs for the primary objects.
+   * The list of business IDs of the primary objects.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
+   * The name of the digital employee (the name of the operating object, optional).
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -63,7 +63,7 @@ export class TogglePrimaryObjectFavoriteRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001

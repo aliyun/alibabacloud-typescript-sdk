@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extends $dara.Model {
   /**
    * @remarks
-   * The ID of the bound object.
+   * The bound object ID.
    * 
    * @example
    * exampleObjectId
@@ -13,7 +13,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectId?: string;
   /**
    * @remarks
-   * The name of the object.
+   * The object name.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectName?: string;
   /**
    * @remarks
-   * The object type of the attached object, such as customer or project.
+   * The bound object type, such as customer or project.
    * 
    * @example
    * string_value
@@ -29,7 +29,7 @@ export class ListPersonalDirectoryContentsResponseBodyItemsObjectBindings extend
   objectType?: string;
   /**
    * @remarks
-   * The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
+   * The display name of the object type, such as Customer. This name is parsed from the graph schema. If the cache is missing, the value is null.
    * 
    * @example
    * string_value
@@ -142,7 +142,7 @@ export class ListPersonalDirectoryContentsResponseBodyItems extends $dara.Model 
   sourceFailedCount?: number;
   /**
    * @remarks
-   * The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+   * The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
    * 
    * @example
    * string_value

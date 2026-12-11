@@ -13,7 +13,7 @@ export class GetCollaborationGroupOutputItemPreviewResponseBody extends $dara.Mo
   code?: string;
   /**
    * @remarks
-   * The text content or preview prompt. This field can be empty.
+   * The text body or preview prompt. This field can be empty.
    * 
    * @example
    * # Technical solution
@@ -64,7 +64,7 @@ export class GetCollaborationGroupOutputItemPreviewResponseBody extends $dara.Mo
    * The common error description.
    * 
    * @example
-   * Access denied to tenant 2147483647. The user does not belong to this tenant
+   * Access to tenant 2147483647 is denied because the user does not belong to the tenant
    */
   message?: string;
   /**

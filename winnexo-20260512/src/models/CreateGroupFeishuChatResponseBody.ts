@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupFeishuChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The group chat ID.
+   * The DingTalk group chat ID.
    * 
    * @example
    * cidxxxxxxxx
@@ -77,7 +77,7 @@ export class CreateGroupFeishuChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The source project ID.
+   * The original project ID.
    * 
    * @example
    * exampleSourceId
@@ -85,7 +85,7 @@ export class CreateGroupFeishuChatResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The signing status. Valid values:
+   * The signing status.
    * - CREATED: Created but not signed.
    * - SUCCESS: Signed successfully.
    * - STOP: Terminated.

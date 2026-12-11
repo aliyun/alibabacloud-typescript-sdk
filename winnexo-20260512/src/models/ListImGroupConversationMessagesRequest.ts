@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListImGroupConversationMessagesRequest extends $dara.Model {
   /**
    * @remarks
-   * 应用代理用户调用时使用的应用令牌。使用签发给当前应用的令牌，并按应用配置提供对应的代理用户标识。示例已脱敏。
+   * The application token used when the application calls on behalf of a user. Use the token issued to the current application and provide the corresponding proxy user identifier based on the application configuration. The example is desensitized.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * 已绑定 IM 群的 Winnexo 会话 ID，长度为 1–128 个字符，不含空白。
+   * The ID of the Winnexo conversation bound to the IM group. The value is 1 to 128 characters in length and cannot contain whitespace.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * 将同一会话上一页返回的 nextCursor 原样传入，以读取更早一页。只传 cursor 时每页最多返回 50 个时间线条目。
+   * The cursor returned in the nextCursor field from the previous page of the same conversation. Pass this value as is to read the older page. If only cursor is specified, a maximum of 50 timeline entries are returned per page.
    * 
    * @example
    * eyJ2IjoxLCJzZXEiOjEwMH0
@@ -31,7 +31,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   cursor?: string;
   /**
    * @remarks
-   * 每页时间线条目数，范围为 1–100。一组问答计为一个条目。只传 limit 时从最新一页开始读取。
+   * The number of timeline entries per page. Valid values: 1 to 100. A question-and-answer pair counts as one entry. If only limit is specified, reading starts from the latest page.
    * 
    * @example
    * 50
@@ -39,7 +39,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * 应用配置为来源用户标识时，填写该租户内被代理用户的唯一编码。与 opsUserId 二选一。
+   * The unique code of the proxied user within the tenant. Required when the application is configured to use source user identifiers. Mutually exclusive with opsUserId.
    * 
    * @example
    * alice
@@ -47,7 +47,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 应用配置为 Winnexo 用户 ID 时填写被代理用户的十进制 ID。与 opsUserCode 二选一。
+   * The decimal ID of the proxied user. Required when the application is configured to use Winnexo user IDs. Mutually exclusive with opsUserCode.
    * 
    * @example
    * 10001
@@ -55,7 +55,7 @@ export class ListImGroupConversationMessagesRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * 目标业务租户 ID。省略时由当前调用身份解析。
+   * The ID of the target business tenant. If omitted, it is resolved from the current caller identity.
    * 
    * @example
    * 10000

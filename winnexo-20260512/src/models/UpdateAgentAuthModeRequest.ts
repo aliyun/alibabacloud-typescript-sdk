@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAgentAuthModeRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token (issued by the console). If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -23,7 +23,7 @@ export class UpdateAgentAuthModeRequest extends $dara.Model {
   authMode?: string;
   /**
    * @remarks
-   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
+   * The name of the digital employee (operating object name, optional).
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class UpdateAgentAuthModeRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -41,7 +41,7 @@ export class UpdateAgentAuthModeRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -49,7 +49,7 @@ export class UpdateAgentAuthModeRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the tenant where the operation takes effect.
+   * The ID of the effective tenant.
    * 
    * @example
    * 10000

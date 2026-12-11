@@ -21,7 +21,7 @@ export class ListVisibleKnowledgeBasesResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
+   * The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.
    * 
    * @example
    * exampleDirectoryId

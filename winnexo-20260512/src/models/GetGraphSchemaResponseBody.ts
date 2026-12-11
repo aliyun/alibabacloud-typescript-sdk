@@ -39,7 +39,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.
+   * The registered schema ID of the active QueryAgent corresponding to the graph. The value is null if the schema is not registered.
    * 
    * @example
    * schema_123456
@@ -57,7 +57,7 @@ export class GetGraphSchemaResponseBody extends $dara.Model {
   schemaVersion?: string;
   /**
    * @remarks
-   * The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.
+   * The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
    * 
    * This parameter is required.
    * 

@@ -23,7 +23,7 @@ export class GetGraphSchemaDetailRequest extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -31,7 +31,7 @@ export class GetGraphSchemaDetailRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -39,7 +39,7 @@ export class GetGraphSchemaDetailRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the `--tenant-id` option.
+   * The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using `--tenant-id`.
    * 
    * @example
    * 10000

@@ -29,7 +29,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   durationMs?: number;
   /**
    * @remarks
-   * The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
+   * The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.
    * 
    * @example
    * Plan.pdf
@@ -37,7 +37,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   fileName?: string;
   /**
    * @remarks
-   * The file size in **bytes**.
+   * The file size in bytes.
    * 
    * @example
    * 102400
@@ -53,7 +53,7 @@ export class ListAliDingGroupMessagesResponseBodyItemsAttachments extends $dara.
   height?: number;
   /**
    * @remarks
-   * The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
+   * The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
    * 
    * @example
    * application/pdf
@@ -113,7 +113,7 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
    * The returned content.
    * 
    * @example
-   * See the attachment
+   * See the attached file
    */
   content?: string;
   /**
@@ -138,7 +138,7 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
    * - **MARKDOWN**: Markdown message.
    * - **ACTIONCARD**: Card message.
    * 
-   * > Message buttons are not supported in Markdown messages.
+   * > Markdown messages cannot use message buttons.
    * 
    * @example
    * FILE
@@ -146,7 +146,7 @@ export class ListAliDingGroupMessagesResponseBodyItems extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The DingTalk ID of the enterprise customer service representative.
+   * The DingTalk ID of the customer service representative.
    * 
    * @example
    * user-example
@@ -207,7 +207,7 @@ export class ListAliDingGroupMessagesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Specifies whether there is a next page.
    * 
    * @example
    * false

@@ -57,7 +57,7 @@ export class CreateGroupAliDingChatRequestUpdateFrequency extends $dara.Model {
 export class CreateGroupAliDingChatRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is performed with the identity of the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -78,7 +78,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
    * The name of the group chat.
    * 
    * @example
-   * Customer Project Group
+   * Customer project group
    */
   chatName?: string;
   /**
@@ -109,7 +109,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The start time for collecting chat records.
+   * The start time of chat history collection.
    * 
    * This parameter is required.
    * 
@@ -119,15 +119,15 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   historyStartTime?: string;
   /**
    * @remarks
-   * The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
+   * The content of the meeting notes (optional), which is used for auxiliary analysis.
    * 
    * @example
-   * Focus on identifying customer demands and to-dos
+   * Focus on identifying customer demands and to-do items
    */
   notes?: string;
   /**
    * @remarks
-   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
+   * The name of the digital employee (the name of the operating object, optional).
    * 
    * @example
    * my-agent
@@ -135,7 +135,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -143,7 +143,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -151,7 +151,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+   * The resource tags (optional). The value is a JSON array of strings, such as ["tagA","tagB"].
    * 
    * @example
    * ["Customer","Group chat"]
@@ -159,7 +159,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   sourceTags?: string;
   /**
    * @remarks
-   * The effective tenant ID.
+   * The ID of the tenant.
    * 
    * @example
    * 10000
@@ -167,7 +167,7 @@ export class CreateGroupAliDingChatRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The feature update frequency.
+   * The update frequency.
    */
   updateFrequency?: CreateGroupAliDingChatRequestUpdateFrequency;
   static names(): { [key: string]: string } {

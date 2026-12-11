@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAgentUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.
+   * The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class RevokeAgentUsersResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error message. This parameter is empty if the request is successful.
+   * The error description. This parameter is empty if the request is successful.
    * 
    * @example
    * successful

@@ -21,7 +21,7 @@ export class CreateKnowledgeBaseAliDingDocResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The public URL of the document. This value is echoed from the request parameter.
+   * The public URL of the document (echoed from the request parameter).
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -69,7 +69,7 @@ export class CreateKnowledgeBaseAliDingDocResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, which is the business ID.
+   * The unique identifier in the business system, which is the business ID.
    * 
    * @example
    * 8
@@ -78,7 +78,7 @@ export class CreateKnowledgeBaseAliDingDocResponseBody extends $dara.Model {
   /**
    * @remarks
    * The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:
-   * - SUCCESS: Succeeded.
+   * - SUCCESS: All succeeded.
    * - FAIL: Failed.
    * - WAIT_PAY: Waiting for refund.
    * - EXPIRE: Expired.

@@ -13,7 +13,7 @@ export class GetScheduledTaskUnderstandDetailRequestSegments extends $dara.Model
   content?: string;
   /**
    * @remarks
-   * Specifies whether to enable the backfill policy. If this parameter is not passed or is set to true, the policy is enabled. If this parameter is set to false, the policy is disabled but the configuration is retained.
+   * Specifies whether to enable the backfill policy. If this parameter is not passed or is set to true, the policy is enabled. If it is set to false, the policy is disabled but the configuration is retained.
    * 
    * @example
    * true
@@ -24,12 +24,12 @@ export class GetScheduledTaskUnderstandDetailRequestSegments extends $dara.Model
    * The name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the recommended item, which can be a **feedId** or a micro-application ID.
+   * The ID of the recommended item, which can be a feedId or a micro-application ID.
    * 
    * @example
    * exampleObjectId
@@ -97,7 +97,7 @@ export class GetScheduledTaskUnderstandDetailRequestSegments extends $dara.Model
 export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If you pass this parameter, the operation is executed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -105,7 +105,7 @@ export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The ID of the collaboration group to which the task belongs, such as cg_101. If you pass this parameter, a group space task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+   * The ID of the associated collaboration group, such as cg_101. If this parameter is passed, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
    * 
    * @example
    * exampleCollaborationGroupId
@@ -113,7 +113,7 @@ export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The name of the active digital employee. This parameter is empty if no digital employee is configured.
+   * The name of the currently effective digital employee. This parameter is empty if it is not configured.
    * 
    * This parameter is required.
    * 
@@ -123,7 +123,7 @@ export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   digitalEmployeeName?: string[];
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -131,7 +131,7 @@ export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -144,7 +144,7 @@ export class GetScheduledTaskUnderstandDetailRequest extends $dara.Model {
   segments?: GetScheduledTaskUnderstandDetailRequestSegments[];
   /**
    * @remarks
-   * The ID of the effective tenant.
+   * The effective tenant ID.
    * 
    * @example
    * 10000

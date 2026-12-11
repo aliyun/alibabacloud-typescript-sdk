@@ -13,7 +13,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The OSS persistence address of the file after the replacement.
+   * The OSS persistence address of the file after replacement.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The OSS persistence address of the file after the replacement.
+   * The OSS persistence address of the file after replacement.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -29,7 +29,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   filePublicUrl?: string;
   /**
    * @remarks
-   * The file record ID after the replacement.
+   * The file record ID after replacement.
    * 
    * @example
    * exampleFileRecordId
@@ -73,7 +73,7 @@ export class ReplaceSourceFileResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The data source type. The value is fixed as FILE.
+   * The data source type. The value is fixed to FILE.
    * 
    * @example
    * string_value

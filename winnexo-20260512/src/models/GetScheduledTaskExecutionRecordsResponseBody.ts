@@ -77,7 +77,7 @@ export class GetScheduledTaskExecutionRecordsResponseBodyTasksTimeline extends $
   messageId?: string;
   /**
    * @remarks
-   * The execution output content, which is available only for history records.
+   * The execution output content (historical records only).
    * 
    * @example
    * string_value
@@ -145,7 +145,7 @@ export class GetScheduledTaskExecutionRecordsResponseBodyTasksTimeline extends $
 export class GetScheduledTaskExecutionRecordsResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
-   * Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
+   * The pre-filter for a single task. If you do not pass this parameter, the execution records of all visible tasks are returned.
    * 
    * @example
    * exampleCollaborationGroupId
@@ -161,7 +161,7 @@ export class GetScheduledTaskExecutionRecordsResponseBodyTasks extends $dara.Mod
   cronExpression?: string;
   /**
    * @remarks
-   * The description of the to-do card type.
+   * The to-do card type description.
    * 
    * @example
    * Sample description
@@ -217,8 +217,8 @@ export class GetScheduledTaskExecutionRecordsResponseBodyTasks extends $dara.Mod
   /**
    * @remarks
    * The trigger type. Valid values:
-   * - Manual: Manual execution.
-   * - Cron: Scheduled trigger.
+   * - Manual: manual execution.
+   * - Cron: scheduled trigger.
    * 
    * @example
    * string_value
@@ -285,7 +285,7 @@ export class GetScheduledTaskExecutionRecordsResponseBody extends $dara.Model {
   hasMore?: boolean;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * The current zone list is illegal.
@@ -301,7 +301,7 @@ export class GetScheduledTaskExecutionRecordsResponseBody extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The ID of the collaboration group, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
+   * The collaboration group ID, such as cg_101. If you pass this parameter, the results are returned by group dimension, and the caller must be a valid group member. If you do not pass this parameter, the results are returned by personal dimension, excluding group tasks.
    * 
    * @example
    * 20

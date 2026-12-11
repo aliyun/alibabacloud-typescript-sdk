@@ -13,7 +13,7 @@ export class ExportWorkflowTemplateRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The ID of the collaboration workspace.
+   * The ID of the collaboration space.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class ExportWorkflowTemplateRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -31,7 +31,7 @@ export class ExportWorkflowTemplateRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -57,7 +57,7 @@ export class ExportWorkflowTemplateRequest extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The version number of the template to export. The format is a lowercase v followed by a positive integer, such as v1. If not specified, the effective version is used. If no effective version exists, the latest version is used.
+   * The version number of the template to export. The format is a lowercase v followed by a positive integer, such as v1. If not specified, the active version is used. If no active version exists, the latest version is used.
    * 
    * @example
    * v1

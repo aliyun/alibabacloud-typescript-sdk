@@ -21,7 +21,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   autoPreference?: string;
   /**
    * @remarks
-   * Indicates whether the current caller can delete the task. This is available only to the task creator and group owner. This value is always true for personal tasks.
+   * Indicates whether the current caller can delete the task. Only the task creator and group owner can perform this operation. For personal tasks, this value is always true.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   canEdit?: boolean;
   /**
    * @remarks
-   * Indicates whether the current caller can execute the task immediately. Visible tasks can be operated, and this value is false for abnormal tasks. This value is always true for personal tasks.
+   * Indicates whether the current caller can immediately execute the task. Visible tasks can be operated. For abnormal tasks, this value is false. For personal tasks, this value is always true.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   canExecute?: boolean;
   /**
    * @remarks
-   * Indicates whether the current caller can start or stop the task. This is available only to the task creator and group owner, and is false for abnormal tasks. This value is always true for personal tasks.
+   * Indicates whether the current caller can start or stop the task. Only the task creator and group owner can perform this operation. For abnormal tasks, this value is false. For personal tasks, this value is always true.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   canToggle?: boolean;
   /**
    * @remarks
-   * The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.
+   * The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group space task is created, and the caller must be a valid group member. If left empty, a personal task is created.
    * 
    * @example
    * exampleCollaborationGroupId
@@ -101,7 +101,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   digitalEmployeeName?: string[];
   /**
    * @remarks
-   * The total number of executions.
+   * The cumulative number of executions.
    * 
    * @example
    * 1
@@ -133,7 +133,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   isOpen?: boolean;
   /**
    * @remarks
-   * The execution model tier. If this parameter is not passed, the model tier is not updated.
+   * The execution model tier. If not passed, the model tier is not updated.
    * 
    * @example
    * standard
@@ -157,7 +157,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   outputMode?: string;
   /**
    * @remarks
-   * The task status. Running is returned immediately after submission.
+   * The task status. Running is returned immediately upon submission.
    * 
    * @example
    * active
@@ -181,7 +181,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   triggerType?: string;
   /**
    * @remarks
-   * The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed for a group task, the default value is PRIVATE. This field is ignored for personal tasks.
+   * The visibility scope of the group task. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). For group tasks, the default value is PRIVATE if not passed. This field is ignored for personal tasks.
    * 
    * @example
    * PRIVATE
@@ -189,7 +189,7 @@ export class ListScheduledTasksResponseBodyItems extends $dara.Model {
   visibility?: string;
   /**
    * @remarks
-   * The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility scopes.
+   * The list of collaboration members, excluding the task creator and group creator, who are covered by the authentication layer. This field is returned only for group tasks. An empty list is returned for PRIVATE or PUBLIC visibility.
    * 
    * @example
    * ["1001"]
@@ -279,7 +279,7 @@ export class ListScheduledTasksResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether more data is available. Valid values: true (yes) and false (no).
+   * Indicates whether more data exists. Valid values: true and false.
    * 
    * @example
    * true

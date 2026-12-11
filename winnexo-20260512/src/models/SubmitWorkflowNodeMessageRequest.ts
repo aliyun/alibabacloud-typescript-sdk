@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   /**
    * @remarks
-   * 可选平台应用令牌，配合代理用户身份使用
+   * The optional platform application token used with a proxy user identity.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * 协作空间ID
+   * The collaboration workspace ID.
    * 
    * This parameter is required.
    * 
@@ -23,17 +23,17 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * 发给节点的文本正文，不可全为空白
+   * The text content sent to the node. The content cannot be entirely blank.
    * 
    * This parameter is required.
    * 
    * @example
-   * 请按地区汇总。
+   * Summarize by region
    */
   content?: string;
   /**
    * @remarks
-   * 工作项当前物理计划ID
+   * The current physical plan ID of the work item.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * 工作流节点key，取自ListInstanceNodes
+   * The key of the workflow node. You can obtain this value from ListInstanceNodes.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * 代理用户编码，应用配置为 source_uid 时使用
+   * The proxy user code. This parameter is used when the application is configured with source_uid.
    * 
    * @example
    * alice
@@ -61,7 +61,7 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理平台用户ID，应用配置为 winnexo_uid 时使用
+   * The proxy platform user ID. This parameter is used when the application is configured with winnexo_uid.
    * 
    * @example
    * 10001
@@ -69,7 +69,7 @@ export class SubmitWorkflowNodeMessageRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * 可选业务租户ID，取值须在调用身份可访问范围内
+   * The optional business tenant ID. The value must be within the access scope of the caller identity.
    * 
    * @example
    * 10001

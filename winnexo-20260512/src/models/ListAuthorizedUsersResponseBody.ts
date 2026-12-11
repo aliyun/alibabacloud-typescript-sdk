@@ -45,9 +45,7 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   granteeId?: string;
   /**
    * @remarks
-   * The authorization object type. Valid values:
-   * - USER: User.
-   * - USER_GROUP: User group.
+   * The authorization object type. Valid values: USER, USER_GROUP.
    * 
    * @example
    * string_value
@@ -71,7 +69,7 @@ export class ListAuthorizedUsersResponseBodyItems extends $dara.Model {
   memberCount?: number;
   /**
    * @remarks
-   * The permission member types. Valid values:
+   * The permission member type. Valid values:
    * 
    * - **ORG**: Enterprise.
    * 
@@ -191,7 +189,7 @@ export class ListAuthorizedUsersResponseBody extends $dara.Model {
   items?: ListAuthorizedUsersResponseBodyItems[];
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * successful

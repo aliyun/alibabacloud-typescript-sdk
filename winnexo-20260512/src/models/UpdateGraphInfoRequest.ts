@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGraphInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class UpdateGraphInfoRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The business description of the graph. If this parameter is not specified, the value is an empty string.
+   * The business description of the graph. If not configured, this parameter is an empty string.
    * 
    * @example
    * Customer domain semantic graph
@@ -24,12 +24,12 @@ export class UpdateGraphInfoRequest extends $dara.Model {
    * The display name.
    * 
    * @example
-   * CRM Graph
+   * CRM graph
    */
   displayName?: string;
   /**
    * @remarks
-   * The name of the graph.
+   * The graph name.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class UpdateGraphInfoRequest extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -47,7 +47,7 @@ export class UpdateGraphInfoRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The ID of the proxy user, which is the user ID on the WINNEXO platform. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001

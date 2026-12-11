@@ -13,7 +13,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   announcementId?: number;
   /**
    * @remarks
-   * Indicates whether a change was made.
+   * Indicates whether the status is changed.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class OfflineAnnouncementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the re-parsed data source.
+   * The data source status after reparsing.
    * 
    * @example
    * OFFLINE

@@ -13,7 +13,7 @@ export class GetScheduledTaskPushOptionsRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.
+   * The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.
    * 
    * @example
    * cg_401
@@ -21,7 +21,7 @@ export class GetScheduledTaskPushOptionsRequest extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The name of the currently active digital employee. This parameter is empty if no digital employee is configured.
+   * The name of the active digital employee. This parameter is empty if no digital employee is configured.
    * 
    * @example
    * exampleDigitalEmployeeName
@@ -29,7 +29,7 @@ export class GetScheduledTaskPushOptionsRequest extends $dara.Model {
   digitalEmployeeName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -37,7 +37,7 @@ export class GetScheduledTaskPushOptionsRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -45,7 +45,7 @@ export class GetScheduledTaskPushOptionsRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+   * The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
    * 
    * @example
    * 10000

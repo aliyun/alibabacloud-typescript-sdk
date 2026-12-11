@@ -13,7 +13,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
   cron?: string;
   /**
    * @remarks
-   * **Enable or disable**.
+   * **Specifies whether to enable or disable the feature.**
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The synchronization preset. Valid values: hourly and daily_2am.
+   * The synchronization preset. Valid values: hourly, daily_2am.
    * 
    * @example
    * hourly
@@ -55,7 +55,7 @@ export class CreateGroupFeishuChatRequestUpdateFrequency extends $dara.Model {
 export class CreateGroupFeishuChatRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -63,7 +63,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The group chat ID.
+   * The DingTalk group chat ID.
    * 
    * This parameter is required.
    * 
@@ -99,7 +99,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.
+   * The start time of historical messages. The format is YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are pulled.
    * 
    * @example
    * 2026-08-01
@@ -107,15 +107,15 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   historyStartTime?: string;
   /**
    * @remarks
-   * The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+   * The meeting notes content (optional). This content is used for auxiliary analysis.
    * 
    * @example
-   * Focus on identifying customer demands and to-do items
+   * Focus on identifying customer requirements and to-do items
    */
   notes?: string;
   /**
    * @remarks
-   * The name of the digital employee, which is the name of the operating object. This parameter is optional.
+   * The name of the digital worker (the name of the operating object, optional).
    * 
    * @example
    * string_value
@@ -123,7 +123,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -131,7 +131,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -142,7 +142,7 @@ export class CreateGroupFeishuChatRequest extends $dara.Model {
    * The source tags.
    * 
    * @example
-   * ["Key", "File"]
+   * ["Important", "Document"]
    */
   sourceTags?: string;
   /**

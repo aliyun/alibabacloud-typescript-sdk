@@ -13,7 +13,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -21,7 +21,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -29,7 +29,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The output item ID.
+   * The ID of the output item.
    * 
    * @example
    * exampleOutputItemId
@@ -37,7 +37,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   outputItemId?: string;
   /**
    * @remarks
-   * The output item name. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and a prompt is returned to use outputItemId instead.
+   * The name of the output item. This parameter must be used together with sessionId. If multiple output items share the same name, the request is rejected and you are prompted to use outputItemId instead.
    * 
    * @example
    * Quarterly Review.pptx
@@ -53,7 +53,9 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The sharing scope. Valid values: PUBLIC (accessible to all users) and SPECIFIED (accessible to specified users or user groups).
+   * The sharing scope. Valid values:
+   * - PUBLIC: Accessible to all users.
+   * - SPECIFIED: Accessible to specified users or user groups.
    * 
    * @example
    * PUBLIC
@@ -61,7 +63,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   shareAccessType?: string;
   /**
    * @remarks
-   * The list of user group IDs for the specified scope.
+   * The list of user group IDs within the specified scope.
    * 
    * @example
    * ["group-1"]
@@ -69,7 +71,7 @@ export class EnableOutputItemShareShrinkRequest extends $dara.Model {
   shareUserGroupIdsShrink?: string;
   /**
    * @remarks
-   * The list of platform user IDs for the specified scope.
+   * The list of platform user IDs within the specified scope.
    * 
    * @example
    * [10001]

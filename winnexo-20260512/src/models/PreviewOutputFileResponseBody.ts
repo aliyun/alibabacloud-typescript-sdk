@@ -37,7 +37,7 @@ export class PreviewOutputFileResponseBodySlides extends $dara.Model {
   slideIndex?: number;
   /**
    * @remarks
-   * The signing status. Valid values:
+   * The contract signing status. Valid values:
    * - CREATED: Created but not signed.
    * - SUCCESS: Signed.
    * - STOP: Terminated.
@@ -78,7 +78,7 @@ export class PreviewOutputFileResponseBodySlides extends $dara.Model {
 export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the version can be opened in a browser.
+   * Indicates whether the version can be opened in a browser.
    * 
    * @example
    * true
@@ -86,7 +86,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canBrowserOpen?: boolean;
   /**
    * @remarks
-   * Specifies whether the version can be downloaded.
+   * Indicates whether the version can be downloaded.
    * 
    * @example
    * true
@@ -94,7 +94,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canDownload?: boolean;
   /**
    * @remarks
-   * Specifies whether the course can be edited or deleted.
+   * Indicates whether the course can be edited or deleted.
    * 
    * @example
    * false
@@ -102,7 +102,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canEdit?: boolean;
   /**
    * @remarks
-   * Specifies whether the version can be restored to the latest version.
+   * Indicates whether the version can be restored to the latest version.
    * 
    * @example
    * false
@@ -110,7 +110,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canRestore?: boolean;
   /**
    * @remarks
-   * Specifies whether the version can be saved as knowledge.
+   * Indicates whether the version can be saved as knowledge.
    * 
    * @example
    * true
@@ -118,7 +118,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
   canSaveAsKnowledge?: boolean;
   /**
    * @remarks
-   * Specifies whether the version can be shared.
+   * Indicates whether the version can be shared.
    * 
    * @example
    * true
@@ -158,7 +158,7 @@ export class PreviewOutputFileResponseBodyVersionCapabilities extends $dara.Mode
 export class PreviewOutputFileResponseBodyVersion extends $dara.Model {
   /**
    * @remarks
-   * The number of remaining seats.
+   * The number of available seats.
    * 
    * @example
    * AVAILABLE
@@ -166,7 +166,7 @@ export class PreviewOutputFileResponseBodyVersion extends $dara.Model {
   availability?: string;
   /**
    * @remarks
-   * Specifies whether the model supports initiating multiple tool calls in a single response.
+   * Specifies whether the model supports multiple tool calls in a single response.
    */
   capabilities?: PreviewOutputFileResponseBodyVersionCapabilities;
   /**
@@ -286,7 +286,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The text content. This parameter is used for the CONTENT type.
+   * The text content. This parameter is used when the preview type is CONTENT.
    * 
    * @example
    * # Quarterly Review
@@ -294,7 +294,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.
+   * Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.
    * 
    * @example
    * false
@@ -318,7 +318,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * The file name extension. This parameter is used for the OSS_IMM type.
+   * The file name extension. This parameter is used when the preview type is OSS_IMM.
    * 
    * @example
    * pptx
@@ -326,7 +326,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   fileExt?: string;
   /**
    * @remarks
-   * The modification time in ISO 8601 format.
+   * The modification time in ISO8601 format.
    * 
    * @example
    * 2026-11-16T13:00:00+00:00
@@ -337,7 +337,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
    * The output name.
    * 
    * @example
-   * Quarterly_Review.pptx
+   * Quarterly Review.pptx
    */
   itemName?: string;
   /**
@@ -350,10 +350,10 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   itemType?: string;
   /**
    * @remarks
-   * The message.
+   * The prompt message.
    * 
    * @example
-   * Invalid request parameter
+   * Invalid request parameters
    */
   message?: string;
   /**
@@ -382,7 +382,7 @@ export class PreviewOutputFileResponseBody extends $dara.Model {
   previewType?: string;
   /**
    * @remarks
-   * The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.
+   * The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.
    * 
    * @example
    * https://example.com/preview/document

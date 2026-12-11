@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If this parameter is specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -21,7 +21,7 @@ export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The OSS persistent storage address of the replacement file.
+   * The OSS persistence address of the replacement file.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which means the task is enqueued asynchronously.
+   * Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which indicates that the task is enqueued asynchronously.
    * 
    * @example
    * false
@@ -59,7 +59,7 @@ export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   forceSync?: boolean;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -67,7 +67,7 @@ export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -85,7 +85,7 @@ export class ReplaceKnowledgeBaseSourceFileRequest extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+   * The tenant ID. This is a common parameter. Pass it explicitly by using --tenant-id in winnexo-cli.
    * 
    * @example
    * 10000

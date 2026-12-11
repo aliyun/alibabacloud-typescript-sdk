@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The status code. SUCCESS indicates success. If the operation fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The object type, such as customer. This parameter has a value when type is set to mention.
+   * The object type, such as customer. This parameter has a value when the type is mention.
    * 
    * @example
    * contract
@@ -45,7 +45,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The number of remaining subscribed objects in the exact scope.
+   * The number of remaining followed objects within the specified scope.
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   remainingCount?: number;
   /**
    * @remarks
-   * The number of physical subscription records that are actually deleted.
+   * The number of physical follow records that are actually deleted.
    * 
    * @example
    * 2
@@ -61,7 +61,7 @@ export class ClearOperatingObjectFavoritesResponseBody extends $dara.Model {
   removedCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

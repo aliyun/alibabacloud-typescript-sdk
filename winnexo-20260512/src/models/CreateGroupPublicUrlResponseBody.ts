@@ -13,7 +13,7 @@ export class CreateGroupPublicUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the folder.
+   * The directory ID.
    * 
    * @example
    * exampleDirectoryId
@@ -61,7 +61,7 @@ export class CreateGroupPublicUrlResponseBody extends $dara.Model {
   originalUrl?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -69,7 +69,7 @@ export class CreateGroupPublicUrlResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The scope of permissions.
+   * The permission scope.
    * 
    * @example
    * PERSONAL
@@ -77,7 +77,7 @@ export class CreateGroupPublicUrlResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The ID of the source.
+   * The source ID.
    * 
    * @example
    * exampleSourceId
@@ -85,7 +85,7 @@ export class CreateGroupPublicUrlResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+   * The refund status. If a refund is in progress, you must query to confirm the refund status. Valid values:
    * - SUCCESS: All operations succeeded.
    * - FAIL: Failed.
    * - WAIT_PAY: Waiting for refund.

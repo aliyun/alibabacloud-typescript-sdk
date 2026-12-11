@@ -13,7 +13,7 @@ export class ListWorkflowInstancesResponseBodyItemsCurrentNode extends $dara.Mod
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital employee.
+   * The identifier of the handler or digital worker.
    * 
    * @example
    * user_10086
@@ -32,7 +32,7 @@ export class ListWorkflowInstancesResponseBodyItemsCurrentNode extends $dara.Mod
    * The display name of the node.
    * 
    * @example
-   * Requirement confirmation
+   * Requirement Confirmation
    */
   nodeName?: string;
   /**
@@ -93,7 +93,7 @@ export class ListWorkflowInstancesResponseBodyItemsCurrentNodes extends $dara.Mo
   handler?: string;
   /**
    * @remarks
-   * The identifier of the handler or digital employee.
+   * The identifier of the handler or digital worker.
    * 
    * @example
    * user_10086
@@ -112,7 +112,7 @@ export class ListWorkflowInstancesResponseBodyItemsCurrentNodes extends $dara.Mo
    * The display name of the node.
    * 
    * @example
-   * Requirement confirmation
+   * Requirement Confirmation
    */
   nodeName?: string;
   /**
@@ -173,7 +173,7 @@ export class ListWorkflowInstancesResponseBodyItemsProgress extends $dara.Model 
   completedCount?: number;
   /**
    * @remarks
-   * The total number of visible nodes in the current graph. This number is not fixed at six.
+   * The total number of visible nodes in the current graph. This value is not fixed to six.
    * 
    * @example
    * 5
@@ -205,7 +205,7 @@ export class ListWorkflowInstancesResponseBodyItemsProgress extends $dara.Model 
 export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The unique external requirement ID within the space.
+   * The unique external requirement ID in the space.
    * 
    * @example
    * REQ-1001
@@ -213,7 +213,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   businessId?: string;
   /**
    * @remarks
-   * The ID of the collaboration space.
+   * The collaboration space ID.
    * 
    * @example
    * cg_20261016_abc123
@@ -221,7 +221,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   collaborationGroupId?: string;
   /**
    * @remarks
-   * The time when the logical instance was created. The time follows the ISO 8601 standard.
+   * The time when the logical instance was created, in ISO 8601 format.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -229,7 +229,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The first active node. The value is null if the instance is in a terminal state.
+   * The first active node. This value is null if the instance is in a terminal state.
    */
   currentNode?: ListWorkflowInstancesResponseBodyItemsCurrentNode;
   /**
@@ -239,7 +239,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   currentNodes?: ListWorkflowInstancesResponseBodyItemsCurrentNodes[];
   /**
    * @remarks
-   * The time when the current plan reached a terminal state. The value is null if the plan has not ended.
+   * The time when the current plan reached a terminal state. This value is null if the plan has not ended.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -247,7 +247,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   endedAt?: string;
   /**
    * @remarks
-   * The external initiator tag. This tag is not used for authentication.
+   * The external initiator label, which is not used for authentication.
    * 
    * @example
    * External initiator Zhang San
@@ -255,7 +255,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   initiator?: string;
   /**
    * @remarks
-   * The stable logical instance ID. This ID does not change when the work item is restarted.
+   * The stable logical instance ID, which remains unchanged when the work item is restarted.
    * 
    * @example
    * wfi_20261016_abc123
@@ -300,7 +300,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The current run ID. This ID changes after a restart.
+   * The current run ID, which changes after a restart.
    * 
    * @example
    * run_20261016_abc123
@@ -316,7 +316,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   runtimeStatus?: string;
   /**
    * @remarks
-   * The time when the current plan node started for the first time. The value is null if the node has not been executed.
+   * The time when the current plan node started for the first time. This value is null if the node has not been executed.
    * 
    * @example
    * 2026-10-16T10:30:00+08:00
@@ -340,7 +340,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the workflow template bound during creation.
+   * The ID of the workflow template bound at creation.
    * 
    * @example
    * wft_20261016_abc123
@@ -351,7 +351,7 @@ export class ListWorkflowInstancesResponseBodyItems extends $dara.Model {
    * The current requirement title.
    * 
    * @example
-   * Quarterly business analysis report
+   * Quarterly Business Analysis Report
    */
   title?: string;
   /**

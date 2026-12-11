@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetNodeDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class GetNodeDetailRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The collaboration space ID.
+   * The ID of the collaboration workspace.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class GetNodeDetailRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The node ID (nodeKey).
+   * The ID of the node (nodeKey).
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class GetNodeDetailRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -51,7 +51,7 @@ export class GetNodeDetailRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001

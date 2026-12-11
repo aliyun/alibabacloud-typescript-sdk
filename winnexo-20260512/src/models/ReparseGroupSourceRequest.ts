@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReparseGroupSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class ReparseGroupSourceRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * Specifies whether to synchronously wait for the reparsing to complete. Default value: false. If set to false, the task is enqueued asynchronously.
+   * Specifies whether to synchronously wait for the reparsing to complete. Default value: false. If set to false, the task is queued asynchronously.
    * 
    * @example
    * false
@@ -31,7 +31,7 @@ export class ReparseGroupSourceRequest extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -39,7 +39,7 @@ export class ReparseGroupSourceRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -57,7 +57,7 @@ export class ReparseGroupSourceRequest extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
+   * The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.
    * 
    * @example
    * 10000

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RerunWorkflowNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.
+   * The list of node keys affected by this rerun, which the caller can use to refresh the state. This list is always included in a success response and may be omitted in an error response.
    * 
    * @example
    * ["query.amount"]
@@ -29,7 +29,7 @@ export class RerunWorkflowNodeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
+   * The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
    * 
    * @example
    * plan_new
@@ -53,7 +53,7 @@ export class RerunWorkflowNodeResponseBody extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.
+   * The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.
    * 
    * @example
    * run_20261105_01

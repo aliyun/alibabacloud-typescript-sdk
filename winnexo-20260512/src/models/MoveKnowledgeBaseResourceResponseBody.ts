@@ -13,7 +13,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The target knowledge base ID, which is echoed back from the request parameters.
+   * The target knowledge base ID, echoed from the request parameters.
    * 
    * @example
    * exampleKnowledgeId
@@ -37,7 +37,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source directory ID, which is echoed back from the request parameters.
+   * The source directory ID, echoed from the request parameters.
    * 
    * @example
    * exampleSourceDirectoryId
@@ -53,7 +53,7 @@ export class MoveKnowledgeBaseResourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The target directory ID, which is echoed back from the request parameters.
+   * The target directory ID, echoed from the request parameters.
    * 
    * @example
    * exampleTargetDirectoryId

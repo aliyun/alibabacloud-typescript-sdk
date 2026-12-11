@@ -13,7 +13,7 @@ export class CreatePersonalVoiceMeetingResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The bound directory ID. If this parameter is passed in the request body, the value is echoed back. If the default root directory is used, the value is null.
+   * The ID of the bound directory. If this parameter is passed in the request body, it is echoed back. If the default root directory is used, the value is null.
    * 
    * @example
    * exampleDirectoryId
@@ -21,7 +21,7 @@ export class CreatePersonalVoiceMeetingResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The creation time in ISO 8601 format.
+   * The creation time in ISO8601 format.
    * 
    * @example
    * 2026-04-22T08:15:28.000+00:00
@@ -53,7 +53,7 @@ export class CreatePersonalVoiceMeetingResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource scope. This value is fixed to PERSONAL.
+   * The resource scope, which is fixed to PERSONAL.
    * 
    * @example
    * user_info projects pull_requests hook gists emails
@@ -61,7 +61,7 @@ export class CreatePersonalVoiceMeetingResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier on the business system side, which is the business ID.
+   * The unique identifier in the business system, which is the business ID.
    * 
    * @example
    * 8

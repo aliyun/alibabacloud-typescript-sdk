@@ -56,7 +56,7 @@ export class CreateGroupAliDingChatResponseBody extends $dara.Model {
    * The name of the bot.
    * 
    * @example
-   * Customer Project Group
+   * Customer project group
    */
   name?: string;
   /**
@@ -77,7 +77,7 @@ export class CreateGroupAliDingChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The unique identifier in the business system, which is the business ID.
+   * The unique identifier on the business system side, which is the business ID.
    * 
    * @example
    * exampleSourceId

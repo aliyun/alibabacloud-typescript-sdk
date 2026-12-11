@@ -21,7 +21,7 @@ export class CheckAppResourcePermissionsBatchResponseBodyResults extends $dara.M
   permission?: string;
   /**
    * @remarks
-   * The dot-separated resource key. The first segment is the APP application key.
+   * The dot-separated resource key with the APP application key as the first segment.
    * 
    * @example
    * app.demo.resource_1
@@ -73,7 +73,7 @@ export class CheckAppResourcePermissionsBatchResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This field is empty if the request is successful.
+   * The error description. This parameter is empty if the request is successful.
    * 
    * @example
    * The requested resource does not exist

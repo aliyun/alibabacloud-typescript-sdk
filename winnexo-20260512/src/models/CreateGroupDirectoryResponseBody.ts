@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupDirectoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+   * The response status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
    * 
    * @example
    * 200
@@ -16,7 +16,7 @@ export class CreateGroupDirectoryResponseBody extends $dara.Model {
    * The description of the AI assistant.
    * 
    * @example
-   * Project Description
+   * Project description
    */
   description?: string;
   /**
@@ -64,7 +64,7 @@ export class CreateGroupDirectoryResponseBody extends $dara.Model {
    * The name of the worksheet.
    * 
    * @example
-   * Project Materials
+   * Project materials
    */
   name?: string;
   /**

@@ -21,7 +21,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The URL of the document.
+   * The document URL.
    * 
    * @example
    * https://example.feishu.cn/docx/doxcnExample
@@ -37,7 +37,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok
@@ -77,7 +77,7 @@ export class CreateKnowledgeBaseFeishuDocResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The status of the data source after re-parsing.
+   * The data source status after re-parsing.
    * 
    * @example
    * RUNNING

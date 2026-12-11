@@ -21,7 +21,7 @@ export class ListAgentsResponseBodyItems extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether the account is activated.
+   * Indicates whether the account is activated.
    * 
    * @example
    * true
@@ -73,7 +73,7 @@ export class ListAgentsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of Skill cards.
+   * The list of skill cards.
    */
   items?: ListAgentsResponseBodyItems[];
   /**

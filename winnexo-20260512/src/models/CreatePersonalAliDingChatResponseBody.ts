@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePersonalAliDingChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the DingTalk group chat session.
+   * The ID of the group chat session in DingTalk.
    * 
    * @example
    * cidxxxxxxxx
@@ -69,7 +69,7 @@ export class CreatePersonalAliDingChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The source project ID.
+   * The original project ID.
    * 
    * @example
    * exampleSourceId
@@ -78,10 +78,10 @@ export class CreatePersonalAliDingChatResponseBody extends $dara.Model {
   /**
    * @remarks
    * The call status. Valid values:
-   * - **PENDING**: Awaiting acknowledgment.
-   * - **SUCCESS**: Success.
+   * - **PENDING**: Waiting for receipt.
+   * - **SUCCESS**: Successful.
    * - **FAILED**: Failed.
-   * - **TIMEOUT**: Timeout.
+   * - **TIMEOUT**: Timed out.
    * 
    * @example
    * PENDING

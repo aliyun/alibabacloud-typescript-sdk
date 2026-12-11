@@ -168,7 +168,7 @@ export class ListTenantDirectoryResponseBody extends $dara.Model {
   items?: ListTenantDirectoryResponseBodyItems[];
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * successful

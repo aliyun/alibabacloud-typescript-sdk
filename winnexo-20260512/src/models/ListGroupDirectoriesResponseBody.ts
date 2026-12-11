@@ -21,7 +21,7 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
   directoryId?: string;
   /**
    * @remarks
-   * The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
+   * The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.
    * 
    * @example
    * GROUP
@@ -32,12 +32,12 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
    * The directory name.
    * 
    * @example
-   * Project Materials
+   * Project materials
    */
   name?: string;
   /**
    * @remarks
-   * The parent directory ID. This value is empty for the internal root directory of the workspace.
+   * The parent directory ID. This parameter is empty for the internal root of the workspace.
    * 
    * @example
    * dir_parent
@@ -45,7 +45,7 @@ export class ListGroupDirectoriesResponseBodyDirectories extends $dara.Model {
   parentDirectoryId?: string;
   /**
    * @remarks
-   * Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
+   * Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.
    * 
    * @example
    * false
@@ -117,7 +117,7 @@ export class ListGroupDirectoriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of returned directories, which is equal to the length of the directories array.
+   * The number of returned directories, which equals the length of the directories array.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The user ID of the creator of the version.
+   * The user ID of the creator of this version.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   createdByUserId?: number;
   /**
    * @remarks
-   * The template description of the version. This can be displayed when v1 has no version description.
+   * The template description of this version. This can be displayed when v1 has no version description.
    * 
    * @example
    * Automatically generate weekly reports
@@ -21,7 +21,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * The time when the version was created. The time is in the ISO 8601 format.
+   * The time when this version was created. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -29,7 +29,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the version was modified. The time is in the ISO 8601 format.
+   * The time when this version was modified. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -37,7 +37,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   gmtModified?: string;
   /**
    * @remarks
-   * The time when the version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
+   * The time when this version was submitted. The time is in the ISO 8601 format. This is empty for a draft.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -45,7 +45,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   gmtSubmitted?: string;
   /**
    * @remarks
-   * Indicates whether this is the only current active version.
+   * Specifies whether this is the only current active version.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   isEffective?: boolean;
   /**
    * @remarks
-   * The template name of the version.
+   * The template name of this version.
    * 
    * @example
    * example
@@ -69,7 +69,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   sourceVersion?: string;
   /**
    * @remarks
-   * The version status. Valid values: DRAFT and SUBMITTED.
+   * The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
    * 
    * @example
    * DRAFT
@@ -77,7 +77,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   status?: string;
   /**
    * @remarks
-   * The number of steps in the version.
+   * The number of steps in this version.
    * 
    * @example
    * 3
@@ -85,7 +85,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   stepCount?: number;
   /**
    * @remarks
-   * The user ID of the user who submitted the version. This is empty for a draft.
+   * The user ID of the user who submitted this version. This is empty for a draft.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class DeleteWorkflowTemplateVersionResponseBodyItems extends $dara.Model 
   submittedByUserId?: number;
   /**
    * @remarks
-   * The user ID of the last user who modified the version.
+   * The user ID of the user who last modified this version.
    * 
    * @example
    * 1

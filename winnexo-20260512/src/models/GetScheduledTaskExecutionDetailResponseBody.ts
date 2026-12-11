@@ -8,7 +8,7 @@ export class GetScheduledTaskExecutionDetailResponseBodyFiles extends $dara.Mode
    * The file name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
@@ -126,7 +126,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The completion time (ISO8601).
+   * The completion time in ISO8601 format.
    * 
    * @example
    * string_value
@@ -134,7 +134,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   completedAt?: string;
   /**
    * @remarks
-   * The full execution content.
+   * The full content of the execution.
    * 
    * @example
    * Sample content
@@ -187,7 +187,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   files?: GetScheduledTaskExecutionDetailResponseBodyFiles[];
   /**
    * @remarks
-   * The creation time (ISO8601).
+   * The creation time in ISO8601 format.
    * 
    * @example
    * string_value
@@ -248,7 +248,7 @@ export class GetScheduledTaskExecutionDetailResponseBody extends $dara.Model {
   skillCodes?: string[];
   /**
    * @remarks
-   * The start time (ISO8601).
+   * The start time in ISO8601 format.
    * 
    * @example
    * string_value

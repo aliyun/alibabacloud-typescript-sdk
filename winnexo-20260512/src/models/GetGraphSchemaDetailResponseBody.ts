@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetGraphSchemaDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business description of the graph. This is an empty string if not configured.
+   * The business description of the graph. If not configured, this field is an empty string.
    * 
    * @example
-   * Customer Domain Semantic Graph
+   * Customer domain semantic graph
    */
   businessProfile?: string;
   /**
@@ -72,14 +72,14 @@ export class GetGraphSchemaDetailResponseBody extends $dara.Model {
    * The status of the semantic graph.
    * 
    * @example
-   * PUBLISHING: A publishing task is in progress on the graph.
+   * PUBLISHING: A publish task is in progress on the graph.
    * DEVELOPING: The graph has an active draft that is being edited and has not been published.
    * PUBLISHED: The normal status
    */
   graphStatus?: string;
   /**
    * @remarks
-   * Indicates whether a draft is included.
+   * Indicates whether the graph contains a draft.
    * 
    * @example
    * false
@@ -111,7 +111,7 @@ export class GetGraphSchemaDetailResponseBody extends $dara.Model {
   schemaVersion?: string;
   /**
    * @remarks
-   * The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.
+   * The original YAML text of the graph schema trimmed based on READ permissions. The `$ref` within the authorized subgraph is retained.
    * 
    * @example
    * name: crm_graph

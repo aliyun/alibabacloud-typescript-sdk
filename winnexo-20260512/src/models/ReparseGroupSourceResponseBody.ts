@@ -13,7 +13,7 @@ export class ReparseGroupSourceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ok

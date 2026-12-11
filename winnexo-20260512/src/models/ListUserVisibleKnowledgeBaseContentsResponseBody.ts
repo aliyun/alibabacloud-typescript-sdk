@@ -13,7 +13,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   submissionId?: string;
   /**
    * @remarks
-   * The user ID of the submitter.
+   * The user ID of the timesheet submitter.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   submitterName?: string;
   /**
    * @remarks
-   * The ID of the target directory.
+   * The target directory ID.
    * 
    * @example
    * dir_target
@@ -37,7 +37,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   targetDirectoryId?: string;
   /**
    * @remarks
-   * The name of the target directory.
+   * The target directory name.
    * 
    * @example
    * Shared directory
@@ -45,7 +45,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   targetDirectoryName?: string;
   /**
    * @remarks
-   * The ID of the root directory of the target enterprise knowledge base.
+   * The target enterprise knowledge base root directory ID.
    * 
    * @example
    * dir_kb_root
@@ -53,7 +53,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos ext
   targetKbRootDirectoryId?: string;
   /**
    * @remarks
-   * The name of the target enterprise knowledge base.
+   * The target enterprise knowledge base name.
    * 
    * @example
    * Product knowledge base
@@ -106,7 +106,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
    * The description of the to-do card type.
    * 
    * @example
-   * Product materials and instructions
+   * Product materials and user guide
    */
   description?: string;
   /**
@@ -159,7 +159,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   itemType?: string;
   /**
    * @remarks
-   * Indicates whether the resource has a pending knowledge base submission record for approval.
+   * Specifies whether the resource has a pending knowledge base submission record for approval.
    * 
    * @example
    * false
@@ -188,7 +188,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   objectBindings?: { [key: string]: any }[];
   /**
    * @remarks
-   * The visibility mode of the knowledge base for digital workers.
+   * The visibility mode of the knowledge base for digital employees.
    * 
    * @example
    * PUBLIC
@@ -196,7 +196,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   ooVisibilityMode?: string;
   /**
    * @remarks
-   * Indicates whether the resource is read-only.
+   * Specifies whether the resource is read-only.
    * 
    * @example
    * false
@@ -209,7 +209,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBodyItems extends $dara
   shareInfos?: ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos[];
   /**
    * @remarks
-   * Indicates whether shared access is allowed.
+   * Specifies whether shared access is allowed.
    * 
    * @example
    * false
@@ -348,7 +348,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBody extends $dara.Mode
   items?: ListUserVisibleKnowledgeBaseContentsResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -356,7 +356,7 @@ export class ListUserVisibleKnowledgeBaseContentsResponseBody extends $dara.Mode
   message?: string;
   /**
    * @remarks
-   * The page number. Default value: 1. The pages start from page 1.
+   * The page number. Default value: 1. Pages start from 1.
    * 
    * @example
    * 1

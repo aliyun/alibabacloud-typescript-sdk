@@ -21,7 +21,7 @@ export class SetWorkItemPinnedResponseBodyAttachments extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The access URL of the attachment (OpenAPI 302 redirect).
+   * The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
    * 
    * @example
    * example
@@ -167,7 +167,7 @@ export class SetWorkItemPinnedResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The ID of the collaboration workspace.
+   * The ID of the collaboration space.
    * 
    * @example
    * example
@@ -287,7 +287,7 @@ export class SetWorkItemPinnedResponseBody extends $dara.Model {
   lastProcessingAt?: string;
   /**
    * @remarks
-   * Indicates whether the topic is a free exploration topic during the compatibility period.
+   * Indicates whether the topic is a legacy free exploration topic during the compatibility period.
    * 
    * @example
    * false
@@ -423,7 +423,7 @@ export class SetWorkItemPinnedResponseBody extends $dara.Model {
   triggerTimezone?: string;
   /**
    * @remarks
-   * The time when the task was triggered, in ISO 8601 format.
+   * The trigger time of the task, in ISO 8601 format.
    * 
    * @example
    * example
@@ -463,7 +463,7 @@ export class SetWorkItemPinnedResponseBody extends $dara.Model {
   workItemId?: string;
   /**
    * @remarks
-   * The workflow status projection (four states).
+   * The four-state workflow projection.
    * 
    * @example
    * example

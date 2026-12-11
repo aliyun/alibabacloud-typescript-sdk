@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAnnouncementRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If this parameter is specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -18,7 +18,7 @@ export class CreateAnnouncementRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * The system will be under maintenance tonight
+   * The system will be maintained tonight
    */
   content?: string;
   /**
@@ -47,7 +47,7 @@ export class CreateAnnouncementRequest extends $dara.Model {
   effectiveEnd?: string;
   /**
    * @remarks
-   * The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
+   * The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
    * 
    * @example
    * 2026-08-20T14:00:00+08:00
@@ -55,7 +55,7 @@ export class CreateAnnouncementRequest extends $dara.Model {
   effectiveStart?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -63,7 +63,7 @@ export class CreateAnnouncementRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001

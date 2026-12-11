@@ -13,7 +13,7 @@ export class GetSourceResponseBodyObjectBindings extends $dara.Model {
   graphName?: string;
   /**
    * @remarks
-   * The ID of the recommended item, which can be a **feedId** or a mini-app ID.
+   * The ID of the recommended item, which can be a **feedId** or a micro-application ID.
    * 
    * @example
    * exampleObjectId
@@ -89,7 +89,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   fileType?: string;
   /**
    * @remarks
-   * The session analysis result in the form of an OSS URL. The URL expires in one hour.
+   * The session analysis result in the form of an OSS URL. The URL expires after one hour.
    * 
    * @example
    * https://example.com/winnexo/resource
@@ -97,7 +97,7 @@ export class GetSourceResponseBodyUnstructuredDocs extends $dara.Model {
   ossUrl?: string;
   /**
    * @remarks
-   * The DocumentAgent semantic ID.
+   * The semantic ID of DocumentAgent.
    * 
    * @example
    * exampleSemanticsId
@@ -217,7 +217,7 @@ export class GetSourceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The user name.
+   * The username.
    * 
    * @example
    * SampleName.pdf
@@ -286,7 +286,7 @@ export class GetSourceResponseBody extends $dara.Model {
   settings?: { [key: string]: any };
   /**
    * @remarks
-   * The skill output ID, which is included when the output is saved as a resource.
+   * The ID of the skill output. This field is included when the output is saved as a resource.
    * 
    * @example
    * exampleSkillOutputId
@@ -302,7 +302,9 @@ export class GetSourceResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
+   * The ownership type of the knowledge base. Valid values:
+   * - aliding_kb_doc: Alibaba DingTalk knowledge base document.
+   * - normal: Common knowledge.
    * 
    * @example
    * string_value
@@ -310,7 +312,7 @@ export class GetSourceResponseBody extends $dara.Model {
   sourceKind?: string;
   /**
    * @remarks
-   * The resource tags. This field is optional and is a JSON string list, such as ["tagA","tagB"].
+   * The resource tags. This field is optional and contains a list of JSON strings, such as ["tagA","tagB"].
    * 
    * @example
    * string_value

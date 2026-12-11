@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateGroupDingtalkChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The chat ID, which is generally used for JSSDK.
+   * The chat ID. This parameter is typically used for JSSDK.
    * 
    * @example
    * cidxxxxxxxx
@@ -45,7 +45,7 @@ export class CreateGroupDingtalkChatResponseBody extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * The current zone list is illegal.
@@ -56,7 +56,7 @@ export class CreateGroupDingtalkChatResponseBody extends $dara.Model {
    * The image name.
    * 
    * @example
-   * Customer project group
+   * Customer Project Group
    */
   name?: string;
   /**
@@ -77,7 +77,7 @@ export class CreateGroupDingtalkChatResponseBody extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * The data source ID, which is unique within the tenant.
+   * The data source ID. The ID is unique within the tenant.
    * 
    * @example
    * exampleSourceId

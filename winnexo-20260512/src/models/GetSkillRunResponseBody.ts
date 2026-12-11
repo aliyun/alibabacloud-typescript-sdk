@@ -29,7 +29,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The error description. This parameter is returned only when the status is Failed.
+   * The error message. This parameter is returned only when the status is Failed.
    * 
    * @example
    * string_value
@@ -37,7 +37,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
+   * The time when the task finished execution. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
    * 
    * @example
    * string_value
@@ -50,7 +50,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   logs?: { [key: string]: any }[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * successful
@@ -82,7 +82,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.
+   * The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.
    * 
    * @example
    * {"content":[{"type":"Text","text":"Execution completed"}]}
@@ -114,7 +114,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   skillName?: string;
   /**
    * @remarks
-   * The time when the task started. The time is in the ISO 8601 format.
+   * The time when the task started execution. The time is in the ISO 8601 format.
    * 
    * @example
    * string_value
@@ -130,7 +130,7 @@ export class GetSkillRunResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The LLM token usage statistics. This parameter is returned only when the status is Succeeded.
+   * The large language model (LLM) token usage statistics. This parameter is returned only when the status is Succeeded.
    * 
    * @example
    * {"inputTokens":100,"outputTokens":20,"totalTokens":120}

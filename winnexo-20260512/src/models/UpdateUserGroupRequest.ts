@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateUserGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The new description of the user group. If this parameter is not specified, the description is not modified.
+   * The new description of the user group. If not provided, the description is not modified.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null parentId.
+   * Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null `parentId`.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   moveToRoot?: boolean;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -37,7 +37,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -45,7 +45,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the new parent user group. If this parameter is not specified, the user group is not moved. If this parameter is explicitly set to null, the user group is moved to the root node.
+   * The ID of the new parent user group. If not provided, the user group is not moved. If explicitly set to `null`, the user group is moved to the root node.
    * 
    * @example
    * string_value
@@ -53,7 +53,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   parentId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using `--tenant-id`.
+   * The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using `--tenant-id`.
    * 
    * @example
    * string_value
@@ -71,7 +71,7 @@ export class UpdateUserGroupRequest extends $dara.Model {
   userGroupId?: string;
   /**
    * @remarks
-   * The new name of the user group. If this parameter is not specified, the name is not modified.
+   * The new name of the user group. If not provided, the name is not modified.
    * 
    * @example
    * string_value

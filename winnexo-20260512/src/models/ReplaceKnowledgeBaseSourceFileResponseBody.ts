@@ -13,7 +13,7 @@ export class ReplaceKnowledgeBaseSourceFileResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The OSS persistent storage address of the replacement file.
+   * The OSS persistence address of the replacement file.
    * 
    * @example
    * string_value
@@ -21,7 +21,7 @@ export class ReplaceKnowledgeBaseSourceFileResponseBody extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The OSS persistent storage address of the replacement file.
+   * The OSS persistence address of the replacement file.
    * 
    * @example
    * https://example.com/winnexo/resource

@@ -69,10 +69,10 @@ export class CreatePersonalAliDingMeetingResponseBody extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The signing status. Valid values:
-   * - CREATED: Created but not signed.
-   * - SUCCESS: Signed successfully.
-   * - STOP: Terminated.
+   * The contract status. Valid values:
+   * - CREATED: Created but not contracted.
+   * - SUCCESS: Contracted successfully.
+   * - STOP: Contract terminated.
    * 
    * @example
    * {\"observedGeneration\": 2, \"servicesInstances\": {}, \"observedTime\": \"2026-03-05T16:00:09Z\", \"servicesWithPendingChanges\": [], \"latestEnvironmentDeploymentName\": \"manual-1772726409137-lmvsqr\"}

@@ -29,7 +29,7 @@ export class TerminateInstanceResponseBody extends $dara.Model {
   instanceStatus?: string;
   /**
    * @remarks
-   * The error description.
+   * The error message.
    * 
    * @example
    * The requested resource does not exist
@@ -37,7 +37,7 @@ export class TerminateInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request trace ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -53,7 +53,7 @@ export class TerminateInstanceResponseBody extends $dara.Model {
   stateVersion?: number;
   /**
    * @remarks
-   * Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the code and message fields.
+   * Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the Code and Message fields.
    * 
    * @example
    * true

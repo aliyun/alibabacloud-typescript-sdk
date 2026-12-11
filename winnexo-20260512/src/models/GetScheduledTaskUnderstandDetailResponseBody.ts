@@ -16,7 +16,7 @@ export class GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects extends 
    * The name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
@@ -120,7 +120,7 @@ export class GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills extends $
    * The name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
@@ -133,7 +133,7 @@ export class GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills extends $
   skillCode?: string;
   /**
    * @remarks
-   * The source ID list of the related skill.
+   * The list of associated skill source IDs.
    * 
    * @example
    * ["10013,10024"]
@@ -188,17 +188,17 @@ export class GetScheduledTaskUnderstandDetailResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The related objects.
+   * The associated objects.
    */
   relatedObjects?: GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects[];
   /**
    * @remarks
-   * The related semantics.
+   * The associated semantics.
    */
   relatedSemantics?: GetScheduledTaskUnderstandDetailResponseBodyRelatedSemantics[];
   /**
    * @remarks
-   * The related skills.
+   * The associated skills.
    */
   relatedSkills?: GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills[];
   /**

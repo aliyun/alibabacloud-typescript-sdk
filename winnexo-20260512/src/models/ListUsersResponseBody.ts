@@ -114,7 +114,7 @@ export class ListUsersResponseBody extends $dara.Model {
   items?: ListUsersResponseBodyItems[];
   /**
    * @remarks
-   * The description of the status code.
+   * The status code description.
    * 
    * @example
    * ok

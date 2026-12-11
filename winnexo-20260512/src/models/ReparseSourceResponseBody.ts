@@ -26,7 +26,7 @@ export class ReparseSourceResponseBody extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Sample_name.pdf
+   * SampleName.pdf
    */
   name?: string;
   /**

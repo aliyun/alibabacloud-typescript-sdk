@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   /**
    * @remarks
-   * The conclusion of the node result. This parameter is empty if there is no conclusion.
+   * The conclusion of the node result. Empty if there is no conclusion.
    * 
    * @example
    * Analysis completed
@@ -13,7 +13,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   conclusion?: string;
   /**
    * @remarks
-   * The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
+   * The total number of seconds from the first run to the terminal state. Empty if the time is missing.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
+   * The time when the node was first run. Empty for historical or unrun nodes.
    * 
    * @example
    * 2026-10-14T08:00:00Z
@@ -29,7 +29,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   enteredAt?: string;
   /**
    * @remarks
-   * The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
+   * The time when the node actually entered the terminal state. Empty if the node has not finished.
    * 
    * @example
    * 2026-10-14T08:02:03Z
@@ -37,7 +37,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The display name of the node handler. This parameter is empty if the handler is unknown.
+   * The display name of the node owner. Empty if unknown.
    * 
    * @example
    * Customer Success Manager (CSM) Assistant
@@ -64,7 +64,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
    * The display name of the node.
    * 
    * @example
-   * Query the signed amount
+   * Query signed amount
    */
   nodeName?: string;
   /**
@@ -101,7 +101,7 @@ export class ListInstanceNodesResponseBodyNodes extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
+   * The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.
    * 
    * @example
    * REVIEW
@@ -163,7 +163,7 @@ export class ListInstanceNodesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The physical workflow instance ID, which is the planId.
+   * The physical workflow instance ID (planId).
    * 
    * @example
    * plan_example

@@ -29,7 +29,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   createdBy?: number;
   /**
    * @remarks
-   * The message.
+   * The prompt message.
    * 
    * @example
    * ok
@@ -37,7 +37,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The publish time in ISO 8601 format. This parameter is empty for drafts.
+   * The publish time. The value is empty for drafts and is in ISO 8601 format.
    * 
    * @example
    * 2026-08-20T14:00:00+08:00
@@ -53,7 +53,7 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
+   * The source type of the dictionary file. Valid values: OSS: OSS open storage. ORIGIN: Retain the previously uploaded dictionary.
    * 
    * @example
    * PLATFORM
@@ -62,11 +62,11 @@ export class CreateAnnouncementResponseBody extends $dara.Model {
   /**
    * @remarks
    * The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
-   * - SUCCESS: All successful.
+   * - SUCCESS: All succeeded.
    * - FAIL: Failed.
    * - WAIT_PAY: Waiting for refund.
    * - EXPIRE: Expired.
-   * - PAYING: Refund in progress.
+   * - PAYING: Refunding.
    * - TERMINATE: Refund terminated.
    * 
    * @example

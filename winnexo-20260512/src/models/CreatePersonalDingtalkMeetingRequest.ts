@@ -47,7 +47,7 @@ export class CreatePersonalDingtalkMeetingRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+   * The meeting notes content (optional). This parameter is used for auxiliary analysis.
    * 
    * @example
    * string_value
@@ -55,7 +55,7 @@ export class CreatePersonalDingtalkMeetingRequest extends $dara.Model {
   notes?: string;
   /**
    * @remarks
-   * The name of the digital worker, which is the name of the operating object. This parameter is optional.
+   * The name of the digital employee (operating object name, optional).
    * 
    * @example
    * string_value
@@ -63,7 +63,7 @@ export class CreatePersonalDingtalkMeetingRequest extends $dara.Model {
   operatingObjectName?: string;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -71,7 +71,7 @@ export class CreatePersonalDingtalkMeetingRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001

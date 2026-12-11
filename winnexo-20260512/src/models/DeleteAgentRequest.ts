@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * 数字员工 ID，使用十进制字符串
+   * The digital employee ID. Use a decimal string.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteAgentRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+   * The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -23,7 +23,7 @@ export class DeleteAgentRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * 代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserId 任选其一传递，同时传递时以 opsUserId 为准
+   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
    * 
    * @example
    * alice
@@ -31,7 +31,7 @@ export class DeleteAgentRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * 代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserCode 任选其一传递，同时传递时以 opsUserId 为准
+   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
    * 
    * @example
    * 10001
@@ -39,7 +39,7 @@ export class DeleteAgentRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * 租户ID，公共参数，缺省时使用调用方默认租户
+   * The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
    * 
    * @example
    * 10000

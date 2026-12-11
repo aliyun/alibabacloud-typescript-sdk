@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   /**
    * @remarks
-   * The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+   * The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
    * 
    * @example
    * wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The description of the to-do card type.
+   * The to-do card type description.
    * 
    * @example
    * Sample description
@@ -21,7 +21,7 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the directory.
+   * The directory ID.
    * 
    * This parameter is required.
    * 
@@ -34,12 +34,12 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
    * The name.
    * 
    * @example
-   * SampleName.pdf
+   * Sample name.pdf
    */
   name?: string;
   /**
    * @remarks
-   * The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as `source_uid`.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -47,7 +47,7 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The ID of the proxy user, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as `winnexo_uid`.
+   * The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -55,7 +55,7 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   opsUserId?: string;
   /**
    * @remarks
-   * The ID of the parent directory.
+   * The directory ID.
    * 
    * @example
    * exampleParentDirectoryId
@@ -63,7 +63,7 @@ export class UpdateKnowledgeBaseDirectoryRequest extends $dara.Model {
   parentDirectoryId?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The effective tenant ID.
    * 
    * @example
    * 10000

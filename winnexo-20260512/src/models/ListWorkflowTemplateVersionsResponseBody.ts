@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The user ID of the creator of this version.
+   * The user ID of the version creator.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   createdByUserId?: number;
   /**
    * @remarks
-   * The template description for this version. This can be used for display when v1 has no version description.
+   * The template description of this version. This can be displayed when v1 has no version description.
    * 
    * @example
    * Automatically generate weekly reports
@@ -21,7 +21,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The time when the version was created, in ISO 8601 format.
+   * The version creation time in ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -29,7 +29,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the version was last modified, in ISO 8601 format.
+   * The version modification time in ISO 8601 format.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -37,7 +37,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
+   * The version submission time in ISO 8601 format. This is empty for drafts.
    * 
    * @example
    * 2026-10-19T10:00:00+08:00
@@ -53,7 +53,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   isEffective?: boolean;
   /**
    * @remarks
-   * The template name for this version.
+   * The template name of this version.
    * 
    * @example
    * example
@@ -61,7 +61,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The submitted version number on which this version is based. This is empty when v1 is created. Saving or submitting a draft retains the original source version.
+   * The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
    * 
    * @example
    * v1
@@ -69,9 +69,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   sourceVersion?: string;
   /**
    * @remarks
-   * The version status. Valid values:
-   * - DRAFT: draft
-   * - SUBMITTED: submitted
+   * The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).
    * 
    * @example
    * DRAFT
@@ -87,7 +85,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   stepCount?: number;
   /**
    * @remarks
-   * The user ID of the user who submitted this version. This is empty for drafts.
+   * The user ID of the version submitter. This is empty for drafts.
    * 
    * @example
    * 1
@@ -95,7 +93,7 @@ export class ListWorkflowTemplateVersionsResponseBodyItems extends $dara.Model {
   submittedByUserId?: number;
   /**
    * @remarks
-   * The user ID of the user who last modified this version.
+   * The user ID of the user who last modified the version.
    * 
    * @example
    * 1
@@ -191,7 +189,7 @@ export class ListWorkflowTemplateVersionsResponseBody extends $dara.Model {
   items?: ListWorkflowTemplateVersionsResponseBodyItems[];
   /**
    * @remarks
-   * The error message.
+   * The error description.
    * 
    * @example
    * The requested resource does not exist
@@ -199,7 +197,7 @@ export class ListWorkflowTemplateVersionsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request tracking ID.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D
@@ -207,7 +205,7 @@ export class ListWorkflowTemplateVersionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the template.
+   * The template ID.
    * 
    * @example
    * tpl_example

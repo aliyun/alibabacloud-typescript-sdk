@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 数字员工 ID，使用十进制字符串
+   * The digital employee ID. Use a decimal string.
    * 
    * @example
    * 123456
@@ -13,7 +13,7 @@ export class DeleteAgentResponseBody extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * 业务执行状态码，成功时为 200
+   * The business execution status code. The value is 200 if the operation is successful.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class DeleteAgentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 是否已删除数字员工和专属关联
+   * Indicates whether the digital employee and the exclusive associations are deleted.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class DeleteAgentResponseBody extends $dara.Model {
   deleted?: boolean;
   /**
    * @remarks
-   * 业务结果描述，失败时包含错误说明
+   * The business result description. It contains error details if the operation fails.
    * 
    * @example
    * success
@@ -37,7 +37,7 @@ export class DeleteAgentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 本次请求的追踪标识
+   * The tracking ID of the request.
    * 
    * @example
    * 019FF406-1B10-0065-A97D-2D1920C2A03D

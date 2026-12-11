@@ -21,7 +21,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   directoryId?: string;
   /**
    * @remarks
-   * The creation time in ISO8601 format.
+   * The creation time in ISO 8601 format.
    * 
    * @example
    * 2025-11-14T02:18:27Z
@@ -29,7 +29,7 @@ export class CreatePersonalAlidingKnowledgeBaseResponseBody extends $dara.Model 
   gmtCreate?: string;
   /**
    * @remarks
-   * The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
+   * The knowledge base URL, which is echoed from the request parameter for caller alignment.
    * 
    * @example
    * https://example.com/winnexo/resource

@@ -13,7 +13,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   appToken?: string;
   /**
    * @remarks
-   * The name of the new file. This parameter is optional. If this parameter is not specified or is left empty, the original file name is retained.
+   * The name of the new file. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
    * 
    * @example
    * example.pdf
@@ -21,7 +21,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The OSS persistence address of the new file, which is returned by the upload signature operation.
+   * The OSS persistence address of the new file, which is returned by the upload signature API operation.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   filePath?: string;
   /**
    * @remarks
-   * The public access URL of the new file. The URL may contain a temporary signature.
+   * The public access URL of the new file, which may contain a temporary signature.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   fileRecordId?: string;
   /**
    * @remarks
-   * Specifies whether to synchronously wait for the reparsing to complete. Default value: false, which indicates asynchronous queuing.
+   * Specifies whether to synchronously wait for reparsing to complete. Default value: false, which indicates asynchronous queuing.
    * 
    * @example
    * false
@@ -59,7 +59,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   forceSync?: boolean;
   /**
    * @remarks
-   * The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * alice
@@ -67,7 +67,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   opsUserCode?: string;
   /**
    * @remarks
-   * The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+   * The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
    * 
    * @example
    * 10001
@@ -85,7 +85,7 @@ export class ReplaceSourceFileRequest extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
+   * The tenant ID, which is a common parameter. Explicitly pass this parameter by using --tenant-id in winnexo-cli.
    * 
    * @example
    * 10000

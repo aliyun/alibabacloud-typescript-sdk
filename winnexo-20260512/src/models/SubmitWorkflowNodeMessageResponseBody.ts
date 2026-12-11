@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * 业务状态码，成功为200
+   * The business status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * 节点已有会话ID
+   * The existing session ID of the node.
    * 
    * @example
    * conv_123
@@ -21,7 +21,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   conversationId?: string;
   /**
    * @remarks
-   * 当前物理计划ID
+   * The current physical plan ID.
    * 
    * @example
    * plan_v3
@@ -29,7 +29,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * 业务状态说明
+   * The business status description.
    * 
    * @example
    * success
@@ -37,7 +37,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * 工作流节点key
+   * The workflow node key.
    * 
    * @example
    * generate_report
@@ -45,7 +45,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * 消息已入队，可继续查询节点详情
+   * Indicates whether the message is queued. You can continue to query the node details.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   queued?: boolean;
   /**
    * @remarks
-   * 请求追踪ID
+   * The request tracking ID.
    * 
    * @example
    * 019fe406-1b10-0065-a97d-2d1920c2a03d
@@ -61,7 +61,7 @@ export class SubmitWorkflowNodeMessageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * 已持久化的用户消息ID
+   * The ID of the persisted user message.
    * 
    * @example
    * msg_123

@@ -21,7 +21,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
+   * Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.
    */
   degraded?: boolean;
   /**
@@ -66,7 +66,7 @@ export class PreviewGroupSourceResponseBody extends $dara.Model {
   previewUrl?: string;
   /**
    * @remarks
-   * The public download URL, which is the URL of the downloadable file.
+   * The public download URL, which is the URL of the file available for download.
    * 
    * @example
    * https://example.com/winnexo/resource

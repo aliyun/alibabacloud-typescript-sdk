@@ -13,7 +13,7 @@ export class SyncOrgStructureResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description. This field is empty when the request is successful.
+   * The error description. This parameter is empty when the request is successful.
    * 
    * @example
    * successful
@@ -37,7 +37,7 @@ export class SyncOrgStructureResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
+   * The ID of the asynchronous synchronization task. You can use this ID to call querySyncResult to poll the task status.
    * 
    * @example
    * 1

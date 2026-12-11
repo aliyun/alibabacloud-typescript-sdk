@@ -13,7 +13,7 @@ export class GetMemoryDetailResponseBodyGroupsItems extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The additional description of the automatic memory. If no description is available, this is an empty string.
+   * The additional description of the automatic memory. An empty string is returned if no description is available.
    * 
    * @example
    * Preference summary from recent conversations
@@ -21,7 +21,7 @@ export class GetMemoryDetailResponseBodyGroupsItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The unique identifier of the automatic memory entry, which is the relative OSS path.
+   * The unique identifier of the automatic memory item, which is a relative OSS path.
    * 
    * @example
    * user/example.md
@@ -65,7 +65,7 @@ export class GetMemoryDetailResponseBodyGroupsItems extends $dara.Model {
 export class GetMemoryDetailResponseBodyGroups extends $dara.Model {
   /**
    * @remarks
-   * The last modification time of the group, in UNIX seconds. If no files exist, the value is null.
+   * The last modification time of the group as a UNIX timestamp in seconds. The value is null if no files exist.
    * 
    * @example
    * 1720000000
@@ -73,7 +73,7 @@ export class GetMemoryDetailResponseBodyGroups extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The list of automatic memory entries under this type. If no entries exist, this is an empty array.
+   * The list of automatic memory items under this type. An empty array is returned if no items exist.
    * 
    * @example
    * [{"id":"user/example.md","title":"Sample preference","content":"Prefers concise answers","description":"Preference summary from recent conversations"}]
@@ -81,7 +81,7 @@ export class GetMemoryDetailResponseBodyGroups extends $dara.Model {
   items?: GetMemoryDetailResponseBodyGroupsItems[];
   /**
    * @remarks
-   * The automatic memory type. Valid values: user, feedback, reference, and project.
+   * The type of the automatic memory. Valid values: user, feedback, reference, and project.
    * 
    * @example
    * user
@@ -118,7 +118,7 @@ export class GetMemoryDetailResponseBodyGroups extends $dara.Model {
 export class GetMemoryDetailResponseBodyProfile extends $dara.Model {
   /**
    * @remarks
-   * The full body of the manual memory. If the memory has never been saved, this is an empty string.
+   * The full body of the manual memory. An empty string is returned if the memory has not been saved.
    * 
    * @example
    * Sample manual memory
@@ -126,7 +126,7 @@ export class GetMemoryDetailResponseBodyProfile extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * Indicates whether profile.md exists. If the memory has never been saved, the value is false.
+   * Indicates whether profile.md exists. The value is false if the file has not been saved.
    * 
    * @example
    * true
@@ -134,7 +134,7 @@ export class GetMemoryDetailResponseBodyProfile extends $dara.Model {
   exists?: boolean;
   /**
    * @remarks
-   * The last modification time of profile.md, in UNIX seconds. If the file does not exist or its metadata cannot be retrieved, the value is null.
+   * The last modification time of profile.md as a UNIX timestamp in seconds. The value is null if the file does not exist or its metadata cannot be retrieved.
    * 
    * @example
    * 1720000000
@@ -176,7 +176,7 @@ export class GetMemoryDetailResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of groups for automatically collected memories. If no automatic memories exist, this is an empty array.
+   * The list of groups for automatically collected memories. An empty array is returned if no automatic memories exist.
    * 
    * @example
    * [{"type":"user","items":[{"id":"user/example.md","title":"Sample preference","content":"Prefers concise answers","description":"Preference summary from recent conversations"}],"gmtModified":1720000000}]
@@ -192,7 +192,7 @@ export class GetMemoryDetailResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The manually added memory from profile.md. It includes the full content, existence status, and modification time.
+   * The manually added memory from profile.md, including the full content, existence status, and modification time.
    * 
    * @example
    * {"content":"Sample manual memory","exists":true,"gmtModified":1720000000}
