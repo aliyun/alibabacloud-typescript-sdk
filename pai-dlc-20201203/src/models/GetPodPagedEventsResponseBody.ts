@@ -6,7 +6,7 @@ import { EventInfo } from "./EventInfo";
 export class GetPodPagedEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The end time of this event query. The time is in UTC.
+   * The end time of the event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T18:00:00Z
@@ -14,7 +14,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The job events returned in this query.
+   * The list of job events returned in this query.
    */
   events?: EventInfo[];
   /**
@@ -43,7 +43,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The ID of the job node to which the events to be queried belong.
+   * The ID of the job node to which the events belong.
    * 
    * @example
    * dlcxxxxxx-master-0
@@ -51,12 +51,12 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   podId?: string;
   /**
    * @remarks
-   * The UIDs of the requested pods.
+   * The list of requested pod UIDs.
    */
   podUids?: string[];
   /**
    * @remarks
-   * The request ID, which is used for diagnostics and troubleshooting.
+   * The ID of the request, which is used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -66,13 +66,13 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
    * @remarks
    * Specifies whether to sort events in descending order. Valid values:
    * 
-   *   - **true**: Sorts events in descending order.
-   *   - **false**: Sorts events in ascending order.
+   * - **true**: Sorts events in descending order.
+   * - **false**: Sorts events in ascending order.
    */
   reverse?: boolean;
   /**
    * @remarks
-   * The start time of this event query. The time is in UTC.
+   * The start time of the event query. The time is in UTC.
    * 
    * @example
    * 2020-11-08T16:00:00Z
@@ -80,7 +80,7 @@ export class GetPodPagedEventsResponseBody extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The total number of events that match this query.
+   * The total number of events that match the query.
    * 
    * @example
    * 1000

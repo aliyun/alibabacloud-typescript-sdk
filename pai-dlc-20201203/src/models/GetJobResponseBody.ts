@@ -89,7 +89,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.
+   * The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
    * 
    * @example
    * public
@@ -131,7 +131,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
+   * The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
    * 
    * @example
    * /mnt/data/
@@ -250,7 +250,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The status of the pod.
+   * The pod status.
    * 
    * @example
    * Failed
@@ -268,7 +268,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The type of the pod.
+   * The pod type.
    * 
    * @example
    * Worker
@@ -388,7 +388,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.
+   * The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
    * 
    * @example
    * Worker
@@ -417,7 +417,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The status of the pod. Valid values:
+   * The pod status. Valid values:
    * 
    * - Pending
    * - Running
@@ -441,7 +441,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+   * The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
    * 
    * @example
    * Worker
@@ -539,7 +539,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   errorCode?: string;
   /**
    * @remarks
-   * The error message.
+   * The fault information.
    * 
    * @example
    * Training process exited unexpectedly.
@@ -614,7 +614,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
 export class GetJobResponseBodyRestartRecord extends $dara.Model {
   /**
    * @remarks
-   * The error message list.
+   * The fault information list.
    */
   detailErrorInfoList?: GetJobResponseBodyRestartRecordDetailErrorInfoList[];
   /**
@@ -667,7 +667,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartFailReason?: string;
   /**
    * @remarks
-   * The restart level, such as pod-level restart or job-level restart.
+   * The restart level, which can be a pod-level restart or a job-level restart.
    * 
    * @example
    * JobLevel
@@ -735,8 +735,9 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
   /**
    * @remarks
    * The default route. This parameter is valid only for general compute resources. Valid values:
-   * - eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
-   * - eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.
+   * 
+   * eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+   * eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
    * 
    * @example
    * eth0
@@ -744,7 +745,7 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
   defaultRoute?: string;
   /**
    * @remarks
-   * The extended CIDR block. Example: 192.168.0.1/24.
+   * The extended CIDR blocks. Example: 192.168.0.1/24.
    */
   extendedCidrs?: string[];
   /**
@@ -806,7 +807,7 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
 export class GetJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the job. Valid values:
+   * The visibility of the task. Valid values:
    * - PUBLIC: Visible to all users in this workspace.
    * - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
    * 
@@ -816,7 +817,7 @@ export class GetJobResponseBody extends $dara.Model {
   accessibility?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * a*****
@@ -844,7 +845,7 @@ export class GetJobResponseBody extends $dara.Model {
   dataSources?: GetJobResponseBodyDataSources[];
   /**
    * @remarks
-   * The description of the job.
+   * The description of the task.
    * 
    * @example
    * This is a training job
@@ -889,7 +890,7 @@ export class GetJobResponseBody extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * The time when the job was created. The time is displayed in UTC.
+   * The time when the job was created (UTC).
    * 
    * @example
    * 2021-01-12T14:35:01Z
@@ -905,7 +906,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFailedTime?: string;
   /**
    * @remarks
-   * The end time of the job in UTC.
+   * The job end time in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -913,7 +914,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The time when the job started to run. The time is displayed in UTC.
+   * The time when the job started running (UTC).
    * 
    * @example
    * 2021-01-12T14:36:21Z
@@ -921,7 +922,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtRunningTime?: string;
   /**
    * @remarks
-   * The time when the job was stopped. The time is displayed in UTC.
+   * The time when the job was stopped (UTC).
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -929,7 +930,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtStoppedTime?: string;
   /**
    * @remarks
-   * The time when the job was submitted to the cluster. The time is displayed in UTC.
+   * The time when the job was submitted to the cluster (UTC).
    * 
    * @example
    * 2021-01-12T14:36:01Z
@@ -937,7 +938,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The time when the job ended normally. The time is displayed in UTC.
+   * The time when the job ended normally (UTC).
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -971,7 +972,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * All pods that run the job.
+   * All pods running in the job.
    */
   pods?: GetJobResponseBodyPods[];
   /**
@@ -984,7 +985,7 @@ export class GetJobResponseBody extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The reason code, which categorizes the sub-status under the current status.
+   * The reason code, which classifies the sub-status under the current status.
    * 
    * @example
    * JobStoppedByUser
@@ -992,7 +993,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The detailed description of the status.
+   * The detailed description of the reason message.
    * 
    * @example
    * Job is stopped by user.
@@ -1000,7 +1001,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The amount of CPU resources requested by the job.
+   * The amount of CPU resources required by the job.
    * 
    * @example
    * 10
@@ -1008,7 +1009,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestCPU?: number;
   /**
    * @remarks
-   * The amount of GPU resources requested by the job.
+   * The amount of GPU resources required by the job.
    * 
    * @example
    * 10
@@ -1016,7 +1017,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestGPU?: number;
   /**
    * @remarks
-   * The ID of the request, which is used for troubleshooting and support.
+   * The request ID, which is used for troubleshooting and diagnostics.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-xxxxxxxx
@@ -1024,7 +1025,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The amount of memory resources requested by the job.
+   * The amount of memory resources required by the job.
    * 
    * @example
    * 10
@@ -1069,7 +1070,7 @@ export class GetJobResponseBody extends $dara.Model {
   restartTimes?: string;
   /**
    * @remarks
-   * The system environment variables grouped by job role.
+   * The system environment variables grouped by task role.
    * 
    * @example
    * {"Worker":{"OMP_NUM_THREADS":"4"}}
@@ -1090,10 +1091,10 @@ export class GetJobResponseBody extends $dara.Model {
   settings?: JobSettings;
   /**
    * @remarks
-   * The running status of the job. Valid values:
+   * The job status. Valid values:
    * - Creating
    * - Queuing
-   * - Bidding (currently applicable only to Lingjun spot jobs)
+   * - Bidding (currently only for Lingjun spot jobs)
    * - EnvPreparing
    * - SanityChecking
    * - Running
@@ -1111,7 +1112,7 @@ export class GetJobResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The historical statuses of the job.
+   * The historical statuses.
    */
   statusHistory?: StatusTransitionItem[];
   /**
@@ -1124,7 +1125,15 @@ export class GetJobResponseBody extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The ID of the tenant.
+   * The job success policy.
+   * 
+   * @example
+   * AllWorkers
+   */
+  successPolicy?: string;
+  /**
+   * @remarks
+   * The tenant ID.
    * 
    * @example
    * GAR***W134
@@ -1132,7 +1141,7 @@ export class GetJobResponseBody extends $dara.Model {
   tenantId?: string;
   /**
    * @remarks
-   * The directory where the requirements.txt file is located.
+   * The directory where the third-party library (requirements.txt) file is located.
    * 
    * @example
    * /root/code/
@@ -1237,6 +1246,7 @@ export class GetJobResponseBody extends $dara.Model {
       status: 'Status',
       statusHistory: 'StatusHistory',
       subStatus: 'SubStatus',
+      successPolicy: 'SuccessPolicy',
       tenantId: 'TenantId',
       thirdpartyLibDir: 'ThirdpartyLibDir',
       thirdpartyLibs: 'ThirdpartyLibs',
@@ -1294,6 +1304,7 @@ export class GetJobResponseBody extends $dara.Model {
       status: 'string',
       statusHistory: { 'type': 'array', 'itemType': StatusTransitionItem },
       subStatus: 'string',
+      successPolicy: 'string',
       tenantId: 'string',
       thirdpartyLibDir: 'string',
       thirdpartyLibs: { 'type': 'array', 'itemType': 'string' },

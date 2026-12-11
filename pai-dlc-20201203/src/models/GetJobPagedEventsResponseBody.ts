@@ -27,7 +27,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The offset of the last event in this query.
+   * The offset of the last event returned in this query.
    * 
    * @example
    * 109
@@ -48,7 +48,7 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   pods?: string[];
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request, which can be used for troubleshooting and support.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -56,10 +56,10 @@ export class GetJobPagedEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether to sort events in descending order. Valid values:
+   * Indicates whether the events are sorted in descending order. Valid values:
    * 
-   *   - **true**: Sorts events in descending order.
-   *   - **false**: Sorts events in ascending order.
+   * - **true**: The events are sorted in descending order.
+   * - **false**: The events are sorted in ascending order.
    */
   reverse?: boolean;
   /**

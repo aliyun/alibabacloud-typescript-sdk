@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPodContextEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of preceding context events to retrieve.
+   * The number of context events to retrieve before the event.
    * 
    * @example
    * 25
@@ -13,7 +13,7 @@ export class GetPodContextEventsRequest extends $dara.Model {
   backLines?: number;
   /**
    * @remarks
-   * The number of subsequent context events to retrieve.
+   * The number of context events to retrieve after the event.
    * 
    * @example
    * 25
@@ -21,7 +21,7 @@ export class GetPodContextEventsRequest extends $dara.Model {
   forwardLines?: number;
   /**
    * @remarks
-   * The ID of the event used to retrieve the related context.
+   * The ID of the event, which is used to retrieve the related context.
    * 
    * @example
    * event-example-001

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetPodContextLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of preceding log entries to retrieve. Default value: 25. Valid values: [0, 100).
+   * The number of log entries to retrieve before the specified log entry. Default value: 25. The value must be in the range of [0, 100).
    * 
    * @example
    * 25
@@ -13,7 +13,7 @@ export class GetPodContextLogsRequest extends $dara.Model {
   backLines?: number;
   /**
    * @remarks
-   * The number of subsequent log entries to retrieve. Default value: 100. Valid values: [0, 100).
+   * The number of log entries to retrieve after the specified log entry. Default value: 100. The value must be in the range of [0, 100).
    * 
    * @example
    * 25
@@ -29,7 +29,7 @@ export class GetPodContextLogsRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Specifies whether to truncate logs. If IgnoreTruncate is set to false, a single log entry that exceeds a specific threshold is truncated in the response. If IgnoreTruncate is set to true, no log entries are truncated, but the logs may be returned early.
+   * Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.
    */
   ignoreTruncate?: boolean;
   /**

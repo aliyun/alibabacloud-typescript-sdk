@@ -7,7 +7,7 @@ import { LogInfo } from "./LogInfo";
 export class GetJobPagedLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the containers that may be involved in the node.
+   * The container information associated with the node.
    */
   containerInfo?: ContainerInfo;
   /**
@@ -49,7 +49,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   logs?: LogInfo[];
   /**
    * @remarks
-   * The number of log entries returned in the current query.
+   * The number of logs returned in the current query.
    * 
    * @example
    * 100
@@ -70,8 +70,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the logs are sorted in descending order. Valid values:
-   * 
+   * Indicates whether the logs are sorted in descending order. Valid values:
    * - **true**: The logs are sorted in descending order.
    * - **false**: The logs are sorted in ascending order.
    * 
