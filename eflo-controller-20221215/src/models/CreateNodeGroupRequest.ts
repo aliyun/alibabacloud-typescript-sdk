@@ -7,7 +7,7 @@ export class CreateNodeGroupRequestNodeGroupSystemDisk extends $dara.Model {
    * @remarks
    * The cloud disk type. Valid values:
    * 
-   *  - cloud_essd: Enterprise SSD (ESSD) cloud disk.
+   *  - cloud_essd: ESSD.
    * 
    * @example
    * clou_essd
@@ -15,9 +15,40 @@ export class CreateNodeGroupRequestNodeGroupSystemDisk extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The performance level (PL) of the ESSD cloud disk used as the system disk. Valid values:
-   * - PL0: a maximum of 10,000 random read/write IOPS per cloud disk.
-   * - PL1: a maximum of 50,000 random read/write IOPS per cloud disk.
+   * Specifies whether to encrypt the system cloud disk. Valid values:
+   * - true: Encrypts the system cloud disk.
+   * - false: Does not encrypt the system cloud disk.
+   * 
+   * Default value: false.
+   * 
+   * 
+   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.
+   * 
+   * > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
+   * 
+   * @example
+   * false
+   */
+  encrypted?: boolean;
+  /**
+   * @remarks
+   * The KMS key ID corresponding to the system cloud disk.
+   * 
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+   * - In other cases, the service key is used by default.
+   * 
+   * @example
+   * 2ae0a815-a877-4bce-b5ec-4becb8ab4d89
+   */
+  KMSKeyId?: string;
+  /**
+   * @remarks
+   * The performance level of the ESSD when used as the system cloud disk. Valid values:
+   * - PL0: Up to 10,000 random read/write IOPS per disk.
+   * - PL1: Up to 50,000 random read/write IOPS per disk.
    * 
    * @example
    * PL1
@@ -25,7 +56,7 @@ export class CreateNodeGroupRequestNodeGroupSystemDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The disk size. Unit: GB.
+   * The size of the system cloud disk. Unit: GB.
    * 
    * @example
    * 1000
@@ -34,6 +65,8 @@ export class CreateNodeGroupRequestNodeGroupSystemDisk extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       category: 'Category',
+      encrypted: 'Encrypted',
+      KMSKeyId: 'KMSKeyId',
       performanceLevel: 'PerformanceLevel',
       size: 'Size',
     };
@@ -42,6 +75,8 @@ export class CreateNodeGroupRequestNodeGroupSystemDisk extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       category: 'string',
+      encrypted: 'boolean',
+      KMSKeyId: 'string',
       performanceLevel: 'string',
       size: 'number',
     };
@@ -87,7 +122,7 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The key pair name.
+   * The name of the key pair. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.
    * 
    * @example
    * test-keypair
@@ -95,7 +130,7 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   keyPairName?: string;
   /**
    * @remarks
-   * The logon password.
+   * The logon password. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.
    * 
    * @example
    * test-LoginPassword
@@ -103,7 +138,7 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   loginPassword?: string;
   /**
    * @remarks
-   * The machine type.
+   * The instance type.
    * 
    * This parameter is required.
    * 
@@ -113,15 +148,15 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
-   * The node group description.
+   * The description of the node group.
    * 
    * @example
-   * 节点分组描述
+   * Node group description
    */
   nodeGroupDescription?: string;
   /**
    * @remarks
-   * The node group name.
+   * The name of the node group.
    * 
    * This parameter is required.
    * 
@@ -131,8 +166,7 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The RAM role name of the node. You can call the RAM API ListRoles to query the RAM roles you have created. The trusted entity of the role must be set to Lingjun AI Computing Service.
-   * > Note: Clearing an existing role is not currently supported.
+   * The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.
    * 
    * @example
    * xianwen-test-ram-role
@@ -140,12 +174,12 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   ramRoleName?: string;
   /**
    * @remarks
-   * The system disk configuration of the node.
+   * The system cloud disk configuration of the node.
    */
   systemDisk?: CreateNodeGroupRequestNodeGroupSystemDisk;
   /**
    * @remarks
-   * A custom executable shell script that must be Base64-encoded. The maximum size of the raw data is 16 KB.
+   * The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -153,7 +187,7 @@ export class CreateNodeGroupRequestNodeGroup extends $dara.Model {
   userData?: string;
   /**
    * @remarks
-   * Specifies whether GPU virtualization splitting is enabled.
+   * Specifies whether to enable vGPU splitting.
    * 
    * @example
    * false
@@ -228,7 +262,7 @@ export class CreateNodeGroupRequest extends $dara.Model {
    * The node information.
    * 
    * @example
-   * {\\"NodeUnitId\\":\\"3c2999a8-2b95-4409-93c5-ad3985fc5c9f\\",\\"ResourceGroupId\\":\\"\\",\\"MaxNodes\\":0,\\"NodeUnitName\\":\\"asi_cn-serverless-sale_e01-lingjun-psale\\"}
+   * {"NodeUnitId":"3c2999a8-2b95-4409-93c5-ad3985fc5c9f","ResourceGroupId":"","MaxNodes":0,"NodeUnitName":"asi_cn-serverless-sale_e01-lingjun-psale"}
    */
   nodeUnit?: { [key: string]: any };
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ShrinkClusterRequestNodeGroupsHyperNodes extends $dara.Model {
   /**
    * @remarks
-   * The hyper node ID.
+   * The hypernode ID.
    * 
    * @example
    * e01-cn-zvp2tgykr08
@@ -65,7 +65,7 @@ export class ShrinkClusterRequestNodeGroupsNodes extends $dara.Model {
 export class ShrinkClusterRequestNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The list of hyper nodes.
+   * The hypernode list.
    */
   hyperNodes?: ShrinkClusterRequestNodeGroupsHyperNodes[];
   /**
@@ -78,7 +78,7 @@ export class ShrinkClusterRequestNodeGroups extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The list of nodes.
+   * The node list.
    */
   nodes?: ShrinkClusterRequestNodeGroupsNodes[];
   static names(): { [key: string]: string } {
@@ -123,7 +123,7 @@ export class ShrinkClusterRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. The default value is False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * False
@@ -131,7 +131,7 @@ export class ShrinkClusterRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The information about the node groups.
+   * The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).
    */
   nodeGroups?: ShrinkClusterRequestNodeGroups[];
   static names(): { [key: string]: string } {

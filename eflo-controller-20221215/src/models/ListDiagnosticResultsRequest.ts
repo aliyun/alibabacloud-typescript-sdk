@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDiagnosticResultsRequest extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic type.
+   * The diagnostic type. This parameter is required. If you do not specify this parameter, the API returns a 400 error (field required).
    * 
    * @example
    * NetDiag
@@ -13,13 +13,7 @@ export class ListDiagnosticResultsRequest extends $dara.Model {
   diagType?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
-   * 
-   * Default value:
-   * 
-   * - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-   * 
-   * - If this parameter is set to a value greater than 100, the default value is 100.
+   * The maximum number of entries to return on each page during paging in a paged query. Valid values: 1 to 100. If you do not specify this parameter in the Settings, the default value is 10. If the specified value is greater than 100, the value 100 is used.
    * 
    * @example
    * 20
@@ -27,7 +21,7 @@ export class ListDiagnosticResultsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set this parameter to the value of NextToken that was returned from the previous API call.
+   * The pagination token. Set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * a3f2224a5ec7224116c4f5246120****
@@ -35,7 +29,7 @@ export class ListDiagnosticResultsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmywpvugk****

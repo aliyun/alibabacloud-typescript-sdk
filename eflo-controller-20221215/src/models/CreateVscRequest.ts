@@ -45,7 +45,7 @@ export class CreateVscRequestTag extends $dara.Model {
 export class CreateVscRequest extends $dara.Model {
   /**
    * @remarks
-   * A client token to ensure the idempotency of the request.
+   * The client token used to ensure idempotence.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -53,7 +53,7 @@ export class CreateVscRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The ID of the node.
+   * The node ID.
    * 
    * This parameter is required.
    * 
@@ -63,7 +63,7 @@ export class CreateVscRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-aek2xdkc6icwfha
@@ -71,7 +71,7 @@ export class CreateVscRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The tags of the resource.
+   * The resource tags.
    */
   tag?: CreateVscRequestTag[];
   /**
@@ -84,7 +84,7 @@ export class CreateVscRequest extends $dara.Model {
   vscName?: string;
   /**
    * @remarks
-   * The type of the VSC. Valid values: primary and standard. The default value is primary.
+   * The VSC type. Valid values: primary and standard. Default value: primary.
    * 
    * @example
    * primary

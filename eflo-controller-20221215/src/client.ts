@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "eflo-controller";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("eflo-controller", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves an O\\\\\\&M operation.
+   * Approves an O&M operation.
    * 
    * @param request - ApproveOperationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -65,7 +69,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves an O\\\\\\&M operation.
+   * Approves an O&M operation.
    * 
    * @param request - ApproveOperationRequest
    * @returns ApproveOperationResponse
@@ -79,7 +83,7 @@ export default class Client extends OpenApi {
    * Modifies the node group of nodes.
    * 
    * @remarks
-   * Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param tmpReq - ChangeNodeGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -129,7 +133,7 @@ export default class Client extends OpenApi {
    * Modifies the node group of nodes.
    * 
    * @remarks
-   * Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param request - ChangeNodeGroupRequest
    * @returns ChangeNodeGroupResponse
@@ -298,7 +302,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Lingjun AI Computing Service cluster.
+   * Creates a Lingjun cluster.
    * 
    * @remarks
    * Closes a remote session.
@@ -396,7 +400,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Lingjun AI Computing Service cluster.
+   * Creates a Lingjun cluster.
    * 
    * @remarks
    * Closes a remote session.
@@ -627,7 +631,7 @@ export default class Client extends OpenApi {
    * Creates a Web Terminal session.
    * 
    * @remarks
-   * The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param request - CreateSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -669,7 +673,7 @@ export default class Client extends OpenApi {
    * Creates a Web Terminal session.
    * 
    * @remarks
-   * The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param request - CreateSessionRequest
    * @returns CreateSessionResponse
@@ -1012,7 +1016,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the results of a diagnostic task.
+   * Queries diagnostic task results.
    * 
    * @param request - DescribeDiagnosticResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1043,7 +1047,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the results of a diagnostic task.
+   * Queries diagnostic task results.
    * 
    * @param request - DescribeDiagnosticResultRequest
    * @returns DescribeDiagnosticResultResponse
@@ -1054,10 +1058,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a fault report after a user submits one.
+   * Queries the details of a fault report.
    * 
    * @remarks
-   * Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+   * Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
    * 
    * @param request - DescribeFaultReportRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1088,10 +1092,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a fault report after a user submits one.
+   * Queries the details of a fault report.
    * 
    * @remarks
-   * Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
+   * Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.
    * 
    * @param request - DescribeFaultReportRequest
    * @returns DescribeFaultReportResponse
@@ -1102,10 +1106,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a hypernode.
+   * Queries the details of a supernode.
    * 
    * @remarks
-   * Queries the details of a hypernode.
+   * Queries the details of a supernode.
    * 
    * @param request - DescribeHyperNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1136,10 +1140,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a hypernode.
+   * Queries the details of a supernode.
    * 
    * @remarks
-   * Queries the details of a hypernode.
+   * Queries the details of a supernode.
    * 
    * @param request - DescribeHyperNodeRequest
    * @returns DescribeHyperNodeResponse
@@ -1246,10 +1250,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of nodes.
+   * Queries the list of nodes.
    * 
    * @remarks
-   * Queries the details of a supernode.
+   * Queries the details of a super node.
    * 
    * @param request - DescribeNodeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1280,10 +1284,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of nodes.
+   * Queries the list of nodes.
    * 
    * @remarks
-   * Queries the details of a supernode.
+   * Queries the details of a super node.
    * 
    * @param request - DescribeNodeRequest
    * @returns DescribeNodeResponse
@@ -1456,7 +1460,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of regions.
+   * Queries the list of region information.
    * 
    * @param request - DescribeRegionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1487,7 +1491,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of regions.
+   * Queries the list of region information.
    * 
    * @param request - DescribeRegionsRequest
    * @returns DescribeRegionsResponse
@@ -1628,7 +1632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of zones.
+   * Queries the list of zones.
    * 
    * @param request - DescribeZonesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1659,7 +1663,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of zones.
+   * Queries the list of zones.
    * 
    * @param request - DescribeZonesRequest
    * @returns DescribeZonesResponse
@@ -1752,7 +1756,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the host group list under a cluster and the host list under each group.
+   * Queries the node groups in a cluster and the hypernodes in each group.
    * 
    * @param request - ListClusterHyperNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1805,7 +1809,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the host group list under a cluster and the host list under each group.
+   * Queries the node groups in a cluster and the hypernodes in each group.
    * 
    * @param request - ListClusterHyperNodesRequest
    * @returns ListClusterHyperNodesResponse
@@ -1940,7 +1944,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of diagnostic tasks.
+   * Lists diagnostic tasks.
    * 
    * @param request - ListDiagnosticResultsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1983,7 +1987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of diagnostic tasks.
+   * Lists diagnostic tasks.
    * 
    * @param request - ListDiagnosticResultsRequest
    * @returns ListDiagnosticResultsResponse
@@ -1994,7 +1998,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of historical fault reports.
+   * Queries historical fault reports.
    * 
    * @remarks
    * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -2046,7 +2050,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of historical fault reports.
+   * Queries historical fault reports.
    * 
    * @remarks
    * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -2194,10 +2198,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of machines.
+   * Queries a list of hypernodes.
    * 
    * @remarks
-   * Queries the details of hyper nodes.
+   * Queries the details of hypernodes.
    * 
    * @param tmpReq - ListHyperNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2288,10 +2292,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of machines.
+   * Queries a list of hypernodes.
    * 
    * @remarks
-   * Queries the details of hyper nodes.
+   * Queries the details of hypernodes.
    * 
    * @param request - ListHyperNodesRequest
    * @returns ListHyperNodesResponse
@@ -2442,7 +2446,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of network tests.
+   * Lists network tests.
    * 
    * @param request - ListNetTestResultsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2485,7 +2489,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of network tests.
+   * Lists network tests.
    * 
    * @param request - ListNetTestResultsRequest
    * @returns ListNetTestResultsResponse
@@ -2632,7 +2636,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries node group information in a cluster.
+   * Queries the node group information in a cluster.
    * 
    * @param request - ListNodeGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2675,7 +2679,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries node group information in a cluster.
+   * Queries the node group information in a cluster.
    * 
    * @param request - ListNodeGroupsRequest
    * @returns ListNodeGroupsResponse
@@ -2913,7 +2917,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restarts nodes.
+   * Restarts or starts a machine.
    * 
    * @param tmpReq - RebootNodesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2958,7 +2962,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restarts nodes.
+   * Restarts or starts a machine.
    * 
    * @param request - RebootNodesRequest
    * @returns RebootNodesResponse
@@ -3099,10 +3103,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports a fault for an abnormal node.
+   * Reports faults for abnormal nodes.
    * 
    * @remarks
-   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
    * 
    * @param request - ReportNodeStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3141,10 +3146,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports a fault for an abnormal node.
+   * Reports faults for abnormal nodes.
    * 
    * @remarks
-   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * 1. Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
+   * 2. When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.
    * 
    * @param request - ReportNodeStatusRequest
    * @returns ReportNodeStatusResponse
@@ -3155,10 +3161,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports issues with abnormal nodes.
+   * Reports node exceptions.
    * 
    * @remarks
-   * Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param tmpReq - ReportNodesStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3215,10 +3221,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports issues with abnormal nodes.
+   * Reports node exceptions.
    * 
    * @remarks
-   * Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.
+   * Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
    * 
    * @param request - ReportNodesStatusRequest
    * @returns ReportNodesStatusResponse
@@ -3229,7 +3235,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs a Shell script on one or more Lingjun nodes.
+   * Executes a shell script on one or more Lingjun nodes.
    * 
    * @param tmpReq - RunCommandRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3330,7 +3336,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Runs a Shell script on one or more Lingjun nodes.
+   * Executes a shell script on one or more Lingjun nodes.
    * 
    * @param request - RunCommandRequest
    * @returns RunCommandResponse
@@ -3341,7 +3347,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a file to one or more Lingjun nodes.
+   * Delivers a remote file to one or more Lingjun nodes.
    * 
    * @param tmpReq - SendFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3418,7 +3424,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sends a file to one or more Lingjun nodes.
+   * Delivers a remote file to one or more Lingjun nodes.
    * 
    * @param request - SendFileRequest
    * @returns SendFileResponse
@@ -3429,7 +3435,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales in a CC cluster.
+   * Scales in a Lingjun cluster.
    * 
    * @param tmpReq - ShrinkClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3474,7 +3480,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales in a CC cluster.
+   * Scales in a Lingjun cluster.
    * 
    * @param request - ShrinkClusterRequest
    * @returns ShrinkClusterResponse

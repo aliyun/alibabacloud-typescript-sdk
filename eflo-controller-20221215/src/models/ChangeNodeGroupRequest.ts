@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeNodeGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * false

@@ -129,6 +129,7 @@ export { ListVscsRequestTag } from './ListVscsRequest';
 export { ListVscsShrinkRequestTag } from './ListVscsShrinkRequest';
 export { ListVscsResponseBodyVscsTags } from './ListVscsResponseBody';
 export { ListVscsResponseBodyVscs } from './ListVscsResponseBody';
+export { ReimageNodesRequestNodesSystemDisk } from './ReimageNodesRequest';
 export { ReimageNodesRequestNodes } from './ReimageNodesRequest';
 export { ShrinkClusterRequestNodeGroupsHyperNodes } from './ShrinkClusterRequest';
 export { ShrinkClusterRequestNodeGroupsNodes } from './ShrinkClusterRequest';

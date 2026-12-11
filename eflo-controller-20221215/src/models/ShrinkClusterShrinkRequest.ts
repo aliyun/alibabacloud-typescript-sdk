@@ -13,7 +13,7 @@ export class ShrinkClusterShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. The default value is False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * False
@@ -21,7 +21,7 @@ export class ShrinkClusterShrinkRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The information about the node groups.
+   * The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).
    */
   nodeGroupsShrink?: string;
   static names(): { [key: string]: string } {

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
   /**
    * @remarks
-   * The packet category. Valid values:
+   * The data packet classification. Valid values:
    * 
-   * - **DOWNLINK_PACKET**: downlink packet.
-   * - **UPLINK_PACKET**: uplink packet.
+   * - **DOWNLINK_PACKET**: downlink packets
+   * - **UPLINK_PACKET**: uplink packets
    * 
    * @example
    * DOWNLINK_PACKET
@@ -16,7 +16,7 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
   category?: string;
   /**
    * @remarks
-   * The disk ID.
+   * The ID of the cloud disk.
    * 
    * @example
    * d-bp1564bcc2306uui4zpk
@@ -24,9 +24,40 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The performance level (PL) of the cloud disk when an ESSD is created as the system cloud disk. Settings:
-   * - PL0: A maximum of 10,000 random read/write IOPS per standard SSD.
-   * - PL1: A maximum of 50,000 random read/write IOPS per standard SSD.
+   * Indicates whether the system cloud disk is encrypted. Valid values:
+   * - true: The disk is encrypted.
+   * - false: The disk is not encrypted.
+   * 
+   * Default value: false.
+   * 
+   * 
+   * >Notice: When you create a cloud disk from an encrypted snapshot by using a shared encrypted image, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the recipient\"s key.
+   * 
+   * > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
+   * 
+   * @example
+   * false
+   */
+  encrypted?: boolean;
+  /**
+   * @remarks
+   * The KMS key ID corresponding to the system cloud disk.
+   * 
+   * If the Encrypted parameter is set to true and the KMSKeyId parameter is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+   * - In other cases, the service key is used by default.
+   * 
+   * @example
+   * 67d1dc19-663a-447e-9f0c-7bee2d30c8aa
+   */
+  KMSKeyId?: string;
+  /**
+   * @remarks
+   * The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+   * - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
    * 
    * @example
    * PL0
@@ -34,7 +65,7 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The disk size. Unit: GiB.
+   * The size of the cloud disk. Unit: GiB.
    * 
    * @example
    * 5
@@ -42,10 +73,10 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The disk type. Valid values:
+   * The type of the cloud disk. Valid values:
    * 
-   * - system: system cloud disk.
-   * - data: data cloud disk.
+   * - system: system cloud disk
+   * - data: data cloud disk
    * 
    * @example
    * system
@@ -55,6 +86,8 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
     return {
       category: 'Category',
       diskId: 'DiskId',
+      encrypted: 'Encrypted',
+      KMSKeyId: 'KMSKeyId',
       performanceLevel: 'PerformanceLevel',
       size: 'Size',
       type: 'Type',
@@ -65,6 +98,8 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
     return {
       category: 'string',
       diskId: 'string',
+      encrypted: 'boolean',
+      KMSKeyId: 'string',
       performanceLevel: 'string',
       size: 'number',
       type: 'string',
@@ -83,7 +118,7 @@ export class DescribeHyperNodeResponseBodyNodesDisks extends $dara.Model {
 export class DescribeHyperNodeResponseBodyNodesNetworks extends $dara.Model {
   /**
    * @remarks
-   * The bond interface name of the machine.
+   * The name of the network interface.
    * 
    * @example
    * bond0
@@ -123,7 +158,7 @@ export class DescribeHyperNodeResponseBodyNodesNetworks extends $dara.Model {
 export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
   /**
    * @remarks
-   * The disk information.
+   * The cloud disk information.
    */
   disks?: DescribeHyperNodeResponseBodyNodesDisks[];
   /**
@@ -136,7 +171,7 @@ export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
   hostname?: string;
   /**
    * @remarks
-   * The image ID.
+   * The ID of the image.
    * 
    * @example
    * i190297201669099844192
@@ -144,7 +179,7 @@ export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image name.
+   * The name of the image.
    * 
    * @example
    * Alinux3_x86_gu8xf_P_Host_D3_C7E3_550.127_Legacy_N_241230
@@ -157,7 +192,7 @@ export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
   networks?: DescribeHyperNodeResponseBodyNodesNetworks;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the node.
    * 
    * @example
    * e01-cn-zvp2tgykr0b
@@ -165,7 +200,7 @@ export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The node status.
+   * The status of the node.
    * 
    * @example
    * Using
@@ -237,7 +272,7 @@ export class DescribeHyperNodeResponseBodyNodes extends $dara.Model {
 export class DescribeHyperNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * i119982311660892626523
@@ -245,7 +280,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * Standard_Cluster
@@ -253,7 +288,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+   * The creation time in ISO 8601 format. The Z in the example indicates UTC.
    * 
    * @example
    * 2022-11-30T02:00:00.852Z
@@ -261,7 +296,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The expiration time. The time is in ISO 8601 format.
+   * The expiration time in ISO 8601 format.
    * 
    * @example
    * 2125-06-24T16:52:44.318000
@@ -269,7 +304,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * Indicates whether file storage mounting is supported.
+   * Indicates whether file system mounting is supported.
    * 
    * @example
    * True
@@ -293,7 +328,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The hypernode ID.
+   * The ID of the supernode.
    * 
    * @example
    * e01-cn-zvp2tgykr08
@@ -309,7 +344,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * ng-ec3c96ff0aa4c60d
@@ -317,7 +352,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node group name.
+   * The name of the node group.
    * 
    * @example
    * lisan-nodegroup
@@ -330,7 +365,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   nodes?: DescribeHyperNodeResponseBodyNodes[];
   /**
    * @remarks
-   * The hypernode status.
+   * The status of the supernode.
    * 
    * @example
    * Using
@@ -346,7 +381,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmxno4vh5****
@@ -354,7 +389,7 @@ export class DescribeHyperNodeResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The node status.
+   * The status of the node.
    * 
    * @example
    * Operating

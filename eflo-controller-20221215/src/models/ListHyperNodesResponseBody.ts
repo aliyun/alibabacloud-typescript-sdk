@@ -45,7 +45,7 @@ export class ListHyperNodesResponseBodyHyperNodesTags extends $dara.Model {
 export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * i115226661755786900341
@@ -53,7 +53,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * test-ack
@@ -69,7 +69,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format.
+   * The time when the hypernode was created. The time follows the ISO 8601 standard.
    * 
    * @example
    * 2025-07-09T10:41:56.577
@@ -77,7 +77,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+   * The time when the hypernode expires. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
    * 
    * @example
    * 2025-09-28T16:00:00Z
@@ -101,7 +101,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the hypernode.
    * 
    * @example
    * e01-cn-2r42tmj4z02
@@ -117,7 +117,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * @example
    * i121135081698451727812
@@ -125,7 +125,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node group.
+   * The name of the node group.
    * 
    * @example
    * l20c-0801
@@ -133,7 +133,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The hyper node status.
+   * The operating state of the hypernode.
    * 
    * @example
    * Using
@@ -141,7 +141,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   operatingState?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmwfm33rlt6zi
@@ -149,7 +149,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The node status.
+   * The status of the node.
    * 
    * @example
    * Extending
@@ -164,7 +164,7 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
   tags?: ListHyperNodesResponseBodyHyperNodesTags[];
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * i153333771756952392398
@@ -237,18 +237,17 @@ export class ListHyperNodesResponseBodyHyperNodes extends $dara.Model {
 export class ListHyperNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of nodes.
+   * The list of hypernodes.
    */
   hyperNodes?: ListHyperNodesResponseBodyHyperNodes[];
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
+   * The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
    * 
    * Default value:
    * 
-   * - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-   * 
-   * - If this parameter is set to a value greater than 100, the default value is 100.
+   * - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+   * - If the Settings value is greater than 100, the default value is 100.
    * 
    * @example
    * 20
@@ -256,7 +255,7 @@ export class ListHyperNodesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The NextToken for the next page. Include this value when requesting the next page.
+   * The token used to query the next page. Include this value in the request to query the next page.
    * 
    * @example
    * 7ed93fda-5e7f-436a-ae5a-bd8e6b04e36b

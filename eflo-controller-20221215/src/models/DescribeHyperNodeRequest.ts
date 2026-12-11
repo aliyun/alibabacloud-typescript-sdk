@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHyperNodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The hypernode ID.
+   * The ID of the supernode.
    * 
    * This parameter is required.
    * 

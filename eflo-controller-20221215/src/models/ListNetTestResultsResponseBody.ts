@@ -76,7 +76,7 @@ export class ListNetTestResultsResponseBodyNetTestResultsCommTest extends $dara.
   model?: string;
   /**
    * @remarks
-   * The communication library test category. Valid values: ACCL or NCCL.
+   * The communication library test type. Valid values: ACCL and NCCL.
    * 
    * @example
    * ACCL
@@ -175,7 +175,7 @@ export class ListNetTestResultsResponseBodyNetTestResultsDelayTestHosts extends 
 export class ListNetTestResultsResponseBodyNetTestResultsDelayTest extends $dara.Model {
   /**
    * @remarks
-   * The resources.
+   * The list of resources.
    */
   hosts?: ListNetTestResultsResponseBodyNetTestResultsDelayTestHosts[];
   static names(): { [key: string]: string } {
@@ -330,7 +330,7 @@ export class ListNetTestResultsResponseBodyNetTestResultsTrafficTest extends $da
   clients?: ListNetTestResultsResponseBodyNetTestResultsTrafficTestClients[];
   /**
    * @remarks
-   * The duration of the workflow task. Unit: seconds.
+   * The duration of the workflow task, in seconds.
    * 
    * @example
    * 1
@@ -338,7 +338,7 @@ export class ListNetTestResultsResponseBodyNetTestResultsTrafficTest extends $da
   duration?: number;
   /**
    * @remarks
-   * Specifies whether GPUDirect RDMA is enabled. Valid values: True and False. This parameter is returned only when the protocol is RDMA. This field is empty when the protocol is TCP.
+   * Indicates whether GDR is enabled when the protocol is RDMA. Valid values: True and False. This field is empty when the protocol is TCP.
    * 
    * @example
    * True
@@ -346,7 +346,7 @@ export class ListNetTestResultsResponseBodyNetTestResultsTrafficTest extends $da
   GDR?: string;
   /**
    * @remarks
-   * The network protocol. Valid values: RDMA or TCP.
+   * The network protocol. Valid values: RDMA and TCP.
    * 
    * @example
    * TCP
@@ -354,20 +354,20 @@ export class ListNetTestResultsResponseBodyNetTestResultsTrafficTest extends $da
   protocol?: string;
   /**
    * @remarks
-   * The number of concurrent connections for TCP tests, or the QP value for RDMA tests.
+   * The number of concurrent connections for the test when the protocol is TCP, or the configured QP value when the protocol is RDMA.
    * 
    * @example
-   * RDMA
+   * 3
    */
   QP?: number;
   /**
    * @remarks
-   * The servers. This field is empty when the traffic model (TrafficModel) is Fullmesh.
+   * The servers. This field is empty if the traffic model is Fullmesh.
    */
   servers?: ListNetTestResultsResponseBodyNetTestResultsTrafficTestServers[];
   /**
    * @remarks
-   * The traffic model. Valid values: MTON or Fullmesh.
+   * The traffic model. Valid values: MTON and Fullmesh.
    * 
    * @example
    * Fullmesh
@@ -431,12 +431,12 @@ export class ListNetTestResultsResponseBodyNetTestResults extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The communication library test information. This parameter is required when the test type is communication library test.
+   * The communication library test information. This field is populated when the traffic test type is communication library test.
    */
   commTest?: ListNetTestResultsResponseBodyNetTestResultsCommTest;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
    * 
    * @example
    * 2024-01-19T02:18:12Z
@@ -444,12 +444,12 @@ export class ListNetTestResultsResponseBodyNetTestResults extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The latency test information. This parameter is returned when the network test type is latency test.
+   * The delay test information. This field is populated when the network test type is delay test.
    */
   delayTest?: ListNetTestResultsResponseBodyNetTestResultsDelayTest;
   /**
    * @remarks
-   * The completion time. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The completion time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
    * 
    * @example
    * 2024-10-30T02:07Z
@@ -481,10 +481,10 @@ export class ListNetTestResultsResponseBodyNetTestResults extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * The network test task status. Valid values:</br>
-   * ● InProgress: The test is in progress.</br>
-   * ● Finished: The test is complete.</br>
-   * ● Failed: The test failed.
+   * The status of the network test task. Valid values:</br>
+   * - InProgress: The test is in progress.</br>
+   * - Finished: The test is completed.</br>
+   * - Failed: The test failed.
    * 
    * @example
    * InProgress
@@ -500,7 +500,7 @@ export class ListNetTestResultsResponseBodyNetTestResults extends $dara.Model {
   testId?: string;
   /**
    * @remarks
-   * The traffic test information. This parameter is returned when the network test type is traffic test.
+   * The traffic test information. This field is populated when the network test type is traffic test.
    */
   trafficTest?: ListNetTestResultsResponseBodyNetTestResultsTrafficTest;
   static names(): { [key: string]: string } {
@@ -558,13 +558,13 @@ export class ListNetTestResultsResponseBodyNetTestResults extends $dara.Model {
 export class ListNetTestResultsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
+   * The maximum number of entries per page for paging in a paged query. Maximum value: 100.
    * 
    * Default value:
    * 
-   * - If this parameter is not specified or is set to a value less than 20, the default value is 20.
+   * - If you do not specify the Settings or the specified Settings value is less than 20, the default value is 20.
    * 
-   * - If this parameter is set to a value greater than 100, the default value is 100.
+   * - If the specified Settings value is greater than 100, the default value is 100.
    * 
    * @example
    * 20
@@ -572,12 +572,12 @@ export class ListNetTestResultsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The node list.
+   * The list of nodes.
    */
   netTestResults?: ListNetTestResultsResponseBodyNetTestResults[];
   /**
    * @remarks
-   * The NextToken for the next page. Include this value when requesting the next page.
+   * The next token. Include this value in the request to query the next page of results.
    * 
    * @example
    * 3a6b93229825ac667104463b5679****

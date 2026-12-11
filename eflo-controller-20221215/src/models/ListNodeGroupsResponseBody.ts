@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * i113952461729854708648
@@ -13,7 +13,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * wzq-exclusivelite-71
@@ -21,7 +21,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format.
+   * The creation time in ISO 8601 format.
    * 
    * @example
    * 2024-02-27T13:16:31.599
@@ -45,7 +45,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   fileSystemMountEnabled?: boolean;
   /**
    * @remarks
-   * The group ID.
+   * The ID of the group.
    * 
    * @example
    * 238276221
@@ -53,7 +53,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
-   * The group name.
+   * The name of the group.
    * 
    * @example
    * backend-group
@@ -61,7 +61,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The image ID.
+   * The ID of the image.
    * 
    * @example
    * i194015071707321240258
@@ -69,7 +69,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image name.
+   * The name of the image.
    * 
    * @example
    * CentOS_7.9_x86_64_FULL_20221110
@@ -77,7 +77,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The machine type.
+   * The instance type.
    * 
    * @example
    * efg1.nvga1n
@@ -93,7 +93,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   nodeCount?: number;
   /**
    * @remarks
-   * The update time. The time is in ISO 8601 format.
+   * The update time in ISO 8601 format.
    * 
    * @example
    * 2023-09-22T00:03:05.114
@@ -101,7 +101,7 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * Indicates whether GPU virtualization splitting is supported.
+   * Indicates whether vGPU splitting is supported.
    * 
    * @example
    * false
@@ -165,12 +165,12 @@ export class ListNodeGroupsResponseBodyGroups extends $dara.Model {
 export class ListNodeGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The cluster group information.
+   * The node group information of the cluster.
    */
   groups?: ListNodeGroupsResponseBodyGroups[];
   /**
    * @remarks
-   * The NextToken for the next page. Include this return value when requesting the next page.
+   * The pagination token for the next page. Include this value in the request to retrieve the next page.
    * 
    * @example
    * 563d42ae0b17572449ec8c97f7f66069

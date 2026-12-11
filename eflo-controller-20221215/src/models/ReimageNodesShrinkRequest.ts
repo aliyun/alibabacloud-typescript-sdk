@@ -13,7 +13,7 @@ export class ReimageNodesShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class ReimageNodesShrinkRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The list of nodes.
+   * The list of nodes. The node IDs must belong to created Lingjun nodes. You can obtain the node IDs by calling the ListClusterNodes or ListFreeNodes operation.
    */
   nodesShrink?: string;
   /**

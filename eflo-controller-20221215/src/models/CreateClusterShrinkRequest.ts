@@ -45,15 +45,15 @@ export class CreateClusterShrinkRequestTag extends $dara.Model {
 export class CreateClusterShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster description.
+   * The description of the cluster.
    * 
    * @example
-   * 标准集群测试
+   * Standard cluster test
    */
   clusterDescription?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * Standard_Cluster
@@ -61,7 +61,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The cluster type.
+   * The type of the cluster.
    * 
    * @example
    * Lite
@@ -82,7 +82,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * False
@@ -100,7 +100,7 @@ export class CreateClusterShrinkRequest extends $dara.Model {
   nimizVSwitchesShrink?: string;
   /**
    * @remarks
-   * The list of node groups.
+   * The list of node groups. This parameter is actually required. If it is not provided, the API returns InvalidParameter (NodeGroups field required).
    */
   nodeGroupsShrink?: string;
   /**

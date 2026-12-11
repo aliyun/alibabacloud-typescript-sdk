@@ -13,7 +13,7 @@ export class RebootNodesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * i158475611663639202234

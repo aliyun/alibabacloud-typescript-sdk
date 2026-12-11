@@ -13,7 +13,7 @@ export class DescribeDiagnosticResultResponseBody extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The time when the device was created. The time is in ISO 8601 format.
+   * The time when the device was created. The time follows the ISO 8601 format.
    * 
    * @example
    * 2024-06-15T10:17:56
@@ -34,7 +34,7 @@ export class DescribeDiagnosticResultResponseBody extends $dara.Model {
   diagnosticResults?: any[];
   /**
    * @remarks
-   * The diagnostic status.
+   * The diagnostic state.
    * 
    * @example
    * Fault
@@ -50,7 +50,7 @@ export class DescribeDiagnosticResultResponseBody extends $dara.Model {
   diagnosticType?: string;
   /**
    * @remarks
-   * The time when the node exception ended. The time is in ISO 8601 format with a time zone, in the yyyy-MM-ddTHH:mm:ss+0800 format.
+   * The time when the node exception ended. The time follows the ISO 8601 standard and includes the time zone. The format is yyyy-MM-ddTHH:mm:ss+0800.
    * 
    * @example
    * 2024-06-11T10:00:30

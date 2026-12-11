@@ -21,7 +21,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The Linux syslog standard field.
+   * The standard Linux syslog facility field.
    * 
    * @example
    * kern
@@ -61,7 +61,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The Linux syslog standard field.
+   * The standard Linux syslog facility field.
    * 
    * @example
    * warning
@@ -85,7 +85,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The Linux syslog standard field.
+   * The standard Linux syslog facility field.
    * 
    * @example
    * kernel
@@ -93,7 +93,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   syslogtag?: string;
   /**
    * @remarks
-   * The tag for the hostname.
+   * The hostname tag.
    * 
    * @example
    * damo-m53kr8kd-0008
@@ -101,7 +101,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   tagHostname?: string;
   /**
    * @remarks
-   * The tag for the pack ID.
+   * The pack ID tag.
    * 
    * @example
    * D990314D3C25D7E8-1080
@@ -109,7 +109,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   tagPackId?: string;
   /**
    * @remarks
-   * The tag for the path.
+   * The path tag.
    * 
    * @example
    * /var/log/kern
@@ -117,7 +117,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   tagPath?: string;
   /**
    * @remarks
-   * The tag for the receive time. Specify a UNIX timestamp in seconds.
+   * The receive time tag. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1687363348
@@ -125,7 +125,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   tagReceiveTime?: string;
   /**
    * @remarks
-   * The tag for the user-defined ID.
+   * The user-defined ID tag.
    * 
    * @example
    * application_b
@@ -133,7 +133,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   tagUserDefinedId?: string;
   /**
    * @remarks
-   * The time in UNIX timestamp format.
+   * The UNIX timestamp.
    * 
    * @example
    * 1687363346
@@ -141,7 +141,7 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
   time?: string;
   /**
    * @remarks
-   * The topic, which is logserver or log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
+   * The topic. Valid values: logserver and log2sls. Both are syslog servers. logserver collects logs over TCP, and log2sls collects logs over UDP.
    * 
    * @example
    * logserver
@@ -205,12 +205,12 @@ export class ListSyslogsResponseBodyLogs extends $dara.Model {
 export class ListSyslogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paginated list of log objects.
+   * The paginated list of logs.
    */
   logs?: ListSyslogsResponseBodyLogs[];
   /**
    * @remarks
-   * The NextToken for the next page. Include this value in the request to retrieve the next page of results.
+   * The token for the next page. Include this value to request the next page of data.
    * 
    * @example
    * 563d42ae0b17572449ec8c97f7f66069

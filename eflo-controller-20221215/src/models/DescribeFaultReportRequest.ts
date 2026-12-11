@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFaultReportRequest extends $dara.Model {
   /**
    * @remarks
-   * The report ID.
+   * The ID of the fault report.
    * 
    * This parameter is required.
    * 

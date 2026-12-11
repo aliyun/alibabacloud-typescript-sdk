@@ -21,10 +21,10 @@ export class ReportNodeStatusResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The fault report ID.
+   * The fault report ID. When multiple nodes are reported at a time, multiple fault report IDs are returned and separated by commas. The order of the IDs is consistent with the order of the nodes in the request.
    * 
    * @example
-   * 156837191934
+   * 156837191934,156837191935
    */
   reportId?: string;
   /**

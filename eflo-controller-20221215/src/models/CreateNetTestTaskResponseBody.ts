@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateNetTestTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * Id of the request
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE*****
@@ -13,7 +13,7 @@ export class CreateNetTestTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the network test task. This ID is the unique identifier for the task.
+   * The ID of the started test task, which is the unique identifier of the network test task.
    * 
    * @example
    * dr-uf6i0tv2refv8wz*****

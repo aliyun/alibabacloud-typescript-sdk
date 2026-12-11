@@ -21,17 +21,17 @@ export class CreateNetTestTaskShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * Specify this parameter if NetTestType is set to CommTest.
+   * The communication test configurations. This field is required when the network test type is communication library testing.
    */
   commTestShrink?: string;
   /**
    * @remarks
-   * Specify this parameter if NetTestType is set to DelayTest.
+   * The delay test configurations. This field is required when the network test type is latency testing.
    */
   delayTestShrink?: string;
   /**
    * @remarks
-   * The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+   * The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
    * 
    * @example
    * DelayTest
@@ -39,7 +39,7 @@ export class CreateNetTestTaskShrinkRequest extends $dara.Model {
   netTestType?: string;
   /**
    * @remarks
-   * The network mode.
+   * The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
    * 
    * @example
    * 2
@@ -47,7 +47,7 @@ export class CreateNetTestTaskShrinkRequest extends $dara.Model {
   networkMode?: string;
   /**
    * @remarks
-   * The test port number.
+   * The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
    * 
    * @example
    * 23604
@@ -55,7 +55,7 @@ export class CreateNetTestTaskShrinkRequest extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * This field is empty if TrafficModel is set to Fullmesh.
+   * The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
    */
   trafficTestShrink?: string;
   static names(): { [key: string]: string } {

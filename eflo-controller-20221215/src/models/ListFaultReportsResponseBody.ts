@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFaultReportsResponseBodyReports extends $dara.Model {
   /**
    * @remarks
-   * The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the fault report was created. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-11-07 17:41:33
@@ -21,7 +21,15 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The diagnosis type.
+   * The fault type in the diagnosis result. The value is in Chinese for the China site and in English for the international site.
+   * 
+   * @example
+   * 主板故障
+   */
+  diagnosisResult?: string;
+  /**
+   * @remarks
+   * The type of diagnosis.
    * 
    * @example
    * QUICK
@@ -29,7 +37,7 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
   diagnosisType?: string;
   /**
    * @remarks
-   * The time when the fault report was resolved. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the processing of the fault report was completed. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-11-07 17:41:33
@@ -37,7 +45,7 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the node.
    * 
    * @example
    * e01-3A244BE3
@@ -45,7 +53,7 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The fault report ID.
+   * The ID of the fault report.
    * 
    * @example
    * 100184932123
@@ -63,6 +71,7 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
     return {
       createTime: 'CreateTime',
       description: 'Description',
+      diagnosisResult: 'DiagnosisResult',
       diagnosisType: 'DiagnosisType',
       finishTime: 'FinishTime',
       nodeId: 'NodeId',
@@ -75,6 +84,7 @@ export class ListFaultReportsResponseBodyReports extends $dara.Model {
     return {
       createTime: 'string',
       description: 'string',
+      diagnosisResult: 'string',
       diagnosisType: 'string',
       finishTime: 'string',
       nodeId: 'string',
@@ -103,7 +113,7 @@ export class ListFaultReportsResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The pagination token.
+   * The NextToken pagination parameter.
    * 
    * @example
    * DA4F08D
@@ -111,12 +121,12 @@ export class ListFaultReportsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The fault report details.
+   * The report details.
    */
   reports?: ListFaultReportsResponseBodyReports[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DA4F08D4-DA54-5407-84B9-108C71D75B17

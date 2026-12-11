@@ -61,7 +61,7 @@ export class ListClusterHyperNodesResponseBodyHyperNodes extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The machine expiration time. The time is in ISO 8601 format. The Z in the example indicates UTC.
+   * The expiration time of the machine. The time is in ISO 8601 format. The Z in the example indicates UTC.
    * 
    * @example
    * 2025-04-19T02:32:48Z
@@ -69,7 +69,7 @@ export class ListClusterHyperNodesResponseBodyHyperNodes extends $dara.Model {
   expireTime?: string;
   /**
    * @remarks
-   * Indicates whether file storage mounting is supported.
+   * Specifies whether file system mounting is supported.
    * 
    * @example
    * False
@@ -93,7 +93,7 @@ export class ListClusterHyperNodesResponseBodyHyperNodes extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The node ID.
+   * The hypernode ID.
    * 
    * @example
    * e01-cn-2r42tmj4z02
@@ -125,7 +125,7 @@ export class ListClusterHyperNodesResponseBodyHyperNodes extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The hypernode status.
+   * The hypernode operating state.
    * 
    * @example
    * Using
@@ -237,12 +237,12 @@ export class ListClusterHyperNodesResponseBodyHyperNodes extends $dara.Model {
 export class ListClusterHyperNodesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The node list.
+   * The hypernode list.
    */
   hyperNodes?: ListClusterHyperNodesResponseBodyHyperNodes[];
   /**
    * @remarks
-   * The pagination token returned in this call.
+   * The query token returned by the current call.
    * 
    * @example
    * 563d42ae0b17572449ec8c97f7f66069

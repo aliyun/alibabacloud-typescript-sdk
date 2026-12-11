@@ -13,15 +13,17 @@ export class CreateSessionRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The type of the session corresponding to the session package.
+   * The session type of the session package.
    * 
    * @example
-   * Sol
+   * N Two types:
+   * Sol: Serial port-based [default]
+   * Assistant: Cloud Assistant-based
    */
   sessionType?: string;
   /**
    * @remarks
-   * The start time. The value is a 13-digit timestamp.
+   * The start time, which is a 13-digit timestamp.
    * 
    * @example
    * 1669340937156

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDiagnosticResultsResponseBodyDiagnosticResults extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * i11857814169474524****
@@ -13,7 +13,7 @@ export class ListDiagnosticResultsResponseBodyDiagnosticResults extends $dara.Mo
   clusterId?: string;
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * pjlab-lingjun
@@ -21,7 +21,7 @@ export class ListDiagnosticResultsResponseBodyDiagnosticResults extends $dara.Mo
   clusterName?: string;
   /**
    * @remarks
-   * The time when the diagnostic task was created. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The time when the diagnostic task was created. The time follows the ISO 8601 standard. Z in the example indicates UTC.
    * 
    * @example
    * 2024-01-15T02:01:12Z
@@ -53,7 +53,7 @@ export class ListDiagnosticResultsResponseBodyDiagnosticResults extends $dara.Mo
   diagResult?: string;
   /**
    * @remarks
-   * The time when the diagnostic task was completed. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The time when the diagnostic task was completed. The time follows the ISO 8601 standard. Z in the example indicates UTC.
    * 
    * @example
    * 2024-10-16T02:04Z
@@ -61,7 +61,7 @@ export class ListDiagnosticResultsResponseBodyDiagnosticResults extends $dara.Mo
   finishedTime?: string;
   /**
    * @remarks
-   * The resource ID.
+   * The ID of the resource.
    * 
    * @example
    * e01-cn-bl03ofg6****
@@ -130,13 +130,7 @@ export class ListDiagnosticResultsResponseBody extends $dara.Model {
   diagnosticResults?: ListDiagnosticResultsResponseBodyDiagnosticResults[];
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
-   * 
-   * Default value:
-   * 
-   * - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-   * 
-   * - If this parameter is set to a value greater than 100, the default value is 100.
+   * The maximum number of entries to return on each page during paging in a paged query. Valid values: 1 to 100. If you do not specify this parameter in the Settings, the default value is 10. If the specified value is greater than 100, the value 100 is used.
    * 
    * @example
    * 20
@@ -144,7 +138,7 @@ export class ListDiagnosticResultsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The NextToken for the next page. Include this value when you request the next page.
+   * The NextToken value for the next page. Include this value in the request to query the next page.
    * 
    * @example
    * a3f2224a5ec7224116c4f5246120****
@@ -152,7 +146,7 @@ export class ListDiagnosticResultsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * AC4F0004-7BCE-52E0-891B-CAC7D64E3368

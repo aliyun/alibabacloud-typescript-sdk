@@ -90,7 +90,7 @@ export class ListVscsResponseBodyVscs extends $dara.Model {
   vscName?: string;
   /**
    * @remarks
-   * The type of the VSC. Valid values: \\`primary\\` and \\`standard\\`.
+   * The type of the VSC. Valid values: \`primary\` and \`standard\`.
    * 
    * @example
    * primary
@@ -135,7 +135,7 @@ export class ListVscsResponseBodyVscs extends $dara.Model {
 export class ListVscsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * This parameter is not returned. Use the \\`TotalCount\\` parameter instead.
+   * This parameter is not returned. Use the \`TotalCount\` parameter instead.
    * 
    * @example
    * 0

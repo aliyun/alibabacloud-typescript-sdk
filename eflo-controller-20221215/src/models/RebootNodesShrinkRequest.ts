@@ -13,7 +13,7 @@ export class RebootNodesShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to allow skipping failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * False
@@ -21,7 +21,7 @@ export class RebootNodesShrinkRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The nodes.
+   * The list of nodes.
    */
   nodesShrink?: string;
   static names(): { [key: string]: string } {

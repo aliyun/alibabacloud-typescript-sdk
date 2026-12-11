@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeFaultReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The access denial details.
    * 
    * @example
    * None
@@ -29,6 +29,14 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
+   * The fault type in the diagnosis result. The value is displayed in Chinese on the China site and in English on the international site.
+   * 
+   * @example
+   * Motherboard failure
+   */
+  diagnosisResult?: string;
+  /**
+   * @remarks
    * The diagnosis type.
    * 
    * @example
@@ -45,7 +53,7 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The time when the fault report was processed. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The time when the fault report was completed. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2025-11-07 17:41:33
@@ -53,7 +61,7 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The report ID.
+   * The ID of the fault report.
    * 
    * @example
    * 100184932123
@@ -61,7 +69,7 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * DA4F08D4-DA54-5407-84B9-108C71D75B17
@@ -80,6 +88,7 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
       accessDeniedDetail: 'AccessDeniedDetail',
       createTime: 'CreateTime',
       description: 'Description',
+      diagnosisResult: 'DiagnosisResult',
       diagnosisType: 'DiagnosisType',
       errorMessage: 'ErrorMessage',
       finishTime: 'FinishTime',
@@ -94,6 +103,7 @@ export class DescribeFaultReportResponseBody extends $dara.Model {
       accessDeniedDetail: 'string',
       createTime: 'string',
       description: 'string',
+      diagnosisResult: 'string',
       diagnosisType: 'string',
       errorMessage: 'string',
       finishTime: 'string',

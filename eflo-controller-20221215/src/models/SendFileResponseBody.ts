@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SendFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the execution.
+   * The command execution ID.
    * 
    * @example
    * t-hz03la52z1zkvls

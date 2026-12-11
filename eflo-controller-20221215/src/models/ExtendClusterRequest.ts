@@ -13,7 +13,7 @@ export class ExtendClusterRequestIpAllocationPolicyBondPolicyBonds extends $dara
   name?: string;
   /**
    * @remarks
-   * The cluster subnet from which the IP address is allocated.
+   * The source cluster subnet for IP addresses.
    * 
    * @example
    * subnet-3od2fe
@@ -93,7 +93,7 @@ export class ExtendClusterRequestIpAllocationPolicyMachineTypePolicyBonds extend
   name?: string;
   /**
    * @remarks
-   * The cluster subnet from which the IP address is allocated.
+   * The source cluster subnet for IP addresses.
    * 
    * @example
    * subnet-fdo3dv
@@ -173,7 +173,7 @@ export class ExtendClusterRequestIpAllocationPolicyNodePolicyBonds extends $dara
   name?: string;
   /**
    * @remarks
-   * The cluster subnet from which the IP address is allocated.
+   * The source cluster subnet for IP addresses.
    * 
    * @example
    * subnet-fdo3dv
@@ -305,7 +305,7 @@ export class ExtendClusterRequestIpAllocationPolicy extends $dara.Model {
 export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable burst (performance burst).
+   * Specifies whether to enable burstable performance.
    * 
    * @example
    * false
@@ -313,9 +313,9 @@ export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The cloud disk type. Valid values:
+   * The disk category. Valid values:
    * 
-   *  - cloud_essd: Enterprise SSD (ESSD) cloud disk.
+   *  - cloud_essd: ESSD.
    * 
    * @example
    * cloud_essd
@@ -331,9 +331,52 @@ export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   deleteWithNode?: boolean;
   /**
    * @remarks
-   * The performance level (PL) of the ESSD cloud disk used as a system cloud disk. Valid values:
-   * - PL0: A maximum of 10,000 random read/write IOPS per disk.
-   * - PL1: A maximum of 50,000 random read/write IOPS per disk.
+   * The device name of the data cloud disk. This parameter applies only to full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use full image scaling:
+   * 
+   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image. The content is consistent with the source image data cloud disks.
+   * - If the data cloud disk is explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+   * - If the data cloud disk Device is explicitly specified but does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+   * - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+   * - If the data cloud disk Device is explicitly specified and matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The data cloud disks specified by the user correspond one-to-one with the source image data cloud disks. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, HTTP status code 417 and the error message "Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\"" are returned.
+   * - Total number of data cloud disks = Number of data cloud disks mounted on the node + Number of data cloud disks restored from the image. For standard cloud disk groups, the maximum is 16. If CPFS is enabled, the maximum is 4.
+   * 
+   * @example
+   * /dev/xvdb
+   */
+  device?: string;
+  /**
+   * @remarks
+   * Specifies whether to encrypt the data cloud disk. Valid values:
+   * - true: Encrypted.
+   * - false: Not encrypted.
+   * 
+   * Default value: false.
+   * 
+   * <notice>When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.</notice>
+   * 
+   * @example
+   * false
+   */
+  encrypted?: boolean;
+  /**
+   * @remarks
+   * The KMS key ID for the data cloud disk.
+   * 
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot: The encryption key used by the snapshot is used by default.
+   * - If the cloud disk is created from a shared encrypted snapshot: The service key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled: The specified account-level key is used by default.
+   * - In other cases: The service key is used by default.
+   * 
+   * @example
+   * 69dfe996-ae32-4d61-a4aa-914aff3fc3a0
+   */
+  KMSKeyId?: string;
+  /**
+   * @remarks
+   * The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+   * - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
    * 
    * @example
    * PL1
@@ -341,7 +384,7 @@ export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
   performanceLevel?: string;
   /**
    * @remarks
-   * The provisioned performance of read/write IOPS for the ESSD AutoPL cloud disk (per disk).
+   * The read and write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.
    * 
    * @example
    * 9600
@@ -360,6 +403,9 @@ export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
       burstingEnabled: 'BurstingEnabled',
       category: 'Category',
       deleteWithNode: 'DeleteWithNode',
+      device: 'Device',
+      encrypted: 'Encrypted',
+      KMSKeyId: 'KMSKeyId',
       performanceLevel: 'PerformanceLevel',
       provisionedIops: 'ProvisionedIops',
       size: 'Size',
@@ -371,6 +417,9 @@ export class ExtendClusterRequestNodeGroupsHyperNodesDataDisk extends $dara.Mode
       burstingEnabled: 'boolean',
       category: 'string',
       deleteWithNode: 'boolean',
+      device: 'string',
+      encrypted: 'boolean',
+      KMSKeyId: 'string',
       performanceLevel: 'string',
       provisionedIops: 'number',
       size: 'number',
@@ -402,7 +451,7 @@ export class ExtendClusterRequestNodeGroupsHyperNodes extends $dara.Model {
   hostname?: string;
   /**
    * @remarks
-   * The hyper node ID.
+   * The hypernode ID.
    * 
    * @example
    * e01-cn-2r42tmj4z02
@@ -413,7 +462,7 @@ export class ExtendClusterRequestNodeGroupsHyperNodes extends $dara.Model {
    * The logon password.
    * 
    * @example
-   * ***
+   * Demo****123!
    */
   loginPassword?: string;
   /**
@@ -519,7 +568,7 @@ export class ExtendClusterRequestNodeGroupsNodeTag extends $dara.Model {
 export class ExtendClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable burst (performance burst).
+   * Specifies whether to enable burstable performance.
    * 
    * @example
    * true
@@ -527,7 +576,7 @@ export class ExtendClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
   burstingEnabled?: boolean;
   /**
    * @remarks
-   * The type.
+   * The disk category.
    * 
    * @example
    * cloud_essd
@@ -541,6 +590,49 @@ export class ExtendClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
    * true
    */
   deleteWithNode?: boolean;
+  /**
+   * @remarks
+   * The device name of the data cloud disk. This parameter applies only to full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use full image scaling:
+   * 
+   * - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image. The content is consistent with the source image data cloud disks.
+   * - If the data cloud disk is explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+   * - If the data cloud disk Device is explicitly specified but does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the data cloud disk parameters provided by the user.
+   * - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+   * - If the data cloud disk Device is explicitly specified and matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The data cloud disks specified by the user correspond one-to-one with the source image data cloud disks. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, HTTP status code 417 and the error message "Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\"" are returned.
+   * - Total number of data cloud disks = Number of data cloud disks mounted on the node + Number of data cloud disks restored from the image. For standard cloud disk groups, the maximum is 16. If CPFS is enabled, the maximum is 4.
+   * 
+   * @example
+   * /dev/xvdb
+   */
+  device?: string;
+  /**
+   * @remarks
+   * Specifies whether to encrypt the data cloud disk. Valid values:
+   * - true: Encrypted.
+   * - false: Not encrypted.
+   * 
+   * Default value: false.
+   * 
+   * <notice>When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.</notice>
+   * 
+   * @example
+   * false
+   */
+  encrypted?: boolean;
+  /**
+   * @remarks
+   * The KMS key ID for the data cloud disk.
+   * 
+   * If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot: The encryption key used by the snapshot is used by default.
+   * - If the cloud disk is created from a shared encrypted snapshot: The service key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled: The specified account-level key is used by default.
+   * - In other cases: The service key is used by default.
+   * 
+   * @example
+   * 719e7359-1a44-4bab-a520-6d4648b610d0
+   */
+  KMSKeyId?: string;
   /**
    * @remarks
    * The performance parameter of the data cloud disk.
@@ -570,6 +662,9 @@ export class ExtendClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
       burstingEnabled: 'BurstingEnabled',
       category: 'Category',
       deleteWithNode: 'DeleteWithNode',
+      device: 'Device',
+      encrypted: 'Encrypted',
+      KMSKeyId: 'KMSKeyId',
       performanceLevel: 'PerformanceLevel',
       provisionedIops: 'ProvisionedIops',
       size: 'Size',
@@ -581,6 +676,9 @@ export class ExtendClusterRequestNodeGroupsNodesDataDisk extends $dara.Model {
       burstingEnabled: 'boolean',
       category: 'string',
       deleteWithNode: 'boolean',
+      device: 'string',
+      encrypted: 'boolean',
+      KMSKeyId: 'string',
       performanceLevel: 'string',
       provisionedIops: 'number',
       size: 'number',
@@ -615,7 +713,7 @@ export class ExtendClusterRequestNodeGroupsNodes extends $dara.Model {
    * The logon password.
    * 
    * @example
-   * ***
+   * Demo****123!
    */
   loginPassword?: string;
   /**
@@ -689,7 +787,7 @@ export class ExtendClusterRequestNodeGroupsNodes extends $dara.Model {
 export class ExtendClusterRequestNodeGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of nodes to purchase. Valid values: 0 to 500. If Amount is set to 0, no nodes are purchased and existing nodes are used for scale-out. If Amount is set to a value from 1 to 500, the specified number of nodes are purchased and used for scale-out. Default value: 0.
+   * The number of nodes to purchase. Valid values: 0 to 500. If the Amount parameter is set to 0, no nodes are purchased, and existing nodes are used for scaling. If the Amount parameter is set to a value from 1 to 500, a specified number of nodes are purchased and used for scaling. Default value: 0.
    * 
    * @example
    * 4
@@ -697,7 +795,7 @@ export class ExtendClusterRequestNodeGroups extends $dara.Model {
   amount?: number;
   /**
    * @remarks
-   * Specifies whether to enable auto-renewal for the purchased nodes. This parameter takes effect when Amount is not 0 and ChargeType is set to PREPAY or POSTPAY. Valid values: True: Enable auto-renewal. False: Disable auto-renewal. Default value: False.
+   * Specifies whether to enable auto-renewal for the purchased node. This parameter takes effect only when the Amount parameter is not set to 0 and the ChargeType parameter is set to PREPAY or POSTPAY. Valid values: True: Auto-renewal is enabled. False: Auto-renewal is disabled. Default value: False.
    * 
    * @example
    * True
@@ -705,7 +803,7 @@ export class ExtendClusterRequestNodeGroups extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The billing method of the nodes. This parameter does not take effect when Amount is set to 0. Valid values: PREPAY: subscription. POSTPAY: pay-as-you-go. Default value: PREPAY.
+   * The billing method of the node. This parameter does not take effect when the Amount parameter is set to 0. Valid values: PREPAY: subscription; POSTPAY: pay-as-you-go. Default value: PREPAY.
    * 
    * @example
    * PostPaid
@@ -713,17 +811,17 @@ export class ExtendClusterRequestNodeGroups extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The hostnames of the purchased nodes. This parameter does not take effect when Amount is set to 0.
+   * The hostnames of the purchased nodes. This parameter does not take effect when the Amount parameter is set to 0.
    */
   hostnames?: string[];
   /**
    * @remarks
-   * The list of hyper nodes.
+   * The list of hypernodes.
    */
   hyperNodes?: ExtendClusterRequestNodeGroupsHyperNodes[];
   /**
    * @remarks
-   * The logon password of the purchased nodes. This parameter does not take effect when Amount is set to 0.
+   * The logon password of the purchased node. This parameter does not take effect when the Amount parameter is set to 0.
    * 
    * @example
    * skkO(*89Y
@@ -749,7 +847,7 @@ export class ExtendClusterRequestNodeGroups extends $dara.Model {
   nodes?: ExtendClusterRequestNodeGroupsNodes[];
   /**
    * @remarks
-   * The subscription duration of the purchased nodes. Unit: months. Valid values: 1, 6, 12, 24, 36, and 48. This parameter takes effect when Amount is not 0 and ChargeType is set to PREPAY.
+   * The subscription period of the node. Unit: months. Valid values: 1, 6, 12, 24, 36, and 48. This parameter takes effect only when the Amount parameter is not set to 0 and the ChargeType parameter is set to PREPAY.
    * 
    * @example
    * 6
@@ -765,7 +863,7 @@ export class ExtendClusterRequestNodeGroups extends $dara.Model {
   savingsPlanId?: string;
   /**
    * @remarks
-   * The custom executable shell script. The script must be in Base64 encoding. The maximum size of the raw data is 16 KB.
+   * The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -867,7 +965,7 @@ export class ExtendClusterRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * false
@@ -875,12 +973,12 @@ export class ExtendClusterRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The combined policy for IP allocation. Each policy can use only one policy type, and multiple policies can be combined.
+   * The combined IP allocation policies. Each policy supports only one policy type, and multiple policies can be combined.
    */
   ipAllocationPolicy?: ExtendClusterRequestIpAllocationPolicy[];
   /**
    * @remarks
-   * The node group.
+   * The node groups.
    */
   nodeGroups?: ExtendClusterRequestNodeGroups[];
   /**

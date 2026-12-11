@@ -73,7 +73,7 @@ export class CreateNetTestTaskRequestCommTest extends $dara.Model {
   GPUNum?: number;
   /**
    * @remarks
-   * The hosts.
+   * The resource ID.
    */
   hosts?: CreateNetTestTaskRequestCommTestHosts[];
   /**
@@ -86,7 +86,7 @@ export class CreateNetTestTaskRequestCommTest extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The type of communication library test. Valid values: ACCL and NCCL.
+   * The communication library test type. Valid values: ACCL and NCCL.
    * 
    * @example
    * ACCL
@@ -133,7 +133,7 @@ export class CreateNetTestTaskRequestDelayTestHosts extends $dara.Model {
   bond?: string;
   /**
    * @remarks
-   * The IP address of the node.
+   * The node IP address.
    * 
    * @example
    * 125.210.225.48
@@ -225,7 +225,7 @@ export class CreateNetTestTaskRequestDelayTest extends $dara.Model {
 export class CreateNetTestTaskRequestTrafficTestClients extends $dara.Model {
   /**
    * @remarks
-   * The bonded port of the network interface card (NIC).
+   * The bonded NIC port.
    * 
    * @example
    * bond1
@@ -233,7 +233,7 @@ export class CreateNetTestTaskRequestTrafficTestClients extends $dara.Model {
   bond?: string;
   /**
    * @remarks
-   * The IP address of the node.
+   * The node IP address.
    * 
    * @example
    * 192.168.1.1
@@ -303,7 +303,7 @@ export class CreateNetTestTaskRequestTrafficTestServers extends $dara.Model {
   bond?: string;
   /**
    * @remarks
-   * The IP address of the node.
+   * The node IP address.
    * 
    * @example
    * 47.121.110.190
@@ -370,7 +370,7 @@ export class CreateNetTestTaskRequestTrafficTest extends $dara.Model {
   clients?: CreateNetTestTaskRequestTrafficTestClients[];
   /**
    * @remarks
-   * The runtime duration of the flow task, in seconds.
+   * The running duration of the workflow task, in seconds.
    * 
    * @example
    * 1
@@ -378,7 +378,7 @@ export class CreateNetTestTaskRequestTrafficTest extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * If Protocol is set to RDMA, specify True or False. This field is empty if Protocol is set to TCP.
+   * If the protocol is RDMA, specify True or False. If the protocol is TCP, leave this field empty.
    * 
    * @example
    * False
@@ -394,7 +394,7 @@ export class CreateNetTestTaskRequestTrafficTest extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * If Protocol is set to TCP, specify the number of concurrent connections for the test. If Protocol is set to RDMA, specify the QP value.
+   * The number of Concurrent Connections for the test when the protocol is TCP, or the configured queue pair (QP) value when the protocol is RDMA.
    * 
    * @example
    * 1
@@ -402,7 +402,7 @@ export class CreateNetTestTaskRequestTrafficTest extends $dara.Model {
   QP?: number;
   /**
    * @remarks
-   * The list of servers.
+   * The server list.
    */
   servers?: CreateNetTestTaskRequestTrafficTestServers[];
   /**
@@ -471,17 +471,17 @@ export class CreateNetTestTaskRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * Specify this parameter if NetTestType is set to CommTest.
+   * The communication test configurations. This field is required when the network test type is communication library testing.
    */
   commTest?: CreateNetTestTaskRequestCommTest;
   /**
    * @remarks
-   * Specify this parameter if NetTestType is set to DelayTest.
+   * The delay test configurations. This field is required when the network test type is latency testing.
    */
   delayTest?: CreateNetTestTaskRequestDelayTest;
   /**
    * @remarks
-   * The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.
+   * The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.
    * 
    * @example
    * DelayTest
@@ -489,7 +489,7 @@ export class CreateNetTestTaskRequest extends $dara.Model {
   netTestType?: string;
   /**
    * @remarks
-   * The network mode.
+   * The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).
    * 
    * @example
    * 2
@@ -497,7 +497,7 @@ export class CreateNetTestTaskRequest extends $dara.Model {
   networkMode?: string;
   /**
    * @remarks
-   * The test port number.
+   * The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).
    * 
    * @example
    * 23604
@@ -505,7 +505,7 @@ export class CreateNetTestTaskRequest extends $dara.Model {
   port?: string;
   /**
    * @remarks
-   * This field is empty if TrafficModel is set to Fullmesh.
+   * The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.
    */
   trafficTest?: CreateNetTestTaskRequestTrafficTest;
   static names(): { [key: string]: string } {

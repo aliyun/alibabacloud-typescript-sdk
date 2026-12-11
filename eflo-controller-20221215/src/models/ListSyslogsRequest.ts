@@ -15,7 +15,7 @@ export class ListSyslogsRequest extends $dara.Model {
   fromTime?: string;
   /**
    * @remarks
-   * The token for the next page. Include this token when you retrieve the next page of results.
+   * The token for the next page. Include this token to retrieve the next page of data.
    * 
    * @example
    * 392e8b4a03ed171433cc39f5b464ec9d
@@ -33,15 +33,15 @@ export class ListSyslogsRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The query condition.
+   * The query conditions.
    * 
    * @example
-   * *
+   * panic
    */
   query?: string;
   /**
    * @remarks
-   * Specifies whether to query logs in reverse chronological order.
+   * Specifies whether to search in reverse chronological order.
    * 
    * @example
    * true

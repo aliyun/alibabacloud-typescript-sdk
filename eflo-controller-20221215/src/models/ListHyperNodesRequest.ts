@@ -45,7 +45,7 @@ export class ListHyperNodesRequestTags extends $dara.Model {
 export class ListHyperNodesRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster name.
+   * The name of the cluster.
    * 
    * @example
    * Standard_Cluster
@@ -69,7 +69,7 @@ export class ListHyperNodesRequest extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The node ID.
+   * The ID of the hypernode.
    * 
    * @example
    * e01-cn-zvp2tgykr08
@@ -77,7 +77,7 @@ export class ListHyperNodesRequest extends $dara.Model {
   hyperNodeId?: string;
   /**
    * @remarks
-   * The list of node IDs.
+   * The list of hypernode IDs.
    */
   hyperNodeIds?: string[];
   /**
@@ -90,13 +90,12 @@ export class ListHyperNodesRequest extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
+   * The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.
    * 
    * Default value:
    * 
-   * - If this parameter is not specified or is set to a value less than 20, the default value is 20.
-   * 
-   * - If this parameter is set to a value greater than 100, the default value is 100.
+   * - If no Settings are specified or the Settings value is less than 20, the default value is 20.
+   * - If the Settings value is greater than 100, the default value is 100.
    * 
    * @example
    * 100
@@ -104,7 +103,7 @@ export class ListHyperNodesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+   * The query token. Set the value to the NextToken value returned from the last API call.
    * 
    * @example
    * 3a6b93229825ac667104463b56790c91
@@ -120,12 +119,12 @@ export class ListHyperNodesRequest extends $dara.Model {
   nodeGroupName?: string;
   /**
    * @remarks
-   * The node status. If this parameter is not specified, all statuses are returned. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
+   * The operating states of the nodes. If you do not specify this parameter, all states are queried. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.
    */
   operatingStates?: string[];
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-acfmwfm33rlt6zi

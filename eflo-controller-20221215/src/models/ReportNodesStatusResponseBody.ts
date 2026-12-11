@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReportNodesStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error message.
+   * Error Message
    * 
    * @example
    * Resource not found

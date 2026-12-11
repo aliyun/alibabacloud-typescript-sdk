@@ -53,7 +53,7 @@ export class ListFreeHyperNodesResponseBodyHyperNodes extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format.
+   * The creation time in ISO 8601 format.
    * 
    * @example
    * 2025-08-06T10:11:41.569
@@ -61,7 +61,7 @@ export class ListFreeHyperNodesResponseBodyHyperNodes extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The machine expiration time. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The expiration time of the machine in ISO 8601 format. The Z in the example indicates UTC.
    * 
    * @example
    * 2025-01-22T23:59:59Z
@@ -85,7 +85,7 @@ export class ListFreeHyperNodesResponseBodyHyperNodes extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The node ID.
+   * The hypernode ID.
    * 
    * @example
    * e01-cn-7pp2x193801
@@ -101,7 +101,7 @@ export class ListFreeHyperNodesResponseBodyHyperNodes extends $dara.Model {
   machineType?: string;
   /**
    * @remarks
-   * The hyper node status.
+   * The hypernode status.
    * 
    * @example
    * Using
@@ -117,7 +117,7 @@ export class ListFreeHyperNodesResponseBodyHyperNodes extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The hyper node status.
+   * The hypernode status.
    * 
    * @example
    * Using
@@ -192,13 +192,13 @@ export class ListFreeHyperNodesResponseBody extends $dara.Model {
   hyperNodes?: ListFreeHyperNodesResponseBodyHyperNodes[];
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
+   * The maximum number of results per paging for a paged query. Maximum value: 100.
    * 
    * Default value:
    * 
-   * •If this parameter is not specified or is set to a value less than 20, the default value is 20.
+   * - If this parameter is not specified or the Settings value is less than 20, the default value is 20.
    * 
-   * •If this parameter is set to a value greater than 100, the default value is 100.
+   * - If the Settings value is greater than 100, the default value is 100.
    * 
    * @example
    * 20
@@ -206,7 +206,7 @@ export class ListFreeHyperNodesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned by this call.
+   * The pagination token returned by the current call.
    * 
    * @example
    * 563d42ae0b17572449ec8c97f7f66069

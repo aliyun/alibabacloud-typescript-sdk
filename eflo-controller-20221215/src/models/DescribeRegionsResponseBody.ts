@@ -45,7 +45,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The regions.
+   * The list of region information.
    */
   regions?: DescribeRegionsResponseBodyRegions[];
   /**

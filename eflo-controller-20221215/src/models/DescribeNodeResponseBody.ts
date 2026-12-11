@@ -7,7 +7,7 @@ export class DescribeNodeResponseBodyDisks extends $dara.Model {
    * @remarks
    * The disk category. Valid values:
    * 
-   *  - cloud_essd: ESSD cloud disk.
+   * - cloud_essd: ESSD.
    * 
    * @example
    * cloud_essd
@@ -23,9 +23,40 @@ export class DescribeNodeResponseBodyDisks extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * The performance level (PL) of the ESSD cloud disk when it is used as the system cloud disk. Valid values:
-   * - PL0: a maximum of 10,000 random read/write IOPS per disk.
-   * - PL1: a maximum of 50,000 random read/write IOPS per disk.
+   * Specifies whether the system cloud disk is encrypted. Valid values:
+   * - true: The disk is encrypted.
+   * - false: The disk is not encrypted.
+   * 
+   * Default value: false.
+   * 
+   * 
+   * >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice>
+   * 
+   * > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+   * 
+   * @example
+   * false
+   */
+  encrypted?: boolean;
+  /**
+   * @remarks
+   * The KMS key ID of the system cloud disk.
+   * 
+   * If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+   * - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+   * - In other cases, the service key is used by default.
+   * 
+   * @example
+   * d76693f2-32db-483c-ad4a-d3139f42ced4
+   */
+  KMSKeyId?: string;
+  /**
+   * @remarks
+   * The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+   * - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+   * - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
    * 
    * @example
    * PL1
@@ -54,6 +85,8 @@ export class DescribeNodeResponseBodyDisks extends $dara.Model {
     return {
       category: 'Category',
       diskId: 'DiskId',
+      encrypted: 'Encrypted',
+      KMSKeyId: 'KMSKeyId',
       performanceLevel: 'PerformanceLevel',
       size: 'Size',
       type: 'Type',
@@ -64,6 +97,8 @@ export class DescribeNodeResponseBodyDisks extends $dara.Model {
     return {
       category: 'string',
       diskId: 'string',
+      encrypted: 'boolean',
+      KMSKeyId: 'string',
       performanceLevel: 'string',
       size: 'number',
       type: 'string',
@@ -90,7 +125,7 @@ export class DescribeNodeResponseBodyNetworks extends $dara.Model {
   bondName?: string;
   /**
    * @remarks
-   * The IP address of the machine.
+   * The machine IP address.
    * 
    * @example
    * 47.254.235.44
@@ -178,7 +213,7 @@ export class DescribeNodeResponseBody extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The creation time. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
    * 
    * @example
    * 2022-09-30T03:35:53Z
@@ -186,12 +221,12 @@ export class DescribeNodeResponseBody extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The list of disk information.
+   * The disk information.
    */
   disks?: DescribeNodeResponseBodyDisks[];
   /**
    * @remarks
-   * The expiration time. The time is in ISO 8601 format. Z in the example indicates UTC.
+   * The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
    * 
    * @example
    * 2022-06-23T16:00:00Z
@@ -199,7 +234,7 @@ export class DescribeNodeResponseBody extends $dara.Model {
   expiredTime?: string;
   /**
    * @remarks
-   * Indicates whether file storage mounting is supported.
+   * Specifies whether file storage mounting is supported.
    * 
    * @example
    * True
@@ -223,7 +258,7 @@ export class DescribeNodeResponseBody extends $dara.Model {
   hpnZone?: string;
   /**
    * @remarks
-   * The HyperNode ID.
+   * The hypernode ID.
    * 
    * @example
    * e01-cn-zvp2tgykr08
@@ -285,12 +320,12 @@ export class DescribeNodeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the current node. Valid values:
-   * ● cpfs-enhanced
-   * ● ebs-enhanced
-   * ● standard
-   * ● standby
-   * ● standard-v2
-   * ● standby-v2
+   * - cpfs-enhanced
+   * - ebs-enhanced
+   * - standard
+   * - standby
+   * - standard-v2
+   * - standby-v2
    * 
    * @example
    * standard
@@ -298,7 +333,20 @@ export class DescribeNodeResponseBody extends $dara.Model {
   nodeType?: string;
   /**
    * @remarks
-   * The node status.
+   * The operating state of the node. Valid values:
+   * - Extending: scaling out
+   * - UnusedNodeStopped: unused node stopped
+   * - UnusedNodeStopping: stopping unused node
+   * - Unused: unused
+   * - Using: in use
+   * - ReleaseLocking: pending release
+   * - Operating: operating
+   * - ClusterNodeStopped: cluster node stopped
+   * - Cutting: scaling in
+   * - UnusedNodeRecovering: recovering unused node
+   * - ClusterNodeStopping: stopping cluster node
+   * - ClusterNodeRecovering: recovering cluster node
+   * - Replacing: replacing
    * 
    * @example
    * Using

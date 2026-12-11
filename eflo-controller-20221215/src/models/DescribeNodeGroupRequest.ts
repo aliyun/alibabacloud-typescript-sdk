@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNodeGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The node group ID.
+   * The ID of the node group.
    * 
    * This parameter is required.
    * 

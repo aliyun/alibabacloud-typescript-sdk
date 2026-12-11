@@ -13,11 +13,7 @@ export class ApproveOperationRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The O\\&M operation type
-   * 
-   * Valid value:
-   * 
-   * *   RepairMachine
+   * The O&M operation type. This parameter is required. If it is not provided, the API returns a 400 InvalidParameter (field required) error.
    * 
    * @example
    * RepairMachine

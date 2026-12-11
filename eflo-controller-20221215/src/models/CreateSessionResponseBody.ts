@@ -29,7 +29,7 @@ export class CreateSessionResponseBody extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The session credential.
+   * The session token.
    * 
    * @example
    * 03f53c719015a9ad4f4f55d66cac2dac161b18e8065ca75a3220b89de389****
@@ -37,7 +37,7 @@ export class CreateSessionResponseBody extends $dara.Model {
   sessionToken?: string;
   /**
    * @remarks
-   * The WebSocket address.
+   * The WebSocket endpoint.
    * 
    * @example
    * ws://x.x.x.x:xx/calypso_web_console

@@ -13,7 +13,7 @@ export class ExtendClusterShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to skip failed nodes. Default value: False.
+   * Specifies whether to skip failed nodes. Default value: false.
    * 
    * @example
    * false
@@ -21,12 +21,12 @@ export class ExtendClusterShrinkRequest extends $dara.Model {
   ignoreFailedNodeTasks?: boolean;
   /**
    * @remarks
-   * The combined policy for IP allocation. Each policy can use only one policy type, and multiple policies can be combined.
+   * The combined IP allocation policies. Each policy supports only one policy type, and multiple policies can be combined.
    */
   ipAllocationPolicyShrink?: string;
   /**
    * @remarks
-   * The node group.
+   * The node groups.
    */
   nodeGroupsShrink?: string;
   /**

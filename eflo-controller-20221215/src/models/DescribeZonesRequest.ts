@@ -5,14 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZonesRequest extends $dara.Model {
   /**
    * @remarks
-   * The natural language that is used to filter responses. For more information, see RFC 7231. Valid values:
+   * Filters the returned results by Chinese or English. For more information, see RFC 7231. Valid values:
    * 
-   * zh-CN en-US Default value: zh-CN.
+   * - zh-CN
+   * - en-US
    * 
-   * Valid values:
-   * 
-   * *   en-US
-   * *   zh-CN
+   * Default value: zh-CN.
    * 
    * @example
    * zh-CN

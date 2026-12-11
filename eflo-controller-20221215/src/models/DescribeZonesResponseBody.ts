@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZonesResponseBodyZones extends $dara.Model {
   /**
    * @remarks
-   * The zone name.
+   * The name of the zone.
    * 
    * @example
    * Hangzhou

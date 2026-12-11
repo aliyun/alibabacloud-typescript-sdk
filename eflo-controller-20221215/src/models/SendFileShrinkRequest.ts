@@ -5,22 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class SendFileShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of the file. The file must not exceed 32 KB in size after it is encoded in Base64.
-   * 
-   * *   If `ContentType` is set to `PlainText`, the value of Content is in plaintext.
-   * *   If `ContentType` is set to `Base64`, the value of Content is Base64-encoded.
+   * The file content. The size of the file content cannot exceed 32 KB after Base64 encoding.
+   * - If the ContentType parameter is set to PlainText, this field contains plain text.
+   * - If the ContentType parameter is set to Base64, this field contains Base64-encoded text.
    * 
    * This parameter is required.
    * 
    * @example
-   * #!/bin/bash echo "Current User is :" echo $(ps | grep "$$" | awk \\"{print $2}\\") -------- oss://bucketName/objectName
+   * #!/bin/bash echo "Current User is :" echo $(ps | grep "$$" | awk \"{print $2}\") -------- oss://bucketName/objectName
    */
   content?: string;
   /**
    * @remarks
    * The content type of the file. Valid values:
-   * 
-   * PlainText Base64 Default value: PlainText.
+   * - PlainText: plain text.
+   * - Base64: Base64-encoded text.
+   * Default value: PlainText.
    * 
    * @example
    * PlainText
@@ -28,7 +28,7 @@ export class SendFileShrinkRequest extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The description of the file. The description can be up to 512 characters in length and can contain any characters.
+   * The description. The description supports all character sets and can be up to 512 characters in length.
    * 
    * @example
    * This is a test file.
@@ -36,9 +36,9 @@ export class SendFileShrinkRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The user group of the file. This parameter takes effect only on Linux instances. Default value: root. The value can be up to 64 characters in length.
-   * 
-   * Note If you want to use a non-root user group, make sure that the user group exists in the instances.
+   * The file group. This parameter takes effect only on Linux instances. Default value: root. The value can be up to 64 characters in length.
+   * Note
+   * When you use a different group, make sure that the group exists on the instance.
    * 
    * @example
    * test
@@ -46,9 +46,8 @@ export class SendFileShrinkRequest extends $dara.Model {
   fileGroup?: string;
   /**
    * @remarks
-   * The permissions on the file. This parameter takes effect only on Linux instances. You can configure this parameter in the same way as you configure the chmod command.
-   * 
-   * Default value: 0644: the owner of the file has the read and write permission. The user group of the file and other users have read-only permission.
+   * The file permissions. This parameter takes effect only on Linux instances. The setting method is the same as that of the chmod command.
+   * Default value: 0644, which indicates that the owner has read and write permissions, and the group and others have read-only permissions.
    * 
    * @example
    * 0644
@@ -56,7 +55,7 @@ export class SendFileShrinkRequest extends $dara.Model {
   fileMode?: string;
   /**
    * @remarks
-   * The owner of the file. This parameter takes effect only on Linux instances. Default value: root.
+   * The file owner. This parameter takes effect only on Linux instances. Default value: root.
    * 
    * @example
    * root
@@ -64,7 +63,7 @@ export class SendFileShrinkRequest extends $dara.Model {
   fileOwner?: string;
   /**
    * @remarks
-   * The file name. The name can be up to 255 characters in length and can contain any characters.
+   * The file name. The name supports all character sets and can be up to 255 characters in length.
    * 
    * This parameter is required.
    * 
@@ -74,18 +73,16 @@ export class SendFileShrinkRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The node list.
+   * The list of node IDs. The node IDs must belong to created Lingjun nodes. You can call the ListClusterNodes or ListFreeNodes operation to query the node IDs.
    * 
    * This parameter is required.
    */
   nodeIdListShrink?: string;
   /**
    * @remarks
-   * Specifies whether to overwrite file with the same name in the destination directory.
-   * 
-   * *   true
-   * *   false
-   * 
+   * Specifies whether to overwrite the file if a file with the same name already exists in the target directory. Valid values:
+   * - true: Overwrites the file.
+   * - false: Does not overwrite the file.
    * Default value: false.
    * 
    * @example
@@ -94,7 +91,7 @@ export class SendFileShrinkRequest extends $dara.Model {
   overwrite?: boolean;
   /**
    * @remarks
-   * The directory in the Lingjun node to which the file is sent. If the specified directory does not exist, the system creates the directory automatically.
+   * The target folder on the Lingjun nodes to which the file is delivered. If the folder does not exist, automatic creation is performed.
    * 
    * This parameter is required.
    * 
@@ -104,11 +101,9 @@ export class SendFileShrinkRequest extends $dara.Model {
   targetDir?: string;
   /**
    * @remarks
-   * The timeout period for the file sending task. Unit: seconds.
-   * 
-   * *   A timeout error occurs when a file cannot be sent because the process slows down or because a specific module or Cloud Assistant Agent does not exist.
-   * *   If the specified timeout period is less than 10 seconds, the system sets the timeout period to 10 seconds to ensure that the file can be sent.
-   * 
+   * The timeout period for delivering the file. Unit: seconds.
+   * - A timeout occurs if the file cannot be delivered due to process issues, missing modules, or a missing Cloud Assistant Agent.
+   * - If the specified timeout period is less than 10 seconds, the system automatically sets it to 10 seconds to ensure successful delivery.
    * Default value: 60.
    * 
    * @example

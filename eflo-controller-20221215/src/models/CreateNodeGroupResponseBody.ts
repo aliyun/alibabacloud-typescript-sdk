@@ -13,7 +13,7 @@ export class CreateNodeGroupResponseBody extends $dara.Model {
   nodeGroupId?: string;
   /**
    * @remarks
-   * The node group name.
+   * The name of the node group.
    * 
    * @example
    * emr-default
