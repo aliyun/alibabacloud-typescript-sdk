@@ -15,7 +15,7 @@ export class QueryShowRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The database name. This parameter is required for queries marked as "Database name" or "Database name, table name" in the following table. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-).
+   * The database name. This parameter is required when Key is set to CREATE_DATABASE, CREATE_TABLE, TABLES, BROADCASTS, TABLEGROUP, TOPOLOGY, TABLE_INFO, TRANS, COLUMNAR_TRANS, METADATA_LOCK, DDL, DDL_RESULT, DDL_STATUS, or SEQUENCES. The name must be 1 to 64 characters in length and can contain letters, digits, underscores, and hyphens.
    * 
    * @example
    * sales
@@ -23,7 +23,7 @@ export class QueryShowRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * Specifies whether to request extended results. Default value: false. For example, when querying PROCESSLIST, you can pass true to obtain the full SQL text. This option requires support from the target kernel.
+   * Specifies whether to request extended results. Default value: `false`. For example, when querying `PROCESSLIST`, you can pass `true` to obtain the complete SQL text. This option requires support from the target kernel.
    * 
    * @example
    * false
@@ -31,7 +31,7 @@ export class QueryShowRequest extends $dara.Model {
   full?: boolean;
   /**
    * @remarks
-   * The query type. For valid values and required name parameters, see the following table.
+   * The query type. For the required conditions of the database name and table name, see the parameter descriptions of DatabaseName and TableName. For the SQL statements corresponding to each query type, see the QueryShow operation description.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class QueryShowRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20.
+   * The maximum number of rows to return per page. Valid values: 1 to 100. Default value: 20. When using Alibaba Cloud CLI to automatically obtain all paginated results, pass `--pager path=Data TotalCount=TotalNumber`.
    * 
    * @example
    * 20
@@ -67,7 +67,7 @@ export class QueryShowRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The table name. This parameter is required when querying table definitions, topologies, table information, or metadata locks. Pass the original table name, which must be 1 to 64 characters in length.
+   * The table name. When Key is set to CREATE_TABLE, TOPOLOGY, TABLE_INFO, or METADATA_LOCK, both TableName and DatabaseName are required. Pass the original table name, which must be 1 to 64 characters in length.
    * 
    * @example
    * orders
@@ -75,7 +75,7 @@ export class QueryShowRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The global variable name. This parameter is only used for VARIABLES. Pass the full variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.
+   * The global variable name, used only for `VARIABLES`. Pass the complete variable name of 1 to 64 characters for exact match. If omitted, all global variables are queried.
    * 
    * @example
    * max_connections

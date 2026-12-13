@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTasksResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The start time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+   * The start time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
    * 
    * @example
    * 2021-10-20T19:40:00Z
@@ -13,7 +13,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
   beginTime?: string;
   /**
    * @remarks
-   * The name of the database associated with the task. This parameter is usually empty.
+   * The name of the database associated with the task. This field is usually empty.
    * 
    * @example
    * DBName
@@ -21,7 +21,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+   * The end time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
    * 
    * @example
    * 2021-10-20T20:00:00Z
@@ -29,7 +29,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
   finishTime?: string;
   /**
    * @remarks
-   * The task progress, in percentage.
+   * The progress of the task, in percentage.
    * 
    * @example
    * 80
@@ -37,7 +37,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
   progress?: string;
   /**
    * @remarks
-   * The detailed task progress. This parameter is usually empty.
+   * The detailed progress of the task. This field is usually empty.
    * 
    * @example
    * ProgressInfo
@@ -45,7 +45,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
   progressInfo?: string;
   /**
    * @remarks
-   * The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.
+   * The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.
    * 
    * @example
    * FEA5DC20-6D8A-5979-97AA-FC57546ADC20
@@ -94,6 +94,14 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
    * 20089398
    */
   taskId?: string;
+  /**
+   * @remarks
+   * The identifier of the workflow associated with the task.
+   * 
+   * @example
+   * enable_polardbx_stable_serverless
+   */
+  workflowId?: string;
   static names(): { [key: string]: string } {
     return {
       beginTime: 'BeginTime',
@@ -107,6 +115,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
       taskErrorCode: 'TaskErrorCode',
       taskErrorMessage: 'TaskErrorMessage',
       taskId: 'TaskId',
+      workflowId: 'WorkflowId',
     };
   }
 
@@ -123,6 +132,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
       taskErrorCode: 'string',
       taskErrorMessage: 'string',
       taskId: 'string',
+      workflowId: 'string',
     };
   }
 
@@ -138,7 +148,7 @@ export class DescribeTasksResponseBodyItems extends $dara.Model {
 export class DescribeTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of items.
+   * The list of result items.
    */
   items?: DescribeTasksResponseBodyItems[];
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyHistoryItems extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.
+   * Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyHist
   activated?: boolean;
   /**
    * @remarks
-   * The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.
+   * The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).
    * 
    * @example
    * cn-hangzhou-a
@@ -21,7 +21,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyHist
   azone?: string;
   /**
    * @remarks
-   * The node type. Valid values:
+   * The node attribute. Valid values:
    * 
    * - **polarx_cn**: Compute node.
    * - **polarx_store**: Data node.
@@ -57,7 +57,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyHist
   phyInstanceName?: string;
   /**
    * @remarks
-   * The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.
+   * The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).
    * 
    * @example
    * cn-hangzhou
@@ -164,7 +164,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   connectionString?: string;
   /**
    * @remarks
-   * The internal connection type. The value is fixed to 1, which indicates the classic network.
+   * The internal connection type. A fixed value of 1 indicates the classic network.
    * 
    * @example
    * 1
@@ -206,7 +206,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
 export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItems extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.
+   * Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.
    * 
    * @example
    * true
@@ -214,7 +214,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   activated?: boolean;
   /**
    * @remarks
-   * The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.
+   * The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).
    * 
    * @example
    * cn-hangzhou-a
@@ -227,7 +227,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   azoneRoleList?: DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItemsAzoneRoleList[];
   /**
    * @remarks
-   * The node type. Valid values:
+   * The node attribute. Valid values:
    * 
    * - **polarx_cn**: Compute node.
    * - **polarx_store**: Data node.
@@ -247,7 +247,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
    * The connection type.
    * 
    * @example
-   * Not displayed
+   * 0
    */
   DBInstanceConnType?: number;
   /**
@@ -308,7 +308,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   diskSize?: number;
   /**
    * @remarks
-   * The database engine version. Valid values:
+   * The DPI engine version. Valid values:
    * 
    * - **mysql**
    * - **polarx_cdc**
@@ -320,7 +320,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   engine?: string;
   /**
    * @remarks
-   * The database engine version. Default value: 2.0.
+   * The DPI engine version. Default value: 2.0.
    * 
    * @example
    * 5.7
@@ -336,7 +336,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   instanceClusterName?: string;
   /**
    * @remarks
-   * Indicates whether the node is locked. Valid values:
+   * Specifies whether the node is locked. Valid values:
    * 
    * - **0**: Unlocked.
    * - **1**: Locked.
@@ -423,7 +423,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItem
   readType?: string;
   /**
    * @remarks
-   * The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.
+   * The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).
    * 
    * @example
    * cn-hangzhou
@@ -632,7 +632,7 @@ export class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopology ext
   engine?: string;
   /**
    * @remarks
-   * The database engine version. Default value: 2.0.
+   * The DPI engine version. Default value: 2.0.
    * 
    * @example
    * 2.0

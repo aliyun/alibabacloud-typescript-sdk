@@ -13,7 +13,7 @@ export class DescribeTransformStatusResponseBodyData extends $dara.Model {
   canCancel?: boolean;
   /**
    * @remarks
-   * Indicates whether the current task is completed.
+   * Specifies whether the current task is completed.
    * 
    * @example
    * true
@@ -35,7 +35,7 @@ export class DescribeTransformStatusResponseBodyData extends $dara.Model {
   canUndoSwitch?: boolean;
   /**
    * @remarks
-   * The name of the enterprise instance.
+   * The name of the Enterprise instance.
    * 
    * @example
    * pxc-*****
@@ -59,10 +59,10 @@ export class DescribeTransformStatusResponseBodyData extends $dara.Model {
   reportSummary?: { [key: string]: any };
   /**
    * @remarks
-   * The generation date of the data report.
+   * The report time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2025-09-02 16:52:47.0
+   * 1756803167000
    */
   reportTime?: number;
   /**
@@ -121,7 +121,7 @@ export class DescribeTransformStatusResponseBody extends $dara.Model {
   data?: DescribeTransformStatusResponseBodyData;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 173CA69A-3513-591D-8A09-C1EA37CBE2D9

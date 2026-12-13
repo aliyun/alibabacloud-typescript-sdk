@@ -7,8 +7,8 @@ export class CreateOpenSearchRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable auto-renewal. Default value: true. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes
+   * - **false**: no
    * 
    * @example
    * true
@@ -16,7 +16,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Keep the value unique for each request.
+   * The client token used to ensure the idempotence of the request. Keep the token unique for each creation request.
    * 
    * @example
    * FEA5DC20-6D8A-5979-97AA-FC57546ADC20
@@ -32,33 +32,51 @@ export class CreateOpenSearchRequest extends $dara.Model {
   DBInstanceDescription?: string;
   /**
    * @remarks
-   * The node specification code of the PolarDB-X Search data node. Available specifications vary by region and sales configuration. Use a PolarDB-X Search node specification code that is available for purchase in the current region.
+   * The specification code of a single data node for PolarDBX Search. The specifications and the corresponding CPU and memory are as follows:
+   * 
+   * | Specification code | CPU (cores) | Memory (GiB) |
+   * | --- | --- | --- |
+   * | polarx.search.x4.xlarge | 4 | 16 |
+   * | polarx.search.x8.xlarge | 4 | 32 |
+   * | polarx.search.x2.2xlarge | 8 | 16 |
+   * | polarx.search.x4.4xlarge | 8 | 32 |
+   * | polarx.search.x8.2xlarge | 8 | 64 |
+   * | polarx.search.x2.8xlarge | 16 | 32 |
+   * | polarx.search.x4.8xlarge | 16 | 64 |
+   * | polarx.search.x8.4xlarge | 16 | 128 |
+   * | polarx.search.x2.16xlarge | 32 | 64 |
+   * | polarx.search.x4.16xlarge | 32 | 128 |
+   * | polarx.search.x8.8xlarge | 32 | 256 |
+   * | polarx.search.x2.32xlarge | 64 | 128 |
+   * | polarx.search.x4.32xlarge | 64 | 256 |
+   * 
+   * Use the specifications available in the target region. The actual available specifications are subject to the sales configuration of the region.
    * 
    * This parameter is required.
    * 
    * @example
-   * opensearch.sn2ne.large.1
+   * polarx.search.x4.xlarge
    */
   DBNodeClass?: string;
   /**
    * @remarks
-   * The PolarDB-X Search engine version. The value is fixed to 3.0. If you do not specify this parameter, 3.0 is used.
+   * The engine version. This is a compatibility parameter and can be left empty. By default, the latest 3.7 version is created.
    * 
    * @example
-   * 3.0
+   * 3.7
    */
   engineVersion?: string;
   /**
    * @remarks
-   * A compatible parameter. This parameter does not take effect. Specify the node specification of the PolarDB-X Search data node by using DBNodeClass.
+   * The instance specification. This is a compatible parameter and currently does not take effect. Specify the node specifications for PolarDBX Search by using DBNodeClass.
    * 
    * @example
-   * opensearch.sn2ne.large.1
+   * polarx.search.x4.xlarge
    */
   instanceSpec?: string;
   /**
    * @remarks
-   * The number of PolarDB-X Search data nodes. The value must be a positive integer and an integer multiple of the number of selected zones.
+   * The number of data nodes for PolarDBX Search. The value must be a positive integer and an integer multiple of the number of selected zones.
    * 
    * This parameter is required.
    * 
@@ -70,8 +88,8 @@ export class CreateOpenSearchRequest extends $dara.Model {
    * @remarks
    * The billing method of the instance. Valid values:
    * 
-   * - **PREPAY**: Subscription.
-   * - **POSTPAY**: Pay-as-you-go.
+   * - **PREPAY**: subscription
+   * - **POSTPAY**: pay-as-you-go
    * 
    * This parameter is required.
    * 
@@ -89,7 +107,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   period?: string;
   /**
    * @remarks
-   * The region ID of the instance.
+   * The region ID.
    * 
    * This parameter is required.
    * 
@@ -99,7 +117,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID. This parameter can be left empty. Resource groups are not currently supported.
+   * The resource group ID. This parameter can be left empty and is not supported.
    * 
    * @example
    * rg-xxxxx
@@ -107,7 +125,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The storage space per node. Unit: GB. The value must be a positive integer.
+   * The storage space per node, in GB. The value must be a positive integer.
    * 
    * @example
    * 20
@@ -125,7 +143,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
    * @remarks
    * The topology type. Valid values:
    * 
-   * - **1azone**: Single zone.
+   * - **1azone**: single active zone.
    * - **3azones**: Three-zone deployment.
    * 
    * @example
@@ -134,9 +152,9 @@ export class CreateOpenSearchRequest extends $dara.Model {
   topologyType?: string;
   /**
    * @remarks
-   * Specifies the subscription duration in months or years.
+   * The subscription duration. This parameter is valid only for subscription instances. You can specify a duration in months or years.
    * 
-   * > If Period is set to Year, valid values for this parameter are 1, 2, and 3.
+   * > If Period is set to Year, valid values are 1, 2, and 3.
    * 
    * @example
    * 1
@@ -164,7 +182,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The secondary zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.
+   * The secondary zone. This parameter is required when TopologyType is set to 3azones, and the value must be different from other zones.
    * 
    * @example
    * cn-hangzhou-i
@@ -172,7 +190,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   zone2?: string;
   /**
    * @remarks
-   * The third zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.
+   * The third active zone. This parameter is required for a Three-zone deployment when TopologyType is set to 3azones, and the value must be different from other active zones.
    * 
    * @example
    * cn-hangzhou-j
@@ -180,7 +198,7 @@ export class CreateOpenSearchRequest extends $dara.Model {
   zone3?: string;
   /**
    * @remarks
-   * The zone ID of the instance.
+   * The zone ID.
    * 
    * This parameter is required.
    * 

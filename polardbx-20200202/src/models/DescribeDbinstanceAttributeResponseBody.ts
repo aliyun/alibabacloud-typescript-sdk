@@ -21,9 +21,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceConnAddrs extends 
   port?: number;
   /**
    * @remarks
-   * The connection type. Valid values:
-   * - **VPC**: internal network connection
-   * - **PUBLIC**: public network connection
+   * The connection type. **VPC** indicates an internal network connection, and **PUBLIC** indicates a public network connection.
    * 
    * @example
    * VPC
@@ -127,7 +125,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes extends $d
   regionId?: string;
   /**
    * @remarks
-   * The zone name of the node.
+   * The name of the zone where the node is deployed.
    * 
    * @example
    * cn-hangzhou-a
@@ -167,7 +165,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes extends $d
 export class DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList extends $dara.Model {
   /**
    * @remarks
-   * The member name, which is the PolarDB-X instance name.
+   * The name of the member, which is the name of the PolarDB-X instance.
    * 
    * @example
    * pxc
@@ -175,9 +173,10 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList exte
   memberName?: string;
   /**
    * @remarks
-   * The node role. Valid values:
-   * - **master**: primary node
-   * - **standby**: secondary node
+   * The role of the node. Valid values:
+   * 
+   * - **master**: The primary node.
+   * - **standby**: The secondary node.
    * 
    * @example
    * polarx_cn
@@ -256,6 +255,106 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance ext
   }
 }
 
+export class DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary extends $dara.Model {
+  /**
+   * @remarks
+   * The version number of the serverless configuration. The value is incremented after a configuration change.
+   * 
+   * @example
+   * 1
+   */
+  configVersion?: number;
+  /**
+   * @remarks
+   * The time when the current PCU was observed. The time is displayed in UTC.
+   * 
+   * @example
+   * 2026-12-10T00:00:00Z
+   */
+  currentObservedAt?: string;
+  /**
+   * @remarks
+   * The most recently observed effective PCU of the DN.
+   * 
+   * @example
+   * 2
+   */
+  currentPcu?: number;
+  /**
+   * @remarks
+   * The baseline PCU of the DN. Valid values: 0 to 32. Step size: 0.5.
+   * 
+   * @example
+   * 2
+   */
+  dnBaselinePcu?: number;
+  /**
+   * @remarks
+   * The maximum PCU of the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+   * 
+   * @example
+   * 4
+   */
+  dnMaxPcu?: number;
+  /**
+   * @remarks
+   * The serverless mode. Valid value: SENSITIVE, which indicates the sensitive mode of the Standard Edition.
+   * 
+   * @example
+   * SENSITIVE
+   */
+  serverlessMode?: string;
+  /**
+   * @remarks
+   * The serverless commercial type. Valid value: sensitive, which indicates the sensitive mode.
+   * 
+   * @example
+   * sensitive
+   */
+  serverlessType?: string;
+  /**
+   * @remarks
+   * The current status of the serverless operation or configuration.
+   * 
+   * @example
+   * ACTIVE
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      configVersion: 'ConfigVersion',
+      currentObservedAt: 'CurrentObservedAt',
+      currentPcu: 'CurrentPcu',
+      dnBaselinePcu: 'DnBaselinePcu',
+      dnMaxPcu: 'DnMaxPcu',
+      serverlessMode: 'ServerlessMode',
+      serverlessType: 'ServerlessType',
+      status: 'Status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      configVersion: 'number',
+      currentObservedAt: 'string',
+      currentPcu: 'number',
+      dnBaselinePcu: 'number',
+      dnMaxPcu: 'number',
+      serverlessMode: 'string',
+      serverlessType: 'string',
+      status: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet extends $dara.Model {
   /**
    * @remarks
@@ -299,7 +398,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet extends $da
 export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the AI gateway is enabled.
+   * Specifies whether the AI gateway is enabled.
    * 
    * @example
    * true
@@ -316,17 +415,18 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The CN node specifications. Valid values:
-   * - **polarx.x4.medium.2e**: 2 cores and 8 GB of memory
-   * - **polarx.x4.large.2e**: 4 cores and 16 GB of memory
-   * - **polarx.x8.large.2e**: 4 cores and 32 GB of memory
-   * - **polarx.x4.xlarge.2e**: 8 cores and 32 GB of memory
-   * - **polarx.x8.xlarge.2e**: 8 cores and 64 GB of memory
-   * - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB of memory
-   * - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB of memory
-   * - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB of memory
-   * - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB of memory
-   * - **polarx.st.8xlarge.2e**: 60 cores and 470 GB of memory
-   * - **polarx.st.12xlarge.2e**: 90 cores and 720 GB of memory
+   * 
+   * - **polarx.x4.medium.2e**: 2 cores, 8 GB
+   * - **polarx.x4.large.2e**: 4 cores, 16 GB
+   * - **polarx.x8.large.2e**: 4 cores, 32 GB
+   * - **polarx.x4.xlarge.2e**: 8 cores, 32 GB
+   * - **polarx.x8.xlarge.2e**: 8 cores, 64 GB
+   * - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB
+   * - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB
+   * - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB
+   * - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB
+   * - **polarx.st.8xlarge.2e**: 60 cores, 470 GB
+   * - **polarx.st.12xlarge.2e**: 90 cores, 720 GB
    * 
    * @example
    * polarx.x4.xlarge.2e
@@ -334,7 +434,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   cnNodeClassCode?: string;
   /**
    * @remarks
-   * The number of compute nodes (CNs).
+   * The number of CN nodes.
    * 
    * @example
    * 2
@@ -350,7 +450,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   columnarInstanceName?: string;
   /**
    * @remarks
-   * The information about the column store read-only instances.
+   * The column store read-only instance information.
    */
   columnarReadDBInstances?: string[];
   /**
@@ -376,7 +476,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   connectionString?: string;
   /**
    * @remarks
-   * The chip type. Default value: intel.
+   * The processor type. Default value: intel.
    * 
    * @example
    * intel | hygon
@@ -393,6 +493,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The instance type. Valid values:
+   * 
    * - **ReadWrite**: primary instance
    * - **ReadOnly**: read-only instance
    * 
@@ -439,7 +540,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   DBVersion?: string;
   /**
    * @remarks
-   * The instance description.
+   * The description of the instance.
    * 
    * @example
    * test instance
@@ -447,7 +548,8 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   description?: string;
   /**
    * @remarks
-   * Indicates whether the specifications of the data nodes (DNs) in the instance are different. Valid values:
+   * Indicates whether the DN nodes of the instance have different specifications. Valid values:
+   * 
    * - true: The specifications are different.
    * - false: The specifications are the same.
    * 
@@ -458,21 +560,22 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The DN node specifications. Valid values:
-   * - **mysql.n2.medium.25**: 2 cores and 4 GB of memory
-   * - **mysql.n4.medium.25**: 2 cores and 8 GB of memory
-   * - **mysql.x8.medium.25**: 2 cores and 16 GB of memory
-   * - **mysql.n2.large.25**: 4 cores and 8 GB of memory
-   * - **mysql.n4.large.25**: 4 cores and 16 GB of memory
-   * - **mysql.x8.large.25**: 4 cores and 32 GB of memory
-   * - **mysql.n2.xlarge.25**: 8 cores and 16 GB of memory
-   * - **mysql.n4.xlarge.25**: 8 cores and 32 GB of memory
-   * - **mysql.x8.xlarge.25**: 8 cores and 64 GB of memory
-   * - **mysql.n4.2xlarge.25**: 16 cores and 64 GB of memory
-   * - **mysql.x8.2xlarge.25**: 16 cores and 128 GB of memory
-   * - **mysql.x4.4xlarge.25**: 32 cores and 128 GB of memory
-   * - **mysql.x8.4xlarge.25**: 32 cores and 256 GB of memory
-   * - **mysql.st.8xlarge.25**: 60 cores and 470 GB of memory
-   * - **mysql.st.12xlarge.25**: 90 cores and 720 GB of memory
+   * 
+   * - **mysql.n2.medium.25**: 2 cores, 4 GB
+   * - **mysql.n4.medium.25**: 2 cores, 8 GB
+   * - **mysql.x8.medium.25**: 2 cores, 16 GB
+   * - **mysql.n2.large.25**: 4 cores, 8 GB
+   * - **mysql.n4.large.25**: 4 cores, 16 GB
+   * - **mysql.x8.large.25**: 4 cores, 32 GB
+   * - **mysql.n2.xlarge.25**: 8 cores, 16 GB
+   * - **mysql.n4.xlarge.25**: 8 cores, 32 GB
+   * - **mysql.x8.xlarge.25**: 8 cores, 64 GB
+   * - **mysql.n4.2xlarge.25**: 16 cores, 64 GB
+   * - **mysql.x8.2xlarge.25**: 16 cores, 128 GB
+   * - **mysql.x4.4xlarge.25**: 32 cores, 128 GB
+   * - **mysql.x8.4xlarge.25**: 32 cores, 256 GB
+   * - **mysql.st.8xlarge.25**: 60 cores, 470 GB
+   * - **mysql.st.12xlarge.25**: 90 cores, 720 GB
    * 
    * @example
    * mysql.x8.large.25
@@ -480,7 +583,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   dnNodeClassCode?: string;
   /**
    * @remarks
-   * The number of data nodes (DNs).
+   * The number of DN nodes.
    * 
    * @example
    * 2
@@ -488,7 +591,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   dnNodeCount?: number;
   /**
    * @remarks
-   * The disk space size of the storage node, in GB.
+   * The size of the disk space for the storage node. Unit: GB.
    * 
    * @example
    * 20
@@ -504,7 +607,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   engine?: string;
   /**
    * @remarks
-   * The database DPI engine version. Default value: 2.0.
+   * The DPI engine version. Default value: 2.0.
    * 
    * @example
    * 2.0 | 3.0
@@ -512,7 +615,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   engineVersion?: string;
   /**
    * @remarks
-   * The expiration time. The format is yyyy-MM-ddTHH:mm:ss.sss+0000 (UTC time).
+   * The expiration time. The time is in the yyyy-MM-ddTHH:mm:ss.sss+0000 format and follows the UTC standard.
    * 
    * @example
    * 2022-08-31T16:00:00.000+0000
@@ -521,6 +624,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * Indicates whether the instance has expired. Valid values:
+   * 
    * - **true**: The instance has expired.
    * - **false**: The instance is running normally.
    * 
@@ -530,7 +634,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   expired?: string;
   /**
    * @remarks
-   * The name of the global database network (GDN) instance.
+   * The GDN instance name.
    * 
    * @example
    * gdn-zkrkuykqglbizdhm
@@ -538,12 +642,12 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   gdnInstanceName?: string;
   /**
    * @remarks
-   * The list of GDN members.
+   * The GDN member list.
    */
   gdnMemberList?: DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList[];
   /**
    * @remarks
-   * The GDN role.
+   * The role in the global database network (GDN).
    * 
    * @example
    * master | standby
@@ -583,12 +687,13 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The lock mode of the instance. Valid values:
-   * - **Unlock**: The instance is running normally.
-   * - **ManualLock**: The instance is manually locked.
-   * - **LockByExpiration**: The instance is automatically locked upon expiration.
-   * - **LockByRestoration**: The instance is automatically locked before a rollback.
-   * - **LockByDiskQuota**: The instance is automatically locked when the storage space is exhausted.
-   * - **LockReadInstanceByDiskQuota**: The read-only instance is automatically locked when the storage space is exhausted.
+   * 
+   * - **Unlock**: normal
+   * - **ManualLock**: manually locked
+   * - **LockByExpiration**: automatically locked due to expiration
+   * - **LockByRestoration**: automatically locked before a rollback
+   * - **LockByDiskQuota**: automatically locked due to full storage space
+   * - **LockReadInstanceByDiskQuota**: automatically locked due to full storage space of the read-only instance
    * 
    * @example
    * Unlock
@@ -596,7 +701,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   lockMode?: string;
   /**
    * @remarks
-   * The end time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.
+   * The end time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.
    * 
    * @example
    * 06:00
@@ -604,7 +709,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   maintainEndTime?: string;
   /**
    * @remarks
-   * The start time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.
+   * The start time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.
    * 
    * @example
    * 06:00
@@ -620,7 +725,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   minorVersion?: string;
   /**
    * @remarks
-   * The network type of the instance. Only VPC is supported, which indicates a virtual private cloud (VPC).
+   * The network type of the instance. Only VPC is supported, which indicates a virtual private cloud.
    * 
    * @example
    * VPC
@@ -629,6 +734,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The billing method of the instance. Valid values:
+   * 
    * - **Postpaid**: pay-as-you-go
    * - **Prepaid**: subscription
    * 
@@ -669,7 +775,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   readDBInstances?: string[];
   /**
    * @remarks
-   * The region of the instance.
+   * The region where the instance resides.
    * 
    * @example
    * cn-hangzhou
@@ -677,7 +783,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-*********
@@ -685,8 +791,9 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   resourceGroupId?: string;
   /**
    * @remarks
-   * The status of the three-role mode. Valid values:
-   * - **false**: disabled
+   * Indicates whether the three-role mode is enabled. Valid values:
+   * 
+   * - **false**: not enabled
    * - **true**: enabled
    * 
    * @example
@@ -695,11 +802,12 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   rightsSeparationEnabled?: boolean;
   /**
    * @remarks
-   * The status of the three-role mode. Valid values:
-   * - **disabled**: The feature is disabled.
-   * - **enabled**: The feature is enabled.
-   * - **processing**: The feature is being configured.
-   * - **unknown**: The status is unknown, which may be caused by a connection failure to the instance.
+   * The three-role mode status. Valid values:
+   * 
+   * - **disabled**: not enabled
+   * - **enabled**: enabled
+   * - **processing**: processing
+   * - **unknown**: unknown, which may be caused by instance connection failures
    * 
    * @example
    * disabled
@@ -707,12 +815,12 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   rightsSeparationStatus?: string;
   /**
    * @remarks
-   * Indicates whether the search engine is activated.
+   * Specifies whether the search engine is activated.
    */
   searchEnabled?: boolean;
   /**
    * @remarks
-   * Indicates whether the search engine is activated.
+   * Specifies whether the search engine is activated.
    */
   searchInstance?: DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance;
   /**
@@ -726,6 +834,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The instance edition. Valid values:
+   * 
    * - **enterprise**: Enterprise Edition
    * - **standard**: Standard Edition
    * 
@@ -735,9 +844,14 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   series?: string;
   /**
    * @remarks
-   * Valid values:
-   * - exclusive: Exclusive.
-   * - general: General.
+   * The summary of serverless configurations and current resources. This field is not returned for instances with defined specifications.
+   */
+  serverlessSummary?: DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary;
+  /**
+   * @remarks
+   * The specification category. Valid values:
+   * - exclusive: Dedicated.
+   * - general: General-purpose.
    * 
    * @example
    * exclusive | general
@@ -761,7 +875,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   storageType?: string;
   /**
    * @remarks
-   * The amount of storage used, in bytes.
+   * The used storage space, in bytes.
    * 
    * @example
    * 17042505728
@@ -774,7 +888,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   tagSet?: DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet[];
   /**
    * @remarks
-   * The third zone.
+   * The tertiary zone.
    * 
    * @example
    * cn-shenzhen-e
@@ -784,8 +898,8 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
    * @remarks
    * The topology type. Valid values:
    * 
-   * - **3azones**: Three-zone deployment.
-   * - **1azone**: Single-zone deployment.
+   * - **3azones**: Three-zone deployment
+   * - **1azone**: single zone
    * 
    * This parameter is required.
    * 
@@ -796,6 +910,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   /**
    * @remarks
    * The instance type. Valid values:
+   * 
    * - **ReadWrite**: primary instance
    * - **ReadOnly**: read-only instance
    * 
@@ -821,7 +936,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
   vSwitchId?: string;
   /**
    * @remarks
-   * The zone where the instance is located.
+   * The zone where the instance is deployed.
    * 
    * @example
    * cn-hangzhou-a
@@ -880,6 +995,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
       searchInstance: 'SearchInstance',
       secondaryZone: 'SecondaryZone',
       series: 'Series',
+      serverlessSummary: 'ServerlessSummary',
       specCategory: 'SpecCategory',
       status: 'Status',
       storageType: 'StorageType',
@@ -947,6 +1063,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
       searchInstance: DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance,
       secondaryZone: 'string',
       series: 'string',
+      serverlessSummary: DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary,
       specCategory: 'string',
       status: 'string',
       storageType: 'string',
@@ -982,6 +1099,9 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstance extends $dara.Mod
     }
     if(this.searchInstance && typeof (this.searchInstance as any).validate === 'function') {
       (this.searchInstance as any).validate();
+    }
+    if(this.serverlessSummary && typeof (this.serverlessSummary as any).validate === 'function') {
+      (this.serverlessSummary as any).validate();
     }
     if(Array.isArray(this.tagSet)) {
       $dara.Model.validateArray(this.tagSet);

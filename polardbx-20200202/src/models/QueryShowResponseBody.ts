@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryShowResponseBodyAccessDeniedDetail extends $dara.Model {
   /**
    * @remarks
-   * The operation checked in the current authentication.
+   * The operation checked in this authentication.
    * 
    * @example
    * polardbx:QueryShow
@@ -13,7 +13,7 @@ export class QueryShowResponseBodyAccessDeniedDetail extends $dara.Model {
   authAction?: string;
   /**
    * @remarks
-   * The type of the identity that initiated the call.
+   * The identity type that initiated the call.
    * 
    * @example
    * SubUser
@@ -29,7 +29,7 @@ export class QueryShowResponseBodyAccessDeniedDetail extends $dara.Model {
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the permission denial.
+   * The permission denial type.
    * 
    * @example
    * ImplicitDeny
@@ -37,7 +37,7 @@ export class QueryShowResponseBodyAccessDeniedDetail extends $dara.Model {
   noPermissionType?: string;
   /**
    * @remarks
-   * The type of the policy that caused the denial.
+   * The policy type that caused the denial.
    * 
    * @example
    * AccountLevelIdentityBasedPolicy
@@ -80,12 +80,12 @@ export class QueryShowResponseBody extends $dara.Model {
   accessDeniedDetail?: QueryShowResponseBodyAccessDeniedDetail;
   /**
    * @remarks
-   * The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and Milvus version. SQL NULL is represented as the character string `"null"`. An empty array is returned if the result is empty.
+   * The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string `"null"`. An empty array is returned when the result is empty.
    */
   data?: { [key: string]: any }[];
   /**
    * @remarks
-   * The description of the call result. This can be an empty string if the call is successful.
+   * The description of the call result. It can be an empty string when the call is successful.
    * 
    * @example
    * Unable to connect to the instance
@@ -93,7 +93,7 @@ export class QueryShowResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number returned in the current response.
+   * The page number returned in this call.
    * 
    * @example
    * 1
@@ -101,7 +101,7 @@ export class QueryShowResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of rows per page for the current request.
+   * The maximum number of rows per page for this request.
    * 
    * @example
    * 20
@@ -109,7 +109,7 @@ export class QueryShowResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID, which is used to troubleshoot the call.
+   * The request ID, used to troubleshoot this call.
    * 
    * @example
    * 1090E608-D26F-5A08-BAE3-80D350E9FE20
@@ -125,7 +125,7 @@ export class QueryShowResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of rows for the current query.
+   * The total number of rows for this query.
    * 
    * @example
    * 1

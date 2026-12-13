@@ -75,6 +75,106 @@ export class DescribeDBInstancesResponseBodyDBInstancesNodes extends $dara.Model
   }
 }
 
+export class DescribeDBInstancesResponseBodyDBInstancesServerlessSummary extends $dara.Model {
+  /**
+   * @remarks
+   * The Serverless configuration version number. It increments after a configuration change.
+   * 
+   * @example
+   * 1
+   */
+  configVersion?: number;
+  /**
+   * @remarks
+   * The time when the current PCU was observed, in UTC format.
+   * 
+   * @example
+   * 2026-12-10T00:00:00Z
+   */
+  currentObservedAt?: string;
+  /**
+   * @remarks
+   * The most recently observed effective PCU for the DN.
+   * 
+   * @example
+   * 2
+   */
+  currentPcu?: number;
+  /**
+   * @remarks
+   * The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.
+   * 
+   * @example
+   * 2
+   */
+  dnBaselinePcu?: number;
+  /**
+   * @remarks
+   * The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+   * 
+   * @example
+   * 4
+   */
+  dnMaxPcu?: number;
+  /**
+   * @remarks
+   * The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.
+   * 
+   * @example
+   * SENSITIVE
+   */
+  serverlessMode?: string;
+  /**
+   * @remarks
+   * The Serverless commercial type. The value for the sensitive mode is sensitive.
+   * 
+   * @example
+   * sensitive
+   */
+  serverlessType?: string;
+  /**
+   * @remarks
+   * The current status of the Serverless operation or configuration.
+   * 
+   * @example
+   * ACTIVE
+   */
+  status?: string;
+  static names(): { [key: string]: string } {
+    return {
+      configVersion: 'ConfigVersion',
+      currentObservedAt: 'CurrentObservedAt',
+      currentPcu: 'CurrentPcu',
+      dnBaselinePcu: 'DnBaselinePcu',
+      dnMaxPcu: 'DnMaxPcu',
+      serverlessMode: 'ServerlessMode',
+      serverlessType: 'ServerlessType',
+      status: 'Status',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      configVersion: 'number',
+      currentObservedAt: 'string',
+      currentPcu: 'number',
+      dnBaselinePcu: 'number',
+      dnMaxPcu: 'number',
+      serverlessMode: 'string',
+      serverlessType: 'string',
+      status: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeDBInstancesResponseBodyDBInstancesTagSet extends $dara.Model {
   /**
    * @remarks
@@ -118,7 +218,7 @@ export class DescribeDBInstancesResponseBodyDBInstancesTagSet extends $dara.Mode
 export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   /**
    * @remarks
-   * The name of the log node.
+   * The name of the CDC node.
    * 
    * @example
    * pxc-c-dmlgit****
@@ -126,19 +226,19 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   cdcInstanceName?: string;
   /**
    * @remarks
-   * The node specifications of the CN node. Valid values:
+   * The CN node specifications. Valid values:
    * 
-   * - **polarx.x4.medium.2e**: 2 cores and 8 GB memory
-   * - **polarx.x4.large.2e**: 4 cores and 16 GB memory
-   * - **polarx.x8.large.2e**: 4 cores and 32 GB memory
-   * - **polarx.x4.xlarge.2e**: 8 cores and 32 GB memory
-   * - **polarx.x8.xlarge.2e**: 8 cores and 64 GB memory
-   * - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB memory
-   * - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB memory
-   * - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB memory
-   * - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB memory
-   * - **polarx.st.8xlarge.2e**: 60 cores and 470 GB memory
-   * - **polarx.st.12xlarge.2e**: 90 cores and 720 GB memory
+   * - **polarx.x4.medium.2e**: 2 cores, 8 GB.
+   * - **polarx.x4.large.2e**: 4 cores, 16 GB.
+   * - **polarx.x8.large.2e**: 4 cores, 32 GB.
+   * - **polarx.x4.xlarge.2e**: 8 cores, 32 GB.
+   * - **polarx.x8.xlarge.2e**: 8 cores, 64 GB.
+   * - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB.
+   * - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB.
+   * - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB.
+   * - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB.
+   * - **polarx.st.8xlarge.2e**: 60 cores, 470 GB.
+   * - **polarx.st.12xlarge.2e**: 90 cores, 720 GB.
    * 
    * @example
    * polarx.x4.large.2e
@@ -157,7 +257,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
    * The name of the column store engine instance.
    * 
    * @example
-   * xxxxxxxx
+   * pxc-columnar-demo****
    */
   columnarInstanceName?: string;
   /**
@@ -167,7 +267,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   columnarReadDBInstances?: string[];
   /**
    * @remarks
-   * The commodity type.
+   * The commodity code.
    * 
    * @example
    * drds_polarxpre_public_cn
@@ -175,10 +275,10 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * Indicates whether the multi-stream log service is included. Valid values:
+   * Indicates whether the multi-flow log service is included. Valid values:
    * 
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -202,7 +302,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The database instance name.
+   * The name of the database instance.
    * 
    * @example
    * pxc-xxxxx
@@ -226,7 +326,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   DBVersion?: string;
   /**
    * @remarks
-   * The database description.
+   * The description of the instance.
    * 
    * @example
    * Test
@@ -234,22 +334,23 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The node specifications of the DN node. Valid values:
-   * - **mysql.n2.medium.25**: 2 cores and 4 GB memory
-   * - **mysql.n4.medium.25**: 2 cores and 8 GB memory
-   * - **mysql.x8.medium.25**: 2 cores and 16 GB memory
-   * - **mysql.n2.large.25**: 4 cores and 8 GB memory
-   * - **mysql.n4.large.25**: 4 cores and 16 GB memory
-   * - **mysql.x8.large.25**: 4 cores and 32 GB memory
-   * - **mysql.n2.xlarge.25**: 8 cores and 16 GB memory
-   * - **mysql.n4.xlarge.25**: 8 cores and 32 GB memory
-   * - **mysql.x8.xlarge.25**: 8 cores and 64 GB memory
-   * - **mysql.n4.2xlarge.25**: 16 cores and 64 GB memory
-   * - **mysql.x8.2xlarge.25**: 16 cores and 128 GB memory
-   * - **mysql.x4.4xlarge.25**: 32 cores and 128 GB memory
-   * - **mysql.x8.4xlarge.25**: 32 cores and 256 GB memory
-   * - **mysql.st.8xlarge.25**: 60 cores and 470 GB memory
-   * - **mysql.st.12xlarge.25**: 90 cores and 720 GB memory
+   * The DN node specifications. Valid values:
+   * 
+   * - **mysql.n2.medium.25**: 2 cores, 4 GB.
+   * - **mysql.n4.medium.25**: 2 cores, 8 GB.
+   * - **mysql.x8.medium.25**: 2 cores, 16 GB.
+   * - **mysql.n2.large.25**: 4 cores, 8 GB.
+   * - **mysql.n4.large.25**: 4 cores, 16 GB.
+   * - **mysql.x8.large.25**: 4 cores, 32 GB.
+   * - **mysql.n2.xlarge.25**: 8 cores, 16 GB.
+   * - **mysql.n4.xlarge.25**: 8 cores, 32 GB.
+   * - **mysql.x8.xlarge.25**: 8 cores, 64 GB.
+   * - **mysql.n4.2xlarge.25**: 16 cores, 64 GB.
+   * - **mysql.x8.2xlarge.25**: 16 cores, 128 GB.
+   * - **mysql.x4.4xlarge.25**: 32 cores, 128 GB.
+   * - **mysql.x8.4xlarge.25**: 32 cores, 256 GB.
+   * - **mysql.st.8xlarge.25**: 60 cores, 470 GB.
+   * - **mysql.st.12xlarge.25**: 90 cores, 720 GB.
    * 
    * @example
    * mysql.n4.medium.25
@@ -265,7 +366,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   dnNodeCount?: number;
   /**
    * @remarks
-   * The engine type.
+   * The database engine.
    * 
    * @example
    * polarx
@@ -273,7 +374,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The database engine version.
+   * The DPI engine version.
    * 
    * @example
    * 8.0
@@ -313,15 +414,15 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   lockMode?: string;
   /**
    * @remarks
-   * The lock reason.
+   * The reason why the instance is locked.
    * 
    * @example
-   * Overdue payment
+   * Overdue payments
    */
   lockReason?: string;
   /**
    * @remarks
-   * The current kernel version.
+   * The current Milvus version.
    * 
    * @example
    * polarx-kernel_5.4.12-16349923_xcluster-20210926
@@ -359,8 +460,9 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   /**
    * @remarks
    * The billing method of the instance. Valid values:
-   * - **Postpaid**: pay-as-you-go
-   * - **Prepaid**: subscription
+   * 
+   * - **Postpaid**: Pay-as-you-go.
+   * - **Prepaid**: Subscription.
    * 
    * @example
    * Prepaid
@@ -416,6 +518,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   /**
    * @remarks
    * The instance edition. Valid values:
+   * 
    * - **enterprise**: Enterprise Edition
    * - **standard**: Standard Edition
    * 
@@ -425,7 +528,12 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   series?: string;
   /**
    * @remarks
-   * The instance status. For more information, see the following table.
+   * The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.
+   */
+  serverlessSummary?: DescribeDBInstancesResponseBodyDBInstancesServerlessSummary;
+  /**
+   * @remarks
+   * The instance status. For more information, see the following description.
    * 
    * @example
    * Running
@@ -441,7 +549,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The used storage.
+   * The used storage capacity.
    * 
    * @example
    * 40658534400
@@ -450,8 +558,9 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the current instance supports multi-stream. Valid values:
-   * - **true**: yes
-   * - **false**: no
+   * 
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -464,7 +573,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   tagSet?: DescribeDBInstancesResponseBodyDBInstancesTagSet[];
   /**
    * @remarks
-   * The third zone in a Three-zone deployment.
+   * The tertiary zone in a Three-zone deployment when the instance is active.
    * 
    * @example
    * cn-hangzhou-k
@@ -474,8 +583,8 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
    * @remarks
    * The topology type. Valid values:
    * 
-   * - **3azones**: Three-zone deployment
-   * - **1azone**: Single zone
+   * - **3azones**: Three-zone deployment.
+   * - **1azone**: Single-zone deployment.
    * 
    * This parameter is required.
    * 
@@ -486,8 +595,9 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   /**
    * @remarks
    * The instance type. Valid values:
-   * - **ReadWrite**: primary instance
-   * - **ReadOnly**: read-only instance
+   * 
+   * - **ReadWrite**: Primary instance.
+   * - **ReadOnly**: Read-only instance.
    * 
    * @example
    * ReadWrite
@@ -495,7 +605,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The VPC ID.
+   * The ID of the virtual private cloud (VPC).
    * 
    * @example
    * VPCID
@@ -519,7 +629,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
   gdnRole?: string;
   /**
    * @remarks
-   * Indicates whether the instance belongs to a GDN.
+   * Indicates whether the instance belongs to a global database network (GDN).
    * 
    * @example
    * false
@@ -562,6 +672,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
       resourceGroupId: 'ResourceGroupId',
       secondaryZone: 'SecondaryZone',
       series: 'Series',
+      serverlessSummary: 'ServerlessSummary',
       status: 'Status',
       storageType: 'StorageType',
       storageUsed: 'StorageUsed',
@@ -614,6 +725,7 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
       resourceGroupId: 'string',
       secondaryZone: 'string',
       series: 'string',
+      serverlessSummary: DescribeDBInstancesResponseBodyDBInstancesServerlessSummary,
       status: 'string',
       storageType: 'string',
       storageUsed: 'number',
@@ -638,6 +750,9 @@ export class DescribeDBInstancesResponseBodyDBInstances extends $dara.Model {
     }
     if(Array.isArray(this.readDBInstances)) {
       $dara.Model.validateArray(this.readDBInstances);
+    }
+    if(this.serverlessSummary && typeof (this.serverlessSummary as any).validate === 'function') {
+      (this.serverlessSummary as any).validate();
     }
     if(Array.isArray(this.tagSet)) {
       $dara.Model.validateArray(this.tagSet);

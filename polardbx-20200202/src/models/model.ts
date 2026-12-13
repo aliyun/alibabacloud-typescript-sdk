@@ -14,6 +14,9 @@ export { CreateContext0ResponseBodyData } from './CreateContext0responseBody';
 export { CreateContextDBResponseBodyAccessDeniedDetail } from './CreateContextDbresponseBody';
 export { CreateContextDBResponseBodyData } from './CreateContextDbresponseBody';
 export { CreateCustomEndpointResponseBodyData } from './CreateCustomEndpointResponseBody';
+export { CreateDBInstanceRequestServerlessConfigurationRulesMetricExpressions } from './CreateDbinstanceRequest';
+export { CreateDBInstanceRequestServerlessConfigurationRules } from './CreateDbinstanceRequest';
+export { CreateDBInstanceRequestServerlessConfiguration } from './CreateDbinstanceRequest';
 export { CreateDataImportTaskResponseBodyData } from './CreateDataImportTaskResponseBody';
 export { CreateGdnInstanceResponseBodyData } from './CreateGdnInstanceResponseBody';
 export { CreateMem0ResponseBodyAccessDeniedDetail } from './CreateMem0responseBody';
@@ -48,6 +51,7 @@ export { DeleteContext0ResponseBodyAccessDeniedDetail } from './DeleteContext0re
 export { DeleteContext0ResponseBodyData } from './DeleteContext0responseBody';
 export { DeleteContextDBResponseBodyAccessDeniedDetail } from './DeleteContextDbresponseBody';
 export { DeleteContextDBResponseBodyData } from './DeleteContextDbresponseBody';
+export { DeleteDBInstanceResponseBodyData } from './DeleteDbinstanceResponseBody';
 export { DeleteGdnInstanceResponseBodyData } from './DeleteGdnInstanceResponseBody';
 export { DeleteMem0ResponseBodyAccessDeniedDetail } from './DeleteMem0responseBody';
 export { DeleteMem0ResponseBodyData } from './DeleteMem0responseBody';
@@ -124,6 +128,7 @@ export { DescribeDBInstanceAttributeResponseBodyDBInstanceConnAddrs } from './De
 export { DescribeDBInstanceAttributeResponseBodyDBInstanceDBNodes } from './DescribeDbinstanceAttributeResponseBody';
 export { DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList } from './DescribeDbinstanceAttributeResponseBody';
 export { DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance } from './DescribeDbinstanceAttributeResponseBody';
+export { DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary } from './DescribeDbinstanceAttributeResponseBody';
 export { DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet } from './DescribeDbinstanceAttributeResponseBody';
 export { DescribeDBInstanceAttributeResponseBodyDBInstance } from './DescribeDbinstanceAttributeResponseBody';
 export { DescribeDBInstanceConfigResponseBodyData } from './DescribeDbinstanceConfigResponseBody';
@@ -145,6 +150,7 @@ export { DescribeDBInstanceViaEndpointResponseBodyDBInstanceDBNodes } from './De
 export { DescribeDBInstanceViaEndpointResponseBodyDBInstanceTagSet } from './DescribeDbinstanceViaEndpointResponseBody';
 export { DescribeDBInstanceViaEndpointResponseBodyDBInstance } from './DescribeDbinstanceViaEndpointResponseBody';
 export { DescribeDBInstancesResponseBodyDBInstancesNodes } from './DescribeDbinstancesResponseBody';
+export { DescribeDBInstancesResponseBodyDBInstancesServerlessSummary } from './DescribeDbinstancesResponseBody';
 export { DescribeDBInstancesResponseBodyDBInstancesTagSet } from './DescribeDbinstancesResponseBody';
 export { DescribeDBInstancesResponseBodyDBInstances } from './DescribeDbinstancesResponseBody';
 export { DescribeDBNodePerformanceResponseBodyPerformanceKeysPerformanceItemPointsPerformanceItemValue } from './DescribeDbnodePerformanceResponseBody';

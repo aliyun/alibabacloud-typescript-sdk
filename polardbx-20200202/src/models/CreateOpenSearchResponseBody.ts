@@ -13,7 +13,7 @@ export class CreateOpenSearchResponseBodyAccessDeniedDetail extends $dara.Model 
   authAction?: string;
   /**
    * @remarks
-   * The name of the authenticated principal.
+   * The display name of the authenticated principal.
    * 
    * @example
    * Sample RAM user
@@ -21,7 +21,7 @@ export class CreateOpenSearchResponseBodyAccessDeniedDetail extends $dara.Model 
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the authenticated principal belongs.
+   * The ID of the Alibaba Cloud account that owns the authenticated principal.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class CreateOpenSearchResponseBodyAccessDeniedDetail extends $dara.Model 
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The type of the authenticated principal.
+   * The description is as above.
    * 
    * @example
    * 222
@@ -135,7 +135,7 @@ export class CreateOpenSearchResponseBodyData extends $dara.Model {
 export class CreateOpenSearchResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial.
+   * The details of the access denied error.
    */
   accessDeniedDetail?: CreateOpenSearchResponseBodyAccessDeniedDetail;
   /**

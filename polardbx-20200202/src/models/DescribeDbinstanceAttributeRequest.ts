@@ -15,7 +15,7 @@ export class DescribeDBInstanceAttributeRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The region of the instance.
+   * The region where the instance resides.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeDBInstanceAttributeRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aekzaxhezhs5***

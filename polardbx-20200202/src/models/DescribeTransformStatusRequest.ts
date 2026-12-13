@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTransformStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance name.
+   * The name of the instance.
    * 
    * @example
    * pxc-xxx
@@ -13,7 +13,7 @@ export class DescribeTransformStatusRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * The validation report.
+   * The check report.
    * 
    * @example
    * true

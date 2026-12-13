@@ -13,7 +13,10 @@ export class DescribeArchiveTableListResponseBodyDataTables extends $dara.Model 
   archiveStatus?: string;
   /**
    * @remarks
-   * The time when the table was created.
+   * The time when the table was created. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1796054400000
    */
   createdDate?: number;
   /**
@@ -26,12 +29,15 @@ export class DescribeArchiveTableListResponseBodyDataTables extends $dara.Model 
   fileCount?: number;
   /**
    * @remarks
-   * The time of the last successful archiving.
+   * The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.
+   * 
+   * @example
+   * 1796140800000
    */
   lastSuccessArchiveTime?: number;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * test
@@ -39,7 +45,7 @@ export class DescribeArchiveTableListResponseBodyDataTables extends $dara.Model 
   schemaName?: string;
   /**
    * @remarks
-   * The amount of storage space used.
+   * The amount of space used.
    * 
    * @example
    * 0
@@ -47,7 +53,7 @@ export class DescribeArchiveTableListResponseBodyDataTables extends $dara.Model 
   spaceSize?: number;
   /**
    * @remarks
-   * The name of the table.
+   * The table name.
    * 
    * @example
    * test
@@ -89,7 +95,7 @@ export class DescribeArchiveTableListResponseBodyDataTables extends $dara.Model 
 export class DescribeArchiveTableListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page index.
    * 
    * @example
    * 1
@@ -97,7 +103,7 @@ export class DescribeArchiveTableListResponseBodyData extends $dara.Model {
   pageIndex?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 20
@@ -105,7 +111,7 @@ export class DescribeArchiveTableListResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The number of tables whose archiving is paused.
+   * The number of tables in the paused state.
    * 
    * @example
    * 0
@@ -113,7 +119,7 @@ export class DescribeArchiveTableListResponseBodyData extends $dara.Model {
   pausedCount?: number;
   /**
    * @remarks
-   * The number of tables currently being archived.
+   * The number of tables that are being archived.
    * 
    * @example
    * 0
@@ -142,7 +148,7 @@ export class DescribeArchiveTableListResponseBodyData extends $dara.Model {
   tobeArchivedConut?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 0
@@ -194,7 +200,7 @@ export class DescribeArchiveTableListResponseBody extends $dara.Model {
   data?: DescribeArchiveTableListResponseBodyData;
   /**
    * @remarks
-   * requestId
+   * The request ID.
    * 
    * @example
    * 1A6D328C-84B8-40DC-BF49-6C73984D7494

@@ -1299,6 +1299,10 @@ export default class Client extends OpenApi {
       request.extraParamsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.extraParams, "ExtraParams", "json");
     }
 
+    if (!$dara.isNull(tmpReq.serverlessConfiguration)) {
+      request.serverlessConfigurationShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.serverlessConfiguration, "ServerlessConfiguration", "json");
+    }
+
     let query = { };
     if (!$dara.isNull(request.autoRenew)) {
       query["AutoRenew"] = request.autoRenew;
@@ -1314,6 +1318,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.cnClass)) {
       query["CnClass"] = request.cnClass;
+    }
+
+    if (!$dara.isNull(request.cpuType)) {
+      query["CpuType"] = request.cpuType;
     }
 
     if (!$dara.isNull(request.DBNodeClass)) {
@@ -1394,6 +1402,18 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.series)) {
       query["Series"] = request.series;
+    }
+
+    if (!$dara.isNull(request.serverlessConfigurationShrink)) {
+      query["ServerlessConfiguration"] = request.serverlessConfigurationShrink;
+    }
+
+    if (!$dara.isNull(request.specCategory)) {
+      query["SpecCategory"] = request.specCategory;
+    }
+
+    if (!$dara.isNull(request.specificationComplete)) {
+      query["SpecificationComplete"] = request.specificationComplete;
     }
 
     if (!$dara.isNull(request.storageType)) {
@@ -1854,7 +1874,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a PolarDB-X Search instance.
+   * Creates a PolarDBX Search instance.
    * 
    * @remarks
    * <props="china">For more information about instance accounts, see [Account management](https://help.aliyun.com/document_detail/172163.html).
@@ -1964,7 +1984,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a PolarDB-X Search instance.
+   * Creates a PolarDBX Search instance.
    * 
    * @remarks
    * <props="china">For more information about instance accounts, see [Account management](https://help.aliyun.com/document_detail/172163.html).
@@ -3370,7 +3390,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the DeleteDBInstance operation to delete an instance.
+   * Deletes an instance.
    * 
    * @param request - DeleteDBInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3405,7 +3425,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the DeleteDBInstance operation to delete an instance.
+   * Deletes an instance.
    * 
    * @param request - DeleteDBInstanceRequest
    * @returns DeleteDBInstanceResponse
@@ -5440,10 +5460,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the attributes of an instance.
+   * Queries the attributes of an instance.
    * 
    * @remarks
-   * This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.
+   * This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5482,10 +5502,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the attributes of an instance.
+   * Queries the attributes of an instance.
    * 
    * @remarks
-   * This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.
+   * This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.
    * 
    * @param request - DescribeDBInstanceAttributeRequest
    * @returns DescribeDBInstanceAttributeResponse
@@ -5744,7 +5764,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the topology information of an instance.
+   * Queries the topology information of an instance.
    * 
    * @param request - DescribeDBInstanceTopologyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5791,7 +5811,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the topology information of an instance.
+   * Queries the topology information of an instance.
    * 
    * @param request - DescribeDBInstanceTopologyRequest
    * @returns DescribeDBInstanceTopologyResponse
@@ -8579,7 +8599,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the task list of an instance.
+   * Retrieves the list of tasks for an instance.
    * 
    * @param request - DescribeTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8646,7 +8666,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the task list of an instance.
+   * Retrieves the list of tasks for an instance.
    * 
    * @param request - DescribeTasksRequest
    * @returns DescribeTasksResponse
@@ -8657,7 +8677,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.
+   * Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.
    * 
    * @param request - DescribeTransformStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8696,7 +8716,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.
+   * Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.
    * 
    * @param request - DescribeTransformStatusRequest
    * @returns DescribeTransformStatusResponse
@@ -11393,39 +11413,39 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.
+   * Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.
    * 
    * @remarks
-   * Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the `polardbx:QueryShow` permission on the target instance.
-   * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return `UnsupportedCapability`.
-   * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce PageSize.
-   * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses `SHOW FULL`, and support is determined by the target kernel. `?` represents the bound variable name.
+   * Pass the target instance and `Key`. The API executes the corresponding read-only SHOW query based on the `Key`. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the `polardbx:QueryShow` permission on the target instance is required.
+   * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, `Full` support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return `UnsupportedCapability`.
+   * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce `PageSize`.
+   * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from `DatabaseName` and `TableName` respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When `Full=true` is passed, the API uses `SHOW FULL`, and the target kernel determines whether it is supported. `?` represents the bound variable name.
    * | Key | Query content | Name parameters | Corresponding SQL |
    * | --- | --- | --- | --- |
-   * | DATABASES | Database list | None | `SHOW DATABASES` |
-   * | CREATE_DATABASE | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
-   * | CREATE_TABLE | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
-   * | TABLES | List of tables and views in a database | Database name | `` SHOW TABLES FROM `{db}` `` |
-   * | BROADCASTS | Broadcast table list | Database name | `SHOW BROADCASTS` |
-   * | TABLEGROUP | Table group information | Database name | `SHOW TABLEGROUP` |
-   * | TOPOLOGY | Physical topology of a table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
-   * | TABLE_INFO | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
-   * | STORAGE | Storage node information | None | `SHOW STORAGE` |
-   * | DS | Data source information | None | `SHOW DS` |
-   * | PROCESSLIST | Sessions and executing statements | None | `SHOW PROCESSLIST` |
-   * | PHYSICAL_PROCESSLIST | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
-   * | TRANS | Active transactions | Database name | `SHOW TRANS` |
-   * | COLUMNAR_TRANS | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
-   * | LOCAL_DEADLOCKS | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
-   * | GLOBAL_DEADLOCKS | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
-   * | METADATA_LOCK | Metadata locks of a table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
-   * | VARIABLES | Global variables | Variable name (optional) | `SHOW GLOBAL VARIABLES`. If VariableName is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
-   * | STATS | Instance running statistics | None | `SHOW STATS` |
-   * | DDL | DDL job list | Database name | `SHOW DDL` |
-   * | DDL_RESULT | DDL job execution results | Database name | `SHOW DDL RESULT` |
-   * | DDL_STATUS | DDL job execution status | Database name | `SHOW DDL STATUS` |
-   * | CCL_RULES | Concurrency control rules | None | `SHOW CCL_RULES` |
-   * | SEQUENCES | Sequence list | Database name | `SHOW SEQUENCES` |
+   * | `DATABASES` | Database list | None | `SHOW DATABASES` |
+   * | `CREATE_DATABASE` | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
+   * | `CREATE_TABLE` | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
+   * | `TABLES` | List of tables and views in the database | Database name | `` SHOW TABLES FROM `{db}` `` |
+   * | `BROADCASTS` | Broadcast table list | Database name | `SHOW BROADCASTS` |
+   * | `TABLEGROUP` | Table group information | Database name | `SHOW TABLEGROUP` |
+   * | `TOPOLOGY` | Physical topology of the table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
+   * | `TABLE_INFO` | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
+   * | `STORAGE` | Storage node information | None | `SHOW STORAGE` |
+   * | `DS` | Data source information | None | `SHOW DS` |
+   * | `PROCESSLIST` | Sessions and executing statements | None | `SHOW PROCESSLIST` |
+   * | `PHYSICAL_PROCESSLIST` | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
+   * | `TRANS` | Active transactions | Database name | `SHOW TRANS` |
+   * | `COLUMNAR_TRANS` | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
+   * | `LOCAL_DEADLOCKS` | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
+   * | `GLOBAL_DEADLOCKS` | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
+   * | `METADATA_LOCK` | Metadata locks of the table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
+   * | `VARIABLES` | Global variables | Variable name can be passed | `SHOW GLOBAL VARIABLES`. When `VariableName` is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
+   * | `STATS` | Instance running statistics | None | `SHOW STATS` |
+   * | `DDL` | DDL job list | Database name | `SHOW DDL` |
+   * | `DDL_RESULT` | DDL job execution results | Database name | `SHOW DDL RESULT` |
+   * | `DDL_STATUS` | DDL job execution status | Database name | `SHOW DDL STATUS` |
+   * | `CCL_RULES` | Concurrency control rules | None | `SHOW CCL_RULES` |
+   * | `SEQUENCES` | Sequence list | Database name | `SHOW SEQUENCES` |
    * 
    * @param request - QueryShowRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11488,39 +11508,39 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.
+   * Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.
    * 
    * @remarks
-   * Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the `polardbx:QueryShow` permission on the target instance.
-   * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return `UnsupportedCapability`.
-   * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce PageSize.
-   * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses `SHOW FULL`, and support is determined by the target kernel. `?` represents the bound variable name.
+   * Pass the target instance and `Key`. The API executes the corresponding read-only SHOW query based on the `Key`. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the `polardbx:QueryShow` permission on the target instance is required.
+   * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, `Full` support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return `UnsupportedCapability`.
+   * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce `PageSize`.
+   * The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from `DatabaseName` and `TableName` respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When `Full=true` is passed, the API uses `SHOW FULL`, and the target kernel determines whether it is supported. `?` represents the bound variable name.
    * | Key | Query content | Name parameters | Corresponding SQL |
    * | --- | --- | --- | --- |
-   * | DATABASES | Database list | None | `SHOW DATABASES` |
-   * | CREATE_DATABASE | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
-   * | CREATE_TABLE | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
-   * | TABLES | List of tables and views in a database | Database name | `` SHOW TABLES FROM `{db}` `` |
-   * | BROADCASTS | Broadcast table list | Database name | `SHOW BROADCASTS` |
-   * | TABLEGROUP | Table group information | Database name | `SHOW TABLEGROUP` |
-   * | TOPOLOGY | Physical topology of a table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
-   * | TABLE_INFO | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
-   * | STORAGE | Storage node information | None | `SHOW STORAGE` |
-   * | DS | Data source information | None | `SHOW DS` |
-   * | PROCESSLIST | Sessions and executing statements | None | `SHOW PROCESSLIST` |
-   * | PHYSICAL_PROCESSLIST | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
-   * | TRANS | Active transactions | Database name | `SHOW TRANS` |
-   * | COLUMNAR_TRANS | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
-   * | LOCAL_DEADLOCKS | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
-   * | GLOBAL_DEADLOCKS | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
-   * | METADATA_LOCK | Metadata locks of a table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
-   * | VARIABLES | Global variables | Variable name (optional) | `SHOW GLOBAL VARIABLES`. If VariableName is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
-   * | STATS | Instance running statistics | None | `SHOW STATS` |
-   * | DDL | DDL job list | Database name | `SHOW DDL` |
-   * | DDL_RESULT | DDL job execution results | Database name | `SHOW DDL RESULT` |
-   * | DDL_STATUS | DDL job execution status | Database name | `SHOW DDL STATUS` |
-   * | CCL_RULES | Concurrency control rules | None | `SHOW CCL_RULES` |
-   * | SEQUENCES | Sequence list | Database name | `SHOW SEQUENCES` |
+   * | `DATABASES` | Database list | None | `SHOW DATABASES` |
+   * | `CREATE_DATABASE` | Database definition | Database name | `` SHOW CREATE DATABASE `{db}` `` |
+   * | `CREATE_TABLE` | Table definition | Database name, table name | `` SHOW CREATE TABLE `{db}`.`{table}` `` |
+   * | `TABLES` | List of tables and views in the database | Database name | `` SHOW TABLES FROM `{db}` `` |
+   * | `BROADCASTS` | Broadcast table list | Database name | `SHOW BROADCASTS` |
+   * | `TABLEGROUP` | Table group information | Database name | `SHOW TABLEGROUP` |
+   * | `TOPOLOGY` | Physical topology of the table | Database name, table name | `` SHOW TOPOLOGY FROM `{db}`.`{table}` `` |
+   * | `TABLE_INFO` | Detailed table information | Database name, table name | `` SHOW TABLE INFO `{db}`.`{table}` `` |
+   * | `STORAGE` | Storage node information | None | `SHOW STORAGE` |
+   * | `DS` | Data source information | None | `SHOW DS` |
+   * | `PROCESSLIST` | Sessions and executing statements | None | `SHOW PROCESSLIST` |
+   * | `PHYSICAL_PROCESSLIST` | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
+   * | `TRANS` | Active transactions | Database name | `SHOW TRANS` |
+   * | `COLUMNAR_TRANS` | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
+   * | `LOCAL_DEADLOCKS` | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
+   * | `GLOBAL_DEADLOCKS` | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
+   * | `METADATA_LOCK` | Metadata locks of the table | Database name, table name | `` SHOW METADATA LOCK `{db}`.`{table}` `` |
+   * | `VARIABLES` | Global variables | Variable name can be passed | `SHOW GLOBAL VARIABLES`. When `VariableName` is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
+   * | `STATS` | Instance running statistics | None | `SHOW STATS` |
+   * | `DDL` | DDL job list | Database name | `SHOW DDL` |
+   * | `DDL_RESULT` | DDL job execution results | Database name | `SHOW DDL RESULT` |
+   * | `DDL_STATUS` | DDL job execution status | Database name | `SHOW DDL STATUS` |
+   * | `CCL_RULES` | Concurrency control rules | None | `SHOW CCL_RULES` |
+   * | `SEQUENCES` | Sequence list | Database name | `SHOW SEQUENCES` |
    * 
    * @param request - QueryShowRequest
    * @returns QueryShowResponse
@@ -12511,12 +12531,20 @@ export default class Client extends OpenApi {
       query["Series"] = request.series;
     }
 
+    if (!$dara.isNull(request.serverlessConfiguration)) {
+      query["ServerlessConfiguration"] = request.serverlessConfiguration;
+    }
+
     if (!$dara.isNull(request.sourceInstanceRegion)) {
       query["SourceInstanceRegion"] = request.sourceInstanceRegion;
     }
 
     if (!$dara.isNull(request.storageType)) {
       query["StorageType"] = request.storageType;
+    }
+
+    if (!$dara.isNull(request.targetMode)) {
+      query["TargetMode"] = request.targetMode;
     }
 
     if (!$dara.isNull(request.tertiaryZone)) {
