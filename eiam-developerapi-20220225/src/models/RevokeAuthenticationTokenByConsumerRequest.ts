@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAuthenticationTokenByConsumerRequest extends $dara.Model {
   /**
    * @remarks
-   * Consumer ID of the authentication token.
+   * The ID of the authentication token consumer.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RevokeAuthenticationTokenByConsumerRequest extends $dara.Model {
   consumerId?: string;
   /**
    * @remarks
-   * Credential provider identifier.
+   * The identifier of the credential provider.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when the group was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -45,7 +45,7 @@ export class GetGroupResponseBody extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The source ID of the group.
+   * The group source ID.
    * 
    * @example
    * idaas_ue2jvisn35ea5lmthk267xxxxx
@@ -53,7 +53,7 @@ export class GetGroupResponseBody extends $dara.Model {
   groupSourceId?: string;
   /**
    * @remarks
-   * The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.
+   * The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).
    * 
    * @example
    * build_in
@@ -69,7 +69,7 @@ export class GetGroupResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.
+   * The time when the group was last updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179

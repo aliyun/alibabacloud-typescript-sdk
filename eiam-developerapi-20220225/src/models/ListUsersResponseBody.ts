@@ -24,7 +24,7 @@ export class ListUsersResponseBodyData extends $dara.Model {
    * The description of the account.
    * 
    * @example
-   * 测试账户
+   * Test account
    */
   description?: string;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddUsersToGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The account IDs.
+   * The list of account IDs.
    * 
    * This parameter is required.
    * 

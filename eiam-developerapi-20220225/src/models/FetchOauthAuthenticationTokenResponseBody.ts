@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent extends $dara.Model {
   /**
    * @remarks
-   * The access_token field in the OAuth protocol token endpoint response.
+   * The access_token field in the token endpoint response of the OAuth protocol.
    * 
    * @example
    * DgEBAGP2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent ex
   accessTokenValue?: string;
   /**
    * @remarks
-   * The scope field in the OAuth protocol token endpoint response.
+   * The scope field in the token endpoint response of the OAuth protocol.
    * 
    * @example
    * example:test_01 example:test_02
@@ -21,7 +21,7 @@ export class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent ex
   scope?: string;
   /**
    * @remarks
-   * The token_type field in the OAuth protocol token endpoint response.
+   * The token_type field in the token endpoint response of the OAuth protocol.
    * 
    * @example
    * Bearer
@@ -125,7 +125,7 @@ export class FetchOAuthAuthenticationTokenResponseBody extends $dara.Model {
    * @remarks
    * The authentication token type.
    * 
-   * > The value is fixed as `oauth_access_token`, indicating an OAuth Access Token type authentication token.
+   * > The value is fixed as `oauth_access_token`, which indicates an OAuth access token.
    * 
    * @example
    * oauth_access_token
@@ -149,7 +149,7 @@ export class FetchOAuthAuthenticationTokenResponseBody extends $dara.Model {
   consumerType?: string;
   /**
    * @remarks
-   * The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.
+   * The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -181,7 +181,7 @@ export class FetchOAuthAuthenticationTokenResponseBody extends $dara.Model {
   credentialProviderId?: string;
   /**
    * @remarks
-   * The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.
+   * The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1772693568000
@@ -197,12 +197,12 @@ export class FetchOAuthAuthenticationTokenResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The content of the OAuth Access Token type authentication token.
+   * The content of the OAuth access token.
    */
   oauthAccessTokenContent?: FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent;
   /**
    * @remarks
-   * The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.
+   * The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.
    */
   oauthAuthorizationSession?: FetchOAuthAuthenticationTokenResponseBodyOauthAuthorizationSession;
   /**
@@ -215,7 +215,7 @@ export class FetchOAuthAuthenticationTokenResponseBody extends $dara.Model {
   revoked?: boolean;
   /**
    * @remarks
-   * The update time of the authentication token. This value is a UNIX timestamp in milliseconds.
+   * The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000

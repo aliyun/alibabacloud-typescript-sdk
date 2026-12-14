@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeAuthenticationTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * Original authentication token.
+   * The plaintext of the authentication token.
    * 
-   * > You can pass either the original authentication token or a derived short token.
+   * > You can pass either the plaintext of the authentication token or a derived short token of the authentication token.
    * 
    * This parameter is required.
    * 
@@ -17,14 +17,12 @@ export class RevokeAuthenticationTokenRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * Authentication token type hint.
+   * The type hint of the authentication token.
    * 
-   * >Notice: 
-   * 
-   * Currently, no value is required.
+   * >Notice: Currently, no value is required.
    * 
    * @example
-   * -
+   * access_token
    */
   tokenTypeHint?: string;
   static names(): { [key: string]: string } {

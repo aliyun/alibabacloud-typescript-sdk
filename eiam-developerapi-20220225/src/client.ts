@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "Eiam-developerapi";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("eiam-developerapi", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+   * Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
    * 
    * @param request - AddUserToOrganizationalUnitsRequest
    * @param headers - AddUserToOrganizationalUnitsHeaders
@@ -72,7 +76,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+   * Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
    * 
    * @param request - AddUserToOrganizationalUnitsRequest
    * @returns AddUserToOrganizationalUnitsResponse
@@ -84,7 +88,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+   * Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
    * 
    * @param request - AddUsersToGroupRequest
    * @param headers - AddUsersToGroupHeaders
@@ -126,7 +130,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+   * Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
    * 
    * @param request - AddUsersToGroupRequest
    * @returns AddUsersToGroupResponse
@@ -196,7 +200,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an organizational unit.
+   * Creates an organizational unit under a specified organization.
    * 
    * @param request - CreateOrganizationalUnitRequest
    * @param headers - CreateOrganizationalUnitHeaders
@@ -250,7 +254,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an organizational unit.
+   * Creates an organizational unit under a specified organization.
    * 
    * @param request - CreateOrganizationalUnitRequest
    * @returns CreateOrganizationalUnitResponse
@@ -262,7 +266,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new EIAM account in a specified organization.
+   * Creates an EIAM account in a specified organization.
    * 
    * @param request - CreateUserRequest
    * @param headers - CreateUserHeaders
@@ -352,7 +356,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a new EIAM account in a specified organization.
+   * Creates an EIAM account in a specified organization.
    * 
    * @param request - CreateUserRequest
    * @returns CreateUserResponse
@@ -367,8 +371,8 @@ export default class Client extends OpenApi {
    * Creates an account-specific credential.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API uses an access token issued by IDaaS for authentication and authorization.
+   * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
    * 
    * @param request - CreateUserExclusiveCredentialRequest
@@ -442,8 +446,8 @@ export default class Client extends OpenApi {
    * Creates an account-specific credential.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API uses an access token issued by IDaaS for authentication and authorization.
+   * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
    * 
    * @param request - CreateUserExclusiveCredentialRequest
@@ -456,7 +460,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a group.
+   * Deletes a specified group.
    * 
    * @param request - DeleteGroupRequest
    * @param headers - DeleteGroupHeaders
@@ -492,7 +496,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a group.
+   * Deletes a specified group.
    * 
    * @param request - DeleteGroupRequest
    * @returns DeleteGroupResponse
@@ -504,7 +508,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an organizational unit.
+   * Deletes a specified organizational unit.
    * 
    * @param request - DeleteOrganizationalUnitRequest
    * @param headers - DeleteOrganizationalUnitHeaders
@@ -540,7 +544,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an organizational unit.
+   * Deletes a specified organizational unit.
    * 
    * @param request - DeleteOrganizationalUnitRequest
    * @returns DeleteOrganizationalUnitResponse
@@ -552,7 +556,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an Employee Identity and Access Management (EIAM) account.
+   * Deletes an EIAM account.
    * 
    * @param request - DeleteUserRequest
    * @param headers - DeleteUserHeaders
@@ -588,7 +592,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an Employee Identity and Access Management (EIAM) account.
+   * Deletes an EIAM account.
    * 
    * @param request - DeleteUserRequest
    * @returns DeleteUserResponse
@@ -648,7 +652,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables an Employee Identity and Access Management (EIAM) account.
+   * Enables a specified EIAM account.
    * 
    * @param request - EnableUserRequest
    * @param headers - EnableUserHeaders
@@ -684,7 +688,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables an Employee Identity and Access Management (EIAM) account.
+   * Enables a specified EIAM account.
    * 
    * @param request - EnableUserRequest
    * @returns EnableUserResponse
@@ -699,8 +703,8 @@ export default class Client extends OpenApi {
    * Retrieves a valid OAuth authentication token.
    * 
    * @remarks
-   * This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-   * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - FetchOAuthAuthenticationTokenRequest
@@ -758,8 +762,8 @@ export default class Client extends OpenApi {
    * Retrieves a valid OAuth authentication token.
    * 
    * @remarks
-   * This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-   * Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - FetchOAuthAuthenticationTokenRequest
@@ -772,7 +776,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a device code.
+   * Generates a device flow code.
    * 
    * @param request - GenerateDeviceCodeRequest
    * @param headers - map
@@ -805,7 +809,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a device code.
+   * Generates a device flow code.
    * 
    * @param request - GenerateDeviceCodeRequest
    * @returns GenerateDeviceCodeResponse
@@ -817,11 +821,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a JSON Web Token (JWT) authentication token.
+   * Generates a JWT authentication token.
    * 
    * @remarks
-   * This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-   * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - GenerateJwtAuthenticationTokenRequest
@@ -888,11 +892,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates a JSON Web Token (JWT) authentication token.
+   * Generates a JWT authentication token.
    * 
    * @remarks
-   * This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-   * Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - GenerateJwtAuthenticationTokenRequest
@@ -905,14 +909,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an access token for an application in a specified IDaaS instance based on credential information.
+   * Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
    * 
    * @remarks
-   * The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
-   * ### 1. Authorization Code
-   * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-   * Example call:
-   * ```
+   * Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+   * ### 1. Authorization code grant (Authorization Code)
+   * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+   * Call example:
+   *  ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
    * grant_type=authorization_code
@@ -920,13 +924,13 @@ export default class Client extends OpenApi {
    * &redirect_uri={redirect_uri}
    * &client_id={client_id}
    * &client_secret={client_secret}
-   * ```
-   * Parameters:
+   *  ```
+   * Parameter description:
    * ● code: The authorization code obtained from the authorization endpoint.
-   * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
-   * ### 1.1 Authorization Code for public clients
-   * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
-   * ```
+   * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+   * ### 1.1 Authorization code grant for public clients
+   * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+   *  ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
    * grant_type=authorization_code
@@ -934,16 +938,16 @@ export default class Client extends OpenApi {
    * &redirect_uri={redirect_uri}
    * &client_id={client_id}
    * &code_verifier={code_verifier}
-   * ```
-   * Parameters:
-   * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
-   * Java example for generating a code_verifier and code_challenge:
-   * ```java
+   *  ```
+   * Parameter description:
+   * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+   * Java example for generating code_verifier and code_challenge:
+   * ``` java
    * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
    * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
    * ```
-   * ### 2. Device Flow
-   * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+   * ### 2. Device flow
+   * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -952,9 +956,9 @@ export default class Client extends OpenApi {
    * &client_id={client_id}
    * &client_secret={client_secret}
    * ```
-   * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
-   * ### 2.1 Device Flow for public clients
-   * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+   * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+   * ### 2.1 Device flow for public clients
+   * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -962,8 +966,8 @@ export default class Client extends OpenApi {
    * &device_code={device_code}
    * &client_id={client_id}
    * ```
-   * ### 3. Refresh Token
-   * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+   * ### 3. Refresh token
+   * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -972,8 +976,8 @@ export default class Client extends OpenApi {
    * &client_id={client_id}
    * &client_secret={client_secret}
    * ```
-   * ### 4. Client Credentials
-   * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+   * ### 4. Client credentials grant
+   * Applicable scenario: Server-to-server authentication without user involvement. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -982,8 +986,8 @@ export default class Client extends OpenApi {
    * &client_secret={client_secret}
    * &scope={scope}
    * ```
-   * ### 5. Password
-   * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+   * ### 5. Password grant
+   * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1069,14 +1073,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an access token for an application in a specified IDaaS instance based on credential information.
+   * Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
    * 
    * @remarks
-   * The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
-   * ### 1. Authorization Code
-   * Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-   * Example call:
-   * ```
+   * Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
+   * ### 1. Authorization code grant (Authorization Code)
+   * Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+   * Call example:
+   *  ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
    * grant_type=authorization_code
@@ -1084,13 +1088,13 @@ export default class Client extends OpenApi {
    * &redirect_uri={redirect_uri}
    * &client_id={client_id}
    * &client_secret={client_secret}
-   * ```
-   * Parameters:
+   *  ```
+   * Parameter description:
    * ● code: The authorization code obtained from the authorization endpoint.
-   * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
-   * ### 1.1 Authorization Code for public clients
-   * Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
-   * ```
+   * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
+   * ### 1.1 Authorization code grant for public clients
+   * Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
+   *  ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
    * grant_type=authorization_code
@@ -1098,16 +1102,16 @@ export default class Client extends OpenApi {
    * &redirect_uri={redirect_uri}
    * &client_id={client_id}
    * &code_verifier={code_verifier}
-   * ```
-   * Parameters:
-   * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
-   * Java example for generating a code_verifier and code_challenge:
-   * ```java
+   *  ```
+   * Parameter description:
+   * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+   * Java example for generating code_verifier and code_challenge:
+   * ``` java
    * String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
    * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(codeVerifier.getBytes()));
    * ```
-   * ### 2. Device Flow
-   * Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+   * ### 2. Device flow
+   * Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1116,9 +1120,9 @@ export default class Client extends OpenApi {
    * &client_id={client_id}
    * &client_secret={client_secret}
    * ```
-   * To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
-   * ### 2.1 Device Flow for public clients
-   * Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+   * Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
+   * ### 2.1 Device flow for public clients
+   * Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1126,8 +1130,8 @@ export default class Client extends OpenApi {
    * &device_code={device_code}
    * &client_id={client_id}
    * ```
-   * ### 3. Refresh Token
-   * Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+   * ### 3. Refresh token
+   * Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1136,8 +1140,8 @@ export default class Client extends OpenApi {
    * &client_id={client_id}
    * &client_secret={client_secret}
    * ```
-   * ### 4. Client Credentials
-   * Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+   * ### 4. Client credentials grant
+   * Applicable scenario: Server-to-server authentication without user involvement. Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1146,8 +1150,8 @@ export default class Client extends OpenApi {
    * &client_secret={client_secret}
    * &scope={scope}
    * ```
-   * ### 5. Password
-   * Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+   * ### 5. Password grant
+   * Applicable scenario: Traditional username and password authentication (use with caution). Call example:
    * ```
    * POST /v2/{instanceId}/{applicationId}/oauth2/token
    * Content-Type: application/x-www-form-urlencoded
@@ -1168,7 +1172,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The token endpoint for an instance-level authorization server.
+   * Generates an application authentication token from the instance-level authorization server token endpoint.
    * 
    * @param request - GenerateTokenByAuthorizationServerRequest
    * @param headers - map
@@ -1261,7 +1265,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * The token endpoint for an instance-level authorization server.
+   * Generates an application authentication token from the instance-level authorization server token endpoint.
    * 
    * @param request - GenerateTokenByAuthorizationServerRequest
    * @returns GenerateTokenByAuthorizationServerResponse
@@ -1327,7 +1331,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a group.
+   * Queries the details of a specified group.
    * 
    * @param request - GetGroupRequest
    * @param headers - GetGroupHeaders
@@ -1363,7 +1367,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a group.
+   * Queries the details of a specified group.
    * 
    * @param request - GetGroupRequest
    * @returns GetGroupResponse
@@ -1429,7 +1433,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the information about an organizational unit.
+   * Queries the details of a specified organizational unit.
    * 
    * @param request - GetOrganizationalUnitRequest
    * @param headers - GetOrganizationalUnitHeaders
@@ -1465,7 +1469,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the information about an organizational unit.
+   * Queries the details of a specified organizational unit.
    * 
    * @param request - GetOrganizationalUnitRequest
    * @returns GetOrganizationalUnitResponse
@@ -1539,7 +1543,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+   * Queries the details of an EIAM account.
    * 
    * @param request - GetUserRequest
    * @param headers - GetUserHeaders
@@ -1575,7 +1579,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+   * Queries the details of an EIAM account.
    * 
    * @param request - GetUserRequest
    * @returns GetUserResponse
@@ -1587,7 +1591,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+   * Retrieves the EIAM account ID by email address.
    * 
    * @param request - GetUserIdByEmailRequest
    * @param headers - GetUserIdByEmailHeaders
@@ -1629,7 +1633,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+   * Retrieves the EIAM account ID by email address.
    * 
    * @param request - GetUserIdByEmailRequest
    * @returns GetUserIdByEmailResponse
@@ -1862,9 +1866,9 @@ export default class Client extends OpenApi {
    * Lists authentication tokens.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
    * 
    * @param request - ListAuthenticationTokensRequest
    * @param headers - ListAuthenticationTokensHeaders
@@ -1929,9 +1933,9 @@ export default class Client extends OpenApi {
    * Lists authentication tokens.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
    * 
    * @param request - ListAuthenticationTokensRequest
    * @returns ListAuthenticationTokensResponse
@@ -2309,11 +2313,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+   * Retrieves temporary access credentials for a cloud role.
    * 
    * @remarks
-   * This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-   * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
    * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
    * 
    * @param request - ObtainCloudAccountRoleAccessCredentialRequest
@@ -2360,11 +2364,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+   * Retrieves temporary access credentials for a cloud role.
    * 
    * @remarks
-   * This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-   * Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
    * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
    * 
    * @param request - ObtainCloudAccountRoleAccessCredentialRequest
@@ -2380,8 +2384,8 @@ export default class Client extends OpenApi {
    * Queries credential information and retrieves the credential plaintext.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
    * 
    * @param request - ObtainCredentialRequest
@@ -2427,8 +2431,8 @@ export default class Client extends OpenApi {
    * Queries credential information and retrieves the credential plaintext.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-   * Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
    * 
    * @param request - ObtainCredentialRequest
@@ -2441,11 +2445,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a JWT authentication token.
+   * Retrieves the plaintext of a JWT authentication token.
    * 
    * @remarks
-   * This API requires an access token issued by IDaaS for authentication and authorization.
-   * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - ObtainJwtAuthenticationTokenRequest
@@ -2492,11 +2496,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a JWT authentication token.
+   * Retrieves the plaintext of a JWT authentication token.
    * 
    * @remarks
-   * This API requires an access token issued by IDaaS for authentication and authorization.
-   * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+   * This API performs authentication and authorization based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
    * 
    * @param request - ObtainJwtAuthenticationTokenRequest
@@ -2509,7 +2513,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain a JWT authentication token using a derived short token.
+   * Queries a JWT authentication token based on a derived short token.
    * 
    * @param request - ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
    * @param headers - map
@@ -2542,7 +2546,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain a JWT authentication token using a derived short token.
+   * Queries a JWT authentication token based on a derived short token.
    * 
    * @param request - ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
    * @returns ObtainJwtAuthenticationTokenByDerivedShortTokenResponse
@@ -2814,14 +2818,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reinstate an authentication token.
+   * Recovers an authentication token.
    * 
    * @remarks
-   * This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-   * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * Only JWT authentication tokens support this operation.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - ReinstateAuthenticationTokenRequest
    * @param headers - ReinstateAuthenticationTokenHeaders
@@ -2867,14 +2870,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reinstate an authentication token.
+   * Recovers an authentication token.
    * 
    * @remarks
-   * This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-   * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * Only JWT authentication tokens support this operation.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - ReinstateAuthenticationTokenRequest
    * @returns ReinstateAuthenticationTokenResponse
@@ -2886,14 +2888,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reinstate an authentication token for a consumer.
+   * Recovers an authentication token based on the consumer.
    * 
    * @remarks
-   * This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-   * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation supports only JWT-type authentication tokens.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - ReinstateAuthenticationTokenByConsumerRequest
    * @param headers - ReinstateAuthenticationTokenByConsumerHeaders
@@ -2939,14 +2940,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reinstate an authentication token for a consumer.
+   * Recovers an authentication token based on the consumer.
    * 
    * @remarks
-   * This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-   * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation supports only JWT-type authentication tokens.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - ReinstateAuthenticationTokenByConsumerRequest
    * @returns ReinstateAuthenticationTokenByConsumerResponse
@@ -3069,11 +3069,10 @@ export default class Client extends OpenApi {
    * Revokes an authentication token.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-   * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * This API uses an access token issued by IDaaS for authentication and authorization.
+   * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation currently supports only JWT authentication tokens.
+   * >Notice: Currently, only JWT-based authentication tokens support this operation.
    * 
    * @param request - RevokeAuthenticationTokenRequest
    * @param headers - RevokeAuthenticationTokenHeaders
@@ -3122,11 +3121,10 @@ export default class Client extends OpenApi {
    * Revokes an authentication token.
    * 
    * @remarks
-   * This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-   * Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * This API uses an access token issued by IDaaS for authentication and authorization.
+   * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
    * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation currently supports only JWT authentication tokens.
+   * >Notice: Currently, only JWT-based authentication tokens support this operation.
    * 
    * @param request - RevokeAuthenticationTokenRequest
    * @returns RevokeAuthenticationTokenResponse
@@ -3138,14 +3136,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes an authentication token for a consumer.
+   * Revokes an authentication token based on the consumer.
    * 
    * @remarks
-   * This API uses an access token issued by IDaaS to authenticate and authorize requests.
-   * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation can revoke only JWT authentication tokens.
+   * This API performs identity authentication and authorization based on the access token issued by IDaaS.
+   * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - RevokeAuthenticationTokenByConsumerRequest
    * @param headers - RevokeAuthenticationTokenByConsumerHeaders
@@ -3191,14 +3188,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes an authentication token for a consumer.
+   * Revokes an authentication token based on the consumer.
    * 
    * @remarks
-   * This API uses an access token issued by IDaaS to authenticate and authorize requests.
-   * Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
-   * > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
-   * >Notice: 
-   * This operation can revoke only JWT authentication tokens.
+   * This API performs identity authentication and authorization based on the access token issued by IDaaS.
+   * Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+   * > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+   * >Notice: Currently, only JWT authentication tokens support this operation.
    * 
    * @param request - RevokeAuthenticationTokenByConsumerRequest
    * @returns RevokeAuthenticationTokenByConsumerResponse
@@ -3210,7 +3206,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes an access token or refresh token.
+   * Revokes a specified access token or refresh token.
    * 
    * @param request - RevokeTokenRequest
    * @param headers - map
@@ -3255,7 +3251,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes an access token or refresh token.
+   * Revokes a specified access token or refresh token.
    * 
    * @param request - RevokeTokenRequest
    * @returns RevokeTokenResponse
@@ -3321,7 +3317,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the password for a specified EIAM account.
+   * Updates the password information of a specified EIAM account.
    * 
    * @param request - UpdateUserPasswordRequest
    * @param headers - UpdateUserPasswordHeaders
@@ -3363,7 +3359,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the password for a specified EIAM account.
+   * Updates the password information of a specified EIAM account.
    * 
    * @param request - UpdateUserPasswordRequest
    * @returns UpdateUserPasswordResponse
@@ -3378,8 +3374,7 @@ export default class Client extends OpenApi {
    * Validates an authentication token.
    * 
    * @remarks
-   * >Notice: 
-   * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+   * >Notice: Currently, only JWT authentication tokens support this operation.</notice>
    * 
    * @param request - ValidateAuthenticationTokenRequest
    * @param headers - map
@@ -3419,8 +3414,7 @@ export default class Client extends OpenApi {
    * Validates an authentication token.
    * 
    * @remarks
-   * >Notice: 
-   * This operation is supported only for JSON Web Token (JWT) authentication tokens.
+   * >Notice: Currently, only JWT authentication tokens support this operation.</notice>
    * 
    * @param request - ValidateAuthenticationTokenRequest
    * @returns ValidateAuthenticationTokenResponse

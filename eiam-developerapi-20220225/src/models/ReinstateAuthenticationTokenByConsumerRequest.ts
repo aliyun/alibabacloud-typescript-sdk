@@ -15,7 +15,7 @@ export class ReinstateAuthenticationTokenByConsumerRequest extends $dara.Model {
   consumerId?: string;
   /**
    * @remarks
-   * The credential provider identifier.
+   * The identifier of the credential provider.
    * 
    * This parameter is required.
    * 

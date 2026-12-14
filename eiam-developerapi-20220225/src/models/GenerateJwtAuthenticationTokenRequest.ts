@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateJwtAuthenticationTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * The \\`aud\\` field of the JWT.
+   * The aud field of the JWT.
    * 
    * This parameter is required.
    */
   audiences?: string[];
   /**
    * @remarks
-   * Credential provider identity.
+   * The credential provider identifier.
    * 
    * This parameter is required.
    * 
@@ -22,11 +22,12 @@ export class GenerateJwtAuthenticationTokenRequest extends $dara.Model {
   credentialProviderIdentifier?: string;
   /**
    * @remarks
-   * Custom claims.
+   * The custom claims.
    * 
-   * >Notice: 
+   * >Notice: The claims are in key-value pairs, where the keys must be of the string type.
    * 
-   * Key-value pairs. Keys must be strings.
+   * @example
+   * {"department":"engineering"}
    */
   customClaims?: { [key: string]: any };
   /**
@@ -39,7 +40,7 @@ export class GenerateJwtAuthenticationTokenRequest extends $dara.Model {
   expiration?: number;
   /**
    * @remarks
-   * Whether the generated JWT needs to include a "derived short token".
+   * Specifies whether to include a derived short token when generating the JWT.
    * 
    * @example
    * true
@@ -47,7 +48,7 @@ export class GenerateJwtAuthenticationTokenRequest extends $dara.Model {
   includeDerivedShortToken?: boolean;
   /**
    * @remarks
-   * The \\`iss\\` field of the JWT.
+   * The iss field of the JWT.
    * 
    * @example
    * https://test.issuer.com
@@ -55,7 +56,7 @@ export class GenerateJwtAuthenticationTokenRequest extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The \\`sub\\` field of the JWT.
+   * The sub field of the JWT.
    * 
    * This parameter is required.
    * 

@@ -5,18 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class GetUserResponseBodyCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The name of the extended field.
+   * The identifier of the extended field.
    * 
    * @example
-   * xxxx
+   * age
    */
   fieldName?: string;
   /**
    * @remarks
-   * The value of the extended field. Field values are returned as strings regardless of the data types of the fields. For example, true or false is returned for a Boolean field.
+   * The field value.
+   * Field values of any data type are returned as strings. For example, a Boolean value is returned as "true" or "false".
    * 
    * @example
-   * 字段数据值
+   * Field value
    */
   fieldValue?: string;
   static names(): { [key: string]: string } {
@@ -95,7 +96,7 @@ export class GetUserResponseBodyGroups extends $dara.Model {
 export class GetUserResponseBodyOrganizationalUnits extends $dara.Model {
   /**
    * @remarks
-   * The ID of the organizational unit.
+   * The organization ID.
    * 
    * @example
    * ou_wovwffm62xifdziem7an7xxxxx
@@ -103,7 +104,7 @@ export class GetUserResponseBodyOrganizationalUnits extends $dara.Model {
   organizationalUnitId?: string;
   /**
    * @remarks
-   * The name of the organizational unit.
+   * The organization name.
    * 
    * @example
    * name001
@@ -111,7 +112,7 @@ export class GetUserResponseBodyOrganizationalUnits extends $dara.Model {
   organizationalUnitName?: string;
   /**
    * @remarks
-   * Indicates whether the organizational unit is the primary organizational unit.
+   * Indicates whether the organization is the primary organization.
    * 
    * @example
    * true
@@ -145,7 +146,7 @@ export class GetUserResponseBodyOrganizationalUnits extends $dara.Model {
 export class GetUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the account expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The expiration time of the account. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -153,7 +154,7 @@ export class GetUserResponseBody extends $dara.Model {
   accountExpireTime?: number;
   /**
    * @remarks
-   * The time when the account was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The creation time of the account. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -161,7 +162,7 @@ export class GetUserResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The extended fields of the account.
+   * The list of extended fields of the account.
    */
   customFields?: GetUserResponseBodyCustomFields[];
   /**
@@ -169,7 +170,7 @@ export class GetUserResponseBody extends $dara.Model {
    * The description of the account.
    * 
    * @example
-   * 测试账户
+   * Test account
    */
   description?: string;
   /**
@@ -182,7 +183,7 @@ export class GetUserResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The email address of the user.
+   * The email address.
    * 
    * @example
    * example@example.com
@@ -190,7 +191,7 @@ export class GetUserResponseBody extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Indicates whether the email address has been verified. A value of true indicates that the email address has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the email address has not been verified.
+   * Indicates whether the email address is verified. A value of true indicates that the email address has been verified by the user or set as verified by the administrator. A value of false indicates that the email address is not verified.
    * 
    * @example
    * true
@@ -198,7 +199,7 @@ export class GetUserResponseBody extends $dara.Model {
   emailVerified?: boolean;
   /**
    * @remarks
-   * The groups to which the account belongs.
+   * The list of groups to which the account belongs.
    */
   groups?: GetUserResponseBodyGroups[];
   /**
@@ -211,7 +212,7 @@ export class GetUserResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The time when the account lock expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The expiration time of the account lock. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -219,7 +220,7 @@ export class GetUserResponseBody extends $dara.Model {
   lockExpireTime?: number;
   /**
    * @remarks
-   * The organizational units to which the account belongs.
+   * The list of organizations to which the account belongs.
    */
   organizationalUnits?: GetUserResponseBodyOrganizationalUnits[];
   /**
@@ -232,7 +233,7 @@ export class GetUserResponseBody extends $dara.Model {
   passwordSet?: boolean;
   /**
    * @remarks
-   * The mobile number of the user who owns the account.
+   * The phone number of the account.
    * 
    * @example
    * 156xxxxxxx
@@ -240,7 +241,7 @@ export class GetUserResponseBody extends $dara.Model {
   phoneNumber?: string;
   /**
    * @remarks
-   * Indicates whether the mobile number has been verified. A value of true indicates that the mobile number has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the mobile number has not been verified.
+   * Indicates whether the phone number is verified. A value of true indicates that the phone number has been verified by the user or set as verified by the administrator. A value of false indicates that the phone number is not verified.
    * 
    * @example
    * true
@@ -248,7 +249,7 @@ export class GetUserResponseBody extends $dara.Model {
   phoneNumberVerified?: boolean;
   /**
    * @remarks
-   * The country code of the mobile number. For example, the country code of China is 86 without 00 or +.
+   * The phone region code. For example, the region code for the Chinese mainland is 86, without 00 or +.
    * 
    * @example
    * 86
@@ -256,7 +257,7 @@ export class GetUserResponseBody extends $dara.Model {
   phoneRegion?: string;
   /**
    * @remarks
-   * The ID of the primary organizational unit of the account.
+   * The ID of the primary organization to which the account belongs.
    * 
    * @example
    * ou_wovwffm62xifdziem7an7xxxxx
@@ -264,7 +265,7 @@ export class GetUserResponseBody extends $dara.Model {
   primaryOrganizationalUnitId?: string;
   /**
    * @remarks
-   * The time when the account was registered. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The registration time of the account. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -272,7 +273,9 @@ export class GetUserResponseBody extends $dara.Model {
   registerTime?: number;
   /**
    * @remarks
-   * The status of the account. Valid values: enabled disabled
+   * The status of the account. Valid values:
+   * - enabled: Enabled.
+   * - disabled: Disabled.
    * 
    * @example
    * enabled
@@ -280,7 +283,7 @@ export class GetUserResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the account was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The last update time of the account. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652085686179
@@ -288,9 +291,9 @@ export class GetUserResponseBody extends $dara.Model {
   updateTime?: number;
   /**
    * @remarks
-   * The external ID of the account. The external ID can be used to map external data to the data of the account in EIAM of Identity as a Service (IDaaS). By default, the external ID is the account ID.
+   * The external ID of the account. It is used to map external data to the IDaaS account. The default value is the IDaaS account ID.
    * 
-   * Note: For accounts with the same source type and source ID, each account has a unique external ID.
+   * Note: The external ID is unique within the same source type and source ID.
    * 
    * @example
    * user_d6sbsuumeta4h66ec3il7yxxxx
@@ -308,7 +311,7 @@ export class GetUserResponseBody extends $dara.Model {
    * @remarks
    * The source ID of the account.
    * 
-   * If the account was created in IDaaS, its source ID is the ID of the IDaaS instance. If the account was imported, its source ID is the enterprise ID in the source. For example, if the account was imported from DingTalk, its source ID is the corpId value of the enterprise in DingTalk.
+   * For self-managed accounts, the default value is the instance ID. For other types, the value corresponds to the enterprise ID of the respective source. For example, for accounts imported from DingTalk, the value is the corpId of the DingTalk enterprise.
    * 
    * @example
    * idaas_ue2jvisn35ea5lmthk267xxxxx
@@ -317,14 +320,10 @@ export class GetUserResponseBody extends $dara.Model {
   /**
    * @remarks
    * The source type of the account. Valid values:
-   * 
-   * - build_in: The account was created in IDaaS.
-   * 
-   * - ding_talk: The account was imported from DingTalk.
-   * 
-   * - ad: The account was imported from Microsoft Active Directory (AD).
-   * 
-   * - ldap: The account was imported from a Lightweight Directory Access Protocol (LDAP) service.
+   * - build_in: self-managed.
+   * - ding_talk: imported from DingTalk.
+   * - ad: imported from AD.
+   * - ldap: imported from LDAP.
    * 
    * @example
    * build_in
@@ -332,7 +331,7 @@ export class GetUserResponseBody extends $dara.Model {
   userSourceType?: string;
   /**
    * @remarks
-   * The username of the account.
+   * The username.
    * 
    * @example
    * name001

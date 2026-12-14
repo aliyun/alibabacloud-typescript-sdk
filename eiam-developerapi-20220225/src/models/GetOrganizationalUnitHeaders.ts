@@ -6,7 +6,7 @@ export class GetOrganizationalUnitHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.
+   * The authorization information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.
    * 
    * This parameter is required.
    * 

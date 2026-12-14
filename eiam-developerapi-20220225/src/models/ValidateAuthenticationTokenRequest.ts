@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ValidateAuthenticationTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * The original authentication token.
+   * The raw authentication token.
    * 
-   * > Pass either the original authentication token or a derived short token.
+   * > You can pass either the raw authentication token or a derived short token.
    * 
    * This parameter is required.
    * 
@@ -17,14 +17,12 @@ export class ValidateAuthenticationTokenRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * A hint about the type of the authentication token.
+   * The authentication token type hint.
    * 
-   * >Notice: 
-   * 
-   * No value is currently required for this parameter.
+   * >Notice: Currently, no value is required.</notice>
    * 
    * @example
-   * -
+   * access_token
    */
   tokenTypeHint?: string;
   static names(): { [key: string]: string } {

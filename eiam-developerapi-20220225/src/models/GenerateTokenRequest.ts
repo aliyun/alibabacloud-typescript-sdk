@@ -13,7 +13,7 @@ export class GenerateTokenRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * The client secret. This parameter is required when \\`grant_type\\` is \\`client_credentials\\` and the \\`client_secret_post\\` method is used.
+   * The client secret. This value is required when grant_type is client_credentials and the client_secret_post method is used.
    * 
    * @example
    * CSEHDcHcrUKHw1CuxkJEHPveWRXBGqVqRsxxxx
@@ -21,26 +21,26 @@ export class GenerateTokenRequest extends $dara.Model {
   clientSecret?: string;
   /**
    * @remarks
-   * The authorization code. This parameter is required when \\`grant_type\\` is \\`authorization_code\\`.
+   * The authorization code. This parameter is required when grant_type is authorization_code.
    * 
    * @example
-   * xxxx
+   * CO541xY59EsKniV2wvWDXZ4jiKxxxxx
    */
   code?: string;
   /**
    * @remarks
-   * The code verifier. This is used in the authorization code grant type when PKCE is enabled.
+   * The code verifier used when the PKCE mechanism is enabled in the authorization code grant mode.
    * 
    * @example
-   * xxx
+   * dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
    */
   codeVerifier?: string;
   /**
    * @remarks
-   * The device code. This parameter is required when \\`grant_type\\` is \\`urn:ietf:params:oauth:grant-type:device_code\\` (device flow).
+   * The device code. This parameter is required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
    * 
    * @example
-   * xxxx
+   * DCxxxxxx
    */
   deviceCode?: string;
   /**
@@ -53,17 +53,12 @@ export class GenerateTokenRequest extends $dara.Model {
   exclusiveTag?: string;
   /**
    * @remarks
-   * The authorization grant type. The following types are supported:
-   * 
-   * - \\`client_credentials\\`: Client credentials grant. Requires \\`client_id\\` and \\`client_secret\\`.
-   * 
-   * - \\`refresh_token\\`: Refresh token grant.
-   * 
-   * - \\`authorization_code\\`: Authorization code grant.
-   * 
-   * - \\`urn:ietf:params:oauth:grant-type:device_code\\`: Device flow.
-   * 
-   * - \\`password\\`: Password grant.
+   * The grant type. Valid values:
+   * - client_credentials: Client credentials grant. Requires client_id and client_secret.
+   * - refresh_token: Refresh token.
+   * - authorization_code: Authorization code grant.
+   * - urn:ietf:params:oauth:grant-type:device_code: Device flow.
+   * - password: Password grant.
    * 
    * This parameter is required.
    * 
@@ -73,23 +68,23 @@ export class GenerateTokenRequest extends $dara.Model {
   grantType?: string;
   /**
    * @remarks
-   * The username. This parameter is required for password mode.
+   * The username. This parameter is required in the password grant mode.
    * 
    * @example
-   * xxxxxx
+   * ExamplePassword123!
    */
   password?: string;
   /**
    * @remarks
-   * The redirection URI. This parameter is required for the authorization code grant type. It must match the redirection URI in the request to get the authorization code.
+   * The redirect URI. This parameter is required when grant_type is authorization_code. It must be the same as the redirect URI used in the authorization code request.
    * 
    * @example
-   * xxx
+   * https://example.com/xxxxx
    */
   redirectUri?: string;
   /**
    * @remarks
-   * The refresh token. This parameter is required when \\`grant_type\\` is \\`refresh_token\\` (refresh token grant).
+   * The refresh token. This parameter is required when grant_type is refresh_token.
    * 
    * @example
    * ATxxx
@@ -97,24 +92,19 @@ export class GenerateTokenRequest extends $dara.Model {
   refreshToken?: string;
   /**
    * @remarks
-   * The scope. This parameter is optional. Multiple values are supported. Separate multiple values with spaces.
-   * Valid values:
-   * 
-   * - openid
-   * 
+   * The scope. This parameter is optional. Multiple values are supported and must be separated by spaces. Valid values:
+   * - openid 
    * - email
-   * 
    * - phone
-   * 
    * - profile
    * 
    * @example
-   * xxxx
+   * openid
    */
   scope?: string;
   /**
    * @remarks
-   * The username. This parameter is required for the password grant type.
+   * The username. This parameter is required in the password grant mode.
    * 
    * @example
    * uesrname_001

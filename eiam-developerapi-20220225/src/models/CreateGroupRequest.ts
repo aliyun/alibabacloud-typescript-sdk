@@ -13,7 +13,7 @@ export class CreateGroupRequest extends $dara.Model {
   groupExternalId?: string;
   /**
    * @remarks
-   * The organization name.
+   * The group name.
    * 
    * This parameter is required.
    * 

@@ -7,7 +7,7 @@ export class ObtainCredentialHeaders extends $dara.Model {
   /**
    * @remarks
    * The authentication information. Format: Bearer ${access_token}. 
-   * > Enter the Access Token issued by IDaaS.
+   * > Enter the access token issued by IDaaS.
    * 
    * This parameter is required.
    * 

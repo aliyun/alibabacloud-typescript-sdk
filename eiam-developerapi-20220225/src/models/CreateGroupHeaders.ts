@@ -6,7 +6,9 @@ export class CreateGroupHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication information. The value is in the Bearer ${access_token} format. Example: Bearer ATxxxx.
+   * The authorization information.
+   * Format: Bearer ${access_token}.
+   * Example: Bearer ATxxxx.
    * 
    * This parameter is required.
    * 

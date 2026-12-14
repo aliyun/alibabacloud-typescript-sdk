@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   /**
    * @remarks
-   * Federated application credential name.
+   * The application federated credential name.
    * 
    * @example
    * testxxxxx
@@ -13,7 +13,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   applicationFederatedCredentialName?: string;
   /**
    * @remarks
-   * Client assertion.
+   * The client assertion.
    * 
    * @example
    * eyJraWQiOiJLRVlLZ0Iyxxxxx
@@ -21,7 +21,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientAssertion?: string;
   /**
    * @remarks
-   * Client assertion type.
+   * The client assertion type.
    * 
    * @example
    * urn:ietf:params:oauth:client-assertion-type:jwt-bearer
@@ -29,9 +29,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientAssertionType?: string;
   /**
    * @remarks
-   * Client ID.
-   * 
-   * This parameter is required.
+   * The client ID.
    * 
    * @example
    * app_mkv7rgt4d7i4u7zqtzev2mxxxx
@@ -39,7 +37,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientId?: string;
   /**
    * @remarks
-   * Client key.
+   * The client secret.
    * 
    * @example
    * CSEHDcHcrUKHw1CuxkJEHPveWRxxxxx
@@ -47,7 +45,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientSecret?: string;
   /**
    * @remarks
-   * Client certificate.
+   * The client certificate.
    * 
    * @example
    * testxxxxx
@@ -55,7 +53,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientX509?: string;
   /**
    * @remarks
-   * Intermediate certificate list.
+   * The list of intermediate certificates.
    * 
    * @example
    * testxxxxx
@@ -63,7 +61,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   clientX509Chain?: string;
   /**
    * @remarks
-   * Authorization code. Required when grant_type is authorization_code.
+   * The authorization code. Required when grant_type is set to authorization_code for the authorization code grant type.
    * 
    * @example
    * CO541xY59EsKniV2wvWDXZ4jiKxxxxx
@@ -71,15 +69,15 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * You can validate the code.
+   * The code verifier.
    * 
    * @example
-   * xxxxx
+   * dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
    */
   codeVerifier?: string;
   /**
    * @remarks
-   * Device code. Required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
+   * The device code. Required when grant_type is set to urn:ietf:params:oauth:grant-type:device_code for the device authorization grant type.
    * 
    * @example
    * DCxxxxxx
@@ -87,7 +85,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   deviceCode?: string;
   /**
    * @remarks
-   * Grant type.
+   * The grant type.
    * 
    * This parameter is required.
    * 
@@ -97,7 +95,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   grantType?: string;
   /**
    * @remarks
-   * Password.
+   * The user password.
    * 
    * @example
    * testxxxxx
@@ -105,7 +103,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   password?: string;
   /**
    * @remarks
-   * Redirection URI. Required when grant_type is authorization_code. Must match the redirect_uri used in the authorization code request.
+   * The redirect URI. Required when grant_type is set to authorization_code for the authorization code grant type. The value must be identical to the redirect URI used in the authorization code request.
    * 
    * @example
    * https://example.com/xxxxx
@@ -113,7 +111,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   redirectUri?: string;
   /**
    * @remarks
-   * Refresh token.
+   * The refresh token.
    * 
    * @example
    * RTxxxxx
@@ -121,7 +119,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   refreshToken?: string;
   /**
    * @remarks
-   * Scope.
+   * The scope.
    * 
    * @example
    * openid
@@ -129,7 +127,7 @@ export class GenerateTokenByAuthorizationServerRequest extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * Username.
+   * The username.
    * 
    * @example
    * userxxxxx

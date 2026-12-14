@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent extends $dara.Model {
   /**
    * @remarks
-   * The value of the API Key.
+   * The value of the API key.
    * 
    * This parameter is required.
    * 
@@ -37,7 +37,7 @@ export class CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent 
 export class CreateUserExclusiveCredentialRequestCredentialContent extends $dara.Model {
   /**
    * @remarks
-   * The credential content for the API Key credential type.
+   * The credential content for the API key type.
    */
   apiKeyContent?: CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent;
   static names(): { [key: string]: string } {
@@ -67,7 +67,7 @@ export class CreateUserExclusiveCredentialRequestCredentialContent extends $dara
 export class CreateUserExclusiveCredentialRequest extends $dara.Model {
   /**
    * @remarks
-   * The credential content.
+   * The content of the credential.
    * 
    * This parameter is required.
    */
@@ -102,9 +102,9 @@ export class CreateUserExclusiveCredentialRequest extends $dara.Model {
   credentialName?: string;
   /**
    * @remarks
-   * The scenarios label of the credential. Valid values:
-   * - llm: large language model.
-   * - saas: third-party SaaS service.
+   * The Scenarios label of the credential. Valid values:
+   * - llm: Large language model.
+   * - saas: Third-party SaaS service.
    * 
    * @example
    * llm
@@ -113,8 +113,8 @@ export class CreateUserExclusiveCredentialRequest extends $dara.Model {
   /**
    * @remarks
    * The credential type. Valid values:
-   * - api_key: API Key authentication credential.
-   * - oauth_client: OAuth client authentication credential.
+   * - api_key: API key credential.
+   * - oauth_client: OAuth client credential.
    * 
    * This parameter is required.
    * 
@@ -124,7 +124,7 @@ export class CreateUserExclusiveCredentialRequest extends $dara.Model {
   credentialType?: string;
   /**
    * @remarks
-   * The credential description.
+   * The description of the credential.
    * 
    * @example
    * credential_description
@@ -132,7 +132,7 @@ export class CreateUserExclusiveCredentialRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to return the encrypted ciphertext of the credential.
+   * Specifies whether to return the ciphertext of the encrypted credential.
    * 
    * @example
    * true

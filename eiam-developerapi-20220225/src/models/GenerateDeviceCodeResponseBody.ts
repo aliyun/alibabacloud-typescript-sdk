@@ -8,12 +8,12 @@ export class GenerateDeviceCodeResponseBody extends $dara.Model {
    * The device code.
    * 
    * @example
-   * xxxxx
+   * DCxxxxxx
    */
   deviceCode?: string;
   /**
    * @remarks
-   * The time when the token expires. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The expiration time in the UNIX timestamp format, in seconds.
    * 
    * @example
    * 1653288641
@@ -21,7 +21,7 @@ export class GenerateDeviceCodeResponseBody extends $dara.Model {
   expiresAt?: number;
   /**
    * @remarks
-   * The remaining validity period of the device code. Unit: seconds.
+   * The validity period in seconds.
    * 
    * @example
    * 1200
@@ -29,7 +29,7 @@ export class GenerateDeviceCodeResponseBody extends $dara.Model {
   expiresIn?: number;
   /**
    * @remarks
-   * The timeout period of the request token. Unit: seconds.
+   * The timeout period for requesting the token endpoint, in seconds.
    * 
    * @example
    * 5
@@ -40,7 +40,7 @@ export class GenerateDeviceCodeResponseBody extends $dara.Model {
    * The user authorization code.
    * 
    * @example
-   * xxxxx
+   * ABCD-EFGH
    */
   userCode?: string;
   /**

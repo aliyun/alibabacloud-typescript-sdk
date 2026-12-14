@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUserRequestCustomFields extends $dara.Model {
   /**
    * @remarks
-   * The name of the custom field. You can view the field\\"s data type and value range in the IDaaS console.
+   * The identifier of the extended field. You can view the detailed information of the corresponding extended field value, including the type and value range, in the console.
    * 
    * @example
    * age
@@ -15,7 +15,7 @@ export class CreateUserRequestCustomFields extends $dara.Model {
   fieldName?: string;
   /**
    * @remarks
-   * The value of the custom field.
+   * The value of the extended field.
    * 
    * @example
    * fieldValue_001
@@ -47,11 +47,9 @@ export class CreateUserRequestCustomFields extends $dara.Model {
 export class CreateUserRequestPasswordInitializationConfig extends $dara.Model {
   /**
    * @remarks
-   * The password forced update status. By default, this feature is disabled. Valid values:
-   * 
-   * - `enabled`: Enables the feature.
-   * 
-   * - `disabled`: Disables the feature.
+   * Specifies whether to force the user to change the password. By default, this feature is disabled. Valid values:
+   * - enabled: Enabled.
+   * - disabled: Disabled.
    * 
    * @example
    * enabled
@@ -59,11 +57,9 @@ export class CreateUserRequestPasswordInitializationConfig extends $dara.Model {
   passwordForcedUpdateStatus?: string;
   /**
    * @remarks
-   * The priority of the password initialization policy. Valid values:
-   * 
-   * - `global`: Uses the instance-level password initialization policy and ignores the custom settings in this request. For more information, see the password initialization policy configuration in the IDaaS console.
-   * 
-   * - `custom`: Uses the custom password initialization policy defined in this request. This includes settings for forced password updates, the initialization type, and notification channels.
+   * The password initialization policy priority. By default, this parameter does not take effect. Valid values:
+   * - global: Global priority. The instance-level password initialization policy is used, and the password initialization settings specified in this request do not take effect. For more information, refer to the password initialization policy in the password-related policies.
+   * - custom: Custom priority. The password initialization policy specified in this request takes effect, including whether to force password change, the password initialization method, and the notification channel.
    * 
    * @example
    * global
@@ -71,9 +67,8 @@ export class CreateUserRequestPasswordInitializationConfig extends $dara.Model {
   passwordInitializationPolicyPriority?: string;
   /**
    * @remarks
-   * The password initialization type. Valid values:
-   * 
-   * - `random`: A randomly generated password.
+   * The password initialization method. Valid values:
+   * - random: Random.
    * 
    * @example
    * random
@@ -81,11 +76,9 @@ export class CreateUserRequestPasswordInitializationConfig extends $dara.Model {
   passwordInitializationType?: string;
   /**
    * @remarks
-   * The user notification channels. Valid values:
-   * 
-   * - `email`: Email
-   * 
-   * - `sms`: SMS
+   * The notification channels for the password. Valid values:
+   * - email: Email.
+   * - sms: SMS.
    * 
    * @example
    * sms
@@ -124,20 +117,20 @@ export class CreateUserRequestPasswordInitializationConfig extends $dara.Model {
 export class CreateUserRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of custom fields for the account.
+   * The list of extended fields for the account.
    */
   customFields?: CreateUserRequestCustomFields[];
   /**
    * @remarks
-   * The account description. The maximum length is 256 characters.
+   * The description of the account. The maximum length is 256 characters.
    * 
    * @example
-   * 测试账户
+   * Test account
    */
   description?: string;
   /**
    * @remarks
-   * The display name. The maximum length is 128 characters.
+   * The display name of the account. The maximum length is 128 characters.
    * 
    * @example
    * display_name001
@@ -145,7 +138,7 @@ export class CreateUserRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The email address. The local-part of the address can contain uppercase and lowercase letters, digits, periods (`.`), underscores (`_`), and hyphens (`-`). The maximum length is 128 characters.
+   * The email address. The email prefix can contain uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). The maximum length is 128 characters.
    * 
    * @example
    * example@example.com
@@ -153,7 +146,7 @@ export class CreateUserRequest extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Specifies whether the email is verified. This parameter is required if `email` is set. Typically, set this to `true`.
+   * Specifies whether the email address is verified. This field is required if the email address is specified. Set this parameter to true if no special business requirements exist.
    * 
    * @example
    * true
@@ -161,10 +154,10 @@ export class CreateUserRequest extends $dara.Model {
   emailVerified?: boolean;
   /**
    * @remarks
-   * The account password. For password complexity rules, see the password policy in the IDaaS console.
+   * The account password. For password rules, refer to the password policy in the IDaaS console.
    * 
    * @example
-   * xxxxx
+   * ExamplePassword123!
    */
   password?: string;
   /**
@@ -174,7 +167,7 @@ export class CreateUserRequest extends $dara.Model {
   passwordInitializationConfig?: CreateUserRequestPasswordInitializationConfig;
   /**
    * @remarks
-   * The account phone number. It must be 6 to 15 digits long.
+   * The mobile phone number of the account. It must be 6 to 15 digits in length.
    * 
    * @example
    * 156xxxxxxx
@@ -182,7 +175,7 @@ export class CreateUserRequest extends $dara.Model {
   phoneNumber?: string;
   /**
    * @remarks
-   * Specifies whether the phone number is verified. This parameter is required if `phoneNumber` is set. Typically, set this to `true`.
+   * Specifies whether the mobile phone number is verified. This field is required if the mobile phone number is specified. Set this parameter to true if no special business requirements exist.
    * 
    * @example
    * true
@@ -190,7 +183,7 @@ export class CreateUserRequest extends $dara.Model {
   phoneNumberVerified?: boolean;
   /**
    * @remarks
-   * The phone region code. For example, the code for the Chinese mainland is `86`. Do not include a `00` prefix or a plus sign (`+`). This parameter is required if `phoneNumber` is set.
+   * The region code of the mobile phone number. Example: 86 for the Chinese mainland, without 00 or +. This parameter is required if the mobile phone number is specified.
    * 
    * @example
    * 86
@@ -208,7 +201,7 @@ export class CreateUserRequest extends $dara.Model {
   primaryOrganizationalUnitId?: string;
   /**
    * @remarks
-   * The external user ID, used to associate the account with an external system. The maximum length is 128 characters. If unspecified, it defaults to the account ID.
+   * The external ID of the account, which is used to associate the account with an external system. The maximum length is 128 characters. If this parameter is not specified, the account ID is used by default.
    * 
    * @example
    * user_d6sbsuumeta4h66ec3il7yxxxx
@@ -216,7 +209,7 @@ export class CreateUserRequest extends $dara.Model {
   userExternalId?: string;
   /**
    * @remarks
-   * The username. It can contain letters, digits, and the following special characters: underscore (`_`), period (`.`), at sign (`@`), and hyphen (`-`). The maximum length is 256 characters.
+   * The username. It can contain letters, digits, and the following special characters: underscore (_), period (.), at sign (@), and hyphen (-). The maximum length is 256 characters.
    * 
    * This parameter is required.
    * 

@@ -15,7 +15,10 @@ export class FetchOAuthAuthenticationTokenRequest extends $dara.Model {
   credentialProviderIdentifier?: string;
   /**
    * @remarks
-   * Custom key-value pairs appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
+   * The custom key-value pairs that are appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
+   * 
+   * @example
+   * {"access_type":"offline","prompt":"consent"}
    */
   customParameters?: { [key: string]: string };
   /**
@@ -28,9 +31,9 @@ export class FetchOAuthAuthenticationTokenRequest extends $dara.Model {
   forceAuthentication?: boolean;
   /**
    * @remarks
-   * The scope corresponding to the OAuth protocol.
+   * The scope of the OAuth protocol.
    * 
-   * > If not specified, the scope of the issued OAuth Access Token defaults to the scope configuration of the corresponding credential provider.
+   * > If you do not specify this parameter, the scope of the issued OAuth access token is the scope configured for the corresponding credential provider.
    * 
    * >Notice: Multiple scope values are separated by spaces.
    * 

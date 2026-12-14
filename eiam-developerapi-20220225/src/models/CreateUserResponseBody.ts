@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The user ID.
+   * The account ID.
    * 
    * @example
    * user_d6sbsuumeta4h66ec3il7yxxxx

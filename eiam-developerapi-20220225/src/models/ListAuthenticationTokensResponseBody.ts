@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   /**
    * @remarks
-   * Authentication token ID.
+   * The ID of the authentication token.
    * 
    * @example
    * atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx
@@ -13,11 +13,10 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   authenticationTokenId?: string;
   /**
    * @remarks
-   * Authentication token type. Valid values:
+   * The type of the authentication token. Valid values:
    * 
    * - jwt: JWT authentication token
-   * 
-   * - oauth_access_token: OAuth Access Token authentication token
+   * - oauth_access_token: OAuth access token
    * 
    * @example
    * jwt
@@ -25,7 +24,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   authenticationTokenType?: string;
   /**
    * @remarks
-   * ID of the authentication token consumer.
+   * The ID of the authentication token consumer.
    * 
    * @example
    * test_jwt_subject
@@ -33,10 +32,9 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   consumerId?: string;
   /**
    * @remarks
-   * Type of the authentication token consumer. Valid values:
+   * The type of the authentication token consumer. Valid values:
    * 
    * - application: Application
-   * 
    * - custom: Custom type
    * 
    * @example
@@ -45,7 +43,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   consumerType?: string;
   /**
    * @remarks
-   * Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -53,7 +51,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * ID of the authentication token creator.
+   * The ID of the authentication token creator.
    * 
    * @example
    * app_ngtkgrrxxxxktg5eao6z4xxxxx
@@ -61,7 +59,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * Type of the authentication token creator. Valid values:
+   * The type of the authentication token creator. Valid values:
    * 
    * - application: Application
    * 
@@ -71,7 +69,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   creatorType?: string;
   /**
    * @remarks
-   * Credential provider ID.
+   * The ID of the credential provider.
    * 
    * @example
    * atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
@@ -79,7 +77,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   credentialProviderId?: string;
   /**
    * @remarks
-   * Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1772693568000
@@ -87,7 +85,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   expirationTime?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * idaas_ue2jvisn35ea5lmthk267xxxxx
@@ -103,7 +101,7 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
   revoked?: boolean;
   /**
    * @remarks
-   * Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -155,12 +153,12 @@ export class ListAuthenticationTokensResponseBodyEntities extends $dara.Model {
 export class ListAuthenticationTokensResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of resource entities.
+   * The resource entity list.
    */
   entities?: ListAuthenticationTokensResponseBodyEntities[];
   /**
    * @remarks
-   * Maximum number of records returned in this query.
+   * The maximum number of records returned for the current query.
    * 
    * @example
    * 20
@@ -168,7 +166,7 @@ export class ListAuthenticationTokensResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Token returned by this call. Use it for the next paged query to get the next page.
+   * The pagination token returned by the current call for the next page query. This token specifies the starting position index for the next page.
    * 
    * @example
    * NTxxxexample
@@ -176,7 +174,7 @@ export class ListAuthenticationTokensResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Total number of resource entities that match the query criteria.
+   * The total number of resource entity records that meet the conditional query criteria.
    * 
    * @example
    * 100

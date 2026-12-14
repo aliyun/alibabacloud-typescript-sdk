@@ -21,7 +21,7 @@ export class GenerateTokenResponseBody extends $dara.Model {
   expiresAt?: number;
   /**
    * @remarks
-   * The validity period of the token in seconds.
+   * The validity period, in seconds.
    * 
    * @example
    * 1200
@@ -32,7 +32,7 @@ export class GenerateTokenResponseBody extends $dara.Model {
    * The ID token.
    * 
    * @example
-   * xxxxx
+   * eyJraWQiOiJLRVlLZ0Iyxxxxx
    */
   idToken?: string;
   /**
@@ -46,8 +46,8 @@ export class GenerateTokenResponseBody extends $dara.Model {
   /**
    * @remarks
    * The token type. Valid values:
-   * Basic - Basic type
-   * Bearer - Bearer type
+   * - Basic: Basic type.
+   * - Bearer: Bearer type.
    * 
    * @example
    * Bearer

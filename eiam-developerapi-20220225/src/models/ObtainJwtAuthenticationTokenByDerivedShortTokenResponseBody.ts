@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent extends $dara.Model {
   /**
    * @remarks
-   * Derived short token for the JWT.
+   * The derived short token of the JWT.
    * 
    * @example
    * sk-Nx2vzxxxxxxxxxxxxxxxxx
@@ -13,7 +13,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtConte
   derivedShortToken?: string;
   /**
    * @remarks
-   * JWT content.
+   * The JWT content.
    * 
    * @example
    * eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -45,7 +45,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtConte
 export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Authentication token ID.
+   * The authentication token ID.
    * 
    * @example
    * atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx
@@ -53,9 +53,8 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   authenticationTokenId?: string;
   /**
    * @remarks
-   * Type of the authentication token.
-   * 
-   * > The value is always `jwt`, indicating a JWT authentication token.
+   * The authentication token type.
+   * > Fixed value: `jwt`, which indicates a JWT authentication token.
    * 
    * @example
    * jwt
@@ -63,7 +62,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   authenticationTokenType?: string;
   /**
    * @remarks
-   * ID of the authentication token consumer.
+   * The consumer ID of the authentication token.
    * 
    * @example
    * test_jwt_subject
@@ -71,11 +70,10 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   consumerId?: string;
   /**
    * @remarks
-   * Type of the authentication token consumer. Valid values:
+   * The consumer type of the authentication token. Valid values:
    * 
-   * - application
-   * 
-   * - custom
+   * - application: application
+   * - custom: custom type
    * 
    * @example
    * custom
@@ -83,7 +81,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   consumerType?: string;
   /**
    * @remarks
-   * Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -91,7 +89,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   createTime?: number;
   /**
    * @remarks
-   * ID of the authentication token creator.
+   * The creator ID of the authentication token.
    * 
    * @example
    * app_ngtkgrrxxxxktg5eao6z4xxxxx
@@ -99,9 +97,9 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   creatorId?: string;
   /**
    * @remarks
-   * Type of the authentication token creator. Valid values:
+   * The creator type of the authentication token. Valid values:
    * 
-   * - application
+   * - application: application
    * 
    * @example
    * application
@@ -109,7 +107,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   creatorType?: string;
   /**
    * @remarks
-   * Credential provider ID.
+   * The credential provider ID.
    * 
    * @example
    * atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
@@ -117,7 +115,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   credentialProviderId?: string;
   /**
    * @remarks
-   * Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1772693568000
@@ -125,7 +123,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   expirationTime?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * idaas_ue2jvisn35ea5lmthk267xxxxx
@@ -133,7 +131,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   instanceId?: string;
   /**
    * @remarks
-   * Content of the JWT authentication token.
+   * The content of the JWT authentication token.
    */
   jwtContent?: ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent;
   /**
@@ -146,7 +144,7 @@ export class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
   revoked?: boolean;
   /**
    * @remarks
-   * Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+   * The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000

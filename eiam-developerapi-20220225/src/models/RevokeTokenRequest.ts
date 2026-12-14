@@ -31,7 +31,9 @@ export class RevokeTokenRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The type of the token. Valid values: access_token refresh_token
+   * The token type. Valid values:
+   * access_token
+   * refresh_token
    * 
    * @example
    * access_token

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOrganizationalUnitResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652083425923
@@ -13,10 +13,10 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the organizational unit.
+   * The description.
    * 
    * @example
-   * xxxxx
+   * R&D department
    */
   description?: string;
   /**
@@ -29,7 +29,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The external ID of the organizational unit.
+   * The external ID.
    * 
    * @example
    * id_wovwffm62xifdziem7an7xxxxx
@@ -37,7 +37,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   organizationalUnitExternalId?: string;
   /**
    * @remarks
-   * The ID of the organizational unit.
+   * The organizational unit ID.
    * 
    * @example
    * ou_wovwffm62xifdziem7an7xxxxx
@@ -45,7 +45,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   organizationalUnitId?: string;
   /**
    * @remarks
-   * The name of the organizational unit.
+   * The organizational unit name.
    * 
    * @example
    * name001
@@ -53,7 +53,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   organizationalUnitName?: string;
   /**
    * @remarks
-   * The source ID of the organizational unit.
+   * The source ID.
    * 
    * @example
    * id_wovwffm62xifdziem7an7xxxxx
@@ -61,15 +61,11 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   organizationalUnitSourceId?: string;
   /**
    * @remarks
-   * The source type of the organizational unit. Valid values:
-   * 
-   * - build_in: The organizational unit was created in Identity as a Service (IDaaS).
-   * 
-   * - ding_talk: The organizational unit was imported from DingTalk.
-   * 
-   * - ad: The organizational unit was imported from Microsoft Active Directory (AD).
-   * 
-   * - ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.
+   * The source type. Valid values:
+   * - build_in: Self-managed.
+   * - ding_talk: Imported from DingTalk.
+   * - ad: Imported from AD.
+   * - ldap: Imported from LDAP.
    * 
    * @example
    * build_in
@@ -77,7 +73,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   organizationalUnitSourceType?: string;
   /**
    * @remarks
-   * The ID of the parent organizational unit.
+   * The parent organizational unit ID.
    * 
    * @example
    * ou_wovwffm62xifdziem7an7xxxxx
@@ -85,7 +81,7 @@ export class GetOrganizationalUnitResponseBody extends $dara.Model {
   parentId?: string;
   /**
    * @remarks
-   * The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The last update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1652083425923

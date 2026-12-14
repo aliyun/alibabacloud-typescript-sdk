@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ObtainCredentialResponseBodyCredentialContentApiKeyContent extends $dara.Model {
   /**
    * @remarks
-   * The value of the API Key.
+   * The value of the API key.
    * 
    * @example
    * sk-nsklncmwizncxxxx
@@ -75,7 +75,7 @@ export class ObtainCredentialResponseBodyCredentialContentOauthClientContent ext
 export class ObtainCredentialResponseBodyCredentialContent extends $dara.Model {
   /**
    * @remarks
-   * The credential content of the API Key credential type.
+   * The credential content of the API key credential type.
    */
   apiKeyContent?: ObtainCredentialResponseBodyCredentialContentApiKeyContent;
   /**
@@ -115,7 +115,7 @@ export class ObtainCredentialResponseBodyCredentialContent extends $dara.Model {
 export class ObtainCredentialResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in UNIX timestamp format. Unit: milliseconds.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -130,7 +130,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
    * @remarks
    * The creation type of the credential. Valid values:
    * - system_init: Created by the system.
-   * - user_custom: Created by the user.
+   * - user_custom: Created by a user.
    * 
    * @example
    * user_custom
@@ -170,7 +170,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
   credentialName?: string;
   /**
    * @remarks
-   * The Scenarios label of the credential. Valid values:
+   * The scenarios label of the credential. Valid values:
    * - llm: Large language model.
    * - saas: Third-party SaaS service.
    * 
@@ -188,7 +188,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
   credentialSharingScope?: string;
   /**
    * @remarks
-   * The subject ID that the credential belongs to.
+   * The ID of the subject to which the credential belongs.
    * 
    * @example
    * apt_werthgfdsasffxxxxx
@@ -196,7 +196,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
   credentialSubjectId?: string;
   /**
    * @remarks
-   * The subject type that the credential belongs to. Valid values:
+   * The subject type to which the credential belongs. Valid values:
    * - authentication_token_provider: Authentication token provider.
    * 
    * @example
@@ -206,7 +206,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
   /**
    * @remarks
    * The credential type. Valid values:
-   * - api_key: API Key authentication credential.
+   * - api_key: API key authentication credential.
    * - oauth_client: OAuth client authentication credential.
    * 
    * @example
@@ -249,7 +249,7 @@ export class ObtainCredentialResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The update time, in UNIX timestamp format. Unit: milliseconds.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830227000

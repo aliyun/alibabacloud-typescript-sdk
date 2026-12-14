@@ -8,7 +8,7 @@ export class PatchOrganizationalUnitRequest extends $dara.Model {
    * The description of the organizational unit.
    * 
    * @example
-   * 测试组织
+   * Test organization
    */
   description?: string;
   /**

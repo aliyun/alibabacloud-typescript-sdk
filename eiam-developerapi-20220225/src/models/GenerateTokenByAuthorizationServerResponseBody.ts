@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Access credential.
+   * The access token.
    * 
    * @example
    * eyJraWQiOiJLRVlLZ0Iyxxxxx
@@ -13,7 +13,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   accessToken?: string;
   /**
    * @remarks
-   * Expiration time of the access credential, as a UNIX timestamp in seconds.
+   * The expiration time of the access token. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1653288641
@@ -21,7 +21,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   expiresAt?: number;
   /**
    * @remarks
-   * Validity period of the access credential, in seconds.
+   * The validity period of the access token, in seconds.
    * 
    * @example
    * 1200
@@ -29,7 +29,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   expiresIn?: number;
   /**
    * @remarks
-   * Identity credential.
+   * The ID token.
    * 
    * @example
    * eyJraWQiOiJLRVlLZ0Iyxxxxx
@@ -37,7 +37,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   idToken?: string;
   /**
    * @remarks
-   * Refresh token.
+   * The refresh token.
    * 
    * @example
    * ATxxxxx
@@ -45,7 +45,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   refreshToken?: string;
   /**
    * @remarks
-   * Scope.
+   * The scope.
    * 
    * @example
    * openid
@@ -53,7 +53,7 @@ export class GenerateTokenByAuthorizationServerResponseBody extends $dara.Model 
   scope?: string;
   /**
    * @remarks
-   * Token type.
+   * The token type.
    * 
    * @example
    * Bearer

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUserIdByEmailRequest extends $dara.Model {
   /**
    * @remarks
-   * The email address of the user who owns the account.
+   * The email address of the account.
    * 
    * This parameter is required.
    * 

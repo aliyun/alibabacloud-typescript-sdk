@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthenticationTokensRequest extends $dara.Model {
   /**
    * @remarks
-   * ID of the authentication token consumer.
+   * The ID of the authentication token consumer.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListAuthenticationTokensRequest extends $dara.Model {
   consumerId?: string;
   /**
    * @remarks
-   * Credential provider identifier.
+   * The identifier of the credential provider.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListAuthenticationTokensRequest extends $dara.Model {
   credentialProviderIdentifier?: string;
   /**
    * @remarks
-   * Indicates whether the authentication token is expired.
+   * Specifies whether the authentication token is expired.
    * 
    * @example
    * false
@@ -33,7 +33,7 @@ export class ListAuthenticationTokensRequest extends $dara.Model {
   expired?: boolean;
   /**
    * @remarks
-   * Maximum number of records to return in this paged query.
+   * The maximum number of records to return for the current paging in the paged query.
    * 
    * @example
    * 20
@@ -41,7 +41,7 @@ export class ListAuthenticationTokensRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Token that marks the start of the next page in a paged query.
+   * The paging token for the paged query. This token specifies the starting position index for the next page.
    * 
    * @example
    * NTxxxxxexample
@@ -49,7 +49,7 @@ export class ListAuthenticationTokensRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Indicates whether the authentication token is revoked.
+   * Specifies whether the authentication token is revoked.
    * 
    * @example
    * false

@@ -6,9 +6,9 @@ export class ObtainJwtAuthenticationTokenHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The authentication credential. The format is `Bearer ${access_token}`.
+   * The authentication information. The format is Bearer ${access_token}.
    * 
-   * > Use an access token issued by IDaaS.
+   * > Enter the access token issued by IDaaS.
    * 
    * This parameter is required.
    * 

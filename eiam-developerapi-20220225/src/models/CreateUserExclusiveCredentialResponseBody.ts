@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUserExclusiveCredentialResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The encrypted ciphertext of the credential.
+   * The ciphertext of the encrypted credential.
    * 
    * @example
    * eyJraWQiOiJBVVRIU0tFWxxxxx

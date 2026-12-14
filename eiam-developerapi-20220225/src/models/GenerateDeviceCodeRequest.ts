@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateDeviceCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * The authorization scope.
+   * The scope.
    * 
    * @example
-   * xxx
+   * openid
    */
   scope?: string;
   static names(): { [key: string]: string } {

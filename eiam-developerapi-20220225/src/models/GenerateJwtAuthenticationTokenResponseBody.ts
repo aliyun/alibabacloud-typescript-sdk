@@ -13,7 +13,7 @@ export class GenerateJwtAuthenticationTokenResponseBodyJwtContent extends $dara.
   derivedShortToken?: string;
   /**
    * @remarks
-   * JWT content.
+   * The JWT content.
    * 
    * @example
    * eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -45,7 +45,7 @@ export class GenerateJwtAuthenticationTokenResponseBodyJwtContent extends $dara.
 export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Authentication token ID.
+   * The authentication token ID.
    * 
    * @example
    * atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx
@@ -53,9 +53,9 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   authenticationTokenId?: string;
   /**
    * @remarks
-   * Authentication token type.
+   * The authentication token type.
    * 
-   * > The value is fixed as `jwt`, indicating a JWT authentication token.
+   * > The value is fixed as `jwt`, which indicates a JWT authentication token.
    * 
    * @example
    * jwt
@@ -63,7 +63,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   authenticationTokenType?: string;
   /**
    * @remarks
-   * Authentication token consumer ID.
+   * The consumer ID of the authentication token.
    * 
    * @example
    * test_jwt_subject
@@ -71,11 +71,10 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   consumerId?: string;
   /**
    * @remarks
-   * Authentication token consumer type. Valid values:
+   * The consumer type of the authentication token. Valid values:
    * 
-   * - application: Application
-   * 
-   * - custom: Custom type
+   * - application: application
+   * - custom: custom type
    * 
    * @example
    * custom
@@ -83,7 +82,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   consumerType?: string;
   /**
    * @remarks
-   * The creation time of the authentication token, UNIX timestamp, in milliseconds.
+   * The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
@@ -91,7 +90,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Authentication token creator ID.
+   * The creator ID of the authentication token.
    * 
    * @example
    * app_ngtkgrrxxxxktg5eao6z4xxxxx
@@ -99,9 +98,9 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   creatorId?: string;
   /**
    * @remarks
-   * Authentication token creator type. Valid values:
+   * The creator type of the authentication token. Valid values:
    * 
-   * - application: Application
+   * - application: application
    * 
    * @example
    * application
@@ -109,7 +108,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   creatorType?: string;
   /**
    * @remarks
-   * Credential provider ID.
+   * The credential provider ID.
    * 
    * @example
    * atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
@@ -117,7 +116,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   credentialProviderId?: string;
   /**
    * @remarks
-   * Authentication token expiration time, UNIX timestamp, in milliseconds.
+   * The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1772693568000
@@ -125,7 +124,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   expirationTime?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * idaas_ue2jvisn35ea5lmthk267xxxxx
@@ -133,12 +132,12 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * JWT authentication token content.
+   * The content of the JWT authentication token.
    */
   jwtContent?: GenerateJwtAuthenticationTokenResponseBodyJwtContent;
   /**
    * @remarks
-   * Whether the authentication token is revoked.
+   * Indicates whether the authentication token is revoked.
    * 
    * @example
    * false
@@ -146,7 +145,7 @@ export class GenerateJwtAuthenticationTokenResponseBody extends $dara.Model {
   revoked?: boolean;
   /**
    * @remarks
-   * The update time of the authentication token, UNIX timestamp, in milliseconds.
+   * The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830225000
