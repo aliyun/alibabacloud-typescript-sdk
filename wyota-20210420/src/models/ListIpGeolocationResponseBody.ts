@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpGeolocationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of locations for the public IP addresses of terminals.
+   * The list of locations of the public IP addresses of terminals.
    */
   locationLists?: string[];
   static names(): { [key: string]: string } {
@@ -35,7 +35,7 @@ export class ListIpGeolocationResponseBodyData extends $dara.Model {
 export class ListIpGeolocationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.
+   * The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
    * 
    * @example
    * PARAM_ERROR
@@ -72,7 +72,7 @@ export class ListIpGeolocationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.
+   * Indicates whether the call is successful. Valid values: true: successful, false: failed.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

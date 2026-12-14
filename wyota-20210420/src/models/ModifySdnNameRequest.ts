@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifySdnNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the virtual leased line.
+   * The name of the virtual private line.
    * 
    * @example
-   * Demo office leased line
+   * Demo office line
    */
   name?: string;
   /**
@@ -29,7 +29,7 @@ export class ModifySdnNameRequest extends $dara.Model {
   officeSiteRegion?: string;
   /**
    * @remarks
-   * The ID of the virtual leased line.
+   * The ID of the virtual private line.
    * 
    * @example
    * sdn-bp103****

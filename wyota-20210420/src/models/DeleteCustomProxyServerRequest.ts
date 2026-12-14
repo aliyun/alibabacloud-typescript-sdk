@@ -21,7 +21,7 @@ export class DeleteCustomProxyServerRequest extends $dara.Model {
   officeSiteRegion?: string;
   /**
    * @remarks
-   * The proxy ID.
+   * The ID of the proxy.
    * 
    * @example
    * pxy-0jl0****************

@@ -197,7 +197,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+   * Adds the specified resource groups to a virtual circuit in batches.
    * 
    * @param request - BatchAddRgToSdnRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -240,7 +240,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds the specified resource groups to a virtual Express Connect circuit in batches.
+   * Adds the specified resource groups to a virtual circuit in batches.
    * 
    * @param request - BatchAddRgToSdnRequest
    * @returns BatchAddRgToSdnResponse
@@ -1650,6 +1650,82 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+   * 
+   * @remarks
+   * To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+   * 
+   * @param request - ListUserInvitationCodesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUserInvitationCodesResponse
+   */
+  async listUserInvitationCodesWithOptions(request: $_model.ListUserInvitationCodesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUserInvitationCodesResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.endUserId)) {
+      body["EndUserId"] = request.endUserId;
+    }
+
+    if (!$dara.isNull(request.invitationCode)) {
+      body["InvitationCode"] = request.invitationCode;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      body["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      body["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.searchKeyword)) {
+      body["SearchKeyword"] = request.searchKeyword;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      body["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.terminalGroupId)) {
+      body["TerminalGroupId"] = request.terminalGroupId;
+    }
+
+    if (!$dara.isNull(request.userName)) {
+      body["UserName"] = request.userName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUserInvitationCodes",
+      version: "2021-04-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUserInvitationCodesResponse>(await this.callApi(params, req, runtime), new $_model.ListUserInvitationCodesResponse({}));
+  }
+
+  /**
+   * Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+   * 
+   * @remarks
+   * To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+   * 
+   * @param request - ListUserInvitationCodesRequest
+   * @returns ListUserInvitationCodesResponse
+   */
+  async listUserInvitationCodes(request: $_model.ListUserInvitationCodesRequest): Promise<$_model.ListUserInvitationCodesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listUserInvitationCodesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the distribution of endpoint versions.
    * 
    * @param request - ListVersionDistributionRequest
@@ -1708,7 +1784,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name of a virtual leased line in a specified workspace.
+   * Modifies the name of a virtual private line in a specified workspace.
    * 
    * @param request - ModifySdnNameRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1751,7 +1827,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name of a virtual leased line in a specified workspace.
+   * Modifies the name of a virtual private line in a specified workspace.
    * 
    * @param request - ModifySdnNameRequest
    * @returns ModifySdnNameResponse
@@ -2069,7 +2145,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates the specified on-premises device.
+   * Disassociates a specified on-premises device.
    * 
    * @param request - UnbindSdnDeviceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2100,7 +2176,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates the specified on-premises device.
+   * Disassociates a specified on-premises device.
    * 
    * @param request - UnbindSdnDeviceRequest
    * @returns UnbindSdnDeviceResponse

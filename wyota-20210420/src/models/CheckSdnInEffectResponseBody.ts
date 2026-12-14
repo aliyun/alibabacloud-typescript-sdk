@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckSdnInEffectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+   * The status code that indicates the business processing result. If the call fails, you can use this code and the error message to troubleshoot the issue.
    * 
    * @example
    * PARAM_ERROR
@@ -13,7 +13,7 @@ export class CheckSdnInEffectResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The check results for the current effective scope of the SDN configuration.
+   * The check result for the current effective scope of the SDN configuration.
    * 
    * @example
    * FULL
@@ -37,7 +37,7 @@ export class CheckSdnInEffectResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is used to locate the call.
+   * The request ID used to trace the call.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -45,7 +45,9 @@ export class CheckSdnInEffectResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+   * Indicates whether the call was successful. Valid values:
+   * - true: The call was successful.
+   * - false: The call failed.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

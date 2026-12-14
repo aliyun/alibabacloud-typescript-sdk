@@ -74,7 +74,7 @@ export class GetOrCreateAgwBindTokenResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to locate this call.
+   * The request ID used to locate the call.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
@@ -82,7 +82,7 @@ export class GetOrCreateAgwBindTokenResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful. Valid values: true: Successful. false: Failed.
+   * Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

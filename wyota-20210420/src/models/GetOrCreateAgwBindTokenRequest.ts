@@ -13,7 +13,7 @@ export class GetOrCreateAgwBindTokenRequest extends $dara.Model {
   mainBizType?: string;
   /**
    * @remarks
-   * The ID of the terminal group.
+   * The group ID.
    * 
    * @example
    * tg-example

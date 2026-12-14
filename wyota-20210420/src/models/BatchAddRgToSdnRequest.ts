@@ -13,7 +13,7 @@ export class BatchAddRgToSdnRequest extends $dara.Model {
   officeSiteId?: string;
   /**
    * @remarks
-   * The region of the workspace.
+   * The workspace region.
    * 
    * @example
    * cn-hangzhou

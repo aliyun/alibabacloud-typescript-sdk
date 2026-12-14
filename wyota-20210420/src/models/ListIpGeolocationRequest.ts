@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIpGeolocationRequest extends $dara.Model {
   /**
    * @remarks
-   * The device type. Valid values: 0: Hardware terminal. 1: Software terminal.
+   * The device type. Valid values: 0: hardware terminal, 1: software terminal.
    * 
    * @example
    * 0

@@ -19,6 +19,7 @@ export { ListIpGeolocationResponseBodyData } from './ListIpGeolocationResponseBo
 export { ListTerminalResponseBodyData } from './ListTerminalResponseBody';
 export { ListUserBindInfosResponseBodyDataClients } from './ListUserBindInfosResponseBody';
 export { ListUserBindInfosResponseBodyData } from './ListUserBindInfosResponseBody';
+export { ListUserInvitationCodesResponseBodyData } from './ListUserInvitationCodesResponseBody';
 export { ListVersionDistributionResponseBodyData } from './ListVersionDistributionResponseBody';
 export { SendOpsMessageToTerminalsResponseBodyData } from './SendOpsMessageToTerminalsResponseBody';
 export { AddTerminalRequest } from './AddTerminalRequest';
@@ -114,6 +115,9 @@ export { ListTerminalResponse } from './ListTerminalResponse';
 export { ListUserBindInfosRequest } from './ListUserBindInfosRequest';
 export { ListUserBindInfosResponseBody } from './ListUserBindInfosResponseBody';
 export { ListUserBindInfosResponse } from './ListUserBindInfosResponse';
+export { ListUserInvitationCodesRequest } from './ListUserInvitationCodesRequest';
+export { ListUserInvitationCodesResponseBody } from './ListUserInvitationCodesResponseBody';
+export { ListUserInvitationCodesResponse } from './ListUserInvitationCodesResponse';
 export { ListVersionDistributionRequest } from './ListVersionDistributionRequest';
 export { ListVersionDistributionResponseBody } from './ListVersionDistributionResponseBody';
 export { ListVersionDistributionResponse } from './ListVersionDistributionResponse';

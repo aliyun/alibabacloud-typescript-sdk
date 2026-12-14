@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEnvTestReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+   * The status code that indicates the business processing result. You can use this code along with the error message to troubleshoot failures.
    * 
    * @example
    * PARAM_ERROR
@@ -29,7 +29,7 @@ export class DeleteEnvTestReportResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to locate the call.
+   * The ID of the request, which is used to trace the call.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001
