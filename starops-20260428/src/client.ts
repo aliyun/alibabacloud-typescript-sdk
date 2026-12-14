@@ -960,7 +960,7 @@ export default class Client extends OpenApi {
    * Deletes a mission.
    * 
    * @remarks
-   * Deletes a specified mission and its associated scheduling configurations.
+   * Deletes the specified mission and its associated scheduling configurations.
    * 
    * @param request - DeleteMissionRequest
    * @param headers - map
@@ -990,7 +990,7 @@ export default class Client extends OpenApi {
    * Deletes a mission.
    * 
    * @remarks
-   * Deletes a specified mission and its associated scheduling configurations.
+   * Deletes the specified mission and its associated scheduling configurations.
    * 
    * @param request - DeleteMissionRequest
    * @returns DeleteMissionResponse
@@ -1605,10 +1605,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the complete configuration information of a specified mission.
+   * Queries the full configuration of a specified mission.
    * 
    * @remarks
-   * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+   * Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
    * 
    * @param request - GetMissionRequest
    * @param headers - map
@@ -1635,10 +1635,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the complete configuration information of a specified mission.
+   * Queries the full configuration of a specified mission.
    * 
    * @remarks
-   * Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+   * Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
    * 
    * @param request - GetMissionRequest
    * @returns GetMissionResponse
@@ -2146,7 +2146,7 @@ export default class Client extends OpenApi {
    * Lists missions.
    * 
    * @remarks
-   * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+   * Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
    * 
    * @param request - ListMissionsRequest
    * @param headers - map
@@ -2190,7 +2190,7 @@ export default class Client extends OpenApi {
    * Lists missions.
    * 
    * @remarks
-   * Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+   * Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
    * 
    * @param request - ListMissionsRequest
    * @returns ListMissionsResponse
@@ -2357,6 +2357,77 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists the tasks of a mission.
+   * 
+   * @remarks
+   * Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+   * 
+   * @param request - ListTasksRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTasksResponse
+   */
+  async listTasksWithOptions(name: string, request: $_model.ListTasksRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListTasksResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.blueprintId)) {
+      query["blueprintId"] = request.blueprintId;
+    }
+
+    if (!$dara.isNull(request.endTime)) {
+      query["endTime"] = request.endTime;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.startTime)) {
+      query["startTime"] = request.startTime;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTasks",
+      version: "2026-04-28",
+      protocol: "HTTPS",
+      pathname: `/mission/${$dara.URL.percentEncode(name)}/tasks`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTasksResponse>(await this.callApi(params, req, runtime), new $_model.ListTasksResponse({}));
+  }
+
+  /**
+   * Lists the tasks of a mission.
+   * 
+   * @remarks
+   * Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+   * 
+   * @param request - ListTasksRequest
+   * @returns ListTasksResponse
+   */
+  async listTasks(name: string, request: $_model.ListTasksRequest): Promise<$_model.ListTasksResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listTasksWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Lists sessions.
    * 
    * @remarks
@@ -2482,7 +2553,7 @@ export default class Client extends OpenApi {
    * Runs a Mission blueprint.
    * 
    * @remarks
-   * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+   * Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
    * 
    * @param request - RunMissionTaskRequest
    * @param headers - map
@@ -2512,7 +2583,7 @@ export default class Client extends OpenApi {
    * Runs a Mission blueprint.
    * 
    * @remarks
-   * Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+   * Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
    * 
    * @param request - RunMissionTaskRequest
    * @returns RunMissionTaskResponse
@@ -2834,7 +2905,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified mission.
    * 
    * @remarks
-   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
    * 
    * @param request - UpdateMissionRequest
    * @param headers - map
@@ -2902,7 +2973,7 @@ export default class Client extends OpenApi {
    * Updates the configuration of a specified mission.
    * 
    * @remarks
-   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+   * Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
    * 
    * @param request - UpdateMissionRequest
    * @returns UpdateMissionResponse

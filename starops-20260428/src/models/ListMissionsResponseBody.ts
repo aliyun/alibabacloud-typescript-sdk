@@ -6,12 +6,12 @@ import { MissionConnectorTarget } from "./MissionConnectorTarget";
 export class ListMissionsResponseBodyMissionsNotificationPolicy extends $dara.Model {
   /**
    * @remarks
-   * The mapping of human-in-the-loop (HIL) interactive card recipients, grouped by IM platform identifier. The identifier must be in lowercase. Valid values: dingtalk, feishu, lark, wecom, slack, and msteams.
+   * The mapping of human-in-the-loop (HIL) interactive card receiving targets, grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
    */
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
+   * The ID of the region associated with the notification policy. It must be specified together with the workspace.
    * 
    * @example
    * cn-hangzhou
@@ -19,7 +19,7 @@ export class ListMissionsResponseBodyMissionsNotificationPolicy extends $dara.Mo
   region?: string;
   /**
    * @remarks
-   * The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
+   * The name of the observability workspace associated with the notification policy. It must be specified together with the region.
    * 
    * @example
    * default-workspace
@@ -64,7 +64,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   cloudProduct?: string;
   /**
    * @remarks
-   * The creation time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+   * The time when the mission was created. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -90,7 +90,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Indicates whether the mission is enabled.
+   * Specifies whether the mission is enabled overall.
    */
   enabled?: boolean;
   /**
@@ -108,7 +108,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   notificationPolicy?: ListMissionsResponseBodyMissionsNotificationPolicy;
   /**
    * @remarks
-   * The last update time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+   * The time when the mission was last updated. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -170,7 +170,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
 export class ListMissionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The actual maximum number of records returned per page in this query.
+   * The actual maximum number of records returned per page for this query.
    * 
    * @example
    * 20

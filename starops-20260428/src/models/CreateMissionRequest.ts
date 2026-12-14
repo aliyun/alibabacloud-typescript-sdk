@@ -6,10 +6,7 @@ import { MissionConnectorTarget } from "./MissionConnectorTarget";
 export class CreateMissionRequestBlueprintCalendar extends $dara.Model {
   /**
    * @remarks
-   * (Reserved field. Not supported.) The concurrent execution policy. Valid values:
-   * - skip: Skips the current trigger if the previous task is not completed.
-   * - queue: Queues the task for execution.
-   * Default value: skip.
+   * (Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
    * 
    * @example
    * skip
@@ -149,10 +146,7 @@ export class CreateMissionRequestBlueprintCalendar extends $dara.Model {
 export class CreateMissionRequestBlueprintCron extends $dara.Model {
   /**
    * @remarks
-   * The concurrent execution policy. Valid values:
-   * - skip: Skips the current trigger if the previous task is not completed.
-   * - queue: Queues the task for execution.
-   * Default value: skip.
+   * The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
    * 
    * @example
    * skip
@@ -292,10 +286,7 @@ export class CreateMissionRequestBlueprintCron extends $dara.Model {
 export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   /**
    * @remarks
-   * The concurrent execution control policy for event triggers. Settings:
-   * - skip: Skips the current trigger if the number of nodes in concurrent execution reaches the maxConcurrency value.
-   * - queue: Does not currently queue nodes, but will execute them as direct triggers.
-   * Default value: skip.
+   * The concurrent execution control policy for event triggers. When Settings is skip, if the number of nodes in concurrent execution has reached maxConcurrency, the current trigger is skipped. When Settings is queue, nodes are not currently queued and are triggered to execute directly. Default value: skip.
    * 
    * @example
    * skip
@@ -303,7 +294,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   concurrencyPolicy?: string;
   /**
    * @remarks
-   * The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.
+   * The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.
    * 
    * @example
    * 300
@@ -335,7 +326,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service Logstore to which the event source belongs. You must specify this parameter together with project.
+   * The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.
    * 
    * @example
    * service-error-logstore
@@ -359,7 +350,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project to which the event source belongs. You must specify this parameter together with logstore.
+   * The name of the Simple Log Service (SLS) project to which the event source belongs. This parameter must be specified together with logstore.
    * 
    * @example
    * ops-log-project
@@ -375,7 +366,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   prompt?: string;
   /**
    * @remarks
-   * The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = \"ERROR\". If you leave this parameter empty, all events are forwarded.
+   * The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = \"ERROR\". If left empty, all events are forwarded.
    * 
    * @example
    * * | where level = \"ERROR\"
@@ -383,7 +374,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   spl?: string;
   /**
    * @remarks
-   * The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
+   * The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
    * 
    * @example
    * 3600
@@ -399,7 +390,7 @@ export class CreateMissionRequestBlueprintEvent extends $dara.Model {
   variables?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the observable workspace to which the listened events belong. You can specify this parameter or the project and logstore parameters, or use them together.
+   * The name of the observability workspace to which the listened events belong. You can specify this parameter or project/logstore, or use them together.
    * 
    * @example
    * default-workspace
@@ -468,7 +459,7 @@ export class CreateMissionRequestBlueprint extends $dara.Model {
   cron?: CreateMissionRequestBlueprintCron[];
   /**
    * @remarks
-   * The list of event-triggered blueprints based on log or workspace events.
+   * The list of event-triggered blueprints based on logs or workspace events.
    */
   event?: CreateMissionRequestBlueprintEvent[];
   static names(): { [key: string]: string } {
@@ -524,12 +515,12 @@ export class CreateMissionRequestConfiguration extends $dara.Model {
   customConfig?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to enable a logon-free sharing link for task report artifacts.
+   * Specifies whether to enable login-free sharing links for task report artifacts.
    */
   enableShareToken?: boolean;
   /**
    * @remarks
-   * The JSON string for model configuration. You can specify the provider and modelId parameters, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
+   * The JSON string for model configuration. You can specify provider and modelId, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
    * 
    * @example
    * {"provider":"qwen","modelId":"qwen3-max","temperature":0.3}
@@ -537,13 +528,13 @@ export class CreateMissionRequestConfiguration extends $dara.Model {
   modelConfig?: string;
   /**
    * @remarks
-   * The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If specified, the length must be 256 to 40,960 bytes.
+   * The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.
    * 
    * @example
    * # Daily inspection plan
    * 
-   * 1. Check the error rate, concurrent requests, and latency changes of core services in the target workspace over the past 24 hours.
-   * 2. Summarize anomaly alert and alerting records, locate the root cause, generate an inspection report, and send it to the notification channel.
+   * 1. Check the error rate, latency changes, and concurrent traffic of core services in the target workspace over the past 24 hours.
+   * 2. Summarize anomaly alert and alerting, locate the root cause, generate an inspection report, and send it to the notification channel.
    */
   plan?: string;
   static names(): { [key: string]: string } {
@@ -581,17 +572,17 @@ export class CreateMissionRequestConfiguration extends $dara.Model {
 export class CreateMissionRequestNotification extends $dara.Model {
   /**
    * @remarks
-   * Reserved field. This field is not supported. The voice notification channel is currently disabled. Do not use this field.
+   * Reserved field. This field is not currently supported. The voice notification channel is disabled. Do not use this field.
    */
   call?: string[];
   /**
    * @remarks
-   * The mapping of notification targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).
+   * The mapping of notification receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
    */
   connector?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * Reserved field. This field is not supported. The contact group notification channel is not currently active. Do not use this field.
+   * Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.
    */
   contactGroup?: string[];
   /**
@@ -601,7 +592,7 @@ export class CreateMissionRequestNotification extends $dara.Model {
   dingtalk?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor contact IDs. The contacts must have email addresses configured.
+   * The list of CloudMonitor contact IDs. The contacts must have an email address configured.
    */
   email?: string[];
   /**
@@ -616,7 +607,7 @@ export class CreateMissionRequestNotification extends $dara.Model {
   slack?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor contact IDs. The contacts must have phone numbers configured.
+   * The list of CloudMonitor contact IDs. The contacts must have a mobile phone number configured.
    */
   sms?: string[];
   /**
@@ -701,12 +692,12 @@ export class CreateMissionRequestNotification extends $dara.Model {
 export class CreateMissionRequestNotificationPolicy extends $dara.Model {
   /**
    * @remarks
-   * The mapping of human-in-the-loop (HIL) interactive card targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).
+   * The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
    */
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * The region ID associated with the notification policy. This parameter must be specified together with workspace.
+   * The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
    * 
    * @example
    * cn-hangzhou
@@ -787,7 +778,7 @@ export class CreateMissionRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation if an event-type blueprint is configured.
+   * Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation when an event-type blueprint is configured.
    */
   enabled?: boolean;
   /**
@@ -802,17 +793,17 @@ export class CreateMissionRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The notification configuration for a mission, including a list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors must not exceed 10) and IM connector receiving targets.
+   * The mission notification configuration, which includes a list of CloudMonitor notification recipient IDs (the total count excluding connectors must not exceed 10) and IM connector receiving targets.
    */
   notification?: CreateMissionRequestNotification;
   /**
    * @remarks
-   * The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
+   * The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
    */
   notificationPolicy?: CreateMissionRequestNotificationPolicy;
   /**
    * @remarks
-   * The custom variable key-value pairs at the mission level. The value is a JSON object with string values. You can optionally specify workspace or project as the default observability context. If specified, resource ownership is verified. You can also optionally specify region to indicate the region where the workspace resides.
+   * The mission-level custom variable key-value pairs in a JSON object with string values. You can optionally specify workspace or project as the default observability context, which triggers resource ownership verification. You can also optionally specify region to indicate the region of the workspace.
    * 
    * @example
    * {"workspace":"default-workspace","region":"cn-hangzhou"}

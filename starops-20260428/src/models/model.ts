@@ -117,6 +117,8 @@ export { ListSatelliteExtensionsResponseBodyExtensionsToolPolicies } from './Lis
 export { ListSatelliteExtensionsResponseBodyExtensions } from './ListSatelliteExtensionsResponseBody';
 export { ListSatelliteMachinesResponseBodyMachines } from './ListSatelliteMachinesResponseBody';
 export { ListSatellitesResponseBodySatellites } from './ListSatellitesResponseBody';
+export { ListTasksResponseBodyStatusCounts } from './ListTasksResponseBody';
+export { ListTasksResponseBodyTasks } from './ListTasksResponseBody';
 export { ListThreadsRequestFilter } from './ListThreadsRequest';
 export { ListThreadsResponseBodyThreadsVariables } from './ListThreadsResponseBody';
 export { ListThreadsResponseBodyThreads } from './ListThreadsResponseBody';
@@ -281,6 +283,9 @@ export { ListSatelliteMachinesResponse } from './ListSatelliteMachinesResponse';
 export { ListSatellitesRequest } from './ListSatellitesRequest';
 export { ListSatellitesResponseBody } from './ListSatellitesResponseBody';
 export { ListSatellitesResponse } from './ListSatellitesResponse';
+export { ListTasksRequest } from './ListTasksRequest';
+export { ListTasksResponseBody } from './ListTasksResponseBody';
+export { ListTasksResponse } from './ListTasksResponse';
 export { ListThreadsRequest } from './ListThreadsRequest';
 export { ListThreadsShrinkRequest } from './ListThreadsShrinkRequest';
 export { ListThreadsResponseBody } from './ListThreadsResponseBody';

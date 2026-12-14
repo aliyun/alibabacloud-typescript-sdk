@@ -6,10 +6,7 @@ import { MissionConnectorTarget } from "./MissionConnectorTarget";
 export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The concurrent execution policy. Valid values:
-   * - skip: Skips the current trigger if the previous task is not completed.
-   * - queue: Queues the task for execution.
-   * Default value: skip.
+   * (Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
    * 
    * @example
    * skip
@@ -17,7 +14,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   concurrencyPolicy?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
+   * (Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
    * 
    * @example
    * 0
@@ -25,15 +22,15 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   delay?: number;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The description of the blueprint. The length cannot exceed 512 characters.
+   * (Reserved field. Not supported.) The description of the blueprint. The length cannot exceed 512 characters.
    * 
    * @example
-   * Periodically checks the health status of core services daily and outputs an inspection report
+   * Checks the health status of core services daily on a schedule and outputs an inspection report
    */
   description?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The display name of the blueprint. The length cannot exceed 255 characters.
+   * (Reserved field. Not supported.) The display name of the blueprint. The length cannot exceed 255 characters.
    * 
    * @example
    * Daily health inspection
@@ -41,12 +38,12 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) Specifies whether the blueprint is enabled.
+   * (Reserved field. Not supported.) Specifies whether the blueprint is enabled.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
+   * (Reserved field. Not supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.
    * 
    * @example
    * calendar-daily-check
@@ -54,7 +51,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
+   * (Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
    * 
    * @example
    * 1
@@ -62,15 +59,15 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
+   * (Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
    * 
    * @example
-   * Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary
+   * Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
    */
   prompt?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
+   * (Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.
    * 
    * @example
    * FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=0
@@ -78,12 +75,12 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   rrule?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+   * (Reserved field. Not supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
    */
   runImmediately?: boolean;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
+   * (Reserved field. Not supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.
    * 
    * @example
    * +0800
@@ -91,7 +88,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
+   * (Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
    * 
    * @example
    * 3600
@@ -99,7 +96,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * (Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+   * (Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
    * 
    * @example
    * {"workspace":"default-workspace","env":"prod"}
@@ -156,10 +153,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
 export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   /**
    * @remarks
-   * The concurrent execution policy. Valid values:
-   * - skip: Skips the current trigger if the previous task is not completed.
-   * - queue: Queues the task for execution.
-   * Default value: skip.
+   * The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
    * 
    * @example
    * skip
@@ -186,7 +180,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
    * The description of the blueprint. The length cannot exceed 512 characters.
    * 
    * @example
-   * Periodically checks the health status of core services daily and outputs an inspection report
+   * Checks the health status of core services daily on a schedule and outputs an inspection report
    */
   description?: string;
   /**
@@ -223,12 +217,12 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
    * The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
    * 
    * @example
-   * Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary
+   * Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
    */
   prompt?: string;
   /**
    * @remarks
-   * Reserved field. Not currently supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
+   * Reserved field. Not supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.
    */
   runImmediately?: boolean;
   /**
@@ -249,7 +243,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+   * The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
    * 
    * @example
    * {"workspace":"default-workspace","env":"prod"}
@@ -306,10 +300,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
 export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   /**
    * @remarks
-   * The concurrent execution control policy for event triggers. Settings:
-   * - skip: skips the current trigger if the number of nodes in concurrent execution reaches maxConcurrency.
-   * - queue: does not queue the node currently and will execute as a direct trigger.
-   * Default value: skip.
+   * The concurrent execution control policy for event triggers. If set to skip, the current trigger is skipped when the number of concurrent tasks reaches maxConcurrency. If set to queue, tasks are not currently queued and are executed as direct triggers. Default value: skip.
    * 
    * @example
    * skip
@@ -328,7 +319,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
    * The description of the blueprint. The length cannot exceed 512 characters.
    * 
    * @example
-   * Periodically checks the health status of core services daily and outputs an inspection report
+   * Checks the health status of core services daily on a schedule and outputs an inspection report
    */
   description?: string;
   /**
@@ -354,7 +345,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.
+   * The name of the SLS Logstore to which the event source belongs. This parameter must be specified together with project.
    * 
    * @example
    * service-error-logstore
@@ -389,12 +380,12 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
    * The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.
    * 
    * @example
-   * Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary
+   * Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
    */
   prompt?: string;
   /**
    * @remarks
-   * The SPL statement for event filtering. It must start with an asterisk (*) and use pipe filtering (for example, * | where level = \"ERROR\"). If this parameter is left empty, all events are forwarded.
+   * The Search Processing Language (SPL) statement for event filtering. It must start with an asterisk (*) and use pipe filtering, such as * | where level = \"ERROR\". If left empty, all events are forwarded.
    * 
    * @example
    * * | where level = \"ERROR\"
@@ -402,7 +393,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   spl?: string;
   /**
    * @remarks
-   * The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.
+   * The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. It is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
    * 
    * @example
    * 3600
@@ -410,7 +401,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.
+   * The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.
    * 
    * @example
    * {"workspace":"default-workspace","env":"prod"}
@@ -418,7 +409,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   variables?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the observable workspace to which the listened events belong. You can specify this parameter alone or in combination with project or logstore.
+   * The name of the observability workspace to which the listened events belong. You can specify this parameter alone or use it together with project and logstore.
    * 
    * @example
    * default-workspace
@@ -479,12 +470,12 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
 export class GetMissionResponseBodyBlueprint extends $dara.Model {
   /**
    * @remarks
-   * Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.
+   * Reserved field. Not supported. The list of calendar-based scheduled blueprints. Do not use this field.
    */
   calendar?: GetMissionResponseBodyBlueprintCalendar[];
   /**
    * @remarks
-   * The list of cron timed scheduling blueprints.
+   * The list of cron-based timed scheduling blueprints.
    */
   cron?: GetMissionResponseBodyBlueprintCron[];
   /**
@@ -529,7 +520,7 @@ export class GetMissionResponseBodyBlueprint extends $dara.Model {
 export class GetMissionResponseBodyConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and echoed back, and does not trigger quota interception. Do not rely on this field.
+   * Reserved field. Not supported. The maximum credit quota for the mission. Currently, it is only saved and echoed back without triggering quota interception. Do not rely on this field.
    * 
    * @example
    * 100
@@ -537,7 +528,7 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
   credits?: number;
   /**
    * @remarks
-   * The user-defined extended configuration key-value pairs. The value is a JSON object where values only support strings. The platform only persistently saves and echoes back the configuration without parsing the specific content.
+   * The user-defined extended configuration key-value pairs, formatted as a JSON object with string values. The platform only persistently saves and echoes back the configuration without parsing the specific content.
    * 
    * @example
    * {"reportLanguage":"zh-CN"}
@@ -545,7 +536,7 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
   customConfig?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to enable login-free share links for task report artifacts.
+   * Specifies whether to enable the logon-free sharing link for task report artifacts.
    */
   enableShareToken?: boolean;
   /**
@@ -558,13 +549,13 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
   modelConfig?: string;
   /**
    * @remarks
-   * The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If it is not empty, the length must be 256 to 40,960 bytes.
+   * The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.
    * 
    * @example
    * # Daily inspection plan
    * 
    * 1. Check the error rate and latency changes of core services in the target workspace over the past 24 hours.
-   * 2. Summarize anomaly alerts, locate the root cause, generate an inspection report, and send it to the notification channel.
+   * 2. Summarize anomaly alerting, locate the root cause, generate an inspection report, and send it to the notification channel.
    */
   plan?: string;
   static names(): { [key: string]: string } {
@@ -602,17 +593,17 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
 export class GetMissionResponseBodyNotification extends $dara.Model {
   /**
    * @remarks
-   * Reserved field. This field is not currently supported. The voice call notification channel is disabled. Do not use this field.
+   * Reserved field. This field is currently not supported. The voice call notification channel is disabled. Do not use this field.
    */
   call?: string[];
   /**
    * @remarks
-   * The notification receiving target mapping grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
+   * The mapping of notification receiving targets grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.
    */
   connector?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.
+   * Reserved field. This field is currently not supported. The contact group notification channel is not active. Do not use this field.
    */
   contactGroup?: string[];
   /**
@@ -627,12 +618,12 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
   email?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor Lark chatbot IDs.
+   * The list of Lark chatbot IDs for CloudMonitor.
    */
   feishu?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor Slack chatbot IDs.
+   * The list of CloudMonitor Slack bot IDs.
    */
   slack?: string[];
   /**
@@ -642,12 +633,12 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
   sms?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor custom alert webhook IDs.
+   * The list of custom alert webhook IDs for CloudMonitor.
    */
   webhook?: string[];
   /**
    * @remarks
-   * The list of CloudMonitor WeCom chatbot IDs.
+   * The list of CloudMonitor WeCom bot IDs.
    */
   wechat?: string[];
   static names(): { [key: string]: string } {
@@ -722,12 +713,12 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
 export class GetMissionResponseBodyNotificationPolicy extends $dara.Model {
   /**
    * @remarks
-   * The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
+   * The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
    */
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * The ID of the region associated with the notification policy. You must specify this parameter together with workspace.
+   * The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
    * 
    * @example
    * cn-hangzhou
@@ -735,7 +726,7 @@ export class GetMissionResponseBodyNotificationPolicy extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The name of the observability workspace associated with the notification policy. You must specify this parameter together with region.
+   * The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
    * 
    * @example
    * default-workspace
@@ -816,12 +807,12 @@ export class GetMissionResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * Indicates whether the mission is enabled.
+   * Specifies whether the mission is enabled.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and cannot exceed 64 characters in length.
+   * The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and be up to 64 characters in length.
    * 
    * @example
    * daily-ops-mission
@@ -857,7 +848,7 @@ export class GetMissionResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The custom variable key-value pairs at the mission level. This is a JSON object where the values are strings.
+   * The key-value pairs of custom variables at the mission level. The variables are represented as a JSON object with string values.
    * 
    * @example
    * {"workspace":"default-workspace","region":"cn-hangzhou"}
