@@ -15,7 +15,7 @@ export class CreateAttachmentsUploadTaskResponseBodyData extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The attachment file ID, which is returned by the upload task creation API.
+   * The ID of the attachment file, returned by the upload task creation API.
    * 
    * This parameter is required.
    * 
@@ -25,17 +25,17 @@ export class CreateAttachmentsUploadTaskResponseBodyData extends $dara.Model {
   fileId?: string;
   /**
    * @remarks
-   * The set of signature fields required for form-based direct upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
+   * The set of signature fields required for direct form-based upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
    * 
    * This parameter is required.
    * 
    * @example
-   * exampleKey
+   * {"key":"source/att_12345678.md","policy":"eyJleHBpcmF0aW9uIjoiMjAyNi0wMS0wMVQwMDoxNTowMFoifQ==","x-oss-signature-version":"OSS4-HMAC-SHA256"}
    */
   formFields?: { [key: string]: string };
   /**
    * @remarks
-   * The destination HTTPS URL for form-based direct upload of the file (HTTP POST multipart/form-data).
+   * The destination HTTPS URL for direct form-based upload of the file (HTTP POST multipart/form-data).
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class CreateAttachmentsUploadTaskResponseBodyData extends $dara.Model {
   uploadUrl?: string;
   /**
    * @remarks
-   * The relative path of the file in the session workspace, which is consistent with the workspacePath returned when the upload task is created.
+   * The relative path of the file in the session workspace. This path is consistent with the workspacePath returned when the upload task is created.
    * 
    * This parameter is required.
    * 

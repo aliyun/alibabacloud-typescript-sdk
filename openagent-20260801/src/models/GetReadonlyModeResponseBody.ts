@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetReadonlyModeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The configuration name. The value is fixed to readonly.
+   * The configuration name. The value is fixed as readonly.
    * 
    * @example
    * readonly
@@ -29,7 +29,7 @@ export class GetReadonlyModeResponseBodyData extends $dara.Model {
   gmtUpdate?: string;
   /**
    * @remarks
-   * The current effective read-only mode, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.
+   * The current read-only mode in effect, returned as a string. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled. The default value is true if not configured.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class GetReadonlyModeResponseBodyData extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The configuration value type. The value is fixed to BOOL.
+   * The configuration value type. The value is fixed as BOOL.
    * 
    * @example
    * BOOL

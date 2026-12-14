@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListArtifactsResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+   * The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListArtifactsResponseBodyDataItems extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.
+   * The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class ListArtifactsResponseBodyDataItems extends $dara.Model {
   jobExecutionId?: string;
   /**
    * @remarks
-   * The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.
+   * The ID of the associated scheduled task. This value is always null for regular session artifacts.
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class ListArtifactsResponseBodyDataItems extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.
+   * The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class ListArtifactsResponseBodyDataItems extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * Monthly resource inspection and analysis
+   * Monthly resource inspection analysis
    * 
    * **if can be null:**
    * true
@@ -225,14 +225,14 @@ export class ListArtifactsResponseBodyData extends $dara.Model {
 export class ListArtifactsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging list and statistics information of artifacts in regular sessions.
+   * The paging list and statistics information of regular session artifacts.
    * 
    * This parameter is required.
    */
   data?: ListArtifactsResponseBodyData;
   /**
    * @remarks
-   * The business error code. This field is not returned when the request is successful.
+   * The business error code. This field is not returned if the request is successful.
    * 
    * @example
    * InvalidParameter
@@ -240,7 +240,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The HTTP status code. This field is not returned when the request is successful.
+   * The HTTP status code. This field is not returned if the request is successful.
    * 
    * @example
    * 400
@@ -248,7 +248,7 @@ export class ListArtifactsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message. This field is not returned when the request is successful.
+   * The error message. This field is not returned if the request is successful.
    * 
    * @example
    * The request parameters are invalid

@@ -62,7 +62,7 @@ export class ListWorkspaceFilesResponseBodyData extends $dara.Model {
   files?: ListWorkspaceFilesResponseBodyDataFiles[];
   /**
    * @remarks
-   * The maximum number of entries returned on a single page for this query.
+   * The maximum number of entries returned on a single page for the current query.
    * 
    * This parameter is required.
    * 
@@ -72,7 +72,7 @@ export class ListWorkspaceFilesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.
+   * The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.
    * 
    * @example
    * eyJjdXJzb3IiOiJleGFtcGxlIn0=
@@ -121,7 +121,7 @@ export class ListWorkspaceFilesResponseBodyData extends $dara.Model {
 export class ListWorkspaceFilesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of files in the session workspace and pagination information.
+   * The list of session workspace files and pagination information.
    * 
    * This parameter is required.
    */

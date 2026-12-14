@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListJobScheduleArtifactsResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+   * The file type of the artifact. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others).
    * 
    * This parameter is required.
    * 
@@ -94,7 +94,7 @@ export class ListJobScheduleArtifactsResponseBodyDataItems extends $dara.Model {
   sourceName?: string;
   /**
    * @remarks
-   * The source type of the artifact. Valid values: CONVERSATION and SCHEDULED_TASK. This operation always returns SCHEDULED_TASK.
+   * The source type of the artifact. Valid values: CONVERSATION (regular conversation) and SCHEDULED_TASK (scheduled task). This operation always returns SCHEDULED_TASK.
    * 
    * This parameter is required.
    * 
@@ -149,7 +149,7 @@ export class ListJobScheduleArtifactsResponseBodyData extends $dara.Model {
   items?: ListJobScheduleArtifactsResponseBodyDataItems[];
   /**
    * @remarks
-   * The maximum number of entries per page that takes effect for this query.
+   * The maximum number of records per page that takes effect for this query.
    * 
    * This parameter is required.
    * 
@@ -172,7 +172,7 @@ export class ListJobScheduleArtifactsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of artifacts that meet the current filter conditions.
+   * The total number of artifacts that match the current filter conditions.
    * 
    * This parameter is required.
    * 
@@ -213,14 +213,14 @@ export class ListJobScheduleArtifactsResponseBodyData extends $dara.Model {
 export class ListJobScheduleArtifactsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paging list and statistics information of artifacts for the specified scheduled node.
+   * The paging list and statistics of artifacts for the specified scheduled task.
    * 
    * This parameter is required.
    */
   data?: ListJobScheduleArtifactsResponseBodyData;
   /**
    * @remarks
-   * The business error code. This field is not returned when the request is successful.
+   * The business error code. This field is not returned if the request is successful.
    * 
    * @example
    * InvalidParameter
@@ -228,7 +228,7 @@ export class ListJobScheduleArtifactsResponseBody extends $dara.Model {
   errorCode?: string;
   /**
    * @remarks
-   * The HTTP status code. This field is not returned when the request is successful.
+   * The HTTP status code. This field is not returned if the request is successful.
    * 
    * @example
    * 400
@@ -236,7 +236,7 @@ export class ListJobScheduleArtifactsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message. This field is not returned when the request is successful.
+   * The error message. This field is not returned if the request is successful.
    * 
    * @example
    * The request parameters are invalid

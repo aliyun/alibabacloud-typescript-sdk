@@ -37,7 +37,7 @@ export class CreateSessionResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the session was last updated, in ISO 8601 format.
+   * The last update time of the session in ISO 8601 format.
    * 
    * @example
    * 2026-01-01T00:00:00Z

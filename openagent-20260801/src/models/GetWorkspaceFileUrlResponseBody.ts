@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkspaceFileUrlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.
+   * The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetWorkspaceFileUrlResponseBodyData extends $dara.Model {
   downloadUrl?: string;
   /**
    * @remarks
-   * The expiration time of the credential or download link in ISO 8601 format (UTC).
+   * The expiration time of the credential or download link, in ISO 8601 format (UTC).
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dara.Model {
   /**
    * @remarks
-   * The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the list of artifacts under this task.
+   * The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the artifacts of the task.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dar
   jobScheduleName?: string;
   /**
    * @remarks
-   * The current scheduling expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
+   * The current schedule expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dar
   scheduleExpression?: string;
   /**
    * @remarks
-   * The scheduling type. Valid values: CRON (Cron expression scheduling), RATE (fixed-interval scheduling), and AT (one-time trigger scheduling).
+   * The schedule type. Valid values: CRON (Cron expression-based scheduling), RATE (fixed-interval scheduling), and AT (one-time scheduling).
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dar
   scheduleType?: string;
   /**
    * @remarks
-   * The start time when the schedule takes effect, in ISO 8601 format with a time zone. If no start time is configured, null is returned.
+   * The start time when the schedule takes effect, in ISO 8601 format with time zone. If no start time is configured, null is returned.
    * 
    * This parameter is required.
    * 
@@ -58,10 +58,7 @@ export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dar
   startTime?: string;
   /**
    * @remarks
-   * The enablement status of the scheduled task. Valid values:
-   * - Enabled: The task is enabled.
-   * - Disabled: The task is disabled.
-   * Enabled and disabled tasks are returned as long as they have valid artifacts.
+   * The status of the scheduled task. Valid values: Enabled and Disabled. Both enabled and disabled tasks are returned as long as they contain valid artifacts.
    * 
    * This parameter is required.
    * 
@@ -103,14 +100,14 @@ export class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends $dar
 export class ListAuthorizedJobSchedulesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of scheduled tasks for which you have artifact viewing permissions and that have valid artifacts.
+   * The list of scheduled tasks for which you have artifact viewing permissions and that contain valid artifacts.
    * 
    * This parameter is required.
    */
   jobSchedules?: ListAuthorizedJobSchedulesResponseBodyDataJobSchedules[];
   /**
    * @remarks
-   * The maximum number of entries per page that takes effect for this query.
+   * The maximum number of entries returned on a single page for the current query.
    * 
    * This parameter is required.
    * 
@@ -162,7 +159,7 @@ export class ListAuthorizedJobSchedulesResponseBodyData extends $dara.Model {
 export class ListAuthorizedJobSchedulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The paginated list of scheduled tasks for which you have artifact viewing permissions.
+   * The paginated list of scheduled tasks with artifact viewing permissions.
    * 
    * This parameter is required.
    */
@@ -203,7 +200,7 @@ export class ListAuthorizedJobSchedulesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. A value of true indicates success.
+   * Indicates whether the request is successful. A value of true indicates that the request is successful.
    * 
    * This parameter is required.
    */

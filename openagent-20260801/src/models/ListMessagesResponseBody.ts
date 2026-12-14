@@ -83,7 +83,7 @@ export class ListMessagesResponseBodyDataContextUsage extends $dara.Model {
   used?: number;
   /**
    * @remarks
-   * The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+   * The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
    * 
    * @example
    * 0.31
@@ -94,7 +94,7 @@ export class ListMessagesResponseBodyDataContextUsage extends $dara.Model {
   usedPercentage?: number;
   /**
    * @remarks
-   * The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+   * The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.
    */
   version?: ListMessagesResponseBodyDataContextUsageVersion;
   static names(): { [key: string]: string } {
@@ -142,7 +142,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   action?: string;
   /**
    * @remarks
-   * 待审批的命令原文
+   * The original command pending approval.
    * 
    * @example
    * aliyun ecs DescribeInstances
@@ -189,7 +189,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   apiCalls?: ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls[];
   /**
    * @remarks
-   * The ID of the associated approval request.
+   * The ID of the associated approval ticket.
    * 
    * @example
    * approval_example_001
@@ -264,7 +264,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
 export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts extends $dara.Model {
   /**
    * @remarks
-   * The supplementary business data of the interrupt.
+   * The supplementary business data for the interrupt.
    */
   data?: ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData;
   /**
@@ -288,7 +288,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
    * The interrupt prompt displayed to the user.
    * 
    * @example
-   * Specify the target region
+   * Provide the target region
    */
   message?: string;
   /**
@@ -301,7 +301,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrup
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+   * The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
    * 
    * @example
    * input_required
@@ -375,7 +375,7 @@ export class ListMessagesResponseBodyDataTimelineMessageInterruptOutcome extends
   interrupts?: ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts[];
   /**
    * @remarks
-   * The type of the interrupt result. The value is fixed as `interrupt`.
+   * The interrupt result type. The value is fixed as `interrupt`.
    * 
    * @example
    * interrupt
@@ -426,7 +426,7 @@ export class ListMessagesResponseBodyDataTimelineMessageResumeInputResume extend
   payload?: any;
   /**
    * @remarks
-   * The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
+   * The response method for the current interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
    * 
    * @example
    * resolved
@@ -589,7 +589,7 @@ export class ListMessagesResponseBodyDataTimelineMessageToolCalls extends $dara.
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the tool invocation. The value is fixed as `function`.
+   * The tool invocation type. The value is fixed as `function`.
    * 
    * @example
    * function
@@ -641,7 +641,7 @@ export class ListMessagesResponseBodyDataTimelineMessage extends $dara.Model {
   activityType?: string;
   /**
    * @remarks
-   * The content of the message. The structure is determined by the message type.
+   * The message content. The structure is determined by the message type.
    * 
    * @example
    * Query the status of the sample resource
@@ -699,7 +699,7 @@ export class ListMessagesResponseBodyDataTimelineMessage extends $dara.Model {
   resumeInput?: ListMessagesResponseBodyDataTimelineMessageResumeInput;
   /**
    * @remarks
-   * The role of the message. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
+   * The message role. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
    * 
    * @example
    * user
@@ -816,7 +816,7 @@ export class ListMessagesResponseBodyDataTimeline extends $dara.Model {
 export class ListMessagesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+   * The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
    * 
    * **if can be null:**
    * true
@@ -832,7 +832,7 @@ export class ListMessagesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the session to which the messages belong.
+   * The ID of the session to which the message belongs.
    * 
    * @example
    * session_example_001
@@ -840,7 +840,7 @@ export class ListMessagesResponseBodyData extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The message records returned in the timeline.
+   * The message records returned in chronological order.
    */
   timeline?: ListMessagesResponseBodyDataTimeline[];
   /**

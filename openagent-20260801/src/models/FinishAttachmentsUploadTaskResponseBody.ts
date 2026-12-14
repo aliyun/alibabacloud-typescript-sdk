@@ -45,7 +45,7 @@ export class FinishAttachmentsUploadTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. A value of true indicates success.
+   * Indicates whether the request is successful. A value of true indicates success.
    * 
    * This parameter is required.
    * 

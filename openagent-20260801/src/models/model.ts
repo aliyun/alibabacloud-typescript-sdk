@@ -3,6 +3,7 @@ export { CreateAttachmentsUploadTaskResponseBodyData } from './CreateAttachments
 export { CreateSessionResponseBodyData } from './CreateSessionResponseBody';
 export { DeleteSessionResponseBodyData } from './DeleteSessionResponseBody';
 export { FinishAttachmentsUploadTaskResponseBodyData } from './FinishAttachmentsUploadTaskResponseBody';
+export { GetJobWorkspaceFileUrlResponseBodyData } from './GetJobWorkspaceFileUrlResponseBody';
 export { GetReadonlyModeResponseBodyData } from './GetReadonlyModeResponseBody';
 export { GetRunResponseBodyDataOutcomeInterruptsDataApiCalls } from './GetRunResponseBody';
 export { GetRunResponseBodyDataOutcomeInterruptsData } from './GetRunResponseBody';
@@ -58,6 +59,9 @@ export { DeleteSessionResponse } from './DeleteSessionResponse';
 export { FinishAttachmentsUploadTaskRequest } from './FinishAttachmentsUploadTaskRequest';
 export { FinishAttachmentsUploadTaskResponseBody } from './FinishAttachmentsUploadTaskResponseBody';
 export { FinishAttachmentsUploadTaskResponse } from './FinishAttachmentsUploadTaskResponse';
+export { GetJobWorkspaceFileUrlRequest } from './GetJobWorkspaceFileUrlRequest';
+export { GetJobWorkspaceFileUrlResponseBody } from './GetJobWorkspaceFileUrlResponseBody';
+export { GetJobWorkspaceFileUrlResponse } from './GetJobWorkspaceFileUrlResponse';
 export { GetReadonlyModeRequest } from './GetReadonlyModeRequest';
 export { GetReadonlyModeResponseBody } from './GetReadonlyModeResponseBody';
 export { GetReadonlyModeResponse } from './GetReadonlyModeResponse';

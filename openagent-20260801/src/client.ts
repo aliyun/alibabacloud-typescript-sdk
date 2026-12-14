@@ -94,33 +94,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a session attachment upload task.
+   * Creates an attachment upload task for a session.
    * 
    * @remarks
-   * Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.
+   * Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.
    * ### Attachment upload limits
-   * The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.
-   * - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
-   * - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
-   *   - Text documents (this topic): `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
-   *   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
-   *   - Demo presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+   * The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):
+   * - **Supported image formats (lowercase file name extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+   * - **Supported document and compressed archive formats (lowercase file name extensions without a leading dot)**:
+   *   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+   *   - Spreadsheets: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+   *   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
    *   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
    * - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
    * - **Maximum number of attachments per session message**: A single message can contain up to **5 images** and **3 documents or compressed archive files**.
-   * ### Orchestration process for session file upload and sending
-   * To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.
-   * 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
-   * 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.
-   * 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.
-   * 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+   * ### Orchestration flow for session file upload and sending
+   * To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the `attachments` array in Step 4 after all uploads are confirmed):
+   * 1. **Create an upload task (`CreateAttachmentsUploadTask`)**: Pass the `sessionId`, the original file name `sourceName`, and the lowercase file extension without a leading dot `fileExtension` to obtain the `fileId`, `workspacePath`, `uploadUrl`, `formFields`, and `expiresAt`. If the file extension is not allowed, the API directly returns HTTP `400` (`InvalidParameter.FileExtensionNotAllowed`).
+   * 2. **Upload the file directly to OSS (`HTTP POST uploadUrl`)**: Before `expiresAt` expires, send a `multipart/form-data` form upload request to `uploadUrl`. You must submit all signature key-value pairs in `formFields` as form fields exactly as they are, and place them before the binary file field `file`. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP `200` or `204`. If the maximum size of a single file is exceeded, OSS returns HTTP `400`.
+   * 3. **Confirm upload completion (`FinishAttachmentsUploadTask`)**: Pass the `sessionId`, `fileId`, and the `sourceName`, `fileExtension`, and `workspacePath` that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+   * 4. **Send a message with attachments (`SendMessage`)**: Pass the `fileId`, `sourceName`, `fileExtension`, `workspacePath`, and message text `content` in the `attachments` list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP `429` `QuotaExceeded.AttachmentCount` is returned.
    * ```python
    * from pathlib import Path
    * import requests
    * def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
    *     path = Path(local_file_path)
-   *     source_name = path.name                        # For example, "report.md"
-   *     file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+   *     source_name = path.name                        # Example: "report.md"
+   *     file_ext = path.suffix.lstrip(".").lower()     # Example: "md" (lowercase, without a leading dot)
    *     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
    *     create_resp = openapi_client.create_attachments_upload_task(
    *         session_id=session_id,
@@ -133,7 +133,7 @@ export default class Client extends OpenApi {
    *     file_id = upload_task["fileId"]
    *     workspace_path = upload_task["workspacePath"]
    *     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+   *     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
    *     with path.open("rb") as file_obj:
    *         oss_resp = requests.post(
    *             upload_task["uploadUrl"],
@@ -173,9 +173,9 @@ export default class Client extends OpenApi {
    *         if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
    *             print(event.get("delta", ""), end="", flush=True)
    *         elif event["type"] == "RUN_ERROR":
-   *             raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+   *             raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
    *         elif event["type"] == "RUN_FINISHED":
-   *             # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+   *             # outcome.type being "success" indicates completion; if it is "interrupt", continue replying according to the interrupt protocol
    *             break
    * ```
    * 
@@ -214,33 +214,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a session attachment upload task.
+   * Creates an attachment upload task for a session.
    * 
    * @remarks
-   * Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.
+   * Creates an upload task for a single attachment in a specified session and returns the OSS direct form-based upload URL and signature parameters. To send a file to a session in a single request, you must sequentially perform OSS direct form-based upload, call FinishAttachmentsUploadTask, and then call SendMessage.
    * ### Attachment upload limits
-   * The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.
-   * - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
-   * - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
-   *   - Text documents (this topic): `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
-   *   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
-   *   - Demo presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+   * The default configurations for session attachment uploads are as follows (the actual limits enforced by the server prevail):
+   * - **Supported image formats (lowercase file name extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+   * - **Supported document and compressed archive formats (lowercase file name extensions without a leading dot)**:
+   *   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+   *   - Spreadsheets: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+   *   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
    *   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
    * - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
    * - **Maximum number of attachments per session message**: A single message can contain up to **5 images** and **3 documents or compressed archive files**.
-   * ### Orchestration process for session file upload and sending
-   * To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.
-   * 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
-   * 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.
-   * 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.
-   * 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+   * ### Orchestration flow for session file upload and sending
+   * To send a local file to a session and trigger processing, follow these four steps in order (perform Steps 1 to 3 for each file to be sent; if you want to send multiple files in a single message, you can include them all in the `attachments` array in Step 4 after all uploads are confirmed):
+   * 1. **Create an upload task (`CreateAttachmentsUploadTask`)**: Pass the `sessionId`, the original file name `sourceName`, and the lowercase file extension without a leading dot `fileExtension` to obtain the `fileId`, `workspacePath`, `uploadUrl`, `formFields`, and `expiresAt`. If the file extension is not allowed, the API directly returns HTTP `400` (`InvalidParameter.FileExtensionNotAllowed`).
+   * 2. **Upload the file directly to OSS (`HTTP POST uploadUrl`)**: Before `expiresAt` expires, send a `multipart/form-data` form upload request to `uploadUrl`. You must submit all signature key-value pairs in `formFields` as form fields exactly as they are, and place them before the binary file field `file`. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP `200` or `204`. If the maximum size of a single file is exceeded, OSS returns HTTP `400`.
+   * 3. **Confirm upload completion (`FinishAttachmentsUploadTask`)**: Pass the `sessionId`, `fileId`, and the `sourceName`, `fileExtension`, and `workspacePath` that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+   * 4. **Send a message with attachments (`SendMessage`)**: Pass the `fileId`, `sourceName`, `fileExtension`, `workspacePath`, and message text `content` in the `attachments` list, and consume the execution progress and results through the SSE event stream. If the number of attachments in a single message exceeds the limit, HTTP `429` `QuotaExceeded.AttachmentCount` is returned.
    * ```python
    * from pathlib import Path
    * import requests
    * def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
    *     path = Path(local_file_path)
-   *     source_name = path.name                        # For example, "report.md"
-   *     file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+   *     source_name = path.name                        # Example: "report.md"
+   *     file_ext = path.suffix.lstrip(".").lower()     # Example: "md" (lowercase, without a leading dot)
    *     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
    *     create_resp = openapi_client.create_attachments_upload_task(
    *         session_id=session_id,
@@ -253,7 +253,7 @@ export default class Client extends OpenApi {
    *     file_id = upload_task["fileId"]
    *     workspace_path = upload_task["workspacePath"]
    *     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+   *     # Note: All fields in formFields must be submitted as-is and placed before the file field (the default data + files order in requests satisfies this)
    *     with path.open("rb") as file_obj:
    *         oss_resp = requests.post(
    *             upload_task["uploadUrl"],
@@ -293,9 +293,9 @@ export default class Client extends OpenApi {
    *         if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
    *             print(event.get("delta", ""), end="", flush=True)
    *         elif event["type"] == "RUN_ERROR":
-   *             raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+   *             raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
    *         elif event["type"] == "RUN_FINISHED":
-   *             # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+   *             # outcome.type being "success" indicates completion; if it is "interrupt", continue replying according to the interrupt protocol
    *             break
    * ```
    * 
@@ -312,7 +312,7 @@ export default class Client extends OpenApi {
    * Creates a session.
    * 
    * @remarks
-   * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+   * Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.
    * 
    * @param request - CreateSessionRequest
    * @param headers - CreateSessionHeaders
@@ -357,7 +357,7 @@ export default class Client extends OpenApi {
    * Creates a session.
    * 
    * @remarks
-   * Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+   * Creates a session and returns the session information. Use the returned sessionId for subsequent operations such as sending messages, querying records, and updating the session.
    * 
    * @param request - CreateSessionRequest
    * @returns CreateSessionResponse
@@ -372,7 +372,7 @@ export default class Client extends OpenApi {
    * Deletes a session.
    * 
    * @remarks
-   * Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.
+   * Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.
    * 
    * @param request - DeleteSessionRequest
    * @param headers - DeleteSessionHeaders
@@ -411,7 +411,7 @@ export default class Client extends OpenApi {
    * Deletes a session.
    * 
    * @remarks
-   * Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.
+   * Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has been deleted.
    * 
    * @param request - DeleteSessionRequest
    * @returns DeleteSessionResponse
@@ -423,33 +423,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Completes the upload task for a session attachment.
+   * Completes a session attachment upload task.
    * 
    * @remarks
-   * Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.
+   * Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.
    * ### Attachment upload limits
-   * The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):
+   * The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.
    * - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
    * - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
    *   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
    *   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
    *   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
    *   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
-   * - **Maximum size of a single file**: 100 MB (104,857,600 bytes).
+   * - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
    * - **Maximum number of attachments per session message**: A single message can contain up to **5 images** and **3 documents or compressed archive files**.
    * ### Orchestration flow for session file upload and sending
-   * To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.
-   * 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
-   * 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.
-   * 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
-   * 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+   * To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the `attachments` array in Step 4.
+   * 1. **Create an upload task (`CreateAttachmentsUploadTask`)**: Pass the `sessionId`, the original file name `sourceName`, and the lowercase file extension without a leading dot `fileExtension` to obtain the `fileId`, `workspacePath`, `uploadUrl`, `formFields`, and `expiresAt`. If the file extension is not allowed, the API operation directly returns HTTP `400` (`InvalidParameter.FileExtensionNotAllowed`).
+   * 2. **Upload the file directly to OSS (`HTTP POST uploadUrl`)**: Before `expiresAt` expires, send a `multipart/form-data` form upload request to `uploadUrl`. You must submit all signature key-value pairs in `formFields` as form fields exactly as they are, and place them before the binary file field `file`. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP `200` or `204`. If the maximum size of a single file is exceeded, OSS returns HTTP `400`.
+   * 3. **Confirm upload completion (`FinishAttachmentsUploadTask`)**: Pass the `sessionId`, `fileId`, and the `sourceName`, `fileExtension`, and `workspacePath` that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+   * 4. **Send a message with attachments (`SendMessage`)**: Pass the `fileId`, `sourceName`, `fileExtension`, `workspacePath`, and message text `content` in the `attachments` list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP `429` `QuotaExceeded.AttachmentCount` is returned.
    * ```python
    * from pathlib import Path
    * import requests
    * def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
    *     path = Path(local_file_path)
-   *     source_name = path.name                        # For example, "report.md"
-   *     file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+   *     source_name = path.name                        # Example: "report.md"
+   *     file_ext = path.suffix.lstrip(".").lower()     # Example: "md" (lowercase, without a leading dot)
    *     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
    *     create_resp = openapi_client.create_attachments_upload_task(
    *         session_id=session_id,
@@ -462,7 +462,7 @@ export default class Client extends OpenApi {
    *     file_id = upload_task["fileId"]
    *     workspace_path = upload_task["workspacePath"]
    *     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
    *     with path.open("rb") as file_obj:
    *         oss_resp = requests.post(
    *             upload_task["uploadUrl"],
@@ -502,9 +502,9 @@ export default class Client extends OpenApi {
    *         if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
    *             print(event.get("delta", ""), end="", flush=True)
    *         elif event["type"] == "RUN_ERROR":
-   *             raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+   *             raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
    *         elif event["type"] == "RUN_FINISHED":
-   *             # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+   *             # If outcome.type is "success", the execution is complete. If it is "interrupt", continue replying according to the interrupt protocol.
    *             break
    * ```
    * 
@@ -547,33 +547,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Completes the upload task for a session attachment.
+   * Completes a session attachment upload task.
    * 
    * @remarks
-   * Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.
+   * Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, you must complete CreateAttachmentsUploadTask, OSS form-based direct upload, and SendMessage in sequence.
    * ### Attachment upload limits
-   * The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):
+   * The default configurations for session attachment uploads are as follows. The actual limits are subject to the effective server-side configuration.
    * - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
    * - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
    *   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
    *   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
    *   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
    *   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
-   * - **Maximum size of a single file**: 100 MB (104,857,600 bytes).
+   * - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
    * - **Maximum number of attachments per session message**: A single message can contain up to **5 images** and **3 documents or compressed archive files**.
    * ### Orchestration flow for session file upload and sending
-   * To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.
-   * 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
-   * 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.
-   * 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
-   * 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+   * To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all confirmed files in the `attachments` array in Step 4.
+   * 1. **Create an upload task (`CreateAttachmentsUploadTask`)**: Pass the `sessionId`, the original file name `sourceName`, and the lowercase file extension without a leading dot `fileExtension` to obtain the `fileId`, `workspacePath`, `uploadUrl`, `formFields`, and `expiresAt`. If the file extension is not allowed, the API operation directly returns HTTP `400` (`InvalidParameter.FileExtensionNotAllowed`).
+   * 2. **Upload the file directly to OSS (`HTTP POST uploadUrl`)**: Before `expiresAt` expires, send a `multipart/form-data` form upload request to `uploadUrl`. You must submit all signature key-value pairs in `formFields` as form fields exactly as they are, and place them before the binary file field `file`. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP `200` or `204`. If the maximum size of a single file is exceeded, OSS returns HTTP `400`.
+   * 3. **Confirm upload completion (`FinishAttachmentsUploadTask`)**: Pass the `sessionId`, `fileId`, and the `sourceName`, `fileExtension`, and `workspacePath` that are consistent with those in Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+   * 4. **Send a message with attachments (`SendMessage`)**: Pass the `fileId`, `sourceName`, `fileExtension`, `workspacePath`, and message text `content` in the `attachments` list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP `429` `QuotaExceeded.AttachmentCount` is returned.
    * ```python
    * from pathlib import Path
    * import requests
    * def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
    *     path = Path(local_file_path)
-   *     source_name = path.name                        # For example, "report.md"
-   *     file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+   *     source_name = path.name                        # Example: "report.md"
+   *     file_ext = path.suffix.lstrip(".").lower()     # Example: "md" (lowercase, without a leading dot)
    *     # 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
    *     create_resp = openapi_client.create_attachments_upload_task(
    *         session_id=session_id,
@@ -586,7 +586,7 @@ export default class Client extends OpenApi {
    *     file_id = upload_task["fileId"]
    *     workspace_path = upload_task["workspacePath"]
    *     # 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
-   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+   *     # Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
    *     with path.open("rb") as file_obj:
    *         oss_resp = requests.post(
    *             upload_task["uploadUrl"],
@@ -626,9 +626,9 @@ export default class Client extends OpenApi {
    *         if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
    *             print(event.get("delta", ""), end="", flush=True)
    *         elif event["type"] == "RUN_ERROR":
-   *             raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+   *             raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
    *         elif event["type"] == "RUN_FINISHED":
-   *             # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+   *             # If outcome.type is "success", the execution is complete. If it is "interrupt", continue replying according to the interrupt protocol.
    *             break
    * ```
    * 
@@ -642,10 +642,61 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the download link for a scheduled job artifact.
+   * 
+   * @remarks
+   * Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.
+   * 
+   * @param request - GetJobWorkspaceFileUrlRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetJobWorkspaceFileUrlResponse
+   */
+  async getJobWorkspaceFileUrlWithOptions(jobScheduleId: string, jobExecutionId: string, request: $_model.GetJobWorkspaceFileUrlRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetJobWorkspaceFileUrlResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.path)) {
+      query["path"] = request.path;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetJobWorkspaceFileUrl",
+      version: "2026-08-01",
+      protocol: "HTTPS",
+      pathname: `/openapi/v1/job-schedules/${$dara.URL.percentEncode(jobScheduleId)}/executions/${$dara.URL.percentEncode(jobExecutionId)}/workspace/files/download-url`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetJobWorkspaceFileUrlResponse>(await this.callApi(params, req, runtime), new $_model.GetJobWorkspaceFileUrlResponse({}));
+  }
+
+  /**
+   * Retrieves the download link for a scheduled job artifact.
+   * 
+   * @remarks
+   * Retrieves a temporary HTTPS download link for a specified scheduled job artifact. You can first query scheduled jobs and their artifact information by calling ListAuthorizedJobSchedules and ListJobScheduleArtifacts, and then call this operation to obtain the temporary download link. The link is valid until the time specified by expiresAt.
+   * 
+   * @param request - GetJobWorkspaceFileUrlRequest
+   * @returns GetJobWorkspaceFileUrlResponse
+   */
+  async getJobWorkspaceFileUrl(jobScheduleId: string, jobExecutionId: string, request: $_model.GetJobWorkspaceFileUrlRequest): Promise<$_model.GetJobWorkspaceFileUrlResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getJobWorkspaceFileUrlWithOptions(jobScheduleId, jobExecutionId, request, headers, runtime);
+  }
+
+  /**
    * Queries the read-only mode.
    * 
    * @remarks
-   * Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.
+   * Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.
    * 
    * @param request - GetReadonlyModeRequest
    * @param headers - map
@@ -675,7 +726,7 @@ export default class Client extends OpenApi {
    * Queries the read-only mode.
    * 
    * @remarks
-   * Queries the read-only mode switch for the current account. The read-only mode is enabled by default if not configured.
+   * Queries the read-only mode switch for the current account. The switch is enabled by default if not configured.
    * 
    * @param request - GetReadonlyModeRequest
    * @returns GetReadonlyModeResponse
@@ -777,10 +828,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download link for a file in a session workspace.
+   * Retrieves the download link for a session workspace file.
    * 
    * @remarks
-   * Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
+   * Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
    * 
    * @param request - GetWorkspaceFileUrlRequest
    * @param headers - map
@@ -813,10 +864,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download link for a file in a session workspace.
+   * Retrieves the download link for a session workspace file.
    * 
    * @remarks
-   * Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
+   * Retrieves a temporary HTTPS download link for a specified session workspace file. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
    * 
    * @param request - GetWorkspaceFileUrlRequest
    * @returns GetWorkspaceFileUrlResponse
@@ -831,7 +882,7 @@ export default class Client extends OpenApi {
    * Lists session artifacts.
    * 
    * @remarks
-   * Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+   * Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
    * 
    * @param request - ListArtifactsRequest
    * @param headers - map
@@ -879,7 +930,7 @@ export default class Client extends OpenApi {
    * Lists session artifacts.
    * 
    * @remarks
-   * Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+   * Performs a paging query on the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of a returned entry, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
    * 
    * @param request - ListArtifactsRequest
    * @returns ListArtifactsResponse
@@ -891,10 +942,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the scheduled tasks for which you have permissions to view artifacts.
+   * Lists the scheduled tasks with artifact permissions.
    * 
    * @remarks
-   * Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.
+   * Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.
    * 
    * @param request - ListAuthorizedJobSchedulesRequest
    * @param headers - map
@@ -931,10 +982,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the scheduled tasks for which you have permissions to view artifacts.
+   * Lists the scheduled tasks with artifact permissions.
    * 
    * @remarks
-   * Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.
+   * Performs a paging query of the scheduled nodes for which the current identity has the artifact viewing permission (openagent:ListJobScheduleArtifacts) and that contain at least one valid artifact record. The list includes both enabled and disabled nodes. After you obtain the jobScheduleId, you can invoke ListJobScheduleArtifacts to query the artifact files of the scheduled node.
    * 
    * @param request - ListAuthorizedJobSchedulesRequest
    * @returns ListAuthorizedJobSchedulesResponse
@@ -949,7 +1000,7 @@ export default class Client extends OpenApi {
    * Lists the artifacts of a scheduled task.
    * 
    * @remarks
-   * Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.
+   * Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.
    * 
    * @param request - ListJobScheduleArtifactsRequest
    * @param headers - map
@@ -997,7 +1048,7 @@ export default class Client extends OpenApi {
    * Lists the artifacts of a scheduled task.
    * 
    * @remarks
-   * Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.
+   * Performs a paging query for the list of artifact files generated across all executions of the specified scheduled task. Supports filtering by file category and literal substring of the file name. The results are sorted in descending order by file modification time. You can call ListAuthorizedJobSchedules to obtain a jobScheduleId with artifact viewing permissions, and then pass it to this operation to query the artifact details under the task.
    * 
    * @param request - ListJobScheduleArtifactsRequest
    * @returns ListJobScheduleArtifactsResponse
@@ -1012,7 +1063,7 @@ export default class Client extends OpenApi {
    * Lists messages.
    * 
    * @remarks
-   * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
+   * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.
    * 
    * @param request - ListMessagesRequest
    * @param headers - map
@@ -1056,7 +1107,7 @@ export default class Client extends OpenApi {
    * Lists messages.
    * 
    * @remarks
-   * Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
+   * Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging to retrieve the next page.
    * 
    * @param request - ListMessagesRequest
    * @returns ListMessagesResponse
@@ -1123,10 +1174,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the files in a session workspace.
+   * Lists files in a session workspace.
    * 
    * @remarks
-   * Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+   * Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.
    * 
    * @param request - ListWorkspaceFilesRequest
    * @param headers - map
@@ -1171,10 +1222,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the files in a session workspace.
+   * Lists files in a session workspace.
    * 
    * @remarks
-   * Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+   * Lists files in a specified session workspace by using a paged query. Supports paging and filtering by path prefix or file type. After obtaining the file path, you can invoke GetWorkspaceFileUrl to obtain a temporary download URL.
    * 
    * @param request - ListWorkspaceFilesRequest
    * @returns ListWorkspaceFilesResponse
@@ -1356,7 +1407,7 @@ export default class Client extends OpenApi {
    * Updates the read-only mode.
    * 
    * @remarks
-   * Enables or disables the read-only mode for the current account.
+   * Enables or disables read-only mode for the current account.
    * 
    * @param request - UpdateReadonlyModeRequest
    * @param headers - map
@@ -1392,7 +1443,7 @@ export default class Client extends OpenApi {
    * Updates the read-only mode.
    * 
    * @remarks
-   * Enables or disables the read-only mode for the current account.
+   * Enables or disables read-only mode for the current account.
    * 
    * @param request - UpdateReadonlyModeRequest
    * @returns UpdateReadonlyModeResponse
@@ -1407,7 +1458,7 @@ export default class Client extends OpenApi {
    * Updates a session.
    * 
    * @remarks
-   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
+   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.
    * 
    * @param request - UpdateSessionRequest
    * @param headers - UpdateSessionHeaders
@@ -1456,7 +1507,7 @@ export default class Client extends OpenApi {
    * Updates a session.
    * 
    * @remarks
-   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
+   * Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not passed remain unchanged.
    * 
    * @param request - UpdateSessionRequest
    * @returns UpdateSessionResponse

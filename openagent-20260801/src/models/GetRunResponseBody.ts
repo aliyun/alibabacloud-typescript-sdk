@@ -76,7 +76,7 @@ export class GetRunResponseBodyDataOutcomeInterruptsData extends $dara.Model {
   approvalUrl?: string;
   /**
    * @remarks
-   * Indicates whether the interrupt can be canceled.
+   * Indicates whether it can be cancelled.
    * 
    * @example
    * true
@@ -84,7 +84,7 @@ export class GetRunResponseBodyDataOutcomeInterruptsData extends $dara.Model {
   cancellable?: boolean;
   /**
    * @remarks
-   * The change summary.
+   * The change digest.
    * 
    * @example
    * example-change-digest
@@ -156,7 +156,7 @@ export class GetRunResponseBodyDataOutcomeInterrupts extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The interrupt message.
+   * The interrupt prompt.
    * 
    * @example
    * Specify the region of the target resource
@@ -172,11 +172,7 @@ export class GetRunResponseBodyDataOutcomeInterrupts extends $dara.Model {
   metadata?: { [key: string]: any };
   /**
    * @remarks
-   * The interrupt reason. Valid values:
-   * - `tool_call`: tool invoke processing required
-   * - `input_required`: user input required
-   * - `confirmation`: confirmation required
-   * - `out_of_band_approval`: out-of-band approval pending
+   * The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
    * 
    * @example
    * input_required
@@ -184,7 +180,7 @@ export class GetRunResponseBodyDataOutcomeInterrupts extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The JSON Schema that the payload must conform to when resuming the interrupt.
+   * The JSON schema that the payload must conform to when resuming the interrupt.
    * 
    * @example
    * {"type":"object","properties":{"region":{"type":"string"}},"required":["region"]}
@@ -192,7 +188,7 @@ export class GetRunResponseBodyDataOutcomeInterrupts extends $dara.Model {
   responseSchema?: { [key: string]: any };
   /**
    * @remarks
-   * The tool invoke ID.
+   * The tool invocation ID.
    * 
    * @example
    * tool_call_example_001
@@ -250,9 +246,7 @@ export class GetRunResponseBodyDataOutcome extends $dara.Model {
   interrupts?: GetRunResponseBodyDataOutcomeInterrupts[];
   /**
    * @remarks
-   * The outcome type. Valid values:
-   * - `success`: successfully completed
-   * - `interrupt`: waiting for interrupt processing
+   * The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
    * 
    * @example
    * interrupt
@@ -287,7 +281,7 @@ export class GetRunResponseBodyDataOutcome extends $dara.Model {
 export class GetRunResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the run, in ISO 8601 format.
+   * The time when the run was created, in ISO 8601 format.
    * 
    * @example
    * 2026-01-01T00:00:00Z
@@ -316,14 +310,7 @@ export class GetRunResponseBodyData extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The run status. Valid values:
-   * - `PENDING`: pending execution
-   * - `RUNNING`: running
-   * - `WAITING_USER`: waiting for interrupt processing
-   * - `COMPLETED`: completed
-   * - `FAILED`: failed
-   * - `CANCELLED`: canceled
-   * - `REJECTED`: rejected
+   * The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
    * 
    * @example
    * COMPLETED
@@ -331,7 +318,7 @@ export class GetRunResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last update time of the run, in ISO 8601 format.
+   * The time when the run was last updated, in ISO 8601 format.
    * 
    * @example
    * 2026-01-01T00:01:00Z

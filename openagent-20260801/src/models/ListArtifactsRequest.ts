@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListArtifactsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters artifact files by type. Separate multiple types with commas. Valid values: image, document, spreadsheet, ppt, html, code, and other. If you do not specify this parameter or leave it empty, files are not filtered by type.
+   * Filters artifact files by type. Separate multiple types with commas to form a union. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others). If this parameter is not specified or is empty, no filtering by type is applied.
    * 
    * @example
    * document,spreadsheet
@@ -13,7 +13,7 @@ export class ListArtifactsRequest extends $dara.Model {
   fileTypes?: string;
   /**
    * @remarks
-   * Filters by a literal substring of the actual file name. Does not match the path or source name. Maximum length: 1024 characters. If you do not specify this parameter or pass an empty string, files are not filtered by file name.
+   * Filters by a literal substring of the actual file name. Does not match paths or source names. Maximum length: 1024 characters. If this parameter is not specified or is an empty string, no filtering by file name is applied.
    * 
    * @example
    * report
@@ -21,7 +21,7 @@ export class ListArtifactsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.
+   * The maximum number of entries to return on a single page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class ListArtifactsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the previous response as is.
+   * The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken value returned in the previous response.
    * 
    * @example
    * eyJ2IjoyLCJpZCI6MTIzNDV9

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListWorkspaceFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return on a single page. Valid values: positive integers. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return on a single page. Valid values: a positive integer. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class ListWorkspaceFilesRequest extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * Filters files by category: source for uploaded input files, and artifact for generated artifact files. If you do not specify this parameter, all files are returned.
+   * Filters files by category. Valid values: source (uploaded input files) and artifact (generated artifact files). If you do not specify this parameter, all files are returned.
    * 
    * @example
    * artifact

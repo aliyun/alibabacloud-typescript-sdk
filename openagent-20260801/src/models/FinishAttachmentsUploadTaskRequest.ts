@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FinishAttachmentsUploadTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The lowercase file name extension without a leading dot. This value must be the same as the one specified when the upload task is created.
+   * The lowercase file extension without a leading dot. Keep this value consistent with the one used when creating the upload task.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class FinishAttachmentsUploadTaskRequest extends $dara.Model {
   sourceName?: string;
   /**
    * @remarks
-   * The relative path of the file in the session workspace. This value must be the same as the workspacePath returned when the upload task is created.
+   * The relative path of the file in the session workspace. Keep this value consistent with the workspacePath returned when creating the upload task.
    * 
    * This parameter is required.
    * 
