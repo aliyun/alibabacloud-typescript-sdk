@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAuditDataFreshnessResponseBodyDataCompleteness extends $dara.Model {
   /**
    * @remarks
-   * The data completeness cutoff time.
+   * The data completeness end time.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -13,7 +13,7 @@ export class DescribeAuditDataFreshnessResponseBodyDataCompleteness extends $dar
   completeThrough?: string;
   /**
    * @remarks
-   * The data lake ingestion lag, in seconds.
+   * The data lake ingestion latency, in seconds.
    * 
    * @example
    * 1

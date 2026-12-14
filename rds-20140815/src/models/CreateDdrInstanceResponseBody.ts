@@ -30,7 +30,7 @@ export class CreateDdrInstanceResponseBody extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The port number of the new instance.
+   * The connection port of the new instance.
    * > The **DBInstanceNetType** parameter determines whether the port is an internal port or a public port.
    * 
    * @example

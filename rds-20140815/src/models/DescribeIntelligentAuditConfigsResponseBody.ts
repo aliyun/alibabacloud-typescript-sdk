@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based solely on a successful request.
+   * The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   auditEnabled?: boolean;
   /**
    * @remarks
-   * The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
+   * The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
    * 
    * @example
    * 7
@@ -21,7 +21,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   auditRetentionDays?: number;
   /**
    * @remarks
-   * The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the process is not complete.
+   * The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
    * 
    * @example
    * ACTIVE
@@ -29,7 +29,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   auditStatus?: string;
   /**
    * @remarks
-   * The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
+   * The configuration update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1796083200000
@@ -45,7 +45,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   DBInstanceName?: string;
   /**
    * @remarks
-   * The SQL asset delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the mode name.
+   * The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
    * 
    * @example
    * delivery-mode-from-response
@@ -53,7 +53,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   deliveryMode?: string;
   /**
    * @remarks
-   * The database DPI engine identifier, such as mysql. Do not infer the availability of a specific database DPI engine version based on this field.
+   * The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
    * 
    * @example
    * mysql
@@ -77,7 +77,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   errorMessage?: string;
   /**
    * @remarks
-   * Specifies whether to retain the legacy SQL asset delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
+   * Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
    * 
    * @example
    * false
@@ -85,7 +85,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   keepOldAudit?: boolean;
   /**
    * @remarks
-   * The ID of the most recent SQL asset change task for the instance. You can use this ID to query task details by calling DescribeTaskInfo.
+   * The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   lastTaskId?: number;
   /**
    * @remarks
-   * The current pending or exception reason. An empty value does not independently prove that the task is complete.
+   * The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
    * 
    * @example
    * example
@@ -109,7 +109,7 @@ export class DescribeIntelligentAuditConfigsResponseBodyItems extends $dara.Mode
   regionId?: string;
   /**
    * @remarks
-   * The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
+   * The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
    * 
    * @example
    * false
@@ -221,7 +221,7 @@ export class DescribeIntelligentAuditConfigsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of returned results in specified instance mode. This field is not returned in discovery mode.
+   * The total number of returned instances in specified instance mode. This field is not returned in discovery mode.
    * 
    * @example
    * 1

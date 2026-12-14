@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyIntelligentAuditRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of days to retain SQL asset details. If this parameter is omitted, the existing configuration is retained. Default value for the first time: 7.
+   * The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.
    * 
    * @example
    * 30
@@ -35,9 +35,9 @@ export class ModifyIntelligentAuditRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * Specifies whether to retain the legacy SLS SQL asset delivery. If this parameter is omitted, the existing configuration is retained. Default value for the first time: **true**. Valid values:
-   * - **true**: Retains the legacy SLS SQL asset delivery.
-   * - **false**: Does not retain the legacy SLS SQL asset delivery.
+   * Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: **true**. Valid values:
+   * - **true**: Retains legacy SLS SQL asset delivery.
+   * - **false**: Does not retain legacy SLS SQL asset delivery.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class ModifyIntelligentAuditRequest extends $dara.Model {
   keepOldAudit?: boolean;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query the region ID.
+   * The region ID. You can call DescribeRegions to query the region ID.
    * 
    * @example
    * cn-hangzhou

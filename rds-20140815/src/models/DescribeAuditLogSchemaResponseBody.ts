@@ -21,7 +21,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+   * Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   filterable?: boolean;
   /**
    * @remarks
-   * Specifies whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+   * Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
+   * Indicates whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.
    * 
    * @example
    * false
@@ -61,7 +61,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   nullable?: boolean;
   /**
    * @remarks
-   * Specifies whether detail selection and export are allowed.
+   * Indicates whether detail selection and export are allowed.
    * 
    * @example
    * false
@@ -77,7 +77,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   sensitive?: boolean;
   /**
    * @remarks
-   * Specifies whether the column can be used as an OrderBy field.
+   * Indicates whether the column can be used as an OrderBy field.
    * 
    * @example
    * false
@@ -93,7 +93,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   supportedAggregateFunctions?: string[];
   /**
    * @remarks
-   * The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
+   * The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
    * 
    * @example
    * ["EQ"]
@@ -109,7 +109,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   textMatchMode?: string;
   /**
    * @remarks
-   * The logical type of the field. Process numeric, Boolean, time, and null values according to the type.
+   * The logical type of the field. Process numeric, Boolean, time, and null values based on the type.
    * 
    * @example
    * string
@@ -171,7 +171,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
 export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The summary of the service field policy and the current lake capability version. Re-obtain this when changes occur.
+   * The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
    * 
    * @example
    * example
@@ -187,7 +187,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   columns?: DescribeAuditLogSchemaResponseBodyColumns[];
   /**
    * @remarks
-   * The logical table name for SQL asset details.
+   * The logical table name of SQL asset details.
    * 
    * @example
    * example
@@ -195,7 +195,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   logicalTable?: string;
   /**
    * @remarks
-   * The maximum number of aggregate measures.
+   * The maximum number of aggregate metrics.
    * 
    * @example
    * 1
@@ -227,7 +227,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   maxFilterNodes?: number;
   /**
    * @remarks
-   * The upper limit on the total number of filter values in the entire request list.
+   * The maximum total number of list filter values in the entire request.
    * 
    * @example
    * 1
@@ -291,7 +291,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportedAggregateFunctions?: string[];
   /**
    * @remarks
-   * The aggregate functions that allow an attached filter.
+   * The aggregate functions that allow attached filters.
    * 
    * @example
    * ["example"]
@@ -307,7 +307,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportedTimeBuckets?: string[];
   /**
    * @remarks
-   * Specifies whether dry-run queries are supported.
+   * Indicates whether dry-run queries are supported.
    * 
    * @example
    * false
@@ -315,7 +315,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportsDryRun?: boolean;
   /**
    * @remarks
-   * Specifies whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+   * Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
    * 
    * @example
    * false

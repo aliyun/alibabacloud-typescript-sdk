@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
   /**
    * @remarks
-   * The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+   * The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+   * Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
   filterable?: boolean;
   /**
    * @remarks
-   * The field name. The original name returned by the current schema is used during the query.
+   * The field name. The original name returned by the current schema is used in queries.
    * 
    * @example
    * account
@@ -53,7 +53,7 @@ export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
   sortable?: boolean;
   /**
    * @remarks
-   * The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+   * The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.
    * 
    * @example
    * ["EQ"]
@@ -61,7 +61,7 @@ export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
   supportedOperators?: string[];
   /**
    * @remarks
-   * The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.
+   * The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.
    * 
    * @example
    * string
@@ -108,7 +108,7 @@ export class AggregateAuditLogsResponseBodyColumns extends $dara.Model {
 export class AggregateAuditLogsResponseBodyDataCompleteness extends $dara.Model {
   /**
    * @remarks
-   * The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.
+   * The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.
    * 
    * @example
    * 2026-12-01T00:00:00Z

@@ -115,12 +115,12 @@ export default class Client extends OpenApi {
      */
     addTagsToResource(request: $_model.AddTagsToResourceRequest): Promise<$_model.AddTagsToResourceResponse>;
     /**
-     * Aggregates the details of SQL assets.
+     * Aggregates metrics such as SQL execute count and duration by dimensions such as time and account.
      *
      * @remarks
-     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. For other functions, the function must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
      * ### Request example
-     * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
      * ```json
      * {
      *   "Action": "AggregateAuditLogs",
@@ -146,12 +146,12 @@ export default class Client extends OpenApi {
      */
     aggregateAuditLogsWithOptions(tmpReq: $_model.AggregateAuditLogsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AggregateAuditLogsResponse>;
     /**
-     * Aggregates the details of SQL assets.
+     * Aggregates metrics such as SQL execute count and duration by dimensions such as time and account.
      *
      * @remarks
-     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+     * The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. For other functions, the function must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
      * ### Request example
-     * The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
      * ```json
      * {
      *   "Action": "AggregateAuditLogs",
@@ -937,12 +937,12 @@ export default class Client extends OpenApi {
      */
     createAccount(request: $_model.CreateAccountRequest): Promise<$_model.CreateAccountResponse>;
     /**
-     * Creates an export task for SQL asset details.
+     * Asynchronously exports SQL execution records based on the time range, filter conditions, and selected fields.
      *
      * @remarks
-     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport to check the status. PENDING or RUNNING does not indicate completion. The file can be downloaded only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on its content. The scan budget differs from the file size, and narrowing the time window on the same day does not guarantee a decrease in the estimated cost. A failure does not result in a false success or a partial download.
      * ### Request example
-     * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "CreateAuditLogExport",
@@ -961,12 +961,12 @@ export default class Client extends OpenApi {
      */
     createAuditLogExportWithOptions(tmpReq: $_model.CreateAuditLogExportRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAuditLogExportResponse>;
     /**
-     * Creates an export task for SQL asset details.
+     * Asynchronously exports SQL execution records based on the time range, filter conditions, and selected fields.
      *
      * @remarks
-     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+     * Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport to check the status. PENDING or RUNNING does not indicate completion. The file can be downloaded only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on its content. The scan budget differs from the file size, and narrowing the time window on the same day does not guarantee a decrease in the estimated cost. A failure does not result in a false success or a partial download.
      * ### Request example
-     * The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "CreateAuditLogExport",
@@ -1098,14 +1098,14 @@ export default class Client extends OpenApi {
      * Creates an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Related documentation
      * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
-     * If an error occurs when you call the API, you can search for the error message to find the cause.
+     * If an error occurs when you call the API operation, you can search for the error message to identify the cause.
      * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
      * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
      * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -1124,14 +1124,14 @@ export default class Client extends OpenApi {
      * Creates an ApsaraDB RDS instance.
      *
      * @remarks
-     * ### Applicable engines
+     * ### Supported engines
      * - ApsaraDB RDS for MySQL
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * - ApsaraDB RDS for MariaDB
      * ### Related documentation
      * >Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
-     * If an error occurs when you call the API, you can search for the error message to find the cause.
+     * If an error occurs when you call the API operation, you can search for the error message to identify the cause.
      * - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
      * - [Create an ApsaraDB RDS for MySQL Serverless instance](https://help.aliyun.com/document_detail/412231.html)
      * - [Create an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/148038.html)
@@ -1424,7 +1424,7 @@ export default class Client extends OpenApi {
      */
     createDatabase(request: $_model.CreateDatabaseRequest): Promise<$_model.CreateDatabaseResponse>;
     /**
-     * Restores data to a new instance across regions.
+     * Restores data across regions to a new instance.
      *
      * @remarks
      * ### Recommendations
@@ -1434,7 +1434,7 @@ export default class Client extends OpenApi {
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * ### Related documentation
-     * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -1445,7 +1445,7 @@ export default class Client extends OpenApi {
      */
     createDdrInstanceWithOptions(request: $_model.CreateDdrInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDdrInstanceResponse>;
     /**
-     * Restores data to a new instance across regions.
+     * Restores data across regions to a new instance.
      *
      * @remarks
      * ### Recommendations
@@ -1455,7 +1455,7 @@ export default class Client extends OpenApi {
      * - ApsaraDB RDS for PostgreSQL
      * - ApsaraDB RDS for SQL Server
      * ### Related documentation
-     * >Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * >Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
      * - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
      * - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
@@ -3088,7 +3088,7 @@ export default class Client extends OpenApi {
      * Queries the data freshness of SQL assets.
      *
      * @remarks
-     * Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+     * Data freshness indicates the scope of discovered or committed data and does not guarantee zero end-to-end data loss from the source to the data lake. If CompleteThrough does not cover the requested end time, an empty query result cannot be interpreted as an absence of SQL statements throughout the entire time window. Time values are interpreted in the ISO 8601 format with a time zone.
      * ### Request example
      * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
@@ -3108,7 +3108,7 @@ export default class Client extends OpenApi {
      * Queries the data freshness of SQL assets.
      *
      * @remarks
-     * Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+     * Data freshness indicates the scope of discovered or committed data and does not guarantee zero end-to-end data loss from the source to the data lake. If CompleteThrough does not cover the requested end time, an empty query result cannot be interpreted as an absence of SQL statements throughout the entire time window. Time values are interpreted in the ISO 8601 format with a time zone.
      * ### Request example
      * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
@@ -3127,9 +3127,9 @@ export default class Client extends OpenApi {
      * Queries the export tasks for SQL asset details.
      *
      * @remarks
-     * Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+     * Query the ExportId returned by the creation operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, check for a read error or fault, or initiate an appropriate request again. Refresh the URL before downloading, and do not persist it or write it to logs. FileSize indicates the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
      * ### Request example
-     * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual invoke response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeAuditLogExport",
@@ -3148,9 +3148,9 @@ export default class Client extends OpenApi {
      * Queries the export tasks for SQL asset details.
      *
      * @remarks
-     * Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+     * Query the ExportId returned by the creation operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, check for a read error or fault, or initiate an appropriate request again. Refresh the URL before downloading, and do not persist it or write it to logs. FileSize indicates the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
      * ### Request example
-     * The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual invoke response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeAuditLogExport",
@@ -3165,10 +3165,10 @@ export default class Client extends OpenApi {
      */
     describeAuditLogExport(request: $_model.DescribeAuditLogExportRequest): Promise<$_model.DescribeAuditLogExportResponse>;
     /**
-     * Queries SQL asset fields and capability limits.
+     * Queries the supported log fields, field types, available operators, and query limits of an instance.
      *
      * @remarks
-     * Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+     * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of using a fixed old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It is attributed based on the current node topology and does not trace historical attribution.
      * ### Request example
      * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
@@ -3185,10 +3185,10 @@ export default class Client extends OpenApi {
      */
     describeAuditLogSchemaWithOptions(request: $_model.DescribeAuditLogSchemaRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAuditLogSchemaResponse>;
     /**
-     * Queries SQL asset fields and capability limits.
+     * Queries the supported log fields, field types, available operators, and query limits of an instance.
      *
      * @remarks
-     * Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+     * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of using a fixed old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It is attributed based on the current node topology and does not trace historical attribution.
      * ### Request example
      * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
@@ -3219,12 +3219,12 @@ export default class Client extends OpenApi {
      */
     describeAuditStoragePrice(request: $_model.DescribeAuditStoragePriceRequest): Promise<$_model.DescribeAuditStoragePriceResponse>;
     /**
-     * Queries the storage usage of SQL assets.
+     * Queries the log storage capacity and billable storage capacity of the most recent sample for an instance.
      *
      * @remarks
-     * The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+     * The valid region is determined by the host of the region-specific endpoint of ApsaraDB RDS. The RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old values are retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes, and time fields are measured in UNIX seconds. When Billable is false, the billable usage can be a true 0. The usage is not the bill amount.
      * ### Request example
-     * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeAuditStorageUsage",
@@ -3238,12 +3238,12 @@ export default class Client extends OpenApi {
      */
     describeAuditStorageUsageWithOptions(request: $_model.DescribeAuditStorageUsageRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAuditStorageUsageResponse>;
     /**
-     * Queries the storage usage of SQL assets.
+     * Queries the log storage capacity and billable storage capacity of the most recent sample for an instance.
      *
      * @remarks
-     * The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+     * The valid region is determined by the host of the region-specific endpoint of ApsaraDB RDS. The RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old values are retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes, and time fields are measured in UNIX seconds. When Billable is false, the billable usage can be a true 0. The usage is not the bill amount.
      * ### Request example
-     * The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeAuditStorageUsage",
@@ -4803,10 +4803,10 @@ export default class Client extends OpenApi {
      */
     describeDatabases(request: $_model.DescribeDatabasesRequest): Promise<$_model.DescribeDatabasesResponse>;
     /**
-     * Queries the information about ApsaraDB dedicated clusters.
+     * Queries the information about ApsaraDB RDS dedicated clusters.
      *
      * @remarks
-     * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+     * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
      *
      * @param request - DescribeDedicatedHostGroupsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -4814,10 +4814,10 @@ export default class Client extends OpenApi {
      */
     describeDedicatedHostGroupsWithOptions(request: $_model.DescribeDedicatedHostGroupsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeDedicatedHostGroupsResponse>;
     /**
-     * Queries the information about ApsaraDB dedicated clusters.
+     * Queries the information about ApsaraDB RDS dedicated clusters.
      *
      * @remarks
-     * The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+     * The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
      *
      * @param request - DescribeDedicatedHostGroupsRequest
      * @returns DescribeDedicatedHostGroupsResponse
@@ -5335,12 +5335,12 @@ export default class Client extends OpenApi {
      */
     describeInstanceLinkedWhitelistTemplate(request: $_model.DescribeInstanceLinkedWhitelistTemplateRequest): Promise<$_model.DescribeInstanceLinkedWhitelistTemplateResponse>;
     /**
-     * Queries the SQL asset configurations of instances.
+     * Queries the SQL analysis enabling status and log retention duration of specified instances, or lists the enabled instances in the current region.
      *
      * @remarks
-     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is performed based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts are the results of the current page or the current specified set. The discovery mode does not provide the TotalCount for the entire account. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the conditions clears the cursor. The ErrorCode for each item must not be ignored.
      * ### Request example
-     * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeIntelligentAuditConfigs"
@@ -5353,12 +5353,12 @@ export default class Client extends OpenApi {
      */
     describeIntelligentAuditConfigsWithOptions(request: $_model.DescribeIntelligentAuditConfigsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeIntelligentAuditConfigsResponse>;
     /**
-     * Queries the SQL asset configurations of instances.
+     * Queries the SQL analysis enabling status and log retention duration of specified instances, or lists the enabled instances in the current region.
      *
      * @remarks
-     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+     * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is performed based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts are the results of the current page or the current specified set. The discovery mode does not provide the TotalCount for the entire account. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the conditions clears the cursor. The ErrorCode for each item must not be ignored.
      * ### Request example
-     * The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeIntelligentAuditConfigs"
@@ -6581,10 +6581,10 @@ export default class Client extends OpenApi {
      */
     describeResourceUsage(request: $_model.DescribeResourceUsageRequest): Promise<$_model.DescribeResourceUsageResponse>;
     /**
-     * Queries the details of an SQL asset template.
+     * Queries the execution statistics and profile of a specified SQL template, and retrieves the SQL text and anomaly evidence on demand.
      *
      * @remarks
-     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, or percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
      * ### Request example
      * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
      * ```json
@@ -6602,10 +6602,10 @@ export default class Client extends OpenApi {
      */
     describeSQLCatalogTemplateWithOptions(request: $_model.DescribeSQLCatalogTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSQLCatalogTemplateResponse>;
     /**
-     * Queries the details of an SQL asset template.
+     * Queries the execution statistics and profile of a specified SQL template, and retrieves the SQL text and anomaly evidence on demand.
      *
      * @remarks
-     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+     * Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, or percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
      * ### Request example
      * The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
      * ```json
@@ -6622,12 +6622,12 @@ export default class Client extends OpenApi {
      */
     describeSQLCatalogTemplate(request: $_model.DescribeSQLCatalogTemplateRequest): Promise<$_model.DescribeSQLCatalogTemplateResponse>;
     /**
-     * Queries SQL asset templates.
+     * Executes a paging query for the SQL templates and execution statistics of an instance to identify templates that require further analysis.
      *
      * @remarks
-     * In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+     * In normal mode, this operation returns the catalog facts for the last 7 calendar days, with a default page size of 100 and a maximum of 500. Based on generation and watermark interpretation, if the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed Top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
      * ### Request example
-     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeSQLCatalogTemplates",
@@ -6642,12 +6642,12 @@ export default class Client extends OpenApi {
      */
     describeSQLCatalogTemplatesWithOptions(request: $_model.DescribeSQLCatalogTemplatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSQLCatalogTemplatesResponse>;
     /**
-     * Queries SQL asset templates.
+     * Executes a paging query for the SQL templates and execution statistics of an instance to identify templates that require further analysis.
      *
      * @remarks
-     * In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+     * In normal mode, this operation returns the catalog facts for the last 7 calendar days, with a default page size of 100 and a maximum of 500. Based on generation and watermark interpretation, if the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed Top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
      * ### Request example
-     * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "DescribeSQLCatalogTemplates",
@@ -7350,12 +7350,12 @@ export default class Client extends OpenApi {
      */
     evaluateLocalExtendDisk(request: $_model.EvaluateLocalExtendDiskRequest): Promise<$_model.EvaluateLocalExtendDiskResponse>;
     /**
-     * Generates SQL asset template profiles.
+     * Generates profiles for specified SQL templates and returns the processing status of each template.
      *
      * @remarks
-     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, the operation runs as an asynchronous task. Read the Status and TaskId of each item in Tasks, and then use DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile cannot be used in DescribeTaskInfo. If a failure occurs or the response is uncertain, query the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL has been optimized or that changes can be directly executed.
      * ### Request example
-     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "GenerateSQLCatalogProfiles",
@@ -7373,12 +7373,12 @@ export default class Client extends OpenApi {
      */
     generateSQLCatalogProfilesWithOptions(tmpReq: $_model.GenerateSQLCatalogProfilesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GenerateSQLCatalogProfilesResponse>;
     /**
-     * Generates SQL asset template profiles.
+     * Generates profiles for specified SQL templates and returns the processing status of each template.
      *
      * @remarks
-     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+     * Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, the operation runs as an asynchronous task. Read the Status and TaskId of each item in Tasks, and then use DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile cannot be used in DescribeTaskInfo. If a failure occurs or the response is uncertain, query the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL has been optimized or that changes can be directly executed.
      * ### Request example
-     * The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "GenerateSQLCatalogProfiles",
@@ -9508,9 +9508,9 @@ export default class Client extends OpenApi {
      * Modifies the SQL asset configuration of an instance.
      *
      * @remarks
-     * Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+     * Switching the feature and changing the retention period are asynchronous operations. A returned TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs. If the retention period is omitted, the current value is retained. The default value is 7 days when you enable the feature for the first time. Data disposal after the feature is disabled is subject to actual product policies, and immediate deletion of all data is not guaranteed. Before you use this feature, confirm the billing method for SQL assets. Capacity usage does not equal the billed amount.
      * ### Request example
-     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * The following is a sanitized request payload, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "ModifyIntelligentAudit",
@@ -9528,9 +9528,9 @@ export default class Client extends OpenApi {
      * Modifies the SQL asset configuration of an instance.
      *
      * @remarks
-     * Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+     * Switching the feature and changing the retention period are asynchronous operations. A returned TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs. If the retention period is omitted, the current value is retained. The default value is 7 days when you enable the feature for the first time. Data disposal after the feature is disabled is subject to actual product policies, and immediate deletion of all data is not guaranteed. Before you use this feature, confirm the billing method for SQL assets. Capacity usage does not equal the billed amount.
      * ### Request example
-     * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+     * The following is a sanitized request payload, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "ModifyIntelligentAudit",
@@ -10086,10 +10086,10 @@ export default class Client extends OpenApi {
      */
     modifyResourceGroup(request: $_model.ModifyResourceGroupRequest): Promise<$_model.ModifyResourceGroupResponse>;
     /**
-     * Modifies the profile and tags of an SQL asset template.
+     * Updates the manual profile and tags of an SQL template, using the profile version to prevent overwriting other modifications.
      *
      * @remarks
-     * You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+     * TemplateId, ManualProfile, Tags, and ExpectedProfileVersion are all required. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the non-negative version that was recently read. If a conflict occurs, read the details first. A READY status indicates that the task is complete, while PROCESSING indicates that you still need to read the status back. Do not consider the modification complete simply because a TaskId is returned, and do not blindly overwrite modifications made by others with a new version.
      * ### Request example
      * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
@@ -10110,10 +10110,10 @@ export default class Client extends OpenApi {
      */
     modifySQLCatalogProfileWithOptions(tmpReq: $_model.ModifySQLCatalogProfileRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifySQLCatalogProfileResponse>;
     /**
-     * Modifies the profile and tags of an SQL asset template.
+     * Updates the manual profile and tags of an SQL template, using the profile version to prevent overwriting other modifications.
      *
      * @remarks
-     * You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+     * TemplateId, ManualProfile, Tags, and ExpectedProfileVersion are all required. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the non-negative version that was recently read. If a conflict occurs, read the details first. A READY status indicates that the task is complete, while PROCESSING indicates that you still need to read the status back. Do not consider the modification complete simply because a TaskId is returned, and do not blindly overwrite modifications made by others with a new version.
      * ### Request example
      * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
      * ```json
@@ -10376,12 +10376,12 @@ export default class Client extends OpenApi {
      */
     purgeDBInstanceLog(request: $_model.PurgeDBInstanceLogRequest): Promise<$_model.PurgeDBInstanceLogResponse>;
     /**
-     * Queries the details of SQL assets.
+     * Queries the SQL execution records of an instance by page based on conditions such as execution time and account.
      *
      * @remarks
-     * The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+     * The time window is [StartTime, EndTime) with a time zone, and the end time is excluded. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and original conditions, and pagination only changes the token. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not indicate a small scan volume.
      * ### Request example
-     * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * The following is a masked request payload, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "QueryAuditLogs",
@@ -10398,12 +10398,12 @@ export default class Client extends OpenApi {
      */
     queryAuditLogsWithOptions(tmpReq: $_model.QueryAuditLogsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.QueryAuditLogsResponse>;
     /**
-     * Queries the details of SQL assets.
+     * Queries the SQL execution records of an instance by page based on conditions such as execution time and account.
      *
      * @remarks
-     * The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+     * The time window is [StartTime, EndTime) with a time zone, and the end time is excluded. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and original conditions, and pagination only changes the token. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not indicate a small scan volume.
      * ### Request example
-     * The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+     * The following is a masked request payload, not an actual API response. Replace the instance ID, template ID, and time window.
      * ```json
      * {
      *   "Action": "QueryAuditLogs",
@@ -11929,11 +11929,11 @@ export default class Client extends OpenApi {
      * Initiates a major engine version upgrade task for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Supported engine
+     * ### Applicable engine
      * ApsaraDB RDS for PostgreSQL
      * ### Related documentation
-     * This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
-     * [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+     * This API operation involves fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+     * [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
      *
      * @param request - UpgradeDBInstanceMajorVersionRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -11944,11 +11944,11 @@ export default class Client extends OpenApi {
      * Initiates a major engine version upgrade task for an ApsaraDB RDS for PostgreSQL instance.
      *
      * @remarks
-     * ### Supported engine
+     * ### Applicable engine
      * ApsaraDB RDS for PostgreSQL
      * ### Related documentation
-     * This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
-     * [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+     * This API operation involves fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+     * [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
      *
      * @param request - UpgradeDBInstanceMajorVersionRequest
      * @returns UpgradeDBInstanceMajorVersionResponse

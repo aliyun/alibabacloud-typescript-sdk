@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifySQLCatalogProfileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current version of the profile and user edits. When you modify the profile, set ExpectedProfileVersion to the most recently read version.
+   * The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ModifySQLCatalogProfileResponseBody extends $dara.Model {
   profileVersion?: number;
   /**
    * @remarks
-   * The request ID, used for troubleshooting. This is not an asynchronous task ID.
+   * The ID of the request, which is used for troubleshooting. This is not an asynchronous task ID.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000000
@@ -21,7 +21,7 @@ export class ModifySQLCatalogProfileResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the current object. For a profile task, READY indicates that the task is complete, whereas PENDING or PROCESSING indicates that the task is accepted or being executed. For the data watermark status, you must check it together with CompleteThrough.
+   * The status of the current object. For profile tasks, READY indicates completion, while PENDING or PROCESSING only indicates that the task is accepted or being executed. The data watermark status must be evaluated together with CompleteThrough.
    * 
    * @example
    * READY
@@ -29,7 +29,7 @@ export class ModifySQLCatalogProfileResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The asynchronous task identifier. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the result back by using ProfileStatus and ProfileTaskId in the template details.
+   * The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the status back through ProfileStatus and ProfileTaskId in the template details.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000001
@@ -37,7 +37,7 @@ export class ModifySQLCatalogProfileResponseBody extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. You can obtain this identifier from the template list of the current instance.
+   * The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain it from the template list of the current instance.
    * 
    * @example
    * t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

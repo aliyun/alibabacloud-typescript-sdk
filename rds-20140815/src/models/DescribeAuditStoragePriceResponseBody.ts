@@ -13,7 +13,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   billable?: boolean;
   /**
    * @remarks
-   * The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a billing amount.
+   * The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.
    * 
    * @example
    * 1073741824
@@ -21,7 +21,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   billableStorageBytes?: number;
   /**
    * @remarks
-   * The currency of the catalog price. Valid values: CNY for the Chinese site and USD for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
+   * The currency of the catalog price. CNY is used for the Chinese site, and USD is used for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
    * 
    * @example
    * CNY
@@ -46,7 +46,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The source of the estimated capacity. Valid values:
-   * - ASSUMED: Uses the AssumedStorageGB value from the request.
+   * - ASSUMED: Uses the AssumedStorageGB value in the request.
    * - LATEST_SAMPLE: Uses the latest billable usage sample.
    * - NONE: No estimated capacity is available, and the cost is not returned.
    * 
@@ -56,7 +56,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   estimateSource?: string;
   /**
    * @remarks
-   * The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a billed or discounted price. This field is omitted if the price is unavailable or no capacity is available.
+   * The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
    * 
    * @example
    * 0.27
@@ -72,7 +72,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   estimatedStorageGB?: string;
   /**
    * @remarks
-   * The end time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.
+   * The end time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
    * 
    * @example
    * 1796914800
@@ -80,7 +80,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   hourEndUtc?: number;
   /**
    * @remarks
-   * The start time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.
+   * The start time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
    * 
    * @example
    * 1796911200
@@ -90,7 +90,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
    * @remarks
    * The price availability status. Valid values:
    * - AVAILABLE: The catalog unit price is retrieved.
-   * - UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are still retained.
+   * - UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are retained.
    * 
    * @example
    * AVAILABLE
@@ -106,7 +106,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   priceUnit?: string;
   /**
    * @remarks
-   * The region where the instance resides. This region is consistent with the RDS endpoint used for the current request.
+   * The region of the instance, which is consistent with the ApsaraDB RDS endpoint used for this request.
    * 
    * @example
    * cn-beijing
@@ -122,7 +122,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The actual completion time of the sampling. The value is a UTC UNIX timestamp in seconds.
+   * The actual completion time of the sampling, in UTC UNIX timestamp format, in seconds.
    * 
    * @example
    * 1796915894
@@ -130,7 +130,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   sampleFinishedAtUtc?: number;
   /**
    * @remarks
-   * The actual start time of the sampling. The value is a UTC UNIX timestamp in seconds.
+   * The actual start time of the sampling, in UTC UNIX timestamp format, in seconds.
    * 
    * @example
    * 1796915892
@@ -138,7 +138,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   sampleStartedAtUtc?: number;
   /**
    * @remarks
-   * The time when the billing settlement for the hour to which the usage belongs is completed. The value is a UTC UNIX timestamp in seconds.
+   * The time when the billing settlement for the hour to which the usage belongs is completed, in UTC UNIX timestamp format, in seconds.
    * 
    * @example
    * 1796915903
@@ -146,7 +146,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   sealedAtUtc?: number;
   /**
    * @remarks
-   * The total physical storage bytes of all data files in the latest sample. This field is not returned if no sample is available. This is not a cost value.
+   * The total physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost value.
    * 
    * @example
    * 1073741824
@@ -154,7 +154,7 @@ export class DescribeAuditStoragePriceResponseBody extends $dara.Model {
   storageBytes?: number;
   /**
    * @remarks
-   * The catalog unit price for SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
+   * The catalog unit price of SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
    * 
    * @example
    * 0.00025

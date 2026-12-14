@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDedicatedHostGroupsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the dedicated cluster.
+   * The dedicated cluster ID.
    * 
    * @example
    * dhg-7a9xxxxxxxx
@@ -14,9 +14,9 @@ export class DescribeDedicatedHostGroupsRequest extends $dara.Model {
   /**
    * @remarks
    * The host image used to query dedicated clusters. Valid values:
-   * * **WindowsWithMssqlStdLicense**: Windows (with SQL Server Standard Edition license).
-   * * **WindowsWithMssqlEntLisence**: Windows (with SQL Server Enterprise Edition license).
-   * * **WindowsWithMssqlWebLisence**: Windows (with SQL Server Web Edition license).
+   * * **WindowsWithMssqlStdLicense**: Windows (including the SQL Server Standard Edition license).
+   * * **WindowsWithMssqlEntLisence**: Windows (including the SQL Server Enterprise Edition license).
+   * * **WindowsWithMssqlWebLisence**: Windows (including the SQL Server Web Edition license).
    * * **AliLinux**: Linux.
    * 
    * @example

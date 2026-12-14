@@ -31,6 +31,7 @@ class CreateDdrInstanceRequest extends $dara.Model {
         return {
             backupSetId: 'BackupSetId',
             backupSetRegion: 'BackupSetRegion',
+            category: 'Category',
             clientToken: 'ClientToken',
             connectionMode: 'ConnectionMode',
             DBInstanceClass: 'DBInstanceClass',
@@ -68,6 +69,7 @@ class CreateDdrInstanceRequest extends $dara.Model {
         return {
             backupSetId: 'string',
             backupSetRegion: 'string',
+            category: 'string',
             clientToken: 'string',
             connectionMode: 'string',
             DBInstanceClass: 'string',

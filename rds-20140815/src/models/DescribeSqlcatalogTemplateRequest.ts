@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQLCatalogTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ApsaraDB RDS instance.
+   * The RDS instance ID.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class DescribeSQLCatalogTemplateRequest extends $dara.Model {
   includeSQL?: boolean;
   /**
    * @remarks
-   * The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+   * The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class DescribeSQLCatalogTemplateRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the SQL template.
+   * The SQL template ID.
    * 
    * This parameter is required.
    * 

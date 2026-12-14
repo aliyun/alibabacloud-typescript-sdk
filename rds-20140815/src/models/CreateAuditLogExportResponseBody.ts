@@ -21,7 +21,7 @@ export class CreateAuditLogExportResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the task. After creation, the status is typically PENDING.
+   * The task status. The value is usually PENDING after creation.
    * 
    * @example
    * READY

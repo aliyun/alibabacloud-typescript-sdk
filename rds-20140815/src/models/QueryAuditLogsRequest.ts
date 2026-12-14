@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAuditLogsRequestFilterFilters extends $dara.Model {
   /**
    * @remarks
-   * The field name allowed by the current schema. This field is not used for logical filter operators.
+   * The field name allowed by the current schema. This field is not used by logical filter operators.
    * 
    * @example
    * account
@@ -13,7 +13,7 @@ export class QueryAuditLogsRequestFilterFilters extends $dara.Model {
   field?: string;
   /**
    * @remarks
-   * The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions only support one-level scalar sub-conditions.
+   * The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.
    * 
    * @example
    * EQ
@@ -21,7 +21,7 @@ export class QueryAuditLogsRequestFilterFilters extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.
+   * The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.
    * 
    * @example
    * example_user
@@ -55,7 +55,7 @@ export class QueryAuditLogsRequestFilterFilters extends $dara.Model {
 export class QueryAuditLogsRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The name of the filter field. This field is not used for logical operators.
+   * The name of the filter field. This field is not used by logical operators.
    * 
    * @example
    * account
@@ -63,7 +63,7 @@ export class QueryAuditLogsRequestFilter extends $dara.Model {
   field?: string;
   /**
    * @remarks
-   * The list of sub-filter conditions used for AND, OR, and NOT operators. Sub-conditions support scalar operators and do not nest Values or Filters.
+   * The list of sub-filter conditions used by the AND, OR, and NOT operators. Subconditions support scalar operators and do not nest Values or Filters.
    * 
    * @example
    * [{"Operator":"EQ","Field":"account","Value":"example_user"}]
@@ -71,7 +71,7 @@ export class QueryAuditLogsRequestFilter extends $dara.Model {
   filters?: QueryAuditLogsRequestFilterFilters[];
   /**
    * @remarks
-   * The operator. Supported values include EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.
+   * The operator. Valid values: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, LIKE, PREFIX, IS_NULL, IS_NOT_NULL, BETWEEN, AND, OR, and NOT.
    * 
    * @example
    * EQ
@@ -79,7 +79,7 @@ export class QueryAuditLogsRequestFilter extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * The filter value used for single-value operators.
+   * The filter value used by single-value operators.
    * 
    * @example
    * example_user
@@ -87,7 +87,7 @@ export class QueryAuditLogsRequestFilter extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The list of filter values used for IN, NOT_IN, and BETWEEN operators.
+   * The list of filter values used by the IN, NOT_IN, and BETWEEN operators.
    * 
    * @example
    * ["example_user"]
@@ -139,7 +139,7 @@ export class QueryAuditLogsRequestOrderBy extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The field to sort by.
+   * The sort field.
    * 
    * @example
    * account
@@ -199,7 +199,7 @@ export class QueryAuditLogsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The list of fields to return.
+   * The list of returned fields.
    * 
    * @example
    * ["account","db_name","sql_command_type"]
@@ -207,7 +207,7 @@ export class QueryAuditLogsRequest extends $dara.Model {
   fields?: string[];
   /**
    * @remarks
-   * The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+   * The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
    * 
    * @example
    * {"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}
@@ -215,7 +215,7 @@ export class QueryAuditLogsRequest extends $dara.Model {
   filter?: QueryAuditLogsRequestFilter;
   /**
    * @remarks
-   * The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
+   * The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
    * 
    * @example
    * 100
@@ -231,7 +231,7 @@ export class QueryAuditLogsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+   * The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
    * 
    * @example
    * rn-example
@@ -247,7 +247,7 @@ export class QueryAuditLogsRequest extends $dara.Model {
   orderBy?: QueryAuditLogsRequestOrderBy[];
   /**
    * @remarks
-   * The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
+   * The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
    * 
    * This parameter is required.
    * 

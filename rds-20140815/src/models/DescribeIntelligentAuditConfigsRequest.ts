@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeIntelligentAuditConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE by default.
+   * The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE.
    * 
    * @example
    * ACTIVE
@@ -13,7 +13,7 @@ export class DescribeIntelligentAuditConfigsRequest extends $dara.Model {
   auditStatus?: string;
   /**
    * @remarks
-   * The list of instance IDs, separated by commas. Up to 100 instances are supported. If this parameter is left empty, the system directly discovers instances that have SQL assets enabled for the current account in the specified region.
+   * The list of instance IDs. Separate multiple IDs with commas. A maximum of 100 instances can be specified. If this parameter is left empty, the system discovers instances that have SQL assets enabled for the current account in the specified region.
    * 
    * @example
    * rm-uf6wjk5xxxxxxx,rm-bp1xxxxxxx
@@ -21,7 +21,7 @@ export class DescribeIntelligentAuditConfigsRequest extends $dara.Model {
   DBInstanceNames?: string;
   /**
    * @remarks
-   * The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100 by default. The maximum value is 500.
+   * The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100. The maximum value is 500.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeIntelligentAuditConfigsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response as is.
+   * The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response.
    * 
    * @example
    * opaque-token-from-previous-response

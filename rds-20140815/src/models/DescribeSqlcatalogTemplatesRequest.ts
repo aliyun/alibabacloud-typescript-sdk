@@ -23,7 +23,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, with a maximum duration of 7 days.
+   * The end time of the window. The time must be in RFC 3339 format and include the time zone. The window is left-closed and right-open, and the maximum duration is 7 days.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -39,7 +39,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   includeSQL?: boolean;
   /**
    * @remarks
-   * Specifies whether to return the bucketed trend for the fixed top 5 members by total execution count in window mode.
+   * Specifies whether to return the bucketed trends for the fixed top 5 members by total execution count in window mode.
    * 
    * @example
    * false
@@ -63,7 +63,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+   * The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
    * 
    * This parameter is required.
    * 
@@ -81,7 +81,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   SQLType?: string;
   /**
    * @remarks
-   * The field by which to sort the normal list. Valid values: EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.
+   * The field by which to sort the results. For a normal list, valid values are EXECUTION_COUNT_7D, ERROR_RATE_7D, AVG_LATENCY_US_7D, MAX_LATENCY_US_7D, ROWS_EXAMINED_7D, FIRST_SEEN_AT, and LAST_SEEN_AT. For window analysis, the original interval enumerations are used.
    * 
    * @example
    * example
@@ -105,7 +105,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This parameter does not indicate table member matching and is not supported for window analysis.
+   * The text keyword of the tables involved in the normal template list. The match is case-sensitive and literal. This does not indicate table member matching. This parameter is not supported for window analysis.
    * 
    * @example
    * example
@@ -113,7 +113,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   tableKeyword?: string;
   /**
    * @remarks
-   * The bucket width for the window trend. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the bucket width is adaptive, and the total number of data points is up to 1,000.
+   * The bucket width for window trends. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. By default, the value is adaptive, and the maximum number of data points is 1,000.
    * 
    * @example
    * 1h
@@ -121,7 +121,7 @@ export class DescribeSQLCatalogTemplatesRequest extends $dara.Model {
   timeBucketInterval?: string;
   /**
    * @remarks
-   * Specifies whether to explicitly enable the selected window analysis. By default, the 7-day profile list is retained.
+   * Specifies whether to explicitly enable window analysis. By default, the 7-day profile list is retained.
    * 
    * @example
    * false

@@ -10,10 +10,10 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     connectionString?: string;
     /**
      * @remarks
-     * The ID of the instance. If you set the **Amount** parameter to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
+     * The instance ID. If the **Amount** parameter is set to a value greater than **1**, the corresponding number of instance IDs are returned and separated by commas.
      *
      * For example, if the **Amount** parameter is set to **3**, three instance IDs are returned. Example:
-     * `rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3`
+     * `rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3`
      *
      * @example
      * rm-uf6wjk5****
@@ -21,10 +21,10 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     DBInstanceId?: string;
     /**
      * @remarks
-     * Indicates that the current request requires a precheck before the instance is created.
+     * Indicates whether the current request requires a precheck before creating the instance.
      *
      * * The value is fixed to **true**.
-     * * If no precheck is performed, this parameter is not returned.
+     * * This parameter is not returned if no precheck is performed.
      *
      * @example
      * true
@@ -33,10 +33,10 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     /**
      * @remarks
      * Indicates whether the precheck for creating the instance passed. Valid values:
-     * * **true**: Passed.
-     * * **false**: Failed.
+     * * **true**: The precheck passed.
+     * * **false**: The precheck failed.
      *
-     * > * If no precheck is performed, this parameter is not returned.
+     * > * This parameter is not returned if no precheck is performed.
      * > * If the precheck fails, the corresponding error is returned.
      *
      * @example
@@ -47,7 +47,7 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
      * @remarks
      * The prompt message for the batch creation task.
      *
-     * > This parameter is returned only when the **Amount** parameter is greater than 1.
+     * > This parameter is returned only when the **Amount** parameter is set to a value greater than 1.
      *
      * @example
      * Batch Create DBInstance Task Is In Process.
@@ -55,7 +55,7 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The ID of the order.
+     * The order ID.
      *
      * @example
      * 1007893702****
@@ -71,7 +71,7 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     port?: string;
     /**
      * @remarks
-     * The ID of the request.
+     * The request ID.
      *
      * @example
      * 1E43AAE0-BEE8-43DA-860D-EAF2AA0724DC
@@ -79,11 +79,11 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether tags were successfully bound to the instance. Valid values:
-     * * **true**: Successful.
-     * * **false**: Failed.
+     * Indicates whether tags are successfully bound to the instance. Valid values:
+     * * **true**: The tags are successfully bound.
+     * * **false**: The tags fail to be bound.
      *
-     * > If no tags are bound to the instance, this parameter is not returned.
+     * > This parameter is not returned if no tags are bound to the instance.
      *
      * @example
      * true
@@ -91,10 +91,10 @@ export declare class CreateDBInstanceResponseBody extends $dara.Model {
     tagResult?: boolean;
     /**
      * @remarks
-     * The ID of the batch creation task.
+     * The task ID of the batch creation task.
      *
-     * * This parameter is returned only when the **Amount** parameter is greater than 1.
-     * * You cannot currently view the task by using the **TaskId** value.
+     * * This parameter is returned only when the **Amount** parameter is set to a value greater than 1.
+     * * Currently, you cannot view the task by using the **TaskId** value.
      *
      * @example
      * s2365879-a9d0-55af-fgae-f2****

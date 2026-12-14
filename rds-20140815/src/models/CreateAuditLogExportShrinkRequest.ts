@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAuditLogExportShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency token. The same token for the same instance returns the same export task.
+   * The idempotency token. The same token under the same instance returns the same export task.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class CreateAuditLogExportShrinkRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The end time of the export task. The time must be in RFC 3339 format.
+   * The end time of the export task in RFC 3339 format.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class CreateAuditLogExportShrinkRequest extends $dara.Model {
   fieldsShrink?: string;
   /**
    * @remarks
-   * The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+   * The filter conditions, which are consistent with those in QueryAuditLogs.
    * 
    * @example
    * {"Operator":"EQ","Field":"account","Value":"example_user","Values":["example_user"],"Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}]}
@@ -59,7 +59,7 @@ export class CreateAuditLogExportShrinkRequest extends $dara.Model {
   filterShrink?: string;
   /**
    * @remarks
-   * The list of sorting rules.
+   * The list of sorting collations.
    * 
    * @example
    * [{"Field":"account","Direction":"DESC"}]
@@ -77,7 +77,7 @@ export class CreateAuditLogExportShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The start time of the export task. The time must be in RFC 3339 format.
+   * The start time of the export task in RFC 3339 format.
    * 
    * This parameter is required.
    * 

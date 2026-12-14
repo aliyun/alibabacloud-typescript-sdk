@@ -15,7 +15,7 @@ export class ModifySQLCatalogProfileRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The read profile version, used for concurrent update checks.
+   * The profile version that was read, which is used for concurrent update checks.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ModifySQLCatalogProfileRequest extends $dara.Model {
   expectedProfileVersion?: number;
   /**
    * @remarks
-   * The profile fields that are manually confirmed or revised. Pass an empty object to clear the manual profile.
+   * The manually confirmed or revised profile fields. Pass an empty object to clear the manual profile.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class ModifySQLCatalogProfileRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The tags of the template. You can specify up to 20 tags. Pass an empty array to clear the tags.
+   * The tags of the template. A maximum of 20 tags are allowed. Pass an empty array to clear the tags.
    * 
    * This parameter is required.
    * 

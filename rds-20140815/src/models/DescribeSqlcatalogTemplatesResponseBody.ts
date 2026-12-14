@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSQLCatalogTemplatesResponseBodyDataCompleteness extends $dara.Model {
   /**
    * @remarks
-   * The data watermark in ISO 8601 format. The entire window cannot be considered complete if this timestamp is earlier than the request end time.
+   * The submitted data watermark in ISO 8601 format. The entire window cannot be considered complete if this time is earlier than the request end time.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -13,7 +13,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyDataCompleteness extends $da
   completeThrough?: string;
   /**
    * @remarks
-   * The current data completeness status. Combine this with CompleteThrough to determine the window coverage. The status itself does not prove end-to-end zero data loss.
+   * The current data completeness status. Use this in conjunction with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero data loss.
    * 
    * @example
    * READY
@@ -45,7 +45,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyDataCompleteness extends $da
 export class DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics extends $dara.Model {
   /**
    * @remarks
-   * The average execution duration in the specified window in microseconds. This value can be a decimal.
+   * The average execute duration in the specified window in microseconds. This can be a decimal value.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics exten
   averageLatencyMicroseconds?: number;
   /**
    * @remarks
-   * The number of failed executions in the specified window.
+   * The number of failed executions within the specified window.
    * 
    * @example
    * 1
@@ -69,7 +69,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics exten
   executionCount?: number;
   /**
    * @remarks
-   * The maximum execution duration in the specified window in microseconds.
+   * The maximum execute duration in the specified window in microseconds.
    * 
    * @example
    * 1
@@ -147,7 +147,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   anomalyFlags?: string[];
   /**
    * @remarks
-   * The reserved 30-day average execution duration field in microseconds. The current implementation may not return this field.
+   * The reserved 30-day average execute duration field in microseconds. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -155,7 +155,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   averageLatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The average execution duration in the current 7-day window in microseconds. This field can be empty when there are no duration samples.
+   * The average execute duration in the current 7-day window in microseconds. This can be empty when there are no duration samples.
    * 
    * @example
    * 1
@@ -171,7 +171,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   catalogAvailable?: boolean;
   /**
    * @remarks
-   * The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
+   * The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
    * 
    * @example
    * coverage-mode-from-response
@@ -179,7 +179,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   coverageMode?: string;
   /**
    * @remarks
-   * The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.
+   * The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -187,7 +187,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   coverageStart?: string;
   /**
    * @remarks
-   * Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.
+   * Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.
    * 
    * @example
    * true
@@ -195,7 +195,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   currentTop?: boolean;
   /**
    * @remarks
-   * The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.
+   * The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.
    * 
    * @example
    * example_db
@@ -227,7 +227,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   errorRate30Days?: string;
   /**
    * @remarks
-   * The decimal string ratio of the error count to the execution count. This is not a percentage. Multiply by 100 to display it as a percentage.
+   * The decimal character string ratio of the error count to the execute count. This is not a percentage. Multiply by 100 to display as a percentage.
    * 
    * @example
    * 0.0100000000
@@ -235,7 +235,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   errorRate7Days?: string;
   /**
    * @remarks
-   * The reserved 30-day execution count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.
+   * The reserved 30-day execute count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.
    * 
    * @example
    * 1
@@ -243,7 +243,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   executionCount30Days?: number;
   /**
    * @remarks
-   * The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
+   * The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
    * 
    * @example
    * 1
@@ -251,7 +251,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   executionCount7Days?: number;
   /**
    * @remarks
-   * The reserved cumulative execution count field. The current standard catalog does not guarantee the return of cumulative values.
+   * The reserved cumulative execute count field. The current standard catalog does not guarantee the return of cumulative values.
    * 
    * @example
    * 1
@@ -283,7 +283,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   lastSeenAt?: string;
   /**
    * @remarks
-   * The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.
+   * The number of samples used for duration statistics in the current 7-day window. This does not necessarily equal the total execute count.
    * 
    * @example
    * 1
@@ -299,7 +299,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   manualProfile?: { [key: string]: any };
   /**
    * @remarks
-   * The reserved 30-day maximum execution duration field in microseconds. The current implementation may not return this field.
+   * The reserved 30-day maximum execute duration field in microseconds. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -307,7 +307,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   maximumLatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The maximum execution duration in the current 7-day window in microseconds.
+   * The maximum execute duration in the current 7-day window in microseconds.
    * 
    * @example
    * 1
@@ -323,7 +323,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   p95LatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.
+   * The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.
    * 
    * @example
    * 1
@@ -331,7 +331,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   p95LatencyMicroseconds7Days?: number;
   /**
    * @remarks
-   * The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.
+   * The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.
    * 
    * @example
    * 1
@@ -355,7 +355,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   parameterVersion?: string;
   /**
    * @remarks
-   * The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.
+   * The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.
    * 
    * @example
    * {}
@@ -363,7 +363,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   profile?: { [key: string]: any };
   /**
    * @remarks
-   * The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.
+   * The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.
    * 
    * @example
    * READY
@@ -371,7 +371,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   profileStatus?: string;
   /**
    * @remarks
-   * The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.
+   * The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000001
@@ -379,7 +379,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   profileTaskId?: string;
   /**
    * @remarks
-   * The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.
+   * The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
    * 
    * @example
    * 1
@@ -403,7 +403,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   rowsExamined7Days?: number;
   /**
    * @remarks
-   * The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.
+   * The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.
    * 
    * @example
    * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -411,7 +411,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   SQLDigest?: string;
   /**
    * @remarks
-   * The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.
+   * The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.
    * 
    * @example
    * SELECT
@@ -435,7 +435,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   sourceSnapshotId?: string;
   /**
    * @remarks
-   * The native table name text. The original value from the data lake is retained. Completeness is not guaranteed, and the value is not split by commas.
+   * The native table name text. This retains the original value from the data lake side, does not guarantee completeness, and is not split by commas.
    * 
    * @example
    * example_table
@@ -443,7 +443,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   tableList?: string;
   /**
    * @remarks
-   * The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.
+   * The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.
    * 
    * @example
    * ["example_table"]
@@ -451,7 +451,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   tableNames?: string[];
   /**
    * @remarks
-   * The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.
+   * The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.
    * 
    * @example
    * ["example"]
@@ -459,7 +459,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   tags?: string[];
   /**
    * @remarks
-   * The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+   * The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
    * 
    * @example
    * t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -467,7 +467,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   templateId?: string;
   /**
    * @remarks
-   * The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.
+   * The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.
    * 
    * @example
    * SELECT id FROM example_table WHERE id = ?
@@ -475,7 +475,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   templateSQL?: string;
   /**
    * @remarks
-   * The reserved full template text UTF-8 byte array field. The current implementation may not return this field.
+   * The reserved full template text UTF-8 byte count field. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -483,7 +483,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   templateSQLFullBytes?: number;
   /**
    * @remarks
-   * The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.
+   * The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.
    * 
    * @example
    * example
@@ -491,7 +491,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   templateSQLSHA256?: string;
   /**
    * @remarks
-   * The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.
+   * The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -507,7 +507,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   templateSQLTruncated?: boolean;
   /**
    * @remarks
-   * The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.
+   * The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.
    * 
    * @example
    * [{}]
@@ -515,7 +515,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   throttleRuleReferences?: { [key: string]: any }[];
   /**
    * @remarks
-   * The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.
+   * The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.
    * 
    * @example
    * 1
@@ -539,7 +539,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTemplates extends $dara.Mode
   usageWindowStart?: string;
   /**
    * @remarks
-   * The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.
+   * The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.
    * 
    * @example
    * {"ExecutionCount":1,"ErrorCount":1,"AverageLatencyMicroseconds":1,"MaximumLatencyMicroseconds":1,"RowsExamined":1}
@@ -715,7 +715,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendPoints extends $dara.Mo
   executionCount?: number;
   /**
    * @remarks
-   * The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+   * The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
    * 
    * @example
    * t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -749,7 +749,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendPoints extends $dara.Mo
 export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics extends $dara.Model {
   /**
    * @remarks
-   * The average latency of executed SQL statements in microseconds for the specified window. The value can be a decimal.
+   * The average execute duration in microseconds for the specified window. This value can be a decimal.
    * 
    * @example
    * 1
@@ -757,7 +757,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics 
   averageLatencyMicroseconds?: number;
   /**
    * @remarks
-   * The number of failed executions in the specified window.
+   * The number of failed executions within the specified window.
    * 
    * @example
    * 1
@@ -773,7 +773,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics 
   executionCount?: number;
   /**
    * @remarks
-   * The maximum latency of executed SQL statements in microseconds for the specified window.
+   * The maximum execute duration in microseconds for the specified window.
    * 
    * @example
    * 1
@@ -851,7 +851,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   anomalyFlags?: string[];
   /**
    * @remarks
-   * The reserved 30-day average latency of executed SQL statements in microseconds. The current implementation may not return this field.
+   * The reserved field for the 30-day average execute duration in microseconds. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -859,7 +859,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   averageLatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The average latency of executed SQL statements in microseconds for the current 7-calendar-day window. This field can be null if no latency samples are available.
+   * The average execute duration in microseconds for the current 7-day window. This field can be empty if no latency samples are available.
    * 
    * @example
    * 1
@@ -875,7 +875,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   catalogAvailable?: boolean;
   /**
    * @remarks
-   * The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
+   * The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.
    * 
    * @example
    * coverage-mode-from-response
@@ -883,7 +883,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   coverageMode?: string;
   /**
    * @remarks
-   * The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.
+   * The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -891,7 +891,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   coverageStart?: string;
   /**
    * @remarks
-   * Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.
+   * Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.
    * 
    * @example
    * true
@@ -899,7 +899,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   currentTop?: boolean;
   /**
    * @remarks
-   * The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.
+   * The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.
    * 
    * @example
    * example_db
@@ -931,7 +931,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   errorRate30Days?: string;
   /**
    * @remarks
-   * The decimal string ratio of the error count to the count of executed SQL statements, not a percentage. Multiply by 100 to display as a percentage.
+   * The decimal character string ratio of the error count to the execute count, not a percentage. Multiply by 100 to display as a percentage.
    * 
    * @example
    * 0.0100000000
@@ -939,7 +939,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   errorRate7Days?: string;
   /**
    * @remarks
-   * The reserved 30-day count of executed SQL statements. The current standard catalog relies on the 7-day field and does not treat missing values as zero.
+   * The reserved field for the 30-day execute count. The current standard catalog relies on the 7-day field and does not treat missing values as 0.
    * 
    * @example
    * 1
@@ -947,7 +947,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   executionCount30Days?: number;
   /**
    * @remarks
-   * The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
+   * The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.
    * 
    * @example
    * 1
@@ -955,7 +955,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   executionCount7Days?: number;
   /**
    * @remarks
-   * The reserved cumulative count of executed SQL statements. The current standard catalog does not guarantee the return of cumulative values.
+   * The reserved field for the cumulative execute count. The current standard catalog does not guarantee the return of cumulative values.
    * 
    * @example
    * 1
@@ -987,7 +987,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   lastSeenAt?: string;
   /**
    * @remarks
-   * The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.
+   * The number of samples used for latency statistics in the current 7-day window. This value does not necessarily equal the total execute count.
    * 
    * @example
    * 1
@@ -1003,7 +1003,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   manualProfile?: { [key: string]: any };
   /**
    * @remarks
-   * The reserved 30-day maximum latency of executed SQL statements in microseconds. The current implementation may not return this field.
+   * The reserved field for the 30-day maximum execute duration in microseconds. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -1011,7 +1011,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   maximumLatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The maximum latency of executed SQL statements in microseconds for the current 7-calendar-day window.
+   * The maximum execute duration in microseconds for the current 7-day window.
    * 
    * @example
    * 1
@@ -1027,7 +1027,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   p95LatencyMicroseconds30Days?: number;
   /**
    * @remarks
-   * The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.
+   * The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.
    * 
    * @example
    * 1
@@ -1035,7 +1035,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   p95LatencyMicroseconds7Days?: number;
   /**
    * @remarks
-   * The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.
+   * The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.
    * 
    * @example
    * 1
@@ -1059,7 +1059,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   parameterVersion?: string;
   /**
    * @remarks
-   * The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.
+   * The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.
    * 
    * @example
    * {}
@@ -1067,7 +1067,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   profile?: { [key: string]: any };
   /**
    * @remarks
-   * The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.
+   * The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.
    * 
    * @example
    * READY
@@ -1075,7 +1075,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   profileStatus?: string;
   /**
    * @remarks
-   * The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.
+   * The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000001
@@ -1083,7 +1083,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   profileTaskId?: string;
   /**
    * @remarks
-   * The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.
+   * The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.
    * 
    * @example
    * 1
@@ -1107,7 +1107,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   rowsExamined7Days?: number;
   /**
    * @remarks
-   * The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.
+   * The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.
    * 
    * @example
    * aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -1115,7 +1115,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   SQLDigest?: string;
   /**
    * @remarks
-   * The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.
+   * The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.
    * 
    * @example
    * SELECT
@@ -1139,7 +1139,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   sourceSnapshotId?: string;
   /**
    * @remarks
-   * The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.
+   * The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.
    * 
    * @example
    * ["example_table"]
@@ -1147,7 +1147,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   tableNames?: string[];
   /**
    * @remarks
-   * The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.
+   * The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.
    * 
    * @example
    * ["example"]
@@ -1155,7 +1155,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   tags?: string[];
   /**
    * @remarks
-   * The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+   * The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
    * 
    * @example
    * t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -1163,7 +1163,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   templateId?: string;
   /**
    * @remarks
-   * The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.
+   * The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.
    * 
    * @example
    * SELECT id FROM example_table WHERE id = ?
@@ -1171,7 +1171,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   templateSQL?: string;
   /**
    * @remarks
-   * The reserved full template text UTF-8 byte array field. The current implementation may not return this field.
+   * The reserved full template text UTF-8 byte count field. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -1179,7 +1179,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   templateSQLFullBytes?: number;
   /**
    * @remarks
-   * The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.
+   * The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.
    * 
    * @example
    * example
@@ -1187,7 +1187,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   templateSQLSHA256?: string;
   /**
    * @remarks
-   * The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.
+   * The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.
    * 
    * @example
    * 1
@@ -1203,7 +1203,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   templateSQLTruncated?: boolean;
   /**
    * @remarks
-   * The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.
+   * The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.
    * 
    * @example
    * [{}]
@@ -1211,7 +1211,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   throttleRuleReferences?: { [key: string]: any }[];
   /**
    * @remarks
-   * The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.
+   * The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.
    * 
    * @example
    * 1
@@ -1235,7 +1235,7 @@ export class DescribeSQLCatalogTemplatesResponseBodyTrendTemplates extends $dara
   usageWindowStart?: string;
   /**
    * @remarks
-   * The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.
+   * The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.
    * 
    * @example
    * {"ExecutionCount":1,"ErrorCount":1,"AverageLatencyMicroseconds":1,"MaximumLatencyMicroseconds":1,"RowsExamined":1}
@@ -1401,7 +1401,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   dataCompleteness?: DescribeSQLCatalogTemplatesResponseBodyDataCompleteness;
   /**
    * @remarks
-   * The catalog release version for this read operation, which is used to interpret the version and pagination consistency of template facts.
+   * The catalog release version for this read operation, used to interpret the version and pagination consistency of template facts.
    * 
    * @example
    * 1
@@ -1409,7 +1409,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   generation?: number;
   /**
    * @remarks
-   * The source commit watermark for the template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.
+   * The source commit watermark for template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -1417,7 +1417,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   latestSourceCompleteThrough?: string;
   /**
    * @remarks
-   * The source snapshot identifier corresponding to the currently published template facts. This identifier cannot be parsed by the client.
+   * The source snapshot identifier corresponding to the currently published template facts. This cannot be parsed by the client.
    * 
    * @example
    * example
@@ -1425,7 +1425,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   latestSourceSnapshotId?: string;
   /**
    * @remarks
-   * The opaque cursor for the next page. To retrieve the next page, keep all other parameters identical and replace only this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.
+   * The opaque cursor for the next page. When fetching the next page, keep all other parameters identical and only replace this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.
    * 
    * @example
    * opaque-token-from-previous-response
@@ -1449,7 +1449,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Do not mix metrics between modes.
+   * The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Metrics from different modes must not be mixed.
    * 
    * @example
    * ROLLING_7_DAYS
@@ -1457,7 +1457,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   statisticsWindow?: string;
   /**
    * @remarks
-   * The list of SQL template profiles. The list does not return the template text or anomaly evidence.
+   * The SQL template profile list. The list does not return template text or anomaly evidence.
    * 
    * @example
    * [{"TemplateId":"t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","TemplateSQLSHA256":"example","TemplateSQLFullBytes":1,"TemplateSQLStoredBytes":1,"TemplateSQLTruncated":false,"SQLType":"SELECT","DatabaseName":"example_db","TableNames":["example_table"],"ParameterVersion":"example","ParameterHash":"example","ExecutionCountTotal":1,"ExecutionCount30Days":1,"UsageWindowStart":"2026-12-01T00:00:00Z","UsageWindowEnd":"2026-12-01T00:00:00Z","ErrorCount30Days":1,"ErrorRate30Days":"example","AverageLatencyMicroseconds30Days":1,"MaximumLatencyMicroseconds30Days":1,"P95LatencyMicroseconds30Days":1,"RowsExamined30Days":1,"AffectedRows30Days":1,"FirstSeenAt":"2026-12-01T00:00:00Z","LastSeenAt":"2026-12-01T00:00:00Z","AnomalyFlags":["example"],"SourceSnapshotId":"example","SourceCompleteThrough":"2026-12-01T00:00:00Z","UpdatedGeneration":1,"ExecutionCount7Days":1,"ErrorCount7Days":1,"ErrorRate7Days":"0.0100000000","LatencySampleCount7Days":1,"AverageLatencyMicroseconds7Days":1,"MaximumLatencyMicroseconds7Days":1,"P95LatencyMicroseconds7Days":1,"P99LatencyMicroseconds7Days":1,"RowsExamined7Days":1,"AffectedRows7Days":1,"FactsAsOf":"2026-12-01T00:00:00Z","CoverageStart":"2026-12-01T00:00:00Z","CoverageMode":"coverage-mode-from-response","CurrentTop":true,"ProfileStatus":"READY","ProfileTaskId":"00000000-0000-0000-0000-000000000001","Profile":{},"ManualProfile":{},"Tags":["example"],"ThrottleRuleReferences":[{}],"AlertRuleReferences":[{}],"ProfileVersion":1,"SQLDigest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","TemplateSQL":"SELECT id FROM example_table WHERE id = ?","CatalogAvailable":false,"WindowMetrics":{"ExecutionCount":1,"ErrorCount":1,"AverageLatencyMicroseconds":1,"MaximumLatencyMicroseconds":1,"RowsExamined":1},"TableList":"example_table"}]
@@ -1465,7 +1465,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   templates?: DescribeSQLCatalogTemplatesResponseBodyTemplates[];
   /**
    * @remarks
-   * The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If this parameter is omitted, the service selects a granularity that meets the data point budget.
+   * The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If omitted, the service selects a granularity that meets the data point budget.
    * 
    * @example
    * 1h
@@ -1473,7 +1473,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   timeBucketInterval?: string;
   /**
    * @remarks
-   * The trend time buckets for the template. The standard mode uses existing calendar-day facts, and the window mode uses the specified time window. Missing coverage cannot be filled with zeros.
+   * The time buckets for template trends. The standard mode uses existing daily facts, while the window mode uses the specified time window. Missing coverage cannot be filled with zeros.
    * 
    * @example
    * [{"TemplateId":"t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","BucketStart":"2026-12-01T00:00:00Z","ExecutionCount":1}]
@@ -1481,7 +1481,7 @@ export class DescribeSQLCatalogTemplatesResponseBody extends $dara.Model {
   trendPoints?: DescribeSQLCatalogTemplatesResponseBodyTrendPoints[];
   /**
    * @remarks
-   * The fixed top 5 members selected by total execution count across the full window, independent of ranking metrics.
+   * The top 5 members selected by total execution count across the full window, independent of ranking metrics.
    * 
    * @example
    * [{"TemplateId":"t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","TemplateSQLSHA256":"example","TemplateSQLFullBytes":1,"TemplateSQLStoredBytes":1,"TemplateSQLTruncated":false,"SQLType":"SELECT","DatabaseName":"example_db","TableNames":["example_table"],"ParameterVersion":"example","ParameterHash":"example","ExecutionCountTotal":1,"ExecutionCount30Days":1,"UsageWindowStart":"2026-12-01T00:00:00Z","UsageWindowEnd":"2026-12-01T00:00:00Z","ErrorCount30Days":1,"ErrorRate30Days":"example","AverageLatencyMicroseconds30Days":1,"MaximumLatencyMicroseconds30Days":1,"P95LatencyMicroseconds30Days":1,"RowsExamined30Days":1,"AffectedRows30Days":1,"FirstSeenAt":"2026-12-01T00:00:00Z","LastSeenAt":"2026-12-01T00:00:00Z","AnomalyFlags":["example"],"SourceSnapshotId":"example","SourceCompleteThrough":"2026-12-01T00:00:00Z","UpdatedGeneration":1,"ExecutionCount7Days":1,"ErrorCount7Days":1,"ErrorRate7Days":"0.0100000000","LatencySampleCount7Days":1,"AverageLatencyMicroseconds7Days":1,"MaximumLatencyMicroseconds7Days":1,"P95LatencyMicroseconds7Days":1,"P99LatencyMicroseconds7Days":1,"RowsExamined7Days":1,"AffectedRows7Days":1,"FactsAsOf":"2026-12-01T00:00:00Z","CoverageStart":"2026-12-01T00:00:00Z","CoverageMode":"coverage-mode-from-response","CurrentTop":true,"ProfileStatus":"READY","ProfileTaskId":"00000000-0000-0000-0000-000000000001","Profile":{},"ManualProfile":{},"Tags":["example"],"ThrottleRuleReferences":[{}],"AlertRuleReferences":[{}],"ProfileVersion":1,"SQLDigest":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","CatalogAvailable":false,"TemplateSQL":"SELECT id FROM example_table WHERE id = ?","WindowMetrics":{"ExecutionCount":1,"ErrorCount":1,"AverageLatencyMicroseconds":1,"MaximumLatencyMicroseconds":1,"RowsExamined":1}}]

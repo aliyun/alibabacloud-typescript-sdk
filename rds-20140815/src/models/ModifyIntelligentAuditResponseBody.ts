@@ -13,7 +13,7 @@ export class ModifyIntelligentAuditResponseBody extends $dara.Model {
   auditRetentionDays?: number;
   /**
    * @remarks
-   * The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.
+   * The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.
    * 
    * @example
    * PENDING
@@ -29,7 +29,7 @@ export class ModifyIntelligentAuditResponseBody extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * Specifies whether to retain the legacy SLS SQL asset delivery.
+   * Indicates whether legacy SLS SQL asset delivery is retained.
    * 
    * @example
    * false

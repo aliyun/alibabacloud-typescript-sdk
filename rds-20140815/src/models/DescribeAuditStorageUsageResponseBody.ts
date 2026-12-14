@@ -29,7 +29,7 @@ export class DescribeAuditStorageUsageResponseBody extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The end time of the attributed hour in UNIX seconds.
+   * The end time of the associated hour in UNIX seconds.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class DescribeAuditStorageUsageResponseBody extends $dara.Model {
   hourEndUtc?: number;
   /**
    * @remarks
-   * The start time of the attributed hour in UNIX seconds.
+   * The start time of the associated hour in UNIX seconds.
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DescribeAuditStorageUsageResponseBody extends $dara.Model {
   hourStartUtc?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 00000000-0000-0000-0000-000000000000
@@ -69,7 +69,7 @@ export class DescribeAuditStorageUsageResponseBody extends $dara.Model {
   sampleStartedAtUtc?: number;
   /**
    * @remarks
-   * The account sealing time in UNIX seconds.
+   * The time of account sealing in UNIX seconds.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class DescribeAuditStorageUsageResponseBody extends $dara.Model {
   sealedAtUtc?: number;
   /**
    * @remarks
-   * The total physical bytes of data. This field is empty when data collection is pending.
+   * The total physical bytes of data. This field is empty when data is pending collection.
    * 
    * @example
    * 1

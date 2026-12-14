@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryAuditLogsResponseBodyColumns extends $dara.Model {
   /**
    * @remarks
-   * The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.
+   * The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
    * 
    * @example
    * false
@@ -53,7 +53,7 @@ export class QueryAuditLogsResponseBodyColumns extends $dara.Model {
   sortable?: boolean;
   /**
    * @remarks
-   * The filter operators supported by the field. Not all operators can be used simply because the field is readable.
+   * The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
    * 
    * @example
    * ["EQ"]
@@ -61,7 +61,7 @@ export class QueryAuditLogsResponseBodyColumns extends $dara.Model {
   supportedOperators?: string[];
   /**
    * @remarks
-   * The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
+   * The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
    * 
    * @example
    * string
@@ -108,7 +108,7 @@ export class QueryAuditLogsResponseBodyColumns extends $dara.Model {
 export class QueryAuditLogsResponseBodyDataCompleteness extends $dara.Model {
   /**
    * @remarks
-   * The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+   * The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -116,7 +116,7 @@ export class QueryAuditLogsResponseBodyDataCompleteness extends $dara.Model {
   completeThrough?: string;
   /**
    * @remarks
-   * The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.
+   * The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
    * 
    * @example
    * 1
@@ -184,7 +184,7 @@ export class QueryAuditLogsResponseBodyStatistics extends $dara.Model {
   returnedRows?: number;
   /**
    * @remarks
-   * The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.
+   * The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
    * 
    * @example
    * 1
@@ -192,7 +192,7 @@ export class QueryAuditLogsResponseBodyStatistics extends $dara.Model {
   scannedBytes?: number;
   /**
    * @remarks
-   * The number of rows scanned in this query. This is not equal to the number of rows returned.
+   * The number of rows scanned by this query. This is not equal to the number of rows returned.
    * 
    * @example
    * 1
@@ -284,7 +284,7 @@ export class QueryAuditLogsResponseBody extends $dara.Model {
   queryId?: string;
   /**
    * @remarks
-   * The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.
+   * The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
    * 
    * @example
    * [{}]

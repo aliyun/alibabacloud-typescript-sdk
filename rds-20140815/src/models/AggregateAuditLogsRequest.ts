@@ -257,7 +257,7 @@ export class AggregateAuditLogsRequestMeasuresFilter extends $dara.Model {
 export class AggregateAuditLogsRequestMeasures extends $dara.Model {
   /**
    * @remarks
-   * The alias for the result.
+   * The result alias.
    * 
    * @example
    * execution_count
@@ -265,7 +265,7 @@ export class AggregateAuditLogsRequestMeasures extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The field to aggregate.
+   * The aggregation field.
    * 
    * @example
    * account
@@ -273,7 +273,7 @@ export class AggregateAuditLogsRequestMeasures extends $dara.Model {
   field?: string;
   /**
    * @remarks
-   * The filter condition for the current measure. In the first phase, only COUNT is supported, which is used to calculate the total number of executions and the number of errors simultaneously within the same group.
+   * The filter condition for the current metric. In the first phase, only COUNT is supported, which is used to calculate the total execute count and error count simultaneously within the same group.
    * 
    * @example
    * {"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}
@@ -281,7 +281,7 @@ export class AggregateAuditLogsRequestMeasures extends $dara.Model {
   filter?: AggregateAuditLogsRequestMeasuresFilter;
   /**
    * @remarks
-   * The aggregation functions, such as count, sum, avg, max, min, and percentile.
+   * The aggregate functions, such as count, sum, avg, max, min, or percentile.
    * 
    * @example
    * COUNT
@@ -330,7 +330,7 @@ export class AggregateAuditLogsRequestMeasures extends $dara.Model {
 export class AggregateAuditLogsRequestOrderBy extends $dara.Model {
   /**
    * @remarks
-   * The sort direction. Valid values: asc and desc.
+   * The sorting direction. Valid values: asc and desc.
    * 
    * @example
    * DESC
@@ -338,7 +338,7 @@ export class AggregateAuditLogsRequestOrderBy extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The field to sort by.
+   * The sorting field.
    * 
    * @example
    * account
@@ -386,7 +386,7 @@ export class AggregateAuditLogsRequestTimeBucket extends $dara.Model {
   field?: string;
   /**
    * @remarks
-   * The time bucket interval. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
+   * The time bucket granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d.
    * 
    * @example
    * 1h
@@ -430,7 +430,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * Specifies whether to perform only validation and scan volume estimation without actual execution.
+   * Specifies whether to perform only validation and estimate the scan volume without actual execution.
    * 
    * @example
    * false
@@ -456,7 +456,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   filter?: AggregateAuditLogsRequestFilter;
   /**
    * @remarks
-   * The list of dimensions for aggregation grouping.
+   * The list of aggregation grouping dimensions.
    * 
    * @example
    * ["account"]
@@ -472,7 +472,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * The list of measure definitions for aggregation.
+   * The list of aggregation metric definitions.
    * 
    * @example
    * [{"Function":"COUNT","Field":"account","Alias":"execution_count","Percentile":95,"Filter":{"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}}]
@@ -480,7 +480,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   measures?: AggregateAuditLogsRequestMeasures[];
   /**
    * @remarks
-   * The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+   * The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
    * 
    * @example
    * opaque-token-from-previous-response
@@ -488,7 +488,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+   * The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
    * 
    * @example
    * rn-example
@@ -504,7 +504,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   orderBy?: AggregateAuditLogsRequestOrderBy[];
   /**
    * @remarks
-   * The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+   * The region ID of the instance. The request uses the RDS endpoint of this region.
    * 
    * This parameter is required.
    * 
@@ -532,7 +532,7 @@ export class AggregateAuditLogsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The configuration for time bucket aggregation.
+   * The time bucket aggregation configuration.
    * 
    * @example
    * {"Field":"account","Interval":"1h","Alias":"execution_count"}
