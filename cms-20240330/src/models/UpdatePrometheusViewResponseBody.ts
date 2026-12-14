@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdatePrometheusViewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the Prometheus view graph instance.
+   * The graph instance ID of the Prometheus view.
    * 
    * @example
    * rw-xxxxxx

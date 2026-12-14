@@ -22,7 +22,7 @@ export class ListIncidentsResponseBody extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxx
+   * aW5jaWRlbnQtbmV4dC1wYWdlLTI=
    */
   nextToken?: string;
   /**

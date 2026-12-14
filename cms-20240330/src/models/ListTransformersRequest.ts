@@ -6,8 +6,8 @@ export class ListTransformersRequest extends $dara.Model {
   /**
    * @remarks
    * The sort order of the returned versions. Valid values:
-   * asc: Ascending order. 
-   * desc: Descending order.
+   * - asc: Ascending order. 
+   * - desc: Descending order.
    * 
    * @example
    * asc
@@ -15,7 +15,7 @@ export class ListTransformersRequest extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * Specifies whether the event transformer is enabled.
+   * Specifies whether the event processing flow is enabled.
    * 
    * @example
    * false
@@ -23,7 +23,7 @@ export class ListTransformersRequest extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -34,12 +34,12 @@ export class ListTransformersRequest extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxxx
+   * OCAQV0pBqldexv7EidbIZw==
    */
   nextToken?: string;
   /**
    * @remarks
-   * The field by which to sort the results.
+   * The sort field.
    * 
    * @example
    * id
@@ -47,7 +47,7 @@ export class ListTransformersRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The ID of the event transformer.
+   * The ID of the event processing flow.
    * 
    * @example
    * 1123123123123
@@ -55,10 +55,10 @@ export class ListTransformersRequest extends $dara.Model {
   transformerId?: string;
   /**
    * @remarks
-   * The name of the event transformer.
+   * The name of the event processing flow.
    * 
    * @example
-   * Test event transformer
+   * Test processing flow
    */
   transformerName?: string;
   /**

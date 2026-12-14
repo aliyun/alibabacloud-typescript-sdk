@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetThreadDataRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of session data records to return. Maximum value: 100.
+   * The maximum number of session data items to return. Maximum value: 100.
    * 
    * @example
    * 1
@@ -16,7 +16,7 @@ export class GetThreadDataRequest extends $dara.Model {
    * The pagination cursor.
    * 
    * @example
-   * xxxxxxxxxx
+   * thread-next-page-2
    */
   nextToken?: string;
   static names(): { [key: string]: string } {

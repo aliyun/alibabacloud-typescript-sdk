@@ -32,7 +32,7 @@ export class ListIncidentsRequest extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxxx
+   * aW5jaWRlbnQtbmV4dC1wYWdlLTI=
    */
   nextToken?: string;
   /**
@@ -61,7 +61,7 @@ export class ListIncidentsRequest extends $dara.Model {
   participant?: string;
   /**
    * @remarks
-   * The ID of the backup plan.
+   * The backup plan ID.
    * 
    * @example
    * 1300000107
@@ -85,7 +85,7 @@ export class ListIncidentsRequest extends $dara.Model {
   resourceDomain?: string;
   /**
    * @remarks
-   * The ID of the resource entity.
+   * The resource entity ID.
    * 
    * @example
    * i-bp1234567890abcdef
@@ -133,10 +133,10 @@ export class ListIncidentsRequest extends $dara.Model {
   severity?: string;
   /**
    * @remarks
-   * The Solutions description.
+   * The solution description.
    * 
    * @example
-   * Recovered after restarting the service
+   * Normal operation is restored after restarting the service
    */
   solution?: string;
   /**
@@ -152,12 +152,12 @@ export class ListIncidentsRequest extends $dara.Model {
    * The collector state.
    * 
    * @example
-   * None
+   * triggered
    */
   state?: string;
   /**
    * @remarks
-   * The array of tags.
+   * The tag array.
    * 
    * @example
    * [{"key":"biz_line","value":"02 Cloud Payment Gateway"}]
@@ -181,7 +181,7 @@ export class ListIncidentsRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The name of the workspace.
+   * The workspace name.
    * 
    * This parameter is required.
    * 

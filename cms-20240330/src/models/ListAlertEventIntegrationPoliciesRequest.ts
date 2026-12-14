@@ -16,7 +16,7 @@ export class ListAlertEventIntegrationPoliciesRequest extends $dara.Model {
    * The name of the integration.
    * 
    * @example
-   * IntegrationName
+   * Integration name
    */
   alertEventIntegrationPolicyName?: string;
   /**
@@ -26,7 +26,7 @@ export class ListAlertEventIntegrationPoliciesRequest extends $dara.Model {
    * - **asc**: Ascending order.
    * - **desc**: Descending order.
    * 
-   * > A forward query indicates that the results are sorted in ascending order of time.
+   * > A forward query indicates that the results are sorted in ascending chronological order.
    * 
    * @example
    * asc
@@ -53,7 +53,7 @@ export class ListAlertEventIntegrationPoliciesRequest extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxxx
+   * OCAQV0pBqldexv7EidbIZw==
    */
   nextToken?: string;
   /**

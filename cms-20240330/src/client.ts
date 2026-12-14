@@ -24,6 +24,7 @@ export default class Client extends OpenApi {
       'ap-northeast-2': "metrics.ap-northeast-2.aliyuncs.com",
       'ap-northeast-1': "metrics.ap-northeast-1.aliyuncs.com",
       'ap-southeast-1': "metrics.ap-southeast-1.aliyuncs.com",
+      'ap-southeast-2': "metrics.ap-southeast-2.aliyuncs.com",
       'ap-southeast-3': "metrics.ap-southeast-3.aliyuncs.com",
       'ap-southeast-5': "metrics.ap-southeast-5.aliyuncs.com",
       'ap-southeast-6': "metrics.ap-southeast-6.aliyuncs.com",
@@ -36,6 +37,8 @@ export default class Client extends OpenApi {
       'cn-shanghai': "metrics.cn-shanghai.aliyuncs.com",
       'cn-hongkong': "metrics.cn-hongkong.aliyuncs.com",
       'cn-shenzhen': "metrics.cn-shenzhen.aliyuncs.com",
+      'cn-nanjing': "metrics.cn-nanjing.aliyuncs.com",
+      'cn-fuzhou': "metrics.cn-fuzhou.aliyuncs.com",
       'cn-chengdu': "metrics.cn-chengdu.aliyuncs.com",
       'cn-guangzhou': "metrics.cn-guangzhou.aliyuncs.com",
       'cn-huhehaote': "metrics.cn-huhehaote.aliyuncs.com",
@@ -43,8 +46,10 @@ export default class Client extends OpenApi {
       'us-southeast-1': "metrics.us-southeast-1.aliyuncs.com",
       'eu-west-1': "metrics.eu-west-1.aliyuncs.com",
       'eu-west-2': "metrics.eu-west-2.aliyuncs.com",
+      'eu-west-3': "metrics.eu-west-3.aliyuncs.com",
       'eu-central-1': "metrics.eu-central-1.aliyuncs.com",
       'us-east-1': "metrics.us-east-1.aliyuncs.com",
+      'sa-east-1': "metrics.sa-east-1.aliyuncs.com",
       'us-west-1': "metrics.us-west-1.aliyuncs.com",
       'na-south-1': "metrics.na-south-1.aliyuncs.com",
       'me-east-1': "metrics.me-east-1.aliyuncs.com",
@@ -8855,7 +8860,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of cached event tag values.
+   * Queries a list of cached event tag values.
    * 
    * @param request - ListEventLabelCacheValuesRequest
    * @param headers - map
@@ -8900,7 +8905,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of cached event tag values.
+   * Queries a list of cached event tag values.
    * 
    * @param request - ListEventLabelCacheValuesRequest
    * @returns ListEventLabelCacheValuesResponse
@@ -8912,10 +8917,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the incident list.
+   * Queries the list of incidents.
    * 
    * @remarks
-   * Queries the incident list.
+   * Queries the list of incidents.
    * 
    * @param request - ListIncidentsRequest
    * @param headers - map
@@ -9036,10 +9041,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the incident list.
+   * Queries the list of incidents.
    * 
    * @remarks
-   * Queries the incident list.
+   * Queries the list of incidents.
    * 
    * @param request - ListIncidentsRequest
    * @returns ListIncidentsResponse
@@ -10714,7 +10719,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries event transformers.
+   * Queries event processing flows.
    * 
    * @param request - ListTransformersRequest
    * @param headers - map
@@ -10775,7 +10780,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries event transformers.
+   * Queries event processing flows.
    * 
    * @param request - ListTransformersRequest
    * @returns ListTransformersResponse
@@ -10921,6 +10926,75 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listUserNotifyHistoriesWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+   * 
+   * @remarks
+   * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+   * 
+   * @param tmpReq - ListWorkspaceAddonReleasesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListWorkspaceAddonReleasesResponse
+   */
+  async listWorkspaceAddonReleasesWithOptions(workspace: string, tmpReq: $_model.ListWorkspaceAddonReleasesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListWorkspaceAddonReleasesResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListWorkspaceAddonReleasesShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.addonName)) {
+      request.addonNameShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.addonName, "addonName", "simple");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.addonNameShrink)) {
+      query["addonName"] = request.addonNameShrink;
+    }
+
+    if (!$dara.isNull(request.envType)) {
+      query["envType"] = request.envType;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListWorkspaceAddonReleases",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/workspaces/${$dara.URL.percentEncode(workspace)}/addon-releases`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListWorkspaceAddonReleasesResponse>(await this.callApi(params, req, runtime), new $_model.ListWorkspaceAddonReleasesResponse({}));
+  }
+
+  /**
+   * Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+   * 
+   * @remarks
+   * Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+   * 
+   * @param request - ListWorkspaceAddonReleasesRequest
+   * @returns ListWorkspaceAddonReleasesResponse
+   */
+  async listWorkspaceAddonReleases(workspace: string, request: $_model.ListWorkspaceAddonReleasesRequest): Promise<$_model.ListWorkspaceAddonReleasesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listWorkspaceAddonReleasesWithOptions(workspace, request, headers, runtime);
   }
 
   /**
@@ -12971,10 +13045,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改托管 Collector 实例
+   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @remarks
-   * 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @param request - UpdateManagedCollectorRequest
    * @param headers - map
@@ -13039,10 +13113,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 修改托管 Collector 实例
+   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @remarks
-   * 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+   * Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
    * 
    * @param request - UpdateManagedCollectorRequest
    * @returns UpdateManagedCollectorResponse

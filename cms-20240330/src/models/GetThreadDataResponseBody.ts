@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   /**
    * @remarks
-   * The list of invoked agents.
+   * The list of called agents.
    */
   agents?: { [key: string]: any }[];
   /**
@@ -49,7 +49,7 @@ export class GetThreadDataResponseBodyDataMessages extends $dara.Model {
   parentCallId?: string;
   /**
    * @remarks
-   * The role of the message initiator.
+   * The role that initiated the message.
    * 
    * @example
    * user
@@ -160,7 +160,7 @@ export class GetThreadDataResponseBodyData extends $dara.Model {
   messages?: GetThreadDataResponseBodyDataMessages[];
   /**
    * @remarks
-   * The request ID of the current message request.
+   * The ID of the current message request.
    * The first request ID in the root data.
    * 
    * @example
@@ -169,7 +169,7 @@ export class GetThreadDataResponseBodyData extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The trace ID of the current message request.
+   * The ID of the current message request.
    * The first trace ID in the root data.
    * 
    * @example
@@ -231,7 +231,7 @@ export class GetThreadDataResponseBody extends $dara.Model {
    * The pagination cursor.
    * 
    * @example
-   * xxxxxxxxx
+   * thread-next-page-2
    */
   nextToken?: string;
   /**

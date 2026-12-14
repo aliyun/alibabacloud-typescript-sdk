@@ -13,7 +13,7 @@ export class ListDigitalEmployeeSkillsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page. A null value indicates that no additional pages are available.
+   * The token for the next page. A null value indicates that no more pages are available.
    * 
    * @example
    * sjC5rekx93Ew7K7VcmI3wkBZBYQ-GphB2ilQu3zJCGxoZuicwyJznfo2riTjr-lq

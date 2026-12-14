@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RenderAlertMetricResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The input metric ID used to confirm the request source.
+   * The input metric ID used to identify the request source.
    * 
    * @example
    * metric-group-123
@@ -13,7 +13,7 @@ export class RenderAlertMetricResponseBody extends $dara.Model {
   alertMetricId?: string;
   /**
    * @remarks
-   * The rendered complete query expression that can be directly executed.
+   * The fully rendered query expression that can be directly executed.
    * 
    * @example
    * avg(container_cpu_usage_seconds_total{instance="i-abc123", region="cn-hangzhou"}) by (pod)

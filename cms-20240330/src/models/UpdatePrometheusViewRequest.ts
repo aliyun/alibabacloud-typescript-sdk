@@ -21,7 +21,7 @@ export class UpdatePrometheusViewRequestPrometheusInstances extends $dara.Model 
   regionId?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 16727123456789
@@ -55,7 +55,7 @@ export class UpdatePrometheusViewRequestPrometheusInstances extends $dara.Model 
 export class UpdatePrometheusViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+   * The authentication-free read policy, which supports IP address ranges and VPC IDs.
    * 
    * @example
    * {
@@ -68,8 +68,6 @@ export class UpdatePrometheusViewRequest extends $dara.Model {
    *     "vpc-xx2"
    *   ]
    * }
-   * 
-   * @deprecated
    */
   authFreeReadPolicy?: string;
   /**
@@ -78,8 +76,6 @@ export class UpdatePrometheusViewRequest extends $dara.Model {
    * 
    * @example
    * true
-   * 
-   * @deprecated
    */
   enableAuthFreeRead?: boolean;
   /**

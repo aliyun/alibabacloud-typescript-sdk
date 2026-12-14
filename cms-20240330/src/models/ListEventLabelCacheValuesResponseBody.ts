@@ -13,7 +13,7 @@ export class ListEventLabelCacheValuesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The unique identifier of the request, used for troubleshooting.
+   * The unique identifier of the request, which is used for troubleshooting.
    * 
    * @example
    * 8FDE2569-626B-5176-9844-28877A*****
@@ -21,7 +21,7 @@ export class ListEventLabelCacheValuesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of all matching tag values.
+   * The list of all matched tag values.
    */
   values?: string[];
   static names(): { [key: string]: string } {

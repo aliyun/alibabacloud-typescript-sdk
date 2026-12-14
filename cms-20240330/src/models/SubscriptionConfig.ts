@@ -8,9 +8,6 @@ export class SubscriptionConfig extends $dara.Model {
   /**
    * @remarks
    * The event content filtering conditions.
-   * 
-   * @example
-   * {}
    */
   filterSetting?: FilterSetting;
   /**
@@ -26,9 +23,6 @@ export class SubscriptionConfig extends $dara.Model {
   /**
    * @remarks
    * The cross-workspace event routing (global subscription) settings.
-   * 
-   * @example
-   * {}
    */
   workspaceFilterSetting?: WorkspaceFilterSetting;
   static names(): { [key: string]: string } {

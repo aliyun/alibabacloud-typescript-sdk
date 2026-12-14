@@ -6,22 +6,31 @@ import { AlertTargetConflictFailure } from "./AlertTargetConflictFailure";
 export class AlertTargetConflictDetection extends $dara.Model {
   /**
    * @remarks
-   * ISO 8601 格式，包含时区；检测成功或失败的结束时间，运行中为空。
+   * The time when the detection succeeded or failed, in ISO 8601 format with time zone. This field is empty while the detection is running.
+   * 
+   * @example
+   * 2026-11-17T17:02:07+08:00
    */
   completedAt?: string;
   /**
    * @remarks
-   * 最近一次检测的不透明标识，不是查询任意历史任务的凭据。
+   * The opaque identifier of the most recent detection. This is not a credential for querying arbitrary historical tasks.
+   * 
+   * @example
+   * det-20261117-0001
    */
   detectionId?: string;
   /**
    * @remarks
-   * 允许同一身份被重复评估，不等于最终去重对象数。
+   * The number of evaluations. The same identity can be evaluated multiple times, so this value does not equal the final number of deduplicated objects.
+   * 
+   * @example
+   * 256
    */
   evaluatedCount?: number;
   /**
    * @remarks
-   * 失败时返回安全码和通用说明；不包含 SQL、原始配置、凭证或解析 cause，其他状态可为空。
+   * The sanitized failure description. When a failure occurs, a security code and a general description are returned. This does not include SQL statements, raw configurations, credentials, or parsed causes. This field can be empty for other states.
    * 
    * **if can be null:**
    * true
@@ -29,37 +38,66 @@ export class AlertTargetConflictDetection extends $dara.Model {
   failure?: AlertTargetConflictFailure;
   /**
    * @remarks
-   * READ_AND_COMPARE：读取与比较；FINALIZE：冻结结果并汇总；PUBLISH：原子发布。排队时可为空。
+   * The detection phase. Valid values:
+   * - READ_AND_COMPARE: Read and compare.
+   * - FINALIZE: Freeze results and summarize.
+   * - PUBLISH: Atomic publishing.
+   * This field can be empty when the detection is queued.
+   * 
+   * @example
+   * PUBLISH
    */
   phase?: string;
   /**
    * @remarks
-   * 进度计数，不是独立对象总量，不用于计算精确百分比。
+   * The progress count of processed source rows. This is not the total number of independent objects and cannot be used to calculate an exact percentage.
+   * 
+   * @example
+   * 128
    */
   processedRows?: number;
   /**
    * @remarks
-   * ISO 8601 格式，包含时区；表示持久接纳时间，不表示已开始读取。
+   * The time when the detection was persistently accepted, in ISO 8601 format with time zone. This does not indicate that reading has started.
+   * 
+   * @example
+   * 2026-11-17T17:00:02+08:00
    */
   queuedAt?: string;
   /**
    * @remarks
-   * ISO 8601 格式，包含时区；读取未完成时为空。
+   * The time when reading was completed, in ISO 8601 format with time zone. This field is empty if reading is not completed.
+   * 
+   * @example
+   * 2026-11-17T17:02:07+08:00
    */
   readCompletedAt?: string;
   /**
    * @remarks
-   * ISO 8601 格式，包含时区；不是整户一致性快照时间。
+   * The time when reading started, in ISO 8601 format with time zone. This is not the account-wide consistency snapshot time.
+   * 
+   * @example
+   * 2026-11-17T17:00:02+08:00
    */
   readStartedAt?: string;
   /**
    * @remarks
-   * ISO 8601 格式，包含时区；尚未开始时为空。
+   * The time when the detection started, in ISO 8601 format with time zone. This field is empty if the detection has not started.
+   * 
+   * @example
+   * 2026-11-17T17:00:02+08:00
    */
   startedAt?: string;
   /**
    * @remarks
-   * QUEUED：已持久接纳；RUNNING：检测中；SUCCESS：完整检测并发布成功，不表示无冲突；FAILED：检测失败，上次成功结果保持不变。
+   * The detection status. Valid values:
+   * - QUEUED: Persistently accepted.
+   * - RUNNING: Detection in progress.
+   * - SUCCESS: Full detection and successful publishing. This does not indicate the absence of conflicts.
+   * - FAILED: Detection failed. The previous successful result remains unchanged.
+   * 
+   * @example
+   * SUCCESS
    */
   state?: string;
   static names(): { [key: string]: string } {

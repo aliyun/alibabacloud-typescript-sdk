@@ -22,7 +22,7 @@ export class ListAlertEventIntegrationPoliciesResponseBody extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxx
+   * OCAQV0pBqldexv7EidbIZw==
    */
   nextToken?: string;
   /**

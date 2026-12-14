@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateManagedCollectorRequestTelemetry extends $dara.Model {
   /**
    * @remarks
-   * 是否向指定客户 SLS Project 投递 Collector 自监控日志和指标。true 表示开启，false 表示关闭。
+   * Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. Valid values:
+   * - true: Enabled.
+   * - false: Disabled.
    * 
    * @example
    * false
@@ -13,7 +15,7 @@ export class UpdateManagedCollectorRequestTelemetry extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * 客户自监控日志和指标的目标 SLS Project 名称。开启投递时使用当前账号下已存在、已授权的 Project。
+   * The name of the destination SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
    * 
    * @example
    * collector-telemetry-example
@@ -21,7 +23,7 @@ export class UpdateManagedCollectorRequestTelemetry extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * 自监控目标 SLS Project 所在的地域 ID；应与指定 Project 的实际地域一致。
+   * The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.
    * 
    * @example
    * cn-shanghai
@@ -55,7 +57,7 @@ export class UpdateManagedCollectorRequestTelemetry extends $dara.Model {
 export class UpdateManagedCollectorRequest extends $dara.Model {
   /**
    * @remarks
-   * 幂等令牌，非预检的创建和修改请求须提供。长度为 1 至 64 个可见 ASCII 字符；同一请求重试时沿用原值，不同配置变更使用新值。
+   * The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.
    * 
    * @example
    * collector-create-20261210-001
@@ -63,7 +65,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Collector 开源版本号。可选值由当前地域的 ListManagedCollectorRuntimeVersions 返回；切换版本时同时提交与目标版本匹配的完整 configYaml。
+   * The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.
    * 
    * @example
    * 0.165.0
@@ -71,7 +73,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   collectorVersion?: string;
   /**
    * @remarks
-   * 该版本 Collector 使用的完整原生 YAML 字符串，UTF-8 编码不超过 256 KiB。OTLP receiver 协议须与选定的 protocols 一致；Trace pipeline 可引用平台注入的 otlp_grpc/arms exporter。
+   * The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
    * 
    * @example
    * receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n
@@ -79,7 +81,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   configYaml?: string;
   /**
    * @remarks
-   * 是否仅执行管控预检。true 只返回预检结果，不创建或更新实例；false 受理实际变更，默认 false。
+   * Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.
    * 
    * @example
    * false
@@ -87,7 +89,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * 并发校验的实例修订号。先调用 GetManagedCollector 取得 collector.revision，再将该值原样传入；修订不匹配时本次修改不会受理。
+   * The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.
    * 
    * @example
    * 1
@@ -95,7 +97,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * 已开启的 OTLP 接收协议集合，可包含 grpc 和 http，分别对应 4317、4318 端口。
+   * The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
    * 
    * @example
    * ["grpc", "http"]
@@ -103,7 +105,7 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   protocols?: string[];
   /**
    * @remarks
-   * 是否恢复上一版运行配置。true 时不与 collectorVersion、configYaml、protocols 或 tlsSecretRef 的新值同时提交；默认 false。
+   * Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.
    * 
    * @example
    * false
@@ -111,12 +113,12 @@ export class UpdateManagedCollectorRequest extends $dara.Model {
   restorePrevious?: boolean;
   /**
    * @remarks
-   * Collector 自监控日志和指标向客户 SLS Project 投递的配置或结果。
+   * The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.
    */
   telemetry?: UpdateManagedCollectorRequestTelemetry;
   /**
    * @remarks
-   * 已授权的 OTLP 接收端双向 TLS 凭证引用名称。使用平台可解析的引用，不在本参数中提交证书或私钥正文。
+   * The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
    * 
    * @example
    * collector-tls

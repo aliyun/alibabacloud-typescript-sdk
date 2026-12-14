@@ -6,7 +6,7 @@ import { TransformerForView } from "./TransformerForView";
 export class ListTransformersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -17,7 +17,7 @@ export class ListTransformersResponseBody extends $dara.Model {
    * The pagination token.
    * 
    * @example
-   * xxxxxxxxxx
+   * OCAQV0pBqldexv7EidbIZw==
    */
   nextToken?: string;
   /**
@@ -30,7 +30,7 @@ export class ListTransformersResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of event transformers.
+   * The list of event processing flows.
    */
   transformerList?: TransformerForView[];
   static names(): { [key: string]: string } {
