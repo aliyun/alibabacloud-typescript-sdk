@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListServerLockResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the domain name.
+   * The domain name instance ID.
    * 
    * @example
    * S20190N1DAI4****
@@ -21,7 +21,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2030-07-10 17:37:36
@@ -37,7 +37,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the domain name was last modified.
+   * The last modification time.
    * 
    * @example
    * 2022-02-19 16:40:38
@@ -45,7 +45,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The instance ID of the domain name for which the registry lock is enabled.
+   * The registry lock instance ID.
    * 
    * @example
    * S2021591IQ28****
@@ -53,7 +53,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   lockInstanceId?: string;
   /**
    * @remarks
-   * The ID of the product to which the domain name with the registry lock enabled belongs.
+   * The ID of the lock product.
    * 
    * @example
    * 1807**
@@ -61,7 +61,11 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   lockProductId?: string;
   /**
    * @remarks
-   * The status of the registry lock.
+   * The registry lock status. Valid values:
+   * 
+   * - 1: Not enabled.
+   * - 2: Enabled.
+   * - 3: Disabled.
    * 
    * @example
    * 2
@@ -69,7 +73,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   serverLockStatus?: string;
   /**
    * @remarks
-   * The start time.
+   * The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2021-07-10 17:37:36
@@ -77,7 +81,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the Alibaba Cloud user.
    * 
    * @example
    * 121000000****
@@ -125,7 +129,7 @@ export class ListServerLockResponseBodyData extends $dara.Model {
 export class ListServerLockResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The current page number of the domain name list.
    * 
    * @example
    * 0
@@ -133,12 +137,12 @@ export class ListServerLockResponseBody extends $dara.Model {
   currentPageNum?: number;
   /**
    * @remarks
-   * The response parameters.
+   * The domain name list.
    */
   data?: ListServerLockResponseBodyData[];
   /**
    * @remarks
-   * Indicates whether the current page is followed by a page.
+   * Indicates whether a next page exists.
    * 
    * @example
    * false
@@ -154,7 +158,7 @@ export class ListServerLockResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Indicates whether the current page is preceded by a page.
+   * Indicates whether a previous page exists.
    * 
    * @example
    * false
@@ -170,7 +174,7 @@ export class ListServerLockResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of domain name records.
    * 
    * @example
    * 2
@@ -178,7 +182,7 @@ export class ListServerLockResponseBody extends $dara.Model {
   totalItemNum?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages in the domain name list.
    * 
    * @example
    * 1

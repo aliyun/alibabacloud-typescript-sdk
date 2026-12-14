@@ -13,9 +13,7 @@ export class QueryTaskDetailListRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The domain name instance ID.
-   * 
-   * > You can call <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) to query the domain name instance ID.
+   * The domain name instance ID. You can obtain the domain name instance ID by calling the <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) operation.
    * 
    * @example
    * S20179H1BBI9test
@@ -23,7 +21,7 @@ export class QueryTaskDetailListRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language of the error message returned by the operation. Valid values:
+   * The language of the error message returned by the API. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -55,7 +53,7 @@ export class QueryTaskDetailListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The task number. This is the TaskNo value returned by a successfully executed task.
+   * The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.
    * 
    * This parameter is required.
    * 
@@ -66,7 +64,7 @@ export class QueryTaskDetailListRequest extends $dara.Model {
   /**
    * @remarks
    * The task status. Valid values:
-   * - **0**: Waiting to be executed.
+   * - **0**: Pending.
    * - **1**: Executing.
    * - **2**: Successful.
    * - **3**: Failed.
@@ -77,7 +75,7 @@ export class QueryTaskDetailListRequest extends $dara.Model {
   taskStatus?: number;
   /**
    * @remarks
-   * The user IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TransferInCheckMailTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the error message returned by the operation. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 

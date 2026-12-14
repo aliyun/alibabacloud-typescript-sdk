@@ -13,7 +13,7 @@ export class CheckDomainSunriseClaimResponseBody extends $dara.Model {
   claimKey?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * BA7A4FD4-EB9A-4A20-BB0C-9AEB15634DC1

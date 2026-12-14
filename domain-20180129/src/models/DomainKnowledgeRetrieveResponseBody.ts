@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DomainKnowledgeRetrieveResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.
+   * The score of the retrieved text. A higher score indicates a more relevant result.
    * 
    * @example
    * 0.6
@@ -13,18 +13,18 @@ export class DomainKnowledgeRetrieveResponseBodyData extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * La source des résultats récupérés.
+   * Source of retrieve results.
    * 
    * @example
-   * Base de connaissances de l\\"activité nationale
+   * Domestic Business Knowledge Base
    */
   source?: string;
   /**
    * @remarks
-   * Le texte récupéré.
+   * Retrieved text.
    * 
    * @example
-   * Sur le site national d\\"Alibaba Cloud, le renouvellement de nom de domaine peut être effectué via les méthodes suivantes
+   * On Alibaba Cloud\"s domestic website, domain name renewal can be done through the following methods.
    */
   text?: string;
   static names(): { [key: string]: string } {
@@ -55,12 +55,12 @@ export class DomainKnowledgeRetrieveResponseBodyData extends $dara.Model {
 export class DomainKnowledgeRetrieveResponseBody extends $dara.Model {
   /**
    * @remarks
-   * La liste des résultats récupérés.
+   * The list of retrieve result.
    */
   data?: DomainKnowledgeRetrieveResponseBodyData[];
   /**
    * @remarks
-   * L\\"identifiant de la requête.
+   * Id of the request
    * 
    * @example
    * 019FABCB-6C7D-18FE-AA42-922BFC9555D9

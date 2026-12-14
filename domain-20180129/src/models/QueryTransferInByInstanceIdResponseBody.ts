@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -13,7 +13,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Mailbox to which the domain name transfer-in confirmation email was sent.
+   * The email address to which the domain name transfer-in confirmation email is sent.
    * 
    * @example
    * username@example.com
@@ -21,7 +21,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * The expiration time of the domain name transfer-in.
+   * The time when the domain name transfer-in expires. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2018-03-28 00:41:42
@@ -29,7 +29,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   expirationDate?: string;
   /**
    * @remarks
-   * The UNIX timestamp indicating when the transfer-in expires.
+   * The timestamp when the transfer-in expires.
    * 
    * @example
    * 1514428524669
@@ -37,7 +37,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   expirationDateLong?: number;
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * @example
    * S20181T0WLI85212
@@ -45,7 +45,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The update time of the transfer-in information.
+   * The time when the transfer-in information was updated. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2018-03-28 00:41:42
@@ -53,7 +53,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   modificationDate?: string;
   /**
    * @remarks
-   * The UNIX timestamp indicating when the transfer-in information was updated.
+   * The timestamp when the transfer-in information was updated.
    * 
    * @example
    * 1514428524669
@@ -61,7 +61,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   modificationDateLong?: number;
   /**
    * @remarks
-   * Indicates whether email verification is required.
+   * Specifies whether email verification is required.
    * 
    * @example
    * true
@@ -69,10 +69,10 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   needMailCheck?: boolean;
   /**
    * @remarks
-   * Progress bar chart type for the transfer procedure. Valid values:  
-   * - **0**: Both email verification and naming review are required;  
-   * - **1**: Email verification is required, but naming review is not;  
-   * - **2**: Naming review is required, but email verification is not;  
+   * The type of the progress bar for the transfer process. Valid values:
+   * - **0**: Both email verification and naming review are required.
+   * - **1**: Email verification is required, but naming review is not required.
+   * - **2**: Naming review is required, but email verification is not required.
    * - **3**: Neither email verification nor naming review is required.
    * 
    * @example
@@ -81,7 +81,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   progressBarType?: number;
   /**
    * @remarks
-   * Unique request access token.
+   * The ID of the request.
    * 
    * @example
    * AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60
@@ -89,14 +89,14 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The error code indicating the reason for transfer failure. Valid values:
-   * - **clientCancelled**: You canceled the domain transfer-in.
-   * - **clientRejected**: The original registrar rejected the domain transfer-in (or you performed a rejection operation through the original registrar).
-   * - **serverCancelled**: The domain name registry canceled the transfer.
-   * - **transferProhibited**: The domain is in a transfer-prohibited status.
-   * - **transferExpired**: You did not complete the required transfer confirmation within the validity period.
-   * - **nameVerificationFailed**: The domain naming review did not pass.
-   * - **transferSubmitted**: Another user has already submitted a transfer request for this domain.
+   * The error code for the failure cause when the transfer fails. Valid values:
+   * - **clientCancelled**: You canceled the domain name transfer-in.
+   * - **clientRejected**: The original domain name registrar rejected the domain name transfer-in, or you rejected the transfer-in through the original registrar.
+   * - **serverCancelled**: The registry canceled the transfer-in.
+   * - **transferProhibited**: The domain name is in the transfer-prohibited status.
+   * - **transferExpired**: You did not complete the transfer-in confirmation within the validity period.
+   * - **nameVerificationFailed**: The domain name failed the naming review.
+   * - **transferSubmitted**: Another user has already submitted a transfer-in request for the domain name.
    * 
    * @example
    * clientCancelled
@@ -104,7 +104,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   resultCode?: string;
   /**
    * @remarks
-   * The time when the transfer succeeded or failed.
+   * The time when the transfer succeeded or failed. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2018-03-28 00:41:42
@@ -112,7 +112,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   resultDate?: string;
   /**
    * @remarks
-   * The UNIX timestamp indicating when the transfer succeeded or failed.
+   * The timestamp when the transfer succeeded or failed.
    * 
    * @example
    * 1514428524669
@@ -120,22 +120,22 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   resultDateLong?: number;
   /**
    * @remarks
-   * Description of the failure reason when the transfer failed.
+   * The description of the failure cause when the transfer fails.
    * 
    * @example
-   * 您取消了此次域名转入
+   * You canceled this domain name transfer-in
    */
   resultMsg?: string;
   /**
    * @remarks
-   * Transfer status. Valid values:  
-   * - **INIT**: Transfer-in submitted;  
-   * - **AUTHORIZATION**: Authorization for transfer-in (email verification);  
-   * - **NAME_VERIFICATION**: Naming review;  
-   * - **PASSWORD_VERIFICATION**: Transfer password verification;  
-   * - **PENDING**: Transfer-in in progress;  
-   * - **SUCCESS**: Transfer-in succeeded;  
-   * - **FAIL**: Transfer-in failed.
+   * The transfer status. Valid values:
+   * - **INIT**: The transfer-in is submitted.
+   * - **AUTHORIZATION**: The transfer-in is authorized (email verification).
+   * - **NAME_VERIFICATION**: The naming review is in progress.
+   * - **PASSWORD_VERIFICATION**: The transfer authorization code is being verified.
+   * - **PENDING**: The transfer-in is being processed.
+   * - **SUCCESS**: The transfer-in succeeds.
+   * - **FAIL**: The transfer-in fails.
    * 
    * @example
    * SUCCESS
@@ -143,19 +143,19 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   simpleTransferInStatus?: string;
   /**
    * @remarks
-   * Detailed domain name transfer-in status. Valid values:  
-   * - **10**: Initial status;  
-   * - **11**: Email verification token link has been sent;  
-   * - **19**: Token link has been successfully verified;  
-   * - **20**: Naming review has been submitted;  
-   * - **21**: Naming review failed;  
-   * - **29**: Naming review succeeded;  
-   * - **31**: Transfer password is incorrect;  
-   * - **39**: Transfer-in submission succeeded;  
-   * - **50**: Customer canceled the transfer-in;  
-   * - **51**: Transfer-in failed;  
-   * - **52**: Transfer-in expired;  
-   * - **59**: Transfer-in succeeded.
+   * The detailed status of the domain name transfer-in. Valid values:
+   * - **10**: Initial status.
+   * - **11**: The email verification token link is sent.
+   * - **19**: The token link is verified.
+   * - **20**: The naming review is submitted.
+   * - **21**: The naming review fails.
+   * - **29**: The naming review succeeds.
+   * - **31**: The transfer authorization code is incorrect.
+   * - **39**: The transfer-in is successfully submitted.
+   * - **50**: The customer cancels the transfer-in.
+   * - **51**: The transfer-in fails.
+   * - **52**: The transfer-in expires.
+   * - **59**: The transfer-in succeeds.
    * 
    * @example
    * 11
@@ -163,7 +163,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * Transfer request submission time.
+   * The time when the transfer request was submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2018-03-28 00:41:42
@@ -171,7 +171,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   submissionDate?: string;
   /**
    * @remarks
-   * UNIX timestamp of the transfer request submission time.
+   * The timestamp when the transfer request was submitted.
    * 
    * @example
    * 1514428524669
@@ -179,7 +179,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   submissionDateLong?: number;
   /**
    * @remarks
-   * Time when the transfer password was successfully submitted.
+   * The time when the transfer authorization code was successfully submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2018-03-28 00:41:42
@@ -187,7 +187,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   transferAuthorizationCodeSubmissionDate?: string;
   /**
    * @remarks
-   * UNIX timestamp of the time when the transfer password was successfully submitted.
+   * The timestamp when the transfer authorization code was successfully submitted.
    * 
    * @example
    * 1514428524669
@@ -195,7 +195,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   transferAuthorizationCodeSubmissionDateLong?: number;
   /**
    * @remarks
-   * User ID.
+   * The user ID.
    * 
    * @example
    * 123456
@@ -203,7 +203,7 @@ export class QueryTransferInByInstanceIdResponseBody extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * Indicates whether the registrant\\"s mailbox was scraped from WHOIS. When the domain transfer-in is in the authorization (email verification) phase and this field is **false**, it means the registrant\\"s mailbox was not obtained via WHOIS scraping, and manual processing is required.
+   * Specifies whether the email address of the domain name registrant is obtained through WHOIS lookup. If the domain name transfer-in is in the authorization (email verification) stage and this field is set to **false**, the email address of the domain name registrant is not obtained through WHOIS lookup, and manual processing is required.
    * 
    * @example
    * true

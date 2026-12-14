@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForApplyQuickTransferOutOpenlyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * D200000-C0B9-4CD3-B92A-9B44A000000

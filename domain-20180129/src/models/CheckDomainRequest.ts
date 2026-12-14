@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -15,11 +15,11 @@ export class CheckDomainRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Operation command. Valid values:  
-   * - **create**: Purchase.  
-   * - **renew**: Renewal.  
-   * - **transfer**: Transfer-in.  
-   * - **restore**: Redeem.
+   * The operation command. Valid values:
+   * - **create**: Registration.
+   * - **renew**: Renewal.
+   * - **transfer**: Transfer-in.
+   * - **restore**: Redemption.
    * 
    * @example
    * create
@@ -27,7 +27,7 @@ export class CheckDomainRequest extends $dara.Model {
   feeCommand?: string;
   /**
    * @remarks
-   * Currency type. Valid value: **USD** (US Dollar).
+   * The currency type. Valid value: **USD** (US dollar).
    * 
    * @example
    * USD
@@ -35,7 +35,7 @@ export class CheckDomainRequest extends $dara.Model {
   feeCurrency?: string;
   /**
    * @remarks
-   * Registration period in years. Unit: **year**. Valid range: **1** to **10** years.
+   * The purchase period in **years**. Valid values: **1** to **10**.
    * 
    * @example
    * 1
@@ -43,9 +43,9 @@ export class CheckDomainRequest extends $dara.Model {
   feePeriod?: number;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 

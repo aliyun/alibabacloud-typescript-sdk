@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForDeletingDnsHostResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 8fc97e44-837a-447d-ac61-ea28d2fe8a38

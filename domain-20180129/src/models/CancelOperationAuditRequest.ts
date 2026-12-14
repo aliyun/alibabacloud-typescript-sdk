@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelOperationAuditRequest extends $dara.Model {
   /**
    * @remarks
-   * The audit record ID. You can query the audit record ID by using the [QueryOperationAuditInfoList](https://help.aliyun.com/document_detail/172568.html) API.
+   * The ID of the audit record. You can call the [QueryOperationAuditInfoList](https://help.aliyun.com/document_detail/172568.html) operation to query the audit record ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CancelOperationAuditRequest extends $dara.Model {
   auditRecordId?: number;
   /**
    * @remarks
-   * The language of the error message returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 

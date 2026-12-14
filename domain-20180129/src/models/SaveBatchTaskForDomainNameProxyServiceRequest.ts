@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForDomainNameProxyServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * List of domain names, separated by commas (,).
+   * The list of domain names. Separate multiple domain names with commas (,).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class SaveBatchTaskForDomainNameProxyServiceRequest extends $dara.Model {
   domainName?: string[];
   /**
    * @remarks
-   * Language for error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -26,15 +26,18 @@ export class SaveBatchTaskForDomainNameProxyServiceRequest extends $dara.Model {
    */
   lang?: string;
   /**
+   * @remarks
+   * The type of the privacy service instance.
+   * 
    * @example
    * cnnicRegistryService
    */
   serviceType?: string;
   /**
    * @remarks
-   * Enabled or shutdown status. Valid values:
+   * Specifies whether to enable the service. Valid values:
    * - **true**: Enabled.
-   * - **false**: Shutdown.
+   * - **false**: Disabled.
    * 
    * This parameter is required.
    * 
@@ -44,7 +47,7 @@ export class SaveBatchTaskForDomainNameProxyServiceRequest extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

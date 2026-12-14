@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForCreatingDnsHostResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request ID.
+   * The unique request ID.
    * 
    * @example
    * 0F1B3547-BE50-4206-8F78-9540FFB85BC1
@@ -13,7 +13,7 @@ export class SaveSingleTaskForCreatingDnsHostResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * e9b8e8b4-7334-4548-9cec-c30b6891f292

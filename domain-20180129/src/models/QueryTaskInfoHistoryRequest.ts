@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTaskInfoHistoryRequest extends $dara.Model {
   /**
    * @remarks
-   * Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+   * The start time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
    * 
    * @example
    * 1522080000000
@@ -13,7 +13,7 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   beginCreateTime?: number;
   /**
    * @remarks
-   * Cursor for creation date (technical parameter).
+   * The cursor for the creation date. This is a technical parameter.
    * 
    * @example
    * 1522080000000
@@ -21,7 +21,7 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   createTimeCursor?: number;
   /**
    * @remarks
-   * End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.
+   * The end time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
    * 
    * @example
    * 1522080000000
@@ -29,11 +29,11 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   endCreateTime?: number;
   /**
    * @remarks
-   * Language for API error messages. Valid values:  
-   * - **zh**: Chinese  
-   * - **en**: English  
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
-   * Default value is **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
@@ -41,7 +41,7 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Page size.
+   * The number of entries per page.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Job cursor; pass in the job number from the corresponding page cursor during pagination (technical parameter).
+   * The task cursor. When you navigate to the next page, pass the task number from the cursor of the corresponding page. This is a technical parameter.
    * 
    * @example
    * aa634d3f-927e-4d17-9d2c-test
@@ -59,7 +59,7 @@ export class QueryTaskInfoHistoryRequest extends $dara.Model {
   taskNoCursor?: string;
   /**
    * @remarks
-   * User IP address, which can be set to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

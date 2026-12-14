@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.Model {
   /**
    * @remarks
-   * Job Creation Time.
+   * The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -13,7 +13,7 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   createTime?: string;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -21,15 +21,15 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   domainName?: string;
   /**
    * @remarks
-   * Result of task execution.
+   * The execution result of the task.
    * 
    * @example
-   * 执行成功
+   * Execution succeeded
    */
   errorMsg?: string;
   /**
    * @remarks
-   * Domain instance ID.
+   * The instance ID of the domain name.
    * 
    * @example
    * S1234456789
@@ -37,7 +37,7 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   instanceId?: string;
   /**
    * @remarks
-   * Task detail ID.
+   * The task detail ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-2342
@@ -45,7 +45,7 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   taskDetailNo?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-test
@@ -53,11 +53,11 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   taskNo?: string;
   /**
    * @remarks
-   * Task Status. Valid values:  
-   * - **WAITING_EXECUTE**: Waiting for execution.  
-   * - **EXECUTING**: Executing.  
-   * - **EXECUTE_SUCCESS**: Execution succeeded.  
-   * - **EXECUTE_FAILURE**: Execution failed.
+   * The task status. Valid values:
+   * - **WAITING_EXECUTE**: pending execution
+   * - **EXECUTING**: executing
+   * - **EXECUTE_SUCCESS**: succeeded
+   * - **EXECUTE_FAILURE**: failed
    * 
    * @example
    * EXECUTE_SUCCESS
@@ -65,11 +65,11 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   taskStatus?: string;
   /**
    * @remarks
-   * Job Status code. Valid values:  
-   * - **0**: Waiting to execute.  
-   * - **1**: Executing.  
-   * - **2**: Succeeded.  
-   * - **3**: Failed.
+   * The task status code. Valid values:
+   * - **0**: pending execution
+   * - **1**: executing
+   * - **2**: succeeded
+   * - **3**: failed
    * 
    * @example
    * 2
@@ -77,21 +77,21 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   taskStatusCode?: number;
   /**
    * @remarks
-   * Task Type. Valid values:  
-   * - **CHG_HOLDER**: Modify registrant information.  
-   * - **CHG_DNS**: Modify DNS.  
-   * - **SET_WHOIS_PROTECT**: Enable privacy protection.  
-   * - **UPDATE_ADMIN_CONTACT**: Modify administrative contact information.  
-   * - **UPDATE_BILLING_CONTACT**: Modify billing contact information.  
-   * - **UPDATE_TECH_CONTACT**: Modify technical contact information.  
-   * - **SET_UPDATE_PROHIBITED**: Enable domain name edit lock.  
-   * - **SET_TRANSFER_PROHIBITED**: Enable domain name transfer lock.  
-   * - **ORDER_ACTIVATE**: Create a registration order.  
-   * - **ORDER_RENEW**: Create a renewal order.  
-   * - **ORDER_REDEEM**: Create a redemption order.  
-   * - **CREATE_DNSHOST**: Create a DNS host.  
-   * - **UPDATE_DNSHOST**: Update a DNS host.  
-   * - **SYNC_DNSHOST**: Synchronize a DNS host.
+   * The node type. Valid values:
+   * - **CHG_HOLDER**: modify registrant information
+   * - **CHG_DNS**: modify DNS
+   * - **SET_WHOIS_PROTECT**: Settings for privacy protection
+   * - **UPDATE_ADMIN_CONTACT**: modify admin contact information
+   * - **UPDATE_BILLING_CONTACT**: modify billing contact information
+   * - **UPDATE_TECH_CONTACT**: modify tech contact information
+   * - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
+   * - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
+   * - **ORDER_ACTIVATE**: create registration order
+   * - **ORDER_RENEW**: create renewal order
+   * - **ORDER_REDEEM**: create redemption order
+   * - **CREATE_DNSHOST**: create DNS host
+   * - **UPDATE_DNSHOST**: update DNS host
+   * - **SYNC_DNSHOST**: DNS host synchronization
    * 
    * @example
    * CHG_DNS
@@ -99,15 +99,15 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   taskType?: string;
   /**
    * @remarks
-   * Description of the task type.
+   * The description of the task type.
    * 
    * @example
-   * 修改DNS
+   * Modify DNS
    */
   taskTypeDescription?: string;
   /**
    * @remarks
-   * Retry Count of job details.
+   * The number of retries for the task detail.
    * 
    * @example
    * 0
@@ -115,7 +115,7 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
   tryCount?: number;
   /**
    * @remarks
-   * The most recent task execution time.
+   * The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -167,7 +167,7 @@ export class QueryTaskDetailHistoryResponseBodyCurrentPageCursor extends $dara.M
 export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Model {
   /**
    * @remarks
-   * Creation time of the job.
+   * The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -175,7 +175,7 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   createTime?: string;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -183,15 +183,15 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   domainName?: string;
   /**
    * @remarks
-   * Result of task execution.
+   * The execution result of the task.
    * 
    * @example
-   * 域名有禁止更新锁
+   * The domain name has an update prohibition lock
    */
   errorMsg?: string;
   /**
    * @remarks
-   * Domain name instance ID.
+   * The instance ID of the domain name.
    * 
    * @example
    * S1234567890
@@ -199,7 +199,7 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   instanceId?: string;
   /**
    * @remarks
-   * Task detail number.
+   * The task detail ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-2424
@@ -207,7 +207,7 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   taskDetailNo?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-test
@@ -215,11 +215,11 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   taskNo?: string;
   /**
    * @remarks
-   * Task Status. Valid values:
-   * - **WAITING_EXECUTE**: Waiting for execution.
-   * - **EXECUTING**: Executing.
-   * - **EXECUTE_SUCCESS**: Succeeded.
-   * - **EXECUTE_FAILURE**: Failed.
+   * The task status. Valid values:
+   * - **WAITING_EXECUTE**: pending execution
+   * - **EXECUTING**: executing
+   * - **EXECUTE_SUCCESS**: succeeded
+   * - **EXECUTE_FAILURE**: failed
    * 
    * @example
    * EXECUTE_FAILURE
@@ -227,11 +227,11 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   taskStatus?: string;
   /**
    * @remarks
-   * Task status code. Valid values:
-   * - **0**: Waiting for execution.
-   * - **1**: Executing.
-   * - **2**: Succeeded.
-   * - **3**: Failed.
+   * The task status code. Valid values:
+   * - **0**: pending execution
+   * - **1**: executing
+   * - **2**: succeeded
+   * - **3**: failed
    * 
    * @example
    * 3
@@ -239,21 +239,21 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   taskStatusCode?: number;
   /**
    * @remarks
-   * Task Type. Valid values:
-   * - **CHG_HOLDER**: Modify registrant information.
-   * - **CHG_DNS**: Modify DNS.
-   * - **SET_WHOIS_PROTECT**: Enable privacy protection.
-   * - **UPDATE_ADMIN_CONTACT**: Modify administrator contact information.
-   * - **UPDATE_BILLING_CONTACT**: Modify billing contact information.
-   * - **UPDATE_TECH_CONTACT**: Modify technical contact information.
-   * - **SET_UPDATE_PROHIBITED**: Enable Edit Lock.
-   * - **SET_TRANSFER_PROHIBITED**: Enable transfer lock.
-   * - **ORDER_ACTIVATE**: Create a registration order.
-   * - **ORDER_RENEW**: Create a renewal order.
-   * - **ORDER_REDEEM**: Create a redemption order.
-   * - **CREATE_DNSHOST**: Create a DNS host.
-   * - **UPDATE_DNSHOST**: Update a DNS host.
-   * - **SYNC_DNSHOST**: Synchronize a DNS host.
+   * The node type. Valid values:
+   * - **CHG_HOLDER**: modify registrant information
+   * - **CHG_DNS**: modify DNS
+   * - **SET_WHOIS_PROTECT**: Settings for privacy protection
+   * - **UPDATE_ADMIN_CONTACT**: modify admin contact information
+   * - **UPDATE_BILLING_CONTACT**: modify billing contact information
+   * - **UPDATE_TECH_CONTACT**: modify tech contact information
+   * - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
+   * - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
+   * - **ORDER_ACTIVATE**: create registration order
+   * - **ORDER_RENEW**: create renewal order
+   * - **ORDER_REDEEM**: create redemption order
+   * - **CREATE_DNSHOST**: create DNS host
+   * - **UPDATE_DNSHOST**: update DNS host
+   * - **SYNC_DNSHOST**: DNS host synchronization
    * 
    * @example
    * CHG_DNS
@@ -261,15 +261,15 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   taskType?: string;
   /**
    * @remarks
-   * Task Type Description.
+   * The description of the task type.
    * 
    * @example
-   * 修改DNS
+   * Modify DNS
    */
   taskTypeDescription?: string;
   /**
    * @remarks
-   * Number of retries for the task details.
+   * The number of retries for the task detail.
    * 
    * @example
    * 5
@@ -277,7 +277,7 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
   tryCount?: number;
   /**
    * @remarks
-   * The most recent running time of the job details.
+   * The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -329,7 +329,7 @@ export class QueryTaskDetailHistoryResponseBodyNextPageCursor extends $dara.Mode
 export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the job.
+   * The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -345,10 +345,10 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The result of the job execution.
+   * The execution result of the task.
    * 
    * @example
-   * 域名有禁止更新锁
+   * The domain name has an update prohibition lock
    */
   errorMsg?: string;
   /**
@@ -361,7 +361,7 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Task detail number.
+   * The task detail ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-4234
@@ -369,7 +369,7 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   taskDetailNo?: string;
   /**
    * @remarks
-   * The job number.
+   * The task ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-test
@@ -377,11 +377,11 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   taskNo?: string;
   /**
    * @remarks
-   * Task Status. Valid values:  
-   * - **WAITING_EXECUTE**: Waiting for execution.  
-   * - **EXECUTING**: Executing.  
-   * - **EXECUTE_SUCCESS**: Execution succeeded.  
-   * - **EXECUTE_FAILURE**: Execution failed.
+   * The task status. Valid values:
+   * - **WAITING_EXECUTE**: pending execution
+   * - **EXECUTING**: executing
+   * - **EXECUTE_SUCCESS**: succeeded
+   * - **EXECUTE_FAILURE**: failed
    * 
    * @example
    * EXECUTE_FAILURE
@@ -389,11 +389,11 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   taskStatus?: string;
   /**
    * @remarks
-   * The job status code. Valid values:
-   * - **0**: Waiting for execution.
-   * - **1**: Executing.
-   * - **2**: Succeeded.
-   * - **3**: Failed.
+   * The task status code. Valid values:
+   * - **0**: pending execution
+   * - **1**: executing
+   * - **2**: succeeded
+   * - **3**: failed
    * 
    * @example
    * 3
@@ -401,21 +401,21 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   taskStatusCode?: number;
   /**
    * @remarks
-   * The task type. Valid values:
-   * - **CHG_HOLDER**: Modify registrant information.
-   * - **CHG_DNS**: Modify DNS settings.
-   * - **SET_WHOIS_PROTECT**: Enable privacy protection.
-   * - **UPDATE_ADMIN_CONTACT**: Update administrative contact information.
-   * - **UPDATE_BILLING_CONTACT**: Update billing contact information.
-   * - **UPDATE_TECH_CONTACT**: Update technical contact information.
-   * - **SET_UPDATE_PROHIBITED**: Enable the Edit Lock for the domain name.
-   * - **SET_TRANSFER_PROHIBITED**: Enable the transfer lock for the domain name.
-   * - **ORDER_ACTIVATE**: Create a registration order.
-   * - **ORDER_RENEW**: Create a renewal order.
-   * - **ORDER_REDEEM**: Create a redemption order.
-   * - **CREATE_DNSHOST**: Create a DNS host.
-   * - **UPDATE_DNSHOST**: Update a DNS host.
-   * - **SYNC_DNSHOST**: Synchronize a DNS host.
+   * The node type. Valid values:
+   * - **CHG_HOLDER**: modify registrant information
+   * - **CHG_DNS**: modify DNS
+   * - **SET_WHOIS_PROTECT**: Settings for privacy protection
+   * - **UPDATE_ADMIN_CONTACT**: modify admin contact information
+   * - **UPDATE_BILLING_CONTACT**: modify billing contact information
+   * - **UPDATE_TECH_CONTACT**: modify tech contact information
+   * - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
+   * - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
+   * - **ORDER_ACTIVATE**: create registration order
+   * - **ORDER_RENEW**: create renewal order
+   * - **ORDER_REDEEM**: create redemption order
+   * - **CREATE_DNSHOST**: create DNS host
+   * - **UPDATE_DNSHOST**: update DNS host
+   * - **SYNC_DNSHOST**: DNS host synchronization
    * 
    * @example
    * CHG_DNS
@@ -423,15 +423,15 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * Task Type description.
+   * The description of the task type.
    * 
    * @example
-   * 修改DNS
+   * Modify DNS
    */
   taskTypeDescription?: string;
   /**
    * @remarks
-   * Number of retries for the task detail.
+   * The number of retries for the task detail.
    * 
    * @example
    * 5
@@ -439,7 +439,7 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
   tryCount?: number;
   /**
    * @remarks
-   * The running time of the most recent job execution.
+   * The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -491,7 +491,7 @@ export class QueryTaskDetailHistoryResponseBodyObjects extends $dara.Model {
 export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model {
   /**
    * @remarks
-   * Task creation time.
+   * The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -499,7 +499,7 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   createTime?: string;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -507,15 +507,15 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   domainName?: string;
   /**
    * @remarks
-   * Result of task execution.
+   * The execution result of the task.
    * 
    * @example
-   * 域名有禁止更新锁
+   * The domain name has an update prohibition lock
    */
   errorMsg?: string;
   /**
    * @remarks
-   * Domain instance ID.
+   * The instance ID of the domain name.
    * 
    * @example
    * S123456789
@@ -523,7 +523,7 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   instanceId?: string;
   /**
    * @remarks
-   * Task detail number.
+   * The task detail ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-123
@@ -531,7 +531,7 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   taskDetailNo?: string;
   /**
    * @remarks
-   * Task number.
+   * The task ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-test
@@ -539,11 +539,11 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   taskNo?: string;
   /**
    * @remarks
-   * Task Status. Valid values:
-   * - **WAITING_EXECUTE**: Waiting for execution.
-   * - **EXECUTING**: Executing.
-   * - **EXECUTE_SUCCESS**: Execution succeeded.
-   * - **EXECUTE_FAILURE**: Execution failed.
+   * The task status. Valid values:
+   * - **WAITING_EXECUTE**: pending execution
+   * - **EXECUTING**: executing
+   * - **EXECUTE_SUCCESS**: succeeded
+   * - **EXECUTE_FAILURE**: failed
    * 
    * @example
    * EXECUTE_FAILURE
@@ -551,11 +551,11 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   taskStatus?: string;
   /**
    * @remarks
-   * Task status code. Valid values:  
-   * - **0**: Waiting for execution.  
-   * - **1**: Executing.  
-   * - **2**: Execution succeeded.  
-   * - **3**: Execution failed.
+   * The task status code. Valid values:
+   * - **0**: pending execution
+   * - **1**: executing
+   * - **2**: succeeded
+   * - **3**: failed
    * 
    * @example
    * 3
@@ -563,21 +563,21 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   taskStatusCode?: number;
   /**
    * @remarks
-   * Task Type. Valid values:
-   * - **CHG_HOLDER**: Modify registrant information.
-   * - **CHG_DNS**: Modify DNS.
-   * - **SET_WHOIS_PROTECT**: Enable privacy protection.
-   * - **UPDATE_ADMIN_CONTACT**: Modify administrative contact information.
-   * - **UPDATE_BILLING_CONTACT**: Modify billing contact information.
-   * - **UPDATE_TECH_CONTACT**: Modify technical contact information.
-   * - **SET_UPDATE_PROHIBITED**: Enable domain name edit lock.
-   * - **SET_TRANSFER_PROHIBITED**: Enable domain name transfer lock.
-   * - **ORDER_ACTIVATE**: Create a registration order.
-   * - **ORDER_RENEW**: Create a renewal order.
-   * - **ORDER_REDEEM**: Create a redemption order.
-   * - **CREATE_DNSHOST**: Create a DNS host.
-   * - **UPDATE_DNSHOST**: Update a DNS host.
-   * - **SYNC_DNSHOST**: Synchronize a DNS host.
+   * The node type. Valid values:
+   * - **CHG_HOLDER**: modify registrant information
+   * - **CHG_DNS**: modify DNS
+   * - **SET_WHOIS_PROTECT**: Settings for privacy protection
+   * - **UPDATE_ADMIN_CONTACT**: modify admin contact information
+   * - **UPDATE_BILLING_CONTACT**: modify billing contact information
+   * - **UPDATE_TECH_CONTACT**: modify tech contact information
+   * - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
+   * - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
+   * - **ORDER_ACTIVATE**: create registration order
+   * - **ORDER_RENEW**: create renewal order
+   * - **ORDER_REDEEM**: create redemption order
+   * - **CREATE_DNSHOST**: create DNS host
+   * - **UPDATE_DNSHOST**: update DNS host
+   * - **SYNC_DNSHOST**: DNS host synchronization
    * 
    * @example
    * CHG_DNS
@@ -585,15 +585,15 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   taskType?: string;
   /**
    * @remarks
-   * Description of the task type.
+   * The description of the task type.
    * 
    * @example
-   * 修改DNS
+   * Modify DNS
    */
   taskTypeDescription?: string;
   /**
    * @remarks
-   * Number of retries for the task detail.
+   * The number of retries for the task detail.
    * 
    * @example
    * 5
@@ -601,7 +601,7 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
   tryCount?: number;
   /**
    * @remarks
-   * The most recent running time of the task details.
+   * The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-07-30 00:00:00
@@ -653,22 +653,22 @@ export class QueryTaskDetailHistoryResponseBodyPrePageCursor extends $dara.Model
 export class QueryTaskDetailHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Current page cursor.
+   * The cursor of the current page.
    */
   currentPageCursor?: QueryTaskDetailHistoryResponseBodyCurrentPageCursor;
   /**
    * @remarks
-   * Cursor for the next page.
+   * The cursor of the next page.
    */
   nextPageCursor?: QueryTaskDetailHistoryResponseBodyNextPageCursor;
   /**
    * @remarks
-   * Task detail information.
+   * The task detail information.
    */
   objects?: QueryTaskDetailHistoryResponseBodyObjects[];
   /**
    * @remarks
-   * Paging size.
+   * The page size.
    * 
    * @example
    * 2
@@ -676,12 +676,12 @@ export class QueryTaskDetailHistoryResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Cursor for the previous page.
+   * The cursor of the previous page.
    */
   prePageCursor?: QueryTaskDetailHistoryResponseBodyPrePageCursor;
   /**
    * @remarks
-   * Unique Request access token.
+   * The unique request ID.
    * 
    * @example
    * 548CAE74-88F8-402F-8C12-97E747389C51

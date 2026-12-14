@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryChangeLogListRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name for which to query change logs.
+   * The domain name for which you want to query operation logs.
    * 
    * @example
    * example.com
@@ -13,7 +13,7 @@ export class QueryChangeLogListRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The end of the time range to query, specified as a Unix timestamp in milliseconds.
+   * The end time of the time range to query. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1522080000000
@@ -21,13 +21,11 @@ export class QueryChangeLogListRequest extends $dara.Model {
   endDate?: number;
   /**
    * @remarks
-   * The language for API error messages. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
-   * Defaults to **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
@@ -35,7 +33,7 @@ export class QueryChangeLogListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number. The minimum value is **1**.
+   * The page number. Minimum value: **1**.
    * 
    * This parameter is required.
    * 
@@ -45,7 +43,7 @@ export class QueryChangeLogListRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries to return per page. The value must be between **1** and **100**.
+   * The number of entries per page. Minimum value: **1**. Maximum value: **100**.
    * 
    * This parameter is required.
    * 
@@ -55,7 +53,7 @@ export class QueryChangeLogListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The start of the time range to query, specified as a Unix timestamp in milliseconds.
+   * The start time of the time range to query. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1522080000000
@@ -63,7 +61,7 @@ export class QueryChangeLogListRequest extends $dara.Model {
   startDate?: number;
   /**
    * @remarks
-   * The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

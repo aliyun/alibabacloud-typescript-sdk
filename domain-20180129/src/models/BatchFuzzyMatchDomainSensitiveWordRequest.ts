@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchFuzzyMatchDomainSensitiveWordRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name keywords, separated by commas (,).
+   * The domain name keywords. Separate multiple keywords with commas (,).
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class BatchFuzzyMatchDomainSensitiveWordRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -27,7 +27,7 @@ export class BatchFuzzyMatchDomainSensitiveWordRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForCreatingOrderActivateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * F51977F9-2B40-462B-BCCD-CF5BB1E9DB56

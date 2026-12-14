@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryContactInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Mailing address (English).
+   * The mailing address in English.
    * 
    * @example
    * xi hu qu *** jiedao *** xiaoqu *** zhuang 101
@@ -13,7 +13,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * City (English).
+   * The city in English.
    * 
    * @example
    * hang zhou shi
@@ -21,7 +21,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * Country code. For example, **CN** represents China and **US** represents the United States.
+   * The country code. For example, **CN** represents China, and **US** represents the United States.
    * 
    * @example
    * CN
@@ -29,7 +29,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   country?: string;
   /**
    * @remarks
-   * Domain registration date.
+   * The domain name registration date. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-03-20 11:37:29
@@ -37,7 +37,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   createDate?: string;
   /**
    * @remarks
-   * Mailbox.
+   * The email address.
    * 
    * @example
    * username@example.com
@@ -45,7 +45,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Postal code.
+   * The postal code.
    * 
    * @example
    * 310024
@@ -53,7 +53,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   postalCode?: string;
   /**
    * @remarks
-   * Province (English).
+   * The province in English.
    * 
    * @example
    * zhe jiang
@@ -61,7 +61,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   province?: string;
   /**
    * @remarks
-   * Contact name (English).
+   * The name of the contact in English.
    * 
    * @example
    * zhang san
@@ -69,7 +69,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   registrantName?: string;
   /**
    * @remarks
-   * Registrant name (English).
+   * The name of the domain name registrant in English.
    * 
    * @example
    * zhang san
@@ -77,7 +77,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   registrantOrganization?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The unique request ID.
    * 
    * @example
    * C39ECA8A-BB5E-4F92-B013-6A032FA06B04
@@ -85,7 +85,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The country code for the telephone number. For example, the country code for China is **86**.
+   * The country calling code. For example, the country calling code for China is **86**.
    * 
    * @example
    * 86
@@ -93,7 +93,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   telArea?: string;
   /**
    * @remarks
-   * Telephone extension number.
+   * The extension number.
    * 
    * @example
    * 1234
@@ -101,7 +101,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   telExt?: string;
   /**
    * @remarks
-   * Telephone number.
+   * The phone number.
    * 
    * @example
    * 1820000****
@@ -109,7 +109,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   telephone?: string;
   /**
    * @remarks
-   * Mailing address (in Chinese).
+   * The mailing address in Chinese.
    * 
    * @example
    * 西湖区***街道***小区***幢101
@@ -117,7 +117,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   zhAddress?: string;
   /**
    * @remarks
-   * City (Chinese).
+   * The city in Chinese.
    * 
    * @example
    * 杭州市
@@ -125,7 +125,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   zhCity?: string;
   /**
    * @remarks
-   * Province (Chinese).
+   * The province in Chinese.
    * 
    * @example
    * 浙江
@@ -133,7 +133,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   zhProvince?: string;
   /**
    * @remarks
-   * Contact name (Chinese).
+   * The name of the contact in Chinese.
    * 
    * @example
    * 张三
@@ -141,7 +141,7 @@ export class QueryContactInfoResponseBody extends $dara.Model {
   zhRegistrantName?: string;
   /**
    * @remarks
-   * Registrant name (Chinese).
+   * The name of the domain name registrant in Chinese.
    * 
    * @example
    * 张三

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitOperationCredentialsRequest extends $dara.Model {
   /**
    * @remarks
-   * Review record ID.
+   * The ID of the audit record.
    * 
    * @example
    * 1
@@ -13,7 +13,8 @@ export class SubmitOperationCredentialsRequest extends $dara.Model {
   auditRecordId?: number;
   /**
    * @remarks
-   * Review type. Valid value:  
+   * The audit type. Valid values:
+   * 
    * **1**: Offline domain name transfer.
    * 
    * @example
@@ -22,14 +23,14 @@ export class SubmitOperationCredentialsRequest extends $dara.Model {
   auditType?: number;
   /**
    * @remarks
-   * Certificate materials pending review.
+   * The information about the certificate materials pending review.
    */
   credentials?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -39,8 +40,8 @@ export class SubmitOperationCredentialsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Registrant type. Valid values:  
-   * - **1**: Individual.  
+   * The type of the domain name registrant. Valid values:
+   * - **1**: Individual.
    * - **2**: Enterprise.
    * 
    * @example

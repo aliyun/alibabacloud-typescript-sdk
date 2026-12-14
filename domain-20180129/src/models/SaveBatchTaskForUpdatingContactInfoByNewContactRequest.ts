@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dara.Model {
   /**
    * @remarks
-   * Specific address.
+   * The detailed address.
    * 
    * @example
    * chao yang qu
@@ -13,7 +13,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   address?: string;
   /**
    * @remarks
-   * City.
+   * The city.
    * 
    * @example
    * bei jing shi
@@ -21,10 +21,10 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   city?: string;
   /**
    * @remarks
-   * Contact type. Valid values:  
-   * - **registrant**: Registrant.  
-   * - **admin**: Administrator.  
-   * - **billing**: Billing contact.  
+   * The contact type. Valid values:
+   * - **registrant**: Domain name registrant.
+   * - **admin**: Administrator.
+   * - **billing**: Billing contact.
    * - **tech**: Technical contact.
    * 
    * This parameter is required.
@@ -35,7 +35,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   contactType?: string;
   /**
    * @remarks
-   * Country code, such as **CN** or **US**.
+   * The country code, such as **CN** or **US**.
    * 
    * @example
    * CN
@@ -43,7 +43,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   country?: string;
   /**
    * @remarks
-   * Domain name list.
+   * The list of domain names.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   domainName?: string[];
   /**
    * @remarks
-   * Mailbox.
+   * The email address.
    * 
    * @example
    * test@aliyun.com
@@ -61,9 +61,9 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   email?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -73,7 +73,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   lang?: string;
   /**
    * @remarks
-   * Postal code.
+   * The postal code.
    * 
    * @example
    * 123456
@@ -81,7 +81,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   postalCode?: string;
   /**
    * @remarks
-   * Province.
+   * The province.
    * 
    * @example
    * bei jing
@@ -89,7 +89,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   province?: string;
   /**
    * @remarks
-   * Contact name.
+   * The name of the contact.
    * 
    * @example
    * ce shi
@@ -97,7 +97,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   registrantName?: string;
   /**
    * @remarks
-   * Registrant organization name.
+   * The name of the registrant.
    * 
    * @example
    * ce shi
@@ -105,8 +105,8 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   registrantOrganization?: string;
   /**
    * @remarks
-   * Domain registrant type. Valid values:  
-   * - **1**: Individual.  
+   * The registrant type. Valid values:
+   * - **1**: Individual.
    * - **2**: Enterprise.
    * 
    * This parameter is required.
@@ -117,7 +117,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   registrantType?: string;
   /**
    * @remarks
-   * Telephone country code.
+   * The country code of the phone number.
    * 
    * @example
    * 86
@@ -125,7 +125,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   telArea?: string;
   /**
    * @remarks
-   * Extension number.
+   * The extension number.
    * 
    * @example
    * 1235
@@ -133,7 +133,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   telExt?: string;
   /**
    * @remarks
-   * Telephone number.
+   * The phone number.
    * 
    * @example
    * 1234567890
@@ -141,7 +141,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   telephone?: string;
   /**
    * @remarks
-   * Whether to add a transfer-out prohibition restriction. This parameter only takes effect when **ContactType** is **registrant**, indicating whether the domain name is restricted from transfer-out for 60 days after the registrant is modified. The default value is **false**, which means transfer-out is not restricted.
+   * Specifies whether to add a transfer prohibition lock. This parameter takes effect only when **ContactType** is set to **registrant**, and specifies whether to restrict the domain name from being transferred out within 60 days after the registrant is modified. Default value: **false**, which indicates that the transfer-out is not restricted.
    * 
    * @example
    * false
@@ -149,7 +149,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   transferOutProhibited?: boolean;
   /**
    * @remarks
-   * User IP.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1
@@ -157,7 +157,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   userClientIp?: string;
   /**
    * @remarks
-   * Chinese address.
+   * The address in Chinese.
    * 
    * @example
    * 朝阳区
@@ -165,7 +165,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   zhAddress?: string;
   /**
    * @remarks
-   * Chinese city.
+   * The city name in Chinese.
    * 
    * @example
    * 北京市
@@ -173,7 +173,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   zhCity?: string;
   /**
    * @remarks
-   * Chinese province.
+   * The province name in Chinese.
    * 
    * @example
    * 北京
@@ -181,7 +181,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   zhProvince?: string;
   /**
    * @remarks
-   * Chinese contact name.
+   * The contact name in Chinese.
    * 
    * @example
    * 测试
@@ -189,7 +189,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactRequest extends $dar
   zhRegistrantName?: string;
   /**
    * @remarks
-   * Chinese registrant organization name.
+   * The registrant name in Chinese.
    * 
    * @example
    * 测试

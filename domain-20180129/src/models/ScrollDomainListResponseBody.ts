@@ -213,7 +213,7 @@ export class ScrollDomainListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 722AB7F5-61F0-408C-A012-4784AFD34083
@@ -229,7 +229,7 @@ export class ScrollDomainListResponseBody extends $dara.Model {
   scrollId?: string;
   /**
    * @remarks
-   * The number of remaining domain names to be queried.
+   * The total number of remaining entries.
    * 
    * @example
    * 200

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveRegistrantProfileRealNameVerificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the retrieved information template.
+   * The ID of the registrant profile.
    * 
    * @example
    * 1234567
@@ -13,7 +13,7 @@ export class SaveRegistrantProfileRealNameVerificationResponseBody extends $dara
   registrantProfileId?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 4D73432C-7600-****-ACBB-C3B5CA145D32

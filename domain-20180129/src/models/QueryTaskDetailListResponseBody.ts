@@ -126,7 +126,7 @@ export class QueryTaskDetailListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 6A2320E4-D870-49C9-A6DC-test

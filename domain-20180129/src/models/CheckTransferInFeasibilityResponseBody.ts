@@ -23,7 +23,7 @@ export class CheckTransferInFeasibilityResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error description returned when the domain name cannot be transferred in.
+   * The error message returned when the domain name cannot be transferred in.
    * 
    * @example
    * This domain name is in transfer prohibited status, so it cannot be transferred. You can contact your original registrar to change its status.
@@ -31,7 +31,7 @@ export class CheckTransferInFeasibilityResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The product ID of the domain name.
+   * The ID of the domain name product.
    * 
    * @example
    * 2a
@@ -39,7 +39,7 @@ export class CheckTransferInFeasibilityResponseBody extends $dara.Model {
   productId?: string;
   /**
    * @remarks
-   * The unique request access token.
+   * The ID of the request.
    * 
    * @example
    * FC0D6B89-2353-4D64-BD80-6606A7DBD7C1

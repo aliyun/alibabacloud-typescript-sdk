@@ -82,6 +82,17 @@ export class QueryDomainByInstanceIdResponseBodyTag extends $dara.Model {
 
 export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * Indicates whether auto-renewal is enabled.
+   * 
+   * @example
+   * true
+   */
+  autoRenewEnabled?: string;
+  /**
+   * @remarks
+   * The CNNIC registry privacy protection status.
+   * 
    * @example
    * UN_SUPPORT
    */
@@ -89,7 +100,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   dnsList?: QueryDomainByInstanceIdResponseBodyDnsList;
   /**
    * @remarks
-   * The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+   * The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
    * 
    * @example
    * 1234
@@ -100,13 +111,20 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
    * The name of the domain name group.
    * 
    * @example
-   * 测试分组
+   * Test group
    */
   domainGroupName?: string;
+  /**
+   * @remarks
+   * The lifecycle status of the domain name. Possible values include REGISTRATION_GRACE_PERIOD (registration grace period), ACTIVE (normal), RENEWAL_GRACE_PERIOD (renewal grace period), REDEMPTION_PERIOD (redemption period), PENDING_DELETE (pending deletion), and EXPIRED (expired). The enumerated values may be extended. Do not rely solely on the current values to implement business logic.
+   * 
+   * @example
+   * ACTIVE
+   */
   domainLifecycleStatus?: string;
   /**
    * @remarks
-   * The domain name.
+   * The queried domain name.
    * 
    * @example
    * example.com
@@ -122,15 +140,11 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   domainNameProxyService?: boolean;
   /**
    * @remarks
-   * The status of the domain name review. Valid values:
-   * 
-   * - **NONAUDIT**: The domain name is not verified.
-   * 
-   * - **SUCCEED**: The domain name is verified.
-   * 
-   * - **FAILED**: The domain name fails to be verified.
-   * 
-   * - **AUDITING**: The domain name is being verified.
+   * The naming review status of the domain name. Valid values:
+   * - **NONAUDIT**: not reviewed
+   * - **SUCCEED**: approved
+   * - **FAILED**: review failed
+   * - **AUDITING**: under review
    * 
    * @example
    * NONAUDIT
@@ -140,11 +154,9 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
    * @remarks
    * The status of the domain name. Valid values:
    * 
-   * - 1: The domain name needs to be renewed.
-   * 
-   * - 2: The domain name needs to be redeemed.
-   * 
-   * - 3: The domain name is normal.
+   * - 1: renewal required                                 
+   * - 2: redemption required                                 
+   * - 3: normal
    * 
    * @example
    * 1
@@ -154,11 +166,9 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
    * @remarks
    * The type of the domain name. Valid values:
    * 
-   * - New gTLD.
-   * 
-   * - gTLD.
-   * 
-   * - ccTLD.
+   * - New gTLD                                 
+   * - gTLD                                 
+   * - ccTLD
    * 
    * @example
    * gTLD
@@ -174,11 +184,10 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Indicates whether the DNS resolution for the domain name is suspended. Valid values:
+   * Indicates whether the domain name resolution is suspended. Valid values:
    * 
-   * - **false**: The DNS resolution for the domain name is not suspended.
-   * 
-   * - **true**: The DNS resolution for the domain name is suspended.
+   * - **false**: The domain name resolution is not suspended.
+   * - **true**: The domain name resolution is suspended.
    * 
    * @example
    * false
@@ -187,9 +196,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the email address of the domain name registrant is verified. Valid values:
-   * 
    * - **0**: The email address is not verified.
-   * 
    * - **1**: The email address is verified.
    * 
    * @example
@@ -198,7 +205,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   emailVerificationStatus?: number;
   /**
    * @remarks
-   * The number of days from the expiration date to the current date.
+   * The difference in days between the expiration date of the domain name and the current time.
    * 
    * @example
    * 356
@@ -206,7 +213,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   expirationCurrDateDiff?: number;
   /**
    * @remarks
-   * The expiration date of the domain name.
+   * The expiration time of the queried domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2019-12-07 17:02:13
@@ -214,7 +221,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   expirationDate?: string;
   /**
    * @remarks
-   * The expiration timestamp of the domain name.
+   * The timestamp of the expiration time.
    * 
    * @example
    * 1625111915000
@@ -223,10 +230,8 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * The expiration status of the domain name. Valid values:
-   * 
-   * - **1**: The domain name has not expired.
-   * 
-   * - **2**: The domain name has expired.
+   * - **1**: The domain name is not expired.
+   * - **2**: The domain name is expired.
    * 
    * @example
    * 1
@@ -242,17 +247,18 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Indicates whether the domain name is a premium domain name. Valid values:
-   * 
-   * - **true**: a premium domain name.
-   * 
-   * - **false**: not a premium domain name.
+   * Indicates whether the domain name is a premium word. Valid values:
+   * - **true**: The domain name is a premium word.
+   * - **false**: The domain name is not a premium word.
    * 
    * @example
    * false
    */
   premium?: boolean;
   /**
+   * @remarks
+   * The domain name privacy service status.
+   * 
    * @example
    * UN_SUPPORT
    */
@@ -260,16 +266,12 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * The real-name verification status of the domain name. Valid values:
+   * - **NONAUDIT**: not reviewed
+   * - **SUCCEED**: approved
+   * - **FAILED**: review failed
+   * - **AUDITING**: under review
    * 
-   * - **NONAUDIT**: The real-name verification is not performed.
-   * 
-   * - **SUCCEED**: The real-name verification is successful.
-   * 
-   * - **FAILED**: The real-name verification fails.
-   * 
-   * - **AUDITING**: The real-name verification is in progress.
-   * 
-   * > The real-name verification status of a domain name is a composite status of domain name review and real-name verification. The real-name verification of a domain name is successful only when both the domain name review and real-name verification are successful.
+   * > The real-name verification status is a combination of the domain name naming review status and the real-name verification status. Real-name verification is considered successful only when both the domain name naming review and the real-name verification are approved.
    * 
    * @example
    * NONAUDIT
@@ -277,7 +279,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   realNameStatus?: string;
   /**
    * @remarks
-   * The name of the contact person.
+   * The name of the contact.
    * 
    * @example
    * Test litm
@@ -285,7 +287,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   registrantName?: string;
   /**
    * @remarks
-   * The registrant of the domain name.
+   * The domain name registrant organization.
    * 
    * @example
    * Test litm
@@ -294,10 +296,8 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * The type of the domain name registrant. Valid values:
-   * 
-   * - **1**: an individual.
-   * 
-   * - **2**: an enterprise.
+   * - **1**: individual
+   * - **2**: organization
    * 
    * @example
    * 1
@@ -305,11 +305,9 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   registrantType?: string;
   /**
    * @remarks
-   * The status of the domain name registrant. Valid values:
-   * 
-   * - **PENDING**: The information about the domain name registrant is being modified.
-   * 
-   * - **NORMAL**: The information about the domain name registrant is not being modified.
+   * The modification status of the domain name registrant. Valid values:
+   * - **PENDING**: The information of the domain name registrant is being modified.
+   * - **NORMAL**: normal
    * 
    * @example
    * NORMAL
@@ -317,7 +315,15 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   registrantUpdatingStatus?: string;
   /**
    * @remarks
-   * The registration date of the domain name.
+   * The registrar.
+   * 
+   * @example
+   * aliyun
+   */
+  registrar?: string;
+  /**
+   * @remarks
+   * The registration time of the domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2017-12-07 17:02:13
@@ -325,7 +331,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   registrationDate?: string;
   /**
    * @remarks
-   * The registration timestamp of the domain name.
+   * The timestamp of the registration time.
    * 
    * @example
    * 1625111915000
@@ -333,10 +339,10 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   registrationDateLong?: number;
   /**
    * @remarks
-   * The remarks of the domain name.
+   * The remark of the domain name.
    * 
    * @example
-   * 测试备注
+   * Test remark
    */
   remark?: string;
   /**
@@ -349,7 +355,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-acfmw6bpc6n7zai
@@ -358,11 +364,9 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   tag?: QueryDomainByInstanceIdResponseBodyTag;
   /**
    * @remarks
-   * The status of the domain name transfer. Valid values:
-   * 
-   * - **NORMAL**: The domain name is not being transferred out of Alibaba Cloud.
-   * 
-   * - **PENDING**: The domain name is being transferred out of Alibaba Cloud.
+   * The transfer-out status of the domain name. Valid values:
+   * - **NORMAL**: normal
+   * - **PENDING**: being transferred out of Alibaba Cloud
    * 
    * @example
    * NORMAL
@@ -370,13 +374,10 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   transferOutStatus?: string;
   /**
    * @remarks
-   * The status of the domain name transfer lock. Valid values:
-   * 
-   * - **NONE_SETTING**: The domain name transfer lock is not enabled.
-   * 
-   * - **OPEN**: The domain name transfer lock is enabled.
-   * 
-   * - **CLOSE**: The domain name transfer lock is disabled.
+   * The status of the lock to transfer a domain name to another Alibaba Cloud account. Valid values:
+   * - **NONE_SETTING**: Settings not configured
+   * - **OPEN**: enabled
+   * - **CLOSE**: shutdown
    * 
    * @example
    * CLOSE
@@ -384,13 +385,10 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   transferProhibitionLock?: string;
   /**
    * @remarks
-   * The status of the security lock for the domain name. Valid values:
-   * 
-   * - **NONE_SETTING**: The security lock is not enabled.
-   * 
-   * - **OPEN**: The security lock is enabled.
-   * 
-   * - **CLOSE**: The security lock is disabled.
+   * The update prohibition lock status of the domain name. Valid values:
+   * - **NONE_SETTING**: not set
+   * - **OPEN**: enabled
+   * - **CLOSE**: disabled
    * 
    * @example
    * CLOSE
@@ -398,7 +396,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   updateProhibitionLock?: string;
   /**
    * @remarks
-   * The user ID (UID) of the Alibaba Cloud account.
+   * The ID of the Alibaba Cloud user (Alibaba Cloud account UID).
    * 
    * @example
    * 121000000****
@@ -406,7 +404,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   userId?: string;
   /**
    * @remarks
-   * The contact person in Chinese.
+   * The Chinese name of the contact.
    * 
    * > This parameter is applicable only to the China site.
    * 
@@ -416,7 +414,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   zhRegistrantName?: string;
   /**
    * @remarks
-   * The registrant of the domain name in Chinese.
+   * The Chinese name of the domain name registrant.
    * 
    * > This parameter is applicable only to the China site.
    * 
@@ -426,6 +424,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
   zhRegistrantOrganization?: string;
   static names(): { [key: string]: string } {
     return {
+      autoRenewEnabled: 'AutoRenewEnabled',
       cnnicPrivacyServiceStatus: 'CnnicPrivacyServiceStatus',
       dnsList: 'DnsList',
       domainGroupId: 'DomainGroupId',
@@ -451,6 +450,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
       registrantOrganization: 'RegistrantOrganization',
       registrantType: 'RegistrantType',
       registrantUpdatingStatus: 'RegistrantUpdatingStatus',
+      registrar: 'Registrar',
       registrationDate: 'RegistrationDate',
       registrationDateLong: 'RegistrationDateLong',
       remark: 'Remark',
@@ -468,6 +468,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      autoRenewEnabled: 'string',
       cnnicPrivacyServiceStatus: 'string',
       dnsList: QueryDomainByInstanceIdResponseBodyDnsList,
       domainGroupId: 'number',
@@ -493,6 +494,7 @@ export class QueryDomainByInstanceIdResponseBody extends $dara.Model {
       registrantOrganization: 'string',
       registrantType: 'string',
       registrantUpdatingStatus: 'string',
+      registrar: 'string',
       registrationDate: 'string',
       registrationDateLong: 'number',
       remark: 'string',

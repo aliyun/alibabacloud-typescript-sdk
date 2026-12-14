@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CheckMaxYearOfServerLockRequest extends $dara.Model {
   /**
    * @remarks
-   * Type of purchase operation. Valid values:
+   * The service type to purchase. Valid values:
    * 
-   * - activate: new registration
-   * - renew: renewal
+   * - activate: New registration
+   * - renew: Renewal
    * 
    * This parameter is required.
    * 
@@ -28,7 +28,7 @@ export class CheckMaxYearOfServerLockRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -41,7 +41,7 @@ export class CheckMaxYearOfServerLockRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

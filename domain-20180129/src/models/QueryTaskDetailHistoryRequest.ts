@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTaskDetailHistoryRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -13,7 +13,7 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Domain name cursor.
+   * The domain name cursor.
    * 
    * @example
    * example.com
@@ -21,7 +21,7 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   domainNameCursor?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -33,7 +33,7 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Page size.
+   * The page size.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Task detail cursor.
+   * The task detail cursor.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec
@@ -51,9 +51,9 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   taskDetailNoCursor?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
-   * > You can obtain the job number by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) API.
+   * > You can obtain the task ID by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) operation.
    * 
    * This parameter is required.
    * 
@@ -63,11 +63,11 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   taskNo?: string;
   /**
    * @remarks
-   * Job status. Valid values:
-   * - **0**: Waiting to execute.
-   * - **1**: Executing.
-   * - **2**: Succeeded.
-   * - **3**: Failed.
+   * The task status. Valid values:
+   * - **0**: pending execution
+   * - **1**: executing
+   * - **2**: succeeded
+   * - **3**: failed
    * 
    * @example
    * 0
@@ -75,7 +75,7 @@ export class QueryTaskDetailHistoryRequest extends $dara.Model {
   taskStatus?: number;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

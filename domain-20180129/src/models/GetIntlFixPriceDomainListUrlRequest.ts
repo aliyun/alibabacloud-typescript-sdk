@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIntlFixPriceDomainListUrlRequest extends $dara.Model {
   /**
    * @remarks
-   * The date when the list is exported.
+   * The date of the file.
    * 
    * @example
    * 20240809

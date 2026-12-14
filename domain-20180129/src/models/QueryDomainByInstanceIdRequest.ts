@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDomainByInstanceIdRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain instance ID. Call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API to get this ID.
+   * The instance ID of the domain name. You can obtain the ID by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class QueryDomainByInstanceIdRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language of API error messages. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -29,7 +27,7 @@ export class QueryDomainByInstanceIdRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user\\"s IP address. You can use **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

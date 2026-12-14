@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryOperationAuditInfoDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * Review record ID.
+   * The ID of the audit record.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class QueryOperationAuditInfoDetailRequest extends $dara.Model {
   auditRecordId?: number;
   /**
    * @remarks
-   * Language for error messages in API responses. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 

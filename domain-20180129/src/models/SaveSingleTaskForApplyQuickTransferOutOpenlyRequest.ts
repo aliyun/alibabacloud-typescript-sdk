@@ -15,7 +15,7 @@ export class SaveSingleTaskForApplyQuickTransferOutOpenlyRequest extends $dara.M
   domainName?: string;
   /**
    * @remarks
-   * The language of the returned error message. Valid values: zh (Chinese) and en (English). The default is en.
+   * The language of the error message returned by the API operation. Valid values: zh: Chinese. en: English. Default value: en.
    * 
    * @example
    * en
@@ -23,7 +23,7 @@ export class SaveSingleTaskForApplyQuickTransferOutOpenlyRequest extends $dara.M
   lang?: string;
   /**
    * @remarks
-   * The user\\"s client IP.
+   * The IP address of the user request.
    * 
    * @example
    * 127.0.0.1

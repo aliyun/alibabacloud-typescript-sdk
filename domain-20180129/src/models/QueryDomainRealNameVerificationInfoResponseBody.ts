@@ -64,7 +64,7 @@ export class QueryDomainRealNameVerificationInfoResponseBody extends $dara.Model
   instanceId?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 4DF9D693-0D5B-4EB7-8922-7ECA6BD59314

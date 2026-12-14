@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDSRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,8 @@ export class QueryDSRecordRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:
-   * - **zh**: Chinese;
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -27,7 +27,7 @@ export class QueryDSRecordRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

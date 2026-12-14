@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam extends $dara.Model {
   /**
    * @remarks
-   * The current expiration date of the domain name, expressed in milliseconds since 00:00:00 UTC on January 1, 1970.
+   * The current expiration date of the domain name. The value is the number of milliseconds between 00:00:00 on January 1, 1970 (UTC) and the current expiration date of the domain name.
    * 
    * @example
    * 1522080000000
@@ -13,7 +13,7 @@ export class SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam extends $d
   currentExpirationDate?: number;
   /**
    * @remarks
-   * The domain name that you want to renew. You can obtain a list of your domain names by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
+   * The domain name. If multiple domain names are involved, specify a list of domain names. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation to obtain the domain name list.
    * 
    * @example
    * Aliyun.com
@@ -21,12 +21,12 @@ export class SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam extends $d
   domainName?: string;
   /**
    * @remarks
-   * Specifies whether to allow the renewal of premium domain names. Default value: false.
+   * Specifies whether to allow the renewal of premium domain names.
    */
   permitPremiumRenew?: boolean;
   /**
    * @remarks
-   * The renewal duration, in years. Default value: **1**. Valid values: **1** to **10**.
+   * The renewal period in years. Default value: **1**. Valid values: **1** to **10**.
    * 
    * @example
    * 1
@@ -62,7 +62,7 @@ export class SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam extends $d
 export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   /**
    * @remarks
-   * The coupon ID.
+   * The voucher ID.
    * 
    * @example
    * 12312412
@@ -70,10 +70,8 @@ export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * The language of the error messages. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -84,14 +82,14 @@ export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The parameters for each domain name to be renewed.
+   * The list of parameters for domain name renewal.
    * 
    * This parameter is required.
    */
   orderRenewParam?: SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam[];
   /**
    * @remarks
-   * The promotion ID.
+   * The coupon ID.
    * 
    * @example
    * 123123123
@@ -99,11 +97,10 @@ export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   promotionNo?: string;
   /**
    * @remarks
-   * Specifies whether to use a coupon. Valid values:
+   * Specifies whether to use a voucher. Valid values:
    * 
-   * - **false**: Do not use a coupon.
-   * 
-   * - **true**: Use a coupon.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -111,11 +108,10 @@ export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   useCoupon?: boolean;
   /**
    * @remarks
-   * Specifies whether to use a promotion. Valid values:
+   * Specifies whether to use a coupon. Valid values:
    * 
-   * - **false**: Do not use a promotion.
-   * 
-   * - **true**: Use a promotion.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -123,7 +119,7 @@ export class SaveBatchTaskForCreatingOrderRenewRequest extends $dara.Model {
   usePromotion?: boolean;
   /**
    * @remarks
-   * The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

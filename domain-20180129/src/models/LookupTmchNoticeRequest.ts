@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class LookupTmchNoticeRequest extends $dara.Model {
   /**
    * @remarks
-   * The trademark claim key. Call the [CheckDomainSunriseClaim](https://help.aliyun.com/document_detail/97210.htm?spm=a2c4g.11186623.0.0.4aec615fTVPYjt) operation to obtain this key.
+   * The claim key of the domain name. You can obtain the claim key by calling the [CheckDomainSunriseClaim](https://help.aliyun.com/document_detail/97210.htm?spm=a2c4g.11186623.0.0.4aec615fTVPYjt) operation.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class LookupTmchNoticeRequest extends $dara.Model {
   claimKey?: string;
   /**
    * @remarks
-   * The language of the error messages that are returned by the API. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -29,7 +27,7 @@ export class LookupTmchNoticeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

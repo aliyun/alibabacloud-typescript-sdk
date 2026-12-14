@@ -15,7 +15,7 @@ export class CheckProcessingServerLockApplyRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Registration period in years. Unit: **year(s)**. Valid range: **1 to 10** years.
+   * The subscription period. Unit: **year**. Valid values: **1** to **10**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class CheckProcessingServerLockApplyRequest extends $dara.Model {
   feePeriod?: number;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -36,7 +36,7 @@ export class CheckProcessingServerLockApplyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

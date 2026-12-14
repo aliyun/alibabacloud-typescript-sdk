@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForModifyingDomainDnsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to use Alibaba Cloud DNS servers. Valid values:
-   * 
+   * Specifies whether to change the DNS servers to Alibaba Cloud DNS servers. Valid values:
    * - **true**: Yes.
-   * 
    * - **false**: No.
    * 
    * This parameter is required.
@@ -24,23 +22,21 @@ export class SaveBatchTaskForModifyingDomainDnsRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * example.com
+   * ["example.cn"]
    */
   domainName?: string[];
   /**
    * @remarks
-   * The new DNS servers. This parameter is required if **AliyunDns** is set to **false**.
+   * The list of DNS servers. This parameter is required when **AliyunDns** is set to **false**.
    * 
    * @example
-   * ns1.test.com
+   * ["ns1.aliyun.com"]
    */
   domainNameServer?: string[];
   /**
    * @remarks
-   * The language of API error messages. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -51,7 +47,7 @@ export class SaveBatchTaskForModifyingDomainDnsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

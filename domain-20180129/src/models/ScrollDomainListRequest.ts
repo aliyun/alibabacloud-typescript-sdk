@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ScrollDomainListRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+   * The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
    * 
    * @example
    * 123456
@@ -13,17 +13,16 @@ export class ScrollDomainListRequest extends $dara.Model {
   domainGroupId?: number;
   /**
    * @remarks
-   * The status of the domain name. Valid values:
-   * 
-   * *   **0**: All.
-   * *   **1**: The domain name needs to be renewed.
-   * *   **2**: The domain name needs to be redeemed.
-   * *   **3**: The domain name is normal.
-   * *   **4**: The domain name is being transferred from Alibaba Cloud.
-   * *   **5**: The information about the domain name registrant is being modified.
-   * *   **6**: Real-name verification is not performed on the domain name.
-   * *   **7**: Real-name verification for the domain name fails. Real-name reverification is required.
-   * *   **8**: The domain name is being reviewed.
+   * The domain name status. Valid values:
+   * - **0**: All.
+   * - **1**: Urgent renewal required.
+   * - **2**: Urgent redemption required.
+   * - **3**: Normal.
+   * - **4**: Being transferred out of Alibaba Cloud. 
+   * - **5**: Modifying registrant information.
+   * - **6**: Real-name verification not performed.
+   * - **7**: Real-name verification failed. Perform real-name verification again.
+   * - **8**: Under review.
    * 
    * @example
    * 0
@@ -31,7 +30,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   domainStatus?: number;
   /**
    * @remarks
-   * The end of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1541520000000
@@ -39,7 +38,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   endExpirationDate?: number;
   /**
    * @remarks
-   * The end of domain name length to query.
+   * The maximum length of the domain names to query.
    * 
    * @example
    * 3
@@ -47,7 +46,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   endLength?: number;
   /**
    * @remarks
-   * The end of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The end time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1541520000000
@@ -55,7 +54,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   endRegistrationDate?: number;
   /**
    * @remarks
-   * The keyword that is used to exclude domain names.
+   * The excluded keyword.
    * 
    * @example
    * test
@@ -63,7 +62,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   excluded?: string;
   /**
    * @remarks
-   * Specifies whether to exclude the prefix keyword.
+   * The excluded prefix keyword.
    * 
    * @example
    * false
@@ -71,7 +70,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   excludedPrefix?: boolean;
   /**
    * @remarks
-   * Specifies whether to exclude the suffix keyword.
+   * The excluded suffix keyword.
    * 
    * @example
    * true
@@ -79,7 +78,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   excludedSuffix?: boolean;
   /**
    * @remarks
-   * The composition of the domain name.
+   * The domain name composition.
    * 
    * @example
    * 1
@@ -95,7 +94,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   keyWord?: string;
   /**
    * @remarks
-   * Specifies whether the keyword is the prefix.
+   * The prefix keyword.
    * 
    * @example
    * true
@@ -103,7 +102,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   keyWordPrefix?: boolean;
   /**
    * @remarks
-   * Specifies whether the keyword is the suffix.
+   * The suffix keyword.
    * 
    * @example
    * false
@@ -111,10 +110,9 @@ export class ScrollDomainListRequest extends $dara.Model {
   keyWordSuffix?: boolean;
   /**
    * @remarks
-   * The language of the error message to return if the request fails. Valid values:
-   * 
-   * *   **zh**: Chinese.
-   * *   **en**: English.
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -132,12 +130,11 @@ export class ScrollDomainListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type of the domain name. Valid values:
-   * 
-   * *   **New gTLD**
-   * *   **gTLD**
-   * *   **ccTLD**
-   * *   **other**
+   * The domain name type. Valid values:
+   * - **New gTLD**
+   * - **gTLD**
+   * - **ccTLD**
+   * - **other**
    * 
    * @example
    * gTLD
@@ -153,7 +150,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The scroll ID. This parameter is a technical parameter.
+   * The scroll ID used for pagination.
    * 
    * @example
    * test
@@ -161,7 +158,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   scrollId?: string;
   /**
    * @remarks
-   * The beginning of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1541520000000
@@ -169,7 +166,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   startExpirationDate?: number;
   /**
    * @remarks
-   * The start of the domain name length to query.
+   * The minimum length of the domain names to query.
    * 
    * @example
    * 0
@@ -177,7 +174,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   startLength?: number;
   /**
    * @remarks
-   * The beginning of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The start time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1541520000000
@@ -185,7 +182,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   startRegistrationDate?: number;
   /**
    * @remarks
-   * The suffixes of domain names to be queried. Separate multiple suffixes with commas (,).
+   * The list of suffixes to query. Separate multiple suffixes with commas (,).
    * 
    * @example
    * com
@@ -193,13 +190,12 @@ export class ScrollDomainListRequest extends $dara.Model {
   suffixs?: string;
   /**
    * @remarks
-   * The publishing status of the domain name. Valid values:
-   * 
-   * *   **2**: The domain name is published at a fixed price.
-   * *   **3**: The domain name is published with the price negotiable.
-   * *   **4**: The domain name is published for bidding.
-   * *   **6**: The domain name is published with price push.
-   * *   **-1**: The domain name is not published.
+   * The publishing status. Valid values:
+   * - **2**: Published with a Buy It Now price.
+   * - **3**: Published for online negotiation.
+   * - **4**: Published for auction.
+   * - **6**: Published for domain push with a price.
+   * - **-1**: Not published for domain name trading.
    * 
    * @example
    * -1
@@ -207,7 +203,7 @@ export class ScrollDomainListRequest extends $dara.Model {
   tradeType?: number;
   /**
    * @remarks
-   * The IP address of the client. Set the value to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

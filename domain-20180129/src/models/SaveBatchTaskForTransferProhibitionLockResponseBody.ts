@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForTransferProhibitionLockResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID generated for the request.
+   * The request ID.
    * 
    * @example
    * F51977F9-2B40-462B-BCCD-CF5BB1E9DB56

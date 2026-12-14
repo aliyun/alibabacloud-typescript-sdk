@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDomainSpecialBizInfoByDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * The business type.
+   * The service type.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class QueryDomainSpecialBizInfoByDomainRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The IP address of the client.
+   * The IP address of the user client.
    * 
    * @example
    * 127.0.0.1

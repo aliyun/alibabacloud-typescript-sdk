@@ -21,7 +21,7 @@ export class SubmitDomainSpecialBizCredentialsRequest extends $dara.Model {
    * The extended information.
    * 
    * @example
-   * {\\"addTransferLock\\":true}
+   * {\"addTransferLock\":true}
    */
   extend?: string;
   /**

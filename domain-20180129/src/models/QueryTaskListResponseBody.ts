@@ -90,7 +90,7 @@ export class QueryTaskListResponseBodyData extends $dara.Model {
 export class QueryTaskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -107,7 +107,7 @@ export class QueryTaskListResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * Page size.
+   * The number of entries per page.
    * 
    * @example
    * 2
@@ -115,7 +115,7 @@ export class QueryTaskListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Indicates whether there is a previous page.
+   * Indicates whether a previous page exists.
    * 
    * @example
    * false
@@ -123,7 +123,7 @@ export class QueryTaskListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * Unique request access token.
+   * The unique request ID.
    * 
    * @example
    * 8D7D294A-8E99-481F-B64C-017EFC793059
@@ -131,7 +131,7 @@ export class QueryTaskListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of entries.
+   * The total number of entries.
    * 
    * @example
    * 43
@@ -139,7 +139,7 @@ export class QueryTaskListResponseBody extends $dara.Model {
   totalItemNum?: number;
   /**
    * @remarks
-   * Total number of pages.
+   * The total number of pages.
    * 
    * @example
    * 22

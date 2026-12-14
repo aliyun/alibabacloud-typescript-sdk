@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitEmailVerificationResponseBodyExistList extends $dara.Model {
   /**
    * @remarks
-   * Returned code.
+   * The returned code.
    * 
    * @example
    * SendTokenQuotaExceeded
@@ -13,7 +13,7 @@ export class SubmitEmailVerificationResponseBodyExistList extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Email address for verification.
+   * The email address to be verified.
    * 
    * @example
    * username@example.com
@@ -21,7 +21,7 @@ export class SubmitEmailVerificationResponseBodyExistList extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Returned message.
+   * The returned message.
    * 
    * @example
    * The maximum number of attempts allowed to send the email verification link is exceeded.
@@ -63,7 +63,7 @@ export class SubmitEmailVerificationResponseBodyFailList extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Email address for verification.
+   * The email address to be verified.
    * 
    * @example
    * username@example.com
@@ -105,7 +105,7 @@ export class SubmitEmailVerificationResponseBodyFailList extends $dara.Model {
 export class SubmitEmailVerificationResponseBodySuccessList extends $dara.Model {
   /**
    * @remarks
-   * Returned code.
+   * The returned code.
    * 
    * @example
    * Success
@@ -113,7 +113,7 @@ export class SubmitEmailVerificationResponseBodySuccessList extends $dara.Model 
   code?: string;
   /**
    * @remarks
-   * Email address for verification.
+   * The email address to be verified.
    * 
    * @example
    * username@example.com
@@ -121,7 +121,7 @@ export class SubmitEmailVerificationResponseBodySuccessList extends $dara.Model 
   email?: string;
   /**
    * @remarks
-   * Returned message.
+   * The returned message.
    * 
    * @example
    * Success
@@ -155,17 +155,17 @@ export class SubmitEmailVerificationResponseBodySuccessList extends $dara.Model 
 export class SubmitEmailVerificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of emails for which verification messages already exist.
+   * The list of email addresses for which verification emails already exist.
    */
   existList?: SubmitEmailVerificationResponseBodyExistList[];
   /**
    * @remarks
-   * List of emails for which verification messages failed to send.
+   * The list of email addresses for which verification emails failed to be sent.
    */
   failList?: SubmitEmailVerificationResponseBodyFailList[];
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * E2A8A5EF-DF8A-4C48-8FD4-9F6BD71AB26D
@@ -173,7 +173,7 @@ export class SubmitEmailVerificationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * List of emails for which verification messages were sent successfully.
+   * The list of email addresses for which verification emails were successfully sent.
    */
   successList?: SubmitEmailVerificationResponseBodySuccessList[];
   static names(): { [key: string]: string } {

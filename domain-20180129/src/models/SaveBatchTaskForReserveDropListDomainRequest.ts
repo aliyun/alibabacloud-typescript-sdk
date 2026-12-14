@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForReserveDropListDomainRequestDomains extends $dara.Model {
   /**
    * @remarks
-   * The first custom DNS server.
+   * The custom DNS1.
    * 
-   * > - This parameter is required only if you set **AliyunDns** to **false**.
-   * 
-   * - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+   * > - This parameter is available and required only when **OrderActivateParam.N.AliyunDns** is set to **false**.
+   * > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
    * 
    * @example
    * ns11.bigwww.com
@@ -17,11 +16,10 @@ export class SaveBatchTaskForReserveDropListDomainRequestDomains extends $dara.M
   dns1?: string;
   /**
    * @remarks
-   * The second custom DNS server.
+   * The custom DNS2.
    * 
-   * > - This parameter is required only if you set **AliyunDns** to **false**.
-   * 
-   * - Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.
+   * > - This parameter is available and required only when **AliyunDns** is set to **false**.
+   * > - Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.
    * 
    * @example
    * nsb.263idc.net
@@ -29,7 +27,7 @@ export class SaveBatchTaskForReserveDropListDomainRequestDomains extends $dara.M
   dns2?: string;
   /**
    * @remarks
-   * The domain name to reserve.
+   * The Wanwang domain name.
    * 
    * This parameter is required.
    * 
@@ -65,7 +63,7 @@ export class SaveBatchTaskForReserveDropListDomainRequestDomains extends $dara.M
 export class SaveBatchTaskForReserveDropListDomainRequest extends $dara.Model {
   /**
    * @remarks
-   * The contact template ID.
+   * The ID of the contact template.
    * 
    * This parameter is required.
    * 
@@ -75,7 +73,7 @@ export class SaveBatchTaskForReserveDropListDomainRequest extends $dara.Model {
   contactTemplateId?: string;
   /**
    * @remarks
-   * The domain list.
+   * The list of domain names.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeResourceGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The language in which error messages are returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -17,9 +17,9 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the resource group to which you want to shift the domain name.
+   * The ID of the destination resource group.
    * 
-   * You can view the resource group ID in the [Resource Management Console](https://resourcemanager.console.aliyun.com/resource-groups).
+   * You can view the resource group ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups).
    * 
    * This parameter is required.
    * 
@@ -29,7 +29,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   newResourceGroupId?: string;
   /**
    * @remarks
-   * The resource ID of the domain name.
+   * The ID of the domain name resource.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource type of the domain name. This parameter is fixed to “Domain” and does not need to be specified.
+   * The type of the domain name resource. Set the value to Domain. You do not need to specify this parameter.
    * 
    * @example
    * Domain
@@ -47,7 +47,7 @@ export class ChangeResourceGroupRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The IP address of the user client.
+   * The IP address of the client.
    * 
    * @example
    * 127.0.0.1

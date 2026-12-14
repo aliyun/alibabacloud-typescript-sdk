@@ -29,7 +29,7 @@ export class QueryTransferOutInfoResponseBody extends $dara.Model {
   pendingRequestDate?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * BBEC5A50-DFDF-482E-8343-B4EB0105E055

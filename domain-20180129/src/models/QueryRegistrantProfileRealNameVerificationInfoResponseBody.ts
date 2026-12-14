@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Base64-encoded image of the identity verification documents.
+   * The Base64-encoded image of the real-name verification material.
    * 
    * @example
    * dGVzdA==
@@ -13,7 +13,7 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   identityCredential?: string;
   /**
    * @remarks
-   * The certificate number used for identity verification.
+   * The certificate number for real-name verification.
    * 
    * @example
    * 4111111111111110**
@@ -21,15 +21,15 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   identityCredentialNo?: string;
   /**
    * @remarks
-   * The type of certificate used for identity verification. Valid values:  
-   * - **SFZ**: Identity card.  
-   * - **HZ**: Passport.  
-   * - **YYZZ**: Business license.  
-   * - **ORG**: Organization code certificate.  
-   * - **XYDM**: Unified Social Credit Code certificate.  
-   * - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.  
+   * The type of the certificate used for real-name verification. Valid values:
+   * - **SFZ**: Resident identity card.
+   * - **HZ**: Passport.
+   * - **YYZZ**: Business license.
+   * - **ORG**: Organization code certificate.
+   * - **XYDM**: Unified social credit code certificate.
+   * - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
    * 
-   * > For more certificate types, see [Certificate Types Supported for Identity Verification](https://help.aliyun.com/document_detail/72209.html).
+   * > For more information about certificate types, see [Certificate types that support real-name verification](https://help.aliyun.com/document_detail/72209.html).
    * 
    * @example
    * SFZ
@@ -37,7 +37,7 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   identityCredentialType?: string;
   /**
    * @remarks
-   * The download URL of the identity verification image.
+   * The download URL of the real-name verification image.
    * 
    * @example
    * http://test.oss-cn-hangzhou.aliyuncs.com/20170522/1219541161213057_070445190.jpg
@@ -45,7 +45,7 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   identityCredentialUrl?: string;
   /**
    * @remarks
-   * The update time of the identity verification documents.
+   * The time when the real-name verification material was updated.
    * 
    * @example
    * 2017-05-22 19:04:49
@@ -53,7 +53,7 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   modificationDate?: string;
   /**
    * @remarks
-   * The ID of the queried information template.
+   * The ID of the queried registrant profile.
    * 
    * @example
    * 1234567
@@ -69,7 +69,7 @@ export class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
   requestId?: string;
   /**
    * @remarks
-   * The submission time of the identity verification documents.
+   * The time when the real-name verification material was submitted.
    * 
    * @example
    * 2017-05-22 19:04:49

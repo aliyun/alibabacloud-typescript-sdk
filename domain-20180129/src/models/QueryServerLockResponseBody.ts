@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryServerLockResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Domain instance ID.
+   * The domain name instance ID.
    * 
    * @example
    * S20190N1DAI4****
@@ -21,7 +21,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Expiration Time.
+   * The expiration time. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2030-07-10 17:37:36
@@ -29,7 +29,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   expireDate?: string;
   /**
    * @remarks
-   * Creation Time.
+   * The creation time.
    * 
    * @example
    * 2021-07-10 17:37:36
@@ -37,7 +37,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * Updated At.
+   * The last modification time.
    * 
    * @example
    * 2021-07-10 17:37:36
@@ -45,7 +45,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * Registry lock instance ID.
+   * The registry lock instance ID.
    * 
    * @example
    * S2021591IQ28****
@@ -53,7 +53,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   lockInstanceId?: string;
   /**
    * @remarks
-   * Lock product ID.
+   * The ID of the lock product.
    * 
    * @example
    * 1807**
@@ -61,7 +61,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   lockProductId?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-****-8035-4B12FEFD7D48
@@ -69,11 +69,11 @@ export class QueryServerLockResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Registry lock status. Valid values:
+   * The status of the registry lock. Valid values:
    * 
-   * - 1: Disabled
+   * - 1: Not enabled
    * - 2: Enabled
-   * - 3: Shutdown
+   * - 3: Disabled
    * 
    * @example
    * 2
@@ -81,7 +81,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   serverLockStatus?: number;
   /**
    * @remarks
-   * The time when the lock takes effect.
+   * The time when the lock takes effect. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
    * 
    * @example
    * 2021-07-10 17:37:36
@@ -89,7 +89,7 @@ export class QueryServerLockResponseBody extends $dara.Model {
   startDate?: string;
   /**
    * @remarks
-   * User UID.
+   * The user ID.
    * 
    * @example
    * 121000000****

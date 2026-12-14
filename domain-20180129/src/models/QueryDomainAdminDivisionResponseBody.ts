@@ -110,7 +110,7 @@ export class QueryDomainAdminDivisionResponseBody extends $dara.Model {
   adminDivisions?: QueryDomainAdminDivisionResponseBodyAdminDivisions;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 4EA05A10-D4BC-47EA-AD9E-370A46BB4FB9

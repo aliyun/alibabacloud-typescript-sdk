@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFailReasonForRegistrantProfileRealNameVerificationRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the error message returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -17,7 +17,7 @@ export class QueryFailReasonForRegistrantProfileRealNameVerificationRequest exte
   lang?: string;
   /**
    * @remarks
-   * The ID of the information template for which identity verification failed. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the template ID.
+   * The ID of the registrant profile that failed the real-name verification. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the registrant profile ID.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class QueryFailReasonForRegistrantProfileRealNameVerificationRequest exte
   registrantProfileID?: number;
   /**
    * @remarks
-   * The User IP address. You can set it to 127.0.0.1.
+   * The IP address of the client. You can set this parameter to 127.0.0.1.
    * 
    * @example
    * 127.0.0.1

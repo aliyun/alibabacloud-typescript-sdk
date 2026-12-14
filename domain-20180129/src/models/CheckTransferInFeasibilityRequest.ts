@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckTransferInFeasibilityRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name to be validated.
+   * The domain name to be checked.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class CheckTransferInFeasibilityRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The language of the error message returned by the API. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -27,7 +27,7 @@ export class CheckTransferInFeasibilityRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The transfer-in password for the domain name.
+   * The transfer authorization code of the domain name.
    * 
    * @example
    * test
@@ -35,7 +35,7 @@ export class CheckTransferInFeasibilityRequest extends $dara.Model {
   transferAuthorizationCode?: string;
   /**
    * @remarks
-   * The user IP address. You can set it to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

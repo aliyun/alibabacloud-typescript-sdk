@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForSynchronizingDnsHostResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 0F1B3547-BE50-4206-8F78-9540FFB85BC1

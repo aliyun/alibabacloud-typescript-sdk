@@ -7,9 +7,9 @@ export class CreateIntlFixedPriceDomainOrderRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable automatic payment. Valid values:
    * 
-   * - false (default): manual payment.
+   * - false: Manual payment. This is the default value.
    * 
-   *  - true: automatic payment.
+   * - true: Automatic payment.
    * 
    * @example
    * true
@@ -17,7 +17,7 @@ export class CreateIntlFixedPriceDomainOrderRequest extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * The contact ID.
+   * The ID of the contact.
    * 
    * @example
    * 13350500
@@ -39,6 +39,13 @@ export class CreateIntlFixedPriceDomainOrderRequest extends $dara.Model {
    * 58.00
    */
   expectedPrice?: number;
+  /**
+   * @remarks
+   * The product type.
+   * 
+   * @example
+   * 5
+   */
   productType?: number;
   static names(): { [key: string]: string } {
     return {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The unique request ID.
    * 
    * @example
    * 464AF466-CA8E-43A8-B61D-test
@@ -13,7 +13,7 @@ export class SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody extends
   requestId?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * 65de2165-ca09-491f-9fe0-test

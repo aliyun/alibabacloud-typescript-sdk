@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForDomainNameProxyServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request ID.
+   * The unique request ID.
    * 
    * @example
    * F51977F9-2B40-462B-BCCD-CF5BB1E9DB56
@@ -13,7 +13,7 @@ export class SaveBatchTaskForDomainNameProxyServiceResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * d3babb0a-c939-4c25-8c65-c47b65f54923

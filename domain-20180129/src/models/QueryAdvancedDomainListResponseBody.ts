@@ -237,7 +237,7 @@ export class QueryAdvancedDomainListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * D200000-C0B9-4CD3-B92A-9B44A000000

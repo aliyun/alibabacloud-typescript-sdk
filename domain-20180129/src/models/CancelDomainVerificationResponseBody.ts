@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelDomainVerificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0AC0AF67-D303-4EB9-B20E-B4D4B2C3F97B

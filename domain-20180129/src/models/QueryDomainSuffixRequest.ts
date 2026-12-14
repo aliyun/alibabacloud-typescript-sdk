@@ -5,10 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDomainSuffixRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the error message in the API response. Valid values:
-   * 
+   * The language of the error message returned by the API. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -19,7 +17,7 @@ export class QueryDomainSuffixRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

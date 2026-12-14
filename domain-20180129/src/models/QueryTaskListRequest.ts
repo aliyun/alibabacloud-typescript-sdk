@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTaskListRequest extends $dara.Model {
   /**
    * @remarks
-   * Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+   * The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
    * 
    * @example
    * 1522080000000
@@ -13,7 +13,7 @@ export class QueryTaskListRequest extends $dara.Model {
   beginCreateTime?: number;
   /**
    * @remarks
-   * End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+   * The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
    * 
    * @example
    * 1522080000000
@@ -21,9 +21,9 @@ export class QueryTaskListRequest extends $dara.Model {
   endCreateTime?: number;
   /**
    * @remarks
-   * Language for API error messages. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -33,7 +33,7 @@ export class QueryTaskListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Page number for paging.
+   * The page number.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class QueryTaskListRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * Page size for paging.
+   * The number of entries per page.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class QueryTaskListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

@@ -58,7 +58,7 @@ export class ConfirmTransferInEmailResponseBody extends $dara.Model {
   failList?: ConfirmTransferInEmailResponseBodyFailList;
   /**
    * @remarks
-   * Unique request access token
+   * The unique request ID.
    * 
    * @example
    * 40F46D3D-F4F3-4CCB-AC30-2DD20E32E528

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitOperationCredentialsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-40EC-8035-4B12FEFX7D98

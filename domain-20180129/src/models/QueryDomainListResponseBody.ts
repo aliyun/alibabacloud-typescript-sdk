@@ -207,7 +207,7 @@ export class QueryDomainListResponseBodyData extends $dara.Model {
 export class QueryDomainListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number.
+   * The current page number of the domain name list.
    * 
    * @example
    * 0
@@ -216,7 +216,7 @@ export class QueryDomainListResponseBody extends $dara.Model {
   data?: QueryDomainListResponseBodyData;
   /**
    * @remarks
-   * Indicates whether a next page is available.
+   * Indicates whether a next page exists.
    * 
    * @example
    * false
@@ -224,7 +224,7 @@ export class QueryDomainListResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * The number of domain names per page.
+   * The number of entries per page in the domain name list.
    * 
    * @example
    * 5
@@ -232,7 +232,7 @@ export class QueryDomainListResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Indicates whether a previous page is available.
+   * Indicates whether a previous page exists.
    * 
    * @example
    * false
@@ -256,7 +256,7 @@ export class QueryDomainListResponseBody extends $dara.Model {
   totalItemNum?: number;
   /**
    * @remarks
-   * The total number of pages.
+   * The total number of pages in the domain name list.
    * 
    * @example
    * 1

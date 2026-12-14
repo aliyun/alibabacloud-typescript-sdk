@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * Schema of Response
+   * The authorization code.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends $dar
   authorizationCode?: string;
   /**
    * @remarks
-   * The transfer key.
+   * The domain name.
    * 
    * This parameter is required.
    * 

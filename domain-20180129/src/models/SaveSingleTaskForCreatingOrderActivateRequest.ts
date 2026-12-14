@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   /**
    * @remarks
-   * The detailed address in English.
+   * The detailed address (English).
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * chao yang qu
@@ -15,7 +15,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * Specifies whether to use Alibaba Cloud DNS servers. Valid values: **true** and **false**. Default value: **true**.
+   * Specifies whether to use Alibaba Cloud DNS. Valid values: **true** and **false**. Default value: **true**.
    * 
    * > - If you set this parameter to **true**, you do not need to specify the **Dns1** and **Dns2** parameters. Otherwise, the specified **Dns1** and **Dns2** parameters do not take effect.
    * - If you set this parameter to **false**, you must specify the **Dns1** and **Dns2** parameters.
@@ -26,9 +26,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   aliyunDns?: boolean;
   /**
    * @remarks
-   * The city name in English.
+   * The city (English).
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * bei jing shi
@@ -36,9 +36,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The country code, such as **CN**.
+   * The country code. Example: **CN**.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * CN
@@ -46,7 +46,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   country?: string;
   /**
    * @remarks
-   * The ID of the voucher. Default value: a string.
+   * The voucher ID.
    * 
    * @example
    * 123456
@@ -54,9 +54,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * The first custom DNS server.
+   * The custom DNS server 1.
    * 
-   * > - This parameter is available and required only when the **AliyunDns** parameter is set to **false**.
+   * > - This parameter is available and required only when **AliyunDns** is set to **false**.
    * - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
    * 
    * @example
@@ -65,9 +65,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   dns1?: string;
   /**
    * @remarks
-   * The second custom DNS server.
+   * The custom DNS server 2.
    * 
-   * > - This parameter is available and required only when the **AliyunDns** parameter is set to **false**.
+   * > - This parameter is available and required only when **AliyunDns** is set to **false**.
    * - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
    * 
    * @example
@@ -76,8 +76,8 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   dns2?: string;
   /**
    * @remarks
-   * The domain name that you want to register.
-   * > When you register a domain name, you must specify the registrant information. If you do not specify the registrant information, the domain name registration fails. You can specify the RegistrantProfileId parameter to use a registrant profile that defines the registrant information.
+   * The domain name to be registered.
+   * > When you register a domain name, you must specify the registrant information. Otherwise, the domain name registration fails. You can specify the RegistrantProfileId parameter to define the registrant information by using a registrant profile.
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
    * @remarks
    * The email address.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * username@example.com
@@ -97,7 +97,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Specifies whether to enable the domain name privacy protection service. Valid values:
+   * Specifies whether to enable domain name privacy protection. Valid values:
    * - **true**: Enable.
    * - **false**: Do not enable.
    * 
@@ -143,7 +143,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
    * @remarks
    * The postal code.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 1234567
@@ -151,7 +151,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   postalCode?: string;
   /**
    * @remarks
-   * The ID of the coupon.
+   * The coupon ID.
    * 
    * @example
    * 123123
@@ -159,9 +159,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   promotionNo?: string;
   /**
    * @remarks
-   * The province name in English.
+   * The province (English).
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * bei jing
@@ -169,9 +169,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   province?: string;
   /**
    * @remarks
-   * The name of the domain name contact in English.
+   * The domain name contact (English).
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * ce shi
@@ -179,9 +179,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   registrantName?: string;
   /**
    * @remarks
-   * The name of the domain name registrant in English.
+   * The name of the domain name registrant (English).
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * ce shi
@@ -189,9 +189,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   registrantOrganization?: string;
   /**
    * @remarks
-   * The ID of the domain name registrant profile. The profile contains information such as the registrant name, contact name, phone number, and email address. You can use only a real-name verified registrant profile to register a domain name. If you have created a registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
+   * The ID of the domain name registrant profile. A registrant profile contains the registrant name, domain name contact, phone number, and email address. You can use only a real-name verified registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
    * 
-   * > After you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email** parameter.
+   * > If you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email** parameters.
    * 
    * @example
    * 123
@@ -203,7 +203,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
    * - **1**: Individual.
    * - **2**: Enterprise or organization.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 1
@@ -227,9 +227,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   subscriptionDuration?: number;
   /**
    * @remarks
-   * The country code for the phone number, such as **86** for China.
+   * The country code for the phone number. Example: **86** for China.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 86
@@ -239,7 +239,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
    * @remarks
    * The extension number.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 1234
@@ -249,7 +249,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
    * @remarks
    * The phone number.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 12345678
@@ -292,7 +292,7 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   usePromotion?: boolean;
   /**
    * @remarks
-   * The IP address of the client. You can set this parameter to **127.0.0.1**.
+   * The IP address of the client. Example: **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1
@@ -300,9 +300,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * The detailed address in Chinese.
+   * The detailed address (Chinese).
    * 
-   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 朝阳区
@@ -310,9 +310,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   zhAddress?: string;
   /**
    * @remarks
-   * The city name in Chinese.
+   * The city (Chinese).
    * 
-   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 北京市
@@ -320,9 +320,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   zhCity?: string;
   /**
    * @remarks
-   * The province name in Chinese.
+   * The province (Chinese).
    * 
-   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 北京
@@ -330,9 +330,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   zhProvince?: string;
   /**
    * @remarks
-   * The name of the domain name contact in Chinese.
+   * The domain name contact (Chinese).
    * 
-   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 测试
@@ -340,9 +340,9 @@ export class SaveSingleTaskForCreatingOrderActivateRequest extends $dara.Model {
   zhRegistrantName?: string;
   /**
    * @remarks
-   * The name of the domain name registrant in Chinese.
+   * The name of the domain name registrant (Chinese).
    * 
-   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+   * > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, the domain name registration fails.
    * 
    * @example
    * 测试

@@ -69,7 +69,7 @@ export class QueryArtExtensionResponseBody extends $dara.Model {
   reference?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 814B2AF0-ED6F-4C13-B41C-8AC0B1023583

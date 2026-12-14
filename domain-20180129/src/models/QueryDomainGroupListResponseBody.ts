@@ -73,7 +73,7 @@ export class QueryDomainGroupListResponseBody extends $dara.Model {
   data?: QueryDomainGroupListResponseBodyData;
   /**
    * @remarks
-   * The unique request ID.
+   * The unique ID of the request.
    * 
    * @example
    * 80011ABC-F573-4795-B0E8-377BFBBA3422

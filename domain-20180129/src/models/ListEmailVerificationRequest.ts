@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEmailVerificationRequest extends $dara.Model {
   /**
    * @remarks
-   * The start time for querying email verification creation, represented as the number of milliseconds since 00:00 on January 1, 1970, UTC.
+   * The start time for querying email verifications. The time is specified as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1522080000000
@@ -13,7 +13,7 @@ export class ListEmailVerificationRequest extends $dara.Model {
   beginCreateTime?: number;
   /**
    * @remarks
-   * The email address to query. You can upload only one email address at a time.
+   * The email address to be queried. You can specify only one email address at a time.
    * 
    * @example
    * username@example.com
@@ -21,7 +21,7 @@ export class ListEmailVerificationRequest extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * The end time for querying the creation of email verification, calculated as the number of milliseconds since 00:00 UTC on January 1, 1970.
+   * The end time for querying email verifications. The time is specified as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1522080000000
@@ -29,11 +29,11 @@ export class ListEmailVerificationRequest extends $dara.Model {
   endCreateTime?: number;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
-   * Default value is **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
@@ -41,7 +41,7 @@ export class ListEmailVerificationRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The page number for paging through the domain list. Default value is **1**. You can set this parameter based on your needs.
+   * The page number of the list. Default value: **1**. You can set this parameter as needed.
    * 
    * @example
    * 1
@@ -49,7 +49,7 @@ export class ListEmailVerificationRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The page size for paging through the domain list. Default value is **500**, and the maximum value is **5000**. You can set this parameter based on your needs.
+   * The number of entries per page. Default value: **500**. Maximum value: **5000**. You can set this parameter as needed.
    * 
    * @example
    * 500
@@ -57,7 +57,7 @@ export class ListEmailVerificationRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1
@@ -65,9 +65,9 @@ export class ListEmailVerificationRequest extends $dara.Model {
   userClientIp?: string;
   /**
    * @remarks
-   * Email verification status. Valid values:  
-   * - **0**: Waiting for verification.  
-   * - **1**: Verification succeeded.
+   * The email verification status. Valid values:
+   * - **0**: Pending verification.
+   * - **1**: Verified.
    * 
    * @example
    * 1

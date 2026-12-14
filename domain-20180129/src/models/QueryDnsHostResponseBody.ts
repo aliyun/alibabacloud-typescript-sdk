@@ -13,7 +13,7 @@ export class QueryDnsHostResponseBodyDnsHostList extends $dara.Model {
   dnsName?: string;
   /**
    * @remarks
-   * A list of IP addresses.
+   * The list of IP addresses corresponding to the DNS host.
    */
   ipList?: string[];
   static names(): { [key: string]: string } {
@@ -45,12 +45,12 @@ export class QueryDnsHostResponseBodyDnsHostList extends $dara.Model {
 export class QueryDnsHostResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of DNS hosts.
+   * The DNS host information.
    */
   dnsHostList?: QueryDnsHostResponseBodyDnsHostList[];
   /**
    * @remarks
-   * A unique ID for the request.
+   * The ID of the request.
    * 
    * @example
    * 18A313DD-3AF3-40AA-84F9-56BA45DC511F

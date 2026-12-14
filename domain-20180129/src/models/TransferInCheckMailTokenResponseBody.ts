@@ -58,7 +58,7 @@ export class TransferInCheckMailTokenResponseBody extends $dara.Model {
   failList?: TransferInCheckMailTokenResponseBodyFailList;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60

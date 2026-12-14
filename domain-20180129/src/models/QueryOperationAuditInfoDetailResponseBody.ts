@@ -5,19 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Review information.
+   * The audit information.
    * 
    * @example
-   * {"regType":1,"registrantName":"张三","telephone":"1390123****","account":"username@example.com","reason":1,"remark":"账号丢失"}
+   * {"regType":1,"registrantName":"Zhang San","telephone":"1390123****","account":"username@example.com","reason":1,"remark":"Account lost"}
    */
   auditInfo?: string;
   /**
    * @remarks
-   * Review Status. Valid values:  
-   * - **0**: Pending supplementary information.  
-   * - **1**, **2**, **3**, **4**: Under review.  
-   * - **5**: Review failed.  
-   * - **6**: Review succeeded.  
+   * The audit status. Valid values:
+   * - **0**: Pending supplementary information.
+   * - **1**, **2**, **3**, **4**: Under review.
+   * - **5**: Review failed.
+   * - **6**: Review succeeded.
    * - **7**: Review canceled.
    * 
    * @example
@@ -26,7 +26,7 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   auditStatus?: number;
   /**
    * @remarks
-   * Review Type. Valid value:  
+   * The audit type. Valid values:
    * 
    * **1**: Offline domain name transfer.
    * 
@@ -36,15 +36,15 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   auditType?: number;
   /**
    * @remarks
-   * Name of the reviewed business.
+   * The name of the audited business.
    * 
    * @example
-   * example.com等域名线下转移
+   * Offline transfer of domain names such as example.com
    */
   businessName?: string;
   /**
    * @remarks
-   * Record creation time.
+   * The time when the record was created. This value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1581919010100
@@ -52,7 +52,7 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com,aliyundoc.com
@@ -60,7 +60,7 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Review record ID.
+   * The ID of the audit record.
    * 
    * @example
    * 1
@@ -68,15 +68,15 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Review remark.
+   * The audit remark.
    * 
    * @example
-   * 审核通过
+   * Approved
    */
   remark?: string;
   /**
    * @remarks
-   * Request ID.
+   * The ID of the request.
    * 
    * @example
    * 9DFCF6F8-243C-40EC-8035-4B12FEFD7D1L
@@ -84,7 +84,7 @@ export class QueryOperationAuditInfoDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Record update time.
+   * The time when the record was updated. This value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1581919010101

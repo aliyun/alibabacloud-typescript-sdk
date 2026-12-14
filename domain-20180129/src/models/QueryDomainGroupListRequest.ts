@@ -5,37 +5,48 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDomainGroupListRequest extends $dara.Model {
   /**
    * @remarks
-   * The user-defined domain group name.
+   * The custom name of the domain name group.
    * 
    * @example
-   * 默认分组
+   * Default group
    */
   domainGroupName?: string;
   /**
    * @remarks
-   * The language of error messages in the response. Valid values:
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
-   * 
-   * The default value is **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
    */
   lang?: string;
+  /**
+   * @remarks
+   * The sort order of domain name groups. A value of ASC specifies ascending order, and other values specify descending order.
+   * 
+   * @example
+   * ASC
+   */
   orderByType?: string;
+  /**
+   * @remarks
+   * The field by which to sort domain name groups. A value of groupName sorts by group name, updateTime sorts by update time, and other values sort by creation time.
+   * 
+   * @example
+   * groupName
+   */
   orderKeyType?: string;
   /**
    * @remarks
-   * Specifies whether to show domain groups that are being deleted. Valid values:
+   * Specifies whether to display domain name groups that are being deleted. Valid values:
    * 
-   * - **false**
+   * - **false**: No.
+   * - **true**: Yes.
    * 
-   * - **true**
-   * 
-   * The default value is **false**.
+   * Default value: **false**.
    * 
    * @example
    * false
@@ -43,7 +54,7 @@ export class QueryDomainGroupListRequest extends $dara.Model {
   showDeletingGroup?: boolean;
   /**
    * @remarks
-   * The client IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the client. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

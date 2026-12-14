@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PollTaskResultRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -13,9 +13,9 @@ export class PollTaskResultRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Domain instance ID.
+   * The ID of the domain name instance.
    * 
-   * The system automatically generates this after the information template is created successfully. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the information template ID.
+   * After a registrant profile is created, the system automatically generates the ID. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the registrant profile ID.
    * 
    * @example
    * S20181T0WLI85212
@@ -23,11 +23,11 @@ export class PollTaskResultRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
-   * Default value is **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
@@ -35,7 +35,7 @@ export class PollTaskResultRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Page number.
+   * The page number.
    * 
    * This parameter is required.
    * 
@@ -45,7 +45,7 @@ export class PollTaskResultRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * Page size. Maximum value is **1000**.
+   * The number of entries per page. Maximum value: **1000**.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class PollTaskResultRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * 75addb07-28a3-450e-b5ec-test
@@ -63,9 +63,9 @@ export class PollTaskResultRequest extends $dara.Model {
   taskNo?: string;
   /**
    * @remarks
-   * Task result status. Valid values:
-   * - **2**: Succeeded.
-   * - **3**: Failed.
+   * The task result type. Valid values:
+   * - **2**: Success.
+   * - **3**: Failure.
    * 
    * @example
    * 2
@@ -73,7 +73,7 @@ export class PollTaskResultRequest extends $dara.Model {
   taskResultStatus?: number;
   /**
    * @remarks
-   * User IP address. It can be set to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

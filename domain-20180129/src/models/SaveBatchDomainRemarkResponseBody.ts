@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchDomainRemarkResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 4189E320-961E-4786-8E15-0000

@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class QueryContactInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The contact type. Valid values:  
-   * - **registrant**: Domain name registrant.  
-   * - **tech**: Technical contact.  
-   * - **admin**: Administrative contact.  
-   * - **billing**: Billing contact.
+   * The type of the contact. Valid values:
+   * - **registrant**: The domain name registrant.
+   * - **tech**: The technical contact.
+   * - **admin**: The administrative contact.
+   * - **billing**: The billing contact.
    * 
    * This parameter is required.
    * 
@@ -19,7 +19,7 @@ export class QueryContactInfoRequest extends $dara.Model {
   contactType?: string;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -29,9 +29,9 @@ export class QueryContactInfoRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -41,7 +41,7 @@ export class QueryContactInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

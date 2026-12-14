@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A unique ID for the request.
+   * The unique request ID.
    * 
    * @example
    * EDC28FEC-6BE0-4583-95BC
@@ -13,7 +13,7 @@ export class SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponseBod
   requestId?: string;
   /**
    * @remarks
-   * The ID of the asynchronous task.
+   * The task ID.
    * 
    * @example
    * 880f1579-be51-4dd3-a69d

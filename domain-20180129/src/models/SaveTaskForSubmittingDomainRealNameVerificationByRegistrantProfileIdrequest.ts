@@ -5,33 +5,48 @@ import * as $dara from '@darabonba/typescript';
 export class SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain name to submit for real-name verification.
+   * The domain name for which you want to submit a real-name verification task.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * example.com
    */
   domainName?: string;
   /**
    * @remarks
-   * The ID of the domain name instance.
+   * The instance ID of the domain name.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * S20178S01HX25321
    */
   instanceId?: string;
   /**
    * @remarks
-   * The language of the error message to return. Valid values: `zh` (Chinese) and `en` (English). Default value: `en`.
+   * The language of the error messages returned by the API. Valid values: zh: Chinese. en: English. Default value: en.
+   * 
+   * @example
+   * en
    */
   lang?: string;
   /**
    * @remarks
-   * The ID of the registrant profile to use for real-name verification.
+   * The ID of the domain name registrant profile used for real-name verification.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * 1
    */
   registrantProfileId?: number;
   /**
    * @remarks
-   * The IP address of the client that makes the request.
+   * The IP address of the user client.
+   * 
+   * @example
+   * 127.0.0.1
    */
   userClientIp?: string;
   static names(): { [key: string]: string } {

@@ -5,21 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForUpdateProhibitionLockRequest extends $dara.Model {
   /**
    * @remarks
-   * The domain names.
+   * The list of domain names.
    * 
    * This parameter is required.
    * 
    * @example
-   * aliyundoc.com
+   * ["example.com"]
    */
   domainName?: string[];
   /**
    * @remarks
-   * The language of the error message to be returned. Valid values:
-   * 
-   * - **zh**: Chinese
-   * 
-   * - **en**: English
+   * Specifies the language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -29,11 +27,9 @@ export class SaveBatchTaskForUpdateProhibitionLockRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies whether to enable or disable the update prohibition lock. Valid values:
-   * 
-   * - **true**: enables the lock.
-   * 
-   * - **false**: disables the lock.
+   * Specifies whether to enable the update prohibition lock. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * This parameter is required.
    * 
@@ -43,7 +39,7 @@ export class SaveBatchTaskForUpdateProhibitionLockRequest extends $dara.Model {
   status?: boolean;
   /**
    * @remarks
-   * The user IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

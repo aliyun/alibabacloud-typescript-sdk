@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   /**
    * @remarks
-   * The coupon number.
+   * The voucher number.
    * 
    * @example
    * 123123
@@ -13,7 +13,7 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * The current expiration date of the domain name. This value is a Unix timestamp in milliseconds, representing the time elapsed since 00:00:00 UTC on January 1, 1970.
+   * The current expiration time of the domain name. The value is the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration time of the domain name.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   currentExpirationDate?: number;
   /**
    * @remarks
-   * The domain name to renew.
+   * The domain name to be renewed.
    * 
    * This parameter is required.
    * 
@@ -33,22 +33,24 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The language of error messages returned by the API. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
-   * The default value is **en**.
+   * Default value: **en**.
    * 
    * @example
    * en
    */
   lang?: string;
+  /**
+   * @remarks
+   * Specifies whether to allow the renewal of premium domain names.
+   */
   permitPremiumRenew?: boolean;
   /**
    * @remarks
-   * The promotion number.
+   * The coupon number.
    * 
    * @example
    * 123132
@@ -56,7 +58,7 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   promotionNo?: string;
   /**
    * @remarks
-   * The renewal period, in years. The value must be an integer from **1** to **10**.
+   * The renewal period in years. Valid values: **1** to **10**.
    * 
    * This parameter is required.
    * 
@@ -66,11 +68,10 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   subscriptionDuration?: number;
   /**
    * @remarks
-   * Specifies whether to use a coupon. Valid values:
+   * Specifies whether to use a voucher. Valid values:
    * 
-   * - **false**: Do not use a coupon.
-   * 
-   * - **true**: Use a coupon.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -78,11 +79,10 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   useCoupon?: boolean;
   /**
    * @remarks
-   * Specifies whether to use a promotion. Valid values:
+   * Specifies whether to use a coupon. Valid values:
    * 
-   * - **false**: Do not use a promotion.
-   * 
-   * - **true**: Use a promotion.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -90,7 +90,7 @@ export class SaveSingleTaskForCreatingOrderRenewRequest extends $dara.Model {
   usePromotion?: boolean;
   /**
    * @remarks
-   * The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

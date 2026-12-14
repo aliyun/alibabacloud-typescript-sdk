@@ -168,7 +168,7 @@ export class QueryDomainByDomainNameResponseBody extends $dara.Model {
   domainType?: string;
   /**
    * @remarks
-   * The registrant\\"s email.
+   * The registrant\"s email.
    * 
    * @example
    * username@example.com
@@ -313,6 +313,9 @@ export class QueryDomainByDomainNameResponseBody extends $dara.Model {
   /**
    * @remarks
    * The registrar of the domain name.
+   * 
+   * @example
+   * aliyun
    */
   registrar?: string;
   /**

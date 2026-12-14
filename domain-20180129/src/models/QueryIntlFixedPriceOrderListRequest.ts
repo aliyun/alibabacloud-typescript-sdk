@@ -21,7 +21,7 @@ export class QueryIntlFixedPriceOrderListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class QueryIntlFixedPriceOrderListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The order status.
+   * The status.
    * 
    * @example
    * 6

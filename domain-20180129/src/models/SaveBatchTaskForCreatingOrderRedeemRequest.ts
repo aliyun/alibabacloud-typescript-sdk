@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam extends $dara.Model {
   /**
    * @remarks
-   * Current expiration date of the domain name, represented as the number of milliseconds from 00:00 UTC on January 1, 1970, to the domain’s current expiration date.
+   * The current expiration date of the domain name. The value is calculated as the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration date of the domain name.
    * 
    * @example
    * 000000
@@ -13,7 +13,7 @@ export class SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam extends 
   currentExpirationDate?: number;
   /**
    * @remarks
-   * Domain name. If multiple domain names are involved, pass a domain name list. You can obtain the domain name list by using the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API.
+   * The domain name. If multiple domain names are involved, pass a list of domain names. You can obtain the domain name list by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
    * 
    * @example
    * Aliyun.com
@@ -45,7 +45,7 @@ export class SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam extends 
 export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   /**
    * @remarks
-   * Coupon number.
+   * The voucher number.
    * 
    * @example
    * 123123
@@ -53,9 +53,9 @@ export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese;  
-   * - **en**: English.  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -65,14 +65,14 @@ export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * List of job details.
+   * The list of task details.
    * 
    * This parameter is required.
    */
   orderRedeemParam?: SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam[];
   /**
    * @remarks
-   * Coupon number.
+   * The coupon number.
    * 
    * @example
    * 123213123
@@ -80,9 +80,9 @@ export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   promotionNo?: string;
   /**
    * @remarks
-   * Is coupon used? Valid values:  
+   * Specifies whether to use a voucher. Valid values:
    * 
-   * - **false**: No.  
+   * - **false**: No.
    * - **true**: Yes.
    * 
    * @example
@@ -91,9 +91,9 @@ export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   useCoupon?: boolean;
   /**
    * @remarks
-   * Is coupon used? Valid values:  
+   * Specifies whether to use a coupon. Valid values:
    * 
-   * - **false**: No.  
+   * - **false**: No.
    * - **true**: Yes.
    * 
    * @example
@@ -102,7 +102,7 @@ export class SaveBatchTaskForCreatingOrderRedeemRequest extends $dara.Model {
   usePromotion?: boolean;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

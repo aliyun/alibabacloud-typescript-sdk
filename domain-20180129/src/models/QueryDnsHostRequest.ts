@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDnsHostRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the domain name instance. Call the QueryDomainList API to obtain this ID.
+   * The instance ID of the domain name. You can obtain the ID by calling the QueryDomainList operation.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class QueryDnsHostRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The language for returned error messages. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -29,7 +27,7 @@ export class QueryDnsHostRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The user\\"s IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

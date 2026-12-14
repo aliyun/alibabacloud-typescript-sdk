@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForDomainNameProxyServiceRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,8 @@ export class SaveSingleTaskForDomainNameProxyServiceRequest extends $dara.Model 
   domainName?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:
-   * - **zh**: Chinese;
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -27,9 +27,9 @@ export class SaveSingleTaskForDomainNameProxyServiceRequest extends $dara.Model 
   lang?: string;
   /**
    * @remarks
-   * Enabled or shutdown status. Valid values:
-   * - **true**: Enabled;
-   * - **false**: Shutdown.
+   * Specifies whether to enable the service. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class SaveSingleTaskForDomainNameProxyServiceRequest extends $dara.Model 
   status?: boolean;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

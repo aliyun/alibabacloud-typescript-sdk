@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetOperationOssUploadPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Review type. Valid value:  
-   * 
-   * **1**: Offline domain name transfer.
+   * The audit type. Valid values:
+   * - **1**: Offline domain name transfer.
    * 
    * This parameter is required.
    * 
@@ -17,9 +16,9 @@ export class GetOperationOssUploadPolicyRequest extends $dara.Model {
   auditType?: number;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 

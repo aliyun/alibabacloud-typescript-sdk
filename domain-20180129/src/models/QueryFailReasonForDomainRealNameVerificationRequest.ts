@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFailReasonForDomainRealNameVerificationRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class QueryFailReasonForDomainRealNameVerificationRequest extends $dara.M
   domainName?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:  
-   * - **zh**: Chinese.  
-   * - **en**: English.  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -27,9 +27,9 @@ export class QueryFailReasonForDomainRealNameVerificationRequest extends $dara.M
   lang?: string;
   /**
    * @remarks
-   * Review Type. Valid values:  
-   * - **ACTIVATE**: New registration.  
-   * - **CHGHOLDER**: Change of holder.  
+   * The review type. Valid values:
+   * - **ACTIVATE**: New registration.
+   * - **CHGHOLDER**: Ownership transfer.
    * - **TRANSFER**: Transfer-in.
    * 
    * This parameter is required.
@@ -40,7 +40,7 @@ export class QueryFailReasonForDomainRealNameVerificationRequest extends $dara.M
   realNameVerificationAction?: string;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

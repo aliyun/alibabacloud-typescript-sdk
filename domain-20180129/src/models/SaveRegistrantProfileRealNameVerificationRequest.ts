@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Model {
   /**
    * @remarks
-   * Detailed address (in English).  
+   * The detailed address in English.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * chao yang qu
@@ -15,9 +15,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   address?: string;
   /**
    * @remarks
-   * City (in English).  
+   * The city name in English.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * bei jing shi
@@ -25,9 +25,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   city?: string;
   /**
    * @remarks
-   * Country code, such as **CN**.
+   * The country code, such as **CN**.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * CN
@@ -35,9 +35,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   country?: string;
   /**
    * @remarks
-   * Email address.  
+   * The email address.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * username@example.com
@@ -45,9 +45,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   email?: string;
   /**
    * @remarks
-   * Base64-encoded image of the identity verification document. Image requirements:  
-   * - Format must be **jpg** or **bmp**.  
-   * - Original image size must be between **55 KB and 1 MB**.
+   * The Base64-encoded image of the real-name verification material. The image must meet the following requirements:
+   * - The image is in **JPG** or **BMP** format.
+   * - The size of the original image is **55 KB to 1 MB**.
    * 
    * @example
    * dGVzdA==
@@ -55,7 +55,7 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   identityCredential?: string;
   /**
    * @remarks
-   * Certificate number for identity verification.
+   * The certificate number for real-name verification.
    * 
    * @example
    * 4111111111111110**
@@ -63,15 +63,15 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   identityCredentialNo?: string;
   /**
    * @remarks
-   * Type of certificate used for identity verification. Valid values:  
-   * - **SFZ**: Identity card.  
-   * - **HZ**: Passport.  
-   * - **YYZZ**: Business license.  
-   * - **ORG**: Organization code certificate.  
-   * - **XYDM**: Unified Social Credit Code certificate.  
-   * - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.  
+   * The type of the certificate for real-name verification. Valid values:
+   * - **SFZ**: Resident identity card.
+   * - **HZ**: Passport.
+   * - **YYZZ**: Business license.
+   * - **ORG**: Organization code certificate.
+   * - **XYDM**: Unified Social Credit Code certificate.
+   * - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
    * 
-   * > For more certificate types, see [Supported Certificate Types for Identity Verification](https://help.aliyun.com/document_detail/72209.html).
+   * > For more information about valid values for other certificate types, see [Certificate types that support real-name verification](https://help.aliyun.com/document_detail/72209.html).
    * 
    * @example
    * SFZ
@@ -79,9 +79,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   identityCredentialType?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:  
-   * - **zh**: Chinese  
-   * - **en**: English  
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * Default value: **en**.
    * 
@@ -91,9 +91,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   lang?: string;
   /**
    * @remarks
-   * Postal code.  
+   * The postal code.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 1234567
@@ -101,9 +101,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   postalCode?: string;
   /**
    * @remarks
-   * Province (in English).  
+   * The province name in English.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * bei jing
@@ -111,9 +111,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   province?: string;
   /**
    * @remarks
-   * Domain name contact (in English).  
+   * The name of the domain name contact in English.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * ce shi
@@ -121,9 +121,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   registrantName?: string;
   /**
    * @remarks
-   * Registrant name (in English).
+   * The name of the domain name registrant in English.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * ce shi
@@ -131,9 +131,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   registrantOrganization?: string;
   /**
    * @remarks
-   * ID of the registrant profile template to be saved.  
+   * The ID of the domain name registrant profile to be saved.
    * 
-   * The system automatically generates this ID after a registrant profile is successfully created. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the registrant profile ID.
+   * The ID is automatically generated by the system after the registrant profile is created. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the ID of the registrant profile.
    * 
    * @example
    * 1234567
@@ -141,11 +141,11 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   registrantProfileId?: number;
   /**
    * @remarks
-   * Templatetype. Valid values:  
-   * - **common**: General template.  
-   * - **cnnic**: CNNIC template.  
+   * The templatetype of the registrant profile. Valid values:
+   * - **common**: General template.
+   * - **cnnic**: CNNIC template.
    * 
-   * > The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domains under the CNNIC registry, such as ".cn" and ".中国", registered on the Alibaba Cloud international site must use the CNNIC template. Other domains must use the general template.
+   * > The CNNIC template is supported only on the Alibaba Cloud International site. Domain names registered under the CNNIC registry, such as ".cn", on the Alibaba Cloud International site must use the CNNIC template. Other domain names use the general template.
    * 
    * @example
    * common
@@ -153,11 +153,11 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   registrantProfileType?: string;
   /**
    * @remarks
-   * Type of the registrant. Valid values:  
-   * - **1**: Individual.  
-   * - **2**: Enterprise or organization.  
+   * The type of the domain name registrant. Valid values:
+   * - **1**: Individual.
+   * - **2**: Enterprise or organization.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 1
@@ -165,9 +165,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   registrantType?: string;
   /**
    * @remarks
-   * Telephone country code.
+   * The country code for the phone number.
    * 
-   * > For example, the telephone country code for China is **86**.
+   * > For example, the country code for China is **86**.
    * 
    * @example
    * 86
@@ -175,9 +175,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   telArea?: string;
   /**
    * @remarks
-   * Extension number.
+   * The extension number.
    * 
-   * > This parameter is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 1234
@@ -185,9 +185,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   telExt?: string;
   /**
    * @remarks
-   * Telephone number.  
+   * The phone number.
    * 
-   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 12345678
@@ -195,7 +195,7 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   telephone?: string;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1
@@ -203,9 +203,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   userClientIp?: string;
   /**
    * @remarks
-   * Full address (in Chinese).
+   * The detailed address in Chinese.
    * 
-   * > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 朝阳区
@@ -213,9 +213,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   zhAddress?: string;
   /**
    * @remarks
-   * City (in Chinese).  
+   * The city name in Chinese.
    * 
-   * > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+   * > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 北京市
@@ -223,9 +223,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   zhCity?: string;
   /**
    * @remarks
-   * Province (in Chinese).  
+   * The province name in Chinese.
    * 
-   * > This parameter applies only to the China site (aliyun.com). It is available and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 北京
@@ -233,9 +233,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   zhProvince?: string;
   /**
    * @remarks
-   * Domain name contact (in Chinese).  
+   * The name of the domain name contact in Chinese.
    * 
-   * > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. If this parameter is not provided, domain name registration will fail.
+   * > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 测试
@@ -243,9 +243,9 @@ export class SaveRegistrantProfileRealNameVerificationRequest extends $dara.Mode
   zhRegistrantName?: string;
   /**
    * @remarks
-   * Registrant name (in Chinese).
+   * The name of the domain name registrant in Chinese.
    * 
-   * > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId** parameter is not provided. Failure to provide it will cause domain registration to fail.
+   * > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId** parameter is not specified. If this parameter is not specified, domain name registration fails.
    * 
    * @example
    * 测试

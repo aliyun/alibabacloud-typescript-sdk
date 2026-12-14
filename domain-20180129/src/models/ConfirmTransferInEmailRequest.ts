@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConfirmTransferInEmailRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain name list
+   * The list of domain names.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ConfirmTransferInEmailRequest extends $dara.Model {
   domainName?: string[];
   /**
    * @remarks
-   * Mailbox
+   * The email address.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,10 @@ export class ConfirmTransferInEmailRequest extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.
+   * The language of the error message returned by the API. Valid values:
+   * - zh: Chinese.
+   * - en: English.
+   * Default value: en.
    * 
    * @example
    * en
@@ -33,7 +36,7 @@ export class ConfirmTransferInEmailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

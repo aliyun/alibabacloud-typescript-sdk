@@ -13,7 +13,7 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The name of the application for which the error code is returned.
+   * The name of the application that generates the error code.
    * 
    * @example
    * test-com
@@ -22,22 +22,16 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   /**
    * @remarks
    * The dynamic error code.
-   * 
-   * @example
-   * -
    */
   dynamicCode?: string;
   /**
    * @remarks
    * The dynamic error message.
-   * 
-   * @example
-   * -
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The array of error parameters that are returned.
+   * The array of returned error parameters.
    */
   errorArgs?: any[];
   /**
@@ -45,7 +39,7 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
    * The error code.
    * 
    * @example
-   * 参数错误
+   * Invalid parameter
    */
   errorCode?: string;
   /**
@@ -58,7 +52,7 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code that is directly returned.
+   * The HTTP status code returned.
    * 
    * @example
    * 200
@@ -66,15 +60,12 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned data.
-   * 
-   * @example
-   * -
+   * The returned object.
    */
   module?: any;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 096DCF79-A89A-5CED-B7DE-1B04761023B9
@@ -82,7 +73,7 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values: true and false.
+   * Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.
    * 
    * @example
    * True
@@ -90,7 +81,7 @@ export class DomainSpecialBizCancelResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * Indicates whether to perform synchronous processing.
+   * Indicates whether the request is processed synchronously.
    * 
    * @example
    * True

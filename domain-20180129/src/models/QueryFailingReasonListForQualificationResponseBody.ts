@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFailingReasonListForQualificationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Review date.
+   * The verification date. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2017-03-17 11:08:02
@@ -13,10 +13,10 @@ export class QueryFailingReasonListForQualificationResponseBodyData extends $dar
   date?: string;
   /**
    * @remarks
-   * Reason for domain name qualification verification failure.
+   * The reason for the domain name qualification verification failure.
    * 
    * @example
-   * 证件审核不通过
+   * Certificate verification failed
    */
   failReason?: string;
   static names(): { [key: string]: string } {
@@ -45,12 +45,12 @@ export class QueryFailingReasonListForQualificationResponseBodyData extends $dar
 export class QueryFailingReasonListForQualificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of domain name qualification verification failures.
+   * The list of domain name qualification verification failures.
    */
   data?: QueryFailingReasonListForQualificationResponseBodyData[];
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-****-8035-4B12FEFD7D48

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIntlFixPriceDomainListUrlResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).
+   * The download URL for the list of international fixed-price domain names for sale.
    * 
    * @example
    * http://intl-fixed-price.oss-cn-zhangjiakou.aliyuncs.com/aliyun_intl_fixed_price_domain_20240827.gz?Expires=1724830838&OSSAccessKeyId=LTAI5tPMAybR4gfSEjdf****&Signature=tb0SPs6tKb9gLKyQ5ibpQnBUuT****
@@ -35,7 +35,7 @@ export class GetIntlFixPriceDomainListUrlResponseBodyModule extends $dara.Model 
 export class GetIntlFixPriceDomainListUrlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response object.
    */
   module?: GetIntlFixPriceDomainListUrlResponseBodyModule;
   /**

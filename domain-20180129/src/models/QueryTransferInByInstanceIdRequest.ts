@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryTransferInByInstanceIdRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID. You can obtain the instance ID by calling the [QueryTransferInList](https://api.aliyun.com/api/Domain/2018-01-29/QueryTransferInList) operation.
    * 
    * This parameter is required.
    * 
@@ -15,8 +15,8 @@ export class QueryTransferInByInstanceIdRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:
-   * - **zh**: Chinese;
+   * The language of the error message returned by the API operation. Valid values:
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -27,7 +27,7 @@ export class QueryTransferInByInstanceIdRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the client.
    * 
    * @example
    * 127.0.0.1

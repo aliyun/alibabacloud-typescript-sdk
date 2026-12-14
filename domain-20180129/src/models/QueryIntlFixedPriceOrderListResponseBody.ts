@@ -29,8 +29,7 @@ export class QueryIntlFixedPriceOrderListResponseBodyModuleData extends $dara.Mo
   domain?: string;
   /**
    * @remarks
-   * The order type. Valid values:
-   * - 11: international fixed-price.
+   * The order type. Valid values: 11: international fixed-price.
    * 
    * @example
    * 11
@@ -47,10 +46,10 @@ export class QueryIntlFixedPriceOrderListResponseBodyModuleData extends $dara.Mo
   /**
    * @remarks
    * The order status. Valid values:
-   * - 5: Transaction closed.
-   * - 6: Paid.
-   * - 7: Pending production.
-   * - 9: Transaction completed.
+   * - 5: transaction closed
+   * - 6: paid
+   * - 7: pending production
+   * - 9: transaction completed
    * 
    * @example
    * 6
@@ -123,7 +122,7 @@ export class QueryIntlFixedPriceOrderListResponseBodyModule extends $dara.Model 
   data?: QueryIntlFixedPriceOrderListResponseBodyModuleData[];
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -180,7 +179,7 @@ export class QueryIntlFixedPriceOrderListResponseBodyModule extends $dara.Model 
 export class QueryIntlFixedPriceOrderListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response object.
+   * The returned object.
    */
   module?: QueryIntlFixedPriceOrderListResponseBodyModule;
   /**

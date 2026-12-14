@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFailingReasonListForQualificationRequest extends $dara.Model {
   /**
    * @remarks
-   * Instance ID.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,10 @@ export class QueryFailingReasonListForQualificationRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API. Valid values:
    * 
-   * - zh: Chinese  
-   * - en: English  
+   * - zh: Chinese
+   * - en: English
    * 
    * Default value: en.
    * 
@@ -28,7 +28,7 @@ export class QueryFailingReasonListForQualificationRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Number of records to query.
+   * The number of records to query.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class QueryFailingReasonListForQualificationRequest extends $dara.Model {
   limit?: number;
   /**
    * @remarks
-   * Qualification verification API type. Fixed value: **knet**.
+   * The qualification verification API type. Set the value to **knet**.
    * 
    * This parameter is required.
    * 
@@ -48,7 +48,7 @@ export class QueryFailingReasonListForQualificationRequest extends $dara.Model {
   qualificationType?: string;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1

@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Information pending review.
+   * The information to be reviewed.
    * 
    * @example
-   * {"regType":1,"registrantName":"张三","telephone":"1390123****","account":"username@example.com","reason":1,"remark":"账号丢失"}
+   * {"regType":1,"registrantName":"Zhang San","telephone":"1390123****","account":"username@example.com","reason":1,"remark":"Lost account"}
    */
   auditInfo?: string;
   /**
    * @remarks
-   * Review status. Valid values:
+   * The audit status. Valid values:
    * 
-   * - **0**: Information to be completed.
+   * - **0**: Pending information completion.
    * - **1**, **2**, **3**, **4**: Under review.
    * - **5**: Review failed.
    * - **6**: Review succeeded.
@@ -27,7 +27,7 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   auditStatus?: number;
   /**
    * @remarks
-   * Review type. Valid value:
+   * The audit type. Valid values:
    * 
    * **1**: Offline domain name transfer.
    * 
@@ -37,15 +37,15 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   auditType?: number;
   /**
    * @remarks
-   * Name of the reviewed business.
+   * The name of the audited business.
    * 
    * @example
-   * example.com等域名线下转移
+   * Offline transfer of domain names such as example.com
    */
   businessName?: string;
   /**
    * @remarks
-   * Record creation time.
+   * The time when the record was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1581919010101
@@ -53,7 +53,7 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * Domain name.
+   * The domain name.
    * 
    * @example
    * example.com,aliyundoc.com
@@ -61,7 +61,7 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Review record ID.
+   * The ID of the audit record.
    * 
    * @example
    * 1
@@ -69,15 +69,15 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Review remark.
+   * The audit remark.
    * 
    * @example
-   * 审核中
+   * Under review
    */
   remark?: string;
   /**
    * @remarks
-   * Record update time.
+   * The time when the record was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1581919010101
@@ -123,7 +123,7 @@ export class QueryOperationAuditInfoListResponseBodyData extends $dara.Model {
 export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 2
@@ -131,12 +131,12 @@ export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   currentPageNum?: number;
   /**
    * @remarks
-   * Review data.
+   * The audit data.
    */
   data?: QueryOperationAuditInfoListResponseBodyData[];
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether a next page exists.
    * 
    * @example
    * true
@@ -144,7 +144,7 @@ export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * Number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20
@@ -160,7 +160,7 @@ export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-40EC-8035-4B12FEFD7D48
@@ -168,7 +168,7 @@ export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of records.
+   * The total number of records.
    * 
    * @example
    * 199
@@ -176,7 +176,7 @@ export class QueryOperationAuditInfoListResponseBody extends $dara.Model {
   totalItemNum?: number;
   /**
    * @remarks
-   * Total number of pages.
+   * The total number of pages.
    * 
    * @example
    * 10

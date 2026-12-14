@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request ID.
+   * The unique request ID.
    * 
    * @example
    * EDC28FEC-6BE0-4583-95BC-test
@@ -13,7 +13,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponseBody e
   requestId?: string;
   /**
    * @remarks
-   * Job number.
+   * The task ID.
    * 
    * @example
    * 880f1579-be51-4dd3-a69d-test

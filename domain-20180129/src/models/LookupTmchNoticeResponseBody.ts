@@ -416,7 +416,7 @@ export class LookupTmchNoticeResponseBody extends $dara.Model {
   claims?: LookupTmchNoticeResponseBodyClaims;
   /**
    * @remarks
-   * The TMCH notification ID.
+   * The TMCH notice ID.
    * 
    * @example
    * 586608000000
@@ -448,7 +448,7 @@ export class LookupTmchNoticeResponseBody extends $dara.Model {
   notBefore?: string;
   /**
    * @remarks
-   * A unique identifier for the request.
+   * The request ID.
    * 
    * @example
    * 01C10C8E-0468-468C-BCD9-E709BDD0AE8F

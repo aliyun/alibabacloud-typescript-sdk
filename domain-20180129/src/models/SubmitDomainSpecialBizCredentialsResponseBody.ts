@@ -13,7 +13,7 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The name of the application for which the error code is returned.
+   * The name of the application that generated the error code.
    * 
    * @example
    * test-com
@@ -24,7 +24,7 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
    * The dynamic error code.
    * 
    * @example
-   * -
+   * PARAMETER.ILLEGALL
    */
   dynamicCode?: string;
   /**
@@ -32,12 +32,12 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
    * The dynamic error message.
    * 
    * @example
-   * -
+   * Parameter[%s] is required.
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The array of error parameters that are returned.
+   * The array of returned error parameters.
    */
   errorArgs?: any[];
   /**
@@ -45,7 +45,7 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
    * The error code.
    * 
    * @example
-   * 参数错误
+   * Parameter error
    */
   errorCode?: string;
   /**
@@ -58,7 +58,7 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code that is directly returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -66,15 +66,12 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned data.
-   * 
-   * @example
-   * -
+   * The returned object.
    */
   module?: any;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * A83E1D74-E46B-505C-947A-8C6B7E41C011
@@ -82,10 +79,9 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * True
@@ -93,7 +89,7 @@ export class SubmitDomainSpecialBizCredentialsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * Indicates whether to perform synchronous processing.
+   * Indicates whether the request is processed synchronously.
    * 
    * @example
    * True

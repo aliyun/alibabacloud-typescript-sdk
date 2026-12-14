@@ -143,7 +143,7 @@ export class QueryRegistrantProfilesResponseBody extends $dara.Model {
   currentPageNum?: number;
   /**
    * @remarks
-   * Indicates whether there is a next page. Valid values:
+   * Specifies whether a next page exists. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -153,7 +153,7 @@ export class QueryRegistrantProfilesResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * The number of records per page. Default value: **0**. Maximum value: **5000**.
+   * The number of entries per page. Default value: **0**. Maximum value: **5000**.
    * 
    * @example
    * 2
@@ -161,7 +161,7 @@ export class QueryRegistrantProfilesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Indicates whether there is a previous page. Valid values:
+   * Specifies whether a previous page exists. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -180,9 +180,9 @@ export class QueryRegistrantProfilesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
-   * > The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.
+   * > The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.
    * 
    * @example
    * 9

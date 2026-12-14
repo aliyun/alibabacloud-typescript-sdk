@@ -18,7 +18,7 @@ export class SaveBatchTaskForApplyQuickTransferOutOpenlyRequest extends $dara.Mo
   lang?: string;
   /**
    * @remarks
-   * The IP address of the user\\"s client.
+   * The IP address of the user\"s client.
    * 
    * @example
    * 127.0.0.1

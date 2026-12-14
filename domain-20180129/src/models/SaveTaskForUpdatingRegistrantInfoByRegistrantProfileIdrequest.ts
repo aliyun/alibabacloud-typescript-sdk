@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of domain names. If you specify multiple domain names, pass them as a **list**. Call the [QueryDomainList](https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8) API to obtain a list of your domain names.
+   * The list of domain names. If multiple domain names are specified, pass them in a **list**. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8) operation to obtain the domain name list.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,8 @@ export class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
   domainName?: string[];
   /**
    * @remarks
-   * The language of error messages returned by the API. Valid values:
-   * 
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * Default value: **en**.
@@ -29,7 +27,7 @@ export class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
   lang?: string;
   /**
    * @remarks
-   * The registrant profile ID. Call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO) API to query the registrant profile ID.
+   * The ID of the domain name registrant profile. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO) operation to query the profile ID.
    * 
    * This parameter is required.
    * 
@@ -39,11 +37,9 @@ export class SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest exten
   registrantProfileId?: number;
   /**
    * @remarks
-   * Specifies whether to enable a 60-day transfer lock on the domain name after its registrant information is updated. Valid values:
-   * 
-   * - **false**: Do not apply the lock.
-   * 
-   * - **true**: Apply the lock.
+   * Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant is modified. Valid values:
+   * - **false**: Does not add the lock.
+   * - **true**: Adds the lock.
    * 
    * Default value: **false**.
    * 

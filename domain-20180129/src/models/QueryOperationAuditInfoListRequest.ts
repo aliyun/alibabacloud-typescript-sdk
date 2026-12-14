@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class QueryOperationAuditInfoListRequest extends $dara.Model {
   /**
    * @remarks
-   * Review status. Valid values:
+   * The audit status. Valid values:
    * 
-   * - **0**: Information pending completion.
+   * - **0**: Pending information completion.
    * - **1**, **2**, **3**, **4**: Under review.
    * - **5**: Review failed.
    * - **6**: Review succeeded.
@@ -19,7 +19,7 @@ export class QueryOperationAuditInfoListRequest extends $dara.Model {
   auditStatus?: number;
   /**
    * @remarks
-   * Review type. Valid value:
+   * The audit type. Valid values:
    * 
    * **1**: Offline domain name transfer.
    * 
@@ -29,7 +29,7 @@ export class QueryOperationAuditInfoListRequest extends $dara.Model {
   auditType?: number;
   /**
    * @remarks
-   * Domain name to query.
+   * The domain name to query.
    * 
    * @example
    * example.com
@@ -37,7 +37,7 @@ export class QueryOperationAuditInfoListRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -49,7 +49,7 @@ export class QueryOperationAuditInfoListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Page number.
+   * The page number.
    * 
    * @example
    * 1
@@ -57,7 +57,7 @@ export class QueryOperationAuditInfoListRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * Number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 20

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CheckProcessingServerLockApplyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the domain name has a registry lock service request with the **Processing** status at the domain name registry. Valid values:
+   * Indicates whether a registry lock application for the domain name is in the **processing** state. Valid values:
    * 
-   * - true: exists
-   * - false: does not exist
+   * - true: Yes.
+   * - false: No.
    * 
    * @example
    * true
@@ -16,7 +16,7 @@ export class CheckProcessingServerLockApplyResponseBody extends $dara.Model {
   exists?: boolean;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-****-8035-4B12FEFD7D48

@@ -108,7 +108,7 @@ export class SaveRegistrantProfileRequest extends $dara.Model {
   /**
    * @remarks
    * Information template type. Valid values:
-   * - **common**: Common template.
+   * - **common**: General template.
    * - **cnnic**: CNNIC template.
    * 
    * > The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domain names such as ".cn" and ".中国" registered under the CNNIC domain name registry on the Alibaba Cloud international site require the CNNIC template. All other domain names use the common template.
@@ -173,7 +173,7 @@ export class SaveRegistrantProfileRequest extends $dara.Model {
    * @remarks
    * City (in Chinese). Enter the name of the city where the registrant resides.
    * 
-   * > Include the word "City" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
+   * > Include the Chinese character "市" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
    * 
    * @example
    * 杭州市

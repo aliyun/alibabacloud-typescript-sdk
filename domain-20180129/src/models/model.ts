@@ -1,3 +1,8 @@
+export { RealNameContactDataContactor } from './RealNameContactData';
+export { RealNameContactDataProductContacts } from './RealNameContactData';
+export { RealNameContactDataRealNameCredentials } from './RealNameContactData';
+export { RealNameContactDataRealNameEvidenceResults } from './RealNameContactData';
+export { RealNameContactDataRealNameEvidence } from './RealNameContactData';
 export { BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWordsMatchedSensitiveWord } from './BatchFuzzyMatchDomainSensitiveWordResponseBody';
 export { BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResultMatchedSentiveWords } from './BatchFuzzyMatchDomainSensitiveWordResponseBody';
 export { BatchFuzzyMatchDomainSensitiveWordResponseBodySensitiveWordMatchResultListSensitiveWordMatchResult } from './BatchFuzzyMatchDomainSensitiveWordResponseBody';
@@ -112,6 +117,7 @@ export { SubmitEmailVerificationResponseBodyFailList } from './SubmitEmailVerifi
 export { SubmitEmailVerificationResponseBodySuccessList } from './SubmitEmailVerificationResponseBody';
 export { TransferInCheckMailTokenResponseBodyFailList } from './TransferInCheckMailTokenResponseBody';
 export { TransferInCheckMailTokenResponseBodySuccessList } from './TransferInCheckMailTokenResponseBody';
+export { RealNameContactData } from './RealNameContactData';
 export { AcknowledgeTaskResultRequest } from './AcknowledgeTaskResultRequest';
 export { AcknowledgeTaskResultResponseBody } from './AcknowledgeTaskResultResponseBody';
 export { AcknowledgeTaskResultResponse } from './AcknowledgeTaskResultResponse';

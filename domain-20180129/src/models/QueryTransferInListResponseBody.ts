@@ -147,7 +147,7 @@ export class QueryTransferInListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * The unique request access token.
+   * The request ID.
    * 
    * @example
    * AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60

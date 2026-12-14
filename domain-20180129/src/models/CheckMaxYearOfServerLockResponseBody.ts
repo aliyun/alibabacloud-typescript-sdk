@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckMaxYearOfServerLockResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Maximum number of years that can be purchased.
+   * The maximum number of years for which the domain name can be purchased.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class CheckMaxYearOfServerLockResponseBody extends $dara.Model {
   maxYear?: number;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-****-8035-4B12FEFD7D48

@@ -29,7 +29,7 @@ export class SaveSingleTaskForTransferProhibitionLockRequest extends $dara.Model
    * @remarks
    * Enabled or shutdown status. Valid values:
    * - **true**: Enabled;
-   * - **false**: shutdown.
+   * - **false**: Shutdown.
    * 
    * This parameter is required.
    * 

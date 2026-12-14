@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GetQualificationUploadPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:  
+   * The language of the error message returned by the API operation. Valid values:
    * 
-   * - zh: Chinese  
-   * - en: English  
+   * - zh: Chinese.
+   * - en: English.
    * 
    * Default value: en.
    * 
@@ -18,7 +18,7 @@ export class GetQualificationUploadPolicyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address, which can be set to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

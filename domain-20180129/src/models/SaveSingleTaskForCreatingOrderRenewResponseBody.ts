@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveSingleTaskForCreatingOrderRenewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID generated for the request.
+   * The request ID.
    * 
    * @example
    * 40F46D3D-F4F3-4CCB-AC30-2DD20E32E528
@@ -13,7 +13,7 @@ export class SaveSingleTaskForCreatingOrderRenewResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * The unique number for the submitted task.
+   * The task number.
    * 
    * @example
    * 3cb1adc3-20e8-44ae-9e76-e812fa6fc9d8

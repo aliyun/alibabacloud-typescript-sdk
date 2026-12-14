@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryFailReasonForDomainRealNameVerificationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Date.
+   * The date. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2017-03-17 11:08:02
@@ -13,10 +13,10 @@ export class QueryFailReasonForDomainRealNameVerificationResponseBodyData extend
   date?: string;
   /**
    * @remarks
-   * Review Status. Valid values:  
-   * - **NONAUDIT**: Not authenticated.  
-   * - **SUCCEED**: Succeeded.  
-   * - **FAILED**: Review failed.  
+   * The naming review status. Valid values:
+   * - **NONAUDIT**: Not verified.
+   * - **SUCCEED**: Succeeded.
+   * - **FAILED**: Review failed.
    * - **AUDITING**: Under review.
    * 
    * @example
@@ -25,10 +25,10 @@ export class QueryFailReasonForDomainRealNameVerificationResponseBodyData extend
   domainNameVerificationStatus?: string;
   /**
    * @remarks
-   * Reason for real-name verification failure.
+   * The reason for the domain name real-name verification failure.
    * 
    * @example
-   * 审核失败，所有者（中文）字段必须包含中文字符。
+   * Review failed. The registrant (Chinese) field must contain Chinese characters
    */
   failReason?: string;
   static names(): { [key: string]: string } {
@@ -59,12 +59,12 @@ export class QueryFailReasonForDomainRealNameVerificationResponseBodyData extend
 export class QueryFailReasonForDomainRealNameVerificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of reasons for identity verification failure.
+   * The list of reasons for domain name real-name verification failures.
    */
   data?: QueryFailReasonForDomainRealNameVerificationResponseBodyData[];
   /**
    * @remarks
-   * Unique request access token.
+   * The ID of the request.
    * 
    * @example
    * 1F1BA893-AD33-4248-8CB8-1657E3733052

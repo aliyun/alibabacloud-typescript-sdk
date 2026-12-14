@@ -13,7 +13,7 @@ export class QueryEnsAssociationResponseBody extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 3ECD5439-39A2-477D-9A19-64FCA1F77EEB

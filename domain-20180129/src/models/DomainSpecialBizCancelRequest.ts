@@ -15,7 +15,7 @@ export class DomainSpecialBizCancelRequest extends $dara.Model {
   bizId?: number;
   /**
    * @remarks
-   * The IP address of the client.
+   * The IP address of the user client.
    * 
    * @example
    * 127.0.0.1

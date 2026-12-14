@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Access ID.
+   * The access ID.
    * 
    * @example
    * hObpgEXoca42****
@@ -13,7 +13,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   accessid?: string;
   /**
    * @remarks
-   * File path.
+   * The file directory.
    * 
    * @example
    * 20211220/131953297274****_4de3db85-4f98-488d-845b-d75bf035b13d
@@ -21,7 +21,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   dir?: string;
   /**
    * @remarks
-   * Expiration time.
+   * The expiration time.
    * 
    * @example
    * 1593688811881
@@ -29,7 +29,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   expire?: string;
   /**
    * @remarks
-   * OSS Endpoint.
+   * The OSS endpoint.
    * 
    * @example
    * https://********-review.oss-cn-********.aliyuncs.com
@@ -37,7 +37,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   host?: string;
   /**
    * @remarks
-   * Encryption policy.
+   * The encryption policy.
    * 
    * @example
    * eyJleHBpcmF0aW9uIjoiMjAaMC0wNy0wMlQxKToyMDoxMS44ODRaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsNTI0Mjg4MDBdLFsic3RhcnRzLXdpdGgiLCIka2V5IiwiMTIxOTU0MTE2MTIxMzA1Ny9PRkZMSU5FX1RSQU5TRkVSLzE1OTM2ODg1MTE4ODMi****
@@ -45,7 +45,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * File prefix.
+   * The file prefix.
    * 
    * @example
    * 20211220/131953297274****_4de3db85-4f98-488d-845b-d75bf035b13d_${filename}
@@ -53,7 +53,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * Request ID.
+   * The request ID.
    * 
    * @example
    * 9DFCF6F8-243C-****-8035-4B12FEFD7D48
@@ -61,7 +61,7 @@ export class GetQualificationUploadPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Signature data.
+   * The signature data.
    * 
    * @example
    * pNVECGkyL0tl4bKXekV5ErZ****

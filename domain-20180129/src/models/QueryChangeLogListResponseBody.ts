@@ -89,7 +89,7 @@ export class QueryChangeLogListResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 1
@@ -105,7 +105,7 @@ export class QueryChangeLogListResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * The unique request ID.
+   * The request ID.
    * 
    * @example
    * 2DEDFF32-7827-46B1-BE90-3DB8ABD91A58
@@ -113,7 +113,7 @@ export class QueryChangeLogListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The API returns a maximum of 1,000 recent records per query, regardless of the specified page size. If your query matches more than 1,000 records, **ResultLimit** is **true**. To retrieve all results, narrow the time range and query again. Otherwise, **ResultLimit** is **false**.
+   * In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
    * 
    * @example
    * true
@@ -121,7 +121,7 @@ export class QueryChangeLogListResponseBody extends $dara.Model {
   resultLimit?: boolean;
   /**
    * @remarks
-   * The total number of items.
+   * The total number of records.
    * 
    * @example
    * 1000

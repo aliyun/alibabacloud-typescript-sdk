@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutParamList extends $dara.Model {
   /**
    * @remarks
-   * The authorization code for the domain name.
+   * The authorization code.
    * 
    * @example
    * Test2o#Lck
@@ -13,7 +13,7 @@ export class SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutPar
   authorizationCode?: string;
   /**
    * @remarks
-   * The domain name to transfer out.
+   * The domain name.
    * 
    * @example
    * example.com
@@ -45,7 +45,7 @@ export class SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutPar
 export class SaveBatchTaskForTransferOutByAuthorizationCodeRequest extends $dara.Model {
   /**
    * @remarks
-   * A list of domain names to transfer out, each with its authorization code.
+   * The list of transfer-out parameters.
    * 
    * This parameter is required.
    * 

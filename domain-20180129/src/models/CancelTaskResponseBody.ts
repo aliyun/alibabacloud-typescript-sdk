@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * 010E55C9-C64C-4C85-9BB2-7C225ADA6C86

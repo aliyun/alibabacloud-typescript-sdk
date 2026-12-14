@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryServerLockRequest extends $dara.Model {
   /**
    * @remarks
-   * Domain instance ID.
+   * The domain name instance ID.
    * 
    * @example
    * S20181*****85212
@@ -13,7 +13,7 @@ export class QueryServerLockRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Language of error messages returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -26,7 +26,7 @@ export class QueryServerLockRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * User IP address. You can set it to **127.0.0.1**.
+   * The IP address of the user. You can set this parameter to **127.0.0.1**.
    * 
    * @example
    * 127.0.0.1

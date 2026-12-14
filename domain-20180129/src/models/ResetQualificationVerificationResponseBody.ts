@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ResetQualificationVerificationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * D6CB3623-4726-4947-AC2B-2C6E673B447C

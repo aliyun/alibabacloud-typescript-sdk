@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact extends $dara.Model {
   /**
    * @remarks
-   * The business ID.
+   * The service ID.
    * 
    * @example
    * 258
@@ -16,7 +16,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The city.
    * 
    * @example
-   * 鞍山市
+   * Anshan
    */
   CCity?: string;
   /**
@@ -24,7 +24,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The organization name.
    * 
    * @example
-   * 河北易迪管道制造有限公司
+   * Hebei Yidi Pipeline Manufacturing Co., Ltd
    */
   CCompany?: string;
   /**
@@ -40,7 +40,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The contact name.
    * 
    * @example
-   * 佟大伟
+   * Tong Dawei
    */
   CName?: string;
   /**
@@ -48,7 +48,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The province.
    * 
    * @example
-   * 辽宁
+   * Liaoning
    */
   CProvince?: string;
   /**
@@ -56,7 +56,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The address.
    * 
    * @example
-   * 铁西区新开街59-4号
+   * No. 59-4 Xinkai Street, Tiexi District
    */
   CVenu?: string;
   /**
@@ -112,12 +112,12 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
    * The extended information.
    * 
    * @example
-   * -
+   * {"bid":123456}
    */
   extend?: string;
   /**
    * @remarks
-   * The fax country code.
+   * The country code of the fax number.
    * 
    * @example
    * 86
@@ -133,7 +133,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   faxExt?: string;
   /**
    * @remarks
-   * The fax number with an area code or mobile number.
+   * The area code and fax or mobile phone number.
    * 
    * @example
    * 16604121234
@@ -141,7 +141,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   faxMain?: string;
   /**
    * @remarks
-   * The mobile number.
+   * The mobile phone number.
    * 
    * @example
    * 156********
@@ -149,7 +149,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   mobile?: string;
   /**
    * @remarks
-   * The zip code.
+   * The postal code.
    * 
    * @example
    * 100000
@@ -157,7 +157,9 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   postalcode?: string;
   /**
    * @remarks
-   * The contact type. Valid values: 1: individual. 2: enterprise.
+   * The registrant type. Valid values:
+   * - 1: Individual.
+   * - 2: Enterprise.
    * 
    * @example
    * 1
@@ -173,7 +175,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   registrantId?: string;
   /**
    * @remarks
-   * The calling code of the country or region where the domain name contact is located.
+   * The country code of the phone number.
    * 
    * @example
    * 86
@@ -181,7 +183,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   telArea?: string;
   /**
    * @remarks
-   * The telephone extension number.
+   * The phone extension number.
    * 
    * @example
    * 61284565
@@ -189,7 +191,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
   telExt?: string;
   /**
    * @remarks
-   * The landline number with an area code or mobile number.
+   * The area code and landline or mobile phone number.
    * 
    * @example
    * 16604121234
@@ -275,10 +277,10 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContac
 export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials extends $dara.Model {
   /**
    * @remarks
-   * The ID of the associated workflow.
+   * The associated process ID.
    * 
    * @example
-   * T20220831150014000001
+   * 123456
    */
   bizId?: number;
   /**
@@ -365,7 +367,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCreden
 export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult extends $dara.Model {
   /**
    * @remarks
-   * The cost type.
+   * The charge type.
    * 
    * @example
    * activate
@@ -373,7 +375,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResu
   actionType?: string;
   /**
    * @remarks
-   * The amount of the order.
+   * The order amount.
    * 
    * @example
    * 0.0
@@ -405,7 +407,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResu
   orderStatus?: string;
   /**
    * @remarks
-   * The time when the order was placed.
+   * The time when the order was placed. The time is displayed in ISO 8601 format in UTC, such as 2023-09-19T14:28Z.
    * 
    * @example
    * 2023-09-19T14:28Z
@@ -413,7 +415,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResu
   orderTime?: string;
   /**
    * @remarks
-   * The validity period.
+   * The validity period in years.
    * 
    * @example
    * 1
@@ -429,7 +431,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResu
   saleId?: string;
   /**
    * @remarks
-   * The suborder ID.
+   * The sub-order ID.
    * 
    * @example
    * S201601061234567
@@ -475,10 +477,10 @@ export class QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResu
 export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The review information.
+   * The review message.
    * 
    * @example
-   * 审核通过
+   * Approved
    */
   auditMsg?: string;
   /**
@@ -486,12 +488,12 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
    * The business name.
    * 
    * @example
-   * GOV.CN域名注册(test003.cn)
+   * GOV.CN domain name registration (test003.cn)
    */
   bizName?: string;
   /**
    * @remarks
-   * The business ID.
+   * The business number.
    * 
    * @example
    * A83E1D74-E46B-505C-947A-8C6B7E41C012
@@ -515,10 +517,10 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The time when the business was created.
+   * The creation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2023-01-17 11:31:10
+   * 1673926270000
    */
   createTime?: number;
   /**
@@ -541,12 +543,12 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   domainSpecialBizCredentials?: QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials[];
   /**
    * @remarks
-   * The information about the order.
+   * The order information.
    */
   domainSpecialOrderResult?: QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult;
   /**
    * @remarks
-   * The time when the business was created.
+   * The creation time.
    * 
    * @example
    * 2023-03-21 15:10:04.0
@@ -554,7 +556,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the business was modified.
+   * The update time.
    * 
    * @example
    * 2023-03-21 15:10:04.0
@@ -578,7 +580,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   orderId?: string;
   /**
    * @remarks
-   * The service ID.
+   * The product ID.
    * 
    * @example
    * 1
@@ -594,7 +596,7 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   saleId?: string;
   /**
    * @remarks
-   * The business status.
+   * The business status displayed on the frontend.
    * 
    * @example
    * 1
@@ -602,18 +604,18 @@ export class QueryDomainSpecialBizDetailResponseBodyModule extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The description of business status.
+   * The description of the business status displayed on the frontend.
    * 
    * @example
-   * 信息审核成功
+   * Information verification succeeded
    */
   statusDesc?: string;
   /**
    * @remarks
-   * The time when the business was updated.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
-   * 2020-11-17 18:11:15
+   * 1605607875000
    */
   updateTime?: number;
   /**
@@ -703,7 +705,7 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The name of the application for which the error code is returned.
+   * The name of the application that generated the error code.
    * 
    * @example
    * test-com
@@ -714,7 +716,7 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
    * The dynamic error code.
    * 
    * @example
-   * -
+   * PARAMETER.ILLEGALL
    */
   dynamicCode?: string;
   /**
@@ -722,12 +724,12 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
    * The dynamic error message.
    * 
    * @example
-   * -
+   * Parameter[%s] is required.
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The array of error parameters that are returned.
+   * The array of returned error parameters.
    */
   errorArgs?: any[];
   /**
@@ -735,7 +737,7 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
    * The error code.
    * 
    * @example
-   * 参数错误
+   * Invalid parameter
    */
   errorCode?: string;
   /**
@@ -748,7 +750,7 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The HTTP status code that is directly returned.
+   * The HTTP status code.
    * 
    * @example
    * 200
@@ -756,12 +758,12 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned data.
+   * The response object.
    */
   module?: QueryDomainSpecialBizDetailResponseBodyModule;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A83E1D74-E46B-505C-947A-8C6B7E41C011
@@ -769,10 +771,9 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * True
@@ -780,7 +781,7 @@ export class QueryDomainSpecialBizDetailResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * Indicates whether to perform synchronous processing.
+   * Indicates whether the request is processed synchronously.
    * 
    * @example
    * true

@@ -90,7 +90,7 @@ export class PollTaskResultResponseBodyData extends $dara.Model {
 export class PollTaskResultResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Current page number.
+   * The current page number.
    * 
    * @example
    * 1
@@ -99,7 +99,7 @@ export class PollTaskResultResponseBody extends $dara.Model {
   data?: PollTaskResultResponseBodyData;
   /**
    * @remarks
-   * Indicates whether there is a next page.
+   * Indicates whether a next page exists.
    * 
    * @example
    * false
@@ -107,7 +107,7 @@ export class PollTaskResultResponseBody extends $dara.Model {
   nextPage?: boolean;
   /**
    * @remarks
-   * Paging size.
+   * The number of entries per page.
    * 
    * @example
    * 1
@@ -123,7 +123,7 @@ export class PollTaskResultResponseBody extends $dara.Model {
   prePage?: boolean;
   /**
    * @remarks
-   * Unique request access token.
+   * The request ID.
    * 
    * @example
    * E879DC07-38EE-4408-9F33-73B30CD965CD
@@ -131,7 +131,7 @@ export class PollTaskResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Total number of items.
+   * The total number of entries.
    * 
    * @example
    * 10
@@ -139,7 +139,7 @@ export class PollTaskResultResponseBody extends $dara.Model {
   totalItemNum?: number;
   /**
    * @remarks
-   * Total number of pages.
+   * The total number of pages.
    * 
    * @example
    * 10

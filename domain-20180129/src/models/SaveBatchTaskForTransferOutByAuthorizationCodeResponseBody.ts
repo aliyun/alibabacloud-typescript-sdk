@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveBatchTaskForTransferOutByAuthorizationCodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique ID for the request.
+   * The unique request ID.
    * 
    * @example
    * E2598CAF-DBFE-494E-95EF-B42A33C178AA
@@ -13,7 +13,7 @@ export class SaveBatchTaskForTransferOutByAuthorizationCodeResponseBody extends 
   requestId?: string;
   /**
    * @remarks
-   * The ID of the batch transfer-out task.
+   * The task ID.
    * 
    * @example
    * 3cb1adc3-20e8-44ae-9e76-e812fa6fc9d8

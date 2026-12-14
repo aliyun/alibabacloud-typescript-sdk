@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extends $dara.Model {
   /**
    * @remarks
-   * Specific address.
+   * The detailed address.
    * 
    * @example
    * chao yang qu
@@ -13,7 +13,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   address?: string;
   /**
    * @remarks
-   * City.
+   * The city.
    * 
    * @example
    * bei jing shi
@@ -21,7 +21,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   city?: string;
   /**
    * @remarks
-   * Country code, such as **CN** or **US**.
+   * The country code, such as **CN** and **US**.
    * 
    * @example
    * CN
@@ -29,7 +29,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   country?: string;
   /**
    * @remarks
-   * List of domain names.
+   * The list of domain names.
    * 
    * This parameter is required.
    * 
@@ -39,7 +39,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   domainName?: string[];
   /**
    * @remarks
-   * Mailbox.
+   * The email address.
    * 
    * @example
    * test@aliyun.com
@@ -47,9 +47,9 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   email?: string;
   /**
    * @remarks
-   * Base64-encoded image of the identity verification document. Image requirements:
-   * - Format must be **jpg** or **bmp**.
-   * - Original image size must be between **55 KB and 1 MB**.
+   * The Base64-encoded image of the identity verification certificate. The image must meet the following requirements:
+   * - The image is in **jpg** or **bmp** format.
+   * - The size of the original image is **55 KB to 1 MB**.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   identityCredential?: string;
   /**
    * @remarks
-   * Certificate number used for identity verification, such as an ID card number or Unified Social Credit Code.
+   * The number of the identity verification certificate, such as the ID card number or Unified Social Credit Code.
    * 
    * This parameter is required.
    * 
@@ -69,17 +69,17 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   identityCredentialNo?: string;
   /**
    * @remarks
-   * Identity verification certificate type. Valid values:
-   * - **SFZ**: Identity card.
+   * The type of the identity verification certificate. Valid values:
+   * - **SFZ**: ID card.
    * - **HZ**: Passport.
    * - **YYZZ**: Business license.
    * - **ORG**: Organization code certificate.
    * - **XYDM**: Unified Social Credit Code certificate.
-   * - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.
+   * - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
    * 
-   * If your certificate type is not listed above, see [Supported identity verification certificate types](https://help.aliyun.com/document_detail/72209.html) for valid values of other certificate types.
+   * If the certificate you use is not listed above, see [Supported identity verification certificate types](https://help.aliyun.com/document_detail/72209.html) for the values of the corresponding certificate types.
    * 
-   * > You must select the certificate type that matches the document you are submitting.
+   * > Make sure that the selected certificate type matches the certificate you provide.
    * 
    * This parameter is required.
    * 
@@ -89,7 +89,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   identityCredentialType?: string;
   /**
    * @remarks
-   * Language of the error message returned by the API. Valid values:
+   * The language of the error message returned by the API operation. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -101,7 +101,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   lang?: string;
   /**
    * @remarks
-   * Postal code.
+   * The postal code.
    * 
    * @example
    * 123456
@@ -109,7 +109,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   postalCode?: string;
   /**
    * @remarks
-   * Province.
+   * The province.
    * 
    * @example
    * bei jing
@@ -117,7 +117,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   province?: string;
   /**
    * @remarks
-   * Contact name.
+   * The name of the contact.
    * 
    * @example
    * ce shi
@@ -125,7 +125,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   registrantName?: string;
   /**
    * @remarks
-   * Registrant organization name.
+   * The name of the domain name registrant.
    * 
    * @example
    * ce shi
@@ -133,9 +133,9 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   registrantOrganization?: string;
   /**
    * @remarks
-   * Domain registrant type. Valid values:
+   * The type of the domain name registrant. Valid values:
    * - **1**: Individual.
-   * - **2**: Organization.
+   * - **2**: Enterprise.
    * 
    * This parameter is required.
    * 
@@ -145,7 +145,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   registrantType?: string;
   /**
    * @remarks
-   * Telephone country code.
+   * The country code for the telephone number.
    * 
    * This parameter is required.
    * 
@@ -155,7 +155,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   telArea?: string;
   /**
    * @remarks
-   * Telephone extension number.
+   * The extension number.
    * 
    * @example
    * 12345
@@ -163,7 +163,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   telExt?: string;
   /**
    * @remarks
-   * Telephone number.
+   * The telephone number.
    * 
    * This parameter is required.
    * 
@@ -173,7 +173,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   telephone?: string;
   /**
    * @remarks
-   * Whether to add a transfer-out prohibition restriction. This indicates whether modifying the registrant imposes a 60-day restriction on domain name transfer-out. Default value: **false**, which means transfer-out is not restricted.
+   * Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant information is updated. Default value: **false**, which indicates that the transfer-out is not restricted.
    * 
    * This parameter is required.
    * 
@@ -183,7 +183,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   transferOutProhibited?: boolean;
   /**
    * @remarks
-   * User IP address.
+   * The IP address of the user.
    * 
    * @example
    * 127.0.0.1
@@ -191,7 +191,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   userClientIp?: string;
   /**
    * @remarks
-   * Chinese address.
+   * The address in Chinese.
    * 
    * @example
    * 朝阳区
@@ -199,7 +199,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   zhAddress?: string;
   /**
    * @remarks
-   * Chinese city name.
+   * The city name in Chinese.
    * 
    * @example
    * 北京市
@@ -207,7 +207,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   zhCity?: string;
   /**
    * @remarks
-   * Chinese province name.
+   * The province name in Chinese.
    * 
    * @example
    * 北京
@@ -215,7 +215,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   zhProvince?: string;
   /**
    * @remarks
-   * Chinese contact name.
+   * The name of the contact in Chinese.
    * 
    * @example
    * 测试
@@ -223,7 +223,7 @@ export class SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest extend
   zhRegistrantName?: string;
   /**
    * @remarks
-   * Chinese registrant organization name.
+   * The name of the domain name registrant in Chinese.
    * 
    * @example
    * 测试
