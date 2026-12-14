@@ -67,7 +67,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     appliedProtocolType?: string;
     /**
      * @remarks
-     * The channel behavior configuration.
+     * The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
      */
     channelConfig?: CreateAgentIMChannelResponseBodyDataChannelConfig;
     /**
@@ -88,7 +88,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+     * The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
      */
     credentialSummary?: CreateAgentIMChannelResponseBodyDataCredentialSummary;
     /**
@@ -98,7 +98,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     enabled?: boolean;
     /**
      * @remarks
-     * The public network access URL of the attached service endpoint.
+     * The public network access address of the attached ServiceEndpoint.
      *
      * @example
      * https://agent.example.com
@@ -114,7 +114,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
+     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
      *
      * @example
      * se-1
@@ -122,7 +122,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
+     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
      *
      * @example
      * READY
@@ -174,7 +174,7 @@ export declare class CreateAgentIMChannelResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The information about the created IM channel.
+     * The IM channel information after creation.
      */
     data?: CreateAgentIMChannelResponseBodyData;
     /**
@@ -187,7 +187,7 @@ export declare class CreateAgentIMChannelResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The message about the request processing result.
+     * The request processing result message.
      *
      * @example
      * success

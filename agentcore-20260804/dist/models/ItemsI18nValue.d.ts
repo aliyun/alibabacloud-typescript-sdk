@@ -2,20 +2,20 @@ import * as $dara from '@darabonba/typescript';
 export declare class ItemsI18nValue extends $dara.Model {
     /**
      * @remarks
-     * The MCP service description in the specified language.
-     *
-     * @example
-     * MCP service for querying knowledge bases
-     */
-    description?: string;
-    /**
-     * @remarks
      * The MCP marketplace template name in the specified language.
      *
      * @example
      * Knowledge Base
      */
     name?: string;
+    /**
+     * @remarks
+     * The MCP service description in the specified language.
+     *
+     * @example
+     * MCP service for querying knowledge bases
+     */
+    description?: string;
     /**
      * @remarks
      * The readme of the MCP marketplace template in the specified language.

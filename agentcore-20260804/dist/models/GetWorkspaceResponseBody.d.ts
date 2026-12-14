@@ -128,6 +128,11 @@ export declare class GetWorkspaceResponseBodyData extends $dara.Model {
      */
     regionId?: string;
     /**
+     * @example
+     * rg-acfm1234567890
+     */
+    resourceGroupId?: string;
+    /**
      * @remarks
      * The workspace status. Valid values: Initializing, InitializationFailed, Initialized, Deleting, and Deleted.
      *

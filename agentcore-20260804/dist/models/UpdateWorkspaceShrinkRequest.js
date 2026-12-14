@@ -29,12 +29,14 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class UpdateWorkspaceShrinkRequest extends $dara.Model {
     static names() {
         return {
+            regionId: 'RegionId',
             bodyShrink: 'body',
             clientToken: 'clientToken',
         };
     }
     static types() {
         return {
+            regionId: 'string',
             bodyShrink: 'string',
             clientToken: 'string',
         };

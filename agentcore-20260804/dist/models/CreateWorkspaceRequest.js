@@ -117,12 +117,16 @@ class CreateWorkspaceRequest extends $dara.Model {
         return {
             body: 'body',
             clientToken: 'clientToken',
+            regionId: 'regionId',
+            resourceGroupId: 'resourceGroupId',
         };
     }
     static types() {
         return {
             body: CreateWorkspaceRequestBody,
             clientToken: 'string',
+            regionId: 'string',
+            resourceGroupId: 'string',
         };
     }
     validate() {

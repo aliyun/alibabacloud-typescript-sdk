@@ -45,7 +45,7 @@ export class DeleteModelConnectionResponseBodyData extends $dara.Model {
 export class DeleteModelConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS if the request succeeds.
+   * The business status code. A value of SUCCESS indicates success.
    * 
    * @example
    * SUCCESS
@@ -58,7 +58,7 @@ export class DeleteModelConnectionResponseBody extends $dara.Model {
   data?: DeleteModelConnectionResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 if the request succeeds.
+   * The HTTP status code. A value of 200 indicates success.
    * 
    * @example
    * 200

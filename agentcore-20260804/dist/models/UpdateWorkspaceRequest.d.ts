@@ -101,6 +101,14 @@ export declare class UpdateWorkspaceRequestBody extends $dara.Model {
 export declare class UpdateWorkspaceRequest extends $dara.Model {
     /**
      * @remarks
+     * 工作空间所在的地域 ID。
+     *
+     * @example
+     * cn-hangzhou
+     */
+    regionId?: string;
+    /**
+     * @remarks
      * The update workspace request body.
      */
     body?: UpdateWorkspaceRequestBody;

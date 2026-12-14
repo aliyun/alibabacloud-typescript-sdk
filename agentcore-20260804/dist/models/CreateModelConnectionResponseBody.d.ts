@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The number of API keys configured for the model connection.
+     * The number of API keys configured in the model connection.
      *
      * @example
      * 1
@@ -31,7 +31,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     credentialConfigured?: boolean;
     /**
      * @remarks
-     * The description of the model connection. The description can be up to 255 characters in length.
+     * The description of the model connection. The maximum length is 255 characters.
      *
      * @example
      * description
@@ -39,7 +39,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
+     * The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
      *
      * @example
      * https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -47,7 +47,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+     * The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.
      *
      * @example
      * name
@@ -55,7 +55,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -79,7 +79,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection is still in the deleting state. This field is empty in other states.
+     * The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.
      *
      * @example
      * GatewayOperationException
@@ -115,7 +115,7 @@ export declare class CreateModelConnectionResponseBodyData extends $dara.Model {
 export declare class CreateModelConnectionResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. A value of SUCCESS indicates success.
+     * The business status code. The value is SUCCESS if the request is successful.
      *
      * @example
      * SUCCESS
@@ -128,7 +128,7 @@ export declare class CreateModelConnectionResponseBody extends $dara.Model {
     data?: CreateModelConnectionResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. A value of 200 indicates success.
+     * The HTTP status code. The value is 200 if the request is successful.
      *
      * @example
      * 200

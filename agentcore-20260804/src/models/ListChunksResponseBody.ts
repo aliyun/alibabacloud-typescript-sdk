@@ -21,7 +21,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   chunkSeq?: number;
   /**
    * @remarks
-   * The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+   * The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
    * 
    * @example
    * 512
@@ -29,7 +29,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   chunkSize?: number;
   /**
    * @remarks
-   * The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.
+   * The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
    * 
    * @example
    * ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -53,7 +53,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+   * Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
    * 
    * @example
    * true
@@ -69,7 +69,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+   * Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
    * 
    * @example
    * p.3
@@ -77,7 +77,7 @@ export class ListChunksResponseBodyItems extends $dara.Model {
   sourceLocation?: string;
   /**
    * @remarks
-   * The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+   * The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
    * 
    * @example
    * Product Guide > Configuration
@@ -156,7 +156,7 @@ export class ListChunksResponseBody extends $dara.Model {
   items?: ListChunksResponseBodyItems[];
   /**
    * @remarks
-   * The page size used for this request.
+   * The page size used for the current request.
    * 
    * @example
    * 20
@@ -172,7 +172,7 @@ export class ListChunksResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+   * The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
    * 
    * @example
    * opaque-next-token
@@ -193,7 +193,7 @@ export class ListChunksResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.
+   * Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
    * 
    * @example
    * 1

@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWorkspaceShrinkRequest extends $dara.Model {
   /**
    * @remarks
+   * 工作空间所在的地域 ID。
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  regionId?: string;
+  /**
+   * @remarks
    * The update workspace request body.
    */
   bodyShrink?: string;
@@ -18,6 +26,7 @@ export class UpdateWorkspaceShrinkRequest extends $dara.Model {
   clientToken?: string;
   static names(): { [key: string]: string } {
     return {
+      regionId: 'RegionId',
       bodyShrink: 'body',
       clientToken: 'clientToken',
     };
@@ -25,6 +34,7 @@ export class UpdateWorkspaceShrinkRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      regionId: 'string',
       bodyShrink: 'string',
       clientToken: 'string',
     };

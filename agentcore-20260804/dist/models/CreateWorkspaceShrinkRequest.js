@@ -31,12 +31,16 @@ class CreateWorkspaceShrinkRequest extends $dara.Model {
         return {
             bodyShrink: 'body',
             clientToken: 'clientToken',
+            regionId: 'regionId',
+            resourceGroupId: 'resourceGroupId',
         };
     }
     static types() {
         return {
             bodyShrink: 'string',
             clientToken: 'string',
+            regionId: 'string',
+            resourceGroupId: 'string',
         };
     }
     validate() {

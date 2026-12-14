@@ -104,6 +104,11 @@ export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
      */
     regionId?: string;
     /**
+     * @example
+     * rg-acfm1234567890
+     */
+    resourceGroupId?: string;
+    /**
      * @remarks
      * The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
      *

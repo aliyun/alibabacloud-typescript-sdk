@@ -76,7 +76,7 @@ export class DeleteUserResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The response message. An error description is returned if the request fails.
+   * The response message. Returns an error description if the request fails.
    * 
    * @example
    * success

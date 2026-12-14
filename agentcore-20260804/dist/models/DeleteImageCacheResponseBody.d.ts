@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DeleteImageCacheResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * Indicates whether the deletion is in progress. The current implementation always returns false. To check the cache visibility, call GetImageCache or ListImageCaches.
+     * Indicates whether the deletion is still in progress. The current implementation always returns false. To confirm the visibility of the cache, call GetImageCache or ListImageCaches.
      *
      * This parameter is required.
      *
@@ -44,7 +44,7 @@ export declare class DeleteImageCacheResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The delete image cache result.
+     * The image cache deletion result.
      *
      * This parameter is required.
      */

@@ -29,15 +29,15 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class DataI18nValue extends $dara.Model {
     static names() {
         return {
-            description: 'description',
             name: 'name',
+            description: 'description',
             readme: 'readme',
         };
     }
     static types() {
         return {
-            description: 'string',
             name: 'string',
+            description: 'string',
             readme: 'string',
         };
     }

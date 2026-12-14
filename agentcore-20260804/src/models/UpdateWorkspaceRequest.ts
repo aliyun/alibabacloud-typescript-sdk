@@ -155,6 +155,14 @@ export class UpdateWorkspaceRequestBody extends $dara.Model {
 export class UpdateWorkspaceRequest extends $dara.Model {
   /**
    * @remarks
+   * 工作空间所在的地域 ID。
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  regionId?: string;
+  /**
+   * @remarks
    * The update workspace request body.
    */
   body?: UpdateWorkspaceRequestBody;
@@ -168,6 +176,7 @@ export class UpdateWorkspaceRequest extends $dara.Model {
   clientToken?: string;
   static names(): { [key: string]: string } {
     return {
+      regionId: 'RegionId',
       body: 'body',
       clientToken: 'clientToken',
     };
@@ -175,6 +184,7 @@ export class UpdateWorkspaceRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      regionId: 'string',
       body: UpdateWorkspaceRequestBody,
       clientToken: 'string',
     };

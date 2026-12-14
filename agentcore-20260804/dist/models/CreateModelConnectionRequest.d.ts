@@ -30,7 +30,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceFallbackConfigTar
 export declare class CreateModelConnectionRequestBodyGovernanceFallbackConfig extends $dara.Model {
     /**
      * @remarks
-     * The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
+     * The fallback target. A null value indicates that the target is cleared, but the switch is retained.
      *
      * **if can be null:**
      * true
@@ -38,7 +38,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceFallbackConfig ex
     target?: CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget;
     /**
      * @remarks
-     * The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.
+     * The trigger scope. Valid values: UPSTREAM_ONLY (upstream errors only) and GATEWAY_AND_UPSTREAM (gateway and upstream errors).
      *
      * @example
      * UPSTREAM_ONLY
@@ -58,7 +58,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceFallbackConfig ex
 export declare class CreateModelConnectionRequestBodyGovernanceFallback extends $dara.Model {
     /**
      * @remarks
-     * The fallback parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+     * The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
      *
      * **if can be null:**
      * false
@@ -66,7 +66,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceFallback extends 
     config?: CreateModelConnectionRequestBodyGovernanceFallbackConfig;
     /**
      * @remarks
-     * Specifies whether to enable the feature. If the feature is disabled, the parameters are retained. If the feature is enabled and the target is empty, the fallback is not executed.
+     * Specifies whether to enable the feature. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
      */
     enabled?: boolean;
     static names(): {
@@ -103,7 +103,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceRetryConfig exten
 export declare class CreateModelConnectionRequestBodyGovernanceRetry extends $dara.Model {
     /**
      * @remarks
-     * The basic retry parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+     * The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
      *
      * **if can be null:**
      * false
@@ -111,7 +111,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceRetry extends $da
     config?: CreateModelConnectionRequestBodyGovernanceRetryConfig;
     /**
      * @remarks
-     * Specifies whether to enable the feature. If this parameter is missing, the original value is retained.
+     * Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.
      */
     enabled?: boolean;
     static names(): {
@@ -128,7 +128,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceRetry extends $da
 export declare class CreateModelConnectionRequestBodyGovernanceTimeoutConfig extends $dara.Model {
     /**
      * @remarks
-     * The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+     * The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
      *
      * @example
      * 60
@@ -148,7 +148,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceTimeoutConfig ext
 export declare class CreateModelConnectionRequestBodyGovernanceTimeout extends $dara.Model {
     /**
      * @remarks
-     * The request timeout parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+     * The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
      *
      * **if can be null:**
      * false
@@ -156,7 +156,7 @@ export declare class CreateModelConnectionRequestBodyGovernanceTimeout extends $
     config?: CreateModelConnectionRequestBodyGovernanceTimeoutConfig;
     /**
      * @remarks
-     * Specifies whether to enable the feature. If this parameter is missing, the original value is retained.
+     * Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.
      */
     enabled?: boolean;
     static names(): {
@@ -207,7 +207,7 @@ export declare class CreateModelConnectionRequestBody extends $dara.Model {
     apiKeys?: string[];
     /**
      * @remarks
-     * The description of the model connection. The description can be up to 255 characters in length.
+     * The description of the model connection. The maximum length is 255 characters.
      *
      * @example
      * description
@@ -215,7 +215,7 @@ export declare class CreateModelConnectionRequestBody extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
+     * The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
      *
      * This parameter is required.
      *
@@ -233,7 +233,7 @@ export declare class CreateModelConnectionRequestBody extends $dara.Model {
     governance?: CreateModelConnectionRequestBodyGovernance;
     /**
      * @remarks
-     * The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+     * The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.
      *
      * This parameter is required.
      *
@@ -243,7 +243,7 @@ export declare class CreateModelConnectionRequestBody extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -251,7 +251,7 @@ export declare class CreateModelConnectionRequestBody extends $dara.Model {
     protocol?: string;
     /**
      * @remarks
-     * The model provider type. Predefined providers can be queried by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
+     * The model provider type. Predefined providers can be queried by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). In addition, custom, anthropic, and gemini are supported.
      *
      * This parameter is required.
      *

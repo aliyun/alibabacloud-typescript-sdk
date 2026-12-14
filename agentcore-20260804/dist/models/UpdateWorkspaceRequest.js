@@ -107,12 +107,14 @@ exports.UpdateWorkspaceRequestBody = UpdateWorkspaceRequestBody;
 class UpdateWorkspaceRequest extends $dara.Model {
     static names() {
         return {
+            regionId: 'RegionId',
             body: 'body',
             clientToken: 'clientToken',
         };
     }
     static types() {
         return {
+            regionId: 'string',
             body: UpdateWorkspaceRequestBody,
             clientToken: 'string',
         };

@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/agentcore20260804",
-  "version": "3.12.2",
+  "version": "3.12.3",
   "description": "",
   "main": "dist/client.js",
   "scripts": {

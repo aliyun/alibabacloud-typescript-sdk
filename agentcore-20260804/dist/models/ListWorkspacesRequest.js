@@ -31,6 +31,7 @@ class ListWorkspacesRequest extends $dara.Model {
         return {
             maxResults: 'maxResults',
             nextToken: 'nextToken',
+            resourceGroupId: 'resourceGroupId',
             skip: 'skip',
         };
     }
@@ -38,6 +39,7 @@ class ListWorkspacesRequest extends $dara.Model {
         return {
             maxResults: 'number',
             nextToken: 'string',
+            resourceGroupId: 'string',
             skip: 'number',
         };
     }

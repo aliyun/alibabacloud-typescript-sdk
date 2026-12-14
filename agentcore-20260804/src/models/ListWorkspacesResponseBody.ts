@@ -143,6 +143,11 @@ export class ListWorkspacesResponseBodyItems extends $dara.Model {
    */
   regionId?: string;
   /**
+   * @example
+   * rg-acfm1234567890
+   */
+  resourceGroupId?: string;
+  /**
    * @remarks
    * The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
    * 
@@ -172,6 +177,7 @@ export class ListWorkspacesResponseBodyItems extends $dara.Model {
       name: 'name',
       networkConfiguration: 'networkConfiguration',
       regionId: 'regionId',
+      resourceGroupId: 'resourceGroupId',
       status: 'status',
       tenantId: 'tenantId',
       workspaceId: 'workspaceId',
@@ -184,6 +190,7 @@ export class ListWorkspacesResponseBodyItems extends $dara.Model {
       name: 'string',
       networkConfiguration: ListWorkspacesResponseBodyItemsNetworkConfiguration,
       regionId: 'string',
+      resourceGroupId: 'string',
       status: 'string',
       tenantId: 'string',
       workspaceId: 'string',

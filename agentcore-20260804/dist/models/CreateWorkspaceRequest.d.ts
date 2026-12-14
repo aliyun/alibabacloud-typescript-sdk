@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateWorkspaceRequestBodyNetworkConfigurationVpc extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to enable the VPC network.
+     * Whether to enable the VPC network.
      *
      * @example
      * true
@@ -10,12 +10,12 @@ export declare class CreateWorkspaceRequestBodyNetworkConfigurationVpc extends $
     enabled?: boolean;
     /**
      * @remarks
-     * The list of vSwitch IDs. When the VPC network is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.
+     * The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.
      */
     vSwitchIds?: string[];
     /**
      * @remarks
-     * The ID of the user VPC.
+     * The user VPC ID.
      *
      * @example
      * vpc-bp1234567890
@@ -35,7 +35,7 @@ export declare class CreateWorkspaceRequestBodyNetworkConfigurationVpc extends $
 export declare class CreateWorkspaceRequestBodyNetworkConfiguration extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.
+     * Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.
      *
      * @example
      * true
@@ -43,7 +43,7 @@ export declare class CreateWorkspaceRequestBodyNetworkConfiguration extends $dar
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+     * Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
      *
      * @example
      * true
@@ -51,7 +51,7 @@ export declare class CreateWorkspaceRequestBodyNetworkConfiguration extends $dar
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.
+     * Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.
      *
      * @example
      * true
@@ -76,7 +76,7 @@ export declare class CreateWorkspaceRequestBodyNetworkConfiguration extends $dar
 export declare class CreateWorkspaceRequestBody extends $dara.Model {
     /**
      * @remarks
-     * If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.
+     * If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.
      *
      * @example
      * my-agent-space
@@ -84,7 +84,7 @@ export declare class CreateWorkspaceRequestBody extends $dara.Model {
     agentSpace?: string;
     /**
      * @remarks
-     * If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.
+     * If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.
      *
      * @example
      * my-cms-workspace
@@ -107,7 +107,7 @@ export declare class CreateWorkspaceRequestBody extends $dara.Model {
     networkConfiguration?: CreateWorkspaceRequestBodyNetworkConfiguration;
     /**
      * @remarks
-     * The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.
+     * An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.
      *
      * @example
      * {"enabled":false,"minBlockRiskLevel":"medium","maxSkipRatio":0.8}
@@ -115,7 +115,7 @@ export declare class CreateWorkspaceRequestBody extends $dara.Model {
     scanPolicy?: string;
     /**
      * @remarks
-     * The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.
+     * The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.
      *
      * @example
      * PRIVATE
@@ -146,6 +146,22 @@ export declare class CreateWorkspaceRequest extends $dara.Model {
      * workspace-create-20260805-001
      */
     clientToken?: string;
+    /**
+     * @remarks
+     * The region ID where the workspace is located.
+     *
+     * @example
+     * cn-hangzhou
+     */
+    regionId?: string;
+    /**
+     * @remarks
+     * The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+     *
+     * @example
+     * rg-acfm1234567890
+     */
+    resourceGroupId?: string;
     static names(): {
         [key: string]: string;
     };

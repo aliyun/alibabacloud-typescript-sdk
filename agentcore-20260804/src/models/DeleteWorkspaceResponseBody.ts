@@ -43,7 +43,7 @@ export class DeleteWorkspaceResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of the deletion request.
+   * The deletion request result.
    */
   data?: DeleteWorkspaceResponseBodyData;
   /**

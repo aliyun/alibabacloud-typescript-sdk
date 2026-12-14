@@ -5,20 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class ItemsI18nValue extends $dara.Model {
   /**
    * @remarks
-   * The MCP service description in the specified language.
-   * 
-   * @example
-   * MCP service for querying knowledge bases
-   */
-  description?: string;
-  /**
-   * @remarks
    * The MCP marketplace template name in the specified language.
    * 
    * @example
    * Knowledge Base
    */
   name?: string;
+  /**
+   * @remarks
+   * The MCP service description in the specified language.
+   * 
+   * @example
+   * MCP service for querying knowledge bases
+   */
+  description?: string;
   /**
    * @remarks
    * The readme of the MCP marketplace template in the specified language.
@@ -29,16 +29,16 @@ export class ItemsI18nValue extends $dara.Model {
   readme?: string;
   static names(): { [key: string]: string } {
     return {
-      description: 'description',
       name: 'name',
+      description: 'description',
       readme: 'readme',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      description: 'string',
       name: 'string',
+      description: 'string',
       readme: 'string',
     };
   }

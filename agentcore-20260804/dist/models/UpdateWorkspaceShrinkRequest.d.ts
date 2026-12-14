@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateWorkspaceShrinkRequest extends $dara.Model {
     /**
      * @remarks
+     * 工作空间所在的地域 ID。
+     *
+     * @example
+     * cn-hangzhou
+     */
+    regionId?: string;
+    /**
+     * @remarks
      * The update workspace request body.
      */
     bodyShrink?: string;

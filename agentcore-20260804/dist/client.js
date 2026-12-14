@@ -508,10 +508,10 @@ class Client extends openapi_core_1.default {
         return await this.commitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
     }
     /**
-     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @remarks
-     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @param tmpReq - CompleteAssetUploadRequest
      * @param headers - map
@@ -547,10 +547,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CompleteAssetUploadResponse({}));
     }
     /**
-     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @remarks
-     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+     * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
      *
      * @param request - CompleteAssetUploadRequest
      * @returns CompleteAssetUploadResponse
@@ -797,11 +797,10 @@ class Client extends openapi_core_1.default {
         return await this.createAgentFileUploadWithOptions(workspaceId, agentId, request, headers, runtime);
     }
     /**
-     * Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.
+     * Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.
      *
      * @remarks
-     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-     * When you create the channel, it is bound to a publicly accessible service endpoint (`ServiceEndpoint`). After the channel is created, you can call [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel) to query its configuration and status.
+     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (`ServiceEndpoint`) is bound. After the channel is created, you can query its configuration and status by calling [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel).
      *
      * @param tmpReq - CreateAgentIMChannelRequest
      * @param headers - map
@@ -842,11 +841,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateAgentIMChannelResponse({}));
     }
     /**
-     * Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.
+     * Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.
      *
      * @remarks
-     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-     * When you create the channel, it is bound to a publicly accessible service endpoint (`ServiceEndpoint`). After the channel is created, you can call [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel) to query its configuration and status.
+     * Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (`ServiceEndpoint`) is bound. After the channel is created, you can query its configuration and status by calling [GetAgentIMChannel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel).
      *
      * @param request - CreateAgentIMChannelRequest
      * @returns CreateAgentIMChannelResponse
@@ -968,7 +966,7 @@ class Client extends openapi_core_1.default {
      * Saves an agent version.
      *
      * @remarks
-     * Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.
+     * Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.
      *
      * @param tmpReq - CreateAgentVersionRequest
      * @param headers - map
@@ -1012,7 +1010,7 @@ class Client extends openapi_core_1.default {
      * Saves an agent version.
      *
      * @remarks
-     * Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.
+     * Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.
      *
      * @param request - CreateAgentVersionRequest
      * @returns CreateAgentVersionResponse
@@ -1621,19 +1619,19 @@ class Client extends openapi_core_1.default {
         return await this.createIdentityProviderWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.
+     * Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.
      *
      * @remarks
-     * Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.
-     * ### Prerequisites
-     * A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM).
-     * A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) and revoke the credentials that are no longer in use.
-     * ### How to use the credential after creation
-     * **Step 1:** Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+     * Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.
+     * ### Before you begin
+     * A `CustomSSO` binding is created, and the SCIM receiving endpoint is enabled by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM).
+     * A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to view existing credentials and revoke the credentials that are no longer in use.
+     * ### What to do next
+     * **Step 1:** Save the plaintext of the `token` in the response. The token is returned only when it is created. You can only query the credential summary later.
      * **Step 2:** Configure the receiving endpoint and the new token in the enterprise identity system.
-     * **Step 3:** After you confirm that the enterprise identity system uses the new token, revoke the old token by calling [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential) as needed.
-     * If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+     * **Step 3:** After you confirm that the enterprise identity system uses the new token, call [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential) to revoke the old token as needed.
+     * If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
      *
      * @param request - CreateIdentityProviderSCIMCredentialRequest
      * @param headers - map
@@ -1659,19 +1657,19 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateIdentityProviderSCIMCredentialResponse({}));
     }
     /**
-     * Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.
+     * Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.
      *
      * @remarks
-     * Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.
-     * ### Prerequisites
-     * A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM).
-     * A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) and revoke the credentials that are no longer in use.
-     * ### How to use the credential after creation
-     * **Step 1:** Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+     * Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.
+     * ### Before you begin
+     * A `CustomSSO` binding is created, and the SCIM receiving endpoint is enabled by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM).
+     * A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to view existing credentials and revoke the credentials that are no longer in use.
+     * ### What to do next
+     * **Step 1:** Save the plaintext of the `token` in the response. The token is returned only when it is created. You can only query the credential summary later.
      * **Step 2:** Configure the receiving endpoint and the new token in the enterprise identity system.
-     * **Step 3:** After you confirm that the enterprise identity system uses the new token, revoke the old token by calling [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential) as needed.
-     * If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+     * **Step 3:** After you confirm that the enterprise identity system uses the new token, call [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential) to revoke the old token as needed.
+     * If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
      *
      * @param request - CreateIdentityProviderSCIMCredentialRequest
      * @returns CreateIdentityProviderSCIMCredentialResponse
@@ -1682,23 +1680,23 @@ class Client extends openapi_core_1.default {
         return await this.createIdentityProviderSCIMCredentialWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Initiates a manual synchronization of an identity provider.
+     * Initiates a manual synchronization of an identity source.
      *
      * @remarks
-     * Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
+     * Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
      * ### Prerequisites
-     * - The identity provider is configured and its status is `READY`. You can also re-initiate the synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
-     * - The user pool is ready and no identity provider operations are in progress.
+     * - The identity source is configured and its status is `READY`. You can also re-initiate the synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
+     * - The user pool is ready, and no identity source operations are in progress.
      * - Manual synchronization uses the saved `syncScope`. You do not need to enable `syncEnabled`, which is used for subsequent address book change synchronization.
-     * ### Steps to synchronize by department
-     * **Step 1:** Call [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) to query departments and select the scope to synchronize.
-     * **Step 2:** Call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the `syncScope`, and then call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete.
+     * ### Steps for synchronizing by department
+     * **Step 1:** Query departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) and select the scope to be synchronized.
+     * **Step 2:** Save the `syncScope` by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider).
      * **Step 3:** Call this operation to initiate the synchronization and save the returned `taskId`.
-     * **Step 4:** Call [GetIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob) to query the progress. After the synchronization is complete, view the workspace user list.
-     * If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity provider, and then perform the preceding steps.
+     * **Step 4:** Query the progress by calling [GetIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob). After the synchronization is complete, view the workspace user list.
+     * If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity source, and then perform the preceding steps.
      * ### Synchronization results and re-execution
      * Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-     * Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
+     * A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
      *
      * @param request - CreateIdentityProviderSyncJobRequest
      * @param headers - map
@@ -1724,23 +1722,23 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateIdentityProviderSyncJobResponse({}));
     }
     /**
-     * Initiates a manual synchronization of an identity provider.
+     * Initiates a manual synchronization of an identity source.
      *
      * @remarks
-     * Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
+     * Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
      * ### Prerequisites
-     * - The identity provider is configured and its status is `READY`. You can also re-initiate the synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
-     * - The user pool is ready and no identity provider operations are in progress.
+     * - The identity source is configured and its status is `READY`. You can also re-initiate the synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
+     * - The user pool is ready, and no identity source operations are in progress.
      * - Manual synchronization uses the saved `syncScope`. You do not need to enable `syncEnabled`, which is used for subsequent address book change synchronization.
-     * ### Steps to synchronize by department
-     * **Step 1:** Call [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) to query departments and select the scope to synchronize.
-     * **Step 2:** Call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the `syncScope`, and then call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete.
+     * ### Steps for synchronizing by department
+     * **Step 1:** Query departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) and select the scope to be synchronized.
+     * **Step 2:** Save the `syncScope` by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider).
      * **Step 3:** Call this operation to initiate the synchronization and save the returned `taskId`.
-     * **Step 4:** Call [GetIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob) to query the progress. After the synchronization is complete, view the workspace user list.
-     * If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity provider, and then perform the preceding steps.
+     * **Step 4:** Query the progress by calling [GetIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob). After the synchronization is complete, view the workspace user list.
+     * If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity source, and then perform the preceding steps.
      * ### Synchronization results and re-execution
      * Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-     * Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
+     * A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
      *
      * @param request - CreateIdentityProviderSyncJobRequest
      * @returns CreateIdentityProviderSyncJobResponse
@@ -1894,35 +1892,35 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure the model, instructions, and skills.
      * ### Required configurations
-     * Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+     * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
      * ### Harness and model
      * | Harness | Model and connector configurations |
      * | --- | --- |
-     * | qwenpaw | If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection. |
-     * | qodercli | The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). model.modelName can be omitted. |
-     * harness is an object, such as {"type":"qwenpaw"}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.
+     * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of the model created under this connection. |
+     * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
+     * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
      * The harness type cannot be changed after creation.
      * ### Instructions, templates, and skills
-     * skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-     * For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-     * If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.
+     * `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+     * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
+     * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
      * ### Runtime configurations and mounts
-     * Omitted fields in runtime.hpa use the following default values:
+     * Omitted fields in `runtime.hpa` use the following default values:
      * | Field | Default value | Valid values and description |
      * | --- | --- | --- |
-     * | enabled | false | Specifies whether to enable elastic scaling. |
-     * | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
-     * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
-     * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
-     * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-     * If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.
-     * If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.
-     * The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
-     * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl).
-     * The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
-     * environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
+     * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+     * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
+     * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
+     * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
+     * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
+     * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
+     * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
+     * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+     * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+     * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
+     * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
      * ### Query deployment results
-     * A successful response indicates that the request is accepted. Save the agentId and use [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.
+     * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
      *
      * @param tmpReq - CreateManagedAgentRequest
      * @param headers - map
@@ -1968,35 +1966,35 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure the model, instructions, and skills.
      * ### Required configurations
-     * Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+     * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
      * ### Harness and model
      * | Harness | Model and connector configurations |
      * | --- | --- |
-     * | qwenpaw | If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection. |
-     * | qodercli | The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). model.modelName can be omitted. |
-     * harness is an object, such as {"type":"qwenpaw"}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.
+     * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of the model created under this connection. |
+     * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
+     * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
      * The harness type cannot be changed after creation.
      * ### Instructions, templates, and skills
-     * skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-     * For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-     * If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.
+     * `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+     * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
+     * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
      * ### Runtime configurations and mounts
-     * Omitted fields in runtime.hpa use the following default values:
+     * Omitted fields in `runtime.hpa` use the following default values:
      * | Field | Default value | Valid values and description |
      * | --- | --- | --- |
-     * | enabled | false | Specifies whether to enable elastic scaling. |
-     * | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
-     * | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
-     * | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
-     * | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
-     * If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.
-     * If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.
-     * The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
-     * File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl).
-     * The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
-     * environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
+     * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+     * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
+     * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
+     * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
+     * | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
+     * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
+     * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
+     * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+     * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+     * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
+     * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
      * ### Query deployment results
-     * A successful response indicates that the request is accepted. Save the agentId and use [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.
+     * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
      *
      * @param request - CreateManagedAgentRequest
      * @returns CreateManagedAgentResponse
@@ -2242,10 +2240,10 @@ class Client extends openapi_core_1.default {
         return await this.createModelWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.
+     * Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.
      *
      * @remarks
-     * Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.
+     * Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.
      *
      * @param tmpReq - CreateModelConnectionRequest
      * @param headers - map
@@ -2286,10 +2284,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateModelConnectionResponse({}));
     }
     /**
-     * Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.
+     * Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.
      *
      * @remarks
-     * Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.
+     * Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.
      *
      * @param request - CreateModelConnectionRequest
      * @returns CreateModelConnectionResponse
@@ -2585,11 +2583,11 @@ class Client extends openapi_core_1.default {
         return await this.createUserWithOptions(workspaceId, request, headers, runtime);
     }
     /**
-     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
+     * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-     * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
+     * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+     * After successful creation, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param tmpReq - CreateWorkspaceRequest
      * @param headers - map
@@ -2606,6 +2604,12 @@ class Client extends openapi_core_1.default {
         let query = {};
         if (!$dara.isNull(request.clientToken)) {
             query["clientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.regionId)) {
+            query["regionId"] = request.regionId;
+        }
+        if (!$dara.isNull(request.resourceGroupId)) {
+            query["resourceGroupId"] = request.resourceGroupId;
         }
         let body = {};
         if (!$dara.isNull(request.bodyShrink)) {
@@ -2630,11 +2634,11 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.CreateWorkspaceResponse({}));
     }
     /**
-     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
+     * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
      *
      * @remarks
-     * Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-     * After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
+     * Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+     * After successful creation, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.
      *
      * @param request - CreateWorkspaceRequest
      * @returns CreateWorkspaceResponse
@@ -2995,10 +2999,10 @@ class Client extends openapi_core_1.default {
         return await this.deleteAgentSpecVersionWithOptions(workspaceId, agentSpecName, request, headers, runtime);
     }
     /**
-     * Deletes an agent version.
+     * Deletes a saved fixed version of a specified managed or custom agent.
      *
      * @remarks
-     * Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.
+     * Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.
      *
      * @param request - DeleteAgentVersionRequest
      * @param headers - map
@@ -3029,10 +3033,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteAgentVersionResponse({}));
     }
     /**
-     * Deletes an agent version.
+     * Deletes a saved fixed version of a specified managed or custom agent.
      *
      * @remarks
-     * Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.
+     * Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.
      *
      * @param request - DeleteAgentVersionRequest
      * @returns DeleteAgentVersionResponse
@@ -3361,13 +3365,13 @@ class Client extends openapi_core_1.default {
         return await this.deleteIdentityProviderWithOptions(workspaceId, identityProviderType, request, headers, runtime);
     }
     /**
-     * Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.
+     * Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.
      *
      * @remarks
      * Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.
+     * A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.
      * ### Usage
-     * **Step 1:** Query the credential list by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to obtain the target credentialId.
+     * **Step 1:** Query the credential list by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to obtain the target `credentialId`.
      * **Step 2:** If the enterprise identity system is still using the token, configure another valid token for it first.
      * **Step 3:** Call this operation to revoke the target credential, and then refresh the list to confirm the result.
      * This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
@@ -3396,13 +3400,13 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteIdentityProviderSCIMCredentialResponse({}));
     }
     /**
-     * Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.
+     * Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.
      *
      * @remarks
      * Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.
+     * A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.
      * ### Usage
-     * **Step 1:** Query the credential list by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to obtain the target credentialId.
+     * **Step 1:** Query the credential list by calling [ListIdentityProviderSCIMCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials) to obtain the target `credentialId`.
      * **Step 2:** If the enterprise identity system is still using the token, configure another valid token for it first.
      * **Step 3:** Call this operation to revoke the target credential, and then refresh the list to confirm the result.
      * This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
@@ -3421,9 +3425,9 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Deletes the image cache association in a workspace and checks agent references and instance usage before submission.
      * ### Deletion conditions
-     * The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query `agentCount`, `canDelete`, and `deleteBlockReason` by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache).
+     * The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache).
      * ### Query results
-     * The `imageId` in the response corresponds to this request. The current implementation of `deletionPending` returns `false`. To check whether the cache is still visible, call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) or [ListImageCaches](https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches).
+     * The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) or [ListImageCaches](https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches).
      * This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.
      *
      * @param request - DeleteImageCacheRequest
@@ -3463,9 +3467,9 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Deletes the image cache association in a workspace and checks agent references and instance usage before submission.
      * ### Deletion conditions
-     * The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query `agentCount`, `canDelete`, and `deleteBlockReason` by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache).
+     * The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache).
      * ### Query results
-     * The `imageId` in the response corresponds to this request. The current implementation of `deletionPending` returns `false`. To check whether the cache is still visible, call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) or [ListImageCaches](https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches).
+     * The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) or [ListImageCaches](https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches).
      * This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.
      *
      * @param request - DeleteImageCacheRequest
@@ -3849,10 +3853,10 @@ class Client extends openapi_core_1.default {
         return await this.deleteModelWithOptions(workspaceId, modelId, request, headers, runtime);
     }
     /**
-     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.
+     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.
      *
      * @remarks
-     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.
+     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.
      *
      * @param request - DeleteModelConnectionRequest
      * @param headers - map
@@ -3883,10 +3887,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DeleteModelConnectionResponse({}));
     }
     /**
-     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.
+     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.
      *
      * @remarks
-     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.
+     * Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.
      *
      * @param request - DeleteModelConnectionRequest
      * @returns DeleteModelConnectionResponse
@@ -4135,7 +4139,7 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-     * If you repeatedly delete the same workspace that is in the `Deleting` or `Deleted` state, the API operation processes the request based on idempotence.
+     * Repeated requests to delete the same workspace in the `Deleting` or `Deleted` state are processed idempotently.
      *
      * @param request - DeleteWorkspaceRequest
      * @param headers - map
@@ -4144,8 +4148,13 @@ class Client extends openapi_core_1.default {
      */
     async deleteWorkspaceWithOptions(workspaceId, request, headers, runtime) {
         request.validate();
+        let query = {};
+        if (!$dara.isNull(request.regionId)) {
+            query["RegionId"] = request.regionId;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             headers: headers,
+            query: openapi_core_2.OpenApiUtil.query(query),
         });
         let params = new openapi_core_2.$OpenApiUtil.Params({
             action: "DeleteWorkspace",
@@ -4165,7 +4174,7 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-     * If you repeatedly delete the same workspace that is in the `Deleting` or `Deleted` state, the API operation processes the request based on idempotence.
+     * Repeated requests to delete the same workspace in the `Deleting` or `Deleted` state are processed idempotently.
      *
      * @param request - DeleteWorkspaceRequest
      * @returns DeleteWorkspaceResponse
@@ -4409,21 +4418,21 @@ class Client extends openapi_core_1.default {
      * Retrieves a custom image preparation task by using a submitted client token and queries the current progress.
      *
      * @remarks
-     * Uses the `clientToken` from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.
+     * Uses the `clientToken` from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.
      * ### Search scope
      * Pass the `clientToken` used when submitting [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent) as a query parameter, and use the original workspace.
-     * The preparation task can be retrieved only if the acceptance result of that submission includes `imagePreparation`. If no corresponding preparation task exists, a resource not found error is returned.
+     * The preparation task can be retrieved only if the submission result includes `imagePreparation`. If no corresponding preparation task exists, a resource not found error is returned.
      * ### Query phases
      * | `phase` | Description |
      * | --- | --- |
      * | `QUEUED`, `CHECKING` | Queued or checking the source. |
      * | `COPYING` | Copying the image. |
      * | `STARTING` | Starting the target version. |
-     * | `HEALTH_CHECKING` | Waiting for the target version instance to be ready. |
-     * | `SUCCEEDED` | The target version is deployed successfully. |
+     * | `HEALTH_CHECKING` | Waiting for the target version instances to be ready. |
+     * | `SUCCEEDED` | The target version deployment succeeded. |
      * | `FAILED` | The preparation or deployment failed. Check `failedPhase` and `error`. |
-     * | `CANCELLED` | The target version has been replaced by a subsequent configuration or canceled. |
-     * After the task is found, you can use the `preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) for continuous queries.
+     * | `CANCELLED` | The target version was replaced by a subsequent configuration or canceled. |
+     * After you find the task, you can use preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to continuously query the task status.
      *
      * @param request - FindCustomAgentImagePreparationRequest
      * @param headers - map
@@ -4457,21 +4466,21 @@ class Client extends openapi_core_1.default {
      * Retrieves a custom image preparation task by using a submitted client token and queries the current progress.
      *
      * @remarks
-     * Uses the `clientToken` from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.
+     * Uses the `clientToken` from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.
      * ### Search scope
      * Pass the `clientToken` used when submitting [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent) as a query parameter, and use the original workspace.
-     * The preparation task can be retrieved only if the acceptance result of that submission includes `imagePreparation`. If no corresponding preparation task exists, a resource not found error is returned.
+     * The preparation task can be retrieved only if the submission result includes `imagePreparation`. If no corresponding preparation task exists, a resource not found error is returned.
      * ### Query phases
      * | `phase` | Description |
      * | --- | --- |
      * | `QUEUED`, `CHECKING` | Queued or checking the source. |
      * | `COPYING` | Copying the image. |
      * | `STARTING` | Starting the target version. |
-     * | `HEALTH_CHECKING` | Waiting for the target version instance to be ready. |
-     * | `SUCCEEDED` | The target version is deployed successfully. |
+     * | `HEALTH_CHECKING` | Waiting for the target version instances to be ready. |
+     * | `SUCCEEDED` | The target version deployment succeeded. |
      * | `FAILED` | The preparation or deployment failed. Check `failedPhase` and `error`. |
-     * | `CANCELLED` | The target version has been replaced by a subsequent configuration or canceled. |
-     * After the task is found, you can use the `preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) for continuous queries.
+     * | `CANCELLED` | The target version was replaced by a subsequent configuration or canceled. |
+     * After you find the task, you can use preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to continuously query the task status.
      *
      * @param request - FindCustomAgentImagePreparationRequest
      * @returns FindCustomAgentImagePreparationResponse
@@ -5977,16 +5986,16 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Queries the creation status and usage of an image cache to determine whether the cache is available and meets the deletion conditions.
      * ### Cache status
-     * | `status` | Description |
+     * | `status` | Meaning |
      * | --- | --- |
-     * | `PENDING` | Preparing. Continue querying. |
+     * | `PENDING` | Preparing. Continue to query. |
      * | `READY` | Ready. |
      * | `FAILED` | Preparation failed. Troubleshoot based on the `error` field. |
      * | `DELETING` | Deleting. |
      * | `DISABLED` | Disabled. |
      * The `digest` is provided after the source resolution is completed. The unit of `cacheSizeBytes` is bytes, and it may be empty when the cache is not yet available.
      * ### Usage and deletion
-     * `agentCount` indicates the number of agents that have the cache switch enabled and reference this cache. `canDelete` and `deleteBlockReason` indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+     * `agentCount` indicates the number of agents that have enabled the cache switch and reference this cache. `canDelete` and `deleteBlockReason` indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
      * The query scope of this operation is determined by `regionId`, `workspaceId`, and `imageId`.
      *
      * @param request - GetImageCacheRequest
@@ -6026,16 +6035,16 @@ class Client extends openapi_core_1.default {
      * @remarks
      * Queries the creation status and usage of an image cache to determine whether the cache is available and meets the deletion conditions.
      * ### Cache status
-     * | `status` | Description |
+     * | `status` | Meaning |
      * | --- | --- |
-     * | `PENDING` | Preparing. Continue querying. |
+     * | `PENDING` | Preparing. Continue to query. |
      * | `READY` | Ready. |
      * | `FAILED` | Preparation failed. Troubleshoot based on the `error` field. |
      * | `DELETING` | Deleting. |
      * | `DISABLED` | Disabled. |
      * The `digest` is provided after the source resolution is completed. The unit of `cacheSizeBytes` is bytes, and it may be empty when the cache is not yet available.
      * ### Usage and deletion
-     * `agentCount` indicates the number of agents that have the cache switch enabled and reference this cache. `canDelete` and `deleteBlockReason` indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+     * `agentCount` indicates the number of agents that have enabled the cache switch and reference this cache. `canDelete` and `deleteBlockReason` indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
      * The query scope of this operation is determined by `regionId`, `workspaceId`, and `imageId`.
      *
      * @param request - GetImageCacheRequest
@@ -7737,10 +7746,10 @@ class Client extends openapi_core_1.default {
         return await this.listAssetsWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime);
     }
     /**
-     * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+     * Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
      *
      * @remarks
-     * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+     * Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
      *
      * @param request - ListChunksRequest
      * @param headers - map
@@ -7783,10 +7792,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListChunksResponse({}));
     }
     /**
-     * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+     * Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
      *
      * @remarks
-     * Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+     * Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
      *
      * @param request - ListChunksRequest
      * @returns ListChunksResponse
@@ -10071,6 +10080,9 @@ class Client extends openapi_core_1.default {
         }
         if (!$dara.isNull(request.nextToken)) {
             query["nextToken"] = request.nextToken;
+        }
+        if (!$dara.isNull(request.resourceGroupId)) {
+            query["resourceGroupId"] = request.resourceGroupId;
         }
         if (!$dara.isNull(request.skip)) {
             query["skip"] = request.skip;
@@ -12987,6 +12999,9 @@ class Client extends openapi_core_1.default {
             request.bodyShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
         }
         let query = {};
+        if (!$dara.isNull(request.regionId)) {
+            query["RegionId"] = request.regionId;
+        }
         if (!$dara.isNull(request.clientToken)) {
             query["clientToken"] = request.clientToken;
         }

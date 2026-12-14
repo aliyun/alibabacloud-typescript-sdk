@@ -24,7 +24,7 @@ export declare class GetAgentIMChannelResponseBodyDataChannelConfig extends $dar
 export declare class GetAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
     /**
      * @remarks
-     * The list of configured secret field names, excluding secret values.
+     * The list of configured secret field names. Secret values are not included.
      */
     configuredSecretFields?: string[];
     /**
@@ -67,7 +67,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     appliedProtocolType?: string;
     /**
      * @remarks
-     * The behavior configuration of the channel.
+     * The channel behavior configuration.
      */
     channelConfig?: GetAgentIMChannelResponseBodyDataChannelConfig;
     /**
@@ -88,7 +88,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+     * The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
      */
     credentialSummary?: GetAgentIMChannelResponseBodyDataCredentialSummary;
     /**
@@ -98,7 +98,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     enabled?: boolean;
     /**
      * @remarks
-     * The public network access URL of the attached ServiceEndpoint.
+     * The public network access URL of the attached service endpoint.
      *
      * @example
      * https://agent.example.com
@@ -114,7 +114,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
      *
      * @example
      * se-1
@@ -122,7 +122,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
      *
      * @example
      * READY
@@ -166,7 +166,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
 export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request is successful.
+     * The business status code. The value is SUCCESS for a successful request.
      *
      * @example
      * SUCCESS
@@ -179,7 +179,7 @@ export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     data?: GetAgentIMChannelResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request is successful.
+     * The HTTP status code. The value is 200 for a successful request.
      *
      * @example
      * 200
@@ -187,7 +187,7 @@ export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The message about the request processing result.
+     * The request processing result message.
      *
      * @example
      * success

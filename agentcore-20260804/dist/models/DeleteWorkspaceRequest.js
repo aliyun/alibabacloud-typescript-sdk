@@ -28,10 +28,14 @@ exports.DeleteWorkspaceRequest = void 0;
 const $dara = __importStar(require("@darabonba/typescript"));
 class DeleteWorkspaceRequest extends $dara.Model {
     static names() {
-        return {};
+        return {
+            regionId: 'RegionId',
+        };
     }
     static types() {
-        return {};
+        return {
+            regionId: 'string',
+        };
     }
     validate() {
         super.validate();

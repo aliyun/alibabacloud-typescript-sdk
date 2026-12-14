@@ -21,6 +21,14 @@ export class ListWorkspacesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
+   * 指定时仅返回属于该资源组的工作空间。
+   * 
+   * @example
+   * rg-acfm1234567890
+   */
+  resourceGroupId?: string;
+  /**
+   * @remarks
    * The number of workspaces to skip.
    * 
    * @example
@@ -31,6 +39,7 @@ export class ListWorkspacesRequest extends $dara.Model {
     return {
       maxResults: 'maxResults',
       nextToken: 'nextToken',
+      resourceGroupId: 'resourceGroupId',
       skip: 'skip',
     };
   }
@@ -39,6 +48,7 @@ export class ListWorkspacesRequest extends $dara.Model {
     return {
       maxResults: 'number',
       nextToken: 'string',
+      resourceGroupId: 'string',
       skip: 'number',
     };
   }

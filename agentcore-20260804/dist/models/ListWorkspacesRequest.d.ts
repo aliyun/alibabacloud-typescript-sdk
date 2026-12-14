@@ -18,6 +18,14 @@ export declare class ListWorkspacesRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
+     * 指定时仅返回属于该资源组的工作空间。
+     *
+     * @example
+     * rg-acfm1234567890
+     */
+    resourceGroupId?: string;
+    /**
+     * @remarks
      * The number of workspaces to skip.
      *
      * @example

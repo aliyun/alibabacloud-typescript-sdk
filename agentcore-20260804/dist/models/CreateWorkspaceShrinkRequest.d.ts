@@ -13,6 +13,22 @@ export declare class CreateWorkspaceShrinkRequest extends $dara.Model {
      * workspace-create-20260805-001
      */
     clientToken?: string;
+    /**
+     * @remarks
+     * The region ID where the workspace is located.
+     *
+     * @example
+     * cn-hangzhou
+     */
+    regionId?: string;
+    /**
+     * @remarks
+     * The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+     *
+     * @example
+     * rg-acfm1234567890
+     */
+    resourceGroupId?: string;
     static names(): {
         [key: string]: string;
     };

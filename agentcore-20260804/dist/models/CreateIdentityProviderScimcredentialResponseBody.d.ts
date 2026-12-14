@@ -10,7 +10,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBodyDataConfigu
     baseUrl?: string;
     /**
      * @remarks
-     * The receiving status of AgentIdentity. Enabled indicates that SCIM receiving is enabled, and Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.
+     * The receiving status of AgentIdentity. A value of Enabled indicates that SCIM receiving is enabled. A value of Disabled indicates that SCIM receiving is disabled. This status is not equivalent to the expected value of syncEnabled in AgentCore.
      *
      * @example
      * Enabled
@@ -74,7 +74,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBodyDataCredent
 export declare class CreateIdentityProviderSCIMCredentialResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation return the actual receiving status and URL.
+     * The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
      */
     configuration?: CreateIdentityProviderSCIMCredentialResponseBodyDataConfiguration;
     /**
@@ -84,7 +84,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBodyData extend
     credential?: CreateIdentityProviderSCIMCredentialResponseBodyDataCredential;
     /**
      * @remarks
-     * The plaintext token. The plaintext is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued and is not written to logs or frontend persistent cache.
+     * The plaintext token is returned only when a new credential is created. If the prepare operation reuses a valid credential, this value is null. The token cannot be retrieved from the list. If the response is lost, query the list first. The token is not automatically reissued. Do not write the token to logs or persistent frontend caches.
      *
      * @example
      * example-scim-token
@@ -104,7 +104,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBodyData extend
 export declare class CreateIdentityProviderSCIMCredentialResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business result code. If a failure occurs, handle the error based on the HTTP status code and the message.
+     * The business result code. If the request fails, handle the error based on the HTTP status code and the message.
      *
      * @example
      * SUCCESS
@@ -117,7 +117,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBody extends $d
     data?: CreateIdentityProviderSCIMCredentialResponseBodyData;
     /**
      * @remarks
-     * The processing status of the current request. This status does not indicate the final result of the background task.
+     * The processing status of the current request. This status is not equivalent to the final result of the background task.
      *
      * @example
      * 200
@@ -125,7 +125,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBody extends $d
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request acceptance or error message. You must verify the result of the asynchronous task by calling the corresponding query operation.
+     * The request acceptance or error message. For asynchronous tasks, you must check the task result by calling the corresponding query operation.
      *
      * @example
      * success
@@ -133,7 +133,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBody extends $d
     message?: string;
     /**
      * @remarks
-     * The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if a failure occurs.
+     * The request ID. You can use this ID to associate the current call with troubleshooting. Keep the ID if the request fails.
      *
      * @example
      * request-example
@@ -141,7 +141,7 @@ export declare class CreateIdentityProviderSCIMCredentialResponseBody extends $d
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task result.
+     * Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task results.
      */
     success?: boolean;
     static names(): {

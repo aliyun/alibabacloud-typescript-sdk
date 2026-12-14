@@ -12,7 +12,7 @@ export declare class CreateModelResponseBodyDataCapabilities extends $dara.Model
     document?: boolean;
     /**
      * @remarks
-     * Specifies whether the model is able to invoke tool calling multiple times in a single response.
+     * Specifies whether the model is able to invoke multiple tool calling operations in a single response.
      */
     multiToolCall?: boolean;
     /**
@@ -22,7 +22,7 @@ export declare class CreateModelResponseBodyDataCapabilities extends $dara.Model
     reasoning?: boolean;
     /**
      * @remarks
-     * Specifies whether the model is able to invoke tool calling in a streaming manner.
+     * Specifies whether the model is able to invoke streaming tool calling.
      */
     streamToolCall?: boolean;
     /**
@@ -54,7 +54,7 @@ export declare class CreateModelResponseBodyDataCapabilities extends $dara.Model
 export declare class CreateModelResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The model capability configurations.
+     * The model capability configuration.
      */
     capabilities?: CreateModelResponseBodyDataCapabilities;
     /**
@@ -75,7 +75,7 @@ export declare class CreateModelResponseBodyData extends $dara.Model {
     contextSize?: number;
     /**
      * @remarks
-     * The time when the resource was created, in RFC 3339 UTC format.
+     * The time when the resource was created. The time is in RFC 3339 UTC format.
      *
      * @example
      * 2026-08-09T00:00:00Z
@@ -91,7 +91,7 @@ export declare class CreateModelResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The maximum number of output tokens supported by the model in a single generation.
+     * The maximum number of output tokens supported per generation.
      *
      * @example
      * 131072
@@ -115,7 +115,7 @@ export declare class CreateModelResponseBodyData extends $dara.Model {
     modelName?: string;
     /**
      * @remarks
-     * The time when the resource was last updated, in RFC 3339 UTC format.
+     * The time when the resource was last updated. The time is in RFC 3339 UTC format.
      *
      * @example
      * 2026-08-09T00:00:00Z
@@ -143,7 +143,7 @@ export declare class CreateModelResponseBodyData extends $dara.Model {
 export declare class CreateModelResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. SUCCESS indicates success.
+     * The business status code. The value is SUCCESS for a successful request.
      *
      * @example
      * SUCCESS
@@ -156,7 +156,7 @@ export declare class CreateModelResponseBody extends $dara.Model {
     data?: CreateModelResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. 200 indicates success.
+     * The HTTP status code. The value is 200 for a successful request.
      *
      * @example
      * 200

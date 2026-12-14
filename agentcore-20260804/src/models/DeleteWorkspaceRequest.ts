@@ -3,13 +3,23 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteWorkspaceRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The region ID of the workspace.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  regionId?: string;
   static names(): { [key: string]: string } {
     return {
+      regionId: 'RegionId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      regionId: 'string',
     };
   }
 

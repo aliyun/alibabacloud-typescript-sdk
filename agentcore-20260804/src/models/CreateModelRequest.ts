@@ -15,7 +15,7 @@ export class CreateModelRequestBodyCapabilities extends $dara.Model {
   document?: boolean;
   /**
    * @remarks
-   * Specifies whether the model is able to invoke tool calling multiple times in a single response.
+   * Specifies whether the model is able to invoke multiple tool calling operations in a single response.
    */
   multiToolCall?: boolean;
   /**
@@ -25,7 +25,7 @@ export class CreateModelRequestBodyCapabilities extends $dara.Model {
   reasoning?: boolean;
   /**
    * @remarks
-   * Specifies whether the model is able to invoke tool calling in a streaming manner.
+   * Specifies whether the model is able to invoke streaming tool calling.
    */
   streamToolCall?: boolean;
   /**
@@ -81,7 +81,7 @@ export class CreateModelRequestBodyCapabilities extends $dara.Model {
 export class CreateModelRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The model capability configurations.
+   * The model capability configuration.
    */
   capabilities?: CreateModelRequestBodyCapabilities;
   /**
@@ -112,7 +112,7 @@ export class CreateModelRequestBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The maximum number of output tokens supported by the model in a single generation.
+   * The maximum number of output tokens supported per generation.
    * 
    * @example
    * 131072
