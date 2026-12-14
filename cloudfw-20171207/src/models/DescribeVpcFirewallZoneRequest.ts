@@ -21,7 +21,7 @@ export class DescribeVpcFirewallZoneRequest extends $dara.Model {
   environment?: string;
   /**
    * @remarks
-   * The language type.
+   * The language.
    * 
    * @example
    * zh
