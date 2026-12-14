@@ -18,7 +18,13 @@ export class DescribeBackupsResponseBodyBackupsBackup extends $dara.Model {
   backupStartTime?: string;
   backupStatus?: string;
   backupType?: string;
+  /**
+   * @example
+   * Backup_Comment
+   */
+  comment?: string;
   engineVersion?: string;
+  hasSearchBackup?: boolean;
   isAvail?: boolean;
   static names(): { [key: string]: string } {
     return {
@@ -37,7 +43,9 @@ export class DescribeBackupsResponseBodyBackupsBackup extends $dara.Model {
       backupStartTime: 'BackupStartTime',
       backupStatus: 'BackupStatus',
       backupType: 'BackupType',
+      comment: 'Comment',
       engineVersion: 'EngineVersion',
+      hasSearchBackup: 'HasSearchBackup',
       isAvail: 'IsAvail',
     };
   }
@@ -59,7 +67,9 @@ export class DescribeBackupsResponseBodyBackupsBackup extends $dara.Model {
       backupStartTime: 'string',
       backupStatus: 'string',
       backupType: 'string',
+      comment: 'string',
       engineVersion: 'string',
+      hasSearchBackup: 'boolean',
       isAvail: 'boolean',
     };
   }

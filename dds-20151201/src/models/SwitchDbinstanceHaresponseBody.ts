@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SwitchDBInstanceHAResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 26BD4E5F-BDB4-47BA-B232-413AA78CFA8F

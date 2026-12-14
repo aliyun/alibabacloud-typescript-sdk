@@ -6,8 +6,8 @@ export class CreateShardingDBInstanceRequestConfigServer extends $dara.Model {
   /**
    * @remarks
    * The specifications of the Configserver node. Valid values:
-   * - **mdb.shard.2x.xlarge.d**: 4 cores, 8 GB (dedicated). This specification is supported only by instances of version 4.4 or later.
-   * - **dds.cs.mid**: 1 core, 2 GB (general-purpose). This specification is supported only by instances of version 4.2 or earlier.
+   * - **mdb.shard.2x.xlarge.d**: 4 cores, 8 GB (dedicated). This specification is supported only by instances that run MongoDB 4.4 or later.
+   * - **dds.cs.mid**: 1 core, 2 GB (general-purpose). This specification is supported only by instances that run MongoDB 4.2 or earlier.
    * 
    * This parameter is required.
    * 
@@ -19,7 +19,7 @@ export class CreateShardingDBInstanceRequestConfigServer extends $dara.Model {
    * @remarks
    * The storage capacity of the Configserver node. Unit: GB.
    * 
-   * > The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+   * >The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class CreateShardingDBInstanceRequestMongos extends $dara.Model {
    * @remarks
    * The specifications of the mongos node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
    * 
-   * > - **N** in the parameter name specifies the Nth mongos node. For example, **Mongos.2.Class** specifies the specifications of the second mongos node.
+   * > - **N** in the parameter name specifies the sequence number of the mongos node. For example, **Mongos.2.Class** specifies the specifications of the second mongos node.
    * > - Valid values of **N**: **2** to **32**.
    * 
    * This parameter is required.
@@ -90,7 +90,7 @@ export class CreateShardingDBInstanceRequestReplicaSet extends $dara.Model {
    * @remarks
    * The specifications of the shard node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
    * 
-   * > - **N** in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.Class** specifies the specifications of the second shard node.
+   * > - **N** in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.Class** specifies the specifications of the second shard node.
    * > - Valid values of **N**: **2** to **32**.
    * 
    * This parameter is required.
@@ -104,7 +104,7 @@ export class CreateShardingDBInstanceRequestReplicaSet extends $dara.Model {
    * The number of read-only nodes in the shard node.
    * 
    * Valid values: **0** to **5**. Default value: **0**.
-   * > **N** in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.ReadonlyReplicas** specifies the number of read-only nodes in the second shard node.
+   * >**N** in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.ReadonlyReplicas** specifies the number of read-only nodes in the second shard node.
    * 
    * @example
    * 0
@@ -115,7 +115,7 @@ export class CreateShardingDBInstanceRequestReplicaSet extends $dara.Model {
    * The storage capacity of the shard node. Unit: GB.
    * 
    * > - The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
-   * > - **N** in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.Storage** specifies the storage capacity of the second shard node.
+   * > - **N** in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.Storage** specifies the storage capacity of the second shard node.
    * 
    * This parameter is required.
    * 
@@ -151,8 +151,8 @@ export class CreateShardingDBInstanceRequestReplicaSet extends $dara.Model {
 export class CreateShardingDBInstanceRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key.
-   * > **N** in the parameter name specifies the Nth tag. For example, **Tag.1.Key** specifies the key of the first tag, and **Tag.2.Key** specifies the key of the second tag.
+   * The key of the tag.
+   * > - **N** in the parameter name specifies the sequence number of the tag. For example, **Tag.1.Key** specifies the key of the first tag, and **Tag.2.Key** specifies the key of the second tag.
    * 
    * @example
    * testdatabase
@@ -160,8 +160,8 @@ export class CreateShardingDBInstanceRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value.
-   * > **N** in the parameter name specifies the Nth tag. For example, **Tag.1.Value** specifies the value of the first tag, and **Tag.2.Value** specifies the value of the second tag.
+   * The value of the tag.
+   * > **N** in the parameter name specifies the sequence number of the tag. For example, **Tag.1.Value** specifies the value of the first tag, and **Tag.2.Value** specifies the value of the second tag.
    * 
    * @example
    * apitest
@@ -195,10 +195,10 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * @remarks
    * The password of the root account. The password must meet the following requirements:
    * - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-   * - Special characters include !@#$%^&*()_+-=.
+   * - Special characters include ! @ # $ % ^ & * ( ) _ + - =
    * - It must be 8 to 32 characters in length.
    * 
-   * > For more information about how to troubleshoot connection failures caused by special characters in database connection string, see [What do I do if a connection failure occurs because the username or password in database connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
+   * > For more information about how to resolve the issue where database connection fails because the account password in database connection string contains special characters, see [What do I do if database connection to an ApsaraDB for MongoDB instance fails because the account password in database connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
    * 
    * @example
    * 123456Aa
@@ -211,7 +211,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * - **true**: enables auto-renewal.
    * - **false**: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.
    * 
-   * > This parameter is valid and optional only when the **ChargeType** parameter is set to **PrePaid**.
+   * > This parameter is available only when the **ChargeType** parameter is set to **PrePaid**.
    * 
    * @example
    * true
@@ -219,7 +219,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   autoRenew?: string;
   /**
    * @remarks
-   * The cluster backup ID.
+   * The ID of the cluster backup.
+   * 
    * 
    * > - This parameter is required only when RestoreType is set to 2 or 3.
    * 
@@ -231,8 +232,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * @remarks
    * The billing method of the instance. Valid values:
    * 
-   * - **PostPaid**: pay-as-you-go. This is the default value.
-   * - **PrePaid**: subscription.
+   * - **PostPaid**: Pay-as-you-go. This is the default value.
+   * - **PrePaid**: Subscription.
    * 
    * > If you set this parameter to **PrePaid**, you must also specify the **Period** parameter.
    * 
@@ -242,7 +243,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -250,16 +251,16 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The information about the Configserver node.
+   * The information of the Configserver nodes.
    * 
    * This parameter is required.
    */
   configServer?: CreateShardingDBInstanceRequestConfigServer[];
   /**
    * @remarks
-   * The instance name. The name must meet the following requirements:
-   * - It must start with a letter.
-   * - It can contain digits, letters, underscores (_), periods (.), and hyphens (-).
+   * The instance name. The value must meet the following requirements:
+   * - It must start with a letter or Chinese character.
+   * - It can contain digits, Chinese characters, letters, underscores (_), periods (.), and hyphens (-).
    * - It must be 2 to 256 characters in length.
    * 
    * @example
@@ -277,8 +278,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to perform a dry run on the request. Valid values:
-   * - true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
-   * - false: sends a normal request and executes the operation after the request passes the dry run. This is the default value.
+   * true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+   * false: performs a dry run and executes the actual request if the request passes the dry run. This is the default value.
    */
   dryRun?: boolean;
   /**
@@ -291,7 +292,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * The custom key ID.
+   * The ID of the custom key.
    * 
    * @example
    * 2axxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
@@ -309,7 +310,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The database version. Valid values:
+   * The database version number. Valid values:
    * - **8.0**
    * - **7.0**
    * - **6.0**
@@ -318,8 +319,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * - **4.2**
    * - **4.0**
    * 
-   * > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
-   * > - When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.
+   * > - For more information about the constraints on storage DPI engines and versions, see [Versions and storage DPI engines](https://help.aliyun.com/document_detail/61906.html).
+   * > - When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.
    * 
    * This parameter is required.
    * 
@@ -329,7 +330,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Each template must be unique.
+   * The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Duplicate templates are not allowed.
    * 
    * @example
    * g-qxieqf40xjst1ngpr3jz
@@ -357,7 +358,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * - **eu-central-1b**: Frankfurt Zone B.
    * - **eu-central-1c**: Frankfurt Zone C.
    * 
-   * > - This parameter is valid only when the instance uses cloud disks.
+   * > - This parameter is available only when the instance uses cloud disks.
    * > - The value of this parameter cannot be the same as the value of **ZoneId** or **SecondaryZoneId**.
    * > - For more information about the multi-zone deployment policy for sharded cluster instances, see [Create a multi-zone sharded cluster instance](https://help.aliyun.com/document_detail/117865.html).
    * 
@@ -367,7 +368,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   hiddenZoneId?: string;
   /**
    * @remarks
-   * The maintenance end time.
+   * The end time of the maintenance window.
    * 
    * @example
    * 22:00Z
@@ -375,7 +376,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   maintainEndTime?: string;
   /**
    * @remarks
-   * The maintenance start time.
+   * The start time of the maintenance window.
    * 
    * @example
    * 18:00Z
@@ -383,7 +384,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   maintainStartTime?: string;
   /**
    * @remarks
-   * The information about the mongos nodes.
+   * The information of the mongos nodes.
    * 
    * This parameter is required.
    */
@@ -398,6 +399,11 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * VPC
    */
   networkType?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the search node.
+   */
+  openSearch?: boolean;
   ownerAccount?: string;
   ownerId?: number;
   /**
@@ -405,7 +411,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * The subscription duration of the instance. Unit: months.
    * 
    * Valid values: **1** to **9**, **12**, **24**, **36**, and **60**.
-   * > This parameter is required and valid only when the **ChargeType** parameter is set to **PrePaid**.
+   * > This parameter is required only when the **ChargeType** parameter is set to **PrePaid**.
    * 
    * @example
    * 1
@@ -413,7 +419,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The access protocol type. Valid values:
+   * The type of the access protocol. Valid values:
    * - **mongodb**: MongoDB protocol.
    * - **dynamodb**: DynamoDB protocol.
    * 
@@ -441,7 +447,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The information about the shard nodes.
+   * The information of the shard nodes.
    * 
    * This parameter is required.
    */
@@ -451,8 +457,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
-   * > You must specify this parameter only when you call this operation to clone an instance. You must also specify the **SrcDBInstanceId** parameter.
+   * The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+   * >You must specify this parameter only when you invoke this operation to clone instance. You must also specify the **SrcDBInstanceId** parameter.
    * 
    * @example
    * 2022-03-08T02:30:25Z
@@ -460,16 +466,40 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   restoreTime?: string;
   /**
    * @remarks
-   * The backup restoration type. Valid values:
+   * The backup recover instance.
    * 
-   * - 1: restore the instance to a specified point in time.
-   * - 2: restore a released instance to a specified backup set.
-   * - 3: restore the instance to a specified geo-redundant backup set.
+   * - 1: recover the instance to a specified point in time
+   * - 2: recover a released instance to a specified backup set
+   * - 3: recover the instance to a specified geo-redundancy set
    * 
    * @example
    * 1
    */
   restoreType?: string;
+  /**
+   * @remarks
+   * The search node specifications.
+   * 
+   * @example
+   * mdb.shard.2x.large.d
+   */
+  searchClass?: string;
+  /**
+   * @remarks
+   * The number of search nodes. Default value: 2.
+   * 
+   * @example
+   * 2
+   */
+  searchCount?: number;
+  /**
+   * @remarks
+   * The storage capacity of the search node. Unit: GB.
+   * 
+   * @example
+   * 20
+   */
+  searchStorage?: number;
   /**
    * @remarks
    * The secondary zone 1 for multi-zone deployment. Valid values:
@@ -491,9 +521,9 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * - **eu-central-1a**: Frankfurt Zone A.
    * - **eu-central-1b**: Frankfurt Zone B.
    * - **eu-central-1c**: Frankfurt Zone C.
-   * > - This parameter is valid only when the instance uses cloud disks.
-   * > - The value of this parameter cannot be the same as the value of **ZoneId** or **HiddenZoneId**.
-   * > - For more information about the multi-zone deployment policy for sharded cluster instances, see [Create a multi-zone sharded cluster instance](https://help.aliyun.com/document_detail/117865.html).
+   * >- This parameter is available only when the instance uses cloud disks.
+   * >- The value of this parameter cannot be the same as the value of **ZoneId** or **HiddenZoneId**.
+   * >- For more information about the multi-zone deployment policy for sharded cluster instances, see [Create a multi-zone sharded cluster instance](https://help.aliyun.com/document_detail/117865.html).
    * 
    * @example
    * cn-hangzhou-h
@@ -501,13 +531,13 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   secondaryZoneId?: string;
   /**
    * @remarks
-   * The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Each IP address must be unique. The following formats are supported:
+   * The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:
    * - 0.0.0.0/0
    * - IP addresses, such as 10.23.12.24.
-   * - CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.
+   * - CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length is 1 to 32.
    * 
-   * > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses and CIDR blocks in all whitelist groups cannot exceed 1,000.
-   * > - 0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Configure this setting with caution.
+   * > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.
+   * > - 0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Proceed with caution.
    * 
    * @example
    * 192.168.xx.xx,192.168.xx.xx
@@ -515,8 +545,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   securityIPList?: string;
   /**
    * @remarks
-   * The ID of the source instance.
-   * > You must specify this parameter only when you call this operation to clone an instance. You must also specify the **RestoreTime** parameter.
+   * The source instance ID.
+   * >You must specify this parameter only when you invoke this operation to clone instance. You must also specify the **RestoreTime** parameter.
    * 
    * @example
    * dds-bp11483712c1****
@@ -524,10 +554,10 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   srcDBInstanceId?: string;
   /**
    * @remarks
-   * The region of the source instance.
+   * The area of the source instance.
    * 
-   * > - This parameter is required when the backup restoration type is rebuilding a deleted instance.
-   * > - This parameter is required when the backup restoration type is cloning from a geo-redundant backup.
+   * >- This parameter is required when the backup recover type is rebuilding a deleted instance.
+   * >- This parameter is required when the backup recover type is cloning from a geo-redundancy.
    * 
    * @example
    * cn-beijing
@@ -535,10 +565,10 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
   srcRegion?: string;
   /**
    * @remarks
-   * The storage engine of the instance. Set the value to **WiredTiger**.
+   * The storage DPI engine of the instance. Set the value to **WiredTiger**.
    * 
-   * > - When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.
-   * > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
+   * > - When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.
+   * > - For more information about the constraints on storage DPI engines and versions, see [Versions and storage DPI engines](https://help.aliyun.com/document_detail/61906.html).
    * 
    * @example
    * WiredTiger
@@ -553,8 +583,8 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
    * - **cloud_essd3**: PL3 ESSD.
    * - **local_ssd**: Local SSD.
    * 
-   * > - Instances of version 4.4 or later support only cloud disks. If you do not specify this parameter, **cloud_essd1** is selected by default.
-   * > - Instances of version 4.2 or earlier support only local disks. If you do not specify this parameter, **local_ssd** is selected by default.
+   * > - Instances that run MongoDB 4.4 or later support only cloud disks. If you do not specify this parameter, **cloud_essd1** is selected by default.
+   * > - Instances that run MongoDB 4.2 or earlier support only local disks. If you do not specify this parameter, **local_ssd** is selected by default.
    * 
    * @example
    * cloud_essd1
@@ -615,6 +645,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
       maintainStartTime: 'MaintainStartTime',
       mongos: 'Mongos',
       networkType: 'NetworkType',
+      openSearch: 'OpenSearch',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
       period: 'Period',
@@ -627,6 +658,9 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
       resourceOwnerId: 'ResourceOwnerId',
       restoreTime: 'RestoreTime',
       restoreType: 'RestoreType',
+      searchClass: 'SearchClass',
+      searchCount: 'SearchCount',
+      searchStorage: 'SearchStorage',
       secondaryZoneId: 'SecondaryZoneId',
       securityIPList: 'SecurityIPList',
       srcDBInstanceId: 'SrcDBInstanceId',
@@ -662,6 +696,7 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
       maintainStartTime: 'string',
       mongos: { 'type': 'array', 'itemType': CreateShardingDBInstanceRequestMongos },
       networkType: 'string',
+      openSearch: 'boolean',
       ownerAccount: 'string',
       ownerId: 'number',
       period: 'number',
@@ -674,6 +709,9 @@ export class CreateShardingDBInstanceRequest extends $dara.Model {
       resourceOwnerId: 'number',
       restoreTime: 'string',
       restoreType: 'string',
+      searchClass: 'string',
+      searchCount: 'number',
+      searchStorage: 'number',
       secondaryZoneId: 'string',
       securityIPList: 'string',
       srcDBInstanceId: 'string',

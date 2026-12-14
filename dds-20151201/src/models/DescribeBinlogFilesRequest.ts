@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBinlogFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The binlog ID. This parameter is not currently supported.
+   * The ID of the binary logs. This parameter is not supported.
    * 
    * @example
    * null
@@ -13,7 +13,7 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   binlogId?: string;
   /**
    * @remarks
-   * The ID of the instance. If the instance is a sharded cluster, you must also specify the **NodeId** parameter.
+   * The instance ID. If this parameter is set to the ID of a sharded cluster instance, you must also specify the **nodeid** parameter.
    * 
    * This parameter is required.
    * 
@@ -23,9 +23,9 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The region where the cross-region backup is stored.
+   * The region where the geo-redundancy backup resides.
    * 
-   * > This parameter is required when you query cross-region backups.
+   * > This parameter is required when you query geo-redundancy backups.
    * 
    * @example
    * cn-beijing
@@ -33,7 +33,7 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   destRegion?: string;
   /**
    * @remarks
-   * The end time of the query. The time must be later than the start time. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+   * The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
    * 
    * This parameter is required.
    * 
@@ -43,9 +43,9 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the mongos node or shard node in the sharded cluster instance.
+   * Instance ID of the mongos or shard node in a sharded cluster instance.
    * 
-   * > This parameter is applicable only to sharded cluster instances.
+   * > This parameter is valid only when the **DBInstanceId** parameter is set to instance ID of a sharded cluster instance.
    * 
    * @example
    * d-uf696817a1b5d9f4
@@ -71,7 +71,7 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-zhangjiakou
@@ -89,9 +89,9 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The region of the source instance for a cross-region backup.
-   * 
-   * > - This parameter is required when you query cross-region backups.
+   * The region where the source instance for geo-redundancy backup resides.
+   * > 
+   * > - This parameter is required when you query geo-redundancy backups.
    * 
    * @example
    * ap-southeast-1
@@ -99,7 +99,7 @@ export class DescribeBinlogFilesRequest extends $dara.Model {
   srcRegion?: string;
   /**
    * @remarks
-   * The start time of the query. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+   * The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
    * 
    * This parameter is required.
    * 

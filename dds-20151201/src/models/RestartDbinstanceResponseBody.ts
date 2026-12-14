@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RestartDBInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 149C517D-B586-47BE-A107-8673E0ED77C6

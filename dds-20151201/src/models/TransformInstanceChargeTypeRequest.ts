@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class TransformInstanceChargeTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic payment is enabled for the order. Valid values:
+   * Specifies whether the order is automatically paid. Valid values:
    * 
-   * - **true**: enables automatic payment for the order.
-   * - **false**: requires manual payment for the order.
+   * - **true**: The order is automatically paid.
+   * - **false**: The order is manually paid.
    * 
-   * > Default value: **true**.
+   * Default value: **true**.
    * 
    * @example
    * true
@@ -23,7 +23,7 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
    * - **true**: enables auto-renewal.
    * - **false**: disables auto-renewal.
    * 
-   * > Default value: **false**.
+   * Default value: **false**.
    * 
    * @example
    * false
@@ -31,7 +31,7 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
   autoRenew?: string;
   /**
    * @remarks
-   * The additional parameter for business information.
+   * The additional business information.
    * 
    * @example
    * {“ActivityId":"000000000"}
@@ -51,6 +51,14 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * 
+   * @example
+   * qwertyui1234567
+   */
+  clientToken?: string;
+  /**
+   * @remarks
    * Specifies whether to use a coupon. Valid values:
    * - **default** or **null** (default): uses a coupon.
    * - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
@@ -59,6 +67,13 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
    * default
    */
   couponNo?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform a dry run on the request. Valid values:
+   * - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+   * - false (default): sends the request. If the request passes the dry run, the system performs the operation.
+   */
+  dryRun?: boolean;
   /**
    * @remarks
    * The instance ID.
@@ -86,8 +101,8 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the subscription duration. Valid values:
-   * - **Month**: months.
-   * - **Year**: years.
+   * - **Month**: month.
+   * - **Year**: year.
    * 
    * Default value: Month.
    * 
@@ -103,7 +118,9 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
       autoRenew: 'AutoRenew',
       businessInfo: 'BusinessInfo',
       chargeType: 'ChargeType',
+      clientToken: 'ClientToken',
       couponNo: 'CouponNo',
+      dryRun: 'DryRun',
       instanceId: 'InstanceId',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
@@ -120,7 +137,9 @@ export class TransformInstanceChargeTypeRequest extends $dara.Model {
       autoRenew: 'string',
       businessInfo: 'string',
       chargeType: 'string',
+      clientToken: 'string',
       couponNo: 'string',
+      dryRun: 'boolean',
       instanceId: 'string',
       ownerAccount: 'string',
       ownerId: 'number',

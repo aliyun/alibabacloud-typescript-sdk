@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.
+   * Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
    */
   alignPrimaryZone?: boolean;
   /**
    * @remarks
    * Specifies whether to enable automatic payment. Valid values:
-   * - **true** (default): Automatic payment is enabled. Make sure that your account has sufficient balance.
-   * - **false**: Manual payment is enabled.
+   * - **true** (default): Enables automatic payment. Make sure that your account has sufficient balance.
+   * - **false**: Disables automatic payment and requires manual payment.
    * 
    * @example
    * true
@@ -37,8 +37,8 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to use a coupon. Valid values:
-   * - **default** or **null** (default): Use a coupon.
-   * - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+   * - **default** or **null** (default): Uses a coupon.
+   * - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
    * 
    * @example
    * default
@@ -54,6 +54,13 @@ export class ModifyNodeSpecRequest extends $dara.Model {
    * dds-bp1c0b990184****
    */
   DBInstanceId?: string;
+  /**
+   * @remarks
+   * Specifies whether to perform a dry run on the request. Valid values:
+   * - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+   * - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+   */
+  dryRun?: boolean;
   /**
    * @remarks
    * The effective period of the configuration change. Valid values: 
@@ -86,7 +93,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
    * @remarks
    * The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
    * 
-   * > If the value is a shard node ID, you must also specify the **NodeStorage** parameter.
+   * > If you specify a shard node ID, you must also specify the **NodeStorage** parameter.
    * 
    * This parameter is required.
    * 
@@ -96,10 +103,10 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The storage space of the shard node. The step size is 10 GB.
+   * The storage space of the shard node. The step size is 10. Unit: GB.
    * 
-   * - For local SSDs, valid values: **10** to **2000**.
-   * - For PL1 ESSDs, valid values: **20** to **16000**.
+   * - Local SSD: **10** to **2000**.
+   * - PL1 ESSD: **20** to **16000**.
    * 
    * @example
    * 20
@@ -141,7 +148,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The destination hidden zone for zone migration.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * >Notice: Only cloud disk instances are supported.</notice>
    * 
    * @example
    * cn-hangzhou-j
@@ -150,7 +157,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The destination secondary zone for zone migration.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * >Notice: Only cloud disk instances are supported.</notice>
    * 
    * @example
    * cn-hangzhou-e
@@ -159,7 +166,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the destination vSwitch for zone migration.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * >Notice: Only cloud disk instances are supported.</notice>
    * 
    * @example
    * vsw-xxxxxxxx
@@ -168,7 +175,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The destination primary zone for zone migration.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * >Notice: Only cloud disk instances are supported.</notice>
    * 
    * @example
    * cn-hangzhou-h
@@ -182,6 +189,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
       clientToken: 'ClientToken',
       couponNo: 'CouponNo',
       DBInstanceId: 'DBInstanceId',
+      dryRun: 'DryRun',
       effectiveTime: 'EffectiveTime',
       fromApp: 'FromApp',
       nodeClass: 'NodeClass',
@@ -209,6 +217,7 @@ export class ModifyNodeSpecRequest extends $dara.Model {
       clientToken: 'string',
       couponNo: 'string',
       DBInstanceId: 'string',
+      dryRun: 'boolean',
       effectiveTime: 'string',
       fromApp: 'string',
       nodeClass: 'string',

@@ -239,6 +239,14 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceReplica
 export class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute extends $dara.Model {
   connectString?: string;
   currentKernelVersion?: string;
+  /**
+   * @remarks
+   * draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。
+   * 
+   * @example
+   * draining
+   */
+  drainStatus?: string;
   ebsBandwidth?: number;
   ebsIOPS?: number;
   ecsBandwidth?: number;
@@ -259,6 +267,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardLi
     return {
       connectString: 'ConnectString',
       currentKernelVersion: 'CurrentKernelVersion',
+      drainStatus: 'DrainStatus',
       ebsBandwidth: 'EbsBandwidth',
       ebsIOPS: 'EbsIOPS',
       ecsBandwidth: 'EcsBandwidth',
@@ -282,6 +291,7 @@ export class DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardLi
     return {
       connectString: 'string',
       currentKernelVersion: 'string',
+      drainStatus: 'string',
       ebsBandwidth: 'number',
       ebsIOPS: 'number',
       ecsBandwidth: 'number',

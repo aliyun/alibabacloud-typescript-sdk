@@ -10,7 +10,7 @@ export class ModifyTaskInfoRequest extends $dara.Model {
    * > When TaskAction is set to modifySwitchTime, this parameter is required. It must be a JSON string that contains the recoverMode key. Valid values for recoverMode: immediate, maintainTime, and timePoint.
    * 
    * @example
-   * {\\"recoverMode\\":\\"immediate\\"}
+   * {\"recoverMode\":\"immediate\"}
    */
   actionParams?: string;
   /**

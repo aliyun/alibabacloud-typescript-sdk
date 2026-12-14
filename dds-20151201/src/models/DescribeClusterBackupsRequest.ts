@@ -31,9 +31,9 @@ export class DescribeClusterBackupsRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The region where the cross-region backup resides.
+   * The region where the geo-redundancy backup resides.
    * 
-   * > This parameter is required when you query cross-region backups.
+   * > This parameter is required when you query geo-redundancy backups.
    * 
    * @example
    * cn-shanghai
@@ -95,7 +95,7 @@ export class DescribeClusterBackupsRequest extends $dara.Model {
    * The region where the instance resides.
    * 
    * > - This parameter is required when you query the backup sets of a released instance.
-   * > - This parameter is required when you query cross-region backups.
+   * > - This parameter is required when you query geo-redundancy backups.
    * 
    * @example
    * cn-hangzhou

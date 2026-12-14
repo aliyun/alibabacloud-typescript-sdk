@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTagsResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * Test group
@@ -13,10 +13,7 @@ export class DescribeTagsResponseBodyTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The values of the tags.
-   * 
-   * @example
-   * 3.4 environment
+   * The tag values.
    */
   tagValues?: string[];
   static names(): { [key: string]: string } {
@@ -49,8 +46,7 @@ export class DescribeTagsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The token used to start the next query.
-   * 
-   * > If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.
+   * > This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.
    * 
    * @example
    * 212db86****
@@ -66,7 +62,7 @@ export class DescribeTagsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Details about the tags.
+   * The tag information.
    */
   tags?: DescribeTagsResponseBodyTags[];
   static names(): { [key: string]: string } {

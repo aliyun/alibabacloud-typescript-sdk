@@ -29,7 +29,7 @@ export class DescribeAvailabilityZonesResponseBodyAvailableZones extends $dara.M
    * - If **AcceptLanguage** is set to **en**: Hangzhou Zone H
    * 
    * @example
-   * 杭州 可用区H
+   * Hangzhou Zone H
    */
   zoneName?: string;
   static names(): { [key: string]: string } {

@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeActiveOperationTaskCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether any O\\&M tasks need pop-up windows to notify users actions. Valid values:
+   * Indicates whether any O\&M tasks need pop-up windows to notify users actions. Valid values:
    * 
-   * - **0**: No O\\&M tasks need pop-up windows to notify users actions.
+   * - **0**: No O\&M tasks need pop-up windows to notify users actions.
    * 
-   * - **1**: Some O\\&M tasks need pop-up windows to notify users actions.
+   * - **1**: Some O\&M tasks need pop-up windows to notify users actions.
    * 
    * @example
    * 0
@@ -25,7 +25,7 @@ export class DescribeActiveOperationTaskCountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of pending O\\&M tasks.
+   * The number of pending O\&M tasks.
    * 
    * @example
    * 0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRenewalPriceRequest extends $dara.Model {
   /**
    * @remarks
-   * Additional business information, provided as a JSON string.
+   * The additional business information parameter.
    * 
    * @example
    * {“ActivityId":"000000000"}
@@ -14,10 +14,8 @@ export class DescribeRenewalPriceRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to use a coupon. Valid values:
-   * 
-   * - **default** or **null** (default): Use a coupon.
-   * 
-   * - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+   * - **default** or **null** (default): Uses a coupon.
+   * - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
    * 
    * @example
    * default

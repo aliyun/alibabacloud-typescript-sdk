@@ -91,7 +91,7 @@ export class DescribeBinlogFilesResponseBody extends $dara.Model {
   items?: DescribeBinlogFilesResponseBodyItems;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries returned per page.
    * 
    * @example
    * 30
@@ -99,7 +99,7 @@ export class DescribeBinlogFilesResponseBody extends $dara.Model {
   maxRecordsPerPage?: number;
   /**
    * @remarks
-   * The page number of the returned results.
+   * The page number.
    * 
    * @example
    * 3
@@ -107,7 +107,7 @@ export class DescribeBinlogFilesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F8CA8312-530A-413A-9129-F2BB32A8D404
@@ -115,7 +115,7 @@ export class DescribeBinlogFilesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of binlog files found.
+   * The total number of binary log files.
    * 
    * @example
    * 240

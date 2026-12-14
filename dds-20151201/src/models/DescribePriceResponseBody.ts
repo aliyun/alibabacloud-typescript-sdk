@@ -155,7 +155,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfoContractActivity extend
   activityName?: string;
   /**
    * @remarks
-   * The price after discount.
+   * The final price after the discount.
    * 
    * @example
    * 20522.4
@@ -171,7 +171,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfoContractActivity extend
   finalPromFee?: number;
   /**
    * @remarks
-   * The promotion ID.
+   * The discount ID.
    * 
    * @example
    * wanhua_activity
@@ -225,10 +225,10 @@ export class DescribePriceResponseBodyOrderDepreciateInfoContractActivity extend
 export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
   /**
    * @remarks
-   * The price reduction ratio.
+   * The price reduction rate.
    * 
    * @example
-   * 30%
+   * 0.26
    */
   cheapRate?: number;
   /**
@@ -249,7 +249,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
    * The price difference discount (displayed in the total order price).
    * 
    * @example
-   * **
+   * 0
    */
   differential?: number;
   /**
@@ -257,7 +257,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
    * The name of the price difference discount.
    * 
    * @example
-   * XXXXX
+   * Sample discount
    */
   differentialName?: string;
   /**
@@ -270,7 +270,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
   isContractActivity?: boolean;
   /**
    * @remarks
-   * Indicates whether the price reduction margin is displayed.
+   * Specifies whether to display the price reduction margin.
    * 
    * @example
    * true
@@ -289,7 +289,7 @@ export class DescribePriceResponseBodyOrderDepreciateInfo extends $dara.Model {
    * The equivalent monthly price.
    * 
    * @example
-   * **
+   * 847.66
    */
   monthPrice?: number;
   /**
@@ -425,10 +425,10 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The list of promotion information.
+   * The list of promotion activity information.
    * 
    * @example
-   * "[{\\"activityCategory\\":\\"discount\\",\\"activityExtInfo\\":{\\"noUseYouhuiquan\\":\\"true\\",\\"activityId\\":\\"191156098xxxx\\",\\"activityExtraAttr\\":\\"{\\\\\\"forbiddenCpsProfit\\\\\\":\\\\\\"true\\\\\\",\\\\\\"forbiddenCouponsRestricted\\\\\\":\\\\\\"true\\\\\\",\\\\\\"forbiddenAmbassadorProfit\\\\\\":\\\\\\"true\\\\\\"}\\",\\"isActivityIdFromWanHuaTong\\":\\"true\\",\\"isContractActivity\\":\\"false\\"},\\"canPromFee\\":906130,\\"optionCode\\":\\"wanhua_activity\\",\\"promotionName\\":\\"FY24--MongoDB replica set--first purchase--1-year * discount--ft first purchase benefit\\",\\"promotionOptionNo\\":\\"19115609882xxxx\\",\\"promotionRuleIdList\\":[2091xxxx],\\"selected\\":true,\\"targetArticleItemCodes\\":[]},{\\"activityCategory\\":\\"discount\\",\\"activityExtInfo\\":{\\"activityId\\":\\"1018040010xxxxx\\",\\"wanHuaOrderExpireSec\\":\\"604800\\",\\"isActivityIdFromWanHuaTong\\":\\"true\\",\\"isContractActivity\\":\\"false\\"},\\"canPromFee\\":339799,\\"optionCode\\":\\"wanhua_activity\\",\\"promotionName\\":\\"FY24--MongoDB annual discount\\",\\"promotionOptionNo\\":\\"10180400107xxxxx\\",\\"promotionRuleIdList\\":[xxxxx],\\"selected\\":false,\\"targetArticleItemCodes\\":[]}]"
+   * "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB replica set--first purchase--1-year * discount--FT first purchase benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB annual discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
    */
   optionalPromotions?: string;
   /**
@@ -441,16 +441,16 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   originalAmount?: string;
   /**
    * @remarks
-   * The matched promotions.
+   * The matched promotion activities.
    * 
    * @example
-   * [{\\"finalPromFee\\":90xxx,\\"optionCode\\":\\"wanhua_activity\\",\\"promType\\":\\"discount\\",\\"promotionId\\":2091xxxx,\\"promotionName\\":\\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance\\"}]"
+   * [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance\"}]"
    */
   promDetailList?: string;
   ruleIds?: DescribePriceResponseBodyOrderRuleIds;
   /**
    * @remarks
-   * Indicates whether the discount information is displayed.
+   * Specifies whether to display the discount information.
    * 
    * @example
    * true
@@ -458,7 +458,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   showDiscountInfo?: boolean;
   /**
    * @remarks
-   * The discounted price.
+   * The discount price.
    * 
    * @example
    * 0
@@ -466,7 +466,7 @@ export class DescribePriceResponseBodyOrder extends $dara.Model {
   standDiscountPrice?: number;
   /**
    * @remarks
-   * The standard discounted price.
+   * The discounted price.
    * 
    * @example
    * 0
@@ -1366,10 +1366,10 @@ export class DescribePriceResponseBody extends $dara.Model {
   /**
    * @remarks
    * The order parameters.
-   * >This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
+   * > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
    * 
    * @example
-   * {\\"autoPay\\":false}"
+   * {\"autoPay\":false}"
    */
   orderParams?: string;
   /**

@@ -96,14 +96,10 @@ export class DescribeRenewalPriceResponseBodyOrderRuleIds extends $dara.Model {
 }
 
 export class DescribeRenewalPriceResponseBodyOrder extends $dara.Model {
-  /**
-   * @remarks
-   * The coupon details.
-   */
   coupons?: DescribeRenewalPriceResponseBodyOrderCoupons;
   /**
    * @remarks
-   * The currency of the transaction.
+   * The currency.
    * 
    * @example
    * USD
@@ -111,7 +107,7 @@ export class DescribeRenewalPriceResponseBodyOrder extends $dara.Model {
   currency?: string;
   /**
    * @remarks
-   * The total discount amount for the order.
+   * The discount amount of the order.
    * 
    * @example
    * 1144.8
@@ -119,20 +115,16 @@ export class DescribeRenewalPriceResponseBodyOrder extends $dara.Model {
   discountAmount?: number;
   /**
    * @remarks
-   * The original amount for the order.
+   * The original price of the order.
    * 
    * @example
    * 1144.8
    */
   originalAmount?: number;
-  /**
-   * @remarks
-   * The matched rule IDs.
-   */
   ruleIds?: DescribeRenewalPriceResponseBodyOrderRuleIds;
   /**
    * @remarks
-   * The final trade amount for the order.
+   * The actual transaction price of the order.
    * 
    * @example
    * 0
@@ -323,7 +315,7 @@ export class DescribeRenewalPriceResponseBodySubOrders extends $dara.Model {
 export class DescribeRenewalPriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The order details.
+   * The order information list.
    */
   order?: DescribeRenewalPriceResponseBodyOrder;
   /**
@@ -334,15 +326,7 @@ export class DescribeRenewalPriceResponseBody extends $dara.Model {
    * EFD65226-08CC-4C4D-B6A4-CB3C382F67B0
    */
   requestId?: string;
-  /**
-   * @remarks
-   * Details of the available promotion rules.
-   */
   rules?: DescribeRenewalPriceResponseBodyRules;
-  /**
-   * @remarks
-   * The sub-order details.
-   */
   subOrders?: DescribeRenewalPriceResponseBodySubOrders;
   static names(): { [key: string]: string } {
     return {

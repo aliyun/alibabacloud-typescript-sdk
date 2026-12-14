@@ -5,10 +5,18 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeKernelReleaseNotesRequest extends $dara.Model {
   /**
    * @remarks
-   * The minor engine version of the database. Example: **mongodb_20180522_0.4.8**.
+   * The instance type. Set this parameter to "search" to query the minor version information of search nodes. If you do not specify this parameter, the minor version information of regular nodes in the instance is queried.
    * 
-   * You can obtain the minor engine version in the **Specifications** section on the **Basic Information** page of the instance in the MongoDB console.
-   * > This parameter is required. The response includes a list of versions that are later than the specified version.
+   * @example
+   * search
+   */
+  characterType?: string;
+  /**
+   * @remarks
+   * The minor engine version. Example: **mongodb_20180522_0.4.8**.
+   * 
+   * You can obtain the **Minor Version** in the **Specifications** section on the **Basic Information** page of the instance in the ApsaraDB for MongoDB console.
+   * > This parameter is required. The system returns a list of version numbers that are later than the specified version.
    * 
    * @example
    * mongodb_20180522_0.4.8
@@ -20,6 +28,7 @@ export class DescribeKernelReleaseNotesRequest extends $dara.Model {
   resourceOwnerId?: number;
   static names(): { [key: string]: string } {
     return {
+      characterType: 'CharacterType',
       kernelVersion: 'KernelVersion',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
@@ -30,6 +39,7 @@ export class DescribeKernelReleaseNotesRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      characterType: 'string',
       kernelVersion: 'string',
       ownerAccount: 'string',
       ownerId: 'number',

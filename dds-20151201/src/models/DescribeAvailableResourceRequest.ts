@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAvailableResourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance type of the instance.
+   * The instance type.
    * 
    * @example
    * dds.mongo.standard
@@ -13,11 +13,9 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   DBInstanceClass?: string;
   /**
    * @remarks
-   * The architecture of the instance. Valid values:
-   * 
-   * - **normal**: replica set instance
-   * 
-   * - **sharding**: sharded cluster instance
+   * The database type of the instance. Valid values:
+   * - **normal**: replica set instance.
+   * - **sharding**: sharded cluster instance.
    * 
    * @example
    * sharding
@@ -25,7 +23,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The major engine version of the instance.
+   * The database engine version.
    * 
    * @example
    * 5.0
@@ -33,11 +31,9 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The billing method of the instance. Valid values:
-   * 
-   * - **PrePaid** (default): subscription
-   * 
-   * - **PostPaid**: pay-as-you-go
+   * The billing method. Valid values:
+   * - **PrePaid** (default): subscription.
+   * - **PostPaid**: pay-as-you-go.
    * 
    * @example
    * PrePaid
@@ -47,7 +43,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the latest available regions.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
    * 
    * This parameter is required.
    * 
@@ -57,7 +53,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The number of nodes, only applicable to replica sets.
+   * The number of nodes. This parameter is applicable only to replica set instances.
    * 
    * @example
    * 3
@@ -65,7 +61,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   replicationFactor?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-acfmyiu4ekp****
@@ -75,19 +71,14 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The storage type of the instance. Valid values:
+   * The storage type. Valid values:
+   * - local_ssd: local SSD.
+   * - cloud_essd1: PL1 ESSD.
+   * - cloud_essd2: PL2 ESSD.
+   * - cloud_essd3: PL3 ESSD.
+   * - cloud_auto: AutoPL cloud disk.
    * 
-   * - local_ssd: local SSD
-   * 
-   * - cloud_essd1: PL1 enhanced SSD (ESSD)
-   * 
-   * - cloud_essd2: PL2 ESSD
-   * 
-   * - cloud_essd3: PL3 ESSD
-   * 
-   * - cloud_auto: ESSD AutoPL disk
-   * 
-   * This parameter is empty by default, which indicates all types of storage resources are queried.
+   * Default value: empty, which indicates that all storage types are queried.
    * 
    * @example
    * local_ssd
@@ -98,7 +89,7 @@ export class DescribeAvailableResourceRequest extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The ID of the zone. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the available zones.
+   * The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
    * 
    * @example
    * cn-hangzhou-h

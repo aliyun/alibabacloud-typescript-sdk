@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyNodeSpecBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the node, one primary/secondary switchover (transient connection) is prevented. Default value: true.
+   * Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the primary node, a primary/secondary switchover (transient connection) is avoided. Default value: true.
    */
   alignPrimaryZone?: boolean;
   /**
    * @remarks
    * Specifies whether to enable automatic payment. Valid values:
    * - **true**: enables automatic payment. Make sure that your account has sufficient balance.
-   * <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, choose **Orders** > **My Orders** in the left-side navigation pane, and then find the target order on the **Orders** tab to complete the payment.
-   * <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, click **Order Management** in the left-side navigation pane, and then find the target order on the **Orders** page to complete the payment.
+   * <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing** > **Expenses and Costs** in the upper-right corner, and then choose **Orders** > **My Orders** in the left-side navigation pane. On the **Orders** tab, find the target order and complete the payment.
+   * <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing** > **Expenses and Costs** in the upper-right corner, and then click **Order Management** in the left-side navigation pane. On the **Orders** page, find the target order and complete the payment.
    * 
    * Default value: **true**.
    * 
@@ -31,7 +31,7 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   businessInfo?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -49,7 +49,7 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   couponNo?: string;
   /**
    * @remarks
-   * The instance ID of the instance whose configurations you want to modify.
+   * The instance ID.
    * 
    * This parameter is required.
    * 
@@ -59,13 +59,21 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
+   * Specifies whether to perform a dry run on the request. Valid values:
+   * - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+   * - false: sends the request. If the request passes the check, the operation is performed.
+   * Default value: false.
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
    * The effective period of the configuration change. Valid values:
    * 
    * - **Immediately**: The configuration change takes effect immediately.
-   * - **MaintainTime**: The configuration change takes effect during the maintenance window of the instance.
+   * - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
    * 
    * > - You can invoke the [ModifyDBInstanceMaintainTime](https://help.aliyun.com/document_detail/62008.html) operation to modify the maintenance window of the instance.
-   * > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to view the maintenance window of the instance.
+   * > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the maintenance window of the instance.
    * 
    * Default value: **Immediately**.
    * 
@@ -75,7 +83,7 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   effectiveTime?: string;
   /**
    * @remarks
-   * The specifications of the Mongos or shard nodes to be modified. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+   * The specifications of the Mongos or shard nodes whose configurations you want to modify. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
    * 
    * This parameter is required.
    * 
@@ -110,12 +118,12 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The destination zone of the hidden node when you migrate the instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * The destination zone of the hidden node when you cloud disk instance across zones and change its configurations at the same time.
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice>
    * 
    * > 
-   * > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+   * > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
    * 
    * @example
    * cn-hangzhou-e
@@ -123,11 +131,11 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   targetHiddenZoneId?: string;
   /**
    * @remarks
-   * The destination zone of the secondary node when you migrate the instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * The destination zone of the secondary node when you cloud disk instance across zones and change its configurations at the same time.
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice>
    * > 
-   * > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+   * > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
    * 
    * @example
    * cn-hangzhou-j
@@ -135,10 +143,10 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   targetSecondaryZoneId?: string;
   /**
    * @remarks
-   * The ID of the destination vSwitch when you migrate the instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * > 
-   * > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+   * > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
    * 
    * @example
    * vsw-xxxxxxxx
@@ -146,11 +154,11 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
   targetVswitchId?: string;
   /**
    * @remarks
-   * The destination zone of the primary node when you migrate the instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for cloud disk instances.</notice>
+   * The destination zone of the primary node when you cloud disk instance across zones and change its configurations at the same time.
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice>
    * > 
-   * > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+   * > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
    * 
    * @example
    * cn-hangzhou-h
@@ -164,6 +172,7 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
       clientToken: 'ClientToken',
       couponNo: 'CouponNo',
       DBInstanceId: 'DBInstanceId',
+      dryRun: 'DryRun',
       effectiveTime: 'EffectiveTime',
       nodesInfo: 'NodesInfo',
       orderType: 'OrderType',
@@ -187,6 +196,7 @@ export class ModifyNodeSpecBatchRequest extends $dara.Model {
       clientToken: 'string',
       couponNo: 'string',
       DBInstanceId: 'string',
+      dryRun: 'boolean',
       effectiveTime: 'string',
       nodesInfo: 'string',
       orderType: 'string',

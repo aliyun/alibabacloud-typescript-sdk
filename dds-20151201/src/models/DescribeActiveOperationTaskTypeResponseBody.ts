@@ -77,7 +77,7 @@ export class DescribeActiveOperationTaskTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The O\\&M tasks.
+   * The O\&M tasks.
    */
   typeList?: DescribeActiveOperationTaskTypeResponseBodyTypeList[];
   static names(): { [key: string]: string } {

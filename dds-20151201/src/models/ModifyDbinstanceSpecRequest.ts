@@ -12,8 +12,8 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable automatic payment for the instance. Valid values:
    * - **true**: enables automatic payment. This is the default value. Make sure that your account has sufficient balance.
-   * <props="china">- **false**: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, choose **Purchase Orders** > **My Orders** in the left-side navigation pane, and then find the target order on the **Product Orders** tab to complete the payment.
-   * <props="intl">- **false**: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose **Expenses** > **Expenses and Costs** in the upper-right corner, click **Order Management** in the left-side navigation pane, and then find the target order on the **Product Orders** page to complete the payment.
+   * <props="china">- **false**: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses** > **Expenses and Costs**. In the left-side navigation pane, choose **Orders** > **My Orders**. On the **Orders** tab, find the order and complete the payment.
+   * <props="intl">- **false**: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses** > **Expenses and Costs**. In the left-side navigation pane, click **Order Management**. On the **Orders** page, find the order and complete the payment.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   businessInfo?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
    * 
    * @example
    * qwertyui1234567
@@ -49,11 +49,11 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
    * @remarks
    * The instance type. <props="intl"><ph>For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html). You can also call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query instance types.</ph>
    * <props="china">
-   * - For standalone instances and replica set instances, this parameter specifies the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html). You can also call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query the instance types of standalone instances and replica set instances.
-   * - For serverless instances, this parameter specifies the compute specifications of the instance. Valid values: 100 to 8000.
+   * - For standalone instances and replica set instances, set this parameter to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html). You can also call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query the instance types of standalone instances and replica set instances.
+   * - For serverless instances, set this parameter to the compute specifications of the instance. Valid values: 100 to 8000.
    * 
    * 
-   * > You must specify at least one of the **DBInstanceClass** and **DBInstanceStorage** parameters.
+   * > You must specify at least one of this parameter and the **DBInstanceStorage** parameter.
    * 
    * @example
    * dds.sn4.xlarge.1
@@ -71,15 +71,15 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The instance storage. <props="intl"><ph>Valid values: 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see [Instance types](https://help.aliyun.com/document_detail/57141.html).</ph>
+   * The storage capacity of the instance. <props="intl"><ph>Valid values: 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).</ph>
    * 
    * <props="china">
-   * - For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
-   * - For serverless instances, valid values are 1 to 100. Unit: GB. Step size: 1 GB.
+   * - For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+   * - For serverless instances, valid values are 1 to 100. Unit: GB. The value must be a multiple of 1.
    * 
    * 
    * > - You must specify at least one of this parameter and the **DBInstanceClass** parameter.
-   * > - You cannot decrease the quota of storage space.
+   * > - You cannot downgrade the storage capacity.
    * 
    * @example
    * 50
@@ -87,9 +87,17 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   DBInstanceStorage?: string;
   /**
    * @remarks
+   * The IDs of the replica nodes to delete.
+   * 
+   * @example
+   * 1004,2001
+   */
+  deleteRoleIds?: string;
+  /**
+   * @remarks
    * Specifies whether to perform a dry run on the request. Valid values:
-   * true: performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-   * false: sends the normal request and directly performs the operation after the request passes the check. This is the default value.
+   * - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+   * - false: sends the request. This is the default value. If the request passes the dry run, the system directly performs the operation.
    */
   dryRun?: boolean;
   /**
@@ -119,7 +127,7 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
    * - **UPGRADE**: upgrades the configurations. This is the default value.
    * - **DOWNGRADE**: downgrades the configurations.
    * 
-   * > This parameter is available only when the billing method of the instance is subscription.
+   * > You can specify this parameter only when the instance uses the subscription billing method.
    * 
    * @example
    * UPGRADE
@@ -131,8 +139,8 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
    * @remarks
    * The number of read-only nodes. Valid values: **0** to **5**.
    * 
-   * If the network type of the instance includes only the **classic network** and **VPC**, you must enable Internet access or release the classic network before you can change the **number of read-only nodes**.
-   * > You can log on to the ApsaraDB for MongoDB console and view the enabled network types on the **Database Connections** page.
+   * If the instance is connected to both the **classic network** and a **VPC**, you must enable Internet access or release the classic network before you can change the **number of read-only nodes**.
+   * > You can log on to the ApsaraDB for MongoDB console and go to the **Database Connections** page to view the enabled network types.
    * 
    * @example
    * 1
@@ -180,11 +188,11 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The destination zone for the hidden node when you cloud disk instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for instances that use cloud disks.</notice>
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice>
    * 
    * > 
-   * > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+   * > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
    * > - This parameter is available only for multi-zone migration.
    * > - The destination zone and the current zone of the instance must be in the same region.
    * > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
@@ -196,10 +204,10 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The destination zone for the secondary node when you cloud disk instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for instances that use cloud disks.</notice>
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice>
    * > 
-   * > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+   * > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
    * > - This parameter is available only for multi-zone migration.
    * > - The destination zone and the current zone of the instance must be in the same region.
    * > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
@@ -211,9 +219,9 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.
-   * >Notice: This parameter is supported only for instances that use cloud disks.</notice>
+   * >Notice: This parameter is supported only for instances with cloud disks.</notice>
    * > 
-   * > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+   * > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
    * 
    * @example
    * vsw-bp1buy0h9myt5i9e7****
@@ -221,10 +229,10 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
   targetVswitchId?: string;
   /**
    * @remarks
-   * The destination active zone for instance migration during a configuration change across zones.
+   * The destination zone for the instance migration when you migrate the instance across zones and change its configurations at the same time. The instance will be active in this zone after migration.
    * >Notice: This parameter is supported only for cloud disk instances.</notice>
    * >Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice>
-   * > - You need to specify this parameter only during a configuration change across zones.
+   * > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
    * > - The destination zone and the current zone of the instance must be in the same region.
    * > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
    * 
@@ -242,6 +250,7 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
       DBInstanceClass: 'DBInstanceClass',
       DBInstanceId: 'DBInstanceId',
       DBInstanceStorage: 'DBInstanceStorage',
+      deleteRoleIds: 'DeleteRoleIds',
       dryRun: 'DryRun',
       effectiveTime: 'EffectiveTime',
       extraParam: 'ExtraParam',
@@ -272,6 +281,7 @@ export class ModifyDBInstanceSpecRequest extends $dara.Model {
       DBInstanceClass: 'string',
       DBInstanceId: 'string',
       DBInstanceStorage: 'string',
+      deleteRoleIds: 'string',
       dryRun: 'boolean',
       effectiveTime: 'string',
       extraParam: 'string',

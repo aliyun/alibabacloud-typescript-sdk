@@ -373,7 +373,7 @@ export class DescribeAvailableResourceResponseBodySupportedDBTypes extends $dara
 export class DescribeAvailableResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 344EE51D-8850-4935-B68B-58A8F4DCE3BD

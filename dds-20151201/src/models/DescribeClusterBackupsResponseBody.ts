@@ -73,7 +73,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
   backupDownloadURL?: string;
   /**
    * @remarks
-   * The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
    * 
    * @example
    * 2023-10-16T19:33:20Z
@@ -89,7 +89,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
   backupId?: string;
   /**
    * @remarks
-   * The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.
+   * The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.
    * 
    * @example
    * http://oss.com/xxx
@@ -113,7 +113,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
   backupSize?: string;
   /**
    * @remarks
-   * The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
    * 
    * @example
    * 2023-10-16T19:33:20Z
@@ -136,6 +136,11 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
   extraInfo?: DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo;
   /**
    * @remarks
+   * Indicates whether the shard backup set contains the backup of the Search node.
+   */
+  hasSearchBackup?: boolean;
+  /**
+   * @remarks
    * The name of the MongoDB shard.
    * 
    * @example
@@ -145,8 +150,8 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
   /**
    * @remarks
    * Indicates whether the backup set is available. Valid values:
-   * * **0**: unavailable.
-   * * **1**: available.
+   * - **0**: Unavailable.
+   * - **1**: Available.
    * 
    * @example
    * 1
@@ -163,6 +168,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
       backupStartTime: 'BackupStartTime',
       backupStatus: 'BackupStatus',
       extraInfo: 'ExtraInfo',
+      hasSearchBackup: 'HasSearchBackup',
       instanceName: 'InstanceName',
       isAvail: 'IsAvail',
     };
@@ -179,6 +185,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackupsBackups extends $da
       backupStartTime: 'string',
       backupStatus: 'string',
       extraInfo: DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo,
+      hasSearchBackup: 'boolean',
       instanceName: 'string',
       isAvail: 'string',
     };
@@ -230,13 +237,13 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
   /**
    * @remarks
    * The status of the attached log backup. Valid values:
-   * - **Init**: The attached log backup is being initialized.
+   * - **Init**: Initialized.
    * - **No_Need**: No attached log backup is required.
    * - **Running**: The attached log backup is in progress.
-   * - **Ready**: The attached log backup is complete.
+   * - **Ready**: The attached log backup is completed.
    * - **Failed**: The attached log backup fails.
    * 
-   * > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.
+   * > When the **ClusterBackupStatus** parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.
    * 
    * @example
    * Ready
@@ -244,7 +251,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
   attachLogStatus?: string;
   /**
    * @remarks
-   * The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+   * The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
    * 
    * 
    * >Notice: A value of "9999-01-01T00:00:00Z" indicates long-term retention (LTR).</notice>
@@ -255,12 +262,12 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
   backupExpireTime?: string;
   /**
    * @remarks
-   * The backup sets of child nodes in a single cluster backup set.
+   * The backup sets of the child nodes in a single cluster backup set.
    */
   backups?: DescribeClusterBackupsResponseBodyClusterBackupsBackups[];
   /**
    * @remarks
-   * The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
    * 
    * @example
    * 2023-10-16T19:33:20Z
@@ -292,7 +299,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
   clusterBackupSize?: string;
   /**
    * @remarks
-   * The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+   * The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
    * 
    * @example
    * 2023-10-16T19:33:20Z
@@ -306,6 +313,14 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
    * OK
    */
   clusterBackupStatus?: string;
+  /**
+   * @remarks
+   * The backup comment.
+   * 
+   * @example
+   * Backup_Comment
+   */
+  comment?: string;
   /**
    * @remarks
    * The instance version at the time of backup. Valid values:
@@ -357,6 +372,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
       clusterBackupSize: 'ClusterBackupSize',
       clusterBackupStartTime: 'ClusterBackupStartTime',
       clusterBackupStatus: 'ClusterBackupStatus',
+      comment: 'Comment',
       engineVersion: 'EngineVersion',
       extraInfo: 'ExtraInfo',
       isAvail: 'IsAvail',
@@ -375,6 +391,7 @@ export class DescribeClusterBackupsResponseBodyClusterBackups extends $dara.Mode
       clusterBackupSize: 'string',
       clusterBackupStartTime: 'string',
       clusterBackupStatus: 'string',
+      comment: 'string',
       engineVersion: 'string',
       extraInfo: DescribeClusterBackupsResponseBodyClusterBackupsExtraInfo,
       isAvail: 'number',
@@ -405,7 +422,7 @@ export class DescribeClusterBackupsResponseBody extends $dara.Model {
   clusterBackups?: DescribeClusterBackupsResponseBodyClusterBackups[];
   /**
    * @remarks
-   * The maximum number of entries returned for the request.
+   * The maximum number of entries returned for the current request.
    * 
    * @example
    * 10

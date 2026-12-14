@@ -58,7 +58,7 @@ export class DescribeKernelReleaseNotesResponseBody extends $dara.Model {
   releaseNotes?: DescribeKernelReleaseNotesResponseBodyReleaseNotes;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * F01D4DDA-CB72-4083-B399-AF4642294FE6

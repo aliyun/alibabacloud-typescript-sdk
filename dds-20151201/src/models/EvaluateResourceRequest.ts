@@ -23,7 +23,7 @@ export class EvaluateResourceRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The database engine. Set the value to **MongoDB**.
+   * The database engine. Valid value: **MongoDB**.
    * 
    * @example
    * MongoDB
@@ -45,7 +45,7 @@ export class EvaluateResourceRequest extends $dara.Model {
    * @remarks
    * The number of read-only nodes in the instance. Valid values: **1** to **5**.
    * 
-   * > This parameter is not required for standalone instances<ph props ="china"> or serverless instances</ph>.
+   * > This parameter is not required for standalone instances<ph props ="china"> and serverless instances</ph>.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class EvaluateResourceRequest extends $dara.Model {
   readonlyReplicas?: string;
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available regions.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
    * 
    * This parameter is required.
    * 
@@ -65,11 +65,11 @@ export class EvaluateResourceRequest extends $dara.Model {
    * @remarks
    * The number of nodes in the instance.
    * 
-   * - For a standalone instance, set the value to **1**.
+   * - Set the value to **1** for a standalone instance.
    * 
-   * - For an instance with shared storage, set the value to **2**.
+   * - Set the value to **2** for a shared storage instance.
    * 
-   * - For a replica set instance, valid values are **3**, **5**, and **7**.
+   * - Valid values for a replica set instance: **3**, **5**, and **7**.
    * 
    * <props="china">
    * > This parameter is not required for serverless instances.
@@ -84,7 +84,7 @@ export class EvaluateResourceRequest extends $dara.Model {
    * @remarks
    * The shard information of the sharded cluster instance. This parameter is required when you evaluate resources for a sharded cluster instance.
    * 
-   * When you evaluate resources for a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
+   * When you evaluate resources for purchasing a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
    * 
    * ```
    * {
@@ -96,25 +96,25 @@ export class EvaluateResourceRequest extends $dara.Model {
    *          [{"Storage":50,"DBInstanceClass":"dds.shard.standard"},{"Storage":50,"DBInstanceClass":"dds.shard.standard"},   {"Storage":50,"DBInstanceClass":"dds.shard.standard"}]
    *  }
    * ```
-   * The parameter descriptions in the example are as follows:
+   * The metric description in the example is as follows:
    * 
-   *  - ConfigSvrs: the Configserver nodes.
-   *  - Mongos: the mongos nodes.
-   *  - Shards: the shard nodes.
+   *  - ConfigSvrs: the ConfigServer node.
+   *  - Mongos: the mongos node.
+   *  - Shards: the shard node.
    *  - Storage: the storage capacity of the target shard.
-   *  - DBInstanceClass: the instance type of the target shard. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+   *  - DBInstanceClass: the instance type of the target shard. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
    * 
-   * When you evaluate resources for upgrading or downgrading a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
+   * When you evaluate resources for the Upgrade/Downgrade of a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
    * 
    * ```
    * {
    *      "NodeId": "d-bp147c4d9ca7****", "NodeClass": "dds.shard.standard"
    * } 
    * ```
-   * The parameter descriptions in the example are as follows:
+   * The metric description in the example is as follows:
    * 
    * - NodeId: the ID of the target node.
-   * - NodeClass: the instance type of the target node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+   * - NodeClass: the instance type of the target node. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
    * 
    * @example
    * {"NodeId": "d-bp147c4d9ca7****", "NodeClass": "dds.shard.standard"}
@@ -131,7 +131,7 @@ export class EvaluateResourceRequest extends $dara.Model {
   storage?: string;
   /**
    * @remarks
-   * The zone ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available zones.
+   * The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
    * 
    * This parameter is required.
    * 

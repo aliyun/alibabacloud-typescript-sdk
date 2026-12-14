@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class EvaluateResourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether sufficient resources are available in the current region. Valid values:
+   * Indicates whether resources are available in the current region. Valid values:
    * - **1**: Sufficient resources are available.
-   * - **0**: Insufficient resources are available.
+   * - **0**: Resources are insufficient.
    * 
    * @example
    * 1
