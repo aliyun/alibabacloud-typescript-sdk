@@ -47,9 +47,9 @@ export class DescribeBackupClientsShrinkRequestTag extends $dara.Model {
    * @remarks
    * The tag key of the vault. Valid values of N: 1 to 20.
    * 
-   * - The tag key cannot start with `aliyun` or `acs:`. 
-   * - The tag key cannot contain `http://` or `https://`.
-   * - The tag key cannot be an empty string.
+   * - The key cannot start with `aliyun` or `acs:`. 
+   * - The key cannot contain `http://` or `https://`.
+   * - The key cannot be an empty string.
    * 
    * @example
    * TestKey
@@ -59,9 +59,9 @@ export class DescribeBackupClientsShrinkRequestTag extends $dara.Model {
    * @remarks
    * The tag value of the vault. Valid values of N: 1 to 20.
    * 
-   * - The tag value cannot start with `aliyun` or `acs:`. 
-   * - The tag value cannot contain `http://` or `https://`.
-   * - The tag value cannot be an empty string.
+   * - The value cannot start with `aliyun` or `acs:`. 
+   * - The value cannot contain `http://` or `https://`.
+   * - The value cannot be an empty string.
    * 
    * @example
    * TestValue
@@ -104,7 +104,7 @@ export class DescribeBackupClientsShrinkRequest extends $dara.Model {
    * The type of the backup client. Valid values:
    * - **ECS_CLIENT**: ECS file backup client.
    * - **CONTAINER_CLIENT**: container backup client.
-   * - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
+   * - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
    * 
    * This parameter is required.
    * 
@@ -153,7 +153,7 @@ export class DescribeBackupClientsShrinkRequest extends $dara.Model {
   filters?: DescribeBackupClientsShrinkRequestFilters[];
   /**
    * @remarks
-   * The ECS instance IDs.
+   * The list of ECS instance IDs.
    * 
    * @example
    * ["i-*********************"]
@@ -161,7 +161,7 @@ export class DescribeBackupClientsShrinkRequest extends $dara.Model {
   instanceIdsShrink?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The number of the page to return. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -169,7 +169,7 @@ export class DescribeBackupClientsShrinkRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -178,9 +178,6 @@ export class DescribeBackupClientsShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The tag information.
-   * 
-   * @example
-   * 33738719#
    */
   tag?: DescribeBackupClientsShrinkRequestTag[];
   static names(): { [key: string]: string } {

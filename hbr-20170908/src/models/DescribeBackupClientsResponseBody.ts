@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
+   * Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
    * 
    * @example
    * false
@@ -27,9 +27,9 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
    * @remarks
    * The data plane proxy settings. Valid values:
    * 
-   * - **DISABLE**: no proxy
-   * - **USE_CONTROL_PROXY** (default): same as the control plane configuration
-   * - **CUSTOM**: custom configuration (HTTP protocol)
+   * - **DISABLE**: do not use a proxy
+   * - **USE_CONTROL_PROXY** (default): use the same configuration as the control plane
+   * - **CUSTOM**: use custom configuration (HTTP protocol)
    * 
    * @example
    * USE_CONTROL_PROXY
@@ -73,6 +73,8 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
    * 
    * @example
    * ******
+   * 
+   * @deprecated
    */
   proxyPassword?: string;
   /**
@@ -93,7 +95,7 @@ export class DescribeBackupClientsResponseBodyClientsSettings extends $dara.Mode
   proxyUser?: string;
   /**
    * @remarks
-   * Indicates whether to use HTTPS to transmit data plane data. Valid values:
+   * Specifies whether to use HTTPS to transmit data plane data. Valid values:
    * - true: HTTPS is used.
    * - false: HTTP is used.
    * 
@@ -147,9 +149,9 @@ export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
    * @remarks
    * The tag key of the vault. Valid values of N: 1 to 20.
    * 
-   * - The tag key cannot start with `aliyun` or `acs:`. 
-   * - The tag key cannot contain `http://` or `https://`.
-   * - The tag key cannot be an empty string.
+   * - The key cannot start with `aliyun` or `acs:`. 
+   * - The key cannot contain `http://` or `https://`.
+   * - The key cannot be an empty string.
    * 
    * @example
    * TestKey
@@ -159,9 +161,9 @@ export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
    * @remarks
    * The tag value of the vault. Valid values of N: 1 to 20.
    * 
-   * - The tag value cannot start with `aliyun` or `acs:`. 
-   * - The tag value cannot contain `http://` or `https://`.
-   * - The tag value cannot be an empty string.
+   * - The value cannot start with `aliyun` or `acs:`. 
+   * - The value cannot contain `http://` or `https://`.
+   * - The value cannot be an empty string.
    * 
    * @example
    * TestValue
@@ -193,9 +195,9 @@ export class DescribeBackupClientsResponseBodyClientsTags extends $dara.Model {
 export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
-   * - true: The client is a hardware monitoring all-in-one client.
-   * - false: The client is not a hardware monitoring all-in-one client.
+   * Indicates whether the client is a hardware monitoring appliance client. Valid values:
+   * - true: The client is a hardware monitoring appliance client.
+   * - false: The client is not a hardware monitoring appliance client.
    * 
    * @example
    * false
@@ -214,8 +216,8 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   /**
    * @remarks
    * The protection status of the backup client. Valid values:
-   * * **UNPROTECTED**: unprotected
-   * * **PROTECTED**: protected
+   * * **UNPROTECTED**: the server is unprotected
+   * * **PROTECTED**: the server is protected
    * 
    * @example
    * PROTECTED
@@ -265,8 +267,8 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
    * @remarks
    * The instance ID.
    * 
-   * - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
-   * - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
+   * - If the client is an ECS file backup client, this parameter indicates the ECS instance ID.
+   * - If the client is a local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
    * 
    * @example
    * i-*********************
@@ -282,7 +284,7 @@ export class DescribeBackupClientsResponseBodyClients extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
+   * The time when the last heartbeat was sent from the backup client. The time is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1554347313
@@ -427,14 +429,11 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The backup clients.
-   * 
-   * @example
-   * {\"Client\": []}
    */
   clients?: DescribeBackupClientsResponseBodyClients[];
   /**
    * @remarks
-   * The return code. A value of 200 indicates success.
+   * The return code. A value of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -442,7 +441,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
+   * The returned message. If the request is successful, successful is returned. If the request fails, the corresponding error message is returned.
    * 
    * @example
    * successful
@@ -450,7 +449,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The number of the page to return. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -458,7 +457,7 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 99. Default value: 10.
+   * The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
    * 
    * @example
    * 10
@@ -474,9 +473,9 @@ export class DescribeBackupClientsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - true: The request was successful.
+   * - false: The request failed.
    * 
    * @example
    * true

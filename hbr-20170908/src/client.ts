@@ -4921,7 +4921,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+   * Retrieves the download link for a backup point error file that records backup failure information.
    * 
    * @param request - GetSnapshotErrorFileDownloadLinkRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4964,7 +4964,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the download URL of the error file for a backup point, which records backup failure information.
+   * Retrieves the download link for a backup point error file that records backup failure information.
    * 
    * @param request - GetSnapshotErrorFileDownloadLinkRequest
    * @returns GetSnapshotErrorFileDownloadLinkResponse
@@ -6511,6 +6511,60 @@ export default class Client extends OpenApi {
   async updatePolicyV2(request: $_model.UpdatePolicyV2Request): Promise<$_model.UpdatePolicyV2Response> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updatePolicyV2WithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the expiration time of a backup point.
+   * 
+   * @param request - UpdateSnapshotExpireTimeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSnapshotExpireTimeResponse
+   */
+  async updateSnapshotExpireTimeWithOptions(request: $_model.UpdateSnapshotExpireTimeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSnapshotExpireTimeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.expireTime)) {
+      query["ExpireTime"] = request.expireTime;
+    }
+
+    if (!$dara.isNull(request.snapshotId)) {
+      query["SnapshotId"] = request.snapshotId;
+    }
+
+    if (!$dara.isNull(request.sourceType)) {
+      query["SourceType"] = request.sourceType;
+    }
+
+    if (!$dara.isNull(request.vaultId)) {
+      query["VaultId"] = request.vaultId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSnapshotExpireTime",
+      version: "2017-09-08",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSnapshotExpireTimeResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSnapshotExpireTimeResponse({}));
+  }
+
+  /**
+   * Updates the expiration time of a backup point.
+   * 
+   * @param request - UpdateSnapshotExpireTimeRequest
+   * @returns UpdateSnapshotExpireTimeResponse
+   */
+  async updateSnapshotExpireTime(request: $_model.UpdateSnapshotExpireTimeRequest): Promise<$_model.UpdateSnapshotExpireTimeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateSnapshotExpireTimeWithOptions(request, runtime);
   }
 
   /**
