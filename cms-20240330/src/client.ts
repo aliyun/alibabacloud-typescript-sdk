@@ -1493,6 +1493,77 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a skill.
+   * 
+   * @remarks
+   * Creates a skill.
+   * 
+   * @param request - CreateDigitalEmployeeSkillRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDigitalEmployeeSkillResponse
+   */
+  async createDigitalEmployeeSkillWithOptions(name: string, request: $_model.CreateDigitalEmployeeSkillRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDigitalEmployeeSkillResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enable)) {
+      body["enable"] = request.enable;
+    }
+
+    if (!$dara.isNull(request.files)) {
+      body["files"] = request.files;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      body["remark"] = request.remark;
+    }
+
+    if (!$dara.isNull(request.skillName)) {
+      body["skillName"] = request.skillName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDigitalEmployeeSkill",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/skill`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDigitalEmployeeSkillResponse>(await this.callApi(params, req, runtime), new $_model.CreateDigitalEmployeeSkillResponse({}));
+  }
+
+  /**
+   * Creates a skill.
+   * 
+   * @remarks
+   * Creates a skill.
+   * 
+   * @param request - CreateDigitalEmployeeSkillRequest
+   * @returns CreateDigitalEmployeeSkillResponse
+   */
+  async createDigitalEmployeeSkill(name: string, request: $_model.CreateDigitalEmployeeSkillRequest): Promise<$_model.CreateDigitalEmployeeSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createDigitalEmployeeSkillWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Creates storage for EntityStore.
    * 
    * @param request - CreateEntityStoreRequest
@@ -1852,6 +1923,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createNotifyPolicyWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a notification policy.
+   * 
+   * @param request - CreateNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateNotifyStrategyResponse
+   */
+  async createNotifyStrategyWithOptions(request: $_model.CreateNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/notifyStrategies`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.CreateNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Creates a notification policy.
+   * 
+   * @param request - CreateNotifyStrategyRequest
+   * @returns CreateNotifyStrategyResponse
+   */
+  async createNotifyStrategy(request: $_model.CreateNotifyStrategyRequest): Promise<$_model.CreateNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createNotifyStrategyWithOptions(request, headers, runtime);
   }
 
   /**
@@ -2572,6 +2689,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createTicketWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates an event processing flow.
+   * 
+   * @param request - CreateTransformerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateTransformerResponse
+   */
+  async createTransformerWithOptions(request: $_model.CreateTransformerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateTransformerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateTransformer",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/transformers`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateTransformerResponse>(await this.callApi(params, req, runtime), new $_model.CreateTransformerResponse({}));
+  }
+
+  /**
+   * Creates an event processing flow.
+   * 
+   * @param request - CreateTransformerRequest
+   * @returns CreateTransformerResponse
+   */
+  async createTransformer(request: $_model.CreateTransformerRequest): Promise<$_model.CreateTransformerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createTransformerWithOptions(request, headers, runtime);
   }
 
   /**
@@ -3451,6 +3614,96 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.deleteDeliveryTaskWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
+   * Deletes a digital employee.
+   * 
+   * @remarks
+   * Deletes a digital employee.
+   * 
+   * @param request - DeleteDigitalEmployeeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDigitalEmployeeResponse
+   */
+  async deleteDigitalEmployeeWithOptions(name: string, request: $_model.DeleteDigitalEmployeeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDigitalEmployeeResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDigitalEmployee",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digital-employee/${$dara.URL.percentEncode(name)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDigitalEmployeeResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDigitalEmployeeResponse({}));
+  }
+
+  /**
+   * Deletes a digital employee.
+   * 
+   * @remarks
+   * Deletes a digital employee.
+   * 
+   * @param request - DeleteDigitalEmployeeRequest
+   * @returns DeleteDigitalEmployeeResponse
+   */
+  async deleteDigitalEmployee(name: string, request: $_model.DeleteDigitalEmployeeRequest): Promise<$_model.DeleteDigitalEmployeeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteDigitalEmployeeWithOptions(name, request, headers, runtime);
+  }
+
+  /**
+   * Deletes a skill.
+   * 
+   * @remarks
+   * Deletes a skill.
+   * 
+   * @param request - DeleteDigitalEmployeeSkillRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDigitalEmployeeSkillResponse
+   */
+  async deleteDigitalEmployeeSkillWithOptions(name: string, skillName: string, request: $_model.DeleteDigitalEmployeeSkillRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDigitalEmployeeSkillResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDigitalEmployeeSkill",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/skill/${$dara.URL.percentEncode(skillName)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDigitalEmployeeSkillResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDigitalEmployeeSkillResponse({}));
+  }
+
+  /**
+   * Deletes a skill.
+   * 
+   * @remarks
+   * Deletes a skill.
+   * 
+   * @param request - DeleteDigitalEmployeeSkillRequest
+   * @returns DeleteDigitalEmployeeSkillResponse
+   */
+  async deleteDigitalEmployeeSkill(name: string, skillName: string, request: $_model.DeleteDigitalEmployeeSkillRequest): Promise<$_model.DeleteDigitalEmployeeSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime);
   }
 
   /**
@@ -4343,6 +4596,102 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a session.
+   * 
+   * @remarks
+   * Deletes a session.
+   * 
+   * @param request - DeleteThreadRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteThreadResponse
+   */
+  async deleteThreadWithOptions(name: string, threadId: string, request: $_model.DeleteThreadRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteThreadResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteThread",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/thread/${$dara.URL.percentEncode(threadId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteThreadResponse>(await this.callApi(params, req, runtime), new $_model.DeleteThreadResponse({}));
+  }
+
+  /**
+   * Deletes a session.
+   * 
+   * @remarks
+   * Deletes a session.
+   * 
+   * @param request - DeleteThreadRequest
+   * @returns DeleteThreadResponse
+   */
+  async deleteThread(name: string, threadId: string, request: $_model.DeleteThreadRequest): Promise<$_model.DeleteThreadResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteThreadWithOptions(name, threadId, request, headers, runtime);
+  }
+
+  /**
+   * Deletes an event processing flow.
+   * 
+   * @remarks
+   * Deletes an event processing flow by ID.
+   * 
+   * @param request - DeleteTransformerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteTransformerResponse
+   */
+  async deleteTransformerWithOptions(transformerId: string, request: $_model.DeleteTransformerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTransformerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteTransformer",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/transformers/${$dara.URL.percentEncode(transformerId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteTransformerResponse>(await this.callApi(params, req, runtime), new $_model.DeleteTransformerResponse({}));
+  }
+
+  /**
+   * Deletes an event processing flow.
+   * 
+   * @remarks
+   * Deletes an event processing flow by ID.
+   * 
+   * @param request - DeleteTransformerRequest
+   * @returns DeleteTransformerResponse
+   */
+  async deleteTransformer(transformerId: string, request: $_model.DeleteTransformerRequest): Promise<$_model.DeleteTransformerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteTransformerWithOptions(transformerId, request, headers, runtime);
+  }
+
+  /**
    * Deletes a Umodel configuration.
    * 
    * @remarks
@@ -4669,6 +5018,57 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Pauses an integration.
+   * 
+   * @remarks
+   * Pauses the integration feature based on the specified integration UUID.
+   * 
+   * @param request - DisableAlertEventIntegrationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableAlertEventIntegrationPolicyResponse
+   */
+  async disableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId: string, request: $_model.DisableAlertEventIntegrationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DisableAlertEventIntegrationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableAlertEventIntegrationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies/${$dara.URL.percentEncode(alertEventIntegrationPolicyId)}/disable`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableAlertEventIntegrationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.DisableAlertEventIntegrationPolicyResponse({}));
+  }
+
+  /**
+   * Pauses an integration.
+   * 
+   * @remarks
+   * Pauses the integration feature based on the specified integration UUID.
+   * 
+   * @param request - DisableAlertEventIntegrationPolicyRequest
+   * @returns DisableAlertEventIntegrationPolicyResponse
+   */
+  async disableAlertEventIntegrationPolicy(alertEventIntegrationPolicyId: string, request: $_model.DisableAlertEventIntegrationPolicyRequest): Promise<$_model.DisableAlertEventIntegrationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.disableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
+  }
+
+  /**
    * Pauses a silence policy.
    * 
    * @remarks
@@ -4771,6 +5171,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Pauses a notification policy.
+   * 
+   * @param request - DisableNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableNotifyStrategyResponse
+   */
+  async disableNotifyStrategyWithOptions(notifyStrategyId: string, request: $_model.DisableNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DisableNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/notifyStrategies/${$dara.URL.percentEncode(notifyStrategyId)}/disable`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.DisableNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Pauses a notification policy.
+   * 
+   * @param request - DisableNotifyStrategyRequest
+   * @returns DisableNotifyStrategyResponse
+   */
+  async disableNotifyStrategy(notifyStrategyId: string, request: $_model.DisableNotifyStrategyRequest): Promise<$_model.DisableNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.disableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime);
+  }
+
+  /**
    * Disables a subscription.
    * 
    * @param request - DisableSubscriptionRequest
@@ -4813,6 +5258,102 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.disableSubscriptionWithOptions(subscriptionId, request, headers, runtime);
+  }
+
+  /**
+   * Disables an event processing flow.
+   * 
+   * @param request - DisableTransformerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableTransformerResponse
+   */
+  async disableTransformerWithOptions(transformerId: string, request: $_model.DisableTransformerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DisableTransformerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableTransformer",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/transformers/${$dara.URL.percentEncode(transformerId)}/disable`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableTransformerResponse>(await this.callApi(params, req, runtime), new $_model.DisableTransformerResponse({}));
+  }
+
+  /**
+   * Disables an event processing flow.
+   * 
+   * @param request - DisableTransformerRequest
+   * @returns DisableTransformerResponse
+   */
+  async disableTransformer(transformerId: string, request: $_model.DisableTransformerRequest): Promise<$_model.DisableTransformerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.disableTransformerWithOptions(transformerId, request, headers, runtime);
+  }
+
+  /**
+   * Starts the integration.
+   * 
+   * @remarks
+   * Starts an integration based on the specified ID.
+   * 
+   * @param request - EnableAlertEventIntegrationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableAlertEventIntegrationPolicyResponse
+   */
+  async enableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId: string, request: $_model.EnableAlertEventIntegrationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.EnableAlertEventIntegrationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableAlertEventIntegrationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies/${$dara.URL.percentEncode(alertEventIntegrationPolicyId)}/enable`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableAlertEventIntegrationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.EnableAlertEventIntegrationPolicyResponse({}));
+  }
+
+  /**
+   * Starts the integration.
+   * 
+   * @remarks
+   * Starts an integration based on the specified ID.
+   * 
+   * @param request - EnableAlertEventIntegrationPolicyRequest
+   * @returns EnableAlertEventIntegrationPolicyResponse
+   */
+  async enableAlertEventIntegrationPolicy(alertEventIntegrationPolicyId: string, request: $_model.EnableAlertEventIntegrationPolicyRequest): Promise<$_model.EnableAlertEventIntegrationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.enableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
   }
 
   /**
@@ -4915,6 +5456,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.enableNotifyPolicyWithOptions(uuid, request, headers, runtime);
+  }
+
+  /**
+   * Enables a notification policy.
+   * 
+   * @param request - EnableNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableNotifyStrategyResponse
+   */
+  async enableNotifyStrategyWithOptions(notifyStrategyId: string, request: $_model.EnableNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.EnableNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/notifyStrategies/${$dara.URL.percentEncode(notifyStrategyId)}/enable`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.EnableNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Enables a notification policy.
+   * 
+   * @param request - EnableNotifyStrategyRequest
+   * @returns EnableNotifyStrategyResponse
+   */
+  async enableNotifyStrategy(notifyStrategyId: string, request: $_model.EnableNotifyStrategyRequest): Promise<$_model.EnableNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.enableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime);
   }
 
   /**
@@ -5364,6 +5950,57 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getAlertActionWithOptions(alertActionId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves an integration.
+   * 
+   * @remarks
+   * Retrieves an integration based on the specified ID.
+   * 
+   * @param request - GetAlertEventIntegrationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAlertEventIntegrationPolicyResponse
+   */
+  async getAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId: string, request: $_model.GetAlertEventIntegrationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAlertEventIntegrationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAlertEventIntegrationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies/${$dara.URL.percentEncode(alertEventIntegrationPolicyId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAlertEventIntegrationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.GetAlertEventIntegrationPolicyResponse({}));
+  }
+
+  /**
+   * Retrieves an integration.
+   * 
+   * @remarks
+   * Retrieves an integration based on the specified ID.
+   * 
+   * @param request - GetAlertEventIntegrationPolicyRequest
+   * @returns GetAlertEventIntegrationPolicyResponse
+   */
+  async getAlertEventIntegrationPolicy(alertEventIntegrationPolicyId: string, request: $_model.GetAlertEventIntegrationPolicyRequest): Promise<$_model.GetAlertEventIntegrationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
   }
 
   /**
@@ -6592,6 +7229,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getNotifyPolicyWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the notification policy.
+   * 
+   * @param request - GetNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetNotifyStrategyResponse
+   */
+  async getNotifyStrategyWithOptions(notifyStrategyId: string, request: $_model.GetNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/notifyStrategies/${$dara.URL.percentEncode(notifyStrategyId)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.GetNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Retrieves the notification policy.
+   * 
+   * @param request - GetNotifyStrategyRequest
+   * @returns GetNotifyStrategyResponse
+   */
+  async getNotifyStrategy(notifyStrategyId: string, request: $_model.GetNotifyStrategyRequest): Promise<$_model.GetNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime);
   }
 
   /**
@@ -8745,6 +9427,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listDeliveryTasksWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Lists skill versions.
+   * 
+   * @remarks
+   * Lists historical skill versions.
+   * 
+   * @param request - ListDigitalEmployeeSkillVersionsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListDigitalEmployeeSkillVersionsResponse
+   */
+  async listDigitalEmployeeSkillVersionsWithOptions(name: string, skillName: string, request: $_model.ListDigitalEmployeeSkillVersionsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListDigitalEmployeeSkillVersionsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListDigitalEmployeeSkillVersions",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/skill/${$dara.URL.percentEncode(skillName)}/versions`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListDigitalEmployeeSkillVersionsResponse>(await this.callApi(params, req, runtime), new $_model.ListDigitalEmployeeSkillVersionsResponse({}));
+  }
+
+  /**
+   * Lists skill versions.
+   * 
+   * @remarks
+   * Lists historical skill versions.
+   * 
+   * @param request - ListDigitalEmployeeSkillVersionsRequest
+   * @returns ListDigitalEmployeeSkillVersionsResponse
+   */
+  async listDigitalEmployeeSkillVersions(name: string, skillName: string, request: $_model.ListDigitalEmployeeSkillVersionsRequest): Promise<$_model.ListDigitalEmployeeSkillVersionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listDigitalEmployeeSkillVersionsWithOptions(name, skillName, request, headers, runtime);
   }
 
   /**
@@ -11695,6 +12422,75 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Resolves an incident.
+   * 
+   * @remarks
+   * Resolves a specified incident and marks it as resolved.
+   * 
+   * @param request - ResolveIncidentRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ResolveIncidentResponse
+   */
+  async resolveIncidentWithOptions(uuid: string, request: $_model.ResolveIncidentRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ResolveIncidentResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.operatorContactId)) {
+      body["operatorContactId"] = request.operatorContactId;
+    }
+
+    if (!$dara.isNull(request.operatorName)) {
+      body["operatorName"] = request.operatorName;
+    }
+
+    if (!$dara.isNull(request.rootCauseCategory)) {
+      body["rootCauseCategory"] = request.rootCauseCategory;
+    }
+
+    if (!$dara.isNull(request.solution)) {
+      body["solution"] = request.solution;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ResolveIncident",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/incident/pop/${$dara.URL.percentEncode(uuid)}/resolve`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ResolveIncidentResponse>(await this.callApi(params, req, runtime), new $_model.ResolveIncidentResponse({}));
+  }
+
+  /**
+   * Resolves an incident.
+   * 
+   * @remarks
+   * Resolves a specified incident and marks it as resolved.
+   * 
+   * @param request - ResolveIncidentRequest
+   * @returns ResolveIncidentResponse
+   */
+  async resolveIncident(uuid: string, request: $_model.ResolveIncidentRequest): Promise<$_model.ResolveIncidentResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.resolveIncidentWithOptions(uuid, request, headers, runtime);
+  }
+
+  /**
    * Searches the context.
    * 
    * @param request - SearchContextRequest
@@ -12258,6 +13054,109 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateAlertActionWithOptions(alertActionId, request, headers, runtime);
+  }
+
+  /**
+   * Updates the integration.
+   * 
+   * @remarks
+   * Updates the integration configuration.
+   * 
+   * @param request - UpdateAlertEventIntegrationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAlertEventIntegrationPolicyResponse
+   */
+  async updateAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId: string, request: $_model.UpdateAlertEventIntegrationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAlertEventIntegrationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAlertEventIntegrationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies/${$dara.URL.percentEncode(alertEventIntegrationPolicyId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAlertEventIntegrationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAlertEventIntegrationPolicyResponse({}));
+  }
+
+  /**
+   * Updates the integration.
+   * 
+   * @remarks
+   * Updates the integration configuration.
+   * 
+   * @param request - UpdateAlertEventIntegrationPolicyRequest
+   * @returns UpdateAlertEventIntegrationPolicyResponse
+   */
+  async updateAlertEventIntegrationPolicy(alertEventIntegrationPolicyId: string, request: $_model.UpdateAlertEventIntegrationPolicyRequest): Promise<$_model.UpdateAlertEventIntegrationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
+  }
+
+  /**
+   * Updates the integration key.
+   * 
+   * @remarks
+   * Updates the integration key.
+   * 
+   * @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAlertEventIntegrationPolicyTokenResponse
+   */
+  async updateAlertEventIntegrationPolicyTokenWithOptions(alertEventIntegrationPolicyId: string, request: $_model.UpdateAlertEventIntegrationPolicyTokenRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAlertEventIntegrationPolicyTokenResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAlertEventIntegrationPolicyToken",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertEventIntegrationPolicies/${$dara.URL.percentEncode(alertEventIntegrationPolicyId)}/updateToken`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAlertEventIntegrationPolicyTokenResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAlertEventIntegrationPolicyTokenResponse({}));
+  }
+
+  /**
+   * Updates the integration key.
+   * 
+   * @remarks
+   * Updates the integration key.
+   * 
+   * @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+   * @returns UpdateAlertEventIntegrationPolicyTokenResponse
+   */
+  async updateAlertEventIntegrationPolicyToken(alertEventIntegrationPolicyId: string, request: $_model.UpdateAlertEventIntegrationPolicyTokenRequest): Promise<$_model.UpdateAlertEventIntegrationPolicyTokenResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAlertEventIntegrationPolicyTokenWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
   }
 
   /**
@@ -12931,6 +13830,73 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateDeliveryTaskWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
+   * Updates a skill.
+   * 
+   * @remarks
+   * Updates a skill.
+   * 
+   * @param request - UpdateDigitalEmployeeSkillRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDigitalEmployeeSkillResponse
+   */
+  async updateDigitalEmployeeSkillWithOptions(name: string, skillName: string, request: $_model.UpdateDigitalEmployeeSkillRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDigitalEmployeeSkillResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.enable)) {
+      body["enable"] = request.enable;
+    }
+
+    if (!$dara.isNull(request.files)) {
+      body["files"] = request.files;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      body["remark"] = request.remark;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDigitalEmployeeSkill",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digitalEmployee/${$dara.URL.percentEncode(name)}/skill/${$dara.URL.percentEncode(skillName)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDigitalEmployeeSkillResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDigitalEmployeeSkillResponse({}));
+  }
+
+  /**
+   * Updates a skill.
+   * 
+   * @remarks
+   * Updates a skill.
+   * 
+   * @param request - UpdateDigitalEmployeeSkillRequest
+   * @returns UpdateDigitalEmployeeSkillResponse
+   */
+  async updateDigitalEmployeeSkill(name: string, skillName: string, request: $_model.UpdateDigitalEmployeeSkillRequest): Promise<$_model.UpdateDigitalEmployeeSkillResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime);
   }
 
   /**
@@ -13836,6 +14802,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateSubscriptionWithOptions(subscriptionId, request, headers, runtime);
+  }
+
+  /**
+   * Updates an event processing flow.
+   * 
+   * @param request - UpdateTransformerRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTransformerResponse
+   */
+  async updateTransformerWithOptions(transformerId: string, request: $_model.UpdateTransformerRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTransformerResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTransformer",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/transformers/${$dara.URL.percentEncode(transformerId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTransformerResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTransformerResponse({}));
+  }
+
+  /**
+   * Updates an event processing flow.
+   * 
+   * @param request - UpdateTransformerRequest
+   * @returns UpdateTransformerResponse
+   */
+  async updateTransformer(transformerId: string, request: $_model.UpdateTransformerRequest): Promise<$_model.UpdateTransformerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateTransformerWithOptions(transformerId, request, headers, runtime);
   }
 
   /**
