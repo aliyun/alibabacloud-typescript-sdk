@@ -13,7 +13,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   alertTime?: string;
   /**
    * @remarks
-   * The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.
+   * The UUID of the associated IM channel. This field can be empty if there is no associated IM channel or if the channel is invisible to the caller.
    * 
    * @example
    * c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
@@ -21,7 +21,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   channelId?: string;
   /**
    * @remarks
-   * The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.
+   * The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty when the type is unknown.
    * 
    * @example
    * dingtalk
@@ -37,7 +37,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   conversationId?: string;
   /**
    * @remarks
-   * The ID of the associated flow. This field can be empty if there is no visible association.
+   * The ID of the associated connection flow. This field can be empty when there is no visible association.
    * 
    * @example
    * flow-0bf1640de8714271a2d5
@@ -50,7 +50,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   isDeleted?: boolean;
   /**
    * @remarks
-   * The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
+   * The execution completion time corresponding to the most recent usage settlement for this record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.
    * 
    * @example
    * 2026-12-02T08:15:42
@@ -66,7 +66,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
    * The session title or the display name of the inspection or alert analysis record.
    * 
    * @example
-   * Query instances in the China (Beijing) region
+   * Query instances in the Beijing region
    */
   name?: string;
   /**
@@ -87,7 +87,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduleId?: string;
   /**
    * @remarks
-   * The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.
+   * The name of the scheduled task. This field is returned only for scheduled task sessions and when the task is associated with the same Alibaba Cloud account and application.
    * 
    * @example
    * Daily instance check
@@ -95,7 +95,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduleName?: string;
   /**
    * @remarks
-   * The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.
+   * The ID of the scheduled inspection plan. You can use this ID to access the inspection report list of the plan. This field is empty for manual inspections.
    * 
    * @example
    * 97317830-5092-48a1-a1e2-15a7dc9fd204
@@ -103,7 +103,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   scheduledId?: string;
   /**
    * @remarks
-   * The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).
+   * The usage source. A value of chat indicates a normal conversation, im indicates an IM channel, scheduled_task indicates a scheduled task, and ai_post indicates inspection or alert analysis.
    * 
    * @example
    * im
@@ -127,7 +127,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   taskId?: string;
   /**
    * @remarks
-   * The settled usage of the record, in Credits. The value is rounded to one decimal place.
+   * The settled usage for this record, in credits, rounded to one decimal place.
    * 
    * @example
    * 48.5
@@ -135,7 +135,7 @@ export class ListAgentUsageConversationsResponseBodyDataItems extends $dara.Mode
   totalCredits?: string;
   /**
    * @remarks
-   * The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).
+   * The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
    * 
    * @example
    * free
@@ -207,16 +207,25 @@ export class ListAgentUsageConversationsResponseBodyData extends $dara.Model {
   items?: ListAgentUsageConversationsResponseBodyDataItems[];
   /**
    * @remarks
-   * The cursor for the next page. This field is empty when the list ends.
+   * The cursor for the next page. This field is empty when the end of the list is reached.
    * 
    * @example
    * 2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f
    */
   nextCursor?: string;
+  /**
+   * @remarks
+   * The total number of sessions and tasks that meet the filter conditions. Intelligent O&M records are aggregated by executed tasks, while records from other sources are aggregated by session. The total count is not affected by the page size or cursor.
+   * 
+   * @example
+   * 100
+   */
+  totalCount?: number;
   static names(): { [key: string]: string } {
     return {
       items: 'Items',
       nextCursor: 'NextCursor',
+      totalCount: 'TotalCount',
     };
   }
 
@@ -224,6 +233,7 @@ export class ListAgentUsageConversationsResponseBodyData extends $dara.Model {
     return {
       items: { 'type': 'array', 'itemType': ListAgentUsageConversationsResponseBodyDataItems },
       nextCursor: 'string',
+      totalCount: 'number',
     };
   }
 
@@ -242,7 +252,7 @@ export class ListAgentUsageConversationsResponseBodyData extends $dara.Model {
 export class ListAgentUsageConversationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The settled usage. Intelligent O&M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.
+   * The settled usage. Intelligent O&M records are aggregated by TaskId, while records from other sources are aggregated by session. The usage type can be free, postpay, included, or mixed.
    */
   data?: ListAgentUsageConversationsResponseBodyData;
   /**

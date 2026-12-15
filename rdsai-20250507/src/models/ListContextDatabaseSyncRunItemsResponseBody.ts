@@ -21,7 +21,7 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
   ctxdbDocumentId?: string;
   /**
    * @remarks
-   * The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
+   * The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.
    * 
    * @example
    * uploaded
@@ -35,6 +35,22 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
    * success
    */
   decisionCategory?: string;
+  /**
+   * @remarks
+   * The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user\"s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user\"s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.
+   * 
+   * @example
+   * 1
+   */
+  linkHop?: number;
+  /**
+   * @remarks
+   * The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user\"s selected scope, null is returned.
+   * 
+   * @example
+   * doc-1234567890
+   */
+  linkParentProviderDocumentId?: string;
   /**
    * @remarks
    * The source document ID.
@@ -64,7 +80,7 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
    * The source path.
    * 
    * @example
-   * /Development Documents/Project Plan
+   * /R&D Documents/Project plan
    */
   sourcePath?: string;
   /**
@@ -80,7 +96,7 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
    * The title.
    * 
    * @example
-   * Project Plan
+   * Project plan
    */
   title?: string;
   /**
@@ -97,6 +113,8 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
       ctxdbDocumentId: 'CtxdbDocumentId',
       decision: 'Decision',
       decisionCategory: 'DecisionCategory',
+      linkHop: 'LinkHop',
+      linkParentProviderDocumentId: 'LinkParentProviderDocumentId',
       providerDocumentId: 'ProviderDocumentId',
       reason: 'Reason',
       sizeBytes: 'SizeBytes',
@@ -113,6 +131,8 @@ export class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.
       ctxdbDocumentId: 'string',
       decision: 'string',
       decisionCategory: 'string',
+      linkHop: 'number',
+      linkParentProviderDocumentId: 'string',
       providerDocumentId: 'string',
       reason: 'string',
       sizeBytes: 'number',
@@ -138,12 +158,12 @@ export class ListContextDatabaseSyncRunItemsResponseBodyData extends $dara.Model
    * The data list.
    * 
    * @example
-   * [{"SourceRecordId":"sr-as1llqmkol****", "ArtifactIndex":0, "ProviderDocumentId":"doc-1234567890", "Title":"Project Plan"}]
+   * [{"SourceRecordId":"sr-as1llqmkol****", "ArtifactIndex":0, "ProviderDocumentId":"doc-1234567890", "Title":"Project plan"}]
    */
   items?: ListContextDatabaseSyncRunItemsResponseBodyDataItems[];
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * @example
    * 1
@@ -235,7 +255,7 @@ export class ListContextDatabaseSyncRunItemsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request succeeded.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

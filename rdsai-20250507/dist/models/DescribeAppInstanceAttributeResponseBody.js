@@ -79,6 +79,7 @@ class DescribeAppInstanceAttributeResponseBody extends $dara.Model {
         return {
             appName: 'AppName',
             appType: 'AppType',
+            archived: 'Archived',
             branchName: 'BranchName',
             branchingEnabled: 'BranchingEnabled',
             components: 'Components',
@@ -112,6 +113,7 @@ class DescribeAppInstanceAttributeResponseBody extends $dara.Model {
         return {
             appName: 'string',
             appType: 'string',
+            archived: 'boolean',
             branchName: 'string',
             branchingEnabled: 'string',
             components: { 'type': 'array', 'itemType': DescribeAppInstanceAttributeResponseBodyComponents },

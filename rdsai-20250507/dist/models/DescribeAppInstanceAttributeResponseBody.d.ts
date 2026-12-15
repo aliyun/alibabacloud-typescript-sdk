@@ -33,7 +33,7 @@ export declare class DescribeAppInstanceAttributeResponseBodyUploadKeyList exten
      * The reserved parameter.
      *
      * @example
-     * Reserved parameter
+     * false
      */
     isSystemKey?: boolean;
     /**
@@ -49,7 +49,7 @@ export declare class DescribeAppInstanceAttributeResponseBodyUploadKeyList exten
      * The reserved parameter.
      *
      * @example
-     * Reserved parameter
+     * 1073741824
      */
     slsStorageBytes?: number;
     /**
@@ -99,6 +99,11 @@ export declare class DescribeAppInstanceAttributeResponseBody extends $dara.Mode
     /**
      * @remarks
      * The reserved parameter.
+     */
+    archived?: boolean;
+    /**
+     * @remarks
+     * The reserved parameter.
      *
      * @example
      * Reserved parameter
@@ -119,7 +124,7 @@ export declare class DescribeAppInstanceAttributeResponseBody extends $dara.Mode
     components?: DescribeAppInstanceAttributeResponseBodyComponents[];
     /**
      * @remarks
-     * The instance ID of the RDS PostgreSQL database instance associated with the AI application.
+     * The instance ID of the RDS PostgreSQL database connected to the AI application.
      *
      * @example
      * pgm-2ze49qv594vi****
@@ -127,7 +132,7 @@ export declare class DescribeAppInstanceAttributeResponseBody extends $dara.Mode
     DBInstanceName?: string;
     /**
      * @remarks
-     * The EIP instance ID.
+     * The instance ID of the EIP.
      *
      * @example
      * eip-wz9sfo01afag4hxc0utq0
