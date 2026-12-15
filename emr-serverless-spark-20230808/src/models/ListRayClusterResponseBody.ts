@@ -13,7 +13,7 @@ export class ListRayClusterResponseBodyRayClustersHeadSpec extends $dara.Model {
   cpu?: string;
   /**
    * @remarks
-   * Specifies whether auto-scaling is enabled for worker nodes.
+   * Specifies whether auto scaling is enabled for worker nodes.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class ListRayClusterResponseBodyRayClustersHeadSpec extends $dara.Model {
   gpuSpec?: string;
   /**
    * @remarks
-   * The idle timeout for worker nodes.
+   * The idle timeout period for worker nodes.
    * 
    * @example
    * 60
@@ -37,7 +37,7 @@ export class ListRayClusterResponseBodyRayClustersHeadSpec extends $dara.Model {
   idleTimeoutSeconds?: number;
   /**
    * @remarks
-   * The memory size. Unit: Gi.
+   * The memory size in GiB.
    * 
    * @example
    * 8Gi
@@ -45,7 +45,7 @@ export class ListRayClusterResponseBodyRayClustersHeadSpec extends $dara.Model {
   memory?: string;
   /**
    * @remarks
-   * The queue name.
+   * The name of the queue.
    * 
    * @example
    * root_queue
@@ -119,7 +119,7 @@ export class ListRayClusterResponseBodyRayClustersWorkerSpec extends $dara.Model
   groupName?: string;
   /**
    * @remarks
-   * The maximum number of worker nodes when auto-scaling is enabled.
+   * The maximum number of worker nodes when auto scaling is enabled.
    * 
    * @example
    * 10
@@ -127,7 +127,7 @@ export class ListRayClusterResponseBodyRayClustersWorkerSpec extends $dara.Model
   maxReplica?: number;
   /**
    * @remarks
-   * The memory size. Unit: Gi.
+   * The memory size in GiB.
    * 
    * @example
    * 8Gi
@@ -135,7 +135,7 @@ export class ListRayClusterResponseBodyRayClustersWorkerSpec extends $dara.Model
   memory?: string;
   /**
    * @remarks
-   * The minimum number of worker nodes when auto-scaling is enabled.
+   * The minimum number of worker nodes when auto scaling is enabled.
    * 
    * @example
    * 1
@@ -143,7 +143,7 @@ export class ListRayClusterResponseBodyRayClustersWorkerSpec extends $dara.Model
   minReplica?: number;
   /**
    * @remarks
-   * The queue name.
+   * The name of the queue.
    * 
    * @example
    * root_queue
@@ -159,7 +159,7 @@ export class ListRayClusterResponseBodyRayClustersWorkerSpec extends $dara.Model
   replica?: number;
   /**
    * @remarks
-   * The worker type.
+   * The type of the worker node.
    * 
    * @example
    * CPU
@@ -261,7 +261,7 @@ export class ListRayClusterResponseBodyRayClusters extends $dara.Model {
   displayReleaseVersion?: string;
   /**
    * @remarks
-   * The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.
+   * The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.
    * 
    * @example
    * ray://emr-spark-ray-gateway-cn-hanghzou-internal.emr.aliyuncs.com:80
@@ -274,7 +274,7 @@ export class ListRayClusterResponseBodyRayClusters extends $dara.Model {
   headSpec?: ListRayClusterResponseBodyRayClustersHeadSpec;
   /**
    * @remarks
-   * The instance ID of the Ray cluster.
+   * The Ray cluster instance ID.
    * 
    * @example
    * ray-uiulpgow9xljimm1-xxxxxxx
@@ -298,7 +298,7 @@ export class ListRayClusterResponseBodyRayClusters extends $dara.Model {
   modified?: boolean;
   /**
    * @remarks
-   * The modification time. The value is a UNIX timestamp in milliseconds.
+   * The update time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1723722279800
@@ -314,7 +314,7 @@ export class ListRayClusterResponseBodyRayClusters extends $dara.Model {
   modifier?: string;
   /**
    * @remarks
-   * The nickname of the modifier.
+   * The nickname of the updater.
    * 
    * @example
    * Alice
@@ -451,10 +451,19 @@ export class ListRayClusterResponseBody extends $dara.Model {
    * DD6B1B2A-5837-5237-ABE4-FF0C8944
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The total count.
+   * 
+   * @example
+   * 10
+   */
+  totalCount?: number;
   static names(): { [key: string]: string } {
     return {
       rayClusters: 'rayClusters',
       requestId: 'requestId',
+      totalCount: 'totalCount',
     };
   }
 
@@ -462,6 +471,7 @@ export class ListRayClusterResponseBody extends $dara.Model {
     return {
       rayClusters: { 'type': 'array', 'itemType': ListRayClusterResponseBodyRayClusters },
       requestId: 'string',
+      totalCount: 'number',
     };
   }
 

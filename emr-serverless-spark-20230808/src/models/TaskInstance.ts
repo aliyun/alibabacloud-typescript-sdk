@@ -4,66 +4,13 @@ import { Task } from "./Task";
 
 
 export class TaskInstance extends $dara.Model {
-  /**
-   * @remarks
-   * The folder business ID.
-   * 
-   * @example
-   * w-d8********
-   */
   bizId?: string;
-  /**
-   * @remarks
-   * The creator UID.
-   * 
-   * @example
-   * 150978934701****
-   */
   creator?: number;
-  /**
-   * @remarks
-   * The node run ID.
-   * 
-   * @example
-   * jr-93d98d2f7061****
-   */
   fenixRunId?: string;
-  /**
-   * @remarks
-   * The creation time.
-   * 
-   * @example
-   * 2024-09-05T02:03:19Z
-   */
   gmtCreated?: string;
-  /**
-   * @remarks
-   * The data development node ID.
-   * 
-   * @example
-   * TSK-d87******************
-   */
   taskBizId?: string;
-  /**
-   * @remarks
-   * The node details.
-   */
   taskInfo?: Task;
-  /**
-   * @remarks
-   * The node instance status.
-   * 
-   * @example
-   * Running
-   */
   taskStatus?: string;
-  /**
-   * @remarks
-   * The workspace ID.
-   * 
-   * @example
-   * w-d2d82aa09151****
-   */
   workspaceBizId?: string;
   static names(): { [key: string]: string } {
     return {
