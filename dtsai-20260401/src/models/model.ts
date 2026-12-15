@@ -1,4 +1,5 @@
 export { AuthorizeFileUploadResponseBodyAuthorizations } from './AuthorizeFileUploadResponseBody';
+export { WebSearchResponseBodySearchPageScreenshots } from './WebSearchResponseBody';
 export { WebSearchResponseBodySearchResult } from './WebSearchResponseBody';
 export { AuthorizeFileUploadRequest } from './AuthorizeFileUploadRequest';
 export { AuthorizeFileUploadResponseBody } from './AuthorizeFileUploadResponseBody';

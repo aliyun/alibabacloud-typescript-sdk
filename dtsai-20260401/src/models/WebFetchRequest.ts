@@ -13,13 +13,21 @@ export class WebFetchRequest extends $dara.Model {
   agentName?: string;
   /**
    * @remarks
+   * Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.
+   * 
+   * @example
+   * true
+   */
+  includeScreenshot?: boolean;
+  /**
+   * @remarks
    * The output format. Valid values:
    * 
-   * - **markdown**: Markdown format.
+   * - **markdown**: Markdown format
    * 
-   * - **html**: HTML format.
+   * - **html**: HTML format
    * 
-   * - **text**: Plain text format.
+   * - **text**: plain text format
    * 
    * @example
    * markdown
@@ -37,7 +45,7 @@ export class WebFetchRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Reserved for system use. You do not need to specify this parameter.
+   * Reserved. You do not need to specify this parameter.
    * 
    * @example
    * {}
@@ -56,6 +64,7 @@ export class WebFetchRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       agentName: 'AgentName',
+      includeScreenshot: 'IncludeScreenshot',
       outputFormat: 'OutputFormat',
       regionId: 'RegionId',
       reserved: 'Reserved',
@@ -66,6 +75,7 @@ export class WebFetchRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       agentName: 'string',
+      includeScreenshot: 'boolean',
       outputFormat: 'string',
       regionId: 'string',
       reserved: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },

@@ -15,11 +15,11 @@ export class WebFetchResponseBody extends $dara.Model {
    * @remarks
    * The actual output format. Valid values:
    * 
-   * - **markdown**: Markdown format.
+   * - **markdown**: Markdown format
    * 
-   * - **html**: HTML format.
+   * - **html**: HTML format
    * 
-   * - **text**: Plain text format.
+   * - **text**: plain text format
    * 
    * @example
    * markdown
@@ -51,12 +51,44 @@ export class WebFetchResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
+   * The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.
+   * 
+   * @example
+   * iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=
+   */
+  imageBase64?: string;
+  /**
+   * @remarks
+   * The media type of the original image, such as image/png or image/jpeg.
+   * 
+   * @example
+   * image/png
+   */
+  imageContentType?: string;
+  /**
+   * @remarks
    * The request ID.
    * 
    * @example
    * A30D0930-xxxx-xxxx-xxxx-C2C661CC8B58
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The Base64-encoded string of the web page screenshot.
+   * 
+   * @example
+   * iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=
+   */
+  screenshotBase64?: string;
+  /**
+   * @remarks
+   * The media type of the web page screenshot, such as image/jpeg.
+   * 
+   * @example
+   * image/jpeg
+   */
+  screenshotContentType?: string;
   /**
    * @remarks
    * Indicates whether the request is successful.
@@ -84,12 +116,12 @@ export class WebFetchResponseBody extends $dara.Model {
   /**
    * @remarks
    * The URL classification result. Valid values:
-   * - **static_html**: Static HTML pages.
-   * - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
-   * - **audio**: Audio files.
-   * - **video**: Video files.
-   * - **document**: Document files, such as PDF, Word, PPT, and Excel.
-   * - **unknown**: Unrecognized.
+   * - **static_html**: static HTML page
+   * - **dynamic_js**: SPA page that requires JavaScript rendering
+   * - **audio**: audio file
+   * - **video**: video file
+   * - **document**: document file, such as PDF, Word, PPT, or Excel
+   * - **unknown**: unrecognized
    * 
    * @example
    * static_html
@@ -102,7 +134,11 @@ export class WebFetchResponseBody extends $dara.Model {
       errorCode: 'ErrorCode',
       errorMessage: 'ErrorMessage',
       httpStatusCode: 'HttpStatusCode',
+      imageBase64: 'ImageBase64',
+      imageContentType: 'ImageContentType',
       requestId: 'RequestId',
+      screenshotBase64: 'ScreenshotBase64',
+      screenshotContentType: 'ScreenshotContentType',
       success: 'Success',
       title: 'Title',
       url: 'Url',
@@ -117,7 +153,11 @@ export class WebFetchResponseBody extends $dara.Model {
       errorCode: 'string',
       errorMessage: 'string',
       httpStatusCode: 'number',
+      imageBase64: 'string',
+      imageContentType: 'string',
       requestId: 'string',
+      screenshotBase64: 'string',
+      screenshotContentType: 'string',
       success: 'boolean',
       title: 'string',
       url: 'string',

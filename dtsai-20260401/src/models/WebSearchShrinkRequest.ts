@@ -13,6 +13,22 @@ export class WebSearchShrinkRequest extends $dara.Model {
   agentName?: string;
   /**
    * @remarks
+   * Specifies whether to return the original URLs of the search results on the search page. Default value: false. Currently, only Baidu search is supported. When set to true, the original URLs are returned in OriginalUrl if provided by the search engine.
+   * 
+   * @example
+   * true
+   */
+  includeOriginalUrl?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to return screenshots of the search engine result pages. Default value: false. When set to true, you must use an engine that is available in the current region and supports screenshots. If the search is successful, the screenshots are returned in SearchPageScreenshots.
+   * 
+   * @example
+   * true
+   */
+  includeScreenshot?: boolean;
+  /**
+   * @remarks
    * The maximum number of results to return. Default value: 10. Valid values: 1 to 50.
    * 
    * @example
@@ -31,7 +47,7 @@ export class WebSearchShrinkRequest extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region ID. Supported regions include China North 2 (Beijing, `cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
    * 
    * This parameter is required.
    * 
@@ -41,7 +57,7 @@ export class WebSearchShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Reserved for the system. You do not need to specify this parameter.
+   * This parameter is reserved. You do not need to specify it.
    * 
    * @example
    * {}
@@ -49,7 +65,7 @@ export class WebSearchShrinkRequest extends $dara.Model {
   reservedShrink?: string;
   /**
    * @remarks
-   * The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+   * Specifies the search engine. Valid values vary by region. If this parameter is omitted, the default search policy of the current region is used.
    * 
    * @example
    * baidu
@@ -57,7 +73,7 @@ export class WebSearchShrinkRequest extends $dara.Model {
   searchEngine?: string;
   /**
    * @remarks
-   * A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
+   * A comma-separated list of domain names. The list can contain up to 100 domain names and up to 20,480 characters in total. Subdomains are included by default.
    * 
    * @example
    * spring.io,docs.spring.io
@@ -65,7 +81,7 @@ export class WebSearchShrinkRequest extends $dara.Model {
   urlScopeDomains?: string;
   /**
    * @remarks
-   * The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
+   * The domain name scope mode. Valid values: allowOnly and deny. This parameter and UrlScopeDomains must be both omitted or both specified.
    * 
    * @example
    * allowOnly
@@ -74,6 +90,8 @@ export class WebSearchShrinkRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       agentName: 'AgentName',
+      includeOriginalUrl: 'IncludeOriginalUrl',
+      includeScreenshot: 'IncludeScreenshot',
       maxResults: 'MaxResults',
       query: 'Query',
       regionId: 'RegionId',
@@ -87,6 +105,8 @@ export class WebSearchShrinkRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       agentName: 'string',
+      includeOriginalUrl: 'boolean',
+      includeScreenshot: 'boolean',
       maxResults: 'number',
       query: 'string',
       regionId: 'string',

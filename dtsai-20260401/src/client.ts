@@ -536,17 +536,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves web page content.
+   * Retrieves the content of a web page.
    * 
    * @remarks
-   * - Region: Only China North 2 (Beijing) is supported.
-   * - Billing: Free during the public preview. No fees are charged.
+   * - Region: Supported regions are China (Beijing) (`cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
+   * - Billing: This feature is free of charge during the public preview.
    * General notes:
-   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. 
    * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
    * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
-   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
-   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
+   * - You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.
    * 
    * @param tmpReq - WebFetchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -563,6 +563,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.agentName)) {
       query["AgentName"] = request.agentName;
+    }
+
+    if (!$dara.isNull(request.includeScreenshot)) {
+      query["IncludeScreenshot"] = request.includeScreenshot;
     }
 
     if (!$dara.isNull(request.outputFormat)) {
@@ -599,17 +603,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves web page content.
+   * Retrieves the content of a web page.
    * 
    * @remarks
-   * - Region: Only China North 2 (Beijing) is supported.
-   * - Billing: Free during the public preview. No fees are charged.
+   * - Region: Supported regions are China (Beijing) (`cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
+   * - Billing: This feature is free of charge during the public preview.
    * General notes:
-   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. 
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. There may be misinterpretations, omissions, or errors. 
    * - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
    * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
-   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
-   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
+   * - You must independently assess and assume the risks of using the results. Before using the results for decision-making, citation, external publication, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice or recommendations in legal, medical, financial, investment, or other professional fields. For important matters, consult qualified professionals.
    * 
    * @param request - WebFetchRequest
    * @returns WebFetchResponse
@@ -623,15 +627,15 @@ export default class Client extends OpenApi {
    * Searches the web.
    * 
    * @remarks
-   * - Region: Only China North 2 (Beijing) is supported.
-   * - Billing: Free to use during the public preview. No fees are charged.
-   * - SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+   * - Region: Supports China North 2 (Beijing, `cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
+   * - Billing: Free during the public preview. No fees are charged.
+   * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
    * General notes:
-   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. 
-   * - The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+   * - The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
    * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
-   * - You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
-   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.
    * 
    * @param tmpReq - WebSearchRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -648,6 +652,14 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.agentName)) {
       query["AgentName"] = request.agentName;
+    }
+
+    if (!$dara.isNull(request.includeOriginalUrl)) {
+      query["IncludeOriginalUrl"] = request.includeOriginalUrl;
+    }
+
+    if (!$dara.isNull(request.includeScreenshot)) {
+      query["IncludeScreenshot"] = request.includeScreenshot;
     }
 
     if (!$dara.isNull(request.maxResults)) {
@@ -699,15 +711,15 @@ export default class Client extends OpenApi {
    * Searches the web.
    * 
    * @remarks
-   * - Region: Only China North 2 (Beijing) is supported.
-   * - Billing: Free to use during the public preview. No fees are charged.
-   * - SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
+   * - Region: Supports China North 2 (Beijing, `cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
+   * - Billing: Free during the public preview. No fees are charged.
+   * - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
    * General notes:
-   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. 
-   * - The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
+   * - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. 
+   * - The information returned by both features originates from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. 
    * - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. 
-   * - You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
-   * - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
+   * - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
+   * - The results do not constitute professional advice in legal, medical, financial, investment, or other fields. For important matters, consult qualified professionals.
    * 
    * @param request - WebSearchRequest
    * @returns WebSearchResponse
