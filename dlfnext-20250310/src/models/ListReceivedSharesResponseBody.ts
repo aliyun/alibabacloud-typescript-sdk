@@ -6,7 +6,7 @@ import { ReceivedShare } from "./ReceivedShare";
 export class ListReceivedSharesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token to retrieve the next page of results. If this parameter is null, all results have been returned.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
    * 
    * @example
    * ""
@@ -14,7 +14,7 @@ export class ListReceivedSharesResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The received shares.
+   * The list of accepted shares.
    */
   shares?: ReceivedShare[];
   static names(): { [key: string]: string } {

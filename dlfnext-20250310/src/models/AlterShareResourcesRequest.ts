@@ -6,7 +6,7 @@ import { ShareResource } from "./ShareResource";
 export class AlterShareResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the catalog.
+   * The data catalog ID.
    * 
    * @example
    * clg-paimon-xxxx
@@ -14,7 +14,7 @@ export class AlterShareResourcesRequest extends $dara.Model {
   catalogId?: string;
   /**
    * @remarks
-   * The shared resources.
+   * The list of shared resources.
    */
   shareResourceList?: ShareResource[];
   static names(): { [key: string]: string } {

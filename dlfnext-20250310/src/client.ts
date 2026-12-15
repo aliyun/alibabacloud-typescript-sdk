@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "DlfNext";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("dlfnext", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -30,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a catalog.
+   * Updates the data catalog.
    * 
    * @param request - AlterCatalogRequest
    * @param headers - map
@@ -67,7 +71,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a catalog.
+   * Updates the data catalog.
    * 
    * @param request - AlterCatalogRequest
    * @returns AlterCatalogResponse
@@ -128,7 +132,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a sink.
+   * Updates a receiver.
    * 
    * @param request - AlterReceiverRequest
    * @param headers - map
@@ -165,7 +169,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a sink.
+   * Updates a receiver.
    * 
    * @param request - AlterReceiverRequest
    * @returns AlterReceiverResponse
@@ -230,7 +234,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the receivers of a share.
+   * Updates the receivers in a share.
    * 
    * @param request - AlterShareReceiversRequest
    * @param headers - map
@@ -267,7 +271,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the receivers of a share.
+   * Updates the receivers in a share.
    * 
    * @param request - AlterShareReceiversRequest
    * @returns AlterShareReceiversResponse
@@ -328,7 +332,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a table.
+   * Updates table information in the data lake by name.
    * 
    * @param request - AlterTableRequest
    * @param headers - map
@@ -361,7 +365,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a table.
+   * Updates table information in the data lake by name.
    * 
    * @param request - AlterTableRequest
    * @returns AlterTableResponse
@@ -463,7 +467,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes permissions in batches.
+   * Revokes authorizations in batches.
    * 
    * @param request - BatchRevokePermissionsRequest
    * @param headers - map
@@ -496,7 +500,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes permissions in batches.
+   * Revokes authorizations in batches.
    * 
    * @param request - BatchRevokePermissionsRequest
    * @returns BatchRevokePermissionsResponse
@@ -618,7 +622,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a receiver.
+   * Creates a recipient.
    * 
    * @param request - CreateReceiverRequest
    * @param headers - map
@@ -659,7 +663,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a receiver.
+   * Creates a recipient.
    * 
    * @param request - CreateReceiverRequest
    * @returns CreateReceiverResponse
@@ -671,7 +675,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a DLF role.
+   * Creates a role.
    * 
    * @param request - CreateRoleRequest
    * @param headers - map
@@ -712,7 +716,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a DLF role.
+   * Creates a role.
    * 
    * @param request - CreateRoleRequest
    * @returns CreateRoleResponse
@@ -777,7 +781,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a table.
+   * Creates a data table in a data lake.
    * 
    * @param request - CreateTableRequest
    * @param headers - map
@@ -814,7 +818,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a table.
+   * Creates a data table in a data lake.
    * 
    * @param request - CreateTableRequest
    * @returns CreateTableResponse
@@ -826,7 +830,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DLF role.
+   * Deletes a role.
    * 
    * @param request - DeleteRoleRequest
    * @param headers - map
@@ -859,7 +863,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DLF role.
+   * Deletes a role.
    * 
    * @param request - DeleteRoleRequest
    * @returns DeleteRoleResponse
@@ -871,7 +875,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the regions where DLF is activated.
+   * Queries the regions where DLF is activated.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -896,7 +900,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the regions where DLF is activated.
+   * Queries the regions where DLF is activated.
    * @returns DescribeRegionsResponse
    */
   async describeRegions(): Promise<$_model.DescribeRegionsResponse> {
@@ -906,7 +910,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+   * Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -931,7 +935,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+   * Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
    * @returns DropCatalogResponse
    */
   async dropCatalog(catalog: string): Promise<$_model.DropCatalogResponse> {
@@ -941,7 +945,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Drops a database.
+   * Deletes a database in a data lake.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -966,7 +970,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Drops a database.
+   * Deletes a database in a data lake.
    * @returns DropDatabaseResponse
    */
   async dropDatabase(catalogId: string, database: string): Promise<$_model.DropDatabaseResponse> {
@@ -976,7 +980,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a receiver.
+   * Deletes a recipient.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1001,7 +1005,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes a receiver.
+   * Deletes a recipient.
    * @returns DropReceiverResponse
    */
   async dropReceiver(receiver: string): Promise<$_model.DropReceiverResponse> {
@@ -1046,7 +1050,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Drops a table.
+   * Deletes a table in a data lake.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1071,7 +1075,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Drops a table.
+   * Deletes a table in a data lake.
    * @returns DropTableResponse
    */
   async dropTable(catalogId: string, database: string, table: string): Promise<$_model.DropTableResponse> {
@@ -1081,7 +1085,46 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a catalog.
+   * Retrieves the tenant access control settings.
+   * 
+   * @param request - GetAccessControlSettingsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAccessControlSettingsResponse
+   */
+  async getAccessControlSettingsWithOptions(request: $_model.GetAccessControlSettingsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetAccessControlSettingsResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAccessControlSettings",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/auth/access-control-settings`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAccessControlSettingsResponse>(await this.callApi(params, req, runtime), new $_model.GetAccessControlSettingsResponse({}));
+  }
+
+  /**
+   * Retrieves the tenant access control settings.
+   * 
+   * @param request - GetAccessControlSettingsRequest
+   * @returns GetAccessControlSettingsResponse
+   */
+  async getAccessControlSettings(request: $_model.GetAccessControlSettingsRequest): Promise<$_model.GetAccessControlSettingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getAccessControlSettingsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Retrieves the details of the data catalog.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1106,7 +1149,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a catalog.
+   * Retrieves the details of the data catalog.
    * @returns GetCatalogResponse
    */
   async getCatalog(catalog: string): Promise<$_model.GetCatalogResponse> {
@@ -1116,7 +1159,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a catalog.
+   * Retrieves the details of a data catalog.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1141,7 +1184,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a catalog.
+   * Retrieves the details of a data catalog.
    * @returns GetCatalogByIdResponse
    */
   async getCatalogById(id: string): Promise<$_model.GetCatalogByIdResponse> {
@@ -1241,7 +1284,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the storage overview trends of the data catalog.
+   * Retrieves the storage overview trends of a data catalog.
    * 
    * @param request - GetCatalogSummaryTrendRequest
    * @param headers - map
@@ -1278,7 +1321,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the storage overview trends of the data catalog.
+   * Retrieves the storage overview trends of a data catalog.
    * 
    * @param request - GetCatalogSummaryTrendRequest
    * @returns GetCatalogSummaryTrendResponse
@@ -1290,7 +1333,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a temporary access credential (token) for a catalog.
+   * Obtains temporary access credentials for a data lake catalog.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1315,7 +1358,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a temporary access credential (token) for a catalog.
+   * Obtains temporary access credentials for a data lake catalog.
    * @returns GetCatalogTokenResponse
    */
   async getCatalogToken(catalog: string): Promise<$_model.GetCatalogTokenResponse> {
@@ -1405,7 +1448,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an Iceberg database.
+   * Queries the Iceberg database.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1430,7 +1473,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an Iceberg database.
+   * Queries the Iceberg database.
    * @returns GetIcebergNamespaceResponse
    */
   async getIcebergNamespace(catalogId: string, namespace: string): Promise<$_model.GetIcebergNamespaceResponse> {
@@ -1629,7 +1672,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a share.
+   * Retrieves a share.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1654,7 +1697,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a share.
+   * Retrieves a share.
    * @returns GetShareResponse
    */
   async getShare(share: string): Promise<$_model.GetShareResponse> {
@@ -1664,7 +1707,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a table in a data lake.
+   * Retrieves the details of a data table in a data lake.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1689,7 +1732,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a table in a data lake.
+   * Retrieves the details of a data table in a data lake.
    * @returns GetTableResponse
    */
   async getTable(catalogId: string, database: string, table: string): Promise<$_model.GetTableResponse> {
@@ -1699,7 +1742,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the compaction details of a table.
+   * Queries the compaction details of a table.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1724,7 +1767,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the compaction details of a table.
+   * Queries the compaction details of a table.
    * @returns GetTableCompactionResponse
    */
   async getTableCompaction(catalogId: string, database: string, table: string): Promise<$_model.GetTableCompactionResponse> {
@@ -1734,7 +1777,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a table snapshot.
+   * Retrieves a table snapshot.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1759,7 +1802,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a table snapshot.
+   * Retrieves a table snapshot.
    * @returns GetTableSnapshotResponse
    */
   async getTableSnapshot(catalogId: string, database: string, table: string): Promise<$_model.GetTableSnapshotResponse> {
@@ -1814,7 +1857,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a temporary access credential for a data lake table.
+   * Obtains temporary access credentials for a data lake table.
    * 
    * @param request - GetTableTokenRequest
    * @param headers - map
@@ -1847,7 +1890,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtains a temporary access credential for a data lake table.
+   * Obtains temporary access credentials for a data lake table.
    * 
    * @param request - GetTableTokenRequest
    * @returns GetTableTokenResponse
@@ -1904,7 +1947,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the VPC configuration.
+   * Retrieves the VPC configuration.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1929,7 +1972,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Obtain the VPC configuration.
+   * Retrieves the VPC configuration.
    * @returns GetVpcConfigResponse
    */
   async getVpcConfig(): Promise<$_model.GetVpcConfigResponse> {
@@ -1939,7 +1982,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants a role to one or more users.
+   * Grants role permissions to users in batches.
    * 
    * @param request - GrantRoleToUsersRequest
    * @param headers - map
@@ -1976,7 +2019,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants a role to one or more users.
+   * Grants role permissions to users in batches.
    * 
    * @param request - GrantRoleToUsersRequest
    * @returns GrantRoleToUsersResponse
@@ -1988,7 +2031,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of catalogs.
+   * Lists data catalogs.
    * 
    * @param request - ListCatalogsRequest
    * @param headers - map
@@ -2029,7 +2072,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of catalogs.
+   * Lists data catalogs.
    * 
    * @param request - ListCatalogsRequest
    * @returns ListCatalogsResponse
@@ -2041,10 +2084,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of databases in the data lake by using a paged query with paging.
+   * Performs a paged query to retrieve the list of databases in the data lake by using paging.
    * 
    * @remarks
-   * This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+   * This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
    * 
    * @param request - ListDatabaseDetailsRequest
    * @param headers - map
@@ -2089,10 +2132,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of databases in the data lake by using a paged query with paging.
+   * Performs a paged query to retrieve the list of databases in the data lake by using paging.
    * 
    * @remarks
-   * This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+   * This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
    * 
    * @param request - ListDatabaseDetailsRequest
    * @returns ListDatabaseDetailsResponse
@@ -2104,7 +2147,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves databases.
+   * Lists databases.
    * 
    * @param request - ListDatabasesRequest
    * @param headers - map
@@ -2145,7 +2188,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves databases.
+   * Lists databases.
    * 
    * @param request - ListDatabasesRequest
    * @returns ListDatabasesResponse
@@ -2210,7 +2253,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists Iceberg namespaces.
+   * Queries the list of Iceberg databases.
    * 
    * @param request - ListIcebergNamespaceDetailsRequest
    * @param headers - map
@@ -2251,7 +2294,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists Iceberg namespaces.
+   * Queries the list of Iceberg databases.
    * 
    * @param request - ListIcebergNamespaceDetailsRequest
    * @returns ListIcebergNamespaceDetailsResponse
@@ -2312,7 +2355,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the details of Iceberg tables.
+   * Queries the details of Iceberg tables.
    * 
    * @param request - ListIcebergTableDetailsRequest
    * @param headers - map
@@ -2353,7 +2396,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the details of Iceberg tables.
+   * Queries the details of Iceberg tables.
    * 
    * @param request - ListIcebergTableDetailsRequest
    * @returns ListIcebergTableDetailsResponse
@@ -2418,7 +2461,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the partitions of a data table.
+   * Retrieves the list of partitions for a data table.
    * 
    * @param request - ListPartitionsRequest
    * @param headers - map
@@ -2459,7 +2502,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the partitions of a data table.
+   * Retrieves the list of partitions for a data table.
    * 
    * @param request - ListPartitionsRequest
    * @returns ListPartitionsResponse
@@ -2471,7 +2514,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of partitions by their names.
+   * Retrieves a list of partitions by name.
    * 
    * @param request - ListPartitionsByNamesRequest
    * @param headers - map
@@ -2504,7 +2547,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of partitions by their names.
+   * Retrieves a list of partitions by name.
    * 
    * @param request - ListPartitionsByNamesRequest
    * @returns ListPartitionsByNamesResponse
@@ -2516,7 +2559,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the permission information of a specified resource or a specified principal.
+   * Retrieves the permissions for a specified resource or principal.
    * 
    * @param request - ListPermissionsRequest
    * @param headers - map
@@ -2577,7 +2620,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the permission information of a specified resource or a specified principal.
+   * Retrieves the permissions for a specified resource or principal.
    * 
    * @param request - ListPermissionsRequest
    * @returns ListPermissionsResponse
@@ -2589,7 +2632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves shares.
+   * Retrieves a list of provided shares.
    * 
    * @param request - ListProvidedSharesRequest
    * @param headers - map
@@ -2626,7 +2669,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves shares.
+   * Retrieves a list of provided shares.
    * 
    * @param request - ListProvidedSharesRequest
    * @returns ListProvidedSharesResponse
@@ -2638,7 +2681,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves received shares.
+   * Retrieves the list of accepted shares.
    * 
    * @param request - ListReceivedSharesRequest
    * @param headers - map
@@ -2675,7 +2718,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves received shares.
+   * Retrieves the list of accepted shares.
    * 
    * @param request - ListReceivedSharesRequest
    * @returns ListReceivedSharesResponse
@@ -2687,7 +2730,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of receivers.
+   * Retrieves a list of recipients.
    * 
    * @param request - ListReceiversRequest
    * @param headers - map
@@ -2728,7 +2771,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of receivers.
+   * Retrieves a list of recipients.
    * 
    * @param request - ListReceiversRequest
    * @returns ListReceiversResponse
@@ -2740,7 +2783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the users for a role.
+   * Retrieves the list of users for a role.
    * 
    * @param request - ListRoleUsersRequest
    * @param headers - map
@@ -2781,7 +2824,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the users for a role.
+   * Retrieves the list of users for a role.
    * 
    * @param request - ListRoleUsersRequest
    * @returns ListRoleUsersResponse
@@ -2793,7 +2836,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves roles.
+   * Retrieves a list of roles.
    * 
    * @param request - ListRolesRequest
    * @param headers - map
@@ -2834,7 +2877,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves roles.
+   * Retrieves a list of roles.
    * 
    * @param request - ListRolesRequest
    * @returns ListRolesResponse
@@ -2846,7 +2889,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the receivers of a share.
+   * Retrieves the list of receivers in a share.
    * 
    * @param request - ListShareReceiversRequest
    * @param headers - map
@@ -2883,7 +2926,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Gets the receivers of a share.
+   * Retrieves the list of receivers in a share.
    * 
    * @param request - ListShareReceiversRequest
    * @returns ListShareReceiversResponse
@@ -2895,7 +2938,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves shared resources.
+   * Retrieves a list of shared resources.
    * 
    * @param request - ListShareResourcesRequest
    * @param headers - map
@@ -2932,7 +2975,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves shared resources.
+   * Retrieves a list of shared resources.
    * 
    * @param request - ListShareResourcesRequest
    * @returns ListShareResourcesResponse
@@ -2944,7 +2987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a list of table snapshots.
+   * Lists the snapshots of a table.
    * 
    * @param request - ListSnapshotsRequest
    * @param headers - map
@@ -2981,7 +3024,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns a list of table snapshots.
+   * Lists the snapshots of a table.
    * 
    * @param request - ListSnapshotsRequest
    * @returns ListSnapshotsResponse
@@ -2993,7 +3036,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of tables.
+   * Retrieves a list of table details.
    * 
    * @param request - ListTableDetailsRequest
    * @param headers - map
@@ -3042,7 +3085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of tables.
+   * Retrieves a list of table details.
    * 
    * @param request - ListTableDetailsRequest
    * @returns ListTableDetailsResponse
@@ -3054,7 +3097,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of tables.
+   * Retrieves a list of tables in the data lake.
    * 
    * @param request - ListTablesRequest
    * @param headers - map
@@ -3095,7 +3138,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of tables.
+   * Retrieves a list of tables in the data lake.
    * 
    * @param request - ListTablesRequest
    * @returns ListTablesResponse
@@ -3107,7 +3150,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the roles assigned to a user.
+   * Retrieves a list of user roles.
    * 
    * @param request - ListUserRolesRequest
    * @param headers - map
@@ -3148,7 +3191,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the roles assigned to a user.
+   * Retrieves a list of user roles.
    * 
    * @param request - ListUserRolesRequest
    * @returns ListUserRolesResponse
@@ -3217,7 +3260,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the details of one or more views.
+   * Retrieves a list of view details.
    * 
    * @param request - ListViewDetailsRequest
    * @param headers - map
@@ -3258,7 +3301,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the details of one or more views.
+   * Retrieves a list of view details.
    * 
    * @param request - ListViewDetailsRequest
    * @returns ListViewDetailsResponse
@@ -3270,7 +3313,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns the names of views.
+   * Retrieves the list of view names.
    * 
    * @param request - ListViewsRequest
    * @param headers - map
@@ -3311,7 +3354,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Returns the names of views.
+   * Retrieves the list of view names.
    * 
    * @param request - ListViewsRequest
    * @returns ListViewsResponse
@@ -3358,7 +3401,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes a role from one or more users.
+   * Removes multiple users from a role.
    * 
    * @param request - RevokeRoleFromUsersRequest
    * @param headers - map
@@ -3395,7 +3438,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes a role from one or more users.
+   * Removes multiple users from a role.
    * 
    * @param request - RevokeRoleFromUsersRequest
    * @returns RevokeRoleFromUsersResponse
@@ -3615,7 +3658,52 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a DLF role.
+   * Updates the tenant access control settings.
+   * 
+   * @param request - UpdateAccessControlSettingsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAccessControlSettingsResponse
+   */
+  async updateAccessControlSettingsWithOptions(request: $_model.UpdateAccessControlSettingsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAccessControlSettingsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.catalogVisibilityEnabled)) {
+      body["catalogVisibilityEnabled"] = request.catalogVisibilityEnabled;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAccessControlSettings",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/auth/access-control-settings`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.UpdateAccessControlSettingsResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAccessControlSettingsResponse({}));
+  }
+
+  /**
+   * Updates the tenant access control settings.
+   * 
+   * @param request - UpdateAccessControlSettingsRequest
+   * @returns UpdateAccessControlSettingsResponse
+   */
+  async updateAccessControlSettings(request: $_model.UpdateAccessControlSettingsRequest): Promise<$_model.UpdateAccessControlSettingsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAccessControlSettingsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Updates a role.
    * 
    * @param request - UpdateRoleRequest
    * @param headers - map
@@ -3656,7 +3744,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates a DLF role.
+   * Updates a role.
    * 
    * @param request - UpdateRoleRequest
    * @returns UpdateRoleResponse
@@ -3668,7 +3756,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the users for a role.
+   * Updates role users.
    * 
    * @param request - UpdateRoleUsersRequest
    * @param headers - map
@@ -3705,7 +3793,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the users for a role.
+   * Updates role users.
    * 
    * @param request - UpdateRoleUsersRequest
    * @returns UpdateRoleUsersResponse

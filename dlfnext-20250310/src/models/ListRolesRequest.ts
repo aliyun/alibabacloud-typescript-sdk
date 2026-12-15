@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRolesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of results per page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListRolesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token used to retrieve the next page of results. If the response does not return this parameter, pass an empty string ("").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""

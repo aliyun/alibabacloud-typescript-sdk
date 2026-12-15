@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TableCompaction extends $dara.Model {
   /**
    * @remarks
-   * The catalog ID.
+   * The data catalog ID.
    * 
    * @example
    * clg-paimon-xxx
@@ -21,7 +21,7 @@ export class TableCompaction extends $dara.Model {
   cuUsage?: number;
   /**
    * @remarks
-   * The time when the last file was compacted.
+   * The time of the last compacted file.
    * 
    * @example
    * 1759111660075
@@ -34,7 +34,7 @@ export class TableCompaction extends $dara.Model {
   lastCompactedFileTime?: number;
   /**
    * @remarks
-   * The earliest creation time of uncompacted files.
+   * The earliestCreationTime of the currently uncompacted files.
    * 
    * @example
    * 1760321763633
@@ -42,7 +42,7 @@ export class TableCompaction extends $dara.Model {
   latencyFileEarliestTime?: number;
   /**
    * @remarks
-   * The number of Level 0 files.
+   * The number of Level0 files.
    * 
    * @example
    * 1

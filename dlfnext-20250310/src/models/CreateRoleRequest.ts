@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRoleRequest extends $dara.Model {
   /**
    * @remarks
-   * The role description.
+   * The description of the role.
    * 
    * @example
    * role_description
@@ -13,7 +13,7 @@ export class CreateRoleRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The role display name.
+   * The display name of the role.
    * 
    * @example
    * role_display_name
@@ -21,7 +21,7 @@ export class CreateRoleRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The role name.
+   * The name of the role.
    * 
    * @example
    * role_name

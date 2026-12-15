@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVpcConfigResponseBodyTrustedVpcs extends $dara.Model {
   /**
    * @remarks
-   * The time when the VPC was created, in UNIX timestamp milliseconds.
+   * The creation time, in milliseconds since the UNIX epoch.
    * 
    * @example
    * 1744970111419
@@ -13,12 +13,15 @@ export class GetVpcConfigResponseBodyTrustedVpcs extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * List of configuration items.
+   * The list of configuration items.
+   * 
+   * @example
+   * {"key1":"value1","key2":"value2"}
    */
   extendedOptions?: { [key: string]: string };
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * @example
    * vpc-uf67xxxx
@@ -55,7 +58,7 @@ export class GetVpcConfigResponseBodyTrustedVpcs extends $dara.Model {
 export class GetVpcConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * List of trusted VPCs.
+   * The list of trusted VPCs.
    */
   trustedVpcs?: GetVpcConfigResponseBodyTrustedVpcs[];
   static names(): { [key: string]: string } {

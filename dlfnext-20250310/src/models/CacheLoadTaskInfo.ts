@@ -13,7 +13,7 @@ export class CacheLoadTaskInfo extends $dara.Model {
   catalogId?: string;
   /**
    * @remarks
-   * The number of files with completed cache loading.
+   * The number of files for which cache loading is completed.
    * 
    * @example
    * 100
@@ -46,11 +46,14 @@ export class CacheLoadTaskInfo extends $dara.Model {
   /**
    * @remarks
    * The additional parameters.
+   * 
+   * @example
+   * {"key1":"value1","key2":"value2"}
    */
   extraOptions?: { [key: string]: string };
   /**
    * @remarks
-   * The number of files with failed cache loading.
+   * The number of files for which cache loading failed.
    * 
    * @example
    * 0
@@ -58,7 +61,7 @@ export class CacheLoadTaskInfo extends $dara.Model {
   failedFiles?: number;
   /**
    * @remarks
-   * The most recent error message, which is empty when the status is normal.
+   * The most recent error message, which is empty when the task runs normally.
    * 
    * @example
    * null
@@ -114,7 +117,7 @@ export class CacheLoadTaskInfo extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task update time, in milliseconds.
+   * The time when the task was updated, in milliseconds.
    * 
    * @example
    * 1790576746926

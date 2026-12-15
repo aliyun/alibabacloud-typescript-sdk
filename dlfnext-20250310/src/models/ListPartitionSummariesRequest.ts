@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPartitionSummariesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of results per page.
    * 
    * @example
    * 100
@@ -13,7 +13,7 @@ export class ListPartitionSummariesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string ("") or an empty character (\\"\\").
+   * The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""

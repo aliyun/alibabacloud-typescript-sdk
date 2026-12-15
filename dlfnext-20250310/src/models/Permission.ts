@@ -56,6 +56,13 @@ export class Permission extends $dara.Model {
   /**
    * @remarks
    * The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.
+   * 
+   * @example
+   * {
+   *   "phone": {
+   *     "expression": "CONCAT(\"***-**-****\")"
+   *   }
+   * }
    */
   columnMasking?: { [key: string]: ColumnMask };
   /**

@@ -21,7 +21,7 @@ export class IcebergPartitionField extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The source ID.
+   * The ID of the corresponding column.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class IcebergPartitionField extends $dara.Model {
   sourceId?: number;
   /**
    * @remarks
-   * The transformation rule.
+   * The transform rule.
    * 
    * @example
    * day

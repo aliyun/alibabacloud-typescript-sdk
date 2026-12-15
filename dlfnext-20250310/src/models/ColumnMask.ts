@@ -8,7 +8,7 @@ export class ColumnMask extends $dara.Model {
    * The column masking expression.
    * 
    * @example
-   * CONCAT(\\"***-**-****\\")
+   * CONCAT(\"***-**-****\")
    */
   expression?: string;
   /**

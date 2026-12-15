@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListViewsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token to retrieve the next page of results. A null value indicates that this is the last page.
+   * The pagination token used to retrieve the next page of results. A value of null indicates that the current query has reached the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57
@@ -13,7 +13,7 @@ export class ListViewsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * A list of view names.
+   * The list of view names.
    */
   views?: string[];
   static names(): { [key: string]: string } {

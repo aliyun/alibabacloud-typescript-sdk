@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListViewsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return.
+   * The maximum number of records to return for the current request.
    * 
    * @example
    * 1000
@@ -13,7 +13,7 @@ export class ListViewsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If the response does not include this token, pass an empty string ("").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class ListViewsRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The pattern used to filter view names.
+   * The fuzzy match pattern for view names.
    * 
    * @example
    * view%

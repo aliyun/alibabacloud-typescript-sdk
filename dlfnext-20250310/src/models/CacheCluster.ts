@@ -2,12 +2,10 @@
 import * as $dara from '@darabonba/typescript';
 
 
-/**
- */
 export class CacheClusterVSwitches extends $dara.Model {
   /**
    * @remarks
-   * vSwitch ID
+   * The vSwitch ID.
    * 
    * @example
    * vsw-bp1thxw8sgypzj2j*****
@@ -15,7 +13,7 @@ export class CacheClusterVSwitches extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * Instance zone
+   * The zone of the instance.
    * 
    * @example
    * cn-hangzhou-e
@@ -47,7 +45,7 @@ export class CacheClusterVSwitches extends $dara.Model {
 export class CacheCluster extends $dara.Model {
   /**
    * @remarks
-   * Cluster ID
+   * The cluster ID.
    * 
    * @example
    * dc-wqewqr*****
@@ -55,7 +53,7 @@ export class CacheCluster extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * Cluster name
+   * The cluster name.
    * 
    * @example
    * cluster_name
@@ -63,7 +61,7 @@ export class CacheCluster extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * Creation time
+   * The creation time.
    * 
    * @example
    * 1744970111419
@@ -71,7 +69,7 @@ export class CacheCluster extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * Creator name
+   * The name of the creator.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -79,7 +77,7 @@ export class CacheCluster extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * Version of the deployed instance
+   * The deployed instance version.
    * 
    * @example
    * 1.0.0
@@ -87,15 +85,15 @@ export class CacheCluster extends $dara.Model {
   deployInstanceVersion?: string;
   /**
    * @remarks
-   * Deployed options version
+   * The deployed options version.
    * 
    * @example
-   * 1.0.0
+   * 1
    */
   deployOptionsVersion?: number;
   /**
    * @remarks
-   * Milvus Version
+   * The instance version.
    * 
    * @example
    * 1.0.0
@@ -103,29 +101,32 @@ export class CacheCluster extends $dara.Model {
   instanceVersion?: string;
   /**
    * @remarks
-   * Cache cluster configuration
+   * The cache cluster configuration.
+   * 
+   * @example
+   * {"worker.replicas":"2"}
    */
   options?: { [key: string]: string };
   /**
    * @remarks
-   * Options version
+   * The options version.
    * 
    * @example
-   * 1.0.0
+   * 1
    */
   optionsVersion?: number;
   /**
    * @remarks
-   * Cache cluster status. Valid values:
-   * ● NEW: Newly created and not started.
-   * ● STARTING: Starting.
-   * ● START_FAILED: Start failed.
-   * ● RUNNING: Running.
-   * ● PENDING_RESTART: Pending restart.
-   * ● PENDING_TERMINATE: Pending termination.
-   * ● TERMINATING: Terminating.
-   * ● TERMINATE_FAILED: Termination failed.
-   * ● TERMINATED: Terminated.
+   * The cache cluster status. Valid values:
+   * - NEW: The cluster is created but not started.
+   * - STARTING: The cluster is starting.
+   * - START_FAILED: The cluster failed to start.
+   * - RUNNING: The cluster is running.
+   * - PENDING_RESTART: The cluster is pending a restart.
+   * - PENDING_TERMINATE: The cluster is pending termination.
+   * - TERMINATING: The cluster is being terminated.
+   * - TERMINATE_FAILED: The cluster failed to terminate.
+   * - TERMINATED: The cluster is terminated.
    * 
    * @example
    * RUNNING
@@ -133,7 +134,7 @@ export class CacheCluster extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Update time
+   * The update time.
    * 
    * @example
    * 1764555848748
@@ -141,7 +142,7 @@ export class CacheCluster extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * Updater name
+   * The name of the updater.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -149,7 +150,7 @@ export class CacheCluster extends $dara.Model {
   updatedBy?: string;
   /**
    * @remarks
-   * vSwitch list
+   * The list of vSwitches.
    */
   vSwitches?: CacheClusterVSwitches[];
   /**

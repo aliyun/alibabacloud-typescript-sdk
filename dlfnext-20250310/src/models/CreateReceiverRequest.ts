@@ -8,12 +8,12 @@ export class CreateReceiverRequest extends $dara.Model {
    * The comment.
    * 
    * @example
-   * 客户A。
+   * Customer A.
    */
   comment?: string;
   /**
    * @remarks
-   * The name of the receiver.
+   * The name of the recipient.
    * 
    * @example
    * receiver_name
@@ -21,7 +21,7 @@ export class CreateReceiverRequest extends $dara.Model {
   receiverName?: string;
   /**
    * @remarks
-   * The ID of the receiver\\"s account.
+   * The account ID of the recipient.
    * 
    * @example
    * 1111

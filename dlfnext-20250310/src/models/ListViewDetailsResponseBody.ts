@@ -6,7 +6,7 @@ import { View } from "./View";
 export class ListViewDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token for the next page of results. If null is returned, all results have been retrieved.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
    * 
    * @example
    * “”
@@ -14,7 +14,7 @@ export class ListViewDetailsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * A list of views.
+   * The list of views.
    */
   viewDetails?: View[];
   static names(): { [key: string]: string } {

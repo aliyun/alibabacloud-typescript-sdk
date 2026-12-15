@@ -6,12 +6,12 @@ import { Namespace } from "./Namespace";
 export class ListIcebergNamespaceDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The namespaces.
+   * The list of namespaces.
    */
   namespaceDetails?: Namespace[];
   /**
    * @remarks
-   * The token for the next page of results. If this parameter is not returned, all results have been retrieved.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
    * 
    * @example
    * ""

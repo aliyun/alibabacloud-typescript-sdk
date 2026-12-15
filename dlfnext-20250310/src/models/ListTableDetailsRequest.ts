@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTableDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to retrieve in a single request.
+   * The maximum number of records to retrieve at a time.
    * 
    * @example
    * 1000
@@ -13,7 +13,7 @@ export class ListTableDetailsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of data. If the response does not provide this value, pass an empty string ("") or an empty character (\\"\\").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,9 +21,7 @@ export class ListTableDetailsRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The deletion status of the table. Valid values:
-   * - retained: The table is deleted and temporarily stored in the recycle bin.
-   * - active: The table is in a normal state. This is the default value.
+   * The deletion status of the table.
    * 
    * @example
    * active
@@ -31,7 +29,7 @@ export class ListTableDetailsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The fuzzy match pattern for the table name.
+   * The table name pattern for fuzzy matching.
    * 
    * @example
    * table%

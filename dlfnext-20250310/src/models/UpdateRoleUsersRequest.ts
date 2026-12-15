@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateRoleUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource descriptor of the DLF role.
+   * The resource descriptor of a role.
    * 
    * @example
    * acs:dlf::[accountId]:role/role_name
@@ -13,7 +13,7 @@ export class UpdateRoleUsersRequest extends $dara.Model {
   rolePrincipal?: string;
   /**
    * @remarks
-   * The resource descriptors of the users.
+   * The list of resource descriptors for users.
    */
   userPrincipals?: string[];
   static names(): { [key: string]: string } {

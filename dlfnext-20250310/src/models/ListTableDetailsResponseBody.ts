@@ -6,7 +6,7 @@ import { Table } from "./Table";
 export class ListTableDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of data. If null is returned, the current page is the last page of results.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57
@@ -14,7 +14,7 @@ export class ListTableDetailsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The list of tables.
+   * The list of data tables.
    */
   tableDetails?: Table[];
   static names(): { [key: string]: string } {

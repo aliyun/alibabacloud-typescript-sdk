@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetTableTokenRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the access is from a VPC.
+   * Specifies whether the access is over the internal network.
    * 
    * @example
    * true

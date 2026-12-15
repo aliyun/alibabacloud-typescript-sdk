@@ -6,7 +6,7 @@ import { FullInstant } from "./FullInstant";
 export class RollbackTableRequest extends $dara.Model {
   /**
    * @remarks
-   * The details of the instance.
+   * The rollback instance information.
    */
   instant?: FullInstant;
   static names(): { [key: string]: string } {

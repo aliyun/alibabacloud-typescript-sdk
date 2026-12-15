@@ -6,7 +6,7 @@ import { IcebergSnapshot } from "./IcebergSnapshot";
 export class ListIcebergSnapshotsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token for the next page of results. If this parameter is null, all results have been returned.
+   * The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57

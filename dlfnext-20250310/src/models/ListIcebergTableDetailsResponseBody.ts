@@ -6,7 +6,7 @@ import { IcebergTable } from "./IcebergTable";
 export class ListIcebergTableDetailsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token to retrieve the next page of results. If this parameter is null, all results have been returned.
+   * The pagination token used to retrieve the next page of data. A null value indicates that the current query has reached the last page of results.
    * 
    * @example
    * ""
@@ -14,7 +14,7 @@ export class ListIcebergTableDetailsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * A list of data tables.
+   * The list of tables.
    */
   tableDetails?: IcebergTable[];
   static names(): { [key: string]: string } {

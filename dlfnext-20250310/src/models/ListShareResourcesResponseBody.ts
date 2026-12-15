@@ -6,7 +6,7 @@ import { ShareResource } from "./ShareResource";
 export class ListShareResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the catalog.
+   * The ID of the data catalog.
    * 
    * @example
    * clg-paimon-xxxx
@@ -14,7 +14,7 @@ export class ListShareResourcesResponseBody extends $dara.Model {
   catalogId?: string;
   /**
    * @remarks
-   * The token used to page through results. A null value indicates that this is the last page.
+   * The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.
    * 
    * @example
    * ""
@@ -22,7 +22,7 @@ export class ListShareResourcesResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The shared resources.
+   * The list of shared resources.
    */
   shareResources?: ShareResource[];
   static names(): { [key: string]: string } {

@@ -44,7 +44,7 @@ export class FullSchemaChange extends $dara.Model {
    * The key for the configuration. This parameter is required when `action` is `SetOption` or `RemoveOption`.
    * 
    * @example
-   * \\"true\\"
+   * \"true\"
    */
   key?: string;
   /**
@@ -86,7 +86,7 @@ export class FullSchemaChange extends $dara.Model {
    * The value of the configuration. This parameter is required when `action` is `SetOption`.
    * 
    * @example
-   * \\"manifest.delete-file-drop-stats\\"
+   * \"manifest.delete-file-drop-stats\"
    */
   value?: string;
   static names(): { [key: string]: string } {

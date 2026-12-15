@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListFunctionsRequest extends $dara.Model {
   /**
    * @remarks
-   * A pattern to filter function names.
+   * The fuzzy match pattern for the function name.
    * 
    * @example
    * function%
@@ -13,7 +13,7 @@ export class ListFunctionsRequest extends $dara.Model {
   functionNamePattern?: string;
   /**
    * @remarks
-   * The maximum number of records to return in the response.
+   * The maximum number of records to return for the request.
    * 
    * @example
    * 1000
@@ -21,7 +21,7 @@ export class ListFunctionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * A pagination token. Use this token to retrieve the next page of results. Pass an empty string ("") if this parameter is not returned in the response.
+   * The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty string (\"\").
    * 
    * @example
    * ""

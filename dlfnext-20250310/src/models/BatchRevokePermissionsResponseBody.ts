@@ -6,24 +6,23 @@ import { FailurePermission } from "./FailurePermission";
 export class BatchRevokePermissionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * - If success is false, a business error message is returned.
+   * - If success is false, the business error message is returned.
    * 
    * - If success is true, an empty value is returned.
    * 
    * @example
-   * 空
+   * Empty
    */
   errorMessage?: string;
   /**
    * @remarks
-   * The results of permissions that failed to be revoked in batches.
+   * The results of failed batch authorization revocations.
    */
   failurePermissions?: FailurePermission[];
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * 
-   * - true: The API call is successful.
+   * Indicates whether the API call was successful. Valid values:
+   * - true: The API call was successful.
    * - false: The API call failed.
    * 
    * @example

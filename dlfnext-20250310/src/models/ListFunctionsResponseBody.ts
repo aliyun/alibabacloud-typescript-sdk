@@ -10,7 +10,7 @@ export class ListFunctionsResponseBody extends $dara.Model {
   functions?: string[];
   /**
    * @remarks
-   * A pagination token. Use this token to retrieve the next page of results. If this parameter is null, all results have been returned.
+   * The pagination token used to retrieve the next page of data. A null value indicates that the current query returns the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57

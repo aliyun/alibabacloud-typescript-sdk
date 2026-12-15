@@ -13,7 +13,7 @@ export class AlterReceiverRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The name of the sink.
+   * The name of the receiver.
    * 
    * @example
    * receiver_name

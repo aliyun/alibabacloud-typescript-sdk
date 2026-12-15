@@ -21,7 +21,7 @@ export class Partition extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * Indicates whether the tagging is complete.
+   * Indicates whether the marking is completed.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class Partition extends $dara.Model {
   fileSizeInBytes?: number;
   /**
    * @remarks
-   * The creation time of the latest file.
+   * The latest file creation time.
    * 
    * @example
    * 1741701564261
@@ -53,7 +53,10 @@ export class Partition extends $dara.Model {
   lastFileCreationTime?: number;
   /**
    * @remarks
-   * The extension options.
+   * The extended options.
+   * 
+   * @example
+   * {}
    */
   options?: { [key: string]: string };
   /**
@@ -66,7 +69,7 @@ export class Partition extends $dara.Model {
   recordCount?: number;
   /**
    * @remarks
-   * The key-value pairs of the partition values.
+   * The key-value pairs of partition values.
    * 
    * @example
    * {"year":"2025"}
@@ -74,7 +77,7 @@ export class Partition extends $dara.Model {
   spec?: { [key: string]: any };
   /**
    * @remarks
-   * The storage type conversion status.
+   * The storage class transition status.
    * 
    * @example
    * COMPLETE
@@ -82,7 +85,15 @@ export class Partition extends $dara.Model {
   storageAction?: string;
   /**
    * @remarks
-   * The storage type conversion time.
+   * The storage action parameters.
+   * 
+   * @example
+   * {"storage-lifecycle.restore-state.duration-day":"1"}
+   */
+  storageActionParams?: { [key: string]: string };
+  /**
+   * @remarks
+   * The storage class transition time.
    * 
    * @example
    * 1758189669915
@@ -90,12 +101,20 @@ export class Partition extends $dara.Model {
   storageActionTimestamp?: number;
   /**
    * @remarks
-   * The storage type.
+   * The storage class.
    * 
    * @example
    * STANDARD
    */
   storageClass?: string;
+  /**
+   * @remarks
+   * The storage class refresh status.
+   * 
+   * @example
+   * CONFIRMED
+   */
+  storageRefreshStatus?: string;
   /**
    * @remarks
    * The total number of buckets.
@@ -132,8 +151,10 @@ export class Partition extends $dara.Model {
       recordCount: 'recordCount',
       spec: 'spec',
       storageAction: 'storageAction',
+      storageActionParams: 'storageActionParams',
       storageActionTimestamp: 'storageActionTimestamp',
       storageClass: 'storageClass',
+      storageRefreshStatus: 'storageRefreshStatus',
       totalBuckets: 'totalBuckets',
       updatedAt: 'updatedAt',
       updatedBy: 'updatedBy',
@@ -152,8 +173,10 @@ export class Partition extends $dara.Model {
       recordCount: 'number',
       spec: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       storageAction: 'string',
+      storageActionParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       storageActionTimestamp: 'number',
       storageClass: 'string',
+      storageRefreshStatus: 'string',
       totalBuckets: 'number',
       updatedAt: 'number',
       updatedBy: 'string',
@@ -166,6 +189,9 @@ export class Partition extends $dara.Model {
     }
     if(this.spec) {
       $dara.Model.validateMap(this.spec);
+    }
+    if(this.storageActionParams) {
+      $dara.Model.validateMap(this.storageActionParams);
     }
     super.validate();
   }

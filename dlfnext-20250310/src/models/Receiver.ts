@@ -37,7 +37,7 @@ export class Receiver extends $dara.Model {
   receiverName?: string;
   /**
    * @remarks
-   * The receiver\\"s account ID.
+   * The receiver\"s account ID.
    * 
    * @example
    * 1111

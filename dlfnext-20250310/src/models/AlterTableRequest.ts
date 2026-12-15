@@ -6,7 +6,7 @@ import { FullSchemaChange } from "./FullSchemaChange";
 export class AlterTableRequest extends $dara.Model {
   /**
    * @remarks
-   * The changes made to the table.
+   * The list of table change information.
    */
   changes?: FullSchemaChange[];
   static names(): { [key: string]: string } {

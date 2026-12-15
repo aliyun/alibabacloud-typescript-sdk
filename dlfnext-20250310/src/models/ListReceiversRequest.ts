@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListReceiversRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return.
+   * The maximum number of records to return in this request.
    * 
    * @example
    * 1000
@@ -13,7 +13,7 @@ export class ListReceiversRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If the response does not include this token, pass an empty string ("").
+   * The pagination token used to retrieve the next page of data. If the response does not provide a token, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class ListReceiversRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The name of the receiver.
+   * The name of the recipient.
    * 
    * @example
    * receiver_name

@@ -6,7 +6,7 @@ import { Permission } from "./Permission";
 export class ListPermissionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of data. If null is returned, the current page is the last page of results.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57
@@ -14,7 +14,7 @@ export class ListPermissionsResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The permission list.
+   * The list of permissions.
    */
   permissions?: Permission[];
   static names(): { [key: string]: string } {

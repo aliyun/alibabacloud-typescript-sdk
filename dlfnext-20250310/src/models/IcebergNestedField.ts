@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IcebergNestedField extends $dara.Model {
   /**
    * @remarks
-   * The comment for the field.
+   * The comment.
    * 
    * @example
    * desc1
@@ -13,7 +13,7 @@ export class IcebergNestedField extends $dara.Model {
   doc?: string;
   /**
    * @remarks
-   * The field ID.
+   * id
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class IcebergNestedField extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The field name.
+   * The column name.
    * 
    * @example
    * col1
@@ -29,7 +29,7 @@ export class IcebergNestedField extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the field is optional.
+   * Specifies whether the column is optional.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class IcebergNestedField extends $dara.Model {
   optional?: boolean;
   /**
    * @remarks
-   * The field type.
+   * The type.
    * 
    * @example
    * string

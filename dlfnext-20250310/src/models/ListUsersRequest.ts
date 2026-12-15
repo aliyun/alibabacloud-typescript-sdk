@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The maximum number of results per page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListUsersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string ("").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class ListUsersRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The type of the user.
+   * The user type.
    * 
    * @example
    * RAM_USER
@@ -29,7 +29,7 @@ export class ListUsersRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The user name.
+   * The username.
    * 
    * @example
    * user_name

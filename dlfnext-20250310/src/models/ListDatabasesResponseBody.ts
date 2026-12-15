@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListDatabasesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The databases.
+   * The list of databases.
    */
   databases?: string[];
   /**
    * @remarks
-   * The token for the next page of results. A null value indicates that this is the last page.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57

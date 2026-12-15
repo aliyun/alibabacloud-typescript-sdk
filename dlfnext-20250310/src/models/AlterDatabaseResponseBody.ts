@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class AlterDatabaseResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The items that remain unchanged.
+   * The list of missing items.
    */
   missing?: string[];
   /**
    * @remarks
-   * The deleted items.
+   * The list of removals.
    */
   removed?: string[];
   /**
    * @remarks
-   * The updated items.
+   * The list of updates.
    */
   updated?: string[];
   static names(): { [key: string]: string } {

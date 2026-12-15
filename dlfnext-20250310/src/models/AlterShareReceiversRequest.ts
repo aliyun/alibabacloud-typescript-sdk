@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AlterShareReceiversRequest extends $dara.Model {
   /**
    * @remarks
-   * The receivers to add.
+   * The list of added receivers.
    */
   addedReceivers?: string[];
   /**
    * @remarks
-   * The receivers to remove.
+   * The list of removed receivers.
    */
   removedReceivers?: string[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * database_name
@@ -13,7 +13,10 @@ export class CreateDatabaseRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The configuration options.
+   * The list of configuration parameters.
+   * 
+   * @example
+   * {"comment":"Created by test"}
    */
   options?: { [key: string]: string };
   static names(): { [key: string]: string } {

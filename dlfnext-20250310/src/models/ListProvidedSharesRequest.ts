@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProvidedSharesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return.
+   * The maximum number of results to return for the request.
    * 
    * @example
    * 1000
@@ -13,7 +13,7 @@ export class ListProvidedSharesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Use this token to retrieve the next page of results. If this parameter is not returned, pass an empty string ("").
+   * The pagination token that is used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""

@@ -13,7 +13,7 @@ export class ListCatalogsRequest extends $dara.Model {
   catalogNamePattern?: string;
   /**
    * @remarks
-   * The maximum number of records to retrieve at a time.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 1000
@@ -21,7 +21,7 @@ export class ListCatalogsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\\"\\").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""

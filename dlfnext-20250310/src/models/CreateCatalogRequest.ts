@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCatalogRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the catalog is a shared data catalog.
+   * Specifies whether the data catalog is shared.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class CreateCatalogRequest extends $dara.Model {
   isShared?: boolean;
   /**
    * @remarks
-   * The name of the data catalog.
+   * The name.
    * 
    * @example
    * catalog_demo
@@ -22,6 +22,9 @@ export class CreateCatalogRequest extends $dara.Model {
   /**
    * @remarks
    * The configuration parameter struct.
+   * 
+   * @example
+   * {"comment":"Example catalog"}
    */
   options?: { [key: string]: string };
   /**
@@ -34,7 +37,7 @@ export class CreateCatalogRequest extends $dara.Model {
   shareId?: string;
   /**
    * @remarks
-   * The type of the data catalog.
+   * The type.
    * 
    * @example
    * PAIMON

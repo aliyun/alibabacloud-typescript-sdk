@@ -13,7 +13,7 @@ export class AlterShareRequest extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * Specifies whether to enable the write permission for the share.
+   * Specifies whether to enable write permissions for the share.
    * 
    * @example
    * false

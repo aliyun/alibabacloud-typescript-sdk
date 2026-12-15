@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListIcebergTableDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records to return in a single request.
+   * The maximum number of records to retrieve at a time.
    * 
    * @example
    * 1000
@@ -13,7 +13,7 @@ export class ListIcebergTableDetailsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string ("").
+   * The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class ListIcebergTableDetailsRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The pattern to filter table names.
+   * The fuzzy match pattern for table names.
    * 
    * @example
    * table%

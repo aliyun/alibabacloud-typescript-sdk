@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class AlterDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The items to delete.
+   * The list of removals.
    */
   removals?: string[];
   /**
    * @remarks
-   * The items to update.
+   * The list of updates.
+   * 
+   * @example
+   * {"comment":"Updated comment"}
    */
   updates?: { [key: string]: string };
   static names(): { [key: string]: string } {

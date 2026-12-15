@@ -8,12 +8,12 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
    * The description.
    * 
    * @example
-   * 华东 1
+   * East China 1
    */
   description?: string;
   /**
    * @remarks
-   * The region ID.
+   * The name.
    * 
    * @example
    * cn-hangzhou
@@ -24,7 +24,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
    * The display name.
    * 
    * @example
-   * 华东1（杭州）
+   * China (Hangzhou)
    */
   showName?: string;
   /**
@@ -65,7 +65,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The regions.
+   * The list of regions.
    */
   regions?: DescribeRegionsResponseBodyRegions[];
   static names(): { [key: string]: string } {

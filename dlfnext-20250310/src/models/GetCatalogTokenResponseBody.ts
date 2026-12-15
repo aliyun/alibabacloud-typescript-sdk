@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCatalogTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token expiration time.
+   * The expiration time of the temporary access credentials.
    * 
    * @example
    * 1749160909000
@@ -13,7 +13,16 @@ export class GetCatalogTokenResponseBody extends $dara.Model {
   expiresAtMillis?: number;
   /**
    * @remarks
-   * The token for the catalog.
+   * The temporary access credentials for the data catalog.
+   * 
+   * @example
+   * {
+   *   "fs.oss.accessKeyId": "STS.EXAMPLE_AK_ID",
+   *   "fs.oss.accessKeySecret": "EXAMPLE_AK_SECRET",
+   *   "fs.oss.securityToken": "EXAMPLE_STS_TOKEN",
+   *   "fs.oss.endpoint": "oss-cn-hangzhou-internal.aliyuncs.com",
+   *   "fs.oss.bucket.name": "example-bucket"
+   * }
    */
   token?: { [key: string]: string };
   static names(): { [key: string]: string } {

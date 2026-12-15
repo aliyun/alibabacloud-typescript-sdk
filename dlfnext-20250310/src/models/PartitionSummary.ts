@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PartitionSummary extends $dara.Model {
   /**
    * @remarks
-   * The partition creation time.
+   * The creation time of the partition.
    * 
    * @example
    * 1744970111419
@@ -13,7 +13,7 @@ export class PartitionSummary extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * default
@@ -21,7 +21,7 @@ export class PartitionSummary extends $dara.Model {
   databaseName?: string;
   /**
    * @remarks
-   * The last data access time.
+   * The time when the data was last accessed.
    * 
    * @example
    * 1744970111419
@@ -37,7 +37,7 @@ export class PartitionSummary extends $dara.Model {
   lastRequester?: string;
   /**
    * @remarks
-   * The partition name.
+   * The name of the partition.
    * 
    * @example
    * hh=18
@@ -46,11 +46,14 @@ export class PartitionSummary extends $dara.Model {
   /**
    * @remarks
    * The storage action parameters.
+   * 
+   * @example
+   * {"storage-lifecycle.restore-state.duration-day":"1"}
    */
   storageActionParams?: { [key: string]: string };
   /**
    * @remarks
-   * The storage class transition time.
+   * The time when the storage class was changed.
    * 
    * @example
    * 1764556155852
@@ -66,7 +69,7 @@ export class PartitionSummary extends $dara.Model {
   storageClass?: string;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * table_name

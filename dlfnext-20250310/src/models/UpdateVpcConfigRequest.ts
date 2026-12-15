@@ -6,11 +6,14 @@ export class UpdateVpcConfigRequestUpdates extends $dara.Model {
   /**
    * @remarks
    * The list of configuration items.
+   * 
+   * @example
+   * {"key1":"value1","key2":"value2"}
    */
   extendedOptions?: { [key: string]: string };
   /**
    * @remarks
-   * VPC ID。
+   * The VPC ID.
    * 
    * @example
    * vpc-uf67xxxx
@@ -45,7 +48,7 @@ export class UpdateVpcConfigRequestUpdates extends $dara.Model {
 export class UpdateVpcConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of VPC IDs to delete.
+   * The list of VPC IDs to remove.
    */
   removals?: string[];
   /**

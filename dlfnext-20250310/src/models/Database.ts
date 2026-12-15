@@ -21,7 +21,7 @@ export class Database extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * The UUID of the database.
+   * The database UUID.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class Database extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The storage path of the database.
+   * The database storage path.
    * 
    * @example
    * oss://clg-paimon-xxx/db-xxx
@@ -37,7 +37,7 @@ export class Database extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * test_database
@@ -45,12 +45,15 @@ export class Database extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The extension options.
+   * The extended options.
+   * 
+   * @example
+   * {"comment":"Created by test"}
    */
   options?: { [key: string]: string };
   /**
    * @remarks
-   * The owner of the database.
+   * The database owner.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -58,7 +61,7 @@ export class Database extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The status of the database.
+   * The database status.
    * 
    * @example
    * active

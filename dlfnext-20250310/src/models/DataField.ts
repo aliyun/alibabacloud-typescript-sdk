@@ -6,7 +6,7 @@ import { FullDataType } from "./FullDataType";
 export class DataField extends $dara.Model {
   /**
    * @remarks
-   * The column description.
+   * The description of the table field.
    * 
    * @example
    * description
@@ -14,15 +14,15 @@ export class DataField extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The column ID.
+   * The ID of the table field.
    * 
    * @example
-   * 0
+   * 1
    */
   id?: number;
   /**
    * @remarks
-   * The column name.
+   * The name of the table field.
    * 
    * @example
    * order_id
@@ -30,7 +30,7 @@ export class DataField extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The column type.
+   * The type of the table field.
    */
   type?: FullDataType;
   static names(): { [key: string]: string } {

@@ -18,7 +18,7 @@ export class IcebergTableMetadata extends $dara.Model {
   fields?: IcebergNestedField[];
   /**
    * @remarks
-   * The list of field IDs for the Iceberg identifier fields. The array elements are the integer IDs of the identifier fields in the Iceberg schema.
+   * The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.
    */
   identifierFieldIds?: number[];
   /**
@@ -29,6 +29,9 @@ export class IcebergTableMetadata extends $dara.Model {
   /**
    * @remarks
    * The properties.
+   * 
+   * @example
+   * {"write.format.default":"parquet"}
    */
   properties?: { [key: string]: string };
   static names(): { [key: string]: string } {

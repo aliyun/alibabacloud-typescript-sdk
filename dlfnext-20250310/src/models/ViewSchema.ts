@@ -14,7 +14,10 @@ export class ViewSchema extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * Queries for different engines.
+   * The queries for different engines.
+   * 
+   * @example
+   * {"spark":"select id from t1;"}
    */
   dialects?: { [key: string]: string };
   /**
@@ -24,7 +27,10 @@ export class ViewSchema extends $dara.Model {
   fields?: DataField[];
   /**
    * @remarks
-   * The configuration parameters for the view.
+   * The list of configuration parameters for the view.
+   * 
+   * @example
+   * {"k1":"t1"}
    */
   options?: { [key: string]: string };
   /**

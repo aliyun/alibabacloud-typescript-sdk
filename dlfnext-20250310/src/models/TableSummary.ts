@@ -53,7 +53,7 @@ export class TableSummary extends $dara.Model {
   latestSnapshotDataSizeInBytes?: number;
   /**
    * @remarks
-   * The storage size of archive data files.
+   * The storage size of archived data files.
    * 
    * @example
    * 10240
@@ -69,7 +69,7 @@ export class TableSummary extends $dara.Model {
   objTypeColdArchiveSize?: number;
   /**
    * @remarks
-   * The storage size of infrequent access data files.
+   * The storage size of infrequently accessed data files.
    * 
    * @example
    * 10240
@@ -102,11 +102,14 @@ export class TableSummary extends $dara.Model {
   /**
    * @remarks
    * The storage action parameters.
+   * 
+   * @example
+   * {"storage-lifecycle.restore-state.duration-day":"1"}
    */
   storageActionParams?: { [key: string]: string };
   /**
    * @remarks
-   * The storage class transition time.
+   * The storage class conversion time.
    * 
    * @example
    * 1767491579459
@@ -170,7 +173,7 @@ export class TableSummary extends $dara.Model {
   totalFileCount?: number;
   /**
    * @remarks
-   * The table storage capacity, in bytes.
+   * The storage capacity of the table, in bytes.
    * 
    * @example
    * 1024
@@ -194,7 +197,7 @@ export class TableSummary extends $dara.Model {
   totalMetaSizeInBytes?: number;
   /**
    * @remarks
-   * The number of standard or infrequent access partitions that have not been accessed in the last 180 days.
+   * The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
    * 
    * @example
    * 0

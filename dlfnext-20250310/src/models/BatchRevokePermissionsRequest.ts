@@ -6,7 +6,7 @@ import { Permission } from "./Permission";
 export class BatchRevokePermissionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of permissions to be revoked.
+   * The list of authorizations to revoke.
    */
   permissions?: Permission[];
   static names(): { [key: string]: string } {

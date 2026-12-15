@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPermissionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The database name.
+   * The name of the database.
    * 
    * @example
    * database_name
@@ -13,7 +13,7 @@ export class ListPermissionsRequest extends $dara.Model {
   database?: string;
   /**
    * @remarks
-   * The function name.
+   * The name of the function.
    * 
    * @example
    * function_name
@@ -21,7 +21,7 @@ export class ListPermissionsRequest extends $dara.Model {
   function?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of results per page.
    * 
    * @example
    * 1000
@@ -29,7 +29,7 @@ export class ListPermissionsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of data. If the response does not include this token, pass an empty string ("") or an empty character (\\"\\").
+   * The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -55,7 +55,7 @@ export class ListPermissionsRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The data table name.
+   * The name of the table.
    * 
    * @example
    * table_name
@@ -63,7 +63,7 @@ export class ListPermissionsRequest extends $dara.Model {
   table?: string;
   /**
    * @remarks
-   * The view name.
+   * The name of the view.
    * 
    * @example
    * view_name

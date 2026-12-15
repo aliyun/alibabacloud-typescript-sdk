@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Catalog extends $dara.Model {
   /**
    * @remarks
-   * The time when the catalog was created.
+   * The creation time.
    * 
    * @example
    * 1744970111419
@@ -13,7 +13,7 @@ export class Catalog extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The user who created the catalog.
+   * The creator.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -21,7 +21,7 @@ export class Catalog extends $dara.Model {
   createdBy?: string;
   /**
    * @remarks
-   * The ID of the catalog.
+   * The ID of the data catalog.
    * 
    * @example
    * clg-paimon-xxxx
@@ -29,7 +29,7 @@ export class Catalog extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Whether the data catalog is shared.
+   * Indicates whether the data catalog is shared.
    * 
    * @example
    * false
@@ -37,7 +37,7 @@ export class Catalog extends $dara.Model {
   isShared?: boolean;
   /**
    * @remarks
-   * The name of the catalog.
+   * The name of the data catalog.
    * 
    * @example
    * test_catalog
@@ -45,12 +45,15 @@ export class Catalog extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The extension options.
+   * The extended options.
+   * 
+   * @example
+   * {"comment":"Example catalog"}
    */
   options?: { [key: string]: string };
   /**
    * @remarks
-   * The catalog owner.
+   * The owner.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -58,7 +61,7 @@ export class Catalog extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * Share ID.
+   * The share ID.
    * 
    * @example
    * share-xxxx
@@ -66,7 +69,7 @@ export class Catalog extends $dara.Model {
   shareId?: string;
   /**
    * @remarks
-   * The status of the catalog.
+   * The status.
    * 
    * @example
    * NEW
@@ -82,7 +85,7 @@ export class Catalog extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Type.
+   * The type.
    * 
    * @example
    * PAIMON
@@ -90,7 +93,7 @@ export class Catalog extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the catalog was last modified.
+   * The last update time.
    * 
    * @example
    * 1744970111419
@@ -98,7 +101,7 @@ export class Catalog extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The user who last modified the catalog.
+   * The last updater.
    * 
    * @example
    * acs:ram::[accountId]:root

@@ -6,7 +6,7 @@ import { DataField } from "./DataField";
 export class Schema extends $dara.Model {
   /**
    * @remarks
-   * The comment for the table.
+   * The comment information of the table.
    * 
    * @example
    * description
@@ -14,22 +14,25 @@ export class Schema extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * A list of table column definitions.
+   * The list of field definitions for the table.
    */
   fields?: DataField[];
   /**
    * @remarks
-   * A list of table configuration options.
+   * The list of configuration parameters for the table.
+   * 
+   * @example
+   * {"bucket":"5"}
    */
   options?: { [key: string]: string };
   /**
    * @remarks
-   * A list of partition column names.
+   * The list of partition field names for the table.
    */
   partitionKeys?: string[];
   /**
    * @remarks
-   * A list of primary key column names.
+   * The list of primary key field names for the table.
    */
   primaryKeys?: string[];
   static names(): { [key: string]: string } {

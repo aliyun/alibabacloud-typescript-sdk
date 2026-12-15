@@ -5,9 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListIcebergNamespaceDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return on each page.
-   * Default value: 1000.
-   * Maximum value: 1000.
+   * The page size.
+   * Default value:
+   * 	1000
+   * Maximum value:
+   * 	1000
    * 
    * @example
    * 1000
@@ -15,7 +17,7 @@ export class ListIcebergNamespaceDetailsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The namespace name pattern. Supports right-hand fuzzy matching with the percent sign (%).
+   * The SQL-style right fuzzy match pattern for databases. The percent sign (%) is supported.
    * 
    * @example
    * namespace%
@@ -23,7 +25,7 @@ export class ListIcebergNamespaceDetailsRequest extends $dara.Model {
   namespaceNamePattern?: string;
   /**
    * @remarks
-   * The token for the next page of results. If the response does not include this token, pass an empty string ("").
+   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""

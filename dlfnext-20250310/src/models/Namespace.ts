@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Namespace extends $dara.Model {
   /**
    * @remarks
-   * The creation time, represented as a UNIX timestamp in milliseconds.
+   * The creation time, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1741266704867
@@ -13,7 +13,7 @@ export class Namespace extends $dara.Model {
   createdAt?: number;
   /**
    * @remarks
-   * The user who created the namespace.
+   * The creator.
    * 
    * @example
    * acs:ram:1234567:root
@@ -29,7 +29,7 @@ export class Namespace extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The storage path of the namespace.
+   * The namespace storage path.
    * 
    * @example
    * oss://example-bucket/example-namespace/
@@ -37,7 +37,7 @@ export class Namespace extends $dara.Model {
   location?: string;
   /**
    * @remarks
-   * The name of the namespace.
+   * The namespace name.
    * 
    * @example
    * default
@@ -45,7 +45,10 @@ export class Namespace extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The extension options for the namespace.
+   * The namespace extension options.
+   * 
+   * @example
+   * {"owner":"root"}
    */
   options?: { [key: string]: string };
   /**
@@ -58,7 +61,7 @@ export class Namespace extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The update time, represented as a UNIX timestamp in milliseconds.
+   * The update time, specified as a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1741266704867
@@ -66,7 +69,7 @@ export class Namespace extends $dara.Model {
   updatedAt?: number;
   /**
    * @remarks
-   * The user who updated the namespace.
+   * The updater.
    * 
    * @example
    * acs:ram:1045689747920334:root

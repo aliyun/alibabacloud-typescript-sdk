@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRegionStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether DLF\\"s service-linked role has been created.
+   * Indicates whether DLF\"s service-linked role has been created.
    * 
    * @example
    * true

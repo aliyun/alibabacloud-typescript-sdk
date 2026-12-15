@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDatabaseDetailsRequest extends $dara.Model {
   /**
    * @remarks
-   * The SQL-style right fuzzy match pattern for database names. The percent sign (%) is supported.
+   * The SQL-style right fuzzy match pattern for database names. The percent sign (%) wildcard is supported.
    * 
    * @example
    * database%
@@ -13,11 +13,7 @@ export class ListDatabaseDetailsRequest extends $dara.Model {
   databaseNamePattern?: string;
   /**
    * @remarks
-   * The page size.
-   * Default value:
-   * 	1000
-   * Maximum value:
-   * 	1000
+   * The number of entries per page. Default value: 1000. Maximum value: 1000.
    * 
    * @example
    * 1000
@@ -25,7 +21,7 @@ export class ListDatabaseDetailsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\\"\\").
+   * The pagination token used to obtain the next page of results. If no token is returned in the response, pass an empty string ("").
    * 
    * @example
    * ""
@@ -33,7 +29,7 @@ export class ListDatabaseDetailsRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The filter for the database deletion status. active indicates a normal database, and retained indicates a soft-deleted database that is still retained in the recycle bin.
+   * The deletion status filter for databases. Valid values: active: normal databases. retained: soft-deleted databases that are still retained in the recycle bin.
    * 
    * @example
    * active

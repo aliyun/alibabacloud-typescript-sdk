@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRoleUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of results per page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListRoleUsersRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token to retrieve the next page of results. If the response does not return a token, pass an empty string ("").
+   * The pagination token used to retrieve the next page of results. If no token is returned in the response, pass an empty string ("") or an empty character (\"\").
    * 
    * @example
    * ""
@@ -21,7 +21,7 @@ export class ListRoleUsersRequest extends $dara.Model {
   pageToken?: string;
   /**
    * @remarks
-   * The resource descriptor for the DLF role.
+   * The resource descriptor of the role.
    * 
    * @example
    * acs:dlf::[accountId]:role/role_name

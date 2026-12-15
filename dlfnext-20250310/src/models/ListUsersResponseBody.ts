@@ -6,7 +6,7 @@ import { User } from "./User";
 export class ListUsersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token used to retrieve the next page of results. A null value indicates that this is the last page of results.
+   * The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
    * 
    * @example
    * E8ABEB1C3DB893D16576269017992F57
@@ -14,7 +14,7 @@ export class ListUsersResponseBody extends $dara.Model {
   nextPageToken?: string;
   /**
    * @remarks
-   * The users.
+   * The list of user information.
    */
   users?: User[];
   static names(): { [key: string]: string } {

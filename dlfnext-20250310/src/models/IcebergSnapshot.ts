@@ -70,6 +70,9 @@ export class IcebergSnapshot extends $dara.Model {
   /**
    * @remarks
    * The summary.
+   * 
+   * @example
+   * {"operation":"append","total-records":"3"}
    */
   summary?: { [key: string]: string };
   /**

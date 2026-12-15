@@ -21,7 +21,7 @@ export class CreateShareRequest extends $dara.Model {
   enableWrite?: boolean;
   /**
    * @remarks
-   * The share name.
+   * The name of the share.
    * 
    * This parameter is required.
    * 

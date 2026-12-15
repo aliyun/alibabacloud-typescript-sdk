@@ -32,6 +32,14 @@ export class Function extends $dara.Model {
   /**
    * @remarks
    * The function metadata definitions.
+   * 
+   * @example
+   * {
+   *   "star_rocks": {
+   *     "type": "sql",
+   *     "definition": "x * y"
+   *   }
+   * }
    */
   definitions?: { [key: string]: FunctionDefinition };
   /**
@@ -52,7 +60,7 @@ export class Function extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The field input parameters.
+   * The input parameters.
    */
   inputParams?: DataField[];
   /**
@@ -66,6 +74,9 @@ export class Function extends $dara.Model {
   /**
    * @remarks
    * The extension options.
+   * 
+   * @example
+   * {"version":"1.0"}
    */
   options?: { [key: string]: string };
   /**

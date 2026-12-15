@@ -28,7 +28,7 @@ export class Table extends $dara.Model {
   icebergTableMetadata?: IcebergTableMetadata;
   /**
    * @remarks
-   * The table UUID.
+   * The UUID of the table.
    * 
    * @example
    * 1
@@ -44,7 +44,7 @@ export class Table extends $dara.Model {
   isExternal?: boolean;
   /**
    * @remarks
-   * The table name.
+   * The name of the table.
    * 
    * @example
    * table_test
@@ -52,7 +52,7 @@ export class Table extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The table owner.
+   * The owner of the table.
    * 
    * @example
    * acs:ram::[accountId]:root
@@ -60,7 +60,7 @@ export class Table extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The table path.
+   * The path of the table.
    * 
    * @example
    * oss://clg-paimon-xxx/db-xxx/tbl-xxxx
@@ -73,7 +73,7 @@ export class Table extends $dara.Model {
   schema?: Schema;
   /**
    * @remarks
-   * The table schema ID.
+   * The ID of the table schema information.
    * 
    * @example
    * 1
@@ -97,7 +97,15 @@ export class Table extends $dara.Model {
   storageAction?: string;
   /**
    * @remarks
-   * The storage class transition time.
+   * The parameters for the storage action.
+   * 
+   * @example
+   * {"storage-lifecycle.restore-state.duration-day":"1"}
+   */
+  storageActionParams?: { [key: string]: string };
+  /**
+   * @remarks
+   * The time of the storage class transition.
    * 
    * @example
    * 1764556155852
@@ -111,6 +119,14 @@ export class Table extends $dara.Model {
    * STANDARD
    */
   storageClass?: string;
+  /**
+   * @remarks
+   * The refresh status of the storage class.
+   * 
+   * @example
+   * CONFIRMED
+   */
+  storageRefreshStatus?: string;
   /**
    * @remarks
    * The type.
@@ -149,8 +165,10 @@ export class Table extends $dara.Model {
       schemaId: 'schemaId',
       status: 'status',
       storageAction: 'storageAction',
+      storageActionParams: 'storageActionParams',
       storageActionTimestamp: 'storageActionTimestamp',
       storageClass: 'storageClass',
+      storageRefreshStatus: 'storageRefreshStatus',
       type: 'type',
       updatedAt: 'updatedAt',
       updatedBy: 'updatedBy',
@@ -171,8 +189,10 @@ export class Table extends $dara.Model {
       schemaId: 'number',
       status: 'string',
       storageAction: 'string',
+      storageActionParams: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       storageActionTimestamp: 'number',
       storageClass: 'string',
+      storageRefreshStatus: 'string',
       type: 'string',
       updatedAt: 'number',
       updatedBy: 'string',
@@ -185,6 +205,9 @@ export class Table extends $dara.Model {
     }
     if(this.schema && typeof (this.schema as any).validate === 'function') {
       (this.schema as any).validate();
+    }
+    if(this.storageActionParams) {
+      $dara.Model.validateMap(this.storageActionParams);
     }
     super.validate();
   }

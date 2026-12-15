@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RevokeRoleFromUsersRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource descriptor for the DLF role.
+   * The resource descriptor of the role.
    * 
    * @example
    * acs:dlf::[accountId]:role/role_name
@@ -13,7 +13,7 @@ export class RevokeRoleFromUsersRequest extends $dara.Model {
   rolePrincipal?: string;
   /**
    * @remarks
-   * The resource descriptors for the users.
+   * The list of resource descriptors for users.
    */
   userPrincipals?: string[];
   static names(): { [key: string]: string } {
