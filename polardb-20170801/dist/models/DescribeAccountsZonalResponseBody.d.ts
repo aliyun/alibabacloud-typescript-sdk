@@ -40,7 +40,7 @@ export declare class DescribeAccountsZonalResponseBodyAccounts extends $dara.Mod
      * @remarks
      * The lock status of the account. Valid values:
      *
-     * - UnLock: The account is not locked.
+     * - UnLock: The account is unlocked.
      *
      * - Lock: The account is locked.
      *
@@ -58,7 +58,7 @@ export declare class DescribeAccountsZonalResponseBodyAccounts extends $dara.Mod
     accountName?: string;
     /**
      * @remarks
-     * The expiration time of the password.
+     * The password validity period of the account. A value of `undefined` indicates that no validity period is set, `infinity` indicates that the password never expires, and `-infinity` indicates that the password has expired. If a specific expiration time is set, a UTC time string in ISO 8601 format (`YYYY-MM-DDThh:mm:ssZ`) is returned instead of a timestamp.
      *
      * @example
      * undefined
@@ -68,11 +68,11 @@ export declare class DescribeAccountsZonalResponseBodyAccounts extends $dara.Mod
      * @remarks
      * The status of the account. Valid values:
      *
-     * - Creating: The account is being created.
+     * Creating: The account is being created.
      *
-     * - Available: The account is available.
+     * Available: The account is available.
      *
-     * - Deleting: The account is being deleted.
+     * Deleting: The account is being deleted.
      *
      * @example
      * Available
@@ -124,7 +124,7 @@ export declare class DescribeAccountsZonalResponseBody extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.
+     * The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
      *
      * @example
      * 212db86sca4384811e0b5e8707e******
@@ -140,7 +140,7 @@ export declare class DescribeAccountsZonalResponseBody extends $dara.Model {
     pageNumber?: number;
     /**
      * @remarks
-     * The number of entries on the current page.
+     * The number of entries returned on the current page.
      *
      * @example
      * 1

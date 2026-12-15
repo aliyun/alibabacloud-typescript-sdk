@@ -2,9 +2,9 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeBackupLogDownloadLinksRequest extends $dara.Model {
     /**
      * @remarks
-     * The physical log backup IDs.
+     * The redo log backup IDs.
      *
-     * > Call DescribeBackupLogs to obtain valid IDs. This parameter is required when you call the operation. If you omit this parameter, the InvalidArchiveLogIds.Malformed error (HTTP 400) is returned.
+     * > First, invoke DescribeBackupLogs to obtain valid IDs. This parameter is required when you invoke the operation. If you omit this parameter, the InvalidArchiveLogIds.Malformed error (HTTP 400) is returned.
      *
      * @example
      * 78167430
@@ -22,7 +22,7 @@ export declare class DescribeBackupLogDownloadLinksRequest extends $dara.Model {
     DBClusterId?: string;
     /**
      * @remarks
-     * The validity period of the download link, in hours. Valid values: 1 to 596523.
+     * The validity period of the download URLs, in hours. Valid values: 1 to 596523.
      *
      * @example
      * 3

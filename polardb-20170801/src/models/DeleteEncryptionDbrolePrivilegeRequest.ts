@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEncryptionDBRolePrivilegeRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
-   * 
-   * > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters in your account, such as the cluster ID.
+   * The ID of the cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, such as the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -21,7 +20,7 @@ export class DeleteEncryptionDBRolePrivilegeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the role permission.
+   * The names of the role privileges.
    * 
    * @example
    * test

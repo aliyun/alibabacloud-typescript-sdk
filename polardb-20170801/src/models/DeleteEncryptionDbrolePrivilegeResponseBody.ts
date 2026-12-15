@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEncryptionDBRolePrivilegeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
+   * The ID of the cluster.
    * 
    * @example
    * pc-**************
@@ -14,8 +14,7 @@ export class DeleteEncryptionDBRolePrivilegeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The message returned for the request.
-   * 
-   * > If the request is successful, `Successful` is returned. If the request fails, an error message is returned, such as an error code.
+   * > If the request succeeds, this parameter returns `Successful`. If the request fails, an error message is returned, such as an error code.
    * 
    * @example
    * Successful
@@ -23,7 +22,7 @@ export class DeleteEncryptionDBRolePrivilegeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 24A1990B-4F6E-482B-B8CB-75C612******
@@ -31,9 +30,9 @@ export class DeleteEncryptionDBRolePrivilegeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
+   * Indicates whether the request succeeded. Valid values:
    * 
-   * - **true**: The request was successful.
+   * - **true**: The request succeeded.
    * 
    * - **false**: The request failed.
    * 

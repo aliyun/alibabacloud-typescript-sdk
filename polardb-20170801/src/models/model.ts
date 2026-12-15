@@ -213,6 +213,7 @@ export { DescribeDBClusterAttributeResponseBodyTags } from './DescribeDbclusterA
 export { DescribeDBClusterAvailableResourcesResponseBodyAvailableZonesSupportedEnginesAvailableResources } from './DescribeDbclusterAvailableResourcesResponseBody';
 export { DescribeDBClusterAvailableResourcesResponseBodyAvailableZonesSupportedEngines } from './DescribeDbclusterAvailableResourcesResponseBody';
 export { DescribeDBClusterAvailableResourcesResponseBodyAvailableZones } from './DescribeDbclusterAvailableResourcesResponseBody';
+export { DescribeDBClusterBranchesResponseBodyItems } from './DescribeDbclusterBranchesResponseBody';
 export { DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList } from './DescribeDbclusterEncryptionKeyResponseBody';
 export { DescribeDBClusterEndpointsResponseBodyItemsAddressItems } from './DescribeDbclusterEndpointsResponseBody';
 export { DescribeDBClusterEndpointsResponseBodyItems } from './DescribeDbclusterEndpointsResponseBody';
@@ -1238,6 +1239,9 @@ export { DescribeDBClusterAuditLogCollectorResponse } from './DescribeDbclusterA
 export { DescribeDBClusterAvailableResourcesRequest } from './DescribeDbclusterAvailableResourcesRequest';
 export { DescribeDBClusterAvailableResourcesResponseBody } from './DescribeDbclusterAvailableResourcesResponseBody';
 export { DescribeDBClusterAvailableResourcesResponse } from './DescribeDbclusterAvailableResourcesResponse';
+export { DescribeDBClusterBranchesRequest } from './DescribeDbclusterBranchesRequest';
+export { DescribeDBClusterBranchesResponseBody } from './DescribeDbclusterBranchesResponseBody';
+export { DescribeDBClusterBranchesResponse } from './DescribeDbclusterBranchesResponse';
 export { DescribeDBClusterConnectivityRequest } from './DescribeDbclusterConnectivityRequest';
 export { DescribeDBClusterConnectivityResponseBody } from './DescribeDbclusterConnectivityResponseBody';
 export { DescribeDBClusterConnectivityResponse } from './DescribeDbclusterConnectivityResponse';

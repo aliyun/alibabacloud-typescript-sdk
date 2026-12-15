@@ -10629,7 +10629,7 @@ class Client extends openapi_core_1.default {
         return await this.describeAccountsWithOptions(request, runtime);
     }
     /**
-     * Queries the list of PolarDB edge clusters.
+     * Queries the list of PolarDB on ENS clusters.
      *
      * @param request - DescribeAccountsZonalRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -10688,7 +10688,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DescribeAccountsZonalResponse({}));
     }
     /**
-     * Queries the list of PolarDB edge clusters.
+     * Queries the list of PolarDB on ENS clusters.
      *
      * @param request - DescribeAccountsZonalRequest
      * @returns DescribeAccountsZonalResponse
@@ -12814,10 +12814,10 @@ class Client extends openapi_core_1.default {
         return await this.describeAvailableModelsWithOptions(request, runtime);
     }
     /**
-     * Queries the download links for physical log backups.
+     * Queries the download URLs for redo log backups.
      *
      * @remarks
-     * Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+     * Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
      *
      * @param request - DescribeBackupLogDownloadLinksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -12852,10 +12852,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.DescribeBackupLogDownloadLinksResponse({}));
     }
     /**
-     * Queries the download links for physical log backups.
+     * Queries the download URLs for redo log backups.
      *
      * @remarks
-     * Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+     * Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
      *
      * @param request - DescribeBackupLogDownloadLinksRequest
      * @returns DescribeBackupLogDownloadLinksResponse
@@ -14173,6 +14173,54 @@ class Client extends openapi_core_1.default {
     async describeDBClusterAvailableResources(request) {
         let runtime = new $dara.RuntimeOptions({});
         return await this.describeDBClusterAvailableResourcesWithOptions(request, runtime);
+    }
+    /**
+     * Queries the branch status and branch list of a PolarDB for MySQL cluster.
+     *
+     * @param request - DescribeDBClusterBranchesRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns DescribeDBClusterBranchesResponse
+     */
+    async describeDBClusterBranchesWithOptions(request, runtime) {
+        request.validate();
+        let query = {};
+        if (!$dara.isNull(request.DBClusterId)) {
+            query["DBClusterId"] = request.DBClusterId;
+        }
+        if (!$dara.isNull(request.pageNumber)) {
+            query["PageNumber"] = request.pageNumber;
+        }
+        if (!$dara.isNull(request.pageSize)) {
+            query["PageSize"] = request.pageSize;
+        }
+        if (!$dara.isNull(request.statusOnly)) {
+            query["StatusOnly"] = request.statusOnly;
+        }
+        let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
+            query: openapi_core_2.OpenApiUtil.query(query),
+        });
+        let params = new openapi_core_2.$OpenApiUtil.Params({
+            action: "DescribeDBClusterBranches",
+            version: "2017-08-01",
+            protocol: "HTTPS",
+            pathname: "/",
+            method: "POST",
+            authType: "AK",
+            style: "RPC",
+            reqBodyType: "formData",
+            bodyType: "json",
+        });
+        return $dara.cast(await this.callApi(params, req, runtime), new $_model.DescribeDBClusterBranchesResponse({}));
+    }
+    /**
+     * Queries the branch status and branch list of a PolarDB for MySQL cluster.
+     *
+     * @param request - DescribeDBClusterBranchesRequest
+     * @returns DescribeDBClusterBranchesResponse
+     */
+    async describeDBClusterBranches(request) {
+        let runtime = new $dara.RuntimeOptions({});
+        return await this.describeDBClusterBranchesWithOptions(request, runtime);
     }
     /**
      * Checks whether a database cluster is accessible from a source IP address.

@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem extends $dara.Model {
     /**
      * @remarks
-     * The physical backup log ID.
+     * The redo log backup ID.
      *
      * @example
      * 78167430
@@ -10,7 +10,7 @@ export declare class DescribeBackupLogDownloadLinksResponseBodyBackupLogDownload
     backupLogId?: string;
     /**
      * @remarks
-     * The Internet download link for the physical backup log.
+     * The public download URL of the redo log backup.
      */
     downloadLink?: string;
     /**
@@ -23,12 +23,12 @@ export declare class DescribeBackupLogDownloadLinksResponseBodyBackupLogDownload
     errorCode?: string;
     /**
      * @remarks
-     * The internal network download link for the physical backup log.
+     * The internal network download URL of the redo log backup.
      */
     intranetDownloadLink?: string;
     /**
      * @remarks
-     * The expiration time of the download link. The time is displayed in UTC.
+     * The expiration time of the download URL. The time is displayed in UTC.
      *
      * @example
      * 2026-10-23T03:00:00Z
@@ -56,7 +56,7 @@ export declare class DescribeBackupLogDownloadLinksResponseBodyBackupLogDownload
 export declare class DescribeBackupLogDownloadLinksResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The physical log backup details.
+     * The redo log backup details.
      */
     backupLogDownloadLinkItem?: DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem[];
     /**
