@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Ticket extends $dara.Model {
   /**
    * @remarks
-   * The UID of the caller when the ticket was created.
+   * The UID at the time of ticket creation.
    * 
    * @example
    * 1000000000
@@ -13,7 +13,7 @@ export class Ticket extends $dara.Model {
   callerUid?: number;
   /**
    * @remarks
-   * The time when the ticket was created.
+   * The ticket creation time.
    * 
    * @example
    * 2023-09-06 14:57:07
@@ -21,7 +21,7 @@ export class Ticket extends $dara.Model {
   createDate?: string;
   /**
    * @remarks
-   * The expiration time of the ticket, in seconds.
+   * The ticket expiration time in seconds.
    * 
    * @example
    * 100
@@ -29,7 +29,7 @@ export class Ticket extends $dara.Model {
   expirationTime?: number;
   /**
    * @remarks
-   * The expiration time of the ticket.
+   * The ticket expiration time.
    * 
    * @example
    * 2023-09-06 14:58:07
@@ -53,7 +53,7 @@ export class Ticket extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The maximum number of times the ticket can be used.
+   * The maximum ticket usage count.
    * 
    * @example
    * 1
@@ -61,7 +61,7 @@ export class Ticket extends $dara.Model {
   number?: number;
   /**
    * @remarks
-   * The target to which the ticket is shared.
+   * The sharing target.
    * 
    * @example
    * {"type":"aliyun","ids":[1,2]}
@@ -72,7 +72,7 @@ export class Ticket extends $dara.Model {
    * ticket
    * 
    * @example
-   * xxxxx
+   * test1111
    */
   ticket?: string;
   /**
@@ -80,7 +80,7 @@ export class Ticket extends $dara.Model {
    * The unique ID of the ticket.
    * 
    * @example
-   * xxxxx
+   * dasdqwf3213
    */
   ticketId?: string;
   /**
@@ -93,7 +93,7 @@ export class Ticket extends $dara.Model {
   usedNumber?: number;
   /**
    * @remarks
-   * Indicates whether the ticket is disabled.
+   * Indicates whether the ticket is prohibited.
    * 
    * @example
    * false

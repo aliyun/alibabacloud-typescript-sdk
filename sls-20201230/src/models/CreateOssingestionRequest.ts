@@ -14,10 +14,10 @@ export class CreateOSSIngestionRequest extends $dara.Model {
   configuration?: OSSIngestionConfiguration;
   /**
    * @remarks
-   * The job description.
+   * The description of the job.
    * 
    * @example
-   * Task description
+   * Job description
    */
   description?: string;
   /**
@@ -27,20 +27,17 @@ export class CreateOSSIngestionRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * OSS import
+   * OSS Import
    */
   displayName?: string;
   /**
    * @remarks
-   * The job name. The naming conventions are as follows:
+   * The name of the job. The name must meet the following requirements:
    * 
-   * The job name must be unique within the project.
-   * 
-   * - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * 
-   * - The name must start and end with a lowercase letter or a digit.
-   * 
-   * - The name must be 2 to 64 characters in length.
+   * * The name must be unique within the same project.
+   * * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * * The name must start and end with a lowercase letter or a digit.
+   * * The name must be 4 to 64 characters in length.
    * 
    * This parameter is required.
    * 
@@ -50,7 +47,7 @@ export class CreateOSSIngestionRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The scheduling configuration. This parameter is optional. To meet specific timing requirements, such as importing data at 8:00 AM every Monday, use a cron expression.
+   * The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.
    */
   schedule?: Schedule;
   static names(): { [key: string]: string } {

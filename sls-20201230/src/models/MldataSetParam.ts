@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MLDataSetParam extends $dara.Model {
   /**
    * @remarks
-   * The creator.
+   * The creator of the dataset.
    * 
    * @example
    * sls-console
@@ -21,7 +21,7 @@ export class MLDataSetParam extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The type of the data.
+   * The data type.
    * 
    * @example
    * Metric
@@ -40,12 +40,12 @@ export class MLDataSetParam extends $dara.Model {
    * The description of the dataset.
    * 
    * @example
-   * 数据集A
+   * Dataset A
    */
   description?: string;
   /**
    * @remarks
-   * The ID of the tag system that corresponds to the dataset.
+   * The ID of the label system corresponding to the dataset.
    * 
    * @example
    * a191ae4ca615b0ccb93c211fc8a998af
@@ -69,7 +69,7 @@ export class MLDataSetParam extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The configuration type of the tag table.
+   * The configuration type of the label table.
    * 
    * @example
    * Metric.ShapeClassification.AnomalyDetection

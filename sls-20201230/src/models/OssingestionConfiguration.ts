@@ -6,7 +6,7 @@ import { OSSIngestionConfigurationSource } from "./OssingestionConfigurationSour
 export class OSSIngestionConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The Logstore.
+   * logstore
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class OSSIngestionConfiguration extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The source that you specify for the configurations of the OSS data import job.
+   * The OSS import configuration.
    * 
    * This parameter is required.
    */

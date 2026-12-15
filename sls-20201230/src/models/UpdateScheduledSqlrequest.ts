@@ -7,14 +7,14 @@ import { Schedule } from "./Schedule";
 export class UpdateScheduledSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The task configuration.
+   * The configuration of the job.
    * 
    * This parameter is required.
    */
   configuration?: ScheduledSQLConfiguration;
   /**
    * @remarks
-   * The description of the task.
+   * The description of the job.
    * 
    * @example
    * Update scheduled SQL task
@@ -22,7 +22,7 @@ export class UpdateScheduledSQLRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The display name of the task.
+   * The display name of the job.
    * 
    * This parameter is required.
    * 
@@ -32,7 +32,7 @@ export class UpdateScheduledSQLRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The scheduling configuration of the task.
+   * The scheduling configuration of the job.
    * 
    * This parameter is required.
    */

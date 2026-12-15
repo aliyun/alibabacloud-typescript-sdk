@@ -6,7 +6,7 @@ import { Alert } from "./Alert";
 export class ListAlertsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of alerts returned in the current response.
+   * The number of alert rules returned in the current response.
    * 
    * @example
    * 10
@@ -19,7 +19,7 @@ export class ListAlertsResponseBody extends $dara.Model {
   results?: Alert[];
   /**
    * @remarks
-   * The total number of alerts in the project.
+   * The total number of alert rules in the project.
    * 
    * @example
    * 80

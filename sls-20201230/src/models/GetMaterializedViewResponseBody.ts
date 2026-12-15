@@ -13,7 +13,7 @@ export class GetMaterializedViewResponseBodyStatusStats extends $dara.Model {
   hits?: number;
   /**
    * @remarks
-   * The top 3 most frequently accelerated SQL statements by the materialized view.
+   * The top three SQL statements that are most frequently accelerated by the materialized view.
    * 
    * @example
    * []
@@ -48,15 +48,17 @@ export class GetMaterializedViewResponseBodyStatusStats extends $dara.Model {
 export class GetMaterializedViewResponseBodyStatus extends $dara.Model {
   /**
    * @remarks
-   * The error message from the last execution of the materialized view.
+   * The last error that occurred during the execution of the materialized view.
    * 
    * @example
-   * column \\"value\\" not defined
+   * column \"value\" not defined
    */
   lastRunError?: string;
   /**
    * @remarks
-   * The time when the materialized view was last executed.
+   * The last time the materialized view was executed.
+   * 
+   * The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1787647228
@@ -64,7 +66,7 @@ export class GetMaterializedViewResponseBodyStatus extends $dara.Model {
   lastRunTime?: number;
   /**
    * @remarks
-   * The latest position up to which the materialized view has processed data.
+   * The latest position of the data processed by the materialized view.
    * 
    * @example
    * 1787647228
@@ -111,7 +113,7 @@ export class GetMaterializedViewResponseBodyStatus extends $dara.Model {
 export class GetMaterializedViewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The aggregation interval of the materialized view results, in minutes.
+   * The result aggregation interval of the materialized view.
    * 
    * @example
    * 5
@@ -121,13 +123,15 @@ export class GetMaterializedViewResponseBody extends $dara.Model {
    * @remarks
    * The time when the materialized view was created.
    * 
+   * The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+   * 
    * @example
    * 1722411060
    */
   createTime?: number;
   /**
    * @remarks
-   * Indicates whether the materialized view is enabled.
+   * Indicates whether the materialized view is activated.
    * 
    * @example
    * false
@@ -135,7 +139,7 @@ export class GetMaterializedViewResponseBody extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The Logstore from which the materialized view sources its data.
+   * The Logstore that serves as the data source for the materialized view.
    * 
    * @example
    * ali-test-logstore
@@ -159,7 +163,7 @@ export class GetMaterializedViewResponseBody extends $dara.Model {
   originalSql?: string;
   /**
    * @remarks
-   * The number of shards used by the Logstore that stores the materialized view data.
+   * The number of shards used by the Logstore that stores the materialized view.
    * 
    * @example
    * 2
@@ -167,7 +171,9 @@ export class GetMaterializedViewResponseBody extends $dara.Model {
   shardCount?: number;
   /**
    * @remarks
-   * The time from which the materialized view starts processing data.
+   * The time point from which the materialized view starts processing data.
+   * 
+   * The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1448748198
@@ -183,7 +189,7 @@ export class GetMaterializedViewResponseBody extends $dara.Model {
   status?: GetMaterializedViewResponseBodyStatus;
   /**
    * @remarks
-   * The number of days that the materialized view results are retained.
+   * The retention period of the materialized view results, in days.
    * 
    * @example
    * 1

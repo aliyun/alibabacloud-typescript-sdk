@@ -6,7 +6,7 @@ import { MLDataParam } from "./MldataParam";
 export class ListAnnotationDataResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of data records.
+   * The list of returned data.
    */
   data?: MLDataParam[];
   /**

@@ -7,26 +7,32 @@ import { Schedule } from "./Schedule";
 export class UpdateAzureBlobIngestionRequest extends $dara.Model {
   /**
    * @remarks
-   * The updated configuration for the Azure Blob ingestion task.
+   * The Azure Blob ingestion configuration.
    * 
    * This parameter is required.
    */
   configuration?: AzureBlobIngestionConfiguration;
   /**
    * @remarks
-   * The updated description for the Azure Blob ingestion task.
+   * The description of the task.
+   * 
+   * @example
+   * test
    */
   description?: string;
   /**
    * @remarks
-   * The updated display name for the Azure Blob ingestion task.
+   * The display name of the Azure Blob task.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * my-azure-blob-job
    */
   displayName?: string;
   /**
    * @remarks
-   * The updated ingestion schedule.
+   * The scheduling type. This parameter is not required by default.
    */
   schedule?: Schedule;
   static names(): { [key: string]: string } {

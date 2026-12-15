@@ -6,7 +6,7 @@ export class PullLogsHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The compression format of the data that the server returns. Only the lz4 format is supported.
+   * The expected compression format of the data returned by the server. The value lz4 is supported.
    * 
    * @example
    * lz4

@@ -6,7 +6,7 @@ import { ScheduledSQL } from "./ScheduledSql";
 export class ListScheduledSQLsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of scheduled query jobs returned in the current response.
+   * The number of scheduled SQL jobs returned in the current response.
    * 
    * @example
    * 10
@@ -14,12 +14,12 @@ export class ListScheduledSQLsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of scheduled query jobs.
+   * The list of scheduled SQL jobs.
    */
   results?: ScheduledSQL[];
   /**
    * @remarks
-   * The total number of scheduled query jobs in the project.
+   * The total number of scheduled SQL jobs in the project.
    * 
    * @example
    * 80

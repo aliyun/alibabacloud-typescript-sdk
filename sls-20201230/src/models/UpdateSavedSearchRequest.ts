@@ -40,7 +40,7 @@ export class UpdateSavedSearchRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * *|select date_format(__time__-__time__%60, \\"%H:%i:%s\\") as time, COUNT(*) as pv group by time
+   * *|select date_format(__time__-__time__%60, \"%H:%i:%s\") as time, COUNT(*) as pv group by time
    */
   searchQuery?: string;
   /**

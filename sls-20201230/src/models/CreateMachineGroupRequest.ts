@@ -13,7 +13,7 @@ export class CreateMachineGroupRequestGroupAttribute extends $dara.Model {
   externalName?: string;
   /**
    * @remarks
-   * The log topic of the machine group.
+   * The topic of the machine group.
    * 
    * @example
    * testtopic
@@ -45,20 +45,17 @@ export class CreateMachineGroupRequestGroupAttribute extends $dara.Model {
 export class CreateMachineGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The attributes of the machine group.
+   * The attributes of the machine group. For more information, see the groupAttribute parameter description in the following table.
    */
   groupAttribute?: CreateMachineGroupRequestGroupAttribute;
   /**
    * @remarks
-   * The name of the machine group. The name must meet the following requirements:
+   * The name of the machine group. The naming rules are as follows:
    * 
-   * - The name of each machine group in a project must be unique.
-   * 
-   * - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * 
-   * - It must start and end with a lowercase letter or a digit.
-   * 
-   * - It must be 3 to 128 characters in length.
+   * - The name must be unique within the same project.
+   * - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * - The name must start and end with a lowercase letter or a digit.
+   * - The name must be 3 to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -68,7 +65,7 @@ export class CreateMachineGroupRequest extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The type of the machine group. The parameter can be left empty.
+   * The type of the machine group. This parameter is optional and empty by default.
    * 
    * @example
    * ""
@@ -76,11 +73,10 @@ export class CreateMachineGroupRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The type of the machine group identifier. Valid values:
+   * The type of the machine identifier. Valid values:
    * 
-   * - ip: The machine group uses IP addresses as identifiers.
-   * 
-   * - userdefined: The machine group uses custom identifiers.
+   * - ip: IP-based machine group.
+   * - userdefined: custom identifier-based machine group.
    * 
    * This parameter is required.
    * 
@@ -90,11 +86,10 @@ export class CreateMachineGroupRequest extends $dara.Model {
   machineIdentifyType?: string;
   /**
    * @remarks
-   * The identifiers of machine group.
+   * The identifier information of the machine group.
    * 
-   * - If you set machineIdentifyType to ip, enter the IP address of the machine.
-   * 
-   * - If you set machineIdentifyType to userdefined, enter a custom identifier.
+   * - If machineIdentifyType is set to ip, enter the IP addresses of the servers.
+   * - If machineIdentifyType is set to userdefined, enter the custom identifiers.
    * 
    * This parameter is required.
    */

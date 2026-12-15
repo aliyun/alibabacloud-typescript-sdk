@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class OSSExportConfigurationSink extends $dara.Model {
   /**
    * @remarks
-   * The name of the destination OSS bucket.
+   * OSS Bucket
    * 
    * This parameter is required.
    * 
    * @example
-   * test-bucket
+   * my-bucket
    */
   bucket?: string;
   /**
    * @remarks
-   * The time in seconds to buffer data before exporting. The value must be an integer from 300 to 900.
+   * The shipping interval. Valid values: 300 to 900. Unit: seconds.
    * 
    * @example
    * 300
@@ -23,7 +23,7 @@ export class OSSExportConfigurationSink extends $dara.Model {
   bufferInterval?: number;
   /**
    * @remarks
-   * The amount of data in MB to buffer before exporting. The value must be an integer from 5 to 256.
+   * The size of the shipped object. Valid values: 5 to 256. Unit: MB.
    * 
    * @example
    * 256
@@ -31,30 +31,32 @@ export class OSSExportConfigurationSink extends $dara.Model {
   bufferSize?: number;
   /**
    * @remarks
-   * The compression type for the exported files. Valid values: `snappy`, `gzip`, `zstd`, and `none` (no compression).
+   * The compression type. Four compression types are supported: snappy, gzip, zstd, and none.
    * 
    * @example
-   * snappy/gizp/zstd/none
+   * snappy
    */
   compressionType?: string;
   /**
    * @remarks
-   * Format-specific settings. The structure of this JSON object depends on the `contentType` value.
+   * The content details of the OSS object. Note: The value of this parameter is in JSON format and must be updated based on the value of the contentType parameter.
+   * 
+   * @example
+   * {"null":"-","header":false,"lineFeed":"\n","quote":"","delimiter":",","columns":["a","b","c","d"]}
    */
   contentDetail?: { [key: string]: any };
   /**
    * @remarks
-   * The format of the files stored in OSS. Valid values: `json`, `parquet`, `csv`, and `orc`.
+   * The storage format of the OSS object. Four formats are supported: json, parquet, csv, and orc.
    * 
    * @example
-   * json/parquet/csv/orc
+   * csv
    */
   contentType?: string;
   /**
    * @remarks
-   * The delivery delay.
-   * 
-   * > - This parameter is deprecated.
+   * The delayed shipping time.
+   * > - This field is deprecated.
    * 
    * @example
    * 123
@@ -64,7 +66,7 @@ export class OSSExportConfigurationSink extends $dara.Model {
   delaySec?: number;
   /**
    * @remarks
-   * The delivery delay, in seconds. This value cannot exceed the data retention period of the source Logstore.
+   * The delayed shipping time. The specified time cannot exceed the data retention period of the destination Logstore.
    * 
    * @example
    * 900
@@ -72,57 +74,72 @@ export class OSSExportConfigurationSink extends $dara.Model {
   delaySeconds?: number;
   /**
    * @remarks
-   * - For Object Storage Service (OSS): The OSS internal endpoint. You must use an endpoint in the same region as the Logstore. For more information, see [OSS access domains and data centers](https://help.aliyun.com/document_detail/31837.html). The endpoint must use the HTTPS protocol.
+   * Specifies whether to enable dynamic partitioning. This parameter takes effect only for OSS data shipping.
    * 
-   * - For OSS-HDFS: The OSS-HDFS internal endpoint. You must use an endpoint in the same region as the Logstore.
+   * @example
+   * service=${service}/%Y/%m/%d/%H/%M
+   */
+  enableDynamicPartition?: boolean;
+  /**
+   * @remarks
+   * - The OSS endpoint. Only internal OSS endpoints in the same region are supported. For more information, see [OSS regions and endpoints](https://help.aliyun.com/document_detail/31837.html). The value format is `http://+OSS endpoint`.
+   * - The OSS-HDFS endpoint. Only internal OSS-HDFS endpoints in the same region are supported.
    * 
    * This parameter is required.
    * 
    * @example
-   * http://xxxxxxxx
+   * https://oss-cn-hangzhou-internal.aliyuncs.com
    */
   endpoint?: string;
   /**
    * @remarks
-   * The path format for exported files. For more information, see [Path format](https://help.aliyun.com/document_detail/371934.html).
+   * The directory for failed data. This parameter takes effect only for OSS data shipping.
+   * 
+   * @example
+   * error/{errorType}/
+   */
+  errorOutputPrefix?: string;
+  /**
+   * @remarks
+   * The partition format. For more information, see [Partition format](https://help.aliyun.com/document_detail/371934.html).
    * 
    * This parameter is required.
    * 
    * @example
-   * %Y_%m_%d/good/bad
+   * %Y/%m/%d/%H/%M
    */
   pathFormat?: string;
   /**
    * @remarks
-   * The type of the path format.
+   * The type of the partition format.
    * 
    * This parameter is required.
    * 
    * @example
-   * only support time
+   * time
    */
   pathFormatType?: string;
   /**
    * @remarks
-   * The prefix for files exported to the OSS bucket.
+   * The prefix of the OSS object.
    * 
    * @example
-   * prefixxxx/
+   * prefix-demo/
    */
   prefix?: string;
   /**
    * @remarks
-   * The ARN of the RAM role that Log Service assumes to write data to the OSS bucket. You must specify the ARN of your role.
+   * The ARN of the RAM role used to write data to OSS. Specify the ARN of your RAM role.
    * 
    * This parameter is required.
    * 
    * @example
-   * acs:ram::xxxxxxx
+   * acs:ram::1234567890:role/aliyunlogdefaultrole
    */
   roleArn?: string;
   /**
    * @remarks
-   * The suffix for the exported files.
+   * The suffix of the OSS object.
    * 
    * @example
    * .json
@@ -130,7 +147,7 @@ export class OSSExportConfigurationSink extends $dara.Model {
   suffix?: string;
   /**
    * @remarks
-   * The time zone used for the path format. For more information, see [Time zones](https://help.aliyun.com/document_detail/375323.html).
+   * The time zone. For more information, see [Time zone list](https://help.aliyun.com/document_detail/375323.html).
    * 
    * @example
    * +0800
@@ -146,7 +163,9 @@ export class OSSExportConfigurationSink extends $dara.Model {
       contentType: 'contentType',
       delaySec: 'delaySec',
       delaySeconds: 'delaySeconds',
+      enableDynamicPartition: 'enableDynamicPartition',
       endpoint: 'endpoint',
+      errorOutputPrefix: 'errorOutputPrefix',
       pathFormat: 'pathFormat',
       pathFormatType: 'pathFormatType',
       prefix: 'prefix',
@@ -166,7 +185,9 @@ export class OSSExportConfigurationSink extends $dara.Model {
       contentType: 'string',
       delaySec: 'number',
       delaySeconds: 'number',
+      enableDynamicPartition: 'boolean',
       endpoint: 'string',
+      errorOutputPrefix: 'string',
       pathFormat: 'string',
       pathFormatType: 'string',
       prefix: 'string',
@@ -191,40 +212,47 @@ export class OSSExportConfigurationSink extends $dara.Model {
 export class OSSExportConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The start time for the export, specified as a Unix timestamp. Set to 1 to export from the earliest available data in the Logstore.
+   * The start time of the time range. If the value is set to 1, the shipping starts from the first entry of data in the Logstore.
    * 
    * @example
-   * 123456789
+   * 1718380800
    */
   fromTime?: number;
   /**
    * @remarks
-   * The name of the source Logstore.
+   * The name of the Logstore.
    * 
    * @example
-   * logstore-demo
+   * my-logstore
    */
   logstore?: string;
   /**
    * @remarks
-   * The ARN of the Resource Access Management (RAM) role that Log Service assumes to read data from the Logstore. You must specify the ARN of your role.
+   * The ARN of the RAM role used to read Simple Log Service data. Specify the ARN of your RAM role.
    * 
    * @example
-   * acs:ram::123456789:role/aliyunlogdefaultrole
+   * acs:ram::1234567890:role/aliyunlogdefaultrole
    */
   roleArn?: string;
   /**
    * @remarks
-   * The configuration of the destination OSS sink.
+   * The configuration for shipping data to OSS.
    */
   sink?: OSSExportConfigurationSink;
+  /**
+   * @remarks
+   * Specifies whether to use secure transport.
+   * 
+   * @example
+   * true
+   */
   sourceSecureTransport?: boolean;
   /**
    * @remarks
-   * The end time for the export, specified as a Unix timestamp. Set to 0 to run the task continuously until it is stopped.
+   * The end time of the time range. If the value is set to 0, the task runs continuously until it is manually stopped.
    * 
    * @example
-   * 123456789
+   * 1718380800
    */
   toTime?: number;
   static names(): { [key: string]: string } {

@@ -119,8 +119,8 @@ export class ScheduledSQLConfiguration extends $dara.Model {
    * {
    *   addLabels: "{}",
    *   hashLabels: "[]",
-   *   labelKeys: "[\\"your label1\\",\\"your label2\\"]",
-   *   metricKeys: "[\\"your Indicator1\\",\\"your Indicator2\\"]",
+   *   labelKeys: "[\"your label1\",\"your label2\"]",
+   *   metricKeys: "[\"your Indicator1\",\"your Indicator2\"]",
    *   metricName: "",
    *   timeKey: ""
    * }

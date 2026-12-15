@@ -6,27 +6,27 @@ import { GCSIngestionConfiguration } from "./GcsingestionConfiguration";
 export class UpdateGCSIngestionRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the ingestion task.
+   * The GCS ingestion configuration.
    * 
    * This parameter is required.
    */
   configuration?: GCSIngestionConfiguration;
   /**
    * @remarks
-   * The description of the ingestion task.
+   * The description of the GCS ingestion job.
    * 
    * @example
-   * Gcs import
+   * GCS ingestion
    */
   description?: string;
   /**
    * @remarks
-   * The display name of the ingestion task.
+   * The display name of the GCS ingestion job.
    * 
    * This parameter is required.
    * 
    * @example
-   * Gcs import
+   * GCS ingestion
    */
   displayName?: string;
   static names(): { [key: string]: string } {

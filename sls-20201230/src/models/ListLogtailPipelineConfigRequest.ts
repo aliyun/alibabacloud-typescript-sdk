@@ -11,6 +11,13 @@ export class ListLogtailPipelineConfigRequest extends $dara.Model {
    * logtail-config-sample
    */
   configName?: string;
+  /**
+   * @remarks
+   * Specifies the type of configuration to query.
+   * 
+   * @example
+   * audit
+   */
   configType?: string;
   /**
    * @remarks
@@ -22,7 +29,7 @@ export class ListLogtailPipelineConfigRequest extends $dara.Model {
   logstoreName?: string;
   /**
    * @remarks
-   * The line from which to start the query.
+   * The offset.
    * 
    * @example
    * 0
@@ -30,7 +37,7 @@ export class ListLogtailPipelineConfigRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of pipeline configurations to return on each page.
+   * The number of pipeline configurations per page.
    * 
    * @example
    * 20

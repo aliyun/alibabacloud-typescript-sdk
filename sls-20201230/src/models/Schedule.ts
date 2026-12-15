@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Schedule extends $dara.Model {
   /**
    * @remarks
-   * The cron expression.
+   * The cron expression when the scheduling type is Cron.
    * 
    * @example
    * 0/5 * * * *
@@ -13,7 +13,7 @@ export class Schedule extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * The delay before a scheduled task is executed, in seconds (s).
+   * The delayed execution time for scheduled tasks, in seconds.
    * 
    * @example
    * 4
@@ -21,15 +21,15 @@ export class Schedule extends $dara.Model {
   delay?: number;
   /**
    * @remarks
-   * The fixed interval.
+   * The fixed interval when the scheduling type is FixedRate.
    * 
    * @example
-   * 1m/1h
+   * 60s
    */
   interval?: string;
   /**
    * @remarks
-   * Specifies whether to execute the scheduled task immediately.
+   * Specifies whether the scheduled task is executed immediately.
    * 
    * @example
    * false
@@ -37,20 +37,20 @@ export class Schedule extends $dara.Model {
   runImmediately?: boolean;
   /**
    * @remarks
-   * The time zone of the cron expression. If this parameter is left empty, the default time zone UTC+8 is used.
+   * The time zone of the cron expression. Default value: empty, which indicates UTC+8.
    * 
    * @example
-   * "+0800"
+   * +0800
    */
   timeZone?: string;
   /**
    * @remarks
-   * schedule type
+   * The scheduling type. Valid values: FixedRate and Cron.
    * 
    * This parameter is required.
    * 
    * @example
-   * Cron
+   * FixedRate
    */
   type?: string;
   static names(): { [key: string]: string } {

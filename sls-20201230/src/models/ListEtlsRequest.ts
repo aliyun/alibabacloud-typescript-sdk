@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListETLsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the Logstore.
+   * 
+   * @example
+   * ali-test-logstore
+   */
   logstore?: string;
   /**
    * @remarks
-   * The line from which the query starts. The default value is 0.
+   * The starting row for the query. Default value: 0.
    * 
    * @example
    * 0
@@ -14,7 +21,7 @@ export class ListETLsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of data transformation jobs to return.
+   * Specifies the number of data transformation jobs to return.
    * 
    * @example
    * 10

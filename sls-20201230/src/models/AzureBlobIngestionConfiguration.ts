@@ -5,10 +5,17 @@ import { AzureBlobIngestionConfigurationSource } from "./AzureBlobIngestionConfi
 
 export class AzureBlobIngestionConfiguration extends $dara.Model {
   /**
+   * @remarks
+   * logstore
+   * 
    * @example
    * myLogstore
    */
   logstore?: string;
+  /**
+   * @remarks
+   * The datasource config for the Azure Blob import node.
+   */
   source?: AzureBlobIngestionConfigurationSource;
   static names(): { [key: string]: string } {
     return {

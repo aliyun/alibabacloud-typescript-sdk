@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetApiKeyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of Logstores that allow writes.
+   * The list of logstores that allow write operations.
    */
   allowedStores?: string[];
   /**
    * @remarks
-   * The API key in plaintext.
+   * The plaintext API key.
    * 
    * @example
    * <apiKey-plaintext>
@@ -18,7 +18,7 @@ export class GetApiKeyResponseBody extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The API key name.
+   * The name of the API key.
    * 
    * @example
    * demo-apikey-001
@@ -28,13 +28,15 @@ export class GetApiKeyResponseBody extends $dara.Model {
    * @remarks
    * The creation time.
    * 
+   * The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * 
    * @example
    * 1788420000
    */
   createTime?: number;
   /**
    * @remarks
-   * The description of the API key.
+   * The description.
    * 
    * @example
    * test
@@ -42,7 +44,7 @@ export class GetApiKeyResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The status of the API key.
+   * The status.
    * 
    * @example
    * Enabled / Disabled
@@ -51,6 +53,8 @@ export class GetApiKeyResponseBody extends $dara.Model {
   /**
    * @remarks
    * The update time.
+   * 
+   * The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
    * 
    * @example
    * 1788420000

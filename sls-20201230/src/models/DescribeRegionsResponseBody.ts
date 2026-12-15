@@ -5,32 +5,47 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRegionsResponseBodyRegions extends $dara.Model {
   /**
    * @remarks
-   * The supported data redundancy types.
+   * The data redundancy type.
    */
   dataRedundancyType?: string[];
   /**
    * @remarks
-   * The accelerated endpoint of the region.
+   * The Simple Log Service VPC internal endpoint.
+   * 
+   * @example
+   * cn-hangzhou-internal.log.aliyuncs.com
    */
   internalEndpoint?: string;
   /**
    * @remarks
-   * The public endpoint of the region.
+   * The Simple Log Service public endpoint.
+   * 
+   * @example
+   * cn-hangzhou.log.aliyuncs.com
    */
   internetEndpoint?: string;
   /**
    * @remarks
-   * The intranet endpoint of the region.
+   * The Simple Log Service internal endpoint.
+   * 
+   * @example
+   * cn-hangzhou-intranet.log.aliyuncs.com
    */
   intranetEndpoint?: string;
   /**
    * @remarks
-   * The display name of the region.
+   * The Simple Log Service region name.
+   * 
+   * @example
+   * China (Hangzhou)
    */
   localName?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * SLS region
+   * 
+   * @example
+   * cn-hangzhou
    */
   region?: string;
   static names(): { [key: string]: string } {
@@ -70,7 +85,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of available regions and their details.
+   * The region ID.
    */
   regions?: DescribeRegionsResponseBodyRegions[];
   static names(): { [key: string]: string } {

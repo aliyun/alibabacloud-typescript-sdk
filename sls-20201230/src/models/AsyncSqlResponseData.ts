@@ -117,7 +117,7 @@ export class AsyncSqlResponseData extends $dara.Model {
    * If the SQL query fails to execute, this parameter contains the specific error message.
    * 
    * @example
-   * line 37:14: Column \\"xyz\\" cannot be resolved
+   * line 37:14: Column \"xyz\" cannot be resolved
    */
   errorMessage?: string;
   /**

@@ -5,12 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class LogtailPipelineConfig extends $dara.Model {
   /**
    * @remarks
-   * The aggregation plug-ins.
+   * The aggregation plugins.
+   * 
+   * @example
+   * [
+   *     {
+   *       "type": "aggregator_context"
+   *     }
+   * ]
    */
   aggregators?: { [key: string]: any }[];
   /**
    * @remarks
-   * The name of the configuration.
+   * The configuration name.
    * 
    * This parameter is required.
    * 
@@ -20,7 +27,7 @@ export class LogtailPipelineConfig extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * The creation time. The value is a UNIX timestamp.
+   * The creation time, which is a UNIX timestamp.
    * 
    * @example
    * 1655176807
@@ -28,29 +35,33 @@ export class LogtailPipelineConfig extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The data output plug-ins.
+   * The output plugins.
    * 
    * This parameter is required.
    */
   flushers?: { [key: string]: any }[];
   /**
    * @remarks
-   * The global configuration.
+   * The global information.
    * 
    * @example
-   * {     "TopicType": "custom",     "TopicFormat": "aaa",     "EnableAlwaysOnline": true,     "EnableTimestampNanosecond": true,     "UsingOldContentTag": true }
+   * {
+   *     "topicType": "filepath",
+   *     "topicFormat": "/var/log/(.*).log",
+   *     "enableTimestampNanosecond": false
+   *   }
    */
   global?: { [key: string]: any };
   /**
    * @remarks
-   * The data source plug-ins.
+   * The input plugins.
    * 
    * This parameter is required.
    */
   inputs?: { [key: string]: any }[];
   /**
    * @remarks
-   * The last modification time. The value is a UNIX timestamp.
+   * The last modification time, which is a UNIX timestamp.
    * 
    * @example
    * 1655176807
@@ -58,7 +69,7 @@ export class LogtailPipelineConfig extends $dara.Model {
   lastModifyTime?: number;
   /**
    * @remarks
-   * The sample log.
+   * The log sample.
    * 
    * @example
    * 127.0.0.1 - - [10/Jun/2022:12:36:49 +0800] "GET /index.html HTTP/1.1" 200
@@ -66,10 +77,13 @@ export class LogtailPipelineConfig extends $dara.Model {
   logSample?: string;
   /**
    * @remarks
-   * The processing plug-ins.
+   * The processor plugins.
    */
   processors?: { [key: string]: any }[];
   /**
+   * @remarks
+   * The task configuration.
+   * 
    * @example
    * {"Type": "task_example"}
    */

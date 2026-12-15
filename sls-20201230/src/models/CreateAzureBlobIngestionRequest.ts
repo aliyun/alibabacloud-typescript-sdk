@@ -7,20 +7,43 @@ import { Schedule } from "./Schedule";
 export class CreateAzureBlobIngestionRequest extends $dara.Model {
   /**
    * @remarks
+   * The Azure Blob import configuration.
+   * 
    * This parameter is required.
    */
   configuration?: AzureBlobIngestionConfiguration;
+  /**
+   * @remarks
+   * The description of the task.
+   * 
+   * @example
+   * test
+   */
   description?: string;
   /**
    * @remarks
+   * The display name of the Azure Blob task.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * my-azure-blob-job
    */
   displayName?: string;
   /**
    * @remarks
+   * The name of the Azure Blob import task.
+   * 
    * This parameter is required.
+   * 
+   * @example
+   * ingest-azureblob-111111
    */
   name?: string;
+  /**
+   * @remarks
+   * The scheduling type. You do not need to specify this parameter in most cases.
+   */
   schedule?: Schedule;
   static names(): { [key: string]: string } {
     return {

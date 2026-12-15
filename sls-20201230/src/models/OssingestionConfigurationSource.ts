@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class OSSIngestionConfigurationSource extends $dara.Model {
+  /**
+   * @remarks
+   * The advanced parameter settings.
+   * 
+   * @example
+   * {"key": "test"}
+   */
   advancedParameters?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the OSS bucket.
+   * oss bucket
    * 
    * This parameter is required.
    * 
@@ -16,17 +23,17 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The compression type of the source files.
+   * The compression type.
    * 
    * This parameter is required.
    * 
    * @example
-   * none,snappy,gzip
+   * none
    */
   compressionCodec?: string;
   /**
    * @remarks
-   * The encoding of the source files.
+   * The encoding type.
    * 
    * This parameter is required.
    * 
@@ -36,7 +43,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   encoding?: string;
   /**
    * @remarks
-   * Imports only files modified before this time. The value is a Unix timestamp in seconds.
+   * The files modified before a specific time.
    * 
    * @example
    * 1714360481
@@ -44,7 +51,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The OSS endpoint.
+   * oss endpoint
    * 
    * This parameter is required.
    * 
@@ -54,14 +61,17 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * Defines the format of the source data.
+   * The format.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * {"type":"Line"}
    */
   format?: { [key: string]: any };
   /**
    * @remarks
-   * The check interval for new files.
+   * The interval for checking new files.
    * 
    * This parameter is required.
    * 
@@ -71,7 +81,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   interval?: string;
   /**
    * @remarks
-   * A regular expression to filter files by path.
+   * The regular expression filter for file paths.
    * 
    * @example
    * .*
@@ -79,7 +89,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   pattern?: string;
   /**
    * @remarks
-   * The path prefix for filtering files.
+   * The file path prefix filter.
    * 
    * @example
    * prefix
@@ -87,7 +97,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The ID of the writer processor.
+   * The ID of the write processor.
    * 
    * @example
    * ingest-processor-1756802123-953901
@@ -103,7 +113,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   restoreObjectEnabled?: boolean;
   /**
    * @remarks
-   * The Role ARN to use for accessing the OSS bucket.
+   * roleArn
    * 
    * @example
    * acs:ram::12345:role/aliyunlogdefaultrole
@@ -111,7 +121,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   roleARN?: string;
   /**
    * @remarks
-   * Imports only files modified after this time. The value is a Unix timestamp in seconds.
+   * The files modified after a specific time.
    * 
    * @example
    * 1714274081
@@ -119,7 +129,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Specifies whether to enable context retrieval.
+   * Specifies whether to enable contextual query.
    * 
    * @example
    * true
@@ -127,7 +137,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   tagPackId?: boolean;
   /**
    * @remarks
-   * The field containing the log time.
+   * The time field to extract.
    * 
    * @example
    * __time__
@@ -143,15 +153,15 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   timeFormat?: string;
   /**
    * @remarks
-   * The regular expression to extract the time value from a log.
+   * The regular expression used to extract the time.
    * 
    * @example
-   * [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+   * [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
    */
   timePattern?: string;
   /**
    * @remarks
-   * The time zone of the timestamp in the source data.
+   * The time zone used for partitioning the time field.
    * 
    * @example
    * GMT+08:00
@@ -159,7 +169,7 @@ export class OSSIngestionConfigurationSource extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * Specifies whether to use the OSS metadata index to accelerate file discovery.
+   * Specifies whether to use the OSS metadata index.
    * 
    * This parameter is required.
    * 

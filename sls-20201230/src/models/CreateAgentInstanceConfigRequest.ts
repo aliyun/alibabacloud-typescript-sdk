@@ -6,7 +6,13 @@ import { AgentInstanceConfigGrayConfigs } from "./AgentInstanceConfigGrayConfigs
 export class CreateAgentInstanceConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The process that the configuration applies to.
+   * The ownership of the process-level configuration.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributes?: { [key: string]: string };
   /**
@@ -21,7 +27,7 @@ export class CreateAgentInstanceConfigRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The type of the process-level configuration.
+   * The process-level configuration type.
    * 
    * This parameter is required.
    * 

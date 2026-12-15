@@ -6,7 +6,7 @@ import { OSSExport } from "./Ossexport";
 export class ListOSSExportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of OSS shipping jobs returned.
+   * The number of OSS data shipping jobs listed.
    * 
    * @example
    * 2
@@ -14,12 +14,12 @@ export class ListOSSExportsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of OSS shipping jobs.
+   * The list of OSS data shipping jobs.
    */
   results?: OSSExport[];
   /**
    * @remarks
-   * The total number of OSS shipping jobs in the project.
+   * The total number of OSS data shipping jobs under the specified project.
    * 
    * @example
    * 10

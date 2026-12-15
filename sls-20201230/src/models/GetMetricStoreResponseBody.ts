@@ -3,10 +3,125 @@ import * as $dara from '@darabonba/typescript';
 import { ShardingPolicy } from "./ShardingPolicy";
 
 
+export class GetMetricStoreResponseBodyEncryptConfUserCmkInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The ARN of the RAM role.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * acs:ram::13234:role/logsource
+   */
+  arn?: string;
+  /**
+   * @remarks
+   * The key ID of the customer master key (CMK).
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * f5136b95-2420-ab31-xxxxxxxxx
+   */
+  cmkKeyId?: string;
+  /**
+   * @remarks
+   * The region where the customer master key (CMK) resides. This master key is used for encryption.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  regionId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      arn: 'arn',
+      cmkKeyId: 'cmkKeyId',
+      regionId: 'regionId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      arn: 'string',
+      cmkKeyId: 'string',
+      regionId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetMetricStoreResponseBodyEncryptConf extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether data encryption is enabled.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * true
+   */
+  enable?: boolean;
+  /**
+   * @remarks
+   * The encryption algorithm.
+   * 
+   * @example
+   * default
+   */
+  encryptType?: string;
+  /**
+   * @remarks
+   * The Bring Your Own Key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.
+   * 
+   * @example
+   * {
+   * 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+   * 		"arn": "acs:ram::13234:role/logsource",
+   * 		"regionId": "cn-hangzhou"
+   * }
+   */
+  userCmkInfo?: GetMetricStoreResponseBodyEncryptConfUserCmkInfo;
+  static names(): { [key: string]: string } {
+    return {
+      enable: 'enable',
+      encryptType: 'encryptType',
+      userCmkInfo: 'userCmkInfo',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enable: 'boolean',
+      encryptType: 'string',
+      userCmkInfo: GetMetricStoreResponseBodyEncryptConfUserCmkInfo,
+    };
+  }
+
+  validate() {
+    if(this.userCmkInfo && typeof (this.userCmkInfo as any).validate === 'function') {
+      (this.userCmkInfo as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetMetricStoreResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the public IP address and log receive time are recorded.
+   * Specifies whether to record the public IP addresses and the time when logs are received.
    * 
    * @example
    * false
@@ -14,7 +129,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   appendMeta?: boolean;
   /**
    * @remarks
-   * Indicates whether automatic sharding is enabled.
+   * Specifies whether automatic sharding is enabled.
    * 
    * @example
    * true
@@ -22,7 +137,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   autoSplit?: boolean;
   /**
    * @remarks
-   * The creation time, as a UNIX timestamp.
+   * The time when the Metricstore was created. The value is a UNIX timestamp.
    * 
    * @example
    * 1698933894
@@ -30,7 +145,23 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The storage duration of data in the hot tier, in days.
+   * The data encryption configuration.
+   * 
+   * @example
+   * {
+   * 	"enable": "true",
+   * 	"encryptType": "default",
+   * 	"userCmkInfo": {
+   * 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+   * 		"arn": "acs:ram::13234:role/logsource",
+   * 		"regionId": "cn-hangzhou"
+   * 	}
+   * }
+   */
+  encryptConf?: GetMetricStoreResponseBodyEncryptConf;
+  /**
+   * @remarks
+   * The retention period of data in the hot tier. Unit: days.
    * 
    * @example
    * 60
@@ -38,7 +169,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   hotTtl?: number;
   /**
    * @remarks
-   * The storage duration in the infrequent access (IA) tier, in days.
+   * The retention period of data in the infrequent access (IA) tier. Unit: days.
    * 
    * @example
    * 30
@@ -46,7 +177,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   infrequentAccessTTL?: number;
   /**
    * @remarks
-   * The last modification time, as a UNIX timestamp.
+   * The time when the Metricstore was last updated. The value is a UNIX timestamp.
    * 
    * @example
    * 1712023974
@@ -62,7 +193,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   maxSplitShard?: number;
   /**
    * @remarks
-   * The category of the Metricstore, such as prometheus.
+   * The type of the Metricstore. Example: prometheus.
    * 
    * @example
    * prometheus
@@ -70,7 +201,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   metricType?: string;
   /**
    * @remarks
-   * The specification type of the Metricstore, such as standard.
+   * The specification type of the Metricstore. Example: standard.
    * 
    * @example
    * standard
@@ -87,6 +218,9 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   /**
    * @remarks
    * The ID of the write processor associated with the Metricstore.
+   * 
+   * @example
+   * ingest-processor-1756802123-953901
    */
   processorId?: string;
   /**
@@ -99,12 +233,12 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   shardCount?: number;
   /**
    * @remarks
-   * The hash write configuration.
+   * The hash-based write configuration.
    */
   shardingPolicy?: ShardingPolicy;
   /**
    * @remarks
-   * The data retention period, in days.
+   * The data retention period. Unit: days.
    * 
    * @example
    * 7
@@ -115,6 +249,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
       appendMeta: 'appendMeta',
       autoSplit: 'autoSplit',
       createTime: 'createTime',
+      encryptConf: 'encryptConf',
       hotTtl: 'hot_ttl',
       infrequentAccessTTL: 'infrequentAccessTTL',
       lastModifyTime: 'lastModifyTime',
@@ -134,6 +269,7 @@ export class GetMetricStoreResponseBody extends $dara.Model {
       appendMeta: 'boolean',
       autoSplit: 'boolean',
       createTime: 'number',
+      encryptConf: GetMetricStoreResponseBodyEncryptConf,
       hotTtl: 'number',
       infrequentAccessTTL: 'number',
       lastModifyTime: 'number',
@@ -149,6 +285,9 @@ export class GetMetricStoreResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.encryptConf && typeof (this.encryptConf as any).validate === 'function') {
+      (this.encryptConf as any).validate();
+    }
     if(this.shardingPolicy && typeof (this.shardingPolicy as any).validate === 'function') {
       (this.shardingPolicy as any).validate();
     }

@@ -6,7 +6,7 @@ import { OSSExport } from "./Ossexport";
 export class ListOSSHDFSExportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of OSS-HDFS export tasks returned in the current response.
+   * The number of OSS-HDFS data shipping jobs listed.
    * 
    * @example
    * 2
@@ -14,12 +14,12 @@ export class ListOSSHDFSExportsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of OSS-HDFS export tasks.
+   * The list of OSS-HDFS data shipping jobs.
    */
   results?: OSSExport[];
   /**
    * @remarks
-   * The total number of OSS-HDFS export tasks in the project.
+   * The total number of OSS-HDFS data shipping jobs in the specified project.
    * 
    * @example
    * 10

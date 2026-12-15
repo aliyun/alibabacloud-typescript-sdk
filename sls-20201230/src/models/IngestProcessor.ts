@@ -6,29 +6,41 @@ import { IngestProcessorConfiguration } from "./IngestProcessorConfiguration";
 export class IngestProcessor extends $dara.Model {
   /**
    * @remarks
+   * The configuration details of the bulk writer.
+   * 
    * This parameter is required.
    */
   configuration?: IngestProcessorConfiguration;
   /**
+   * @remarks
+   * The time when the bulk writer was created.
+   * 
    * @example
    * 1717171200
    */
   createTime?: number;
   /**
+   * @remarks
+   * The description of the bulk writer.
+   * 
    * @example
-   * 过滤content字段
+   * Filter the content field
    */
   description?: string;
   /**
    * @remarks
+   * The display name of the bulk writer.
+   * 
    * This parameter is required.
    * 
    * @example
-   * 字段过滤处理
+   * Field filtering processing
    */
   displayName?: string;
   /**
    * @remarks
+   * The identifier of the bulk writer.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -36,6 +48,9 @@ export class IngestProcessor extends $dara.Model {
    */
   processorName?: string;
   /**
+   * @remarks
+   * The time when the bulk writer was last updated.
+   * 
    * @example
    * 1717171200
    */

@@ -6,7 +6,7 @@ import { MLLabelParam } from "./MllabelParam";
 export class UpdateAnnotationLabelRequest extends $dara.Model {
   /**
    * @remarks
-   * The struct of the label table.
+   * The tag table struct in the request.
    */
   body?: MLLabelParam;
   static names(): { [key: string]: string } {

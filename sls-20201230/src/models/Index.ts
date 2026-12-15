@@ -6,11 +6,20 @@ import { IndexKey } from "./IndexKey";
 export class IndexLine extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the index is case-sensitive.
+   * Specifies whether to enable automatic index discovery. After this feature is enabled, fields without indexes in logs are automatically discovered and added to auto_text_keys (automatically discovered indexed fields). The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index.
    * 
-   * - true: The index is case-sensitive.
-   * 
-   * - false (default): The index is not case-sensitive.
+   * @example
+   * false
+   */
+  autoKeyDetect?: boolean;
+  /**
+   * @remarks
+   * The automatically discovered indexed fields. The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index. After automatic index discovery is disabled, the previously discovered indexes are retained unless this field is explicitly cleared.
+   */
+  autoTextKeys?: string[];
+  /**
+   * @remarks
+   * Specifies whether the index is case-sensitive. Default value: false.
    * 
    * @example
    * true
@@ -18,11 +27,7 @@ export class IndexLine extends $dara.Model {
   caseSensitive?: boolean;
   /**
    * @remarks
-   * Specifies whether the logs contain Chinese characters.
-   * 
-   * - true: The logs contain Chinese characters.
-   * 
-   * - false (default): The logs do not contain Chinese characters.
+   * Specifies whether logs contain Chinese characters. Default value: false. After this feature is enabled, the write performance may decrease.
    * 
    * @example
    * false
@@ -30,23 +35,25 @@ export class IndexLine extends $dara.Model {
   chn?: boolean;
   /**
    * @remarks
-   * The list of fields to exclude from the full-text index. This parameter cannot be specified at the same time as \\`include_keys\\`.
+   * The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
    */
   excludeKeys?: string[];
   /**
    * @remarks
-   * The list of fields to include in the full-text index. This parameter cannot be specified at the same time as \\`exclude_keys\\`.
+   * The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
    */
   includeKeys?: string[];
   /**
    * @remarks
-   * The list of delimiters for tokenization. This parameter specifies how the field is tokenized.
+   * The list of tokens. You can configure a token to specify the tokenization method for the field.
    * 
    * This parameter is required.
    */
   token?: string[];
   static names(): { [key: string]: string } {
     return {
+      autoKeyDetect: 'auto_key_detect',
+      autoTextKeys: 'auto_text_keys',
       caseSensitive: 'caseSensitive',
       chn: 'chn',
       excludeKeys: 'exclude_keys',
@@ -57,6 +64,8 @@ export class IndexLine extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      autoKeyDetect: 'boolean',
+      autoTextKeys: { 'type': 'array', 'itemType': 'string' },
       caseSensitive: 'boolean',
       chn: 'boolean',
       excludeKeys: { 'type': 'array', 'itemType': 'string' },
@@ -66,6 +75,9 @@ export class IndexLine extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.autoTextKeys)) {
+      $dara.Model.validateArray(this.autoTextKeys);
+    }
     if(Array.isArray(this.excludeKeys)) {
       $dara.Model.validateArray(this.excludeKeys);
     }
@@ -86,21 +98,77 @@ export class IndexLine extends $dara.Model {
 export class Index extends $dara.Model {
   /**
    * @remarks
-   * The field index configuration. The key is the field name and the value is the index configuration for the field. You must specify either this parameter or the \\`line\\` parameter.
+   * The field index configuration. The key is the field name, and the value is the field index configuration. At least one of the full-text index, field index, or scan index must be specified. Field index example:
+   * ```
+   * {
+   *     "region": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "text",
+   *       "caseSensitive": false,
+   *       "chn": false,
+   *       "token": [","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+   *     },
+   *     "end_time": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "long"
+   *     },
+   *     "request_time": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "double"
+   *     }
+   *   }
+   * ```
+   * 
+   * @example
+   * {
+   *     "region": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "text",
+   *       "caseSensitive": false,
+   *       "chn": false,
+   *       "token": [","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+   *     },
+   *     "end_time": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "long"
+   *     },
+   *     "request_time": {
+   *       "doc_value": true,
+   *       "alias": "",
+   *       "type": "double"
+   *     }
+   *   }
    */
   keys?: { [key: string]: IndexKey };
   /**
    * @remarks
-   * The full-text index configuration. You must specify either this parameter or the \\`keys\\` parameter.
+   * The full-text index configuration. At least one of the full-text index, field index, or scan index must be specified. Full-text index example:
+   * ```
+   * {
+   *     "chn": false,
+   *     "caseSensitive": false,
+   *     "token":[","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+   * }
+   * ```
+   * 
+   * @example
+   * {
+   *     "chn": false,
+   *     "caseSensitive": false,
+   *     "token":[","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+   * }
    */
   line?: IndexLine;
   /**
    * @remarks
-   * Specifies whether to enable log clustering. If enabled, either the whitelist or the blacklist can be active, but not both.
-   * 
-   * - true: Enable log clustering.
-   * 
-   * - false (default): Do not enable log clustering.
+   * Specifies whether to enable LogReduce. After this feature is enabled, at most one of the whitelist and blacklist takes effect. Valid values:
+   * - true: enables LogReduce.
+   * - false: disables LogReduce. This is the default value.
    * 
    * @example
    * true
@@ -108,17 +176,17 @@ export class Index extends $dara.Model {
   logReduce?: boolean;
   /**
    * @remarks
-   * The blacklist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+   * The blacklist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
    */
   logReduceBlackList?: string[];
   /**
    * @remarks
-   * The whitelist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+   * The whitelist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
    */
   logReduceWhiteList?: string[];
   /**
    * @remarks
-   * The default maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To change this limit, set the maximum length for a text field. The value must be between 64 and 16,384 bytes.
+   * By default, the maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To modify the maximum length of a field value, you can set the maximum length of a text field for analytics. Valid values: 64 to 16384. Unit: bytes.
    * 
    * @example
    * 2048
@@ -126,7 +194,7 @@ export class Index extends $dara.Model {
   maxTextLen?: number;
   /**
    * @remarks
-   * Specifies whether to enable the scan index.
+   * Specifies whether to enable the scan index. At least one of the full-text index, field index, or scan index must be specified.
    * 
    * @example
    * false

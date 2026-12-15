@@ -5,22 +5,34 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMaterializedViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The refresh interval of the materialized view, in minutes.
+   * The aggregation interval for the results of the materialized view, in minutes.
+   * 
+   * @example
+   * 10
    */
   aggIntervalMins?: number;
   /**
    * @remarks
-   * Specifies whether to automatically refresh the materialized view.
+   * Specifies whether to enable the materialized view.
+   * 
+   * @example
+   * true
    */
   enable?: boolean;
   /**
    * @remarks
-   * The new SQL query for the materialized view. Updating the query rebuilds the view.
+   * The original SQL query statement executed by the materialized view.
+   * 
+   * @example
+   * * | select count(*) from log
    */
   originalSql?: string;
   /**
    * @remarks
-   * The data retention period (TTL) of the materialized view, in days.
+   * The retention period, in days.
+   * 
+   * @example
+   * 30
    */
   ttl?: number;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCollectionPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The code of the log type.
+   * The log type code.
    * 
    * @example
    * access_log
@@ -13,7 +13,7 @@ export class DeleteCollectionPolicyRequest extends $dara.Model {
   dataCode?: string;
   /**
    * @remarks
-   * The code of the product.
+   * The product code.
    * 
    * @example
    * oss

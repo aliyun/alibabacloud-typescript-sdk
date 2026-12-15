@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDownloadJobsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Logstore name.
+   * The name of the Logstore.
    * 
    * @example
    * ali-test-logstore
@@ -13,7 +13,7 @@ export class ListDownloadJobsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The start row of the query. Default value: 0.
+   * The starting line number for the query. Default value: 0.
    * 
    * @example
    * 0

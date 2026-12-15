@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class KafkaIngestionConfigurationSource extends $dara.Model {
   /**
    * @remarks
-   * A list of bootstrap servers for the Kafka cluster, formatted as `host1:port1,host2:port2`.
+   * The bootstrap servers.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   bootstrapServers?: string;
   /**
    * @remarks
-   * The authentication and communication protocol settings in JSON format. For example, you can use this parameter to configure SASL authentication.
+   * The communication protocol.
    * 
    * @example
    * {     "protocol":"SASL_PLAINTEXT",      "sasl":{         "mechanism":"PLAIN",         "username":"用户名",         "password":"密码"     } }
@@ -23,7 +23,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   communication?: string;
   /**
    * @remarks
-   * The ID of the Kafka consumer group.
+   * The consumer group.
    * 
    * @example
    * consumer
@@ -31,7 +31,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   consumerGroup?: string;
   /**
    * @remarks
-   * The default time source to use if timestamp extraction from the log data fails. Valid values are `system` (the time of the ingestion server) and `kafka` (the timestamp from the Kafka message).
+   * The default time source.
    * 
    * @example
    * system,kafka
@@ -39,7 +39,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   defaultTimeSource?: string;
   /**
    * @remarks
-   * Specifies whether to add Simple Log Service (SLS) context fields, such as `__topic__` and `__partition__`, to each log entry.
+   * Specifies whether to enable the log context.
    * 
    * @example
    * true
@@ -47,12 +47,15 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   enableSlsContext?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable NAT for VPC connections. Set this to `true` if your Kafka cluster is in a VPC and requires NAT for access.
+   * Specifies whether to use VPC NAT.
+   * 
+   * @example
+   * true
    */
   enableVpcNat?: boolean;
   /**
    * @remarks
-   * The character encoding of the message. This parameter applies only when `valueType` is `text`.
+   * The encoding format.
    * 
    * This parameter is required.
    * 
@@ -62,12 +65,15 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   encoding?: string;
   /**
    * @remarks
-   * The data format configuration.
+   * The format.
+   * 
+   * @example
+   * {"type": "line"}
    */
   format?: { [key: string]: any };
   /**
    * @remarks
-   * The starting position for data consumption. Valid values: `earliest` and `latest`.
+   * The start position.
    * 
    * This parameter is required.
    * 
@@ -77,7 +83,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   fromPosition?: string;
   /**
    * @remarks
-   * Custom DNS resolutions in JSON format. Use this parameter to map hostnames to IP addresses.
+   * The private domain resolution.
    * 
    * @example
    * {"hostname": "192.168.1.28"}
@@ -85,7 +91,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   nameResolutions?: string;
   /**
    * @remarks
-   * Specifies whether to parse a message as a JSON array. If `true`, each element in the array becomes a separate log entry. This parameter applies only when `valueType` is `json`.
+   * Specifies whether to parse array elements.
    * 
    * This parameter is required.
    * 
@@ -95,7 +101,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   parseArray?: boolean;
   /**
    * @remarks
-   * The ID of the ingestion processor.
+   * The write processor ID.
    * 
    * @example
    * ingest-processor-1756802123-953901
@@ -103,12 +109,15 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   processorId?: string;
   /**
    * @remarks
-   * The ID of the security group to associate with the ingestion source. This parameter is required when connecting to a Kafka cluster in a VPC. Separate multiple IDs with a comma (`,`).
+   * The security groups.
+   * 
+   * @example
+   * sg-bp1a2b3c4d5e6f7g8h9i
    */
   securityGroups?: string;
   /**
    * @remarks
-   * The field that contains the log timestamp. This parameter applies only when `valueType` is `json`.
+   * The time field.
    * 
    * @example
    * __time__
@@ -116,7 +125,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   timeField?: string;
   /**
    * @remarks
-   * The format of the timestamp. For example, you can set this to `epoch` for a Unix timestamp.
+   * The time field format.
    * 
    * @example
    * epoch
@@ -124,15 +133,15 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   timeFormat?: string;
   /**
    * @remarks
-   * The regular expression for extracting the timestamp from the field specified by `timeField`.
+   * The regular expression for time extraction.
    * 
    * @example
-   * \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}
+   * \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}
    */
   timePattern?: string;
   /**
    * @remarks
-   * The time zone of the timestamp, such as `+0800`.
+   * The time zone.
    * 
    * @example
    * +0800
@@ -140,7 +149,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * The Kafka topics to subscribe to. Separate multiple topics with a comma (`,`).
+   * The topic list.
    * 
    * This parameter is required.
    * 
@@ -150,7 +159,7 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   topics?: string;
   /**
    * @remarks
-   * The format of the message value. Valid values: `text` and `json`.
+   * The data format.
    * 
    * This parameter is required.
    * 
@@ -160,12 +169,18 @@ export class KafkaIngestionConfigurationSource extends $dara.Model {
   valueType?: string;
   /**
    * @remarks
-   * The ID of the VPC that contains the Kafka cluster.
+   * vpcId
+   * 
+   * @example
+   * vpc-bp178xadwc8rhkdby155r
    */
   vpcId?: string;
   /**
    * @remarks
-   * The ID of the VSwitch in the specified VPC. This parameter is required when connecting to a Kafka cluster in a VPC.
+   * Vswitch Id
+   * 
+   * @example
+   * vsw-bp1a2b3c4d5e6f7g8h9i
    */
   vswitchId?: string;
   static names(): { [key: string]: string } {

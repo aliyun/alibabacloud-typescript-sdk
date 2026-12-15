@@ -6,12 +6,18 @@ import { Chart } from "./Chart";
 export class Dashboard extends $dara.Model {
   /**
    * @remarks
-   * The properties of the dashboard.
+   * The attribute values of the dashboard.
+   * 
+   * @example
+   * {
+   * 	"theme": "dark",
+   * 	"autoRefresh": "30s"
+   * }
    */
   attribute?: { [key: string]: string };
   /**
    * @remarks
-   * The charts in the dashboard.
+   * The charts included in the dashboard.
    * 
    * This parameter is required.
    */

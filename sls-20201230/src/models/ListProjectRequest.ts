@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListProjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The project description, used for filtering.
+   * The description of the project, used for filtering.
    * 
    * @example
    * abc
@@ -13,7 +13,7 @@ export class ListProjectRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to retrieve the project quota information.
+   * Specifies whether to obtain the quota information of the project.
    * 
    * @example
    * false
@@ -21,7 +21,7 @@ export class ListProjectRequest extends $dara.Model {
   fetchQuota?: boolean;
   /**
    * @remarks
-   * The line from which the query starts. Default value: 0.
+   * The starting row for the query. Default value: 0.
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class ListProjectRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aekzf******sxby
@@ -45,7 +45,7 @@ export class ListProjectRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Default value: 100. A maximum of 500 project entries can be returned.
+   * The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.
    * 
    * @example
    * 10

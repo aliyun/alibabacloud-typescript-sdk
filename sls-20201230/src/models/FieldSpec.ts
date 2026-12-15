@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class FieldSpec extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the field can be analyzed, that is, whether it can be used as a dimension column in a GROUP BY clause.
+   * Specifies whether the field is analyzable, indicating whether it can be used as a dimension column in a GROUP BY clause.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class FieldSpec extends $dara.Model {
   analysable?: boolean;
   /**
    * @remarks
-   * The formatting method for numeric or display values, such as KMB (thousand/million/billion), percent, ms, or dthms (hours:minutes:seconds).
+   * The formatting method for numerical or display values, such as KMB (thousands, millions, and billions), percent (percentage), ms, and dthms (hours:minutes:seconds).
    * 
    * @example
    * KMB
@@ -21,23 +21,23 @@ export class FieldSpec extends $dara.Model {
   dataFormat?: string;
   /**
    * @remarks
-   * The business description of the field.
+   * The description of the business meaning of the field.
    * 
    * @example
-   * The unique ID of the transaction order
+   * Unique identifier of a transaction order
    */
   description?: string;
   /**
    * @remarks
-   * The display name used in the console. The value can contain Chinese characters.
+   * The display name used for UI display. The value can contain Chinese characters.
    * 
    * @example
-   * OrderNumber
+   * Order number
    */
   displayName?: string;
   /**
    * @remarks
-   * Specifies whether the field can be filtered, that is, whether index-based filter queries are supported.
+   * Specifies whether the field is filterable, indicating whether it supports index-based filtering queries.
    * 
    * @example
    * true
@@ -53,7 +53,7 @@ export class FieldSpec extends $dara.Model {
   launchStage?: string;
   /**
    * @remarks
-   * The field name. The value must consist of lowercase letters, digits, hyphens (-), underscores (_), and periods (.).
+   * The name of the field. The value must be formatted as lowercase alphanumeric characters and can include hyphens, underscores, and periods.
    * 
    * @example
    * order_id
@@ -61,7 +61,7 @@ export class FieldSpec extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the field can be sorted.
+   * Specifies whether the field is sortable.
    * 
    * @example
    * true
@@ -69,15 +69,15 @@ export class FieldSpec extends $dara.Model {
   orderable?: boolean;
   /**
    * @remarks
-   * The short description (one sentence) used in compact display scenarios such as lists.
+   * The short description in a single sentence, used for compact display scenarios such as lists.
    * 
    * @example
-   * Order ID
+   * Order number
    */
   shortDescription?: string;
   /**
    * @remarks
-   * The field type. Valid values: string, integer, float, boolean, time, json_object, and json_array.
+   * The type of the field. Valid values: string, integer, float, boolean, time, json_object, and json_array.
    * 
    * @example
    * string
@@ -85,7 +85,7 @@ export class FieldSpec extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The unit of the field. The unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.
+   * The unit of the field. This unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.
    * 
    * @example
    * ms
@@ -93,7 +93,13 @@ export class FieldSpec extends $dara.Model {
   unit?: string;
   /**
    * @remarks
-   * The value mapping for enumerated values. The key is the raw value and the value is the mapped semantic name. This is used to display the business meaning of enumerated values. For example, the value 1 of the status field is mapped to running.
+   * The enumeration value mapping. The key is the original value, and the value is the mapped semantic name. This is used to display the business meaning of enumeration values. For example, the value 1 of the status field is mapped to running.
+   * 
+   * @example
+   * {
+   * 	"key": "status ",
+   * 	"value": "running"
+   * }
    */
   valueMapping?: { [key: string]: string };
   static names(): { [key: string]: string } {

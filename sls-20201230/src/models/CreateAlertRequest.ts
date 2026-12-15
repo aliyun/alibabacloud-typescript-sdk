@@ -7,7 +7,7 @@ import { Schedule } from "./Schedule";
 export class CreateAlertRequest extends $dara.Model {
   /**
    * @remarks
-   * The detailed configurations of the alert rule.
+   * The detailed configuration of the alert rule.
    * 
    * This parameter is required.
    */
@@ -32,7 +32,7 @@ export class CreateAlertRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The name of the alert rule. Make sure that the name is unique in a project.
+   * The name of the alert rule. The name must be unique within the project.
    * 
    * This parameter is required.
    * 
@@ -42,7 +42,7 @@ export class CreateAlertRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The scheduling configurations of the alert rule.
+   * The scheduling configuration of the alert rule.
    * 
    * This parameter is required.
    */

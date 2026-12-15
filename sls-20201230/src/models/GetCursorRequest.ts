@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCursorRequest extends $dara.Model {
   /**
    * @remarks
-   * A point in time. This can be a UNIX timestamp or the string `begin` or `end`.
+   * The time point (UNIX timestamp) or the string `begin` or `end`.
    * 
    * This parameter is required.
    * 

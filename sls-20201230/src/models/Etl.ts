@@ -6,7 +6,7 @@ import { ETLConfiguration } from "./Etlconfiguration";
 export class ETL extends $dara.Model {
   /**
    * @remarks
-   * The configurations of the data transformation job.
+   * The data transformation configuration.
    * 
    * This parameter is required.
    */
@@ -24,7 +24,7 @@ export class ETL extends $dara.Model {
    * job description
    * 
    * @example
-   * ETL
+   * Data transformation job
    */
   description?: string;
   /**
@@ -34,7 +34,7 @@ export class ETL extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ETL
+   * etljob
    */
   displayName?: string;
   /**
@@ -52,12 +52,12 @@ export class ETL extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * ETL
+   * etl-20240426
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the scheduler.
+   * The schedule ID.
    * 
    * @example
    * f0eb655e501a8780808d1970ef6d04c4
@@ -66,14 +66,13 @@ export class ETL extends $dara.Model {
   /**
    * @remarks
    * The status of the data transformation job. Valid values:
-   * 
-   * 1.  RUNNING
-   * 2.  STOPPING
-   * 3.  STOPPED
-   * 4.  SUCCEEDED
-   * 5.  FAILED
-   * 6.  STARTING
-   * 7.  RESTARTING
+   * 1. RUNNING: Running.
+   * 2. STOPPING: Stopping.
+   * 3. STOPPED: Stopped.
+   * 4. SUCCEEDED: Succeeded.
+   * 5. FAILED: Failed.
+   * 6. STARTING: Starting.
+   * 7. RESTARTING: Restarting.
    * 
    * @example
    * RUNNING

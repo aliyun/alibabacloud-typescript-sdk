@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGCSIngestionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the Logstore.
+   * The Logstore name.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ListGCSIngestionsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The position from which to start returning results. The default value is 0.
+   * The offset of the returned results in the entire centralized data storage. Default value: 0.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class ListGCSIngestionsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of results to return on each page.
+   * The number of rows per page in the Settings for paging during a paged query.
    * 
    * @example
    * 100

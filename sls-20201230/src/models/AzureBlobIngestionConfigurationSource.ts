@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   /**
    * @remarks
-   * The access key for the Azure Blob Storage account.
+   * The account key.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   accountKey?: string;
   /**
    * @remarks
-   * The name of the Azure Blob Storage account.
+   * The account name.
    * 
    * This parameter is required.
    * 
@@ -25,12 +25,15 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   accountName?: string;
   /**
    * @remarks
-   * Advanced configuration options.
+   * The advanced parameter settings.
+   * 
+   * @example
+   * {"key": "xxx"}
    */
   advancedParameters?: { [key: string]: any };
   /**
    * @remarks
-   * The compression codec for the source data. Valid values are `none`, `snappy`, and `gzip`.
+   * The compression type. Valid values: none, snappy, and gzip.
    * 
    * This parameter is required.
    * 
@@ -40,7 +43,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   compressionCodec?: string;
   /**
    * @remarks
-   * The name of the container in Azure Blob Storage.
+   * The container name.
    * 
    * This parameter is required.
    * 
@@ -50,7 +53,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   containerName?: string;
   /**
    * @remarks
-   * The character encoding of the source files.
+   * The encoding type.
    * 
    * This parameter is required.
    * 
@@ -60,7 +63,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   encoding?: string;
   /**
    * @remarks
-   * Ingests only files modified before this time, specified as a Unix timestamp.
+   * The files modified before a specific time.
    * 
    * @example
    * 1714360481
@@ -68,7 +71,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The service endpoint for Azure Blob Storage.
+   * The endpoint.
    * 
    * @example
    * https://your-storage.blob.core.windows.net
@@ -76,14 +79,17 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The format of the source data.
+   * The format.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * {"type": "line"}
    */
   format?: { [key: string]: any };
   /**
    * @remarks
-   * The interval at which to check for new files to ingest.
+   * The interval for checking new files.
    * 
    * This parameter is required.
    * 
@@ -93,7 +99,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   interval?: string;
   /**
    * @remarks
-   * A pattern used to filter files by path.
+   * The regex filter for file paths.
    * 
    * @example
    * .*
@@ -101,7 +107,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   pattern?: string;
   /**
    * @remarks
-   * The file path prefix used to filter files.
+   * The prefix filter for file paths.
    * 
    * @example
    * prefix
@@ -109,7 +115,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The ID of the processor that receives the data.
+   * The ID of the write processor.
    * 
    * @example
    * ingest-processor-1756802123-953901
@@ -117,7 +123,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   processorId?: string;
   /**
    * @remarks
-   * Ingests only files modified after this time, specified as a Unix timestamp.
+   * The files modified after a specific time.
    * 
    * @example
    * 1714274081
@@ -125,7 +131,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Specifies whether to enable context query.
+   * The context browsing support.
    * 
    * @example
    * false
@@ -133,7 +139,7 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   tagPackId?: boolean;
   /**
    * @remarks
-   * The source field for the time value.
+   * The extracted time field.
    * 
    * @example
    * __time__
@@ -149,15 +155,15 @@ export class AzureBlobIngestionConfigurationSource extends $dara.Model {
   timeFormat?: string;
   /**
    * @remarks
-   * The pattern used to extract the time value.
+   * The regex for extracting time.
    * 
    * @example
-   * [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+   * [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
    */
   timePattern?: string;
   /**
    * @remarks
-   * The time zone of the time field.
+   * The time field partition.
    * 
    * @example
    * GMT+08:00

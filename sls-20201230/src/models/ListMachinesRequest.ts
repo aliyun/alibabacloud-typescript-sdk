@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMachinesRequest extends $dara.Model {
   /**
    * @remarks
-   * The line from which the query starts. Default value: 0.
+   * The start row of the query. Default value: 0.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListMachinesRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of entries per page. Default value: 100. Maximum value: 500.
+   * The number of entries per page in a paged query. Default value: 100. Maximum value: 500.
    * 
    * @example
    * 10

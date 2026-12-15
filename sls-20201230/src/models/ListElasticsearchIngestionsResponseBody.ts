@@ -6,7 +6,7 @@ import { ESIngestion } from "./Esingestion";
 export class ListElasticsearchIngestionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of Elasticsearch/OpenSearch import jobs returned in the current request.
+   * The number of ES/OpenSearch import tasks listed.
    * 
    * @example
    * 10
@@ -14,12 +14,12 @@ export class ListElasticsearchIngestionsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of Elasticsearch/OpenSearch import jobs.
+   * The list of ES/OpenSearch import tasks.
    */
   results?: ESIngestion[];
   /**
    * @remarks
-   * The total number of Elasticsearch/OpenSearch import jobs in the project.
+   * The total number of ES/OpenSearch import tasks in the specified project.
    * 
    * @example
    * 80

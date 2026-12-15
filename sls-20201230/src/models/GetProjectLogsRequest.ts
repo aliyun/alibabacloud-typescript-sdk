@@ -5,13 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetProjectLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the Dedicated SQL feature. For more information, see [Enable Dedicated SQL](https://help.aliyun.com/document_detail/223777.html). Valid values:
+   * Specifies whether to use Dedicated SQL. For more information, see [Enable Dedicated SQL](https://help.aliyun.com/document_detail/223777.html).
    * 
-   * - true
+   * - true: Dedicated SQL is used.
+   * - false (default): Standard SQL is used.
    * 
-   * - false (default): enables the Standard SQL feature.
-   * 
-   * You can use the powerSql or **query** parameter to configure Dedicated SQL.
+   * In addition to configuring Dedicated SQL by using the powerSql parameter settings, you can also use the **query** parameter.
    * 
    * @example
    * false
@@ -19,7 +18,7 @@ export class GetProjectLogsRequest extends $dara.Model {
   powerSql?: boolean;
   /**
    * @remarks
-   * The standard SQL statement. In this example, the SQL statement queries the number of page views (PVs) from 2022-03-01 10:41:40 to 2022-03-01 10:56:40 in a Logstore whose name is nginx-moni.
+   * The standard SQL statement. For example, if the Logstore is named nginx-moni, you can query the number of visits between 2022-03-01 10:41:40 and 2022-03-01 10:56:40.
    * 
    * This parameter is required.
    * 

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApiKeyRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of Logstores that the API key is allowed to write to.
+   * The list of Logstores to which data can be written.
    */
   allowedStores?: string[];
   /**
    * @remarks
-   * The API key name.
+   * The name of the API key.
    * 
    * @example
    * demo-apikey-001

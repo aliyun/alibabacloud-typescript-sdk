@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateLoggingRequestLoggingDetails extends $dara.Model {
   /**
    * @remarks
-   * The name of the Logstore to which you want to save service logs.
+   * The name of the Logstore where this type of service log is stored.
    * 
    * This parameter is required.
    * 
@@ -15,23 +15,16 @@ export class UpdateLoggingRequestLoggingDetails extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The type of service logs. Valid values:
+   * The type of the service log. Valid values:
    * 
-   * - consumergroup_log: the consumption delay logs of consumer groups.
-   * 
-   * - logtail_alarm: the alert logs of Logtail.
-   * 
-   * - operation_log: the operation logs.
-   * 
-   * - logtail_profile: the collection logs of Logtail.
-   * 
-   * - metering: the metering logs.
-   * 
-   * - logtail_status: the status logs of Logtail.
-   * 
-   * - scheduledsqlalert: the operational logs of Scheduled SQL jobs.
-   * 
-   * - etl_alert: the operational logs of data transformation jobs.
+   * - consumergroup_log: consumer group latency log
+   * - logtail_alarm: consumer group latency log
+   * - operation_log: Operation logs
+   * - logtail_profile: Logtail collection log
+   * - metering: metering log
+   * - logtail_status: Logtail status log
+   * - scheduled_sql_alert: Scheduled SQL job operational log
+   * - etl_alert: data transformation job operational log
    * 
    * This parameter is required.
    * 
@@ -65,14 +58,14 @@ export class UpdateLoggingRequestLoggingDetails extends $dara.Model {
 export class UpdateLoggingRequest extends $dara.Model {
   /**
    * @remarks
-   * The configurations of service logs.
+   * The list of service log configurations.
    * 
    * This parameter is required.
    */
   loggingDetails?: UpdateLoggingRequestLoggingDetails[];
   /**
    * @remarks
-   * The name of the project to which you want to save service logs.
+   * The name of the project where service logs are stored.
    * 
    * This parameter is required.
    * 

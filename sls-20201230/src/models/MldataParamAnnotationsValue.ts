@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class MLDataParamAnnotationsValue extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the annotator.
+   * The aliuid of the annotator.
    * 
    * @example
-   * xxxx
+   * 3423423543524523412
    */
   annotatedBy?: string;
   /**
    * @remarks
-   * The update time. The value is a UNIX timestamp.
+   * The update timestamp.
    * 
    * @example
    * 1694761550
@@ -22,6 +22,9 @@ export class MLDataParamAnnotationsValue extends $dara.Model {
   /**
    * @remarks
    * The annotation results.
+   * 
+   * @example
+   * [{"result": "SPIKE_UP_TYPE"}]
    */
   results?: { [key: string]: string }[];
   static names(): { [key: string]: string } {

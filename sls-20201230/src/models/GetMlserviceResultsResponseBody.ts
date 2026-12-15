@@ -11,6 +11,9 @@ export class GetMLServiceResultsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the task.
+   * 
+   * @example
+   * {"test":"success"}
    */
   status?: { [key: string]: string };
   static names(): { [key: string]: string } {

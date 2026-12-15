@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMachineGroupMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The operation on the machine. Valid values: add and delete. A value of add specifies to add the machine to the machine group. A value of delete specifies to remove the machine from the machine group.
+   * The action to perform. Valid values:
    * 
    * @example
    * add
@@ -13,7 +13,7 @@ export class UpdateMachineGroupMachineRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * The machines to be added or removed.
+   * The request struct. The list of machines to add or remove.
    * 
    * This parameter is required.
    */

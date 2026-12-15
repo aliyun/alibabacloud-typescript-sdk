@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAnnotationLabelsRequest extends $dara.Model {
   /**
    * @remarks
-   * The starting line of the query.
+   * The starting row for the query.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class ListAnnotationLabelsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The paging Settings for the number of rows per page in a paged query.
    * 
    * @example
    * 100

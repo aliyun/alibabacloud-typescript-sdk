@@ -13,7 +13,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The compression format. Valid values: zstd, lz4, gzip, none.
+   * The compression format. Valid values: zstd, lz4, gzip, and none.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
   compressionType?: string;
   /**
    * @remarks
-   * The download file format. Valid values: csv, json.
+   * The format of the downloaded file. Valid values: csv and json.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The path prefix in the OSS bucket to which data is downloaded.
+   * The path prefix in the OSS bucket for the downloaded data.
    * 
    * @example
    * download/
@@ -41,7 +41,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the RAM role used for the download.
+   * The role ARN used for downloading.
    * 
    * @example
    * acs:ram::0123456789:role/aliyunlogdefaultrole
@@ -49,7 +49,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * Fixed value: AliyunOSS.
+   * Set the value to AliyunOSS.
    * 
    * This parameter is required.
    * 
@@ -91,7 +91,7 @@ export class CreateDownloadJobRequestConfigurationSink extends $dara.Model {
 export class CreateDownloadJobRequestConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow downloading inexact results. Valid values: true, false.
+   * Specifies whether to allow downloading incomplete results. Valid values: true and false.
    * 
    * This parameter is required.
    * 
@@ -101,7 +101,7 @@ export class CreateDownloadJobRequestConfiguration extends $dara.Model {
   allowInComplete?: boolean;
   /**
    * @remarks
-   * The start timestamp, in seconds.
+   * The start timestamp, accurate to seconds.
    * 
    * This parameter is required.
    * 
@@ -121,7 +121,7 @@ export class CreateDownloadJobRequestConfiguration extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * Specifies whether to enable PowerSQL. Valid values: true, false.
+   * Specifies whether to enable PowerSQL. Valid values: true and false.
    * 
    * @example
    * true
@@ -146,7 +146,7 @@ export class CreateDownloadJobRequestConfiguration extends $dara.Model {
   sink?: CreateDownloadJobRequestConfigurationSink;
   /**
    * @remarks
-   * The end timestamp, in seconds.
+   * The end timestamp, accurate to seconds.
    * 
    * This parameter is required.
    * 
@@ -218,11 +218,11 @@ export class CreateDownloadJobRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The job name. The following naming rules apply:
+   * The name of the job. The naming rules are as follows:
    * 
-   * Job names must be unique within the same project.
+   * The job name must be unique within the same project.
    * * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * * The name must start and end with a lowercase letter or digit.
+   * * The name must start and end with a lowercase letter or a digit.
    * * The name must be 2 to 64 characters in length.
    * 
    * This parameter is required.

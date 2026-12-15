@@ -6,6 +6,8 @@ import { KafkaIngestionConfigurationSource } from "./KafkaIngestionConfiguration
 export class KafkaIngestionConfiguration extends $dara.Model {
   /**
    * @remarks
+   * logstore
+   * 
    * This parameter is required.
    * 
    * @example
@@ -14,6 +16,8 @@ export class KafkaIngestionConfiguration extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
+   * The datasource config for the Kafka import task.
+   * 
    * This parameter is required.
    */
   source?: KafkaIngestionConfigurationSource;

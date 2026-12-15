@@ -21,7 +21,7 @@ export class ListDownloadJobsResponseBodyResultsConfigurationSink extends $dara.
   compressionType?: string;
   /**
    * @remarks
-   * The download file format.
+   * The format of the downloaded file.
    * 
    * @example
    * csv
@@ -29,7 +29,7 @@ export class ListDownloadJobsResponseBodyResultsConfigurationSink extends $dara.
   contentType?: string;
   /**
    * @remarks
-   * The file prefix used when downloading to the user\\"s OSS bucket.
+   * The file prefix used when downloading files to the user\"s OSS bucket.
    * 
    * @example
    * download/
@@ -37,7 +37,7 @@ export class ListDownloadJobsResponseBodyResultsConfigurationSink extends $dara.
   prefix?: string;
   /**
    * @remarks
-   * The ARN of the RAM role used for the download.
+   * The ARN of the role used for downloading.
    * 
    * @example
    * acs:ram::123456:role/aliyunlogimportossrole
@@ -45,7 +45,7 @@ export class ListDownloadJobsResponseBodyResultsConfigurationSink extends $dara.
   roleArn?: string;
   /**
    * @remarks
-   * Fixed value: AliyunOSS.
+   * The destination type. Fixed value: AliyunOSS.
    * 
    * @example
    * AliyunOSS
@@ -93,7 +93,7 @@ export class ListDownloadJobsResponseBodyResultsConfiguration extends $dara.Mode
   allowInComplete?: string;
   /**
    * @remarks
-   * The start timestamp, in seconds.
+   * The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1722409260
@@ -109,7 +109,7 @@ export class ListDownloadJobsResponseBodyResultsConfiguration extends $dara.Mode
   logstore?: string;
   /**
    * @remarks
-   * Indicates whether PowerSQL is enabled.
+   * Specifies whether PowerSQL is enabled.
    * 
    * @example
    * true
@@ -125,12 +125,12 @@ export class ListDownloadJobsResponseBodyResultsConfiguration extends $dara.Mode
   query?: string;
   /**
    * @remarks
-   * The log download task configuration.
+   * The export configuration for the log download task.
    */
   sink?: ListDownloadJobsResponseBodyResultsConfigurationSink;
   /**
    * @remarks
-   * The end timestamp, in seconds.
+   * The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1722411060
@@ -175,7 +175,7 @@ export class ListDownloadJobsResponseBodyResultsConfiguration extends $dara.Mode
 export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.Model {
   /**
    * @remarks
-   * The file ETag.
+   * The ETag of the file.
    * 
    * @example
    * ETASFGASDASQWDasd
@@ -183,7 +183,7 @@ export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.M
   checkSum?: string;
   /**
    * @remarks
-   * The download error message.
+   * The error message of the download.
    * 
    * @example
    * timeout
@@ -191,7 +191,7 @@ export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.M
   errorMessage?: string;
   /**
    * @remarks
-   * The download execution time.
+   * The execution time of the download. Unit: milliseconds.
    * 
    * @example
    * 123
@@ -199,7 +199,7 @@ export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.M
   executeTime?: number;
   /**
    * @remarks
-   * The download result link.
+   * The URL of the download result.
    * 
    * @example
    * https://sls-downloaded-xxxx.csv.gzip?Expiresxxx
@@ -207,7 +207,7 @@ export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.M
   filePath?: string;
   /**
    * @remarks
-   * The download file size.
+   * The size of the downloaded file.
    * 
    * @example
    * 123456
@@ -223,7 +223,7 @@ export class ListDownloadJobsResponseBodyResultsExecutionDetails extends $dara.M
   logCount?: number;
   /**
    * @remarks
-   * The notification information.
+   * The notification message.
    * 
    * @example
    * test
@@ -280,7 +280,7 @@ export class ListDownloadJobsResponseBodyResults extends $dara.Model {
   configuration?: ListDownloadJobsResponseBodyResultsConfiguration;
   /**
    * @remarks
-   * The creation time of the log download task.
+   * The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1722411060
@@ -317,7 +317,7 @@ export class ListDownloadJobsResponseBodyResults extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The task status.
+   * The status of the task.
    * 
    * @example
    * STARTING、RUNNING、SUCCEEDED、ERROR
@@ -365,7 +365,7 @@ export class ListDownloadJobsResponseBodyResults extends $dara.Model {
 export class ListDownloadJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of log download tasks returned in the current request.
+   * The number of log download tasks listed in the current response.
    * 
    * @example
    * 10
@@ -373,7 +373,7 @@ export class ListDownloadJobsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of log download tasks.
+   * The array of returned log download tasks.
    */
   results?: ListDownloadJobsResponseBodyResults[];
   /**

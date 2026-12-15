@@ -6,12 +6,18 @@ import { AgentInstanceConfigGrayConfigs } from "./AgentInstanceConfigGrayConfigs
 export class GetAgentInstanceConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The owner of the configuration for the process.
+   * The process-level configuration ownership.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * The default configuration.
+   * The default configurations.
    * 
    * @example
    * {}
@@ -19,7 +25,7 @@ export class GetAgentInstanceConfigResponseBody extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The type of the process-level configuration.
+   * The process-level configuration type.
    * 
    * @example
    * apm_biz_trace
@@ -27,7 +33,9 @@ export class GetAgentInstanceConfigResponseBody extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The time when the configuration was created.
+   * The creation time.
+   * 
+   * The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1749543828
@@ -35,12 +43,14 @@ export class GetAgentInstanceConfigResponseBody extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The canary release configurations.
+   * The grayscale configuration.
    */
   grayConfigs?: AgentInstanceConfigGrayConfigs[];
   /**
    * @remarks
-   * The time when the configuration was last modified.
+   * The modification time.
+   * 
+   * The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1749543828

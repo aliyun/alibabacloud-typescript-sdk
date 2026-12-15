@@ -6,7 +6,7 @@ import { MLDataSetParam } from "./MldataSetParam";
 export class CreateAnnotationDataSetRequest extends $dara.Model {
   /**
    * @remarks
-   * The request struct for the dataset.
+   * The request parameters of the dataset struct.
    */
   body?: MLDataSetParam;
   /**

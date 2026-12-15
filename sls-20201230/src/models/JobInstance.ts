@@ -24,7 +24,7 @@ export class JobInstance extends $dara.Model {
    * The description.
    * 
    * @example
-   * 加工作业
+   * Data transformation job
    */
   description?: string;
   /**
@@ -61,7 +61,7 @@ export class JobInstance extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The task name.
+   * The job name.
    * 
    * @example
    * alimm_onebp_dtc_scs_prod_m_i_1561_p_x_1
@@ -69,7 +69,7 @@ export class JobInstance extends $dara.Model {
   jobName?: string;
   /**
    * @remarks
-   * The scheduled task ID.
+   * The scheduled job ID.
    * 
    * @example
    * 5a4093d6cb4ed7e8bca3745b221af4c8
@@ -93,7 +93,7 @@ export class JobInstance extends $dara.Model {
   scheduleTimeInMillis?: number;
   /**
    * @remarks
-   * The current execution status.
+   * The current execution state.
    * 
    * @example
    * FAILED
@@ -104,7 +104,7 @@ export class JobInstance extends $dara.Model {
    * The schedule title.
    * 
    * @example
-   * {\\"pubNet\\":0,\\"queryId\\":\\"6A565F1DD71457AD541DEC77_76\\",\\"shipBytes\\":0,\\"shipLines\\":0,\\"sqlCPUMillis\\":0,\\"sqlCostMillis\\":0,\\"sqlFromTime\\":1784041200,\\"sqlProcessedBytes\\":0,\\"sqlProcessedLines\\":0,\\"sqlProgress\\":\\"\\",\\"sqlResultLines\\":0,\\"sqlState\\":\\"FAILED\\",\\"sqlToTime\\":1784044800,\\"userInfo\\":\\"\\"}
+   * {\"pubNet\":0,\"queryId\":\"6A565F1DD71457AD541DEC77_76\",\"shipBytes\":0,\"shipLines\":0,\"sqlCPUMillis\":0,\"sqlCostMillis\":0,\"sqlFromTime\":1784041200,\"sqlProcessedBytes\":0,\"sqlProcessedLines\":0,\"sqlProgress\":\"\",\"sqlResultLines\":0,\"sqlState\":\"FAILED\",\"sqlToTime\":1784044800,\"userInfo\":\"\"}
    */
   summary?: string;
   /**

@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListOSSIngestionsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the Logstore.
+   * 
+   * @example
+   * ali-test-logstore
+   */
   logstore?: string;
   /**
    * @remarks
-   * The number of entries to skip for pagination. The default value is 0.
+   * The starting row of the query. Default value: 0.
    * 
    * @example
    * 0
@@ -14,7 +21,7 @@ export class ListOSSIngestionsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The maximum number of OSS import tasks to return in a single request.
+   * The number of entries to return. Default value: 10.
    * 
    * @example
    * 10

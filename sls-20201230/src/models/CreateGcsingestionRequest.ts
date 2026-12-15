@@ -6,14 +6,14 @@ import { GCSIngestionConfiguration } from "./GcsingestionConfiguration";
 export class CreateGCSIngestionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ingestion configuration.
+   * The configuration.
    * 
    * This parameter is required.
    */
   configuration?: GCSIngestionConfiguration;
   /**
    * @remarks
-   * The task description.
+   * The job description.
    * 
    * @example
    * test
@@ -31,13 +31,13 @@ export class CreateGCSIngestionRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The job name. Must be unique within the same project. Naming rules:
+   * The job name. The naming rules are as follows:
    * 
-   * - Can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * The job name must be unique within the same project.
    * 
-   * - Must start and end with a lowercase letter or digit.
-   * 
-   * - Must be 2 to 64 characters in length.
+   * - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * - It must start and end with a lowercase letter or a digit.
+   * - It must be 4 to 64 characters in length.
    * 
    * This parameter is required.
    * 

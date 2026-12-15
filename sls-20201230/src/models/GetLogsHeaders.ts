@@ -5,6 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetLogsHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
+   * @remarks
+   * The compression method.
+   * 
    * @example
    * lz4
    */

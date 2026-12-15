@@ -6,6 +6,8 @@ import { LogGroup } from "./LogGroup";
 export class LogGroupList extends $dara.Model {
   /**
    * @remarks
+   * The LogGroup list.
+   * 
    * This parameter is required.
    */
   logGroupList?: LogGroup[];

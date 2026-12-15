@@ -18,7 +18,7 @@ export class ListLogtailPipelineConfigResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The total number of Logtail pipeline configurations in the project.
+   * The total number of Logtail pipeline configurations in the current project.
    * 
    * @example
    * 20

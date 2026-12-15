@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AlertQuery extends $dara.Model {
   /**
    * @remarks
-   * Chart name
+   * The chart title.
    * 
    * @example
    * chartExmaple
@@ -13,7 +13,7 @@ export class AlertQuery extends $dara.Model {
   chartTitle?: string;
   /**
    * @remarks
-   * Dashboard ID
+   * The dashboard ID.
    * 
    * @example
    * dashboardExample
@@ -21,7 +21,7 @@ export class AlertQuery extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * End time
+   * The end time.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class AlertQuery extends $dara.Model {
   end?: string;
   /**
    * @remarks
-   * Whether to enable Dedicated SQL
+   * Specifies whether Dedicated SQL is enabled.
    * 
    * @example
    * auto
@@ -39,7 +39,7 @@ export class AlertQuery extends $dara.Model {
   powerSqlMode?: string;
   /**
    * @remarks
-   * Project name
+   * The project name.
    * 
    * This parameter is required.
    * 
@@ -49,7 +49,7 @@ export class AlertQuery extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * Query and analysis statement
+   * The query and analysis statement.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class AlertQuery extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * Region
+   * The region.
    * 
    * This parameter is required.
    * 
@@ -69,12 +69,15 @@ export class AlertQuery extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * Role ARN
+   * The role ARN.
+   * 
+   * @example
+   * acs:ram::1000000033065:role/aliyunfcserverlessdevsrole
    */
   roleArn?: string;
   /**
    * @remarks
-   * Start time
+   * The start time.
    * 
    * This parameter is required.
    * 
@@ -84,7 +87,7 @@ export class AlertQuery extends $dara.Model {
   start?: string;
   /**
    * @remarks
-   * Store name
+   * The store name.
    * 
    * This parameter is required.
    * 
@@ -94,7 +97,7 @@ export class AlertQuery extends $dara.Model {
   store?: string;
   /**
    * @remarks
-   * Store type
+   * The store type.
    * 
    * This parameter is required.
    * 
@@ -104,7 +107,7 @@ export class AlertQuery extends $dara.Model {
   storeType?: string;
   /**
    * @remarks
-   * Time span type
+   * The time slice type.
    * 
    * This parameter is required.
    * 
@@ -114,7 +117,10 @@ export class AlertQuery extends $dara.Model {
   timeSpanType?: string;
   /**
    * @remarks
-   * Used by the frontend for specific-scenario alerts
+   * The frontend configuration for scenario-specific alerts.
+   * 
+   * @example
+   * "{\"title\":\"Business monitoring and alerting\"}"
    */
   ui?: string;
   static names(): { [key: string]: string } {

@@ -6,7 +6,7 @@ import { Machine } from "./Machine";
 export class ListMachinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of machines that are returned on the current page.
+   * The number of machines returned on the current page.
    * 
    * @example
    * 3
@@ -14,7 +14,7 @@ export class ListMachinesResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The machines that are returned.
+   * The list of machine information returned.
    */
   machines?: Machine[];
   /**

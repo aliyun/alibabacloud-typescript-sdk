@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetMaterializedViewRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return the materialized view status information.
+   * Specifies whether to return the status information of the materialized view.
    * 
    * @example
    * false

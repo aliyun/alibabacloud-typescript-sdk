@@ -6,11 +6,9 @@ import { IndexKey } from "./IndexKey";
 export class GetIndexResponseBodyLine extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether case sensitivity is enabled. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Specifies whether the index is case-sensitive. Valid values:
+   *   - true: The index is case-sensitive.
+   *   - false: The index is not case-sensitive.
    * 
    * @example
    * false
@@ -18,11 +16,9 @@ export class GetIndexResponseBodyLine extends $dara.Model {
   caseSensitive?: boolean;
   /**
    * @remarks
-   * Indicates whether Chinese characters are included. Valid values:
-   * 
-   * - true
-   * 
-   * - false
+   * Specifies whether the index contains Chinese characters. Valid values:
+   * - true: The index contains Chinese characters.
+   * - false: The index does not contain Chinese characters.
    * 
    * @example
    * false
@@ -30,17 +26,17 @@ export class GetIndexResponseBodyLine extends $dara.Model {
   chn?: boolean;
   /**
    * @remarks
-   * The excluded fields.
+   * The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
    */
   excludeKeys?: string[];
   /**
    * @remarks
-   * The included fields.
+   * The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
    */
   includeKeys?: string[];
   /**
    * @remarks
-   * The delimiters.
+   * The list of delimiters.
    * 
    * This parameter is required.
    */
@@ -86,7 +82,7 @@ export class GetIndexResponseBodyLine extends $dara.Model {
 export class GetIndexResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The type of the index.
+   * The index type.
    * 
    * @example
    * v2
@@ -94,12 +90,15 @@ export class GetIndexResponseBody extends $dara.Model {
   indexMode?: string;
   /**
    * @remarks
-   * The configurations of field indexes. A field index is in the key-value format in which the key specifies the name of the field and the value specifies the index configuration of the field.
+   * The field index configurations. The key is the field name, and the value is the index configuration.
+   * 
+   * @example
+   * {"key1":{"alias":"test"}}
    */
   keys?: { [key: string]: IndexKey };
   /**
    * @remarks
-   * The time when the index configurations were last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The last time when the index was updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1524155379
@@ -107,12 +106,12 @@ export class GetIndexResponseBody extends $dara.Model {
   lastModifyTime?: number;
   /**
    * @remarks
-   * The configurations of full-text indexes.
+   * The full-text index configurations.
    */
   line?: GetIndexResponseBodyLine;
   /**
    * @remarks
-   * Indicates whether the log clustering feature is enabled.
+   * Specifies whether LogReduce is enabled.
    * 
    * @example
    * false
@@ -120,17 +119,17 @@ export class GetIndexResponseBody extends $dara.Model {
   logReduce?: boolean;
   /**
    * @remarks
-   * The fields in the blacklist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+   * The blacklist of fields filtered out by LogReduce. This parameter takes effect only when LogReduce is enabled.
    */
   logReduceBlackList?: string[];
   /**
    * @remarks
-   * The fields in the whitelist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+   * The whitelist of fields filtered by LogReduce. This parameter takes effect only when LogReduce is enabled.
    */
   logReduceWhiteList?: string[];
   /**
    * @remarks
-   * The maximum length of a field value that can be retained. Default value: 2048. Unit: bytes. The default value is equal to 2 KB. You can change the value of the max_text_len parameter. Valid values: 64 to 16384. Unit: bytes.
+   * The default maximum length of a field value in Simple Log Service is 2,048 bytes, which is 2 KB. To modify the maximum length of a field value, you can set the maximum length of a statistical field (text). Valid values: 64 to 16384. Unit: bytes.
    * 
    * @example
    * 2048
@@ -146,7 +145,7 @@ export class GetIndexResponseBody extends $dara.Model {
   storage?: string;
   /**
    * @remarks
-   * The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: day.
+   * The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: days.
    * 
    * This parameter is required.
    * 

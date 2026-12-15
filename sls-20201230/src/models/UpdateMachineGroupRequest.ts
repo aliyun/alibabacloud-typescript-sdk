@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMachineGroupRequestGroupAttribute extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the external management system on which the machine group depends. This parameter is empty by default.
+   * The identifier of the external management system on which the machine group depends. Default value: empty.
    * 
    * @example
    * testgroup2
@@ -13,7 +13,7 @@ export class UpdateMachineGroupRequestGroupAttribute extends $dara.Model {
   externalName?: string;
   /**
    * @remarks
-   * The topic of the machine group. This parameter is empty by default.
+   * The topic of the machine group. Default value: empty.
    * 
    * @example
    * testtopic2
@@ -45,7 +45,7 @@ export class UpdateMachineGroupRequestGroupAttribute extends $dara.Model {
 export class UpdateMachineGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The attribute of the machine group. This parameter is empty by default.
+   * The attributes of the machine group. Default value: empty.
    */
   groupAttribute?: UpdateMachineGroupRequestGroupAttribute;
   /**
@@ -70,9 +70,8 @@ export class UpdateMachineGroupRequest extends $dara.Model {
    * @remarks
    * The identifier type of the machine group. Valid values:
    * 
-   * - ip: The machine group uses IP addresses as identifiers.
-   * 
-   * - userdefined: The machine group uses custom identifiers.
+   * - ip: IP-based machine group.
+   * - userdefined: custom identifier-based machine group.
    * 
    * This parameter is required.
    * 
@@ -82,16 +81,15 @@ export class UpdateMachineGroupRequest extends $dara.Model {
   machineIdentifyType?: string;
   /**
    * @remarks
-   * The identifiers of the machines in the machine group.
+   * The identifier information of the machine group.
    * 
-   * - If you set machineIdentifyType to ip, enter the IP addresses of the machines.
-   * 
-   * - If you set machineIdentifyType to userdefined, enter a custom identifier.
+   * - If machineIdentifyType is set to ip, specify the IP addresses of the servers.
+   * - If machineIdentifyType is set to userdefined, specify the custom identifiers.
    * 
    * This parameter is required.
    * 
    * @example
-   * [uu_id_1，uu_id_2]
+   * ["uu_id_1","uu_id_2"]
    */
   machineList?: string[];
   static names(): { [key: string]: string } {

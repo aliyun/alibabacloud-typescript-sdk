@@ -5,12 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class ListDashboardResponseBodyDashboardItems extends $dara.Model {
   /**
    * @remarks
-   * The dashboard ID. The ID must be unique within a project. Fuzzy queries are supported. For example, if you enter da, all dashboards whose names start with da are returned.
+   * The dashboard ID. The dashboard ID is unique within a Project and cannot be duplicated. Fuzzy match is supported. For example, if you enter da, all dashboards whose names start with da are returned.
    * 
    * @example
    * dashboard-1609294922657-434834
    */
   dashboardName?: string;
+  /**
+   * @remarks
+   * The description.
+   * 
+   * @example
+   * tablet_ai
+   */
   description?: string;
   /**
    * @remarks
@@ -53,7 +60,7 @@ export class ListDashboardResponseBody extends $dara.Model {
   dashboardItems?: ListDashboardResponseBodyDashboardItems[];
   /**
    * @remarks
-   * A list of dashboard names. This corresponds to dashboardName.
+   * The list of dashboard names, corresponding to dashboardName.
    */
   dashboards?: string[];
   static names(): { [key: string]: string } {

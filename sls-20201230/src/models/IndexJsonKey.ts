@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IndexJsonKey extends $dara.Model {
   /**
    * @remarks
-   * The alias of the field.
+   * The alias.
    * 
    * @example
    * myAlias
@@ -13,7 +13,7 @@ export class IndexJsonKey extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * Specifies whether queries on this field are case-sensitive.
+   * The case sensitivity.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class IndexJsonKey extends $dara.Model {
   caseSensitive?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable Chinese tokenization for the field.
+   * The inclusion of Chinese characters.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class IndexJsonKey extends $dara.Model {
   chn?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable doc_value for the field. This enables sorting, aggregation, and statistical analysis on the field.
+   * The statistics collection.
    * 
    * @example
    * true
@@ -37,12 +37,12 @@ export class IndexJsonKey extends $dara.Model {
   docValue?: boolean;
   /**
    * @remarks
-   * The delimiters used for tokenization.
+   * The delimiter.
    */
   token?: string[];
   /**
    * @remarks
-   * Specifies the field type.
+   * The field type.
    * 
    * This parameter is required.
    * 

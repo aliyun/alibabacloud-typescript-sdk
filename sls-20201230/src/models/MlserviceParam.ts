@@ -8,7 +8,7 @@ export class MLServiceParamModel extends $dara.Model {
    * The model resource ID.
    * 
    * @example
-   * xxxx
+   * dwef32423dfa
    */
   modelResourceId?: string;
   /**
@@ -45,7 +45,7 @@ export class MLServiceParamModel extends $dara.Model {
 export class MLServiceParamResource extends $dara.Model {
   /**
    * @remarks
-   * The maximum CPU resource limit.
+   * The CPU resource limit.
    * 
    * @example
    * 2
@@ -61,7 +61,7 @@ export class MLServiceParamResource extends $dara.Model {
   gpu?: number;
   /**
    * @remarks
-   * The maximum memory resources limit.
+   * The memory resources limit.
    * 
    * @example
    * 64
@@ -69,7 +69,7 @@ export class MLServiceParamResource extends $dara.Model {
   memoryLimit?: number;
   /**
    * @remarks
-   * The number of microservice replicas.
+   * The number of replicas for the microservice.
    * 
    * @example
    * 2
@@ -108,12 +108,12 @@ export class MLServiceParam extends $dara.Model {
    * The microservice description.
    * 
    * @example
-   * SampleService
+   * Sample service
    */
   description?: string;
   /**
    * @remarks
-   * The model configuration that the microservice depends on.
+   * The model configuration required by the microservice.
    */
   model?: MLServiceParamModel;
   /**
@@ -126,7 +126,7 @@ export class MLServiceParam extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The microservice EPS resource configuration.
+   * The EPS resource configuration for the microservice.
    */
   resource?: MLServiceParamResource;
   /**
@@ -147,7 +147,7 @@ export class MLServiceParam extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The microservice update time.
+   * The update time of the microservice.
    * 
    * @example
    * 1695090077

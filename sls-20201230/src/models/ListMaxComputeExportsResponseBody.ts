@@ -6,7 +6,7 @@ import { MaxComputeExport } from "./MaxComputeExport";
 export class ListMaxComputeExportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of MaxCompute delivery tasks that are returned.
+   * The number of MaxCompute data shipping jobs returned.
    * 
    * @example
    * 2
@@ -14,12 +14,12 @@ export class ListMaxComputeExportsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of MaxCompute delivery tasks.
+   * The list of MaxCompute data shipping jobs.
    */
   results?: MaxComputeExport[];
   /**
    * @remarks
-   * The total number of MaxCompute delivery tasks in the project.
+   * The total number of MaxCompute data shipping jobs in the specified project.
    * 
    * @example
    * 10

@@ -6,7 +6,7 @@ import { OSSExportConfiguration } from "./OssexportConfiguration";
 export class CreateOSSHDFSExportRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the job.
+   * The job configuration.
    * 
    * This parameter is required.
    */
@@ -16,7 +16,7 @@ export class CreateOSSHDFSExportRequest extends $dara.Model {
    * The description of the job.
    * 
    * @example
-   * Create a Unit OSS-HDFS delivery task
+   * Create an OSS-HDFS data shipping job
    */
   description?: string;
   /**
@@ -31,15 +31,12 @@ export class CreateOSSHDFSExportRequest extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The name of the job. The name must be unique within the project and follow these conventions:
+   * The name of the job. The naming rules are as follows:
    * 
-   * The job name must be unique within the project.
-   * 
-   * - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * 
-   * - The name must start and end with a lowercase letter or a digit.
-   * 
-   * - The name must be 2 to 64 characters in length.
+   * The name must be unique within the same project.
+   * * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * * The name must start and end with a lowercase letter or a digit.
+   * * The name must be 4 to 64 characters in length.
    * 
    * This parameter is required.
    * 

@@ -3,8 +3,26 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListMaterializedViewsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The number of items returned on the current page.
+   * 
+   * @example
+   * 10
+   */
   count?: number;
+  /**
+   * @remarks
+   * The list of materialized views.
+   */
   materializedViews?: string[];
+  /**
+   * @remarks
+   * The total number of items.
+   * 
+   * @example
+   * 20
+   */
   total?: number;
   static names(): { [key: string]: string } {
     return {

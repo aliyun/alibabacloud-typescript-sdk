@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertsRequest extends $dara.Model {
   /**
    * @remarks
-   * The Logstore from which to obtain alert rules. The default value is empty.
+   * The Logstore from which to retrieve alert rules. Default value: empty.
    * 
    * @example
    * ali-test-logstore
@@ -13,7 +13,7 @@ export class ListAlertsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The line from which to start the query. The default value is 0.
+   * The starting row of the query. Default value: 0.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class ListAlertsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of rows to return on each page for a paged query. The maximum value is 200. The default value is 10.
+   * The Settings for the number of rows per page in a paging query. Maximum value: 200. Default value: 10.
    * 
    * @example
    * 10

@@ -29,7 +29,7 @@ export class GetDownloadJobResponseBodyConfigurationSink extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * The file prefix used when downloading logs to the user\\"s OSS bucket.
+   * The file prefix used when logs are downloaded to the user bucket.
    * 
    * @example
    * download/
@@ -37,7 +37,7 @@ export class GetDownloadJobResponseBodyConfigurationSink extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * The ARN of the RAM role used for the download.
+   * The ARN of the role used for the download.
    * 
    * @example
    * acs:ram::0123456789:role/aliyunlogdefaultrole
@@ -45,7 +45,7 @@ export class GetDownloadJobResponseBodyConfigurationSink extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * Fixed value: AliyunOSS.
+   * The value is fixed to AliyunOSS.
    * 
    * @example
    * AliyunOSS
@@ -85,7 +85,7 @@ export class GetDownloadJobResponseBodyConfigurationSink extends $dara.Model {
 export class GetDownloadJobResponseBodyConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow downloading incomplete data.
+   * Indicates whether incomplete data can be downloaded.
    * 
    * @example
    * true
@@ -93,7 +93,9 @@ export class GetDownloadJobResponseBodyConfiguration extends $dara.Model {
   allowInComplete?: boolean;
   /**
    * @remarks
-   * The start timestamp, in seconds.
+   * The start timestamp.
+   * 
+   * The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1722409860
@@ -130,7 +132,9 @@ export class GetDownloadJobResponseBodyConfiguration extends $dara.Model {
   sink?: GetDownloadJobResponseBodyConfigurationSink;
   /**
    * @remarks
-   * The end timestamp, in seconds.
+   * The end timestamp.
+   * 
+   * The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1722411060
@@ -191,7 +195,7 @@ export class GetDownloadJobResponseBodyExecutionDetails extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The execution time of the download.
+   * The execution time of the download, in milliseconds.
    * 
    * @example
    * 123
@@ -199,7 +203,7 @@ export class GetDownloadJobResponseBodyExecutionDetails extends $dara.Model {
   executeTime?: number;
   /**
    * @remarks
-   * The download result link.
+   * The URL of the download result.
    * 
    * @example
    * https://xxx.csv.zst?xxx
@@ -282,6 +286,8 @@ export class GetDownloadJobResponseBody extends $dara.Model {
    * @remarks
    * The creation time.
    * 
+   * The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+   * 
    * @example
    * 1722411060
    */
@@ -309,7 +315,7 @@ export class GetDownloadJobResponseBody extends $dara.Model {
   executionDetails?: GetDownloadJobResponseBodyExecutionDetails;
   /**
    * @remarks
-   * The name of the download task.
+   * The name of the download job.
    * 
    * @example
    * download-123
@@ -317,7 +323,7 @@ export class GetDownloadJobResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The status of the download task.
+   * The status of the download job.
    * 
    * @example
    * STARTING、RUNNING、SUCCEEDED、ERROR

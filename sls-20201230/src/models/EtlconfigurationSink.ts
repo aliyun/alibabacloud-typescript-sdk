@@ -5,27 +5,40 @@ import * as $dara from '@darabonba/typescript';
 export class ETLConfigurationSink extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey ID used to write to the destination Logstore.
+   * The AccessKey ID authorized to write to the destination logstore.
+   * 
+   * @example
+   * NWzSovGxxxxxxxZoMDTmPndT
    * 
    * @deprecated
    */
   accessKeyId?: string;
   /**
    * @remarks
-   * The AccessKey Secret used to write to the destination Logstore.
+   * The AccessKey Secret authorized to write to the destination logstore.
+   * 
+   * @example
+   * xxxxxxxxxxxxxx
    * 
    * @deprecated
    */
   accessKeySecret?: string;
+  /**
+   * @remarks
+   * The result sets to write.
+   */
   datasets?: string[];
   /**
    * @remarks
-   * The endpoint of the destination Project\\"s region.
+   * The endpoint of the region where the destination project is located.
+   * 
+   * @example
+   * cn-hangzhou.log.aliyuncs.com
    */
   endpoint?: string;
   /**
    * @remarks
-   * The destination Logstore name.
+   * The destination logstore name.
    * 
    * This parameter is required.
    * 
@@ -35,7 +48,7 @@ export class ETLConfigurationSink extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The sink name.
+   * The output destination name.
    * 
    * This parameter is required.
    * 
@@ -45,7 +58,7 @@ export class ETLConfigurationSink extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The destination Project name.
+   * The destination project name.
    * 
    * This parameter is required.
    * 
@@ -55,7 +68,7 @@ export class ETLConfigurationSink extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The role ARN used to write to the destination Logstore.
+   * The ARN of the role authorized to write to the destination logstore.
    * 
    * This parameter is required.
    * 

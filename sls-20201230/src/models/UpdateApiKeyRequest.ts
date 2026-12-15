@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateApiKeyRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of Logstores to which data can be written.
+   * The list of Logstores that allow write operations.
    */
   allowedStores?: string[];
   /**

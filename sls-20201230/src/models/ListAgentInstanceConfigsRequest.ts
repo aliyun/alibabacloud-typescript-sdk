@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentInstanceConfigsRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the process-level configuration.
+   * The type of process-level configuration.
    * 
    * @example
    * apm_trace
@@ -13,7 +13,7 @@ export class ListAgentInstanceConfigsRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The start row of the query. Default value: 0.
+   * The starting row of the query. Default value: 0.
    * 
    * @example
    * 0

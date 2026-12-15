@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpsertCollectionPolicyRequestCentralizeConfig extends $dara.Model {
   /**
    * @remarks
-   * The destination logstore for centralized storage. Make sure that the region of the destination logstore is consistent with the region specified by destRegion and the destination logstore belongs to the destination project specified by destProject.
+   * The destination Logstore for centralized shipping. The region of the Logstore must be the same as the value of destRegion, and the Logstore must belong to the destProject project.
    * 
    * @example
    * your-sls-logstore-in-beijing
@@ -13,7 +13,7 @@ export class UpsertCollectionPolicyRequestCentralizeConfig extends $dara.Model {
   destLogstore?: string;
   /**
    * @remarks
-   * The destination project for centralized storage. Make sure that the region of the destination project is consistent with the region specified by destRegion.
+   * The destination project for centralized shipping. The region of the project must be the same as the value of destRegion.
    * 
    * @example
    * your-sls-project-in-beijing
@@ -21,7 +21,7 @@ export class UpsertCollectionPolicyRequestCentralizeConfig extends $dara.Model {
   destProject?: string;
   /**
    * @remarks
-   * The destination region for centralized storage.
+   * The destination region for centralized shipping.
    * 
    * @example
    * cn-beijing
@@ -29,10 +29,10 @@ export class UpsertCollectionPolicyRequestCentralizeConfig extends $dara.Model {
   destRegion?: string;
   /**
    * @remarks
-   * The data retention period for centralized storage. Unit: days. This parameter takes effect only when you use an existing logstore for centralized storage.
+   * The data retention period in days for the destination Logstore of centralized shipping. This parameter takes effect only when the destination Logstore does not exist and is created for the first time.
    * 
    * @example
-   * your-sls-logstore-ttl
+   * 7
    */
   destTTL?: number;
   static names(): { [key: string]: string } {
@@ -63,6 +63,13 @@ export class UpsertCollectionPolicyRequestCentralizeConfig extends $dara.Model {
 }
 
 export class UpsertCollectionPolicyRequestDataConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The region to which global logs are collected. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
+   * 
+   * @example
+   * cn-beijing
+   */
   dataRegion?: string;
   static names(): { [key: string]: string } {
     return {
@@ -88,17 +95,17 @@ export class UpsertCollectionPolicyRequestDataConfig extends $dara.Model {
 export class UpsertCollectionPolicyRequestPolicyConfig extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the instances. This parameter takes effect only when resourceMode is set to instanceMode. Logs are collected only from instances that use the specified IDs.
+   * The collection of instance IDs. This parameter takes effect only when resourceMode is set to instanceMode. Only instances whose IDs are in this collection are collected.
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The regions of the instances. This parameter takes effect only when resourceMode is set to attributeMode. Wildcard characters are supported. If you leave this parameter empty, region-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that reside in the specified regions are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+   * The collection of regions to which the instances belong. This parameter takes effect only when resourceMode is set to attributeMode and supports wildcards. If this parameter is an empty array, no region-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances in the specified regions are collected. This parameter and resourceTags work together. An instance is collected only when it meets both conditions.
    */
   regions?: string[];
   /**
    * @remarks
-   * The resource collection mode. Valid values: all, attributeMode, and instanceMode. The value all specifies that logs of all instances within your account are collected to the default logstore. The value attributeMode specifies that logs are collected based on the regions of instances and resource tags. The value instanceMode specifies that logs are collected based on instance IDs.
+   * The resource collection mode. If this parameter is set to all, all instances under the account are collected to the default Logstore. If this parameter is set to attributeMode, filtering is performed based on the region property and resource tags of the instances. If this parameter is set to instanceMode, filtering is performed based on the instance IDs.
    * 
    * This parameter is required.
    * 
@@ -108,10 +115,10 @@ export class UpsertCollectionPolicyRequestPolicyConfig extends $dara.Model {
   resourceMode?: string;
   /**
    * @remarks
-   * The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If you leave this parameter empty, resource tag-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that use the specified resource tags are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+   * The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If this parameter is empty, no tag-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances that match all the specified resource tags are collected. This parameter and regions work together. An instance is collected only when it meets both conditions.
    * 
    * @example
-   * {"tag1":"value1",“tag2":"value2"}
+   * {"tag1":"value1","tag2":"value2"}
    */
   resourceTags?: { [key: string]: any };
   static names(): { [key: string]: string } {
@@ -151,7 +158,18 @@ export class UpsertCollectionPolicyRequestPolicyConfig extends $dara.Model {
 }
 
 export class UpsertCollectionPolicyRequestResourceDirectory extends $dara.Model {
+  /**
+   * @remarks
+   * The account group type in the resource directory. Supports the all mode and the custom mode.
+   * 
+   * @example
+   * all,custom
+   */
   accountGroupType?: string;
+  /**
+   * @remarks
+   * The list of member accounts when the resource directory is configured in custom mode.
+   */
   members?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -182,12 +200,12 @@ export class UpsertCollectionPolicyRequestResourceDirectory extends $dara.Model 
 export class UpsertCollectionPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The configurations of centralized storage.
+   * The centralized shipping configuration.
    */
   centralizeConfig?: UpsertCollectionPolicyRequestCentralizeConfig;
   /**
    * @remarks
-   * Specifies whether to enable centralized storage. Default value: false.
+   * Specifies whether to enable centralized shipping. Default value: false.
    * 
    * @example
    * false
@@ -195,7 +213,7 @@ export class UpsertCollectionPolicyRequest extends $dara.Model {
   centralizeEnabled?: boolean;
   /**
    * @remarks
-   * The code of the log type.
+   * The log type code.
    * 
    * This parameter is required.
    * 
@@ -203,10 +221,14 @@ export class UpsertCollectionPolicyRequest extends $dara.Model {
    * access_log
    */
   dataCode?: string;
+  /**
+   * @remarks
+   * The data configuration. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
+   */
   dataConfig?: UpsertCollectionPolicyRequestDataConfig;
   /**
    * @remarks
-   * Specifies whether to enable the policy.
+   * Specifies whether to enable the feature.
    * 
    * This parameter is required.
    * 
@@ -216,19 +238,16 @@ export class UpsertCollectionPolicyRequest extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The configurations of the policy.
+   * The collection rule configuration.
    * 
    * This parameter is required.
    */
   policyConfig?: UpsertCollectionPolicyRequestPolicyConfig;
   /**
    * @remarks
-   * The name must meet the following requirements:
-   * 
+   * The policy name. The name must meet the following rules:
    * - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * 
    * - The name must start with a letter.
-   * 
    * - The name must be 3 to 63 characters in length.
    * 
    * This parameter is required.
@@ -239,7 +258,7 @@ export class UpsertCollectionPolicyRequest extends $dara.Model {
   policyName?: string;
   /**
    * @remarks
-   * The code of the service.
+   * The product code.
    * 
    * This parameter is required.
    * 
@@ -247,6 +266,10 @@ export class UpsertCollectionPolicyRequest extends $dara.Model {
    * oss
    */
   productCode?: string;
+  /**
+   * @remarks
+   * The resource directory configuration. The account must have Resource Directory enabled and act as the management account or a delegated administrator.
+   */
   resourceDirectory?: UpsertCollectionPolicyRequestResourceDirectory;
   static names(): { [key: string]: string } {
     return {

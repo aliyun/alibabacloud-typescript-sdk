@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to unbind all tags. Default value: false. Valid values:
-   * 
-   * - false: unbinds only the tags that match the value of tags.
-   * 
-   * - true: unbinds all tags that are bound to the resource.
+   * Specifies whether to remove all tags. Default value: false. Valid values:
+   * - false: removes only the tags specified in the tags list.
+   * - true: removes all tags that are bound to the resource.
    * 
    * @example
    * false
@@ -17,27 +15,22 @@ export class UntagResourcesRequest extends $dara.Model {
   all?: boolean;
   /**
    * @remarks
-   * The resource IDs. Each time you call this operation, you can unbind tags only from a single resource. Therefore, you can enter only one resource ID.
+   * The list of resource IDs. You can remove tags from only one resource at a time. Therefore, you can specify only one resource ID.
    * 
    * This parameter is required.
    * 
    * @example
-   * ali-test-project
+   * ["ali-test-project"]
    */
   resourceId?: string[];
   /**
    * @remarks
    * The type of the resource. Valid values:
-   * 
-   * - project
-   * 
-   * - logstore
-   * 
-   * - dashboard
-   * 
-   * - machinegroup
-   * 
-   * - logtailconfig
+   * - project: project.
+   * - logstore: Logstore.
+   * - dashboard: dashboard.
+   * - machinegroup: machine group.
+   * - logtailconfig: Logtail configuration.
    * 
    * @example
    * project
@@ -45,7 +38,7 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tag keys. If you set all to false, only the tags that match the value of this parameter are unbound.
+   * The list of tag keys. When all is set to false, only the tags in this list are removed.
    */
   tags?: string[];
   static names(): { [key: string]: string } {

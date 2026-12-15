@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GroupConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The group evaluation fields.
+   * The evaluation by group fields.
    */
   fields?: string[];
   /**
    * @remarks
-   * The group evaluation type.
+   * The evaluation by group type.
    * 
    * This parameter is required.
    * 

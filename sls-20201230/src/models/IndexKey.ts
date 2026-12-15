@@ -6,7 +6,7 @@ import { IndexJsonKey } from "./IndexJsonKey";
 export class IndexKey extends $dara.Model {
   /**
    * @remarks
-   * The alias of the field.
+   * The alias.
    * 
    * @example
    * myAlias
@@ -30,16 +30,23 @@ export class IndexKey extends $dara.Model {
   chn?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable statistics for the field.
+   * Specifies whether statistics collection is enabled.
    * 
    * @example
    * true
    */
   docValue?: boolean;
+  /**
+   * @remarks
+   * The name of the embedding model used.
+   * 
+   * @example
+   * sls-multilang-v3
+   */
   embedding?: string;
   /**
    * @remarks
-   * Specifies whether to automatically create an index for all text fields in the JSON object.
+   * Specifies whether auto index is enabled for all text fields in the JSON object.
    * 
    * @example
    * true
@@ -47,22 +54,42 @@ export class IndexKey extends $dara.Model {
   indexAll?: boolean;
   /**
    * @remarks
-   * The JSON key.
+   * json key
+   * 
+   * @example
+   * {
+   * 	"sub_field1": {
+   * 		"alias": "",
+   * 		"caseSensitive": false,
+   * 		"chn": false,
+   * 		"doc_value": true,
+   * 		"token": [",", " ", "\"", "\""],
+   * 		"type": "text"
+   * 	},
+   * 	"sub_field2": {
+   * 		"alias": "",
+   * 		"doc_value": true,
+   * 		"type": "long"
+   * 	}
+   * }
    */
   jsonKeys?: { [key: string]: IndexJsonKey };
   /**
    * @remarks
    * The maximum depth.
+   * 
+   * @example
+   * 10
    */
   maxDepth?: number;
   /**
    * @remarks
-   * The delimiters used for tokenization.
+   * The delimiter.
    */
   token?: string[];
   /**
    * @remarks
-   * The type of the field.
+   * The field type.
    * 
    * This parameter is required.
    * 
@@ -70,6 +97,13 @@ export class IndexKey extends $dara.Model {
    * text
    */
   type?: string;
+  /**
+   * @remarks
+   * The vector index configuration.
+   * 
+   * @example
+   * high_recall
+   */
   vectorIndex?: string;
   static names(): { [key: string]: string } {
     return {

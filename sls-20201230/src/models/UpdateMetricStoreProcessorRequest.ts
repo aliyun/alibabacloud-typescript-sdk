@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMetricStoreProcessorRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the ingest processor.
+   * The ID of the write processor.
    * 
    * This parameter is required.
    * 

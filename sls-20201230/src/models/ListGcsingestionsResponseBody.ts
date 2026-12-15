@@ -6,7 +6,7 @@ import { GCSIngestion } from "./Gcsingestion";
 export class ListGCSIngestionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of jobs returned on the current page.
+   * The number of tasks returned on the current page.
    * 
    * @example
    * 100
@@ -14,12 +14,12 @@ export class ListGCSIngestionsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The details of the job configurations.
+   * The task configuration details.
    */
   results?: GCSIngestion[];
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of tasks that match the query conditions.
    * 
    * @example
    * 100

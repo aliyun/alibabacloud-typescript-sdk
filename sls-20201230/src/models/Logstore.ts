@@ -7,11 +7,10 @@ import { ShardingPolicy } from "./ShardingPolicy";
 export class Logstore extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to include the client\\"s public IP address in the log data. The default is false.
+   * Specifies whether to record public IP addresses. Default value: false.
    * 
-   * - true: Records the public IP address.
-   * 
-   * - false: Does not record the public IP address.
+   * - true: records public IP addresses.
+   * - false: does not record public IP addresses.
    * 
    * @example
    * false
@@ -19,11 +18,10 @@ export class Logstore extends $dara.Model {
   appendMeta?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable auto split.
+   * Specifies whether to enable automatic sharding.
    * 
-   * - true: Enables auto split.
-   * 
-   * - false: Disables auto split.
+   * - true: Enables automatic sharding.
+   * - false: Disables automatic sharding.
    * 
    * @example
    * true
@@ -31,20 +29,26 @@ export class Logstore extends $dara.Model {
   autoSplit?: boolean;
   /**
    * @remarks
-   * The creation time of the Logstore, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+   * The time when the Logstore was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1453949705
    */
   createTime?: number;
+  /**
+   * @remarks
+   * Specifies whether to enable the log modification and deletion feature.
+   * 
+   * @example
+   * true
+   */
   enableModify?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable WebTracking. The default value is false.
+   * Specifies whether to enable the WebTracking feature. Default value: false.
    * 
-   * - true: Enables WebTracking.
-   * 
-   * - false: Disables WebTracking.
+   * - true: enables WebTracking.
+   * - false: disables WebTracking.
    * 
    * @example
    * false
@@ -57,7 +61,7 @@ export class Logstore extends $dara.Model {
   encryptConf?: EncryptConf;
   /**
    * @remarks
-   * The number of days to retain data in the hot storage tier. The minimum value is 30.
+   * The retention period of data in the hot tier of the Logstore. Minimum value: 30. Unit: days.
    * 
    * @example
    * 60
@@ -65,7 +69,7 @@ export class Logstore extends $dara.Model {
   hotTtl?: number;
   /**
    * @remarks
-   * The number of days to retain data in the infrequent access storage tier.
+   * The retention period of data in the infrequent access (IA) tier.
    * 
    * @example
    * 30
@@ -73,7 +77,7 @@ export class Logstore extends $dara.Model {
   infrequentAccessTTL?: number;
   /**
    * @remarks
-   * The time the Logstore was last modified, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+   * The time when the Logstore was last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1524155379
@@ -91,7 +95,7 @@ export class Logstore extends $dara.Model {
   logstoreName?: string;
   /**
    * @remarks
-   * The maximum number of shards that an auto split can create. Valid values: 1 to 64.
+   * The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 64.
    * 
    * @example
    * 6
@@ -99,11 +103,10 @@ export class Logstore extends $dara.Model {
   maxSplitShard?: number;
   /**
    * @remarks
-   * Log Service provides two types of Logstores: Standard and Query.
+   * Simple Log Service provides two types of Logstores: Standard and Query.
    * 
-   * - **Standard**: Supports the full suite of Log Service data analysis features. This mode is ideal for real-time monitoring, interactive analysis, and building complete observability solutions.
-   * 
-   * - **Query**: Optimized for high-performance queries with indexing traffic costs that are approximately half those of the Standard mode. This mode does not support SQL analysis and is best for use cases involving large data volumes and long retention periods, where complex log analysis is not a requirement.
+   * - **standard**: supports the all-in-one data analytics feature of Simple Log Service and is suitable for scenarios such as real-time monitoring, interactive analysis, and building full-stack observability systems.
+   * - **query**: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long retention periods (weeks or months), and no log analysis requirements.
    * 
    * @example
    * standard
@@ -111,21 +114,31 @@ export class Logstore extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The IngestProcessor ID.
+   * IngestProcessor ID
+   * 
+   * @example
+   * ingest-processor-1756802123-953901
    */
   processorId?: string;
   /**
    * @remarks
-   * The product type of the logs.
+   * The product type to which the logs belong.
    * 
    * @example
    * aliyun
    */
   productType?: string;
+  /**
+   * @remarks
+   * The resource group.
+   * 
+   * @example
+   * rg-acf******sq
+   */
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of shards in the Logstore.
+   * The number of shards.
    * 
    * This parameter is required.
    * 
@@ -133,14 +146,17 @@ export class Logstore extends $dara.Model {
    * 2
    */
   shardCount?: number;
+  /**
+   * @remarks
+   * The hash-based write configuration.
+   */
   shardingPolicy?: ShardingPolicy;
   /**
    * @remarks
-   * The type of log data. Valid values:
+   * The log type to query. Valid values:
    * 
-   * - Metrics: The Logstore is optimized for time-series storage.
-   * 
-   * - None: The Logstore uses standard storage for logs.
+   * - Metrics: time series storage.
+   * - None: non-time series storage.
    * 
    * @example
    * Metrics
@@ -148,7 +164,7 @@ export class Logstore extends $dara.Model {
   telemetryType?: string;
   /**
    * @remarks
-   * The data retention period in days. Valid values: 1 to 3,650. A value of 3,650 indicates permanent storage.
+   * The data retention period, in days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.
    * 
    * This parameter is required.
    * 

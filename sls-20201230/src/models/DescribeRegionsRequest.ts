@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRegionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the returned `localName` value.
+   * The language for the localName parameter in the response.
    * 
    * @example
    * zh

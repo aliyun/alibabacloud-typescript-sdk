@@ -6,17 +6,17 @@ import { OSSExportConfiguration } from "./OssexportConfiguration";
 export class UpdateOSSHDFSExportRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration details of the job.
+   * The job configuration.
    * 
    * This parameter is required.
    */
   configuration?: OSSExportConfiguration;
   /**
    * @remarks
-   * The description of the job.
+   * The job description.
    * 
    * @example
-   * Update OSS-HDFS delivery task
+   * Update the OSS-HDFS data shipping job
    */
   description?: string;
   /**

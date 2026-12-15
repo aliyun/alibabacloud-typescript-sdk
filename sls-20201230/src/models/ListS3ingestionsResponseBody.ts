@@ -14,12 +14,12 @@ export class ListS3IngestionsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The details of the task configurations.
+   * The detailed task configurations.
    */
   results?: S3Ingestion[];
   /**
    * @remarks
-   * The total number of entries that match the query.
+   * The total number of tasks that meet the query conditions.
    * 
    * @example
    * 3

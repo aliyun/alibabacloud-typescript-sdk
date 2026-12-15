@@ -6,14 +6,14 @@ import { LogContent } from "./LogContent";
 export class LogItem extends $dara.Model {
   /**
    * @remarks
-   * A list of log fields.
+   * The list of log fields.
    * 
    * This parameter is required.
    */
   contents?: LogContent[];
   /**
    * @remarks
-   * The time of the log, formatted as a Unix timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+   * The log time in UNIX timestamp format, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * This parameter is required.
    * 
@@ -22,6 +22,9 @@ export class LogItem extends $dara.Model {
    */
   time?: number;
   /**
+   * @remarks
+   * The nanosecond part of the log time. Valid values: 0 to 999999999.
+   * 
    * @example
    * 123456789
    */

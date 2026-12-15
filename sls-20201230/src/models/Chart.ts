@@ -5,31 +5,62 @@ import * as $dara from '@darabonba/typescript';
 export class Chart extends $dara.Model {
   /**
    * @remarks
-   * The action.
-   * 
-   * This parameter is required.
-   */
-  action?: { [key: string]: any };
-  /**
-   * @remarks
-   * The display configuration of the chart.
-   * 
-   * This parameter is required.
-   */
-  display?: { [key: string]: any };
-  /**
-   * @remarks
-   * The query statement.
+   * action
    * 
    * This parameter is required.
    * 
    * @example
-   * (*)| SELECT date_format(__time__ - __time__ % 60, \\"%H:%i:%s\\") as time, count(1) as count GROUP BY time ORDER BY time
+   * {
+   *   "type": "drilldown",
+   *   "openLogstore": {
+   *     "logstore": "nginx-access-log",
+   *     "query": "status: 500"
+   *   }
+   * }
+   */
+  action?: { [key: string]: any };
+  /**
+   * @remarks
+   * The chart display configuration.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * {
+   *   "xAxis": ["time"],
+   *   "yAxis": ["count"],
+   *   "xPos": 0,
+   *   "yPos": 0,
+   *   "width": 10,
+   *   "height": 8,
+   *   "showTitle": true,
+   *   "showLegend": true,
+   *   "legendPosition": "bottom",
+   *   "lineWidth": 2,
+   *   "showPoint": true,
+   *   "fillArea": false
+   * }
+   */
+  display?: { [key: string]: any };
+  /**
+   * @remarks
+   * The query configuration.
+   * 
+   * This parameter is required.
+   * 
+   * @example
+   * {
+   *   "logstore": "nginx-access-log",
+   *   "query": "(*)| SELECT date_format(__time__ - __time__ % 60, \"%H:%i:%s\") as time, count(1) as count GROUP BY time ORDER BY time",
+   *   "timeSpanType": "Relative",
+   *   "start": "-1h",
+   *   "end": "now"
+   * }
    */
   search?: { [key: string]: any };
   /**
    * @remarks
-   * The title of the chart.
+   * The chart title.
    * 
    * This parameter is required.
    * 
@@ -39,7 +70,7 @@ export class Chart extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The type of the chart.
+   * The chart type.
    * 
    * This parameter is required.
    * 

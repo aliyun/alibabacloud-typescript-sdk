@@ -13,7 +13,7 @@ export class ListS3IngestionsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The starting position of the results to return. The default value is 0.
+   * The offset of the returned results in the entire centralized data storage. Default value: 0.
    * 
    * @example
    * 0
@@ -21,7 +21,7 @@ export class ListS3IngestionsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of rows per page for a paged query.
+   * The number of rows per page set in the Settings for paging during a paged query.
    * 
    * @example
    * 100

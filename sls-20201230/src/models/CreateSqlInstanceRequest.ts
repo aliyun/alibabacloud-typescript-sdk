@@ -15,7 +15,7 @@ export class CreateSqlInstanceRequest extends $dara.Model {
   cu?: number;
   /**
    * @remarks
-   * Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to \\`true\\`, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.
+   * Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to \`true\`, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.
    * 
    * This parameter is required.
    */

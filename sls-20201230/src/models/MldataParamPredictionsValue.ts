@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class MLDataParamPredictionsValue extends $dara.Model {
   /**
    * @remarks
-   * The annotator.
+   * The annotation.
    * 
    * @example
-   * xxx
+   * 3423423543524523412
    */
   annotatedBy?: string;
   /**
@@ -22,6 +22,9 @@ export class MLDataParamPredictionsValue extends $dara.Model {
   /**
    * @remarks
    * The results.
+   * 
+   * @example
+   * [{"result": "SPIKE_UP_TYPE"}]
    */
   results?: { [key: string]: string }[];
   static names(): { [key: string]: string } {

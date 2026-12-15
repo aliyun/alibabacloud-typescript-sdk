@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MLLabelParamSettings extends $dara.Model {
   /**
    * @remarks
-   * The details of the configuration.
+   * The configuration details.
    * 
    * @example
    * ""
@@ -13,7 +13,7 @@ export class MLLabelParamSettings extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The mode of the configuration.
+   * The configuration mode.
    * 
    * @example
    * builtin
@@ -76,7 +76,7 @@ export class MLLabelParam extends $dara.Model {
    * The description of the tag table.
    * 
    * @example
-   * 默认表
+   * Default table
    */
   description?: string;
   /**
@@ -100,20 +100,20 @@ export class MLLabelParam extends $dara.Model {
    * The name of the tag table.
    * 
    * @example
-   * 标签表
+   * Tag table
    */
   name?: string;
   /**
    * @remarks
-   * The configurations of the tag tables.
+   * The settings of the tag table.
    */
   settings?: MLLabelParamSettings[];
   /**
    * @remarks
-   * The type of the tag table.
+   * The type of the tag table. Valid values: Log, Metric, Trace, and LLM.
    * 
    * @example
-   * xxx
+   * Log
    */
   type?: string;
   static names(): { [key: string]: string } {

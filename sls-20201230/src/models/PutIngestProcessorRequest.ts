@@ -6,22 +6,22 @@ import { IngestProcessorConfiguration } from "./IngestProcessorConfiguration";
 export class PutIngestProcessorRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the ingest processor.
+   * The configuration details of the write processor.
    * 
    * This parameter is required.
    */
   configuration?: IngestProcessorConfiguration;
   /**
    * @remarks
-   * The description of the ingest processor.
+   * The description of the write processor.
    * 
    * @example
-   * Extract fields from Nginx logs using regex.
+   * Extract fields from Nginx logs by using regular expressions
    */
   description?: string;
   /**
    * @remarks
-   * The display name of the ingest processor.
+   * The display name of the write processor.
    * 
    * This parameter is required.
    * 

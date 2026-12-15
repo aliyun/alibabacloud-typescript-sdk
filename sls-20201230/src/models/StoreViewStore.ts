@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class StoreViewStore extends $dara.Model {
   /**
    * @remarks
-   * The name of the project.
+   * The Alibaba Cloud account ID.
+   * 
+   * @example
+   * 1033492918376035
+   */
+  accountId?: string;
+  /**
+   * @remarks
+   * The project name.
    * 
    * This parameter is required.
    * 
@@ -15,7 +23,7 @@ export class StoreViewStore extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The query filter statement.
+   * The query and filter statement.
    * 
    * @example
    * job: IT | select name, age, gender from log
@@ -23,7 +31,7 @@ export class StoreViewStore extends $dara.Model {
   query?: string;
   /**
    * @remarks
-   * The name of the LogStore or MetricStore.
+   * The Logstore or Metricstore name.
    * 
    * This parameter is required.
    * 
@@ -33,6 +41,7 @@ export class StoreViewStore extends $dara.Model {
   storeName?: string;
   static names(): { [key: string]: string } {
     return {
+      accountId: 'accountId',
       project: 'project',
       query: 'query',
       storeName: 'storeName',
@@ -41,6 +50,7 @@ export class StoreViewStore extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      accountId: 'string',
       project: 'string',
       query: 'string',
       storeName: 'string',

@@ -13,7 +13,7 @@ export class ListOSSHDFSExportsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The line from which to start the query. Default value: 0.
+   * The starting row of the query. Default value: 0.
    * 
    * @example
    * 0

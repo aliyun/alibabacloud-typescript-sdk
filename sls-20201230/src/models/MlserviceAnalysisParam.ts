@@ -5,12 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class MLServiceAnalysisParam extends $dara.Model {
   /**
    * @remarks
-   * The input data.
+   * input
+   * 
+   * @example
+   * [{
+   * 	"key": "value"
+   * }]
    */
   input?: { [key: string]: string }[];
   /**
    * @remarks
-   * The parameter.
+   * parameter
+   * 
+   * @example
+   * {"is_struct":"true","use_gpu":"false","max_fields":"1"}
    */
   parameter?: { [key: string]: string };
   static names(): { [key: string]: string } {

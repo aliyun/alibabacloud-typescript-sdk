@@ -6,7 +6,13 @@ import { AgentInstanceConfigGrayConfigs } from "./AgentInstanceConfigGrayConfigs
 export class UpdateAgentInstanceConfigShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The attributes that specify the scope of the process-level configuration.
+   * The process-level configuration ownership.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributesShrink?: string;
   /**
@@ -21,7 +27,7 @@ export class UpdateAgentInstanceConfigShrinkRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
-   * The configurations for the canary release environment.
+   * The grayscale configurations.
    */
   grayConfigs?: AgentInstanceConfigGrayConfigs[];
   static names(): { [key: string]: string } {

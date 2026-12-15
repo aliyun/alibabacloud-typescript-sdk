@@ -7,11 +7,16 @@ export class UpdateDashboardRequest extends $dara.Model {
   /**
    * @remarks
    * The attribute values of the dashboard.
+   * 
+   * @example
+   * {
+   * 	"key": "yyy"
+   * }
    */
   attribute?: { [key: string]: string };
   /**
    * @remarks
-   * The charts on the dashboard.
+   * The charts included in the dashboard.
    * 
    * This parameter is required.
    */

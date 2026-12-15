@@ -5,20 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class CreateLogtailPipelineConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of aggregation plugins. >Notice: This parameter is valid only when you use extension processing plugins. You can use a maximum of one aggregation plugin.
+   * The list of aggregator plugins.
+   * >Notice: This is valid only when extended processing plugins are used, and you can use at most one aggregator plugin.
+   * 
+   * @example
+   * [
+   *     {
+   *       "type": "aggregator_context"
+   *     }
+   *   ]
    */
   aggregators?: { [key: string]: any }[];
   /**
    * @remarks
    * The name of the configuration.
    * 
-   * > The configuration name must be unique within the project and cannot be modified after the configuration is created. The name must follow these rules:
-   * >
-   * > - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * >
-   * > - It must start and end with a lowercase letter or a digit.
-   * >
-   * > - It must be 2 to 128 characters in length.
+   * > The configuration name must be unique within the project to which it belongs and cannot be modified after creation. The naming rules are as follows:
+   * > - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * > - The name must start and end with a lowercase letter or a digit.
+   * > - The name must be 2 to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -28,7 +33,8 @@ export class CreateLogtailPipelineConfigRequest extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * The list of output plugins. >Notice: Currently, you can add only one flusher_sls plugin.
+   * The list of output plugins.
+   * >Notice: Currently, only one flusher_sls plugin is allowed.
    * 
    * This parameter is required.
    */
@@ -36,18 +42,26 @@ export class CreateLogtailPipelineConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The global configuration.
+   * 
+   * @example
+   * {
+   *     "topicType": "filepath",
+   *     "topicFormat": "/var/log/(.*).log",
+   *     "enableTimestampNanosecond": false
+   *   }
    */
   global?: { [key: string]: any };
   /**
    * @remarks
-   * The list of input plugins. >Notice: Currently, you can configure only one input plugin.
+   * The list of input plugins.
+   * >Notice: Currently, you can configure only one input plugin.
    * 
    * This parameter is required.
    */
   inputs?: { [key: string]: any }[];
   /**
    * @remarks
-   * A sample log. Multiple log entries are supported.
+   * The log sample. Multiple logs are supported.
    * 
    * @example
    * 2022-06-14 11:13:29.796 | DEBUG    | __main__:<module>:1 - hello world
@@ -57,21 +71,27 @@ export class CreateLogtailPipelineConfigRequest extends $dara.Model {
    * @remarks
    * The list of processing plugins.
    * 
-   * > Processing plugins are classified into native processing plugins and extension processing plugins. For more information, see [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
+   * > Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
    * 
    * >Notice: 
    * 
-   * > - Native plugins can be used only to collect text logs.
-   * >
-   * > - You cannot add native plugins and extension plugins at the same time.
-   * >
+   * > - Native plugins can only be used to collect text logs.
+   * > - You cannot add native plugins and extended plugins at the same time.
    * > - When you use native plugins, the following requirements must be met:
-   * >
-   * >   - The first processing plugin must be a regular expression-based parsing plugin, a separator-based parsing plugin, a JSON-based parsing plugin, an NGINX-based parsing plugin, an Apache-based parsing plugin, or an IIS-based parsing plugin.
-   * >
-   * >   - After the first processing plugin, you can add only one time parsing processing plugin, one filter plugin, and multiple data masking plugins.
+   * >   - The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.
+   * >   - Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.
    */
   processors?: { [key: string]: any }[];
+  /**
+   * @remarks
+   * The task configuration.
+   * 
+   * @example
+   * {
+   * 	"maxLogSize": 524288,
+   * 	"flushIntervalMs": 3000
+   * }
+   */
   task?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {

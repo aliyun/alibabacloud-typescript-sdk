@@ -6,15 +6,15 @@ import { OSSExportConfiguration } from "./OssexportConfiguration";
 export class OSSExport extends $dara.Model {
   /**
    * @remarks
-   * The OSS export configuration.
+   * Oss Export Configuration
    */
   configuration?: OSSExportConfiguration;
   /**
    * @remarks
-   * The time when the OSS data shipping job was created.
+   * The time when the job was created.
    * 
    * @example
-   * 123456789
+   * 1718787534
    */
   createTime?: number;
   /**
@@ -22,7 +22,7 @@ export class OSSExport extends $dara.Model {
    * The description of the OSS data shipping job.
    * 
    * @example
-   * This is a oss export
+   * my-oss-job
    */
   description?: string;
   /**
@@ -32,15 +32,15 @@ export class OSSExport extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * This is a oss export
+   * my-oss-job
    */
   displayName?: string;
   /**
    * @remarks
-   * The time when the OSS data shipping job was last modified.
+   * The time when the job was last modified.
    * 
    * @example
-   * 123456789
+   * 1718787681
    */
   lastModifiedTime?: number;
   /**
@@ -50,12 +50,12 @@ export class OSSExport extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * myossexportjob
+   * export-oss-1234567890-123456
    */
   name?: string;
   /**
    * @remarks
-   * The ID of the OSS data shipping job.
+   * The job ID.
    * 
    * @example
    * c7f01719d9feb105fc9d8df92af62010
@@ -63,7 +63,7 @@ export class OSSExport extends $dara.Model {
   scheduleId?: string;
   /**
    * @remarks
-   * The status of the OSS data shipping job.
+   * The status of the data shipping job.
    * 
    * @example
    * RUNNING

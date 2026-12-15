@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentInstanceConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The owner of the process-level configuration.
+   * The process-level configuration ownership.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributes?: { [key: string]: string };
   static names(): { [key: string]: string } {

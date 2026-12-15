@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTicketResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ticket that is used for logon-free access.
+   * The passwordless ticket.
    * 
    * @example
    * eyJ***************.eyJ******************.KUT****************

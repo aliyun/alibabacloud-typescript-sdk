@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListApiKeysResponseBodyApiKeys extends $dara.Model {
   /**
    * @remarks
-   * The list of Logstores that the API key is allowed to write to.
+   * The list of Logstores to which write access is allowed.
    */
   allowedStores?: string[];
   /**
@@ -26,7 +26,9 @@ export class ListApiKeysResponseBodyApiKeys extends $dara.Model {
   apiKeyName?: string;
   /**
    * @remarks
-   * The time when the API key was created.
+   * The creation time.
+   * 
+   * The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1788420000
@@ -34,7 +36,7 @@ export class ListApiKeysResponseBodyApiKeys extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the API key.
+   * The description.
    * 
    * @example
    * test
@@ -42,7 +44,7 @@ export class ListApiKeysResponseBodyApiKeys extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The status of the API key.
+   * The status.
    * 
    * @example
    * Enabled
@@ -50,7 +52,9 @@ export class ListApiKeysResponseBodyApiKeys extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the API key was last updated.
+   * The update time.
+   * 
+   * The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
    * 1788420000

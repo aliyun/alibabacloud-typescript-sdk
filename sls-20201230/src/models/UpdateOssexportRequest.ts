@@ -6,15 +6,15 @@ import { OSSExportConfiguration } from "./OssexportConfiguration";
 export class UpdateOSSExportRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration details of the job.
+   * The job configuration.
    */
   configuration?: OSSExportConfiguration;
   /**
    * @remarks
-   * The description of the job.
+   * The job description.
    * 
    * @example
-   * Update OSS delivery task
+   * Update OSS data shipping job
    */
   description?: string;
   /**

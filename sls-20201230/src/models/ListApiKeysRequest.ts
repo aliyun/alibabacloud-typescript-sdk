@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListApiKeysRequest extends $dara.Model {
   /**
    * @remarks
-   * The Logstore that the API key is allowed to write to.
+   * The Logstore to which write access is allowed.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class ListApiKeysRequest extends $dara.Model {
   allowedStore?: string;
   /**
    * @remarks
-   * The number of the page to return.
+   * The offset.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListApiKeysRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10

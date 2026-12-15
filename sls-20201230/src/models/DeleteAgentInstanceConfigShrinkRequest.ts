@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteAgentInstanceConfigShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The process to which the configuration applies.
+   * The ownership of the process-level configuration.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributesShrink?: string;
   static names(): { [key: string]: string } {

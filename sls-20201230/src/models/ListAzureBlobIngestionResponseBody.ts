@@ -6,17 +6,23 @@ import { AzureBlobIngestion } from "./AzureBlobIngestion";
 export class ListAzureBlobIngestionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of tasks returned on the current page.
+   * The number of Azure Blob import jobs currently listed.
+   * 
+   * @example
+   * 10
    */
   count?: number;
   /**
    * @remarks
-   * A list of Azure Blob ingestion tasks.
+   * The list of Azure Blob import jobs.
    */
   results?: AzureBlobIngestion[];
   /**
    * @remarks
-   * The total number of tasks that match the query.
+   * The total number of Azure Blob import jobs in the specified project.
+   * 
+   * @example
+   * 20
    */
   total?: number;
   static names(): { [key: string]: string } {

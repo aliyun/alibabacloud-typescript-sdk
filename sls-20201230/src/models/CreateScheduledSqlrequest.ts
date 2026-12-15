@@ -7,17 +7,17 @@ import { Schedule } from "./Schedule";
 export class CreateScheduledSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The configuration of the job.
+   * The job configuration.
    * 
    * This parameter is required.
    */
   configuration?: ScheduledSQLConfiguration;
   /**
    * @remarks
-   * The description of the job.
+   * The job description.
    * 
    * @example
-   * Create a scheduled SQL task
+   * Create a scheduled SQL job
    */
   description?: string;
   /**
@@ -34,10 +34,10 @@ export class CreateScheduledSQLRequest extends $dara.Model {
    * @remarks
    * The name of the job. The naming rules are as follows:
    * 
-   * Job names must be unique within the same project.
+   * The job name must be unique within the same project.
    * * The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * * The name must start and end with a lowercase letter or digit.
-   * * The name must be 2 to 64 characters in length.
+   * * The name must start and end with a lowercase letter or a digit.
+   * * The name must be 4 to 64 characters in length.
    * 
    * This parameter is required.
    * 

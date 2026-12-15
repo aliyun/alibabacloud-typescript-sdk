@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListCollectionPoliciesRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The destination project for centralized delivery. If you specify this parameter, you can perform a reverse query to find how many rules are configured with centralized delivery to the specified centralProject.
+   * 
+   * @example
+   * your-central-project1
+   */
   centralProject?: string;
   /**
    * @remarks
-   * The code of the log type.
+   * The log type code.
    * 
    * @example
    * access_log
@@ -14,16 +21,23 @@ export class ListCollectionPoliciesRequest extends $dara.Model {
   dataCode?: string;
   /**
    * @remarks
-   * The instance ID. Specify this parameter to query rules that match a specific instance. If you use this parameter, you must also specify productCode and dataCode.
+   * The instance ID. If you specify an instance ID, you can perform a reverse query to find the rules that match the instance. This parameter must be used together with productCode and dataCode.
    * 
    * @example
    * your-test-bucket1
    */
   instanceId?: string;
+  /**
+   * @remarks
+   * The start row of the query. Default value: 0.
+   * 
+   * @example
+   * 0
+   */
   offset?: number;
   /**
    * @remarks
-   * The name of the collection rule.
+   * The rule name.
    * 
    * @example
    * your_log_policy
@@ -31,12 +45,19 @@ export class ListCollectionPoliciesRequest extends $dara.Model {
   policyName?: string;
   /**
    * @remarks
-   * The code of the Alibaba Cloud service.
+   * The product code.
    * 
    * @example
    * oss
    */
   productCode?: string;
+  /**
+   * @remarks
+   * The number of entries per page in a paged query. Default value: 50. Maximum value: 100.
+   * 
+   * @example
+   * 50
+   */
   size?: number;
   static names(): { [key: string]: string } {
     return {

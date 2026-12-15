@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig extends $dara.Model {
   /**
    * @remarks
-   * The destination Logstore for centralized shipping.
+   * The destination Logstore for centralized delivery.
    * 
    * @example
    * your-sls-logstore-in-beijing
@@ -13,7 +13,7 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig ext
   destLogstore?: string;
   /**
    * @remarks
-   * The destination project for centralized shipping.
+   * The destination project for centralized delivery.
    * 
    * @example
    * your-sls-project-in-beijing
@@ -21,7 +21,7 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig ext
   destProject?: string;
   /**
    * @remarks
-   * The destination region for centralized shipping.
+   * The destination region for centralized delivery.
    * 
    * @example
    * cn-beijing
@@ -29,7 +29,7 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig ext
   destRegion?: string;
   /**
    * @remarks
-   * The retention period of the destination Logstore. Unit: days.
+   * The data retention period in days for centralized delivery.
    * 
    * @example
    * 0
@@ -63,7 +63,21 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig ext
 }
 
 export class GetCollectionPolicyResponseBodyCollectionPolicyDataConfig extends $dara.Model {
+  /**
+   * @remarks
+   * This parameter is valid only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.
+   * 
+   * @example
+   * ""
+   */
   dataProject?: string;
+  /**
+   * @remarks
+   * The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.
+   * 
+   * @example
+   * cn-beijing
+   */
   dataRegion?: string;
   static names(): { [key: string]: string } {
     return {
@@ -91,17 +105,17 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyDataConfig extends $
 export class GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig extends $dara.Model {
   /**
    * @remarks
-   * The instance IDs.
+   * The list of instance IDs.
    */
   instanceIds?: string[];
   /**
    * @remarks
-   * The regions where the instances reside. Wildcard characters are supported.
+   * The list of regions to which the instances belong. Wildcards are supported.
    */
   regions?: string[];
   /**
    * @remarks
-   * The collection pattern for resources.
+   * The resource collection mode.
    * 
    * @example
    * all
@@ -152,7 +166,20 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig extends
 }
 
 export class GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory extends $dara.Model {
+  /**
+   * @remarks
+   * The account group type in the resource directory. Valid values:
+   * - all: all accounts.
+   * - custom: custom accounts.
+   * 
+   * @example
+   * all,custom
+   */
   accountGroupType?: string;
+  /**
+   * @remarks
+   * The list of member accounts when the resource directory configuration is set to custom mode.
+   */
   members?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -183,7 +210,7 @@ export class GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory ex
 export class GetCollectionPolicyResponseBodyCollectionPolicy extends $dara.Model {
   /**
    * @remarks
-   * The configuration for centralized shipping.
+   * The centralized delivery configuration.
    */
   centralizeConfig?: GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig;
   /**
@@ -196,44 +223,66 @@ export class GetCollectionPolicyResponseBodyCollectionPolicy extends $dara.Model
   centralizeEnabled?: boolean;
   /**
    * @remarks
-   * The code for the log type.
+   * The log type code.
    * 
    * @example
    * access_log
    */
   dataCode?: string;
+  /**
+   * @remarks
+   * The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.
+   */
   dataConfig?: GetCollectionPolicyResponseBodyCollectionPolicyDataConfig;
   /**
    * @remarks
-   * Indicates whether the rule is enabled.
+   * Indicates whether the policy is enabled.
    * 
    * @example
    * true
    */
   enabled?: boolean;
+  /**
+   * @remarks
+   * Indicates whether the policy is a built-in policy. Built-in policies cannot be modified or deleted.
+   * 
+   * @example
+   * false
+   */
   internalPolicy?: boolean;
   /**
    * @remarks
-   * The configuration of the collection rule.
+   * The collection policy configuration.
    */
   policyConfig?: GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig;
   /**
    * @remarks
-   * The name of the rule.
+   * The name of the policy.
    * 
    * @example
    * your_log_policy
    */
   policyName?: string;
+  /**
+   * @remarks
+   * The Alibaba Cloud account ID of the account to which the policy belongs. If the policy is created by a resource directory administrator or a resource directory delegated administrator, this parameter is set to the Alibaba Cloud account ID of that administrator.
+   * 
+   * @example
+   * 148***********50
+   */
   policyUid?: string;
   /**
    * @remarks
-   * The code of the product.
+   * The product code.
    * 
    * @example
    * oss
    */
   productCode?: string;
+  /**
+   * @remarks
+   * The resource directory configuration. This parameter is empty if no resource directory is configured.
+   */
   resourceDirectory?: GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory;
   static names(): { [key: string]: string } {
     return {
@@ -291,7 +340,7 @@ export class GetCollectionPolicyResponseBodyCollectionPolicy extends $dara.Model
 export class GetCollectionPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the rule.
+   * The collection policy.
    */
   collectionPolicy?: GetCollectionPolicyResponseBodyCollectionPolicy;
   static names(): { [key: string]: string } {

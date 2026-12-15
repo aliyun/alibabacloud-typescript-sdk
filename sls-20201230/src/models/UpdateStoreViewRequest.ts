@@ -6,7 +6,7 @@ import { StoreViewStore } from "./StoreViewStore";
 export class UpdateStoreViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the storeview.
+   * The storeview type.
    * 
    * This parameter is required.
    * 

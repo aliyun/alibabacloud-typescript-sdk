@@ -6,7 +6,7 @@ import { LogGroup } from "./LogGroup";
 export class PutLogsRequest extends $dara.Model {
   /**
    * @remarks
-   * The compressed log data in protobuf format.
+   * The compressed log data in PB format.
    */
   body?: LogGroup;
   static names(): { [key: string]: string } {

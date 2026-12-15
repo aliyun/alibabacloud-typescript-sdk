@@ -15,12 +15,28 @@ export class MLDataParam extends $dara.Model {
   annotationdataId?: string;
   /**
    * @remarks
-   * The annotations of the data.
+   * The annotation information.
+   * 
+   * @example
+   * {
+   *     "annotatedBy": "xxxx",
+   *     "updateTime": 1694761550,
+   *     "results": [
+   *       {
+   *         "result": "SPIKE_UP_TYPE"
+   *       }
+   *     ]
+   *   }
    */
   annotations?: { [key: string]: MLDataParamAnnotationsValue };
   /**
    * @remarks
-   * The configurations of the data.
+   * The configuration information of the data.
+   * 
+   * @example
+   * {
+   *     "key": "simulator-nginx-demo"
+   * }
    */
   config?: { [key: string]: string };
   /**
@@ -33,7 +49,7 @@ export class MLDataParam extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The hash value of the data.
+   * The hash value of the data content.
    * 
    * @example
    * 59db060bd89468245d76416a68a510ac
@@ -57,7 +73,16 @@ export class MLDataParam extends $dara.Model {
   lastModifyTime?: number;
   /**
    * @remarks
-   * The model preview results.
+   * The model preview result information.
+   * 
+   * @example
+   * {
+   * 	"annotatedBy": "xxx",
+   * 	"updateTime": 1694761550,
+   * 	"results": [{
+   * 		"result": "SPIKE_UP_TYPE"
+   * 	}]
+   * }
    */
   predictions?: { [key: string]: MLDataParamPredictionsValue };
   /**
@@ -70,7 +95,7 @@ export class MLDataParam extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The type of the data source.
+   * The data source format.
    * 
    * @example
    * oss

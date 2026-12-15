@@ -15,7 +15,7 @@ export class LogtailConfigOutputDetail extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The name of the Logstore.
+   * The Logstore name.
    * 
    * This parameter is required.
    * 
@@ -25,13 +25,16 @@ export class LogtailConfigOutputDetail extends $dara.Model {
   logstoreName?: string;
   /**
    * @remarks
-   * The ID of the region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
    */
   region?: string;
   /**
+   * @remarks
+   * The observable data type of the destination Logstore.
+   * 
    * @example
    * logs
    */
@@ -66,11 +69,10 @@ export class LogtailConfigOutputDetail extends $dara.Model {
 export class LogtailConfig extends $dara.Model {
   /**
    * @remarks
-   * The name of the Logtail configuration. The name must be unique in the project to which the Logtail configuration belongs. After the Logtail configuration is created, you cannot change the name of the Logtail configuration. The name must meet the following requirements:
-   * 
-   * *   The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
-   * *   The name must start and end with a lowercase letter or a digit.
-   * *   The name must be 2 to 128 characters in length.
+   * The name of the Logtail configuration. The name must be unique within the project to which the configuration belongs. The name cannot be modified after the Logtail configuration is created. Naming rules:
+   * - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+   * - The name must start and end with a lowercase letter or digit.
+   * - The name must be 2 to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -80,7 +82,7 @@ export class LogtailConfig extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * The time at which the Logtail configuration was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The time when the Logtail configuration was created. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
    * 
    * @example
    * 1655176807
@@ -88,20 +90,19 @@ export class LogtailConfig extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The detailed settings of the data source. For more information, see [inputDetail](https://help.aliyun.com/document_detail/29058.html).
+   * The configuration of the log input. For more information, see [inputDetail parameter description](https://help.aliyun.com/document_detail/29058.html).
    * 
    * This parameter is required.
    * 
    * @example
-   * "logType": "common_reg_log", "logPath": "/var/log/httpd/", "filePattern": "access*.log", "localStorage": true, "timeFormat": "%Y/%m/%d %H:%M:%S", "logBeginRegex": ".*", "regex": "(\\w+)(\\s+)", "key" :["key1", "key2"], "filterKey":["key1"], "filterRegex":["regex1"], "fileEncoding":"utf8", "topicFormat": "none"
+   * "logType": "common_reg_log", "logPath": "/var/log/httpd/", "filePattern": "access*.log", "localStorage": true, "timeFormat": "%Y/%m/%d %H:%M:%S", "logBeginRegex": ".*", "regex": "(\w+)(\s+)", "key" :["key1", "key2"], "filterKey":["key1"], "filterRegex":["regex1"], "fileEncoding":"utf8", "topicFormat": "none"
    */
   inputDetail?: { [key: string]: any };
   /**
    * @remarks
-   * The type of the data source. Valid values:
-   * 
-   * *   **plugin**: Logs such as MySQL binary logs are collected by using Logtail plug-ins.
-   * *   **file**: Logs from text files are collected by using existing modes, including the full regex mode and delimiter mode.
+   * The method of log input. Valid values:
+   * - **plugin**: Collects logs such as MySQL Binlog by using Logtail plugins.
+   * - **file**: Collects logs from text files by using fixed modes such as regex mode and separator mode.
    * 
    * This parameter is required.
    * 
@@ -111,7 +112,7 @@ export class LogtailConfig extends $dara.Model {
   inputType?: string;
   /**
    * @remarks
-   * The time at which the Logtail configuration was last modified. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+   * The time when the Logtail configuration was last updated. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
    * 
    * @example
    * 1655176807
@@ -119,7 +120,7 @@ export class LogtailConfig extends $dara.Model {
   lastModifyTime?: number;
   /**
    * @remarks
-   * The sample log.
+   * The log sample.
    * 
    * @example
    * 2022-06-14 11:13:29.796 | DEBUG    | __main__:<module>:1 - hello world
@@ -127,14 +128,14 @@ export class LogtailConfig extends $dara.Model {
   logSample?: string;
   /**
    * @remarks
-   * The detailed settings of the data destination. For more information, see [outputDetail](https://help.aliyun.com/document_detail/29058.html).
+   * The configuration of the log output. For more information, see [outputDetail parameter description](https://help.aliyun.com/document_detail/29058.html).
    * 
    * This parameter is required.
    */
   outputDetail?: LogtailConfigOutputDetail;
   /**
    * @remarks
-   * The type of the data destination. Set the value to LogService. Collected logs can be uploaded to only Simple Log Service.
+   * The method of log output. Only LogService is supported, which means data can only be uploaded to Simple Log Service.
    * 
    * This parameter is required.
    * 

@@ -29,11 +29,25 @@ export class Project extends $dara.Model {
    * Description of my-project
    */
   description?: string;
+  /**
+   * @remarks
+   * The internal endpoint.
+   * 
+   * @example
+   * cn-hangzhou-intranet.log.aliyuncs.com
+   */
   internalEndpoint?: string;
+  /**
+   * @remarks
+   * The public network access endpoint.
+   * 
+   * @example
+   * cn-hangzhou.log.aliyuncs.com
+   */
   internetEndpoint?: string;
   /**
    * @remarks
-   * The time when the project was last modified.
+   * The time when the project was last updated.
    * 
    * @example
    * 2022-04-18 13:30:19
@@ -59,12 +73,17 @@ export class Project extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The project quota.
+   * project quota
+   * 
+   * @example
+   * {
+   *     "key": "project quota"
+   *   }
    */
   quota?: { [key: string]: any };
   /**
    * @remarks
-   * Indicates whether the recycle bin is enabled.
+   * Specifies whether the recycle bin is enabled.
    * 
    * @example
    * false
@@ -88,10 +107,10 @@ export class Project extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The status of the project. Valid values:
+   * The status of the project.
    * 
-   * - Normal: Normal.
-   * - Disable: Disabled.
+   * - Normal: normal
+   * - Disable: disabled
    * 
    * @example
    * Normal

@@ -6,14 +6,14 @@ import { MaxComputeExportConfiguration } from "./MaxComputeExportConfiguration";
 export class MaxComputeExport extends $dara.Model {
   /**
    * @remarks
-   * The setting of the MaxCompute data shipping job.
+   * The MaxCompute data shipping configuration.
    * 
    * This parameter is required.
    */
   configuration?: MaxComputeExportConfiguration;
   /**
    * @remarks
-   * The creation time.
+   * The time when the job was created.
    * 
    * @example
    * 1718787534
@@ -39,7 +39,7 @@ export class MaxComputeExport extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The last modification time.
+   * The time when the job was last modified.
    * 
    * @example
    * 1718787681
@@ -56,13 +56,16 @@ export class MaxComputeExport extends $dara.Model {
    */
   name?: string;
   /**
+   * @remarks
+   * The job ID.
+   * 
    * @example
    * c7f01719d9feb105fc9d8df92af62010
    */
   scheduleId?: string;
   /**
    * @remarks
-   * The status of the MaxCompute data shipping job.
+   * The status of the data shipping job.
    * 
    * @example
    * RUNNING

@@ -20,6 +20,15 @@ export class PutAnnotationDataRequest extends $dara.Model {
   /**
    * @remarks
    * The raw log data.
+   * 
+   * @example
+   * [
+   *         {
+   *             "time": "1694761550",
+   *             "cnt": "45416",
+   *             "cnt2": "12454"
+   *         }
+   * ]
    */
   rawLog?: { [key: string]: string }[];
   static names(): { [key: string]: string } {

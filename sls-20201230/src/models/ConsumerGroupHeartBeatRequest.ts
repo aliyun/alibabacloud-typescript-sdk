@@ -5,9 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ConsumerGroupHeartBeatRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of shard IDs that are being consumed.
+   * The list of shard IDs being consumed.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * [0]
    */
   body?: number[];
   /**

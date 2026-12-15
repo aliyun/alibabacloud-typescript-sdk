@@ -6,21 +6,27 @@ import { ETLConfigurationSink } from "./EtlconfigurationSink";
 export class ETLConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The AccessKey ID that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+   * The AccessKey ID authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
+   * 
+   * @example
+   * W1exxxxxxxxxiEv9QHtuwfkP
    * 
    * @deprecated
    */
   accessKeyId?: string;
   /**
    * @remarks
-   * The AccessKey secret that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+   * The AccessKey Secret authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
+   * 
+   * @example
+   * xxxxxxxxxxx
    * 
    * @deprecated
    */
   accessKeySecret?: string;
   /**
    * @remarks
-   * The start time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To start the data transformation from the earliest log in the source Logstore, set this parameter to 0.
+   * The start timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to start consumption from the earliest log received in the source Logstore.
    * 
    * This parameter is required.
    * 
@@ -29,6 +35,9 @@ export class ETLConfiguration extends $dara.Model {
    */
   fromTime?: number;
   /**
+   * @remarks
+   * The data transformation syntax type.
+   * 
    * @example
    * SPL
    */
@@ -45,15 +54,15 @@ export class ETLConfiguration extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * Advanced parameters.
+   * The advanced parameter settings.
    * 
    * @example
-   * config.vpc.vpc_id.test1:vpc-uf6mskb0b****n9yj
+   * config.vpc.vpc_id.test1：vpc-uf6mskb0b****n9yj
    */
   parameters?: { [key: string]: any };
   /**
    * @remarks
-   * The ARN of the RAM role that is authorized to read data from the source Logstore.
+   * The ARN of the role authorized to read the source Logstore.
    * 
    * This parameter is required.
    * 
@@ -63,24 +72,24 @@ export class ETLConfiguration extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The data transformation script.
+   * The transformation script.
    * 
    * This parameter is required.
    * 
    * @example
-   * e_set("key","value")
+   * * | extend key=\"value\"
    */
   script?: string;
   /**
    * @remarks
-   * The output destinations of the data transformation.
+   * The list of destinations for transformation results.
    * 
    * This parameter is required.
    */
   sinks?: ETLConfigurationSink[];
   /**
    * @remarks
-   * The end time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To continuously perform the data transformation until you manually stop it, set this parameter to 0.
+   * The end timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to continue consumption until it is manually stopped.
    * 
    * This parameter is required.
    * 

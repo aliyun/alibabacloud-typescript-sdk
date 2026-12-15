@@ -5,7 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentInstanceConfigShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The owner of the process-level configuration.
+   * The process-level configuration ownership.
+   * 
+   * @example
+   * {
+   * 	"workspace": "test-workspace",
+   * 	"service": "test-service"
+   * }
    */
   attributesShrink?: string;
   static names(): { [key: string]: string } {

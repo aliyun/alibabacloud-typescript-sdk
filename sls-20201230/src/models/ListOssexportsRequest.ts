@@ -5,12 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListOSSExportsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return. The default value is 10.
+   * The name of the Logstore.
+   * 
+   * @example
+   * ali-test-logstore
    */
   logstore?: string;
   /**
    * @remarks
-   * The line number from which to start the query. The default value is 0.
+   * The starting row for the query. Default value: 0.
    * 
    * @example
    * 0
@@ -18,7 +21,7 @@ export class ListOSSExportsRequest extends $dara.Model {
   offset?: number;
   /**
    * @remarks
-   * The number of jobs to return. The default value is 10.
+   * The number of entries to return. Default value: 10.
    * 
    * @example
    * 10

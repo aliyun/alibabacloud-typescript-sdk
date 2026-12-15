@@ -6,7 +6,7 @@ import { MLLabelParam } from "./MllabelParam";
 export class ListAnnotationLabelsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of annotation label table structs.
+   * The list of tag table structs returned.
    */
   data?: MLLabelParam[];
   /**

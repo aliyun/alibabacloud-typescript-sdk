@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetLogsV2ResponseBodyMetaPhraseQueryInfo extends $dara.Model {
   /**
    * @remarks
-   * The start offset of the scan results after index filtering.
+   * The start offset after index filtering for the current scan result.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class GetLogsV2ResponseBodyMetaPhraseQueryInfo extends $dara.Model {
   beginOffset?: number;
   /**
    * @remarks
-   * The end offset of the scan results after index filtering.
+   * The end offset after index filtering for the current scan result.
    * 
    * @example
    * 0
@@ -21,10 +21,12 @@ export class GetLogsV2ResponseBodyMetaPhraseQueryInfo extends $dara.Model {
   endOffset?: number;
   /**
    * @remarks
-   * The end time of the scan results after index filtering.
+   * The end time after index filtering for the current scan result.
+   * 
+   * The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
    * 
    * @example
-   * 1
+   * 1760530000000
    */
   endTime?: number;
   /**
@@ -65,7 +67,7 @@ export class GetLogsV2ResponseBodyMetaPhraseQueryInfo extends $dara.Model {
 export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   /**
    * @remarks
-   * The SQL part after the pipe (|) in the query statement.
+   * The SQL part after the vertical bar (|) in the query statement.
    * 
    * @example
    * select *
@@ -78,7 +80,7 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   columnTypes?: string[];
   /**
    * @remarks
-   * The number of log entries returned in this query request.
+   * The number of log lines returned by this query request.
    * 
    * @example
    * 1
@@ -94,7 +96,7 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   cpuCores?: number;
   /**
    * @remarks
-   * The core-hour consumed by Dedicated SQL.
+   * The core-hours consumed by Dedicated SQL.
    * 
    * @example
    * 0.002
@@ -119,11 +121,14 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   /**
    * @remarks
    * The highlighted content.
+   * 
+   * @example
+   * [{"remote_addr":"<em>198.51.XXX.XXX</em>","request_method":"<em>GET</em>","status":"<em>500</em>"}]
    */
   highlights?: { [key: string]: any }[];
   /**
    * @remarks
-   * Specifies whether to enable nanosecond-precision ordering.
+   * Specifies whether to enable nanosecond-level ordering.
    * 
    * @example
    * true
@@ -131,12 +136,12 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   isAccurate?: boolean;
   /**
    * @remarks
-   * All keys in the query results.
+   * All keys in the query result.
    */
   keys?: string[];
   /**
    * @remarks
-   * The limit on the number of rows. Returned when the SQL statement does not contain a LIMIT clause.
+   * The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.
    * 
    * @example
    * 100
@@ -145,10 +150,10 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   /**
    * @remarks
    * The query mode. Valid values:
-   * - 0: standard query (including SQL)
-   * - 1: phrase query
-   * - 2: SCAN
-   * - 3: SCAN SQL
+   * - 0: Standard query, including SQL queries.
+   * - 1: Phrase query.
+   * - 2: Scan.
+   * - 3: Scan SQL.
    * 
    * @example
    * 0
@@ -161,7 +166,7 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   phraseQueryInfo?: GetLogsV2ResponseBodyMetaPhraseQueryInfo;
   /**
    * @remarks
-   * The volume of logs processed by the query, in bytes.
+   * The volume of logs processed by the query.
    * 
    * @example
    * 10000
@@ -177,10 +182,10 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   processedRows?: number;
   /**
    * @remarks
-   * Indicates whether the query results are complete. Valid values:
+   * Indicates whether the query result is complete. Valid values:
    * 
-   * - Complete: The query is complete and the results are complete.
-   * - Incomplete: The query is complete but the results are incomplete. Repeat the request to obtain complete results.
+   * - Complete: The query is complete and the returned result is complete.
+   * - Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.
    * 
    * @example
    * Complete
@@ -188,7 +193,7 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   progress?: string;
   /**
    * @remarks
-   * The amount of data scanned during the scan, in bytes.
+   * The amount of scanned data returned during a scan, in bytes.
    * 
    * @example
    * 1024
@@ -209,10 +214,10 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
   terms?: { [key: string]: any }[];
   /**
    * @remarks
-   * The part before the pipe (|) in the query statement.
+   * The part before the vertical bar (|) in the query statement.
    * 
    * @example
-   * *
+   * status: 200 and request_method: GET
    */
   whereQuery?: string;
   static names(): { [key: string]: string } {
@@ -292,12 +297,20 @@ export class GetLogsV2ResponseBodyMeta extends $dara.Model {
 export class GetLogsV2ResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned results.
+   * The returned result.
+   * 
+   * @example
+   * [{
+   * 	"remote_addr": "198.51.XXX.XXX",
+   * 	"pv": "1",
+   * 	"__source__": "",
+   * 	"__time__": "1649902984"
+   * }]
    */
   data?: { [key: string]: string }[];
   /**
    * @remarks
-   * The metadata of the response.
+   * The metadata of the response data.
    */
   meta?: GetLogsV2ResponseBodyMeta;
   static names(): { [key: string]: string } {

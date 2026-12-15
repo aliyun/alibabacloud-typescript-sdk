@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateLogStoreProcessorRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the ingest processor.
+   * The identifier of the write processor.
    * 
    * This parameter is required.
    * 

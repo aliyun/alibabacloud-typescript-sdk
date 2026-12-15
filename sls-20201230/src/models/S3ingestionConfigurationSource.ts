@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class S3IngestionConfigurationSource extends $dara.Model {
+  /**
+   * @remarks
+   * The advanced parameter settings.
+   * 
+   * @example
+   * {"key": "value"}
+   */
   advancedParameters?: { [key: string]: any };
   /**
    * @remarks
-   * Amazon Web Services (AWS) access key ID
+   * aws access key
    * 
    * This parameter is required.
    * 
@@ -16,7 +23,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   awsAccessKey?: string;
   /**
    * @remarks
-   * Amazon Web Services (AWS) secret access key
+   * aws access key secret
    * 
    * This parameter is required.
    * 
@@ -26,7 +33,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   awsAccessKeySecret?: string;
   /**
    * @remarks
-   * Amazon S3 region
+   * s3 region
    * 
    * This parameter is required.
    * 
@@ -36,7 +43,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   awsRegion?: string;
   /**
    * @remarks
-   * Amazon SQS queue URL
+   * sqs queue url
    * 
    * @example
    * https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan
@@ -52,7 +59,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   awsUseSQS?: boolean;
   /**
    * @remarks
-   * Amazon S3 bucket name
+   * s3 bucket
    * 
    * This parameter is required.
    * 
@@ -62,7 +69,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The endpoint for the CloudFront distribution.
+   * cloudFront endpoint
    * 
    * @example
    * dtfsb7voqy76q.cloudfront.net
@@ -70,7 +77,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   cloudFrontEndpoint?: string;
   /**
    * @remarks
-   * The authentication token for accessing the CloudFront endpoint.
+   * token
    * 
    * @example
    * @test-s3-access/ABS
@@ -78,7 +85,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   cloudFrontToken?: string;
   /**
    * @remarks
-   * Compression codec. Valid values: none, snappy, gzip
+   * The compression type. Valid values: none, snappy, and gzip.
    * 
    * This parameter is required.
    * 
@@ -88,7 +95,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   compressionCodec?: string;
   /**
    * @remarks
-   * Character encoding
+   * The encoding type.
    * 
    * This parameter is required.
    * 
@@ -98,7 +105,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   encoding?: string;
   /**
    * @remarks
-   * Include only files modified before this Unix timestamp
+   * The files modified before a specific time.
    * 
    * @example
    * 1714360481
@@ -106,7 +113,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Amazon S3 endpoint
+   * s3 endpoint
    * 
    * @example
    * s3.us-east-1.amazonaws.com
@@ -114,14 +121,17 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * Format
+   * The format.
    * 
    * This parameter is required.
+   * 
+   * @example
+   * {"type": "line"}
    */
   format?: { [key: string]: any };
   /**
    * @remarks
-   * Polling interval for new files
+   * The interval for checking new files.
    * 
    * This parameter is required.
    * 
@@ -131,7 +141,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   interval?: string;
   /**
    * @remarks
-   * Regular expression to filter file paths
+   * The regex filter for file paths.
    * 
    * @example
    * .*
@@ -139,7 +149,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   pattern?: string;
   /**
    * @remarks
-   * Prefix to filter file paths
+   * The prefix filter for file paths.
    * 
    * @example
    * prefix
@@ -147,7 +157,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   prefix?: string;
   /**
    * @remarks
-   * Ingest processor ID
+   * The ID of the write processor.
    * 
    * @example
    * ingest-processor-1756802123-953901
@@ -155,7 +165,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   processorId?: string;
   /**
    * @remarks
-   * Include only files modified after this Unix timestamp
+   * The files modified after a specific time.
    * 
    * @example
    * 1714274081
@@ -163,7 +173,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Enable context browsing
+   * Specifies whether contextual browsing is supported.
    * 
    * @example
    * false
@@ -171,7 +181,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   tagPackId?: boolean;
   /**
    * @remarks
-   * Name of the field that contains event timestamps
+   * The time field to extract.
    * 
    * @example
    * __time__
@@ -179,7 +189,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   timeField?: string;
   /**
    * @remarks
-   * Timestamp format in the time field
+   * The format of the time field.
    * 
    * @example
    * yyyy-MM-dd HH:mm:ss
@@ -187,15 +197,15 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   timeFormat?: string;
   /**
    * @remarks
-   * Regular expression to extract timestamps from file names or content
+   * The regex used to extract the time.
    * 
    * @example
-   * [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+   * [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
    */
   timePattern?: string;
   /**
    * @remarks
-   * Time zone for the time field
+   * The partition of the time field.
    * 
    * @example
    * GMT+08:00
@@ -203,7 +213,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * Use only Amazon SQS to detect new files
+   * Specifies whether to use only SQS to fetch new files.
    * 
    * @example
    * false
@@ -211,7 +221,7 @@ export class S3IngestionConfigurationSource extends $dara.Model {
   useAwsSQSOnly?: boolean;
   /**
    * @remarks
-   * Specifies whether to access S3 through a CloudFront distribution.
+   * Specifies whether to use CloudFront.
    */
   useCloudFront?: boolean;
   static names(): { [key: string]: string } {

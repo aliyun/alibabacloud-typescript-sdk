@@ -5,32 +5,44 @@ import * as $dara from '@darabonba/typescript';
 export class ListAiToolsResponseBodyFields extends $dara.Model {
   /**
    * @remarks
-   * The name of the field.
+   * The field name.
+   * 
+   * @example
+   * name
    */
   name?: string;
   /**
    * @remarks
-   * The valid values for the field.
+   * The optional values for the field.
    */
   option?: string[];
   /**
    * @remarks
-   * Indicates whether the field is required.
+   * Specifies whether the field is required.
    */
   required?: boolean;
   /**
    * @remarks
-   * The type of the field.
+   * The field type.
+   * 
+   * @example
+   * string
    */
   type?: string;
   /**
    * @remarks
-   * An example of the field.
+   * Field sample
+   * 
+   * @example
+   * name
    */
   example?: string;
   /**
    * @remarks
-   * The description of the field.
+   * The field description.
+   * 
+   * @example
+   * description
    */
   description?: string;
   static names(): { [key: string]: string } {
@@ -70,17 +82,23 @@ export class ListAiToolsResponseBodyFields extends $dara.Model {
 export class ListAiToolsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The fields of the tool.
+   * The tool fields.
    */
   fields?: ListAiToolsResponseBodyFields[];
   /**
    * @remarks
-   * The name of the tool.
+   * The tool name.
+   * 
+   * @example
+   * uploadLog
    */
   name?: string;
   /**
    * @remarks
-   * The description of the tool.
+   * The tool description.
+   * 
+   * @example
+   * 123111
    */
   description?: string;
   static names(): { [key: string]: string } {

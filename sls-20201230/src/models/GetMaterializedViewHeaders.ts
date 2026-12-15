@@ -6,7 +6,7 @@ export class GetMaterializedViewHeaders extends $dara.Model {
   commonHeaders?: { [key: string]: string };
   /**
    * @remarks
-   * The content type of the response. Simple Log Service supports application/json and application/x-protobuf response types.
+   * The response content type. Currently, the Simple Log Service server supports two response types: application/json and application/x-protobuf.
    * 
    * @example
    * application/json

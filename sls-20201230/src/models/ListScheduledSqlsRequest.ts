@@ -13,7 +13,7 @@ export class ListScheduledSQLsRequest extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The start row of the query. Default value: 0.
+   * The starting row for the query. Default value: 0.
    * 
    * @example
    * 0

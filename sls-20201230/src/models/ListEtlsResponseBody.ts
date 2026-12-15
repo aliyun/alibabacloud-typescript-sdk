@@ -14,7 +14,7 @@ export class ListETLsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of data transformation results.
+   * The list of data transformation results.
    */
   results?: ETL[];
   /**

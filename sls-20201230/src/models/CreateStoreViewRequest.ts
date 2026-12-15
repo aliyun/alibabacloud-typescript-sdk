@@ -19,9 +19,7 @@ export class CreateStoreViewRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The type of the storeview. Valid values:
-   * - metricstore: storeview for Metricstore.
-   * - logstore: storeview for Logstore.
+   * The type of the storeview. Two types are supported. Set storeType to metricstore when you create a storeview for a Metricstore, and to logstore when you create a storeview for a Logstore.
    * 
    * This parameter is required.
    * 

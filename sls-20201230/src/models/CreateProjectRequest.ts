@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class CreateProjectRequest extends $dara.Model {
   /**
    * @remarks
-   * The disaster recovery type. Valid values:
+   * The data redundancy type.
+   * - LRS: locally redundant storage.
    * 
-   * - LRS: locally redundant storage
-   * 
-   * - ZRS: zone-redundant storage
+   * - ZRS: zone-redundant storage.
    * 
    * @example
    * LRS
@@ -27,14 +26,11 @@ export class CreateProjectRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:
+   * The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:
    * 
-   * - The name must be globally unique.
-   * 
+   * - The project name must be globally unique.
    * - The name can contain only lowercase letters, digits, and hyphens (-).
-   * 
    * - The name must start and end with a lowercase letter or a digit.
-   * 
    * - The name must be 3 to 63 characters in length.
    * 
    * This parameter is required.
@@ -43,6 +39,13 @@ export class CreateProjectRequest extends $dara.Model {
    * test-project
    */
   projectName?: string;
+  /**
+   * @remarks
+   * Specifies whether to enable the recycle bin.
+   * 
+   * @example
+   * true
+   */
   recycleBinEnabled?: boolean;
   /**
    * @remarks

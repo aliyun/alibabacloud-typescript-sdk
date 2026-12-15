@@ -6,9 +6,9 @@ import { MLServiceAnalysisParam } from "./MlserviceAnalysisParam";
 export class GetMLServiceResultsRequest extends $dara.Model {
   /**
    * @remarks
-   * - true: The request can use a built-in system service.
-   * 
-   * - false: The request cannot use a built-in system service.
+   * Specifies whether the request is allowed to use system built-in services. Valid values:
+   * + true: The request is allowed to use system built-in services.
+   * + false: The request is not allowed to use system built-in services.
    * 
    * @example
    * true
@@ -19,6 +19,13 @@ export class GetMLServiceResultsRequest extends $dara.Model {
    * The request struct.
    */
   body?: MLServiceAnalysisParam;
+  /**
+   * @remarks
+   * The version number of the algorithm. Different versions correspond to different algorithms.
+   * 
+   * @example
+   * v1
+   */
   version?: string;
   static names(): { [key: string]: string } {
     return {

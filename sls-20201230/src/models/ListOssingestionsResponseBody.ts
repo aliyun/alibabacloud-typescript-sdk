@@ -6,7 +6,7 @@ import { OSSIngestion } from "./Ossingestion";
 export class ListOSSIngestionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of OSS import tasks returned in this response.
+   * The number of OSS import jobs returned.
    * 
    * @example
    * 10
@@ -14,12 +14,12 @@ export class ListOSSIngestionsResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * A list of OSS import tasks.
+   * The list of OSS import jobs.
    */
   results?: OSSIngestion[];
   /**
    * @remarks
-   * The total number of OSS import tasks in the Project.
+   * The total number of OSS import jobs in the specified project.
    * 
    * @example
    * 80

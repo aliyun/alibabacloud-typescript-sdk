@@ -5,16 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class PutWebtrackingRequest extends $dara.Model {
   /**
    * @remarks
-   * The logs. Each element is a JSON object that indicates a log.
-   * 
-   * > **Note**: The time in a log that is collected by using the web tracking feature is the time at which Simple Log Service receives the log. You do not need to configure the __time__ field for each log. If this field exists, it is overwritten by the time at which Simple Log Service receives the log.
+   * The list of log entries. Each element is a JSON object that represents a log entry.
+   * > **Note** The time of a log entry collected by Web Tracking is the time when the log entry reaches the server. You do not need to specify the __time__ field in each log entry. If this field exists, it is overwritten by the server with the arrival time of the log entry.
    * 
    * This parameter is required.
    */
   logs?: { [key: string]: string }[];
   /**
    * @remarks
-   * The source of the logs.
+   * The source of the log.
    * 
    * This parameter is required.
    * 
@@ -24,12 +23,18 @@ export class PutWebtrackingRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The tags of the logs.
+   * The tags.
+   * 
+   * @example
+   * {
+   * 	"tag1": "value1",
+   * 	"tag2": "value2"
+   * }
    */
   tags?: { [key: string]: string };
   /**
    * @remarks
-   * The topic of the logs.
+   * The topic of the log.
    * 
    * @example
    * topic
