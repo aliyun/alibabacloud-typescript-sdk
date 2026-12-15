@@ -526,6 +526,108 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a data connector.
+   * 
+   * @remarks
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * 
+   * @param request - CreateDataConnectorRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDataConnectorResponse
+   */
+  async createDataConnectorWithOptions(request: $_model.CreateDataConnectorRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDataConnectorResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.authConfigId)) {
+      body["AuthConfigId"] = request.authConfigId;
+    }
+
+    if (!$dara.isNull(request.authConfigProduct)) {
+      body["AuthConfigProduct"] = request.authConfigProduct;
+    }
+
+    if (!$dara.isNull(request.authConfigVendor)) {
+      body["AuthConfigVendor"] = request.authConfigVendor;
+    }
+
+    if (!$dara.isNull(request.dataConnectorConfig)) {
+      body["DataConnectorConfig"] = request.dataConnectorConfig;
+    }
+
+    if (!$dara.isNull(request.dataConnectorStatus)) {
+      body["DataConnectorStatus"] = request.dataConnectorStatus;
+    }
+
+    if (!$dara.isNull(request.dataConnectorType)) {
+      body["DataConnectorType"] = request.dataConnectorType;
+    }
+
+    if (!$dara.isNull(request.destDataSourceId)) {
+      body["DestDataSourceId"] = request.destDataSourceId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.logProjectName)) {
+      body["LogProjectName"] = request.logProjectName;
+    }
+
+    if (!$dara.isNull(request.logRegionId)) {
+      body["LogRegionId"] = request.logRegionId;
+    }
+
+    if (!$dara.isNull(request.logStoreName)) {
+      body["LogStoreName"] = request.logStoreName;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    if (!$dara.isNull(request.srcDataType)) {
+      body["SrcDataType"] = request.srcDataType;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDataConnector",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDataConnectorResponse>(await this.callApi(params, req, runtime), new $_model.CreateDataConnectorResponse({}));
+  }
+
+  /**
+   * Creates a data connector.
+   * 
+   * @remarks
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * 
+   * @param request - CreateDataConnectorRequest
+   * @returns CreateDataConnectorResponse
+   */
+  async createDataConnector(request: $_model.CreateDataConnectorRequest): Promise<$_model.CreateDataConnectorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDataConnectorWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a data ingestion policy.
    * 
    * @remarks
@@ -1673,6 +1775,60 @@ export default class Client extends OpenApi {
   async createVendor(request: $_model.CreateVendorRequest): Promise<$_model.CreateVendorResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createVendorWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates a collector.
+   * 
+   * @param request - DeleteDataConnectorRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteDataConnectorResponse
+   */
+  async deleteDataConnectorWithOptions(request: $_model.DeleteDataConnectorRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDataConnectorResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dataConnectorId)) {
+      body["DataConnectorId"] = request.dataConnectorId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteDataConnector",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteDataConnectorResponse>(await this.callApi(params, req, runtime), new $_model.DeleteDataConnectorResponse({}));
+  }
+
+  /**
+   * Updates a collector.
+   * 
+   * @param request - DeleteDataConnectorRequest
+   * @returns DeleteDataConnectorResponse
+   */
+  async deleteDataConnector(request: $_model.DeleteDataConnectorRequest): Promise<$_model.DeleteDataConnectorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteDataConnectorWithOptions(request, runtime);
   }
 
   /**
@@ -3125,6 +3281,130 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Retrieves the details of a data connector.
+   * 
+   * @remarks
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+   * 
+   * @param request - GetDataConnectorRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDataConnectorResponse
+   */
+  async getDataConnectorWithOptions(request: $_model.GetDataConnectorRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDataConnectorResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dataConnectorId)) {
+      body["DataConnectorId"] = request.dataConnectorId;
+    }
+
+    if (!$dara.isNull(request.dataConnectorName)) {
+      body["DataConnectorName"] = request.dataConnectorName;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDataConnector",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDataConnectorResponse>(await this.callApi(params, req, runtime), new $_model.GetDataConnectorResponse({}));
+  }
+
+  /**
+   * Retrieves the details of a data connector.
+   * 
+   * @remarks
+   * Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+   * 
+   * @param request - GetDataConnectorRequest
+   * @returns GetDataConnectorResponse
+   */
+  async getDataConnector(request: $_model.GetDataConnectorRequest): Promise<$_model.GetDataConnectorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDataConnectorWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries data ingestion details.
+   * 
+   * @remarks
+   * Queries data ingestion details based on the data ingestion ID.
+   * 
+   * @param request - GetDataIngestionRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDataIngestionResponse
+   */
+  async getDataIngestionWithOptions(request: $_model.GetDataIngestionRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetDataIngestionResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.dataIngestionId)) {
+      body["DataIngestionId"] = request.dataIngestionId;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      body["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.roleFor)) {
+      body["RoleFor"] = request.roleFor;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDataIngestion",
+      version: "2024-12-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDataIngestionResponse>(await this.callApi(params, req, runtime), new $_model.GetDataIngestionResponse({}));
+  }
+
+  /**
+   * Queries data ingestion details.
+   * 
+   * @remarks
+   * Queries data ingestion details based on the data ingestion ID.
+   * 
+   * @param request - GetDataIngestionRequest
+   * @returns GetDataIngestionResponse
+   */
+  async getDataIngestion(request: $_model.GetDataIngestionRequest): Promise<$_model.GetDataIngestionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getDataIngestionWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of user logs in Log Management.
    * 
    * @remarks
@@ -4345,11 +4625,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data ingestion policies.
+   * Retrieves a list of data ingestion policies.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notification delivery is subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param tmpReq - ListDataIngestionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4422,11 +4702,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of data ingestion policies.
+   * Retrieves a list of data ingestion policies.
    * 
    * @remarks
-   * Notifications are subject to frequency and time limits.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+   * Notification delivery is subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - ListDataIngestionsRequest
    * @returns ListDataIngestionsResponse
@@ -4838,7 +5118,8 @@ export default class Client extends OpenApi {
    * Retrieves a list of detection rules.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param tmpReq - ListDetectionRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4970,7 +5251,8 @@ export default class Client extends OpenApi {
    * Retrieves a list of detection rules.
    * 
    * @remarks
-   * Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
    * 
    * @param request - ListDetectionRulesRequest
    * @returns ListDetectionRulesResponse
@@ -7944,7 +8226,7 @@ export default class Client extends OpenApi {
    * Updates a detection rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateDetectionRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8126,7 +8408,7 @@ export default class Client extends OpenApi {
    * Updates a detection rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateDetectionRuleRequest
    * @returns UpdateDetectionRuleResponse

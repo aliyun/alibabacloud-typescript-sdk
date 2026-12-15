@@ -29,7 +29,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The data ingestion ID.
+   * The ID of the data ingestion.
    * 
    * @example
    * alibaba_cloud_sas_netstat_ingestion_173326*******
@@ -66,7 +66,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionState?: string;
   /**
    * @remarks
-   * The data ingestion exception status code.
+   * The status code for the abnormal data ingestion state.
    * 
    * @example
    * UserUnauthorized
@@ -84,7 +84,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataIngestionStatus?: string;
   /**
    * @remarks
-   * The data ingestion template ID.
+   * The ID of the data ingestion template.
    * 
    * @example
    * alibaba_cloud_sas_netstat_ingestion
@@ -110,7 +110,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   dataSourceEditable?: boolean;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * ds-scpfegri73oyoknbc90c
@@ -126,7 +126,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   normalizationRuleEditable?: boolean;
   /**
    * @remarks
-   * The normalization rule ID.
+   * The ID of the normalization rule.
    * 
    * @example
    * nr-0aywiqdtaqdvwac7xkbjsf3a
@@ -134,7 +134,15 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   normalizationRuleId?: string;
   /**
    * @remarks
-   * The data source ID in real-time mode.
+   * The product ID.
+   * 
+   * @example
+   * alibaba_cloud_sas
+   */
+  productId?: string;
+  /**
+   * @remarks
+   * The ID of the data source in real-time mode.
    * 
    * @example
    * ds-scpfegri73oyoknbc90c
@@ -142,7 +150,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
   realtimeDataSourceId?: string;
   /**
    * @remarks
-   * The data source ID in scan mode.
+   * The ID of the data source in scan mode.
    * 
    * @example
    * ds-scpfegri73oyoknbc90c
@@ -181,6 +189,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
       dataSourceId: 'DataSourceId',
       normalizationRuleEditable: 'NormalizationRuleEditable',
       normalizationRuleId: 'NormalizationRuleId',
+      productId: 'ProductId',
       realtimeDataSourceId: 'RealtimeDataSourceId',
       scanDataSourceId: 'ScanDataSourceId',
       streamJobId: 'StreamJobId',
@@ -205,6 +214,7 @@ export class ListDataIngestionsResponseBodyDataIngestions extends $dara.Model {
       dataSourceId: 'string',
       normalizationRuleEditable: 'boolean',
       normalizationRuleId: 'string',
+      productId: 'string',
       realtimeDataSourceId: 'string',
       scanDataSourceId: 'string',
       streamJobId: 'string',
@@ -229,7 +239,7 @@ export class ListDataIngestionsResponseBody extends $dara.Model {
   dataIngestions?: ListDataIngestionsResponseBodyDataIngestions[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

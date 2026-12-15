@@ -21,7 +21,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertAttCkMapping?: string;
   /**
    * @remarks
-   * The alert description. You can use $$ to reference query output fields.
+   * The description of the alert. You can use $$ to reference query output fields.
    * 
    * @example
    * Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$
@@ -50,7 +50,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertLevelMapping?: string;
   /**
    * @remarks
-   * The alert name. You can use $$ to reference query output fields.
+   * The name of the alert. You can use $$ to reference query output fields.
    * 
    * @example
    * Detected high-frequency multi-type network attacks from $src_ip$
@@ -86,10 +86,10 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of alert threshold fields, separated by commas.
+   * The list of alert threshold fields. The value is a JSON string array.
    * 
    * @example
-   * alert_type,ip
+   * ["alert_type","ip"]
    */
   alertThresholdGroup?: string;
   /**
@@ -118,7 +118,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   alertTypeMapping?: string;
   /**
    * @remarks
-   * The expression content of the detection rule.
+   * The content of the detection rule expression.
    * 
    * @example
    * *|set session mode=scan;SELECT * FROM log
@@ -139,7 +139,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   detectionExpressionContent?: string;
   /**
    * @remarks
-   * The expression type of the detection rule. Valid values:
+   * The type of the detection rule expression. Valid values:
    * - sql: SQL
    * - playbook: playbook
    * 
@@ -225,7 +225,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The event aggregation type. Valid values:
-   * - none: No events are generated.
+   * - none: no events are generated
    * - graph_compute: graph computing, supported by predefined rules
    * - expert: expert rules
    * - passthrough: alerting pass-through, one-to-one mapping
@@ -285,7 +285,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+   * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: The assets are located in the Chinese mainland.
    * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
@@ -319,7 +319,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   scheduleExpression?: string;
   /**
    * @remarks
-   * The maximum number of retries upon timeout. Valid values: 1 to 100.
+   * The maximum number of retries after a timeout. Valid values: 1 to 100.
    * 
    * @example
    * 1
@@ -327,7 +327,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   scheduleMaxRetries?: number;
   /**
    * @remarks
-   * The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
+   * The maximum timeout period in seconds. Valid values: 60 to 1800.
    * 
    * @example
    * 60
@@ -335,7 +335,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   scheduleMaxTimeout?: number;
   /**
    * @remarks
-   * The scheduling type. Valid values:
+   * The schedule type. Valid values:
    * - fixed_rate: fixed interval
    * - cron: cron expression
    * 
@@ -345,7 +345,7 @@ export class CreateDetectionRuleRequest extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * The length of the scheduling window.
+   * The length of the schedule window.
    * 
    * @example
    * 5m

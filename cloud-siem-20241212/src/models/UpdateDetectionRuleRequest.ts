@@ -30,11 +30,11 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The threat level of the alert. Valid values:
-   * - 5: critical
-   * - 4: high
-   * - 3: medium
-   * - 2: low
-   * - 1: informational
+   * - 5: Critical.
+   * - 4: High.
+   * - 3: Medium.
+   * - 2: Low.
+   * - 1: Informational.
    * 
    * @example
    * 1
@@ -82,10 +82,10 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of alert threshold fields, separated by commas (,).
+   * The list of alert threshold fields. The value is a JSON string array.
    * 
    * @example
-   * alert_type,ip
+   * ["alert_type","ip"]
    */
   alertThresholdGroup?: string;
   /**
@@ -98,7 +98,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   alertThresholdPeriod?: string;
   /**
    * @remarks
-   * The alerting type.
+   * The alert type.
    * 
    * @example
    * siem_rule_type_alert_storm
@@ -106,7 +106,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The alerting type mapping.
+   * The alert type mapping.
    * 
    * @example
    * Abnormal process behavior
@@ -194,9 +194,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the detection rule. Valid values:
-   * - preset: preset detection rule
-   * - custom: custom detection rule
-   * - custom_template: rule template
+   * - preset: Preset detection rule.
+   * - custom: Custom detection rule.
+   * - custom_template: Rule template.
    * 
    * This parameter is required.
    * 
@@ -214,7 +214,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   entityMappings?: string;
   /**
    * @remarks
-   * The event aggregation period configuration.
+   * The event aggregation epoch configuration.
    * 
    * @example
    * 60m
@@ -222,12 +222,12 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   incidentAggregationExpression?: string;
   /**
    * @remarks
-   * The event summaries type. Valid values:
+   * The event aggregation type. Valid values:
    * - none: No events are generated.
-   * - graph_compute: graph computing (supported by preset rules)
-   * - expert: expert rule
-   * - passthrough: alerting pass-through (one-to-one)
-   * - window: homogeneous aggregation (window)
+   * - graph_compute: Graph computing. Supported by preset rules.
+   * - expert: Expert rules.
+   * - passthrough: Alert pass-through (one-to-one).
+   * - window: Similar aggregation (window).
    * 
    * @example
    * window
@@ -281,9 +281,9 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
-   * - cn-hangzhou: Assets are deployed in the Chinese mainland.
-   * - ap-southeast-1: Assets are deployed outside the Chinese mainland.
+   * The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region based on where your assets are deployed. Valid values:
+   * - cn-hangzhou: The assets are located in the Chinese mainland.
+   * - ap-southeast-1: The assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -307,7 +307,7 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   scheduleBeginTime?: number;
   /**
    * @remarks
-   * The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+   * The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
    * 
    * @example
    * 1h
@@ -332,8 +332,8 @@ export class UpdateDetectionRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The scheduling type. Valid values:
-   * - fixed_rate: fixed interval
-   * - cron: cron expression
+   * - fixed_rate: Fixed interval.
+   * - cron: Cron expression.
    * 
    * @example
    * fixed_rate

@@ -95,7 +95,7 @@ export class ListDetectionRulesResponseBodyDetectionRulesEntityMappings extends 
 export class ListDetectionRulesResponseBodyDetectionRulesPlaybook extends $dara.Model {
   /**
    * @remarks
-   * The input parameter configuration for calling the playbook.
+   * The input parameter configuration for invoking the playbook.
    * 
    * @example
    * [
@@ -218,10 +218,10 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The ID of the alert template for the detection rule. Valid values:
-   * - ALERT_ACTIVITY: Other alerts.
-   * - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
-   * - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
-   * - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+   * - ALERT_ACTIVITY: other alerts
+   * - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
+   * - FIREWALL_ALERT_ACTIVITY: firewall alerts
+   * - WAF_ALERT_ACTIVITY: Web Application Firewall alerts
    * 
    * @example
    * ALERT_ACTIVITY
@@ -245,10 +245,10 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   alertThresholdCount?: number;
   /**
    * @remarks
-   * The list of alert threshold fields, separated by commas.
+   * The list of alert threshold fields. The value is a JSON string array.
    * 
    * @example
-   * alert_type,ip
+   * ["alert_type","ip"]
    */
   alertThresholdGroup?: string;
   /**
@@ -339,9 +339,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The status of the detection rule. Valid values:
-   * - enabled: Enabled.
-   * - disabled: Disabled.
-   * - testing: Testing.
+   * - enabled: enabled
+   * - disabled: disabled
+   * - testing: testing
    * 
    * @example
    * enabled
@@ -372,9 +372,9 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The type of the detection rule. Valid values:
-   * - preset: Preset detection rule.
-   * - custom: Custom detection rule.
-   * - custom_template: Rule template.
+   * - preset: preset detection rule
+   * - custom: custom detection rule
+   * - custom_template: rule template
    * 
    * @example
    * custom
@@ -396,11 +396,11 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The event aggregation type. Valid values:
-   * - none: No events are generated.
-   * - graph_compute: Graph computing (supported by predefined rules).
-   * - expert: Expert rule.
-   * - passthrough: Alerting pass-through (one-to-one).
-   * - window: Same-type aggregation (window).
+   * - none: no event generated
+   * - graph_compute: graph computing (supported by predefined rules)
+   * - expert: expert rules
+   * - passthrough: alerting pass-through (one-to-one)
+   * - window: similar aggregation (window)
    * 
    * @example
    * passthrough
@@ -449,7 +449,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   playbookUuid?: string;
   /**
    * @remarks
-   * The start time of the scheduling. The value is a 13-digit UNIX timestamp.
+   * The start time of the schedule. The value is a 13-digit UNIX timestamp.
    * 
    * @example
    * 1733269771123
@@ -457,7 +457,7 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   scheduleBeginTime?: number;
   /**
    * @remarks
-   * The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+   * The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
    * 
    * @example
    * 5m
@@ -482,8 +482,8 @@ export class ListDetectionRulesResponseBodyDetectionRules extends $dara.Model {
   /**
    * @remarks
    * The scheduling type. Valid values:
-   * - fixed_rate: Fixed interval.
-   * - cron: Cron expression.
+   * - fixed_rate: fixed interval
+   * - cron: cron expression
    * 
    * @example
    * fixed_rate
@@ -614,7 +614,7 @@ export class ListDetectionRulesResponseBody extends $dara.Model {
   detectionRules?: ListDetectionRulesResponseBodyDetectionRules[];
   /**
    * @remarks
-   * The maximum number of entries to return in the current request.
+   * The maximum number of data entries to return in this request.
    * 
    * @example
    * 50
