@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumeDetailSummaryRequestCommonFilters extends $dara.Model {
   /**
    * @remarks
-   * The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.
+   * The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For available fields and operations, refer to the supplementary description of request parameters.
    * 
    * @example
    * ProductCode
@@ -13,7 +13,7 @@ export class ListConsumeDetailSummaryRequestCommonFilters extends $dara.Model {
   filterField?: string;
   /**
    * @remarks
-   * The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.
+   * The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For the operations supported by each field, refer to the supplementary description of request parameters.
    * 
    * @example
    * IN
@@ -21,7 +21,7 @@ export class ListConsumeDetailSummaryRequestCommonFilters extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.
+   * The candidate values for the field. The elements are strings. For example, pass the product code when filtering by cloud product.
    * 
    * @example
    * ["ecs"]
@@ -58,7 +58,7 @@ export class ListConsumeDetailSummaryRequestCommonFilters extends $dara.Model {
 export class ListConsumeDetailSummaryRequestEcIdAccountIds extends $dara.Model {
   /**
    * @remarks
-   * The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.
+   * The list of account IDs to query under the enterprise. If left empty, all accounts that you have permission to query under the enterprise are selected.
    * 
    * @example
    * [1234567890123456]
@@ -101,7 +101,7 @@ export class ListConsumeDetailSummaryRequestEcIdAccountIds extends $dara.Model {
 export class ListConsumeDetailSummaryRequestPeriod extends $dara.Model {
   /**
    * @remarks
-   * Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.
+   * Required for daily aggregation. Specify the end date in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly aggregation. If specified, it must be the same as StartTime.
    * 
    * @example
    * 2025-08-06
@@ -109,7 +109,7 @@ export class ListConsumeDetailSummaryRequestPeriod extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.
+   * Required. DAILY indicates daily aggregation, and MONTHLY indicates monthly aggregation.
    * 
    * @example
    * DAILY
@@ -117,7 +117,7 @@ export class ListConsumeDetailSummaryRequestPeriod extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.
+   * Required. Specify the start date in YYYY-MM-DD format for daily aggregation, or the billing month in YYYY-MM format for monthly aggregation.
    * 
    * @example
    * 2025-08-06
@@ -151,7 +151,7 @@ export class ListConsumeDetailSummaryRequestPeriod extends $dara.Model {
 export class ListConsumeDetailSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
+   * The list of billing filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
    * 
    * @example
    * [{"FilterField":"ProductCode","Operation":"IN","Values":["ecs"]}]
@@ -159,7 +159,7 @@ export class ListConsumeDetailSummaryRequest extends $dara.Model {
   commonFilters?: ListConsumeDetailSummaryRequestCommonFilters[];
   /**
    * @remarks
-   * The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.
+   * The aggregation dimension. BILLING_ITEM aggregates by billing item, which is the default value. RESOURCE aggregates by resource. PRODUCT aggregates by product. ACCOUNT aggregates by account.
    * 
    * @example
    * BILLING_ITEM
@@ -175,7 +175,7 @@ export class ListConsumeDetailSummaryRequest extends $dara.Model {
   ecIdAccountIds?: ListConsumeDetailSummaryRequestEcIdAccountIds[];
   /**
    * @remarks
-   * The maximum number of summary records returned per page. Pass in a positive integer.
+   * The maximum number of summary records to return per page. Specify a positive integer.
    * 
    * @example
    * 20
@@ -183,7 +183,7 @@ export class ListConsumeDetailSummaryRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.
+   * The ID of the primary sales site. If omitted, the sales site to which the current user belongs is used.
    * 
    * @example
    * 26842
@@ -191,7 +191,7 @@ export class ListConsumeDetailSummaryRequest extends $dara.Model {
   nbid?: string;
   /**
    * @remarks
-   * The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.
+   * The pagination token. Omit this parameter for the first query. For subsequent queries, pass the NextToken returned in the previous response.
    * 
    * @example
    * eyJwYWdlIjoyfQ==
@@ -199,7 +199,7 @@ export class ListConsumeDetailSummaryRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.
+   * The billing period and time granularity for the query. Specify a date range within the same billing month for daily queries, or a single billing month for monthly queries.
    * 
    * This parameter is required.
    * 

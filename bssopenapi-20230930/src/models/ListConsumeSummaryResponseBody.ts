@@ -13,7 +13,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   amountAfterCouponDeduction?: string;
   /**
    * @remarks
-   * The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
+   * The amount after discount, which represents the amount after applying discounts such as official website discounts and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
    * 
    * @example
    * 70
@@ -21,15 +21,23 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   amountAfterPromotionDeduction?: string;
   /**
    * @remarks
-   * The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
+   * The amount after savings plan deduction, which is the remaining amount after deducting the list price of the savings plan deduction from the total list price. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
    * 
    * @example
-   * 80
+   * 90
    */
   amountAfterSavingPlanDeduction?: string;
   /**
    * @remarks
-   * The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.
+   * The amount after subscription deduction, which is the total list price minus the total list price deducted by subscriptions. Discounts and coupons are not deducted.
+   * 
+   * @example
+   * 80
+   */
+  amountAfterSubscriptionDeduction?: string;
+  /**
+   * @remarks
+   * The billing date, which is the consumption date of the cloud service, in the format of yyyy-MM-dd. It has a value only when summarized by day.
    * 
    * @example
    * 2026-10-01
@@ -37,7 +45,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingDate?: string;
   /**
    * @remarks
-   * The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
+   * The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the official website, usage, duration, and other billing factors.
    * 
    * @example
    * List price × Usage × Duration
@@ -69,7 +77,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingMonth?: string;
   /**
    * @remarks
-   * The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
+   * The usage that is ultimately used for fee calculation. When usage deduction applies, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
    * 
    * @example
    * 100
@@ -85,7 +93,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   billingQuantityUnit?: string;
   /**
    * @remarks
-   * The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.
+   * The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. When duration deduction applies, this is the duration before deduction minus the deducted duration.
    * 
    * @example
    * 1
@@ -96,12 +104,12 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
    * The duration unit, used in conjunction with ChargeDuration.
    * 
    * @example
-   * Hours
+   * Hour
    */
   chargeDurationUnit?: string;
   /**
    * @remarks
-   * The billing method. Returns the display name such as subscription or pay-as-you-go.
+   * The billing method. Returns the display name, such as subscription or pay-as-you-go.
    * 
    * @example
    * Pay-as-you-go
@@ -109,7 +117,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   chargeType?: string;
   /**
    * @remarks
-   * The commodity code, used to uniquely identify a specific commodity under a cloud product.
+   * The commodity code, used to uniquely identify a specific commodity under a cloud service.
    * 
    * @example
    * ecs
@@ -117,7 +125,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The commodity name, which is the display name of a specific commodity under a cloud product.
+   * The commodity name, which is the display name of a specific commodity under a cloud service.
    * 
    * @example
    * Sample commodity
@@ -157,7 +165,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   hashKey?: string;
   /**
    * @remarks
-   * The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
+   * The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud service generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.
    * 
    * @example
    * i-example001
@@ -189,7 +197,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   lineItemType?: string;
   /**
    * @remarks
-   * The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.
+   * The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the unit list price, see ListUnitPrice.
    * 
    * @example
    * 100
@@ -197,15 +205,15 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   listPrice?: string;
   /**
    * @remarks
-   * The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.
+   * The price unit, which is the unit corresponding to the list price ListUnitPrice on the official website, such as CNY/GB.
    * 
    * @example
-   * CNY/GB/Hour
+   * CNY/GB/hour
    */
   listPriceUnit?: string;
   /**
    * @remarks
-   * The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
+   * The list price on the official website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
    * 
    * @example
    * 1
@@ -213,7 +221,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   listUnitPrice?: string;
   /**
    * @remarks
-   * The product code, used to uniquely identify a specific cloud product.
+   * The product code, used to uniquely identify a specific cloud service.
    * 
    * @example
    * ecs
@@ -221,7 +229,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The product name, which is the display name of the cloud product.
+   * The product name, which is the display name of the cloud service.
    * 
    * @example
    * Elastic Compute Service
@@ -229,7 +237,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   productName?: string;
   /**
    * @remarks
-   * The discount amount, which represents the total discounts such as website promotions and contract discounts. Coupon deductions are separately recorded in CouponAmount.
+   * The discount amount, which represents the total discounts such as official website discounts and contract discounts. Coupon deductions are separately recorded in CouponAmount.
    * 
    * @example
    * 10
@@ -253,7 +261,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   regionCode?: string;
   /**
    * @remarks
-   * The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.
+   * The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.
    * 
    * @example
    * China (Hangzhou)
@@ -261,7 +269,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   regionName?: string;
   /**
    * @remarks
-   * The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the "payable amount (tax inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
+   * The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) caliber. For fee verification, refer to the actual return value of this field.
    * 
    * @example
    * 65
@@ -269,7 +277,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   requireAmount?: string;
   /**
    * @remarks
-   * The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.
+   * The resource ID, used to uniquely identify a cloud resource in the corresponding cloud service.
    * 
    * @example
    * i-example001
@@ -277,7 +285,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+   * The ID of the resource ownership account, which is the ID of the account that actually uses the cloud resource instance. It may differ from the purchasing account.
    * 
    * @example
    * 1234567890123456
@@ -285,7 +293,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountId?: string;
   /**
    * @remarks
-   * The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+   * The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may differ from the purchasing account.
    * 
    * @example
    * owner@example.com
@@ -293,7 +301,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourceOwnerAccountName?: string;
   /**
    * @remarks
-   * The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.
+   * The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.
    * 
    * @example
    * 1234567890123456
@@ -301,7 +309,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   resourcePurchaseAccountId?: string;
   /**
    * @remarks
-   * The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.
+   * The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.
    * 
    * @example
    * buyer@example.com
@@ -317,10 +325,10 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
   savingPlanDeductAmount?: string;
   /**
    * @remarks
-   * The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
+   * The total list price deducted by savings plans, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
    * 
    * @example
-   * 20
+   * 10
    */
   savingPlanDeductListPrice?: string;
   /**
@@ -331,11 +339,20 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
    * Sample service entity
    */
   serviceEntity?: string;
+  /**
+   * @remarks
+   * The total list price deducted by subscriptions, which is the sum of the total list price deducted by SPN and credit-based deductions.
+   * 
+   * @example
+   * 20
+   */
+  subscriptionDeductGrossAmount?: string;
   static names(): { [key: string]: string } {
     return {
       amountAfterCouponDeduction: 'AmountAfterCouponDeduction',
       amountAfterPromotionDeduction: 'AmountAfterPromotionDeduction',
       amountAfterSavingPlanDeduction: 'AmountAfterSavingPlanDeduction',
+      amountAfterSubscriptionDeduction: 'AmountAfterSubscriptionDeduction',
       billingDate: 'BillingDate',
       billingFormula: 'BillingFormula',
       billingItemCode: 'BillingItemCode',
@@ -374,6 +391,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
       savingPlanDeductAmount: 'SavingPlanDeductAmount',
       savingPlanDeductListPrice: 'SavingPlanDeductListPrice',
       serviceEntity: 'ServiceEntity',
+      subscriptionDeductGrossAmount: 'SubscriptionDeductGrossAmount',
     };
   }
 
@@ -382,6 +400,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
       amountAfterCouponDeduction: 'string',
       amountAfterPromotionDeduction: 'string',
       amountAfterSavingPlanDeduction: 'string',
+      amountAfterSubscriptionDeduction: 'string',
       billingDate: 'string',
       billingFormula: 'string',
       billingItemCode: 'string',
@@ -420,6 +439,7 @@ export class ListConsumeSummaryResponseBodyData extends $dara.Model {
       savingPlanDeductAmount: 'string',
       savingPlanDeductListPrice: 'string',
       serviceEntity: 'string',
+      subscriptionDeductGrossAmount: 'string',
     };
   }
 
@@ -459,7 +479,7 @@ export class ListConsumeSummaryResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The unique identifier of this request, used for troubleshooting.
+   * The unique identifier for this request, used for troubleshooting.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000001

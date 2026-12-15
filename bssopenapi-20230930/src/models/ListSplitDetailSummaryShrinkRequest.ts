@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSplitDetailSummaryShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+   * The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.
    */
   commonFiltersShrink?: string;
   /**
@@ -15,7 +15,7 @@ export class ListSplitDetailSummaryShrinkRequest extends $dara.Model {
   costCategoriesFiltersShrink?: string;
   /**
    * @remarks
-   * The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+   * The list of enterprises and accounts. If empty, the current account is queried.
    */
   ecIdAccountIdsShrink?: string;
   /**
@@ -28,7 +28,7 @@ export class ListSplitDetailSummaryShrinkRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+   * The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.
    * 
    * @example
    * 26842

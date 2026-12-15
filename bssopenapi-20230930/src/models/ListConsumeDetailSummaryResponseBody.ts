@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The amount after discount. The amount after deducting the portion covered by the subscription and the bill discounts, which still includes the portion that can be deducted by coupons.
+   * The amount after discount. The amount after deducting the portion covered by the savings plan and the bill discounts. This amount still includes the portion that can be deducted by coupons.
    * 
-   * Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
+   * Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
    * 
    * @example
    * 0
@@ -15,9 +15,9 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   amountAfterDiscount?: string;
   /**
    * @remarks
-   * The amount after subscription deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the subscription from the gross amount.
+   * The amount after savings plan deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the savings plan from the gross amount.
    * 
-   * Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).
+   * Amount after savings plan deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount).
    * 
    * @example
    * 0
@@ -25,7 +25,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   amountAfterSubscriptionDeduction?: string;
   /**
    * @remarks
-   * The billing date. The date when the user incurred consumption for using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.
+   * The billing date. The date when the user incurred consumption by using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.
    * 
    * @example
    * 2025-08-06
@@ -57,7 +57,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   billingItemName?: string;
   /**
    * @remarks
-   * The billing month. Corresponds to the month to which the bill belongs as listed in the contract. The API uses the YYYY-MM format.
+   * The billing month. Corresponds to the billing month listed in the contract. The API uses the YYYY-MM format.
    * 
    * @example
    * 2025-08
@@ -89,7 +89,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The commodity name, which is the name of the specific commodity corresponding to CommodityCode under the cloud product.
+   * The commodity name, which is the specific commodity name corresponding to CommodityCode under the cloud product.
    * 
    * @example
    * Elastic Compute Service (Pay-as-you-go)
@@ -97,10 +97,10 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   commodityName?: string;
   /**
    * @remarks
-   * The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, postpaid, and adjustment. For example, the transaction type for pay-as-you-go products is postpaid, and a subscription order that is refunded after payment corresponds to unsubscription.
+   * The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, pay-as-you-go, and adjustment. For example, the transaction type for pay-as-you-go products is pay-as-you-go, and a subscription order that is refunded after payment corresponds to unsubscription.
    * 
    * @example
-   * Postpaid
+   * Pay-as-you-go
    */
   consumeType?: string;
   /**
@@ -145,7 +145,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The resource name. The custom name set by the user for the cloud resource, which is displayed as "Resource Name" in the bill details.
+   * The resource name. The custom name set by the user for the cloud resource, which is displayed as Resource Name in the bill details.
    * 
    * @example
    * example-resource
@@ -169,7 +169,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   lineItemId?: string;
   /**
    * @remarks
-   * The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.
+   * The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment and capping fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.
    * 
    * @example
    * Pay-as-you-go fee for cloud resources
@@ -193,12 +193,12 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   listPriceUnit?: string;
   /**
    * @remarks
-   * <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.
+   * <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions.
    * 
-   * Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
-   * <props="intl">The payable amount: the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.
+   * Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+   * <props="intl">The payable amount: the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.
    * 
-   * Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+   * Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
    * 
    * @example
    * 0
@@ -246,7 +246,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   regionCode?: string;
   /**
    * @remarks
-   * The resource ID. The unique identity allocated by the cloud product or service for the resource allocation of a specific resource, used to locate the actually used resource.
+   * The resource ID. The unique identity that the cloud product or service will allocate during resource allocation for a specific resource, used to locate the actually used resource.
    * 
    * @example
    * i-example001
@@ -294,7 +294,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   serviceEntity?: string;
   /**
    * @remarks
-   * The subscription deduction amount. The committed spend actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.
+   * The savings plan deduction amount. The committed amount actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.
    * 
    * @example
    * 2
@@ -302,7 +302,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   subscriptionDeductAmount?: string;
   /**
    * @remarks
-   * The subscription deducted gross amount. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.
+   * The gross amount deducted by the savings plan. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.
    * 
    * @example
    * 5
@@ -318,7 +318,7 @@ export class ListConsumeDetailSummaryResponseBodyData extends $dara.Model {
   usage?: string;
   /**
    * @remarks
-   * The usage unit, which indicates the measurement unit used for Usage. For example, when measured by the number of instances, the unit is instance.
+   * The usage unit, which indicates the unit of measurement used for Usage. For example, when measured by the number of instances, the unit is instance.
    * 
    * @example
    * Instance
@@ -445,7 +445,7 @@ export class ListConsumeDetailSummaryResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID of this API call, which can be provided for troubleshooting.
+   * The request ID for this API call. You can provide this ID when troubleshooting issues.
    * 
    * @example
    * 12345678-1234-4ABC-8DEF-1234567890AB
