@@ -10,6 +10,14 @@ export declare class AppServiceProfile extends $dara.Model {
     bizId?: string;
     /**
      * @remarks
+     * The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.
+     *
+     * @example
+     * V2.0
+     */
+    designDeliveryVersion?: string;
+    /**
+     * @remarks
      * The design type.
      *
      * @example

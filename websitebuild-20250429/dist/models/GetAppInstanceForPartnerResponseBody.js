@@ -363,6 +363,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile extends $d
     static names() {
         return {
             bizId: 'BizId',
+            designDeliveryVersion: 'DesignDeliveryVersion',
             designType: 'DesignType',
             designTypeText: 'DesignTypeText',
             gmtCreate: 'GmtCreate',
@@ -378,6 +379,7 @@ class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile extends $d
     static types() {
         return {
             bizId: 'string',
+            designDeliveryVersion: 'string',
             designType: 'string',
             designTypeText: 'string',
             gmtCreate: 'string',

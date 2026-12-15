@@ -1564,6 +1564,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+   * 
+   * @param request - CreateDesignLoginTicketForPartnerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDesignLoginTicketForPartnerResponse
+   */
+  async createDesignLoginTicketForPartnerWithOptions(request: $_model.CreateDesignLoginTicketForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDesignLoginTicketForPartnerResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.deliveryFlowId)) {
+      query["DeliveryFlowId"] = request.deliveryFlowId;
+    }
+
+    if (!$dara.isNull(request.designerId)) {
+      query["DesignerId"] = request.designerId;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.serviceBizId)) {
+      query["ServiceBizId"] = request.serviceBizId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDesignLoginTicketForPartner",
+      version: "2025-04-29",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDesignLoginTicketForPartnerResponse>(await this.callApi(params, req, runtime), new $_model.CreateDesignLoginTicketForPartnerResponse({}));
+  }
+
+  /**
+   * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+   * 
+   * @param request - CreateDesignLoginTicketForPartnerRequest
+   * @returns CreateDesignLoginTicketForPartnerResponse
+   */
+  async createDesignLoginTicketForPartner(request: $_model.CreateDesignLoginTicketForPartnerRequest): Promise<$_model.CreateDesignLoginTicketForPartnerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createDesignLoginTicketForPartnerWithOptions(request, runtime);
+  }
+
+  /**
    * Generates and distributes channel drafts.
    * 
    * @remarks
@@ -3324,10 +3378,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the application instance information.
+   * Queries application instance information.
    * 
    * @remarks
-   * Queries the application instance information.
+   * Queries application instance information.
    * 
    * @param request - GetAppInstanceForAdminRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3362,10 +3416,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the application instance information.
+   * Queries application instance information.
    * 
    * @remarks
-   * Queries the application instance information.
+   * Queries application instance information.
    * 
    * @param request - GetAppInstanceForAdminRequest
    * @returns GetAppInstanceForAdminResponse
@@ -3379,7 +3433,7 @@ export default class Client extends OpenApi {
    * Queries the details of an instance.
    * 
    * @remarks
-   * Retrieves the configuration information of the code generation plug-in.
+   * Retrieves the configuration information of the code generation plugin.
    * 
    * @param request - GetAppInstanceForPartnerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3413,7 +3467,7 @@ export default class Client extends OpenApi {
    * Queries the details of an instance.
    * 
    * @remarks
-   * Retrieves the configuration information of the code generation plug-in.
+   * Retrieves the configuration information of the code generation plugin.
    * 
    * @param request - GetAppInstanceForPartnerRequest
    * @returns GetAppInstanceForPartnerResponse
@@ -3970,6 +4024,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+   * 
+   * @param request - GetAppServiceForPartnerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAppServiceForPartnerResponse
+   */
+  async getAppServiceForPartnerWithOptions(request: $_model.GetAppServiceForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppServiceForPartnerResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.bizId)) {
+      query["BizId"] = request.bizId;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAppServiceForPartner",
+      version: "2025-04-29",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAppServiceForPartnerResponse>(await this.callApi(params, req, runtime), new $_model.GetAppServiceForPartnerResponse({}));
+  }
+
+  /**
+   * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+   * 
+   * @param request - GetAppServiceForPartnerRequest
+   * @returns GetAppServiceForPartnerResponse
+   */
+  async getAppServiceForPartner(request: $_model.GetAppServiceForPartnerRequest): Promise<$_model.GetAppServiceForPartnerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAppServiceForPartnerWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the sitemap.
    * 
    * @remarks
@@ -4260,6 +4360,48 @@ export default class Client extends OpenApi {
   async getAppTokenService(): Promise<$_model.GetAppTokenServiceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getAppTokenServiceWithOptions(runtime);
+  }
+
+  /**
+   * Queries the website requirement analysis details.
+   * 
+   * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+   */
+  async getAppWebsiteRequirementAnalysisForPartnerWithOptions(request: $_model.GetAppWebsiteRequirementAnalysisForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAppWebsiteRequirementAnalysisForPartner",
+      version: "2025-04-29",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse>(await this.callApi(params, req, runtime), new $_model.GetAppWebsiteRequirementAnalysisForPartnerResponse({}));
+  }
+
+  /**
+   * Queries the website requirement analysis details.
+   * 
+   * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+   * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+   */
+  async getAppWebsiteRequirementAnalysisForPartner(request: $_model.GetAppWebsiteRequirementAnalysisForPartnerRequest): Promise<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAppWebsiteRequirementAnalysisForPartnerWithOptions(request, runtime);
   }
 
   /**
@@ -5698,7 +5840,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries application instances.
+   * Queries a list of application instances.
    * 
    * @param tmpReq - ListAppInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5799,7 +5941,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries application instances.
+   * Queries a list of application instances.
    * 
    * @param request - ListAppInstancesRequest
    * @returns ListAppInstancesResponse

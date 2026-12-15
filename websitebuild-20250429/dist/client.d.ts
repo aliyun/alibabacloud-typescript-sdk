@@ -449,6 +449,21 @@ export default class Client extends OpenApi {
      */
     createAppTokenService(request: $_model.CreateAppTokenServiceRequest): Promise<$_model.CreateAppTokenServiceResponse>;
     /**
+     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     *
+     * @param request - CreateDesignLoginTicketForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns CreateDesignLoginTicketForPartnerResponse
+     */
+    createDesignLoginTicketForPartnerWithOptions(request: $_model.CreateDesignLoginTicketForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDesignLoginTicketForPartnerResponse>;
+    /**
+     * Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+     *
+     * @param request - CreateDesignLoginTicketForPartnerRequest
+     * @returns CreateDesignLoginTicketForPartnerResponse
+     */
+    createDesignLoginTicketForPartner(request: $_model.CreateDesignLoginTicketForPartnerRequest): Promise<$_model.CreateDesignLoginTicketForPartnerResponse>;
+    /**
      * Generates and distributes channel drafts.
      *
      * @remarks
@@ -1093,10 +1108,10 @@ export default class Client extends OpenApi {
      */
     getAppInstanceEntitlement(request: $_model.GetAppInstanceEntitlementRequest): Promise<$_model.GetAppInstanceEntitlementResponse>;
     /**
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1104,10 +1119,10 @@ export default class Client extends OpenApi {
      */
     getAppInstanceForAdminWithOptions(request: $_model.GetAppInstanceForAdminRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppInstanceForAdminResponse>;
     /**
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @remarks
-     * Queries the application instance information.
+     * Queries application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      * @returns GetAppInstanceForAdminResponse
@@ -1117,7 +1132,7 @@ export default class Client extends OpenApi {
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plug-in.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppInstanceForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1128,7 +1143,7 @@ export default class Client extends OpenApi {
      * Queries the details of an instance.
      *
      * @remarks
-     * Retrieves the configuration information of the code generation plug-in.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - GetAppInstanceForPartnerRequest
      * @returns GetAppInstanceForPartnerResponse
@@ -1359,6 +1374,21 @@ export default class Client extends OpenApi {
      */
     getAppSeoTrends(request: $_model.GetAppSeoTrendsRequest): Promise<$_model.GetAppSeoTrendsResponse>;
     /**
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     *
+     * @param request - GetAppServiceForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppServiceForPartnerResponse
+     */
+    getAppServiceForPartnerWithOptions(request: $_model.GetAppServiceForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppServiceForPartnerResponse>;
+    /**
+     * Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+     *
+     * @param request - GetAppServiceForPartnerRequest
+     * @returns GetAppServiceForPartnerResponse
+     */
+    getAppServiceForPartner(request: $_model.GetAppServiceForPartnerRequest): Promise<$_model.GetAppServiceForPartnerResponse>;
+    /**
      * Retrieves the sitemap.
      *
      * @remarks
@@ -1481,6 +1511,21 @@ export default class Client extends OpenApi {
      * @returns GetAppTokenServiceResponse
      */
     getAppTokenService(): Promise<$_model.GetAppTokenServiceResponse>;
+    /**
+     * Queries the website requirement analysis details.
+     *
+     * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    getAppWebsiteRequirementAnalysisForPartnerWithOptions(request: $_model.GetAppWebsiteRequirementAnalysisForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse>;
+    /**
+     * Queries the website requirement analysis details.
+     *
+     * @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @returns GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    getAppWebsiteRequirementAnalysisForPartner(request: $_model.GetAppWebsiteRequirementAnalysisForPartnerRequest): Promise<$_model.GetAppWebsiteRequirementAnalysisForPartnerResponse>;
     /**
      * Retrieves the directory structure of a workspace.
      *
@@ -1969,7 +2014,7 @@ export default class Client extends OpenApi {
      */
     listAppInstanceDomains(request: $_model.ListAppInstanceDomainsRequest): Promise<$_model.ListAppInstanceDomainsResponse>;
     /**
-     * Queries application instances.
+     * Queries a list of application instances.
      *
      * @param tmpReq - ListAppInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1977,7 +2022,7 @@ export default class Client extends OpenApi {
      */
     listAppInstancesWithOptions(tmpReq: $_model.ListAppInstancesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAppInstancesResponse>;
     /**
-     * Queries application instances.
+     * Queries a list of application instances.
      *
      * @param request - ListAppInstancesRequest
      * @returns ListAppInstancesResponse

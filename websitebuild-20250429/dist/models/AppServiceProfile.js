@@ -30,6 +30,7 @@ class AppServiceProfile extends $dara.Model {
     static names() {
         return {
             bizId: 'BizId',
+            designDeliveryVersion: 'DesignDeliveryVersion',
             designType: 'DesignType',
             designTypeText: 'DesignTypeText',
             instanceId: 'InstanceId',
@@ -41,6 +42,7 @@ class AppServiceProfile extends $dara.Model {
     static types() {
         return {
             bizId: 'string',
+            designDeliveryVersion: 'string',
             designType: 'string',
             designTypeText: 'string',
             instanceId: 'string',

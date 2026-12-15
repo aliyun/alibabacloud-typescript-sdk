@@ -3,7 +3,7 @@ import { AppInstanceAggregate } from "./AppInstanceAggregate";
 export declare class GetAppInstanceResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The access denied details.
+     * The access denial details.
      *
      * @example
      * {}
@@ -11,7 +11,7 @@ export declare class GetAppInstanceResponseBody extends $dara.Model {
     accessDeniedDetail?: string;
     /**
      * @remarks
-     * Indicates whether a retry is allowed.
+     * Indicates whether retries are allowed.
      *
      * @example
      * False

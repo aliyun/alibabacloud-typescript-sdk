@@ -65,7 +65,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAiStaffList extends $dara
 export class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether bilingual support is enabled.
+   * Specifies whether to use bilingual mode.
    * 
    * @example
    * true
@@ -89,7 +89,11 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec extends $da
   businessScope?: string;
   /**
    * @remarks
-   * The specified color. Valid values: - **black**: black - **white**: white - **red**: red - **blue**: blue.
+   * The specified color. Valid values:
+   * - **black**: Black.
+   * - **white**: White.
+   * - **red**: Red.
+   * - **blue**: Blue.
    * 
    * @example
    * style
@@ -275,7 +279,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec extends $da
 export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressActions extends $dara.Model {
   /**
    * @remarks
-   * The action key, which uniquely identifies an operation.
+   * The action key used to uniquely identify an operation.
    * 
    * @example
    * BeginDialogue
@@ -283,7 +287,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressAction
   actionKey?: string;
   /**
    * @remarks
-   * The action display text used to show the action name in the user interface.
+   * The action display text used to show the operation name in the user interface.
    * 
    * @example
    * placeHolder
@@ -291,7 +295,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressAction
   actionText?: string;
   /**
    * @remarks
-   * The enabled status, which indicates whether the action is available.
+   * Indicates whether the operation is available.
    * 
    * @example
    * false
@@ -299,7 +303,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressAction
   enable?: boolean;
   /**
    * @remarks
-   * The URL to which the user is redirected when the action is clicked.
+   * The URL to which you are redirected when you click the operation.
    * 
    * @example
    * placeHolder
@@ -335,7 +339,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressAction
 export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActions extends $dara.Model {
   /**
    * @remarks
-   * The action key, which uniquely identifies an operation.
+   * The action key used to uniquely identify an operation.
    * 
    * @example
    * CollectedNumber
@@ -343,7 +347,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashbo
   actionKey?: string;
   /**
    * @remarks
-   * The action display text used to show the action name in the user interface.
+   * The action display text used to show the operation name in the user interface.
    * 
    * @example
    * placeHolder
@@ -351,7 +355,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashbo
   actionText?: string;
   /**
    * @remarks
-   * The enabled status, which indicates whether the action is available.
+   * Indicates whether the operation is available.
    * 
    * @example
    * true
@@ -359,7 +363,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashbo
   enable?: boolean;
   /**
    * @remarks
-   * The URL to which the user is redirected when the action is clicked.
+   * The URL to which you are redirected when you click the operation.
    * 
    * @example
    * placeHolder
@@ -416,7 +420,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress exten
   aiDesignUrl?: string;
   /**
    * @remarks
-   * The application publishing URL.
+   * The application publish URL.
    * 
    * @example
    * placeHolder
@@ -437,7 +441,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress exten
   designUrl?: string;
   /**
    * @remarks
-   * The application instance logon URL.
+   * The logon URL of the application instance.
    * 
    * @example
    * placeHolder
@@ -539,7 +543,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListGroup exten
   qrCode?: string;
   /**
    * @remarks
-   * The delivery service group type, such as DingTalk `dingtalk` or WeChat `wx`.
+   * The delivery service group type, such as DingTalk (`dingtalk`) or WeChat (`wx`).
    * 
    * @example
    * hive
@@ -598,7 +602,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList ex
   finalStepNo?: number;
   /**
    * @remarks
-   * The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.
+   * The completion time of the delivery node. It is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1767323045000
@@ -614,7 +618,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList ex
   isContainerNode?: boolean;
   /**
    * @remarks
-   * The ID of the OBServer node where the resource node is located.
+   * The ID of the OBServer node where the resource node resides.
    * 
    * @example
    * 2927b500-c4e2-4241-bacf-0a2991c4be12
@@ -634,7 +638,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList ex
    * The running status of the node. Valid values:
    * 
    * - **UP**: The node is running.
-   * - **DOWN**: The node has failed.
+   * - **DOWN**: The node is faulty.
    * 
    * @example
    * NodeStatus
@@ -642,7 +646,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList ex
   nodeStatus?: string;
   /**
    * @remarks
-   * The operator role.
+   * The role of the operator.
    * 
    * @example
    * OperatorRole
@@ -709,7 +713,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList ex
 export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressActions extends $dara.Model {
   /**
    * @remarks
-   * The action key, which uniquely identifies an operation.
+   * The action key used to uniquely identify an operation.
    * 
    * @example
    * CollectedNumber
@@ -717,7 +721,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   actionKey?: string;
   /**
    * @remarks
-   * The action display text used to show the action name in the user interface.
+   * The action display text used to show the operation name in the user interface.
    * 
    * @example
    * ActionText
@@ -725,7 +729,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   actionText?: string;
   /**
    * @remarks
-   * The enabled status, which indicates whether the action is available.
+   * Indicates whether the operation is available.
    * 
    * @example
    * false
@@ -733,7 +737,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   enable?: boolean;
   /**
    * @remarks
-   * The URL to which the user is redirected when the action is clicked.
+   * The URL to which you are redirected when you click the operation.
    * 
    * @example
    * Href
@@ -769,7 +773,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
 export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDashboardActions extends $dara.Model {
   /**
    * @remarks
-   * The action key, which uniquely identifies an operation.
+   * The action key used to uniquely identify an operation.
    * 
    * @example
    * AbortDialogue
@@ -777,7 +781,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   actionKey?: string;
   /**
    * @remarks
-   * The action display text used to show the action name in the user interface.
+   * The action display text used to show the operation name in the user interface.
    * 
    * @example
    * ActionText
@@ -785,7 +789,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   actionText?: string;
   /**
    * @remarks
-   * The enabled status, which indicates whether the action is available.
+   * Indicates whether the operation is available.
    * 
    * @example
    * true
@@ -793,7 +797,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   enable?: boolean;
   /**
    * @remarks
-   * The URL to which the user is redirected when the action is clicked.
+   * The URL to which you are redirected when you click the operation.
    * 
    * @example
    * Href
@@ -850,7 +854,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   aiDesignUrl?: string;
   /**
    * @remarks
-   * The application publishing URL.
+   * The application publish URL.
    * 
    * @example
    * AppPublishUrl
@@ -871,7 +875,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAd
   designUrl?: string;
   /**
    * @remarks
-   * The application instance logon URL.
+   * The logon URL of the application instance.
    * 
    * @example
    * InstanceLoginUrl
@@ -957,6 +961,14 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile ext
   bizId?: string;
   /**
    * @remarks
+   * The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. This field may not be returned for existing service orders that do not have this field recorded.
+   * 
+   * @example
+   * V2.0
+   */
+  designDeliveryVersion?: string;
+  /**
+   * @remarks
    * The design type.
    * 
    * @example
@@ -1038,6 +1050,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile ext
   static names(): { [key: string]: string } {
     return {
       bizId: 'BizId',
+      designDeliveryVersion: 'DesignDeliveryVersion',
       designType: 'DesignType',
       designTypeText: 'DesignTypeText',
       gmtCreate: 'GmtCreate',
@@ -1054,6 +1067,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile ext
   static types(): { [key: string]: any } {
     return {
       bizId: 'string',
+      designDeliveryVersion: 'string',
       designType: 'string',
       designTypeText: 'string',
       gmtCreate: 'string',
@@ -1095,7 +1109,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceList extends $d
   deleted?: number;
   /**
    * @remarks
-   * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+   * The end time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2025-07-18T02:23:00Z
@@ -1127,7 +1141,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceList extends $d
   gmtModified?: string;
   /**
    * @remarks
-   * The application operation URL.
+   * The application operation address.
    */
   group?: GetAppInstanceForPartnerResponseBodyModuleAppServiceListGroup;
   /**
@@ -1166,7 +1180,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceList extends $d
   orderId?: string;
   /**
    * @remarks
-   * The service configuration of the instance.
+   * The instance service configuration.
    */
   profile?: GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile;
   /**
@@ -1195,7 +1209,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleAppServiceList extends $d
   slug?: string;
   /**
    * @remarks
-   * The start time. The value is a UNIX timestamp in milliseconds.
+   * The start time. It is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1754447102000
@@ -1321,7 +1335,7 @@ export class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData ext
   gmtModified?: string;
   /**
    * @remarks
-   * The user to whom the ICP filing service code belongs.
+   * The owner of the ICP filing service code.
    * 
    * @example
    * grantAliyunPk
@@ -1329,7 +1343,7 @@ export class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData ext
   grantAliyunPk?: string;
   /**
    * @remarks
-   * The phone number.
+   * The mobile phone number.
    * 
    * @example
    * 138****8000
@@ -1412,7 +1426,7 @@ export class GetAppInstanceForPartnerResponseBodyModulePartnerDetail extends $da
   partnerId?: string;
   /**
    * @remarks
-   * Valid values: unknown, init, testing, and online.
+   * Valid values: unknown, init, testing, online.
    * 
    * @example
    * 200
@@ -1513,7 +1527,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   deployArea?: string;
   /**
    * @remarks
-   * The domain name list.
+   * The list of domain names.
    * 
    * @example
    * [white:],*.eduresource.cn,*.dingtalk.com,*.aliyun.com,*.aliyuncs.com,euser.edu-aliyun.com,s-gm.mmstat.com
@@ -1553,7 +1567,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   icpbaNo?: string;
   /**
    * @remarks
-   * The image list.
+   * The list of images.
    * 
    * @example
    * {\"Image\": []}
@@ -1561,7 +1575,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   imageList?: string;
   /**
    * @remarks
-   * The Lx instance ID.
+   * The associated instance ID.
    * 
    * @example
    * placeHolder
@@ -1569,7 +1583,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   lxInstanceId?: string;
   /**
    * @remarks
-   * The order placement time in the yyyy-MM-dd HH:mm:ss format.
+   * The order time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-09-17 10:30:00
@@ -1617,7 +1631,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   previewUrl?: string;
   /**
    * @remarks
-   * The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.
+   * The current product edition. Valid values: YUNQI_NATIVE and WXZ_1_0.
    * 
    * @example
    * YUNQI_NATIVE
@@ -1689,7 +1703,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleProfile extends $dara.Mod
   templateId?: string;
   /**
    * @remarks
-   * The text list.
+   * The list of text entries.
    * 
    * @example
    * placeHolder
@@ -1863,7 +1877,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfil
   deployArea?: string;
   /**
    * @remarks
-   * The domain name list.
+   * The list of domain names.
    * 
    * @example
    * [\"activity.syruijia.top\", \"admin.syruijia.top\", \"api.syruijia.top\", \"game-admin.syruijia.top\", \"h5game.syruijia.top\", \"home.syruijia.top\", \"invite.syruijia.top\"]
@@ -1903,7 +1917,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfil
   icpbaNo?: string;
   /**
    * @remarks
-   * The image list.
+   * The list of images.
    * 
    * @example
    * {\"Image\": []}
@@ -1911,7 +1925,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfil
   imageList?: string;
   /**
    * @remarks
-   * The Lx instance ID.
+   * The associated instance ID.
    * 
    * @example
    * placeHolder
@@ -1919,7 +1933,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfil
   lxInstanceId?: string;
   /**
    * @remarks
-   * The order placement time in the yyyy-MM-dd HH:mm:ss format.
+   * The order time in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-09-17 10:30:00
@@ -2023,7 +2037,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfil
   templateId?: string;
   /**
    * @remarks
-   * The text list.
+   * The list of text entries.
    * 
    * @example
    * placeHolder
@@ -2161,7 +2175,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList exten
   buildType?: string;
   /**
    * @remarks
-   * Indicates whether the instance is deleted.
+   * Specifies whether the instance is deleted.
    * 
    * @example
    * 0
@@ -2201,7 +2215,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList exten
   domain?: string;
   /**
    * @remarks
-   * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+   * The end time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2025-05-23T15:01:25.891Z
@@ -2302,7 +2316,7 @@ export class GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList exten
   slug?: string;
   /**
    * @remarks
-   * The source type. Valid value: MARKET_CLOUD_DREAM.
+   * The source type, such as MARKET_CLOUD_DREAM.
    * 
    * @example
    * MARKET_CLOUD_DREAM
@@ -2444,12 +2458,12 @@ export class GetAppInstanceForPartnerResponseBodyModule extends $dara.Model {
   aiStaffList?: GetAppInstanceForPartnerResponseBodyModuleAiStaffList[];
   /**
    * @remarks
-   * The design specification associated with the application.
+   * The design sheet associated with the application.
    */
   appDesignSpec?: GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec;
   /**
    * @remarks
-   * The application operation URL.
+   * The application operation address.
    */
   appOperationAddress?: GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress;
   /**
@@ -2491,7 +2505,7 @@ export class GetAppInstanceForPartnerResponseBodyModule extends $dara.Model {
   buildType?: string;
   /**
    * @remarks
-   * Indicates whether the instance is deleted.
+   * Specifies whether the instance is deleted.
    * 
    * @example
    * 0
@@ -2531,7 +2545,7 @@ export class GetAppInstanceForPartnerResponseBodyModule extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
+   * The end time in ISO 8601 format in the UTC time zone.
    * 
    * @example
    * 2026-01-05T15:59:00Z
@@ -2590,7 +2604,7 @@ export class GetAppInstanceForPartnerResponseBodyModule extends $dara.Model {
    * The application icon.
    * 
    * @example
-   * https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png
+   * https://yzm.zshud.com:34901/cloud-phone/养生_1763631730804.png
    */
   iconUrl?: string;
   /**
@@ -2642,7 +2656,7 @@ export class GetAppInstanceForPartnerResponseBodyModule extends $dara.Model {
   slug?: string;
   /**
    * @remarks
-   * The source type. Valid value: MARKET_CLOUD_DREAM.
+   * The source type, such as MARKET_CLOUD_DREAM.
    * 
    * @example
    * MARKET_CLOUD_DREAM
@@ -2841,8 +2855,8 @@ export class GetAppInstanceForPartnerResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
-   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+   * The dynamic error message, which is used to replace `%s` in the error message of the **ErrMessage** response parameter.
+   * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
    * 
    * @example
    * https://check-result-file-sh.oss-cn-shanghai.aliyuncs.com/gl3d6l3817id8p1/gl3d6l3817id8p1.diff.zip?Expires=1750392068&OSSAccessKeyId=LTAI5tKUEr****M4ev9SELNb&Signature=Bcj3eohy8nmlS****Gdq7JZoLjM%3D
