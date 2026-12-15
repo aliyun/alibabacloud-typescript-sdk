@@ -13,10 +13,8 @@ export class ModifyVpcFirewallAclEngineModeRequest extends $dara.Model {
   memberUid?: string;
   /**
    * @remarks
-   * Specifies whether to enable strict mode.
-   * 
+   * Specifies whether to enable strict mode. Valid values:
    * - 1: strict mode
-   * 
    * - 0: loose mode
    * 
    * This parameter is required.
@@ -27,7 +25,7 @@ export class ModifyVpcFirewallAclEngineModeRequest extends $dara.Model {
   strictMode?: string;
   /**
    * @remarks
-   * The instance ID of the VPC border firewall.
+   * The instance ID of the virtual private cloud (VPC) firewalls.
    * 
    * This parameter is required.
    * 

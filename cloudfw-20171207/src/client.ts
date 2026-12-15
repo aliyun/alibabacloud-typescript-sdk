@@ -1750,6 +1750,108 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a TLS inspection policy.
+   * 
+   * @remarks
+   * For a TLS inspection policy to take effect, all the following conditions must be met:
+   * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+   * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+   * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+   * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+   * Requirements for the PCA certificate used for TLS inspection:
+   * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+   * - Supports the ECC encryption algorithm with a key length of 256 bits.
+   * - Does not support the SM2 encryption algorithm.
+   * - Does not support expired certificates.
+   * 
+   * @param request - CreateTlsInspectRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateTlsInspectRuleResponse
+   */
+  async createTlsInspectRuleWithOptions(request: $_model.CreateTlsInspectRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateTlsInspectRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.caCertId)) {
+      query["CaCertId"] = request.caCertId;
+    }
+
+    if (!$dara.isNull(request.certVerifyMode)) {
+      query["CertVerifyMode"] = request.certVerifyMode;
+    }
+
+    if (!$dara.isNull(request.domainMatchMode)) {
+      query["DomainMatchMode"] = request.domainMatchMode;
+    }
+
+    if (!$dara.isNull(request.domains)) {
+      query["Domains"] = request.domains;
+    }
+
+    if (!$dara.isNull(request.excludeBuiltInDomains)) {
+      query["ExcludeBuiltInDomains"] = request.excludeBuiltInDomains;
+    }
+
+    if (!$dara.isNull(request.handshakeFailBypassTtl)) {
+      query["HandshakeFailBypassTtl"] = request.handshakeFailBypassTtl;
+    }
+
+    if (!$dara.isNull(request.handshakeFailPolicy)) {
+      query["HandshakeFailPolicy"] = request.handshakeFailPolicy;
+    }
+
+    if (!$dara.isNull(request.sniVerifyMode)) {
+      query["SniVerifyMode"] = request.sniVerifyMode;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleDescription)) {
+      query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleName)) {
+      query["TlsInspectRuleName"] = request.tlsInspectRuleName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateTlsInspectRule",
+      version: "2017-12-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateTlsInspectRuleResponse>(await this.callApi(params, req, runtime), new $_model.CreateTlsInspectRuleResponse({}));
+  }
+
+  /**
+   * Creates a TLS inspection policy.
+   * 
+   * @remarks
+   * For a TLS inspection policy to take effect, all the following conditions must be met:
+   * 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+   * 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+   * 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+   * 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+   * Requirements for the PCA certificate used for TLS inspection:
+   * - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+   * - Supports the ECC encryption algorithm with a key length of 256 bits.
+   * - Does not support the SM2 encryption algorithm.
+   * - Does not support expired certificates.
+   * 
+   * @param request - CreateTlsInspectRuleRequest
+   * @returns CreateTlsInspectRuleResponse
+   */
+  async createTlsInspectRule(request: $_model.CreateTlsInspectRuleRequest): Promise<$_model.CreateTlsInspectRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createTlsInspectRuleWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a VPC firewall for a transit router. Before you begin: (1) Purchase Cloud Firewall. (2) A CEN instance is created and an Enterprise Edition forward routing transit router is enabled. (3) The synchronization of the TR to Cloud Firewall is complete.
    * 
    * @remarks
@@ -3576,6 +3678,56 @@ export default class Client extends OpenApi {
   async deleteSecurityProxy(request: $_model.DeleteSecurityProxyRequest): Promise<$_model.DeleteSecurityProxyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.deleteSecurityProxyWithOptions(request, runtime);
+  }
+
+  /**
+   * Deletes a TLS inspection policy.
+   * 
+   * @remarks
+   * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+   * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+   * 
+   * @param request - DeleteTlsInspectRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteTlsInspectRuleResponse
+   */
+  async deleteTlsInspectRuleWithOptions(request: $_model.DeleteTlsInspectRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTlsInspectRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.tlsInspectRuleId)) {
+      query["TlsInspectRuleId"] = request.tlsInspectRuleId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteTlsInspectRule",
+      version: "2017-12-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteTlsInspectRuleResponse>(await this.callApi(params, req, runtime), new $_model.DeleteTlsInspectRuleResponse({}));
+  }
+
+  /**
+   * Deletes a TLS inspection policy.
+   * 
+   * @remarks
+   * - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+   * - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+   * 
+   * @param request - DeleteTlsInspectRuleRequest
+   * @returns DeleteTlsInspectRuleResponse
+   */
+  async deleteTlsInspectRule(request: $_model.DeleteTlsInspectRuleRequest): Promise<$_model.DeleteTlsInspectRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteTlsInspectRuleWithOptions(request, runtime);
   }
 
   /**
@@ -16005,6 +16157,80 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries TLS inspection policies.
+   * 
+   * @param request - ListTlsInspectRulesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListTlsInspectRulesResponse
+   */
+  async listTlsInspectRulesWithOptions(request: $_model.ListTlsInspectRulesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListTlsInspectRulesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.associationStatus)) {
+      query["AssociationStatus"] = request.associationStatus;
+    }
+
+    if (!$dara.isNull(request.currentPage)) {
+      query["CurrentPage"] = request.currentPage;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.source)) {
+      query["Source"] = request.source;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleDescription)) {
+      query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleId)) {
+      query["TlsInspectRuleId"] = request.tlsInspectRuleId;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleName)) {
+      query["TlsInspectRuleName"] = request.tlsInspectRuleName;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleStatus)) {
+      query["TlsInspectRuleStatus"] = request.tlsInspectRuleStatus;
+    }
+
+    if (!$dara.isNull(request.tlsInspectScopeId)) {
+      query["TlsInspectScopeId"] = request.tlsInspectScopeId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListTlsInspectRules",
+      version: "2017-12-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListTlsInspectRulesResponse>(await this.callApi(params, req, runtime), new $_model.ListTlsInspectRulesResponse({}));
+  }
+
+  /**
+   * Queries TLS inspection policies.
+   * 
+   * @param request - ListTlsInspectRulesRequest
+   * @returns ListTlsInspectRulesResponse
+   */
+  async listTlsInspectRules(request: $_model.ListTlsInspectRulesRequest): Promise<$_model.ListTlsInspectRulesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listTlsInspectRulesWithOptions(request, runtime);
+  }
+
+  /**
    * Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.
    * 
    * @param request - ListWebFilterRulesRequest
@@ -18008,11 +18234,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the ACL engine mode for a VPC firewall.
+   * Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
    * 
    * @remarks
-   * ## QPS limit
-   * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+   * ## Rate limit
+   * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
    * 
    * @param request - ModifyVpcFirewallAclEngineModeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18051,11 +18277,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the ACL engine mode for a VPC firewall.
+   * Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
    * 
    * @remarks
-   * ## QPS limit
-   * This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+   * ## Rate limit
+   * The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
    * 
    * @param request - ModifyVpcFirewallAclEngineModeRequest
    * @returns ModifyVpcFirewallAclEngineModeResponse
@@ -19881,6 +20107,96 @@ export default class Client extends OpenApi {
   async updateSecurityProxy(request: $_model.UpdateSecurityProxyRequest): Promise<$_model.UpdateSecurityProxyResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateSecurityProxyWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies a TLS inspection policy.
+   * 
+   * @param request - UpdateTlsInspectRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateTlsInspectRuleResponse
+   */
+  async updateTlsInspectRuleWithOptions(request: $_model.UpdateTlsInspectRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateTlsInspectRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.caCertId)) {
+      query["CaCertId"] = request.caCertId;
+    }
+
+    if (!$dara.isNull(request.certVerifyMode)) {
+      query["CertVerifyMode"] = request.certVerifyMode;
+    }
+
+    if (!$dara.isNull(request.clearDomains)) {
+      query["ClearDomains"] = request.clearDomains;
+    }
+
+    if (!$dara.isNull(request.domainMatchMode)) {
+      query["DomainMatchMode"] = request.domainMatchMode;
+    }
+
+    if (!$dara.isNull(request.domains)) {
+      query["Domains"] = request.domains;
+    }
+
+    if (!$dara.isNull(request.excludeBuiltInDomains)) {
+      query["ExcludeBuiltInDomains"] = request.excludeBuiltInDomains;
+    }
+
+    if (!$dara.isNull(request.handshakeFailBypassTtl)) {
+      query["HandshakeFailBypassTtl"] = request.handshakeFailBypassTtl;
+    }
+
+    if (!$dara.isNull(request.handshakeFailPolicy)) {
+      query["HandshakeFailPolicy"] = request.handshakeFailPolicy;
+    }
+
+    if (!$dara.isNull(request.sniVerifyMode)) {
+      query["SniVerifyMode"] = request.sniVerifyMode;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleDescription)) {
+      query["TlsInspectRuleDescription"] = request.tlsInspectRuleDescription;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleId)) {
+      query["TlsInspectRuleId"] = request.tlsInspectRuleId;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleName)) {
+      query["TlsInspectRuleName"] = request.tlsInspectRuleName;
+    }
+
+    if (!$dara.isNull(request.tlsInspectRuleStatus)) {
+      query["TlsInspectRuleStatus"] = request.tlsInspectRuleStatus;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateTlsInspectRule",
+      version: "2017-12-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateTlsInspectRuleResponse>(await this.callApi(params, req, runtime), new $_model.UpdateTlsInspectRuleResponse({}));
+  }
+
+  /**
+   * Modifies a TLS inspection policy.
+   * 
+   * @param request - UpdateTlsInspectRuleRequest
+   * @returns UpdateTlsInspectRuleResponse
+   */
+  async updateTlsInspectRule(request: $_model.UpdateTlsInspectRuleRequest): Promise<$_model.UpdateTlsInspectRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateTlsInspectRuleWithOptions(request, runtime);
   }
 
   /**
