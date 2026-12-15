@@ -92,12 +92,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
+   * Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
    * 
    * @remarks
-   * Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-   * Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-   * A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+   * Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+   * Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+   * A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
    * Credentials use an object structure of "identity name -> credential configuration". The following are synthetic examples. Replace them with authorized test identities in actual calls.
    * ```json
    * {
@@ -179,12 +179,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
+   * Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
    * 
    * @remarks
-   * Creates penetration testing tasks for authorized assets of the current account and returns the task IDs. You can specify up to five targets at a time, and one task is created for each target.
-   * Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. The target assets must meet the ownership verification requirements of the selected asset source. Business parameters are passed in OperationInput. VulnCheckItems and PentestRequirement cannot be empty at the same time. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
-   * A successful creation response only indicates that the tasks are created and does not wait for the scan to complete. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. Tasks may enter a queue. If a report is not generated, the query response may not contain a download link.
+   * Creates a penetration testing task for the authorized assets of the current account and returns the task ID. You can specify up to five targets at a time, and a separate task is created for each target.
+   * Before you call this operation, you must activate the AgenticBAS service or meet the validity period and quota conditions of the trial service. Target assets must pass the ownership verification for the selected asset source. Pass business parameters in OperationInput. VulnCheckItems and PentestRequirement cannot both be empty. Currently, only IMMEDIATE execution is supported, and scheduled execution is not supported.
+   * A successful creation only indicates that the task is created and does not wait for the scan to finish. Save the TaskId in TaskList, query the status and usage by calling DescribePentestTaskList, and then use the same TaskId to query vulnerabilities or reports. The task may enter a queue. If the report is not generated, the report query may not return a download link.
    * Credentials use an object structure of "identity name -> credential configuration". The following are synthetic examples. Replace them with authorized test identities in actual calls.
    * ```json
    * {
