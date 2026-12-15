@@ -21,7 +21,7 @@ export class CreateAgentSessionRequest extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The business parameter object. For nested fields, see the supplementary description of request parameters.
+   * The business parameter object. For nested fields, refer to the supplementary description of request parameters.
    * 
    * This parameter is required.
    * 

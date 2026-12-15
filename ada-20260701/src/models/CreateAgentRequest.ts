@@ -55,7 +55,7 @@ export class CreateAgentRequest extends $dara.Model {
   systemPrompt?: string;
   /**
    * @remarks
-   * The list of references to MCP server and connector names. The same array supports both types of entries. Specify only one type of reference for each entry. For MCP, omitting items indicates all public tools, and historically specified items retain their original values.
+   * The list of MCP server and connector name references. The same array supports both types of entries. Specify only one type of reference for each entry. For MCP, omitting items indicates all public tools, and historically specified items retain their original values.
    * 
    * @example
    * [{"mcpServerName":"code-repository-mcp"},{"connectorName":"code-review-data"}]
@@ -63,7 +63,7 @@ export class CreateAgentRequest extends $dara.Model {
   tools?: any;
   /**
    * @remarks
-   * The visibility scope of the agent. Valid values: user and tenant. Default value: user.
+   * The visibility scope of the agent. Valid values: `user` and `tenant`. Default value: `user`.
    * 
    * @example
    * user

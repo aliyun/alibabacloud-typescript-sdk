@@ -29,7 +29,7 @@ export class CreateSkillResponseBody extends $dara.Model {
   skillId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. true is returned when the skill and its body or bundle are fully created and readable. Business failures are returned in error responses.
+   * Indicates whether the operation is successful. A value of true indicates that the skill and its body or bundle are fully created and readable. Business failures return error responses.
    * 
    * @example
    * true

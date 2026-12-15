@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSkillResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the current caller can delete the skill.
+   * Specifies whether the current caller can delete the skill.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class GetSkillResponseBody extends $dara.Model {
   canDelete?: boolean;
   /**
    * @remarks
-   * Indicates whether the current caller can modify the skill.
+   * Specifies whether the current caller can modify the skill.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class GetSkillResponseBody extends $dara.Model {
   canModify?: boolean;
   /**
    * @remarks
-   * The creation time of the skill. The value is a UNIX timestamp in milliseconds.
+   * The time when the skill was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1760000000000
@@ -32,12 +32,20 @@ export class GetSkillResponseBody extends $dara.Model {
    * The description in the current primary record of the skill.
    * 
    * @example
-   * A skill for performing code review and risk alerts
+   * A skill used to perform code reviews and provide risk alerts
    */
   description?: string;
   /**
    * @remarks
-   * The download URL of the bundle. This field is returned when the network is specified, an accessible artifact exists, and presigning is successful.
+   * The display name.
+   * 
+   * @example
+   * Code Review
+   */
+  displayName?: string;
+  /**
+   * @remarks
+   * The download URL of the bundle. Returned when the network is specified, an accessible artifact exists, and presigning succeeds.
    * 
    * @example
    * https://example.com/artifacts/code-review-v2.zip?signature=example
@@ -64,7 +72,7 @@ export class GetSkillResponseBody extends $dara.Model {
    * The metadata of the skill, which is mapped to the metadata field in the backend response.
    * 
    * @example
-   * {"skillMd":"# Code Review\\nCheck code quality.","artifactId":"artifact_example003"}
+   * {"skillMd":"# Code Review\nCheck code quality.","artifactId":"artifact_example003"}
    */
   metadata?: any;
   /**
@@ -77,7 +85,7 @@ export class GetSkillResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Indicates whether the skill is an official skill.
+   * Specifies whether the skill is an official skill.
    * 
    * @example
    * false
@@ -109,7 +117,7 @@ export class GetSkillResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The update time of the skill. The value is a UNIX timestamp in milliseconds.
+   * The time when the skill was updated. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1760000300000
@@ -129,6 +137,7 @@ export class GetSkillResponseBody extends $dara.Model {
       canModify: 'CanModify',
       createdAt: 'CreatedAt',
       description: 'Description',
+      displayName: 'DisplayName',
       downloadUrl: 'DownloadUrl',
       downloadUrlNetwork: 'DownloadUrlNetwork',
       iconUrl: 'IconUrl',
@@ -149,6 +158,7 @@ export class GetSkillResponseBody extends $dara.Model {
       canModify: 'boolean',
       createdAt: 'number',
       description: 'string',
+      displayName: 'string',
       downloadUrl: 'string',
       downloadUrlNetwork: 'string',
       iconUrl: 'string',

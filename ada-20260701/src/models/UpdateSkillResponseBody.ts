@@ -29,7 +29,7 @@ export class UpdateSkillResponseBody extends $dara.Model {
   skillId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. A value of `true` is returned when the skill update and optional bundle replacement are fully submitted and confirmed by read-back.
+   * Returns `true` if the skill update and optional bundle replacement are fully submitted and confirmed.
    * 
    * @example
    * true

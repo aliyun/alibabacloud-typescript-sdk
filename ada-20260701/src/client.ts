@@ -99,7 +99,7 @@ export default class Client extends OpenApi {
    * Creates an agent.
    * 
    * @remarks
-   * - Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
+   * - `Name` is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
    * - Each agent can be bound to only one knowledge base.
    * 
    * @param request - CreateAgentRequest
@@ -162,7 +162,7 @@ export default class Client extends OpenApi {
    * Creates an agent.
    * 
    * @remarks
-   * - Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
+   * - `Name` is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
    * - Each agent can be bound to only one knowledge base.
    * 
    * @param request - CreateAgentRequest
@@ -178,7 +178,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save `JsonRpcResponse.result.sessionId` and use it as `Params.sessionId` for subsequent operations such as `PromptAgentSession` and `LoadAgentSession`.
-   * You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
+   * You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
    * 
    * @param tmpReq - CreateAgentSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -227,7 +227,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save `JsonRpcResponse.result.sessionId` and use it as `Params.sessionId` for subsequent operations such as `PromptAgentSession` and `LoadAgentSession`.
-   * You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
+   * You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
    * 
    * @param request - CreateAgentSessionRequest
    * @returns CreateAgentSessionResponse
@@ -246,13 +246,13 @@ export default class Client extends OpenApi {
    *   - `Description` and `Metadata` are required. `Metadata` must contain one and only one valid content source. Different sources cannot be mixed.
    *   - After the skill is created, you can modify it by calling `UpdateSkill`.
    * - Content sources:
-   *   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description.
+   *   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description respectively.
    *   - `transitId`: Upload and confirm a ZIP file through Transit. The call sequence is as follows:
    *     1. Call `CreateTransitUploadPolicy` and pass in `FileShowName` to obtain `TransitId`, `FilePath`, and `PolicyInfo`.
    *     2. Use `PolicyInfo` and `FilePath` to upload the ZIP file to Object Storage Service (OSS).
    *     3. Call `ConfirmTransitUpload` and pass in `TransitId`. Proceed with creation only if `Confirmed=true` is returned.
    *     4. Call `CreateSkill` and pass the confirmed `TransitId` in `Metadata.transitId`.
-   *   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.
+   *   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.
    * 
    * @param request - CreateSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -263,6 +263,10 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.description)) {
       body["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["DisplayName"] = request.displayName;
     }
 
     if (!$dara.isNull(request.metadata)) {
@@ -303,13 +307,13 @@ export default class Client extends OpenApi {
    *   - `Description` and `Metadata` are required. `Metadata` must contain one and only one valid content source. Different sources cannot be mixed.
    *   - After the skill is created, you can modify it by calling `UpdateSkill`.
    * - Content sources:
-   *   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description.
+   *   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description respectively.
    *   - `transitId`: Upload and confirm a ZIP file through Transit. The call sequence is as follows:
    *     1. Call `CreateTransitUploadPolicy` and pass in `FileShowName` to obtain `TransitId`, `FilePath`, and `PolicyInfo`.
    *     2. Use `PolicyInfo` and `FilePath` to upload the ZIP file to Object Storage Service (OSS).
    *     3. Call `ConfirmTransitUpload` and pass in `TransitId`. Proceed with creation only if `Confirmed=true` is returned.
    *     4. Call `CreateSkill` and pass the confirmed `TransitId` in `Metadata.transitId`.
-   *   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.
+   *   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.
    * 
    * @param request - CreateSkillRequest
    * @returns CreateSkillResponse
@@ -743,13 +747,13 @@ export default class Client extends OpenApi {
    * @remarks
    * - Query target:
    *   - Queries by `Name`. Querying by `SkillId` is not supported.
-   *   - Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.
-   *   - If `SkillVersion` is omitted, the current skill is returned. This parameter is omitted by default.
+   *   - Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.
+   *   - Returns the current skill if `SkillVersion` is omitted. This parameter is omitted by default.
    * - Download URL:
    *   - `Network` supports `public` and `internal`. If omitted, no download URL is generated.
-   *   - If the skill has an accessible artifact, a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork` are returned.
-   *   - If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.
-   *   - The original `bundleUrl` used during creation is not saved and will not be echoed back through this API.
+   *   - If the skill has an accessible artifact, returns a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork`.
+   *   - If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.
+   *   - The original `bundleUrl` used during creation is not saved and is not returned by this operation.
    * 
    * @param request - GetSkillRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -793,13 +797,13 @@ export default class Client extends OpenApi {
    * @remarks
    * - Query target:
    *   - Queries by `Name`. Querying by `SkillId` is not supported.
-   *   - Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.
-   *   - If `SkillVersion` is omitted, the current skill is returned. This parameter is omitted by default.
+   *   - Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.
+   *   - Returns the current skill if `SkillVersion` is omitted. This parameter is omitted by default.
    * - Download URL:
    *   - `Network` supports `public` and `internal`. If omitted, no download URL is generated.
-   *   - If the skill has an accessible artifact, a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork` are returned.
-   *   - If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.
-   *   - The original `bundleUrl` used during creation is not saved and will not be echoed back through this API.
+   *   - If the skill has an accessible artifact, returns a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork`.
+   *   - If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.
+   *   - The original `bundleUrl` used during creation is not saved and is not returned by this operation.
    * 
    * @param request - GetSkillRequest
    * @returns GetSkillResponse
@@ -1775,7 +1779,7 @@ export default class Client extends OpenApi {
    *   - `Metadata` is replaced as a whole, not merged incrementally. If `Metadata` is omitted, the original content is retained. If it is passed, old fields not included in the new object are deleted.
    *   - When modifying only `Description` or `Visibility`, do not pass `Metadata` or an empty object `{}`. An empty object replaces the original metadata with an empty object.
    * - Content sources:
-   *   - When replacing the body or bundle, you must choose one and only one of `skillMd`, `transitId`, or `bundleUrl`.
+   *   - When replacing the body or bundle, you must choose exactly one of `skillMd`, `transitId`, or `bundleUrl`.
    *   - For the field formats of the three sources, the Transit upload confirmation process, and the `bundleUrl` restrictions, refer to CreateSkill. Pass the selected source in `UpdateSkill.Metadata`.
    * 
    * @param request - UpdateSkillRequest
@@ -1792,6 +1796,10 @@ export default class Client extends OpenApi {
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.description)) {
       body["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["DisplayName"] = request.displayName;
     }
 
     if (!$dara.isNull(request.expectedVersion)) {
@@ -1836,7 +1844,7 @@ export default class Client extends OpenApi {
    *   - `Metadata` is replaced as a whole, not merged incrementally. If `Metadata` is omitted, the original content is retained. If it is passed, old fields not included in the new object are deleted.
    *   - When modifying only `Description` or `Visibility`, do not pass `Metadata` or an empty object `{}`. An empty object replaces the original metadata with an empty object.
    * - Content sources:
-   *   - When replacing the body or bundle, you must choose one and only one of `skillMd`, `transitId`, or `bundleUrl`.
+   *   - When replacing the body or bundle, you must choose exactly one of `skillMd`, `transitId`, or `bundleUrl`.
    *   - For the field formats of the three sources, the Transit upload confirmation process, and the `bundleUrl` restrictions, refer to CreateSkill. Pass the selected source in `UpdateSkill.Metadata`.
    * 
    * @param request - UpdateSkillRequest

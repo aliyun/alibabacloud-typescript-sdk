@@ -8,9 +8,17 @@ export class UpdateSkillRequest extends $dara.Model {
    * The updated description of the skill.
    * 
    * @example
-   * A skill used to perform code review, security checks, and risk alerts
+   * A skill for performing code reviews, security checks, and risk alerts
    */
   description?: string;
+  /**
+   * @remarks
+   * The display name.
+   * 
+   * @example
+   * Code review
+   */
+  displayName?: string;
   /**
    * @remarks
    * The expected version number.
@@ -21,7 +29,7 @@ export class UpdateSkillRequest extends $dara.Model {
   expectedVersion?: number;
   /**
    * @remarks
-   * The updated metadata of the skill. The JSON object is replaced as a whole. The content supports one of the following: Transit ID, bundleUrl, or skillMd.
+   * The updated metadata of the skill. The JSON object is replaced as a whole. The content supports exactly one of Transit ID, bundleUrl, or skillMd.
    * 
    * @example
    * {"transitId":"transit_example456"}
@@ -29,7 +37,7 @@ export class UpdateSkillRequest extends $dara.Model {
   metadata?: any;
   /**
    * @remarks
-   * The name of the skill to be updated. This parameter is used only to locate the skill and cannot be used to modify the name.
+   * The name of the skill to update. This parameter is used only to locate the skill and cannot be used to modify the name.
    * 
    * This parameter is required.
    * 
@@ -48,6 +56,7 @@ export class UpdateSkillRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       description: 'Description',
+      displayName: 'DisplayName',
       expectedVersion: 'ExpectedVersion',
       metadata: 'Metadata',
       name: 'Name',
@@ -58,6 +67,7 @@ export class UpdateSkillRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       description: 'string',
+      displayName: 'string',
       expectedVersion: 'number',
       metadata: 'any',
       name: 'string',

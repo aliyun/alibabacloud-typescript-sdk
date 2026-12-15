@@ -29,7 +29,7 @@ export class CreateAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the agent was created successfully. A success response always returns true. An error response is returned upon failure.
+   * Indicates whether the agent was created successfully. A success response always returns `true`. An error response is returned upon failure.
    * 
    * @example
    * true
