@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRegionsResponseBodyRegions extends $dara.Model {
   /**
    * @remarks
-   * The local name of the region.
+   * The localized name of the region.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
   localName?: string;
   /**
    * @remarks
-   * The endpoint of the region.
+   * The region endpoint.
    * 
    * @example
    * kvcachestore.cn-hangzhou.aliyuncs.com
@@ -27,11 +27,17 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The resource types supported in the region.
+   */
+  resourceTypes?: string[];
   static names(): { [key: string]: string } {
     return {
       localName: 'LocalName',
       regionEndpoint: 'RegionEndpoint',
       regionId: 'RegionId',
+      resourceTypes: 'ResourceTypes',
     };
   }
 
@@ -40,10 +46,14 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
       localName: 'string',
       regionEndpoint: 'string',
       regionId: 'string',
+      resourceTypes: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
   validate() {
+    if(Array.isArray(this.resourceTypes)) {
+      $dara.Model.validateArray(this.resourceTypes);
+    }
     super.validate();
   }
 
@@ -55,12 +65,12 @@ export class DescribeRegionsResponseBodyRegions extends $dara.Model {
 export class DescribeRegionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The regions.
+   * The list of regions.
    */
   regions?: DescribeRegionsResponseBodyRegions[];
   /**
    * @remarks
-   * The request ID. A request ID is returned regardless of whether the API call is successful.
+   * The request ID. A request ID is returned regardless of whether the API call succeeds.
    * 
    * @example
    * 019F6DDC-3845-542D-8E2C-60C4CC733BBD

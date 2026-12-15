@@ -11,15 +11,25 @@ export class DescribeRegionsRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The resource type. Only g3pool is supported. If this parameter is not specified, all enabled regions are returned.
+   * 
+   * @example
+   * g3pool
+   */
+  resourceType?: string;
   static names(): { [key: string]: string } {
     return {
       regionId: 'RegionId',
+      resourceType: 'ResourceType',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       regionId: 'string',
+      resourceType: 'string',
     };
   }
 

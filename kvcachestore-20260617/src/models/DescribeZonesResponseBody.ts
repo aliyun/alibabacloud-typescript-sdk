@@ -5,12 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeZonesResponseBodyZones extends $dara.Model {
   /**
    * @remarks
-   * The localized name of the zone.
+   * The local name of the zone.
    * 
    * @example
    * Hangzhou Zone A
    */
   localName?: string;
+  /**
+   * @remarks
+   * The list of resource types supported in the zone.
+   */
+  resourceTypes?: string[];
   /**
    * @remarks
    * The zone ID.
@@ -22,6 +27,7 @@ export class DescribeZonesResponseBodyZones extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       localName: 'LocalName',
+      resourceTypes: 'ResourceTypes',
       zoneId: 'ZoneId',
     };
   }
@@ -29,11 +35,15 @@ export class DescribeZonesResponseBodyZones extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       localName: 'string',
+      resourceTypes: { 'type': 'array', 'itemType': 'string' },
       zoneId: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.resourceTypes)) {
+      $dara.Model.validateArray(this.resourceTypes);
+    }
     super.validate();
   }
 
@@ -45,7 +55,7 @@ export class DescribeZonesResponseBodyZones extends $dara.Model {
 export class DescribeZonesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID. This ID is returned regardless of whether the API operation is successful.
+   * The request ID. This ID is returned regardless of whether the API call is successful.
    * 
    * @example
    * 6AA27F1A-A62C-59C3-BCC7-D1DFA4E7EEA0

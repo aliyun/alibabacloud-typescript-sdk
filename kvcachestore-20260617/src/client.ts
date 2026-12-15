@@ -246,7 +246,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions where KVCacheStore is available.
+   * Queries the regions where KVCacheStore is enabled.
    * 
    * @param request - DescribeRegionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -257,6 +257,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["ResourceType"] = request.resourceType;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -277,7 +281,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions where KVCacheStore is available.
+   * Queries the regions where KVCacheStore is enabled.
    * 
    * @param request - DescribeRegionsRequest
    * @returns DescribeRegionsResponse
@@ -299,6 +303,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceType)) {
+      query["ResourceType"] = request.resourceType;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
