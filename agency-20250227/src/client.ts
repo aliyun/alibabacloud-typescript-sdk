@@ -852,6 +852,102 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 外呼-分页查询外呼记录列表
+   * 
+   * @param request - OutboundQueryRecordListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns OutboundQueryRecordListResponse
+   */
+  async outboundQueryRecordListWithOptions(request: $_model.OutboundQueryRecordListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OutboundQueryRecordListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.callStatus)) {
+      query["CallStatus"] = request.callStatus;
+    }
+
+    if (!$dara.isNull(request.callTimeEnd)) {
+      query["CallTimeEnd"] = request.callTimeEnd;
+    }
+
+    if (!$dara.isNull(request.callTimeStart)) {
+      query["CallTimeStart"] = request.callTimeStart;
+    }
+
+    if (!$dara.isNull(request.callerName)) {
+      query["CallerName"] = request.callerName;
+    }
+
+    if (!$dara.isNull(request.customerName)) {
+      query["CustomerName"] = request.customerName;
+    }
+
+    if (!$dara.isNull(request.language)) {
+      query["Language"] = request.language;
+    }
+
+    if (!$dara.isNull(request.leadName)) {
+      query["LeadName"] = request.leadName;
+    }
+
+    if (!$dara.isNull(request.pageNum)) {
+      query["PageNum"] = request.pageNum;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.phoneLast4)) {
+      query["PhoneLast4"] = request.phoneLast4;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["SortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.sortOrder)) {
+      query["SortOrder"] = request.sortOrder;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.viewPartnerUid)) {
+      body["ViewPartnerUid"] = request.viewPartnerUid;
+    }
+
+    if (!$dara.isNull(request.viewRamUid)) {
+      body["ViewRamUid"] = request.viewRamUid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "OutboundQueryRecordList",
+      version: "2025-02-27",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.OutboundQueryRecordListResponse>(await this.callApi(params, req, runtime), new $_model.OutboundQueryRecordListResponse({}));
+  }
+
+  /**
+   * 外呼-分页查询外呼记录列表
+   * 
+   * @param request - OutboundQueryRecordListRequest
+   * @returns OutboundQueryRecordListResponse
+   */
+  async outboundQueryRecordList(request: $_model.OutboundQueryRecordListRequest): Promise<$_model.OutboundQueryRecordListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.outboundQueryRecordListWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of a visit.
    * 
    * @param request - VisitDetailRequest
