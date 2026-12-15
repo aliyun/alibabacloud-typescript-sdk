@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddAppLoginMethodResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The time when the login method was added, in ISO 8601 format.
+   * The registration time in ISO 8601 format.
    * 
    * @example
    * 2026-12-06T08:40:00Z
@@ -13,7 +13,7 @@ export class AddAppLoginMethodResponseBodyModule extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The application login method ID.
+   * The application logon method ID.
    * 
    * @example
    * 45d2f3e5-e67c-4fa9-81b4-b475cb9e843e
@@ -21,7 +21,7 @@ export class AddAppLoginMethodResponseBodyModule extends $dara.Model {
   loginMethodId?: string;
   /**
    * @remarks
-   * The masked login identifier. For mobile phone numbers, only the first three and last four digits are displayed.
+   * The masked logon identifier. For a mobile phone number, only the first three digits and the last four digits are displayed.
    * 
    * @example
    * 138****0000
@@ -29,7 +29,7 @@ export class AddAppLoginMethodResponseBodyModule extends $dara.Model {
   maskedIdentifier?: string;
   /**
    * @remarks
-   * The login method type. The initial version supports PHONE_OTP.
+   * The logon method type. The initial version supports PHONE_OTP.
    * 
    * @example
    * PHONE_OTP
@@ -65,7 +65,7 @@ export class AddAppLoginMethodResponseBodyModule extends $dara.Model {
 export class AddAppLoginMethodResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details returned by the gateway, which is typically a JSON string. This is used only when authentication fails and the gateway provides details.
+   * The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
    * 
    * @example
    * {}
@@ -73,7 +73,7 @@ export class AddAppLoginMethodResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+   * Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
    */
   allowRetry?: boolean;
   /**
@@ -97,22 +97,22 @@ export class AddAppLoginMethodResponseBody extends $dara.Model {
    * The dynamic error message returned in the response, which is used to supplement the error context.
    * 
    * @example
-   * The BizId parameter is invalid
+   * Invalid BizId parameter
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of parameters for the error message. This is returned only when the error response contains parameters.
+   * The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The registered login method, which includes the login method ID, type, masked login identifier, and registration time.
+   * The registered logon method, which includes the logon method ID, type, masked logon identifier, and registration time.
    */
   module?: AddAppLoginMethodResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.
+   * The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
    * 
    * @example
    * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -131,7 +131,7 @@ export class AddAppLoginMethodResponseBody extends $dara.Model {
    * The root cause error description returned in the response for issue troubleshooting.
    * 
    * @example
-   * System exception
+   * System error
    */
   rootErrorMsg?: string;
   /**

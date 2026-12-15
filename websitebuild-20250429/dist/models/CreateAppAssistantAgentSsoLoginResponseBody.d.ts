@@ -2,15 +2,15 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateAppAssistantAgentSsoLoginResponseBodyModule extends $dara.Model {
     /**
      * @remarks
-     * The expiration timestamp.
+     * The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.
      *
      * @example
-     * 2025-07-30T16:00Z
+     * 1753891200000
      */
     expireTime?: number;
     /**
      * @remarks
-     * The platform-specific extension fields.
+     * The platform-specific extension field.
      *
      * @example
      * {}
@@ -28,7 +28,7 @@ export declare class CreateAppAssistantAgentSsoLoginResponseBodyModule extends $
     platformType?: string;
     /**
      * @remarks
-     * The SSO logon-free URL.
+     * The single sign-on URL.
      *
      * @example
      * https://sso.agent
@@ -48,7 +48,7 @@ export declare class CreateAppAssistantAgentSsoLoginResponseBodyModule extends $
 export declare class CreateAppAssistantAgentSsoLoginResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The detailed reasons for the access denial.
+     * The details of the access denial.
      *
      * @example
      * {}
@@ -80,8 +80,8 @@ export declare class CreateAppAssistantAgentSsoLoginResponseBody extends $dara.M
     dynamicCode?: string;
     /**
      * @remarks
-     * The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage** response parameter.
-     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
+     * The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
      *
      * @example
      * SYSTEM_ERROR
@@ -99,7 +99,7 @@ export declare class CreateAppAssistantAgentSsoLoginResponseBody extends $dara.M
     module?: CreateAppAssistantAgentSsoLoginResponseBodyModule;
     /**
      * @remarks
-     * Id of the request
+     * The unique identifier of the request.
      *
      * @example
      * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -118,7 +118,7 @@ export declare class CreateAppAssistantAgentSsoLoginResponseBody extends $dara.M
      * The exception message.
      *
      * @example
-     * System exception
+     * System error
      */
     rootErrorMsg?: string;
     /**

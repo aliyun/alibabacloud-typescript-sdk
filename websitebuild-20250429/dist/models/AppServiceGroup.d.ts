@@ -3,11 +3,17 @@ export declare class AppServiceGroup extends $dara.Model {
     /**
      * @remarks
      * The name.
+     *
+     * @example
+     * Website delivery service group
      */
     name?: string;
     /**
      * @remarks
      * The QR code.
+     *
+     * @example
+     * https://example.com/qrcode/website-delivery.png
      */
     qrCode?: string;
     /**

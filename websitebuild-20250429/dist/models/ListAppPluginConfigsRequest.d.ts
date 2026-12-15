@@ -10,7 +10,7 @@ export declare class ListAppPluginConfigsRequest extends $dara.Model {
     bizId?: string;
     /**
      * @remarks
-     * The number of entries per query.
+     * The maximum number of entries to return for a single query.
      *
      * Valid values: 10 to 100. Default value: 20.
      *
@@ -20,7 +20,7 @@ export declare class ListAppPluginConfigsRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The token for the next query. This parameter is empty if no more results exist.
+     * The token that is used to start the next query. If no next query is available, this parameter is empty.
      *
      * @example
      * FFh3Xqm+JgZ/U9Jyb7wdVr9LWk80Tghn5UZjbcWEVEderBcbVF+Y6PS0i8PpCL4PQZ3e0C9oEH0Asd4tJEuGtkl2WuKdiWZpEwadNydQdJPFM=

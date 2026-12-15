@@ -15,7 +15,7 @@ export class ListAppLoginMethodsRequest extends $dara.Model {
   bizId?: string;
   /**
    * @remarks
-   * The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when you call this operation.
+   * The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when calling this operation.
    * 
    * @example
    * 20
@@ -23,7 +23,7 @@ export class ListAppLoginMethodsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when you call this operation.
+   * The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when calling this operation.
    * 
    * @example
    * page-cursor-example-001

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReportGenerationTargetResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.
+   * The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.
    * 
    * @example
    * RECEIVED
@@ -43,12 +43,12 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+   * Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
    */
   allowRetry?: boolean;
   /**
    * @remarks
-   * The application name returned in the response, used to locate the service that generated the response.
+   * The application name returned in the response. Used to identify the service that generated the response.
    * 
    * @example
    * msea-app-builder
@@ -56,7 +56,7 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The dynamic error code returned in the response, used to supplement error diagnostics.
+   * The dynamic error code returned in the response. Used to supplement error diagnostics.
    * 
    * @example
    * INVALID_ARGUMENT
@@ -64,7 +64,7 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message returned in the response, used to supplement the error context.
+   * The dynamic error message returned in the response. Used to supplement the error context.
    * 
    * @example
    * Invalid BizId parameter
@@ -72,17 +72,17 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of parameters for the error message. Returned only when the error response carries parameters.
+   * The list of parameters for the error message. Returned only when the error response contains parameters.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.
+   * The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.
    */
   module?: ReportGenerationTargetResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the API request, used to associate request logs and troubleshoot issues.
+   * The unique identifier of the API request. Used to associate request logs and troubleshoot issues.
    * 
    * @example
    * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -90,7 +90,7 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The root cause error code returned in the response for issue troubleshooting.
+   * The root cause error code returned in the response. Used for troubleshooting.
    * 
    * @example
    * SYSTEM.ERROR
@@ -98,7 +98,7 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   rootErrorCode?: string;
   /**
    * @remarks
-   * The root cause error description returned in the response for issue troubleshooting.
+   * The root cause error message returned in the response. Used for troubleshooting.
    * 
    * @example
    * System error
@@ -106,7 +106,7 @@ export class ReportGenerationTargetResponseBody extends $dara.Model {
   rootErrorMsg?: string;
   /**
    * @remarks
-   * The synchronous execution flag in the general response. Check Module for business processing results.
+   * The synchronous execution flag in the common response. For the business processing result, see Module.
    */
   synchro?: boolean;
   static names(): { [key: string]: string } {

@@ -10,34 +10,33 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     bizId?: string;
     /**
      * @remarks
-     * Indicates whether the item is displayed.
+     * Specifies whether the plugin is displayed. A value of 1 indicates that the plugin is displayed. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
      *
      * @example
-     * always
+     * 1
      */
     display?: number;
     /**
      * @remarks
-     * Specifies whether scheduled delivery of resource snapshots is enabled.
-     *
-     * Valid values:
-     * - true: Enabled.
-     * - false: Disabled.
+     * Specifies whether the plugin is enabled. A value of 1 indicates that the plugin is enabled. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
      *
      * @example
-     * True
+     * 1
      */
     enabled?: number;
     /**
      * @remarks
-     * The extension information.
+     * The extended information.
+     *
+     * @example
+     * {}
      */
     extend?: {
         [key: string]: string;
     };
     /**
      * @remarks
-     * The creation time. The time is in ISO 8601 format in UTC (Z).
+     * The creation time. The time is in ISO 8601 format and the time zone is UTC (Z).
      *
      * Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
      *
@@ -47,7 +46,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     gmtCreateTime?: string;
     /**
      * @remarks
-     * The modification time. The time is in ISO 8601 format in UTC (Z).
+     * The update time. The time is in ISO 8601 format and the time zone is UTC (Z).
      *
      * Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
      *
@@ -65,7 +64,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     id?: number;
     /**
      * @remarks
-     * The plug-in configuration.
+     * The plugin configuration.
      *
      * @example
      * {}
@@ -73,7 +72,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     pluginConfig?: string;
     /**
      * @remarks
-     * The plug-in description.
+     * The plugin description.
      *
      * @example
      * a simple test plugin
@@ -81,7 +80,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     pluginDesc?: string;
     /**
      * @remarks
-     * The plug-in ID.
+     * The plugin ID.
      *
      * @example
      * 1bae9ceaceea432d91c7069fab0dfc02
@@ -89,7 +88,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
     pluginId?: string;
     /**
      * @remarks
-     * The plug-in name.
+     * The plugin name.
      *
      * @example
      * tf_testaccapigatewayplugin29311
@@ -125,7 +124,7 @@ export declare class ListAppPluginConfigsResponseBodyModule extends $dara.Model 
 export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The details about the access denial.
+     * The detailed reason why access is denied.
      *
      * @example
      * {}
@@ -133,7 +132,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     accessDeniedDetail?: string;
     /**
      * @remarks
-     * Indicates whether retry is allowed.
+     * Specifies whether retries are allowed.
      *
      * @example
      * False
@@ -141,7 +140,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     allowRetry?: boolean;
     /**
      * @remarks
-     * The application name. The application with this name is queried.
+     * The application name. This field is used to query the application with the specified name.
      *
      * @example
      * spring-cloud-b
@@ -157,8 +156,8 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     dynamicCode?: string;
     /**
      * @remarks
-     * The dynamic error message, which is used to replace the `%s` variable in the **ErrMessage** return parameter.
-     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+     * The dynamic error message, which is used to replace the `%s` in the **ErrMessage** response parameter.
+     * > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
      *
      * @example
      * SYSTEM_ERROR
@@ -171,7 +170,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     errorArgs?: any[];
     /**
      * @remarks
-     * The number of entries per query.
+     * The maximum number of entries to return for a single query.
      *
      * Valid values: 10 to 100. Default value: 20.
      *
@@ -186,7 +185,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     module?: ListAppPluginConfigsResponseBodyModule[];
     /**
      * @remarks
-     * The token for the next query. This parameter is empty if no more results exist.
+     * The token that is used to start the next query. If no next query is available, this parameter is empty.
      *
      * @example
      * 0l45bkwM022Dt+rOvPi/oQ==
@@ -194,7 +193,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * Id of the request
+     * The unique identifier of the request.
      *
      * @example
      * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -218,7 +217,7 @@ export declare class ListAppPluginConfigsResponseBody extends $dara.Model {
     rootErrorMsg?: string;
     /**
      * @remarks
-     * Indicates whether the request is synchronously processed.
+     * Specifies whether the request is processed synchronously.
      *
      * @example
      * True

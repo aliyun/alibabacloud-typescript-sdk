@@ -9,10 +9,10 @@ export default class Client extends OpenApi {
         [key: string]: string;
     }, endpoint: string): string;
     /**
-     * Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+     * Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
      *
      * @remarks
-     * Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+     * Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
      *
      * @param tmpReq - AddAppLoginMethodRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20,10 +20,10 @@ export default class Client extends OpenApi {
      */
     addAppLoginMethodWithOptions(tmpReq: $_model.AddAppLoginMethodRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddAppLoginMethodResponse>;
     /**
-     * Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+     * Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
      *
      * @remarks
-     * Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+     * Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
      *
      * @param request - AddAppLoginMethodRequest
      * @returns AddAppLoginMethodResponse
@@ -291,7 +291,7 @@ export default class Client extends OpenApi {
      */
     createAppAssistantAgent(request: $_model.CreateAppAssistantAgentRequest): Promise<$_model.CreateAppAssistantAgentResponse>;
     /**
-     * Generates an SSO logon-free URL for the application assistant.
+     * Generates the single sign-on URL for the application assistant agent.
      *
      * @remarks
      * Retrieves the configuration information of the code generation plug-in.
@@ -302,7 +302,7 @@ export default class Client extends OpenApi {
      */
     createAppAssistantAgentSsoLoginWithOptions(request: $_model.CreateAppAssistantAgentSsoLoginRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAppAssistantAgentSsoLoginResponse>;
     /**
-     * Generates an SSO logon-free URL for the application assistant.
+     * Generates the single sign-on URL for the application assistant agent.
      *
      * @remarks
      * Retrieves the configuration information of the code generation plug-in.
@@ -1093,10 +1093,10 @@ export default class Client extends OpenApi {
      */
     getAppInstanceEntitlement(request: $_model.GetAppInstanceEntitlementRequest): Promise<$_model.GetAppInstanceEntitlementResponse>;
     /**
-     * Queries application instance information.
+     * Queries the application instance information.
      *
      * @remarks
-     * Queries application instance information.
+     * Queries the application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1104,10 +1104,10 @@ export default class Client extends OpenApi {
      */
     getAppInstanceForAdminWithOptions(request: $_model.GetAppInstanceForAdminRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAppInstanceForAdminResponse>;
     /**
-     * Queries application instance information.
+     * Queries the application instance information.
      *
      * @remarks
-     * Queries application instance information.
+     * Queries the application instance information.
      *
      * @param request - GetAppInstanceForAdminRequest
      * @returns GetAppInstanceForAdminResponse
@@ -1548,6 +1548,27 @@ export default class Client extends OpenApi {
      */
     getIcpFilingInfoForPartner(request: $_model.GetIcpFilingInfoForPartnerRequest): Promise<$_model.GetIcpFilingInfoForPartnerResponse>;
     /**
+     * 查询合作商生图任务
+     *
+     * @remarks
+     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     *
+     * @param request - GetImageGenerationTaskForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns GetImageGenerationTaskForPartnerResponse
+     */
+    getImageGenerationTaskForPartnerWithOptions(request: $_model.GetImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetImageGenerationTaskForPartnerResponse>;
+    /**
+     * 查询合作商生图任务
+     *
+     * @remarks
+     * 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+     *
+     * @param request - GetImageGenerationTaskForPartnerRequest
+     * @returns GetImageGenerationTaskForPartnerResponse
+     */
+    getImageGenerationTaskForPartner(request: $_model.GetImageGenerationTaskForPartnerRequest): Promise<$_model.GetImageGenerationTaskForPartnerResponse>;
+    /**
      * Queries the LLM Proxy configuration.
      *
      * @remarks
@@ -1948,7 +1969,7 @@ export default class Client extends OpenApi {
      */
     listAppInstanceDomains(request: $_model.ListAppInstanceDomainsRequest): Promise<$_model.ListAppInstanceDomainsResponse>;
     /**
-     * Queries the list of application instances.
+     * Queries application instances.
      *
      * @param tmpReq - ListAppInstancesRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1956,17 +1977,17 @@ export default class Client extends OpenApi {
      */
     listAppInstancesWithOptions(tmpReq: $_model.ListAppInstancesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAppInstancesResponse>;
     /**
-     * Queries the list of application instances.
+     * Queries application instances.
      *
      * @param request - ListAppInstancesRequest
      * @returns ListAppInstancesResponse
      */
     listAppInstances(request: $_model.ListAppInstancesRequest): Promise<$_model.ListAppInstancesResponse>;
     /**
-     * Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+     * Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
      *
      * @remarks
-     * Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+     * Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
      *
      * @param request - ListAppLoginMethodsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1974,20 +1995,20 @@ export default class Client extends OpenApi {
      */
     listAppLoginMethodsWithOptions(request: $_model.ListAppLoginMethodsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAppLoginMethodsResponse>;
     /**
-     * Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+     * Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
      *
      * @remarks
-     * Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+     * Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
      *
      * @param request - ListAppLoginMethodsRequest
      * @returns ListAppLoginMethodsResponse
      */
     listAppLoginMethods(request: $_model.ListAppLoginMethodsRequest): Promise<$_model.ListAppLoginMethodsResponse>;
     /**
-     * Retrieves the list of code generation plug-in configurations.
+     * Queries a list of coding plugin configurations.
      *
      * @remarks
-     * Retrieves the configuration information of code generation plug-ins.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - ListAppPluginConfigsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1995,10 +2016,10 @@ export default class Client extends OpenApi {
      */
     listAppPluginConfigsWithOptions(request: $_model.ListAppPluginConfigsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListAppPluginConfigsResponse>;
     /**
-     * Retrieves the list of code generation plug-in configurations.
+     * Queries a list of coding plugin configurations.
      *
      * @remarks
-     * Retrieves the configuration information of code generation plug-ins.
+     * Retrieves the configuration information of the code generation plugin.
      *
      * @param request - ListAppPluginConfigsRequest
      * @returns ListAppPluginConfigsResponse
@@ -2961,10 +2982,10 @@ export default class Client extends OpenApi {
      */
     refundAppInstanceForPartner(request: $_model.RefundAppInstanceForPartnerRequest): Promise<$_model.RefundAppInstanceForPartnerResponse>;
     /**
-     * Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+     * Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
      *
      * @remarks
-     * Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+     * Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
      *
      * @param request - RemoveAppLoginMethodRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2972,10 +2993,10 @@ export default class Client extends OpenApi {
      */
     removeAppLoginMethodWithOptions(request: $_model.RemoveAppLoginMethodRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RemoveAppLoginMethodResponse>;
     /**
-     * Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+     * Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
      *
      * @remarks
-     * Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+     * Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
      *
      * @param request - RemoveAppLoginMethodRequest
      * @returns RemoveAppLoginMethodResponse
@@ -3060,10 +3081,10 @@ export default class Client extends OpenApi {
      */
     reportChannelPublishResult(request: $_model.ReportChannelPublishResultRequest): Promise<$_model.ReportChannelPublishResultResponse>;
     /**
-     * Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+     * Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
      *
      * @remarks
-     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
      *
      * @param request - ReportGenerationTargetRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3071,10 +3092,10 @@ export default class Client extends OpenApi {
      */
     reportGenerationTargetWithOptions(request: $_model.ReportGenerationTargetRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ReportGenerationTargetResponse>;
     /**
-     * Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+     * Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
      *
      * @remarks
-     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+     * Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
      *
      * @param request - ReportGenerationTargetRequest
      * @returns ReportGenerationTargetResponse
@@ -3321,10 +3342,10 @@ export default class Client extends OpenApi {
      */
     setRbacRoleHierarchy(request: $_model.SetRbacRoleHierarchyRequest): Promise<$_model.SetRbacRoleHierarchyResponse>;
     /**
-     * Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+     * Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
      *
      * @remarks
-     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
      *
      * @param tmpReq - StartAppInstanceLoginForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3332,10 +3353,10 @@ export default class Client extends OpenApi {
      */
     startAppInstanceLoginForPartnerWithOptions(tmpReq: $_model.StartAppInstanceLoginForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.StartAppInstanceLoginForPartnerResponse>;
     /**
-     * Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+     * Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
      *
      * @remarks
-     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
      *
      * @param request - StartAppInstanceLoginForPartnerRequest
      * @returns StartAppInstanceLoginForPartnerResponse
@@ -3362,6 +3383,27 @@ export default class Client extends OpenApi {
      * @returns SubmitAppSeoIndexResponse
      */
     submitAppSeoIndex(request: $_model.SubmitAppSeoIndexRequest): Promise<$_model.SubmitAppSeoIndexResponse>;
+    /**
+     * 提交合作商异步批量生图任务
+     *
+     * @remarks
+     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     *
+     * @param request - SubmitImageGenerationTaskForPartnerRequest
+     * @param runtime - runtime options for this request RuntimeOptions
+     * @returns SubmitImageGenerationTaskForPartnerResponse
+     */
+    submitImageGenerationTaskForPartnerWithOptions(request: $_model.SubmitImageGenerationTaskForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitImageGenerationTaskForPartnerResponse>;
+    /**
+     * 提交合作商异步批量生图任务
+     *
+     * @remarks
+     * 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+     *
+     * @param request - SubmitImageGenerationTaskForPartnerRequest
+     * @returns SubmitImageGenerationTaskForPartnerResponse
+     */
+    submitImageGenerationTaskForPartner(request: $_model.SubmitImageGenerationTaskForPartnerRequest): Promise<$_model.SubmitImageGenerationTaskForPartnerResponse>;
     /**
      * Submits a material generation task.
      *
@@ -3786,10 +3828,10 @@ export default class Client extends OpenApi {
      */
     uploadMaterialFileForAdmin(request: $_model.UploadMaterialFileForAdminRequest): Promise<$_model.UploadMaterialFileForAdminResponse>;
     /**
-     * Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+     * Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
      *
      * @remarks
-     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+     * Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
      *
      * @param tmpReq - VerifyAppInstanceLoginForPartnerRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -3797,10 +3839,10 @@ export default class Client extends OpenApi {
      */
     verifyAppInstanceLoginForPartnerWithOptions(tmpReq: $_model.VerifyAppInstanceLoginForPartnerRequest, runtime: $dara.RuntimeOptions): Promise<$_model.VerifyAppInstanceLoginForPartnerResponse>;
     /**
-     * Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+     * Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
      *
      * @remarks
-     * Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+     * Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
      *
      * @param request - VerifyAppInstanceLoginForPartnerRequest
      * @returns VerifyAppInstanceLoginForPartnerResponse

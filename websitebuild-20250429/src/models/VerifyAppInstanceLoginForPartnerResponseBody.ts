@@ -6,7 +6,7 @@ import { AppLoginFlow } from "./AppLoginFlow";
 export class VerifyAppInstanceLoginForPartnerResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The member authorization revision number at the time of issuance. This is returned only upon successful verification.
+   * The member authorization revision number at the time of issuance. This parameter is returned only upon successful verification.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBodyModule extends $dara.Mo
   authRevision?: number;
   /**
    * @remarks
-   * The expiration time in ISO 8601 UTC format. The latest possible time is when the instance expires. This is returned only upon successful verification.
+   * The expiration time in ISO 8601 UTC format. The latest expiration time is the time when the instance expires. This parameter is returned only upon successful verification.
    * 
    * @example
    * 2026-12-06T16:40:00Z
@@ -22,12 +22,12 @@ export class VerifyAppInstanceLoginForPartnerResponseBodyModule extends $dara.Mo
   expiresAt?: string;
   /**
    * @remarks
-   * The login flow returned when the v2 status is CONTINUE.
+   * The logon flow returned when the status is CONTINUE in v2.
    */
   flow?: AppLoginFlow;
   /**
    * @remarks
-   * The scope. The current value is CHAT_WORKBENCH. This is returned only upon successful verification.
+   * The scope. The current value is CHAT_WORKBENCH. This parameter is returned only upon successful verification.
    * 
    * @example
    * CHAT_WORKBENCH
@@ -43,7 +43,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBodyModule extends $dara.Mo
   sessionRef?: string;
   /**
    * @remarks
-   * Returns CONTINUE when sending or resending the code, and returns AUTHENTICATED when the verification succeeds.
+   * The status. CONTINUE is returned when a code is sent or resent. AUTHENTICATED is returned when the code is successfully verified.
    * 
    * @example
    * AUTHENTICATED
@@ -86,7 +86,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBodyModule extends $dara.Mo
 export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details returned by the gateway, typically a JSON string. This is used only when authentication fails and the gateway provides details.
+   * The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
    * 
    * @example
    * {}
@@ -99,7 +99,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   allowRetry?: boolean;
   /**
    * @remarks
-   * The application name returned in the response. It is used to locate the service that generated the response.
+   * The application name carried in the response, which is used to locate the service that generated the response.
    * 
    * @example
    * msea-app-builder
@@ -107,7 +107,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The dynamic error code returned in the response. It is used to supplement error diagnostics.
+   * The dynamic error code carried in the response, which is used to supplement error diagnostics.
    * 
    * @example
    * INVALID_ARGUMENT
@@ -115,25 +115,25 @@ export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message returned in the response. It is used to supplement the error context.
+   * The dynamic error message carried in the response, which is used to supplement the error context.
    * 
    * @example
-   * Invalid BizId parameter
+   * The BizId parameter is invalid
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of parameters for the error message. This is returned only when the error response contains parameters.
+   * The list of parameters for the error message. This parameter is returned only when the error response carries parameters.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The result of the login step. Returns Flow when sending or resending the code, and returns session information when the verification succeeds.
+   * The logon step result. Flow is returned when a code is sent or resent. Session information is returned when the code is verified.
    */
   module?: VerifyAppInstanceLoginForPartnerResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the API request. It is used to correlate request logs and troubleshoot issues.
+   * The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.
    * 
    * @example
    * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -141,7 +141,7 @@ export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The root cause error code returned in the response for issue troubleshooting.
+   * The root cause error code carried in the response for issue troubleshooting.
    * 
    * @example
    * SYSTEM.ERROR
@@ -149,15 +149,15 @@ export class VerifyAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   rootErrorCode?: string;
   /**
    * @remarks
-   * The root cause error description returned in the response for issue troubleshooting.
+   * The root cause error description carried in the response for issue troubleshooting.
    * 
    * @example
-   * System error
+   * System exception
    */
   rootErrorMsg?: string;
   /**
    * @remarks
-   * The synchronous execution flag in the common response. Refer to Module for the business processing result.
+   * The synchronous execution flag in the common response. For the business processing result, see Module.
    */
   synchro?: boolean;
   static names(): { [key: string]: string } {

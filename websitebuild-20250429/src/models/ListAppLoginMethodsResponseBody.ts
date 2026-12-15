@@ -65,12 +65,12 @@ export class ListAppLoginMethodsResponseBodyModuleLoginMethods extends $dara.Mod
 export class ListAppLoginMethodsResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The list of valid logon methods. An empty array is returned if no methods are available.
+   * The list of valid logon methods. An empty array is returned if no methods are currently available.
    */
   loginMethods?: ListAppLoginMethodsResponseBodyModuleLoginMethods[];
   /**
    * @remarks
-   * The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.
+   * The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.
    */
   supportedTypes?: string[];
   static names(): { [key: string]: string } {
@@ -155,7 +155,7 @@ export class ListAppLoginMethodsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The list of currently valid logon methods and the allowed registration types for the instance.
+   * The list of currently valid logon methods and allowed registration types for the instance.
    */
   module?: ListAppLoginMethodsResponseBodyModule;
   /**

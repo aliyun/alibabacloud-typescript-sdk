@@ -6,7 +6,7 @@ import { AppInstanceAggregate } from "./AppInstanceAggregate";
 export class GetAppInstanceForAdminResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the failed permission check.
+   * The details of the access denial.
    * 
    * @example
    * {}
@@ -14,7 +14,7 @@ export class GetAppInstanceForAdminResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Indicates whether retries are allowed.
+   * Indicates whether a retry is allowed.
    * 
    * @example
    * False

@@ -102,6 +102,8 @@ export { GetCreateLogoTaskResponseBodyTask } from './GetCreateLogoTaskResponseBo
 export { GetDomainInfoForPartnerResponseBodyDataOwnership } from './GetDomainInfoForPartnerResponseBody';
 export { GetDomainInfoForPartnerResponseBodyData } from './GetDomainInfoForPartnerResponseBody';
 export { GetIcpFilingInfoForPartnerResponseBodyData } from './GetIcpFilingInfoForPartnerResponseBody';
+export { GetImageGenerationTaskForPartnerResponseBodyModuleResults } from './GetImageGenerationTaskForPartnerResponseBody';
+export { GetImageGenerationTaskForPartnerResponseBodyModule } from './GetImageGenerationTaskForPartnerResponseBody';
 export { GetLlmProxyConfigForAdminResponseBodyModule } from './GetLlmProxyConfigForAdminResponseBody';
 export { GetMiniAppAuthUrlResponseBodyData } from './GetMiniAppAuthUrlResponseBody';
 export { GetMiniAppBindingResponseBodyData } from './GetMiniAppBindingResponseBody';
@@ -237,6 +239,7 @@ export { SearchImageResponseBodyImageResponse } from './SearchImageResponseBody'
 export { SetAppDomainCertificateResponseBodyModule } from './SetAppDomainCertificateResponseBody';
 export { StartAppInstanceLoginForPartnerResponseBodyModuleChallenge } from './StartAppInstanceLoginForPartnerResponseBody';
 export { StartAppInstanceLoginForPartnerResponseBodyModule } from './StartAppInstanceLoginForPartnerResponseBody';
+export { SubmitImageGenerationTaskForPartnerResponseBodyModule } from './SubmitImageGenerationTaskForPartnerResponseBody';
 export { SubmitMaterialTaskResponseBodyModule } from './SubmitMaterialTaskResponseBody';
 export { SwitchAppConversationResponseBodyModule } from './SwitchAppConversationResponseBody';
 export { SyncAppInstanceForPartnerRequestAppInstanceProfile } from './SyncAppInstanceForPartnerRequest';
@@ -551,6 +554,9 @@ export { GetDomainInfoForPartnerResponse } from './GetDomainInfoForPartnerRespon
 export { GetIcpFilingInfoForPartnerRequest } from './GetIcpFilingInfoForPartnerRequest';
 export { GetIcpFilingInfoForPartnerResponseBody } from './GetIcpFilingInfoForPartnerResponseBody';
 export { GetIcpFilingInfoForPartnerResponse } from './GetIcpFilingInfoForPartnerResponse';
+export { GetImageGenerationTaskForPartnerRequest } from './GetImageGenerationTaskForPartnerRequest';
+export { GetImageGenerationTaskForPartnerResponseBody } from './GetImageGenerationTaskForPartnerResponseBody';
+export { GetImageGenerationTaskForPartnerResponse } from './GetImageGenerationTaskForPartnerResponse';
 export { GetLlmProxyConfigForAdminRequest } from './GetLlmProxyConfigForAdminRequest';
 export { GetLlmProxyConfigForAdminResponseBody } from './GetLlmProxyConfigForAdminResponseBody';
 export { GetLlmProxyConfigForAdminResponse } from './GetLlmProxyConfigForAdminResponse';
@@ -840,6 +846,9 @@ export { StartAppInstanceLoginForPartnerResponse } from './StartAppInstanceLogin
 export { SubmitAppSeoIndexRequest } from './SubmitAppSeoIndexRequest';
 export { SubmitAppSeoIndexResponseBody } from './SubmitAppSeoIndexResponseBody';
 export { SubmitAppSeoIndexResponse } from './SubmitAppSeoIndexResponse';
+export { SubmitImageGenerationTaskForPartnerRequest } from './SubmitImageGenerationTaskForPartnerRequest';
+export { SubmitImageGenerationTaskForPartnerResponseBody } from './SubmitImageGenerationTaskForPartnerResponseBody';
+export { SubmitImageGenerationTaskForPartnerResponse } from './SubmitImageGenerationTaskForPartnerResponse';
 export { SubmitMaterialTaskRequest } from './SubmitMaterialTaskRequest';
 export { SubmitMaterialTaskResponseBody } from './SubmitMaterialTaskResponseBody';
 export { SubmitMaterialTaskResponse } from './SubmitMaterialTaskResponse';

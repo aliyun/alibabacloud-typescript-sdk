@@ -12,7 +12,7 @@ import { TemplateRecord } from "./TemplateRecord";
 export class AppInstanceAggregateConversationInfo extends $dara.Model {
   /**
    * @remarks
-   * 0 indicates that an empty session exists.
+   * A value of 0 indicates an empty conversation.
    * 
    * @example
    * 1
@@ -58,7 +58,7 @@ export class AppInstanceAggregatePartnerDetailBindData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The update time.
+   * The modification time.
    * 
    * @example
    * Wed Nov 26 10:15:28 CST 2025
@@ -67,6 +67,9 @@ export class AppInstanceAggregatePartnerDetailBindData extends $dara.Model {
   /**
    * @remarks
    * The record ID.
+   * 
+   * @example
+   * 123456
    */
   id?: string;
   /**
@@ -74,7 +77,7 @@ export class AppInstanceAggregatePartnerDetailBindData extends $dara.Model {
    * The mobile phone number.
    * 
    * @example
-   * ***********
+   * 138****5678
    */
   mobile?: string;
   /**
@@ -189,9 +192,9 @@ export class AppInstanceAggregatePartnerDetail extends $dara.Model {
 export class AppInstanceAggregateTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
+   * The tag key of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it cannot be an empty string.
    * 
-   * The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * Group
@@ -199,9 +202,9 @@ export class AppInstanceAggregateTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The tag value of the instance. Valid values of N: **1** to **20**. The value can be an empty string.
+   * The tag value of the instance. Valid values of N: **1** to **20**. If you specify this parameter, it can be an empty string.
    * 
-   * The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+   * The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * ufo
@@ -288,7 +291,7 @@ export class AppInstanceAggregate extends $dara.Model {
   buildType?: string;
   /**
    * @remarks
-   * The associated session information. The value is null if no session is associated.
+   * The value is null when no conversation is associated.
    */
   conversationInfo?: AppInstanceAggregateConversationInfo;
   /**
@@ -326,6 +329,9 @@ export class AppInstanceAggregate extends $dara.Model {
   /**
    * @remarks
    * The design specification ID.
+   * 
+   * @example
+   * DESIGN001
    */
   designSpecId?: string;
   /**
@@ -362,7 +368,7 @@ export class AppInstanceAggregate extends $dara.Model {
   gmtDelete?: string;
   /**
    * @remarks
-   * The update time.
+   * The modification time.
    * 
    * @example
    * 2025-08-28T02:25:41Z
@@ -394,7 +400,7 @@ export class AppInstanceAggregate extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
+   * The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.
    */
   offline?: boolean;
   /**

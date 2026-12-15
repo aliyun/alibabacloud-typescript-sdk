@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class OperateAppInstanceForPartnerResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes section in this topic.
+     * The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes in this topic.
      *
      * @example
      * 0
@@ -18,7 +18,7 @@ export declare class OperateAppInstanceForPartnerResponseBody extends $dara.Mode
     errorMsg?: string;
     /**
      * @remarks
-     * Id of the request
+     * The unique identifier of the API request. Provide this identifier to locate the corresponding request when troubleshooting issues.
      *
      * @example
      * 6C6B99AC-39EC-5350-874C-204128C905E6

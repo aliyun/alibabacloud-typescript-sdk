@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+     * The application type. Valid values: PC_WebSite for web applications and Mini_Program for mini programs. If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are treated as PC_WebSite.
      *
      * @example
      * PC_WebSite
@@ -18,12 +18,12 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     bizId?: string;
     /**
      * @remarks
-     * The list of business IDs for application instances.
+     * The list of business IDs for the application instances.
      */
     bizIdsShrink?: string;
     /**
      * @remarks
-     * Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
+     * The attached domain name. Used only in the CONTENT_CREATION pattern. This parameter requires an exact match for the fully attached domain name, and is mutually exclusive with Query. It does not include the protocol, port, or path.
      *
      * @example
      * www.example.com
@@ -55,9 +55,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     extend?: string;
     /**
      * @remarks
-     * The maximum number of results per query.
-     *
-     * Valid values: 10 to 100. Default value: 20.
+     * The number of results per query. Valid values: 10 to 100. Default value: 20.
      *
      * @example
      * 10
@@ -65,7 +63,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The token for the next query. This parameter is empty if no next query exists.
+     * The token used to start the next query. This parameter is empty if no subsequent query is required.
      *
      * @example
      * AAAAARbaCuN6hiD08qrLdwJ9Fh3BFw8paIJ7ylB6A7Qn9JjM
@@ -81,7 +79,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     orderColumn?: string;
     /**
      * @remarks
-     * The sort order. Valid values: ASC, DESC.
+     * The sort order. Valid values: ASC and DESC.
      *
      * @example
      * DOWNGRADE
@@ -97,7 +95,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     pageNum?: number;
     /**
      * @remarks
-     * The number of entries per page. Default value: 10.
+     * The page size. Default value: 10.
      *
      * @example
      * 10
@@ -105,7 +103,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     pageSize?: number;
     /**
      * @remarks
-     * The query parameter.
+     * The query parameter. In CONTENT_CREATION mode, this parameter matches the application name or keywords of valid bound domain names, and is mutually exclusive with Domain.
      *
      * @example
      * {\"RequestId\":\"\"}
@@ -113,7 +111,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     query?: string;
     /**
      * @remarks
-     * The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
+     * The query mode. CONTENT_CREATION is used for SEO and content creation site selection. BRAND_KNOWLEDGE is used for brand knowledge base site selection and returns the preferred public domain name and its type. Both modes are lightweight queries that only query published sites and do not load aggregated information such as profiles, services, and AI staff.
      *
      * @example
      * CONTENT_CREATION
@@ -121,7 +119,7 @@ export declare class ListAppInstancesShrinkRequest extends $dara.Model {
     queryMode?: string;
     /**
      * @remarks
-     * The status scope.
+     * The status range.
      */
     statusListShrink?: string;
     static names(): {

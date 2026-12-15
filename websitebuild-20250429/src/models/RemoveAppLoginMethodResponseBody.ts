@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveAppLoginMethodResponseBodyModule extends $dara.Model {
   /**
    * @remarks
-   * The logon method ID in lowercase UUID format. You can obtain the ID from the registration result or list.
+   * The ID of the logon method in lowercase UUID format. You can obtain the ID from the registration result or the list.
    * 
    * @example
    * 45d2f3e5-e67c-4fa9-81b4-b475cb9e843e
@@ -13,7 +13,7 @@ export class RemoveAppLoginMethodResponseBodyModule extends $dara.Model {
   loginMethodId?: string;
   /**
    * @remarks
-   * true indicates that a valid record is removed, and false indicates that the instance does not have the valid record. Retrying the same request returns the original response.
+   * Indicates whether a valid record was removed. A value of true indicates that a valid record was removed. A value of false indicates that the instance does not have the valid record. If you retry the same request, the original receipt is returned.
    */
   removed?: boolean;
   static names(): { [key: string]: string } {
@@ -42,7 +42,7 @@ export class RemoveAppLoginMethodResponseBodyModule extends $dara.Model {
 export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
+   * The details of the access denial returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
    * 
    * @example
    * {}
@@ -50,12 +50,12 @@ export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+   * Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
    */
   allowRetry?: boolean;
   /**
    * @remarks
-   * The application name returned in the response, used to locate the service that generated the response.
+   * The application name returned in the response, which is used to locate the service that generated the response.
    * 
    * @example
    * msea-app-builder
@@ -63,7 +63,7 @@ export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The dynamic error code returned in the response, used to supplement error diagnostics.
+   * The dynamic error code returned in the response, which is used to supplement error diagnostics.
    * 
    * @example
    * INVALID_ARGUMENT
@@ -71,25 +71,25 @@ export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message returned in the response, used to supplement the error context.
+   * The dynamic error message returned in the response, which is used to supplement the error context.
    * 
    * @example
-   * Invalid BizId parameter
+   * The BizId parameter is invalid
    */
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of parameters for the error message. Returned only when the error response carries parameters.
+   * The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The logon method removal result, including the operated logon method ID and the removal status.
+   * The logon method removal result, which includes the ID of the operated logon method and the removal status.
    */
   module?: RemoveAppLoginMethodResponseBodyModule;
   /**
    * @remarks
-   * The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
+   * The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
    * 
    * @example
    * 6C6B99AC-39EC-5350-874C-204128C905E6
@@ -97,7 +97,7 @@ export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The root cause error code returned in the response for issue troubleshooting.
+   * The root cause error code returned in the response for troubleshooting.
    * 
    * @example
    * SYSTEM.ERROR
@@ -105,7 +105,7 @@ export class RemoveAppLoginMethodResponseBody extends $dara.Model {
   rootErrorCode?: string;
   /**
    * @remarks
-   * The root cause error description returned in the response for issue troubleshooting.
+   * The root cause error message returned in the response for troubleshooting.
    * 
    * @example
    * System exception

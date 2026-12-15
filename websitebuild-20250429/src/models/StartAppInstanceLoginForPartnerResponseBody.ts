@@ -14,7 +14,7 @@ export class StartAppInstanceLoginForPartnerResponseBodyModuleChallenge extends 
   challengeId?: string;
   /**
    * @remarks
-   * The validity period of the challenge in seconds.
+   * The challenge validity period in seconds.
    * 
    * @example
    * 300
@@ -22,7 +22,7 @@ export class StartAppInstanceLoginForPartnerResponseBodyModuleChallenge extends 
   expiresIn?: number;
   /**
    * @remarks
-   * The number of seconds to wait before resending the verification code.
+   * The wait time in seconds before the verification code can be resent.
    * 
    * @example
    * 60
@@ -30,7 +30,7 @@ export class StartAppInstanceLoginForPartnerResponseBodyModuleChallenge extends 
   resendAfterSeconds?: number;
   /**
    * @remarks
-   * The logon method type. The initial version supports PHONE_OTP.
+   * The logon method type. The first version supports PHONE_OTP.
    * 
    * @example
    * PHONE_OTP
@@ -76,7 +76,7 @@ export class StartAppInstanceLoginForPartnerResponseBodyModule extends $dara.Mod
   flow?: AppLoginFlow;
   /**
    * @remarks
-   * Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.
+   * The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.
    * 
    * @example
    * CONTINUE
@@ -124,12 +124,12 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
+   * Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.
    */
   allowRetry?: boolean;
   /**
    * @remarks
-   * The application name carried in the response, used to locate the service that generated the response.
+   * The application name returned in the response, used to locate the service that generated the response.
    * 
    * @example
    * msea-app-builder
@@ -137,7 +137,7 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The dynamic error code carried in the response, used to supplement error diagnostics.
+   * The dynamic error code returned in the response, used to supplement error diagnostics.
    * 
    * @example
    * INVALID_ARGUMENT
@@ -145,7 +145,7 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic error message carried in the response, used to supplement the error context.
+   * The dynamic error message returned in the response, used to supplement error context.
    * 
    * @example
    * The BizId parameter is invalid
@@ -153,12 +153,12 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   dynamicMessage?: string;
   /**
    * @remarks
-   * The list of parameters for the error message. Returned only when the error response carries parameters.
+   * The parameter list of the error message. Returned only when the error response carries parameters.
    */
   errorArgs?: any[];
   /**
    * @remarks
-   * The logon initiation result, which returns a flow or a challenge based on the selected mode.
+   * The logon initiation result. Returns a flow or a challenge based on the selected mode.
    */
   module?: StartAppInstanceLoginForPartnerResponseBodyModule;
   /**
@@ -171,7 +171,7 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The root cause error code carried in the response for issue troubleshooting.
+   * The root cause error code returned in the response for issue troubleshooting.
    * 
    * @example
    * SYSTEM.ERROR
@@ -179,7 +179,7 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   rootErrorCode?: string;
   /**
    * @remarks
-   * The root cause error description carried in the response for issue troubleshooting.
+   * The root cause error description returned in the response for issue troubleshooting.
    * 
    * @example
    * System exception
@@ -187,7 +187,7 @@ export class StartAppInstanceLoginForPartnerResponseBody extends $dara.Model {
   rootErrorMsg?: string;
   /**
    * @remarks
-   * The synchronous execution flag in the common response. Refer to Module for the business processing result.
+   * The synchronous execution flag in the common response. Check Module for the business processing result.
    */
   synchro?: boolean;
   static names(): { [key: string]: string } {

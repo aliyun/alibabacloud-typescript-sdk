@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AppAiStaff extends $dara.Model {
   /**
    * @remarks
-   * The employee ID.
+   * The staff ID.
    * 
    * @example
    * 370196
@@ -13,12 +13,18 @@ export class AppAiStaff extends $dara.Model {
   staffId?: string;
   /**
    * @remarks
-   * The employee name.
+   * The staff name.
+   * 
+   * @example
+   * Website customer service assistant
    */
   staffName?: string;
   /**
    * @remarks
-   * The employee type.
+   * The staff type.
+   * 
+   * @example
+   * SALE_ASSISTANT
    */
   staffType?: string;
   /**
