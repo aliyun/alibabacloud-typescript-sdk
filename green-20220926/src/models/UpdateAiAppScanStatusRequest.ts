@@ -23,9 +23,7 @@ export class UpdateAiAppScanStatusRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The status. Valid values:
-   * - enable: Enabled.
-   * - disable: Disabled.
+   * The status. Valid values: enable: Enabled. disable: Disabled.
    * 
    * This parameter is required.
    * 

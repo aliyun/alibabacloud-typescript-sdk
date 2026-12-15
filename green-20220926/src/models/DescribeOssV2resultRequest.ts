@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOssV2ResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket of the file server.
+   * The OSS bucket.
    * 
    * @example
    * buckect_test
@@ -29,7 +29,7 @@ export class DescribeOssV2ResultRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10

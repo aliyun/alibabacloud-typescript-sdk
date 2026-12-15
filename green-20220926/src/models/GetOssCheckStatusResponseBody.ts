@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetOssCheckStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Bid。
+   * The Alibaba Cloud account ID (Bid).
    * 
    * @example
    * 26842
@@ -24,12 +24,12 @@ export class GetOssCheckStatusResponseBody extends $dara.Model {
    * The commodity code.
    * 
    * @example
-   * xxx
+   * lvwang_cip_public_cn
    */
   commodityCode?: string;
   /**
    * @remarks
-   * Indicates whether there is an overdue payment.
+   * Indicates whether the account has overdue payments.
    * 
    * @example
    * False
@@ -37,7 +37,7 @@ export class GetOssCheckStatusResponseBody extends $dara.Model {
   indebt?: boolean;
   /**
    * @remarks
-   * Indicates whether Security Center is authorized.
+   * Indicates whether RAM authorization is granted.
    * 
    * @example
    * True
@@ -45,7 +45,7 @@ export class GetOssCheckStatusResponseBody extends $dara.Model {
   ramStatus?: string;
   /**
    * @remarks
-   * The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.
+   * The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

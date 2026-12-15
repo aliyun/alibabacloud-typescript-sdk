@@ -16,12 +16,12 @@ export class ModifyFeatureConfigRequest extends $dara.Model {
    * The tag description.
    * 
    * @example
-   * Tag 2
+   * Tag2
    */
   description?: string;
   /**
    * @remarks
-   * The custom tag value. Valid values for Field must be obtained by calling the GetFeatureConfig API, such as labels and __option__.
+   * The custom tag value. Valid values of Field must be obtained by calling the GetFeatureConfig API, such as labels and __option__.
    * 
    * @example
    * labels
@@ -53,7 +53,7 @@ export class ModifyFeatureConfigRequest extends $dara.Model {
   serviceCode?: string;
   /**
    * @remarks
-   * The type. This parameter is actually required. If it is not provided, the API returns the error \\"type may not be empty\\".
+   * The type. This parameter is required. If it is not provided, the API returns the "type may not be empty" error.
    * 
    * @example
    * custom_llm_template

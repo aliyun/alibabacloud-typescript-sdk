@@ -8,7 +8,7 @@ export class GetPromptTestResultRequest extends $dara.Model {
    * The configuration item. Note: This parameter is actually required. If it is not provided, the service returns a 400 error (config may not be empty).
    * 
    * @example
-   * {\\"enable\\":false}
+   * {\"enable\":false}
    */
   config?: string;
   /**

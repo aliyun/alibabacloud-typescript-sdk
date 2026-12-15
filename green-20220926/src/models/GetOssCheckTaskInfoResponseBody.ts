@@ -382,7 +382,7 @@ export class GetOssCheckTaskInfoResponseBody extends $dara.Model {
    * The buckets.
    * 
    * @example
-   * [{\\"Bucket\\":\\"aileshijie\\",\\"Region\\":\\"cn-hangzhou\\"}]
+   * [{\"Bucket\":\"aileshijie\",\"Region\":\"cn-hangzhou\"}]
    */
   buckets?: string;
   /**

@@ -71,7 +71,7 @@ export class GetAiAppNodeDetailResponseBodyEventData extends $dara.Model {
    * The name.
    * 
    * @example
-   * xxx
+   * Sample event
    */
   name?: string;
   /**
@@ -84,7 +84,7 @@ export class GetAiAppNodeDetailResponseBodyEventData extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The time when the event occurred. Specify the time in the yyyy-MM-dd HH:mm:ss format.
+   * The time when the event occurred, in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-01-01 16:08:38
@@ -92,10 +92,10 @@ export class GetAiAppNodeDetailResponseBodyEventData extends $dara.Model {
   time?: string;
   /**
    * @remarks
-   * The trace ID, which is used to precisely query trace information.
+   * The trace ID, which is used to accurately query trace information.
    * 
    * @example
-   * xxxxx
+   * 0abb7ee117615311812886711e0a15
    */
   traceId?: string;
   /**
@@ -190,7 +190,7 @@ export class GetAiAppNodeDetailResponseBody extends $dara.Model {
   nodeType?: string;
   /**
    * @remarks
-   * The request ID, which is assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+   * The request ID provided by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

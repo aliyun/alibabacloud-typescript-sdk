@@ -8,7 +8,7 @@ export class CreatePreCheckRequest extends $dara.Model {
    * The filter configuration for each bucket. This parameter can be parsed as a JSON map. The key is the bucket name, and the value is the filter configuration, which includes prefix and suffix filters and a list of filter characters.
    * 
    * @example
-   * "{\\"test-bucket1\\":{\\"prefixFilterType\\":\\"include\\",\\"prefixFilters\\":[\\"test1\\"]},\\"test-bucket2\\":{\\"prefixFilterType\\":\\"exclude\\",\\"prefixFilters\\":[\\"test2\\"]}}"
+   * "{\"test-bucket1\":{\"prefixFilterType\":\"include\",\"prefixFilters\":[\"test1\"]},\"test-bucket2\":{\"prefixFilterType\":\"exclude\",\"prefixFilters\":[\"test2\"]}}"
    */
   bucketPrefixFilterConfig?: string;
   /**
@@ -16,7 +16,7 @@ export class CreatePreCheckRequest extends $dara.Model {
    * The buckets.
    * 
    * @example
-   * [{\\"Bucket\\":\\"bucket01-test\\",\\"Region\\":\\"cn-beijing\\"}]
+   * [{\"Bucket\":\"bucket01-test\",\"Region\":\"cn-beijing\"}]
    */
   buckets?: string;
   /**

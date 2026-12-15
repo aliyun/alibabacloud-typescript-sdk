@@ -1811,10 +1811,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves OSS results v2.
+   * Retrieves OSS scan results V2.
    * 
    * @remarks
-   * This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+   * API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
    * 
    * @param request - DescribeOssV2ResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1869,10 +1869,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves OSS results v2.
+   * Retrieves OSS scan results V2.
    * 
    * @remarks
-   * This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+   * API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
    * 
    * @param request - DescribeOssV2ResultRequest
    * @returns DescribeOssV2ResultResponse
@@ -2237,6 +2237,14 @@ export default class Client extends OpenApi {
       body["EndDate"] = request.endDate;
     }
 
+    if (!$dara.isNull(request.exportMode)) {
+      body["ExportMode"] = request.exportMode;
+    }
+
+    if (!$dara.isNull(request.exportName)) {
+      body["ExportName"] = request.exportName;
+    }
+
     if (!$dara.isNull(request.pageSize)) {
       body["PageSize"] = request.pageSize;
     }
@@ -2247,6 +2255,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.resourceType)) {
       body["ResourceType"] = request.resourceType;
+    }
+
+    if (!$dara.isNull(request.scene)) {
+      body["Scene"] = request.scene;
     }
 
     if (!$dara.isNull(request.sortShrink)) {
@@ -2403,7 +2415,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics of an AI application.
+   * Retrieves the statistical data of an AI application.
    * 
    * @param request - GetAiAppDetailStatRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2446,7 +2458,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the statistics of an AI application.
+   * Retrieves the statistical data of an AI application.
    * 
    * @param request - GetAiAppDetailStatRequest
    * @returns GetAiAppDetailStatResponse
@@ -2516,7 +2528,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of an app node.
    * 
    * @remarks
-   * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+   * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
    * 
    * @param request - GetAiAppNodeDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2574,7 +2586,7 @@ export default class Client extends OpenApi {
    * Retrieves the details of an app node.
    * 
    * @remarks
-   * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+   * AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
    * 
    * @param request - GetAiAppNodeDetailRequest
    * @returns GetAiAppNodeDetailResponse
@@ -3775,7 +3787,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the OSS detection user status.
+   * Retrieves the user status for OSS detection.
    * 
    * @param request - GetOssCheckStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3806,7 +3818,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the OSS detection user status.
+   * Retrieves the user status for OSS detection.
    * 
    * @param request - GetOssCheckStatusRequest
    * @returns GetOssCheckStatusResponse
@@ -5993,7 +6005,7 @@ export default class Client extends OpenApi {
    * Saves the feature configuration.
    * 
    * @remarks
-   * Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+   * Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
    * 
    * @param request - ModifyFeatureConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6053,7 +6065,7 @@ export default class Client extends OpenApi {
    * Saves the feature configuration.
    * 
    * @remarks
-   * Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+   * Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
    * 
    * @param request - ModifyFeatureConfigRequest
    * @returns ModifyFeatureConfigResponse
@@ -6204,7 +6216,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Saves and publishes the application configuration.
+   * Saves and publishes the app configuration.
    * 
    * @param request - PublishAppConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6259,7 +6271,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Saves and publishes the application configuration.
+   * Saves and publishes the app configuration.
    * 
    * @param request - PublishAppConfigRequest
    * @returns PublishAppConfigResponse
@@ -6604,7 +6616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the scan status of an AI application.
+   * Updates the scan status of AI applications.
    * 
    * @param request - UpdateAiAppScanStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6643,7 +6655,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the scan status of an AI application.
+   * Updates the scan status of AI applications.
    * 
    * @param request - UpdateAiAppScanStatusRequest
    * @returns UpdateAiAppScanStatusResponse

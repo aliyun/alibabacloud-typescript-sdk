@@ -18,7 +18,7 @@ export class GetKeywordImportResultResponseBodyData extends $dara.Model {
   illegalLengthKeywords?: string[];
   /**
    * @remarks
-   * The invalid count.
+   * The number of invalid keywords.
    * 
    * @example
    * 1
@@ -47,7 +47,7 @@ export class GetKeywordImportResultResponseBodyData extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The duplicate count.
+   * The number of duplicate keywords.
    * 
    * @example
    * 1
@@ -60,7 +60,7 @@ export class GetKeywordImportResultResponseBodyData extends $dara.Model {
   repeatKeywords?: string[];
   /**
    * @remarks
-   * The success count.
+   * The number of successful keywords.
    * 
    * @example
    * 8
@@ -71,7 +71,7 @@ export class GetKeywordImportResultResponseBodyData extends $dara.Model {
    * The prompt message.
    * 
    * @example
-   * Keyword import completed. Total: 10, Succeeded: 8, Duplicates: 1, Invalid: 1
+   * Keyword import completed. Total: 10, Succeeded: 8, Duplicated: 1, Invalid: 1
    */
   tips?: string;
   /**
@@ -156,7 +156,7 @@ export class GetKeywordImportResultResponseBody extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+   * The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
@@ -164,7 +164,7 @@ export class GetKeywordImportResultResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The success indicator.
+   * Indicates whether the request was successful.
    * 
    * @example
    * True

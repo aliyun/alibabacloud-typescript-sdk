@@ -23,7 +23,7 @@ export class GetAiAppDetailStatRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the region where the application resides.
+   * The ID of the region to which the application belongs.
    * 
    * @example
    * cn-shanghai

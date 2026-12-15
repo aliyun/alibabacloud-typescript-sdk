@@ -39,9 +39,9 @@ export class GetAiAppDetailTopoResponseBodyData extends $dara.Model {
    * @remarks
    * The node type. Valid values:
    * 
-   * - **APP**: The full agent trace.
-   * - **MODEL**: The large language model.
-   * - **TOOL**: The tool.
+   * - **APP**: the full agent pipeline.
+   * - **MODEL**: the large language model.
+   * - **TOOL**: the tool.
    * 
    * @example
    * TOOL
@@ -112,7 +112,7 @@ export class GetAiAppDetailTopoResponseBody extends $dara.Model {
   data?: GetAiAppDetailTopoResponseBodyData[];
   /**
    * @remarks
-   * The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+   * The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

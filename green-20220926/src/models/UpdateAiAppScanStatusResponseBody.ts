@@ -19,9 +19,9 @@ export class UpdateAiAppScanStatusResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status. Valid values:
-   * - SUCCESS: Success.
-   * - PARTIAL_SUCCESS: Partial success.
-   * - FAILED: Failure.
+   * - SUCCESS: Succeeded.
+   * - PARTIAL_SUCCESS: Partially succeeded.
+   * - FAILED: Failed.
    * 
    * @example
    * Success

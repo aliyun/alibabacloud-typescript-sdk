@@ -32,7 +32,7 @@ export class AddAnswerSampleRequest extends $dara.Model {
    * The samples to be added.
    * 
    * @example
-   * Fallback answer 1\\nFallback answer 2
+   * Fallback answer 1\nFallback answer 2
    */
   samples?: string;
   static names(): { [key: string]: string } {

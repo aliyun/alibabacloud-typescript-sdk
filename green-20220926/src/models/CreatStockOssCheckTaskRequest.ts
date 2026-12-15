@@ -8,7 +8,7 @@ export class CreatStockOssCheckTaskRequest extends $dara.Model {
    * The filter configuration for each bucket, which can be parsed as a JSON map. The key is the bucket name, and the value is the filter configuration, including prefix and suffix filters and the list of filter characters.
    * 
    * @example
-   * "{\\"test-bucket1\\":{\\"prefixFilterType\\":\\"include\\",\\"prefixFilters\\":[\\"test1\\"]},\\"test-bucket2\\":{\\"prefixFilterType\\":\\"exclude\\",\\"prefixFilters\\":[\\"test2\\"]}}"
+   * "{\"test-bucket1\":{\"prefixFilterType\":\"include\",\"prefixFilters\":[\"test1\"]},\"test-bucket2\":{\"prefixFilterType\":\"exclude\",\"prefixFilters\":[\"test2\"]}}"
    */
   bucketPrefixFilterConfig?: string;
   /**
@@ -16,7 +16,7 @@ export class CreatStockOssCheckTaskRequest extends $dara.Model {
    * The buckets. The specified buckets must be registered and authorized for the Content Moderation service. You can call the GetBucketsList operation to obtain the list of available buckets. If you specify an unauthorized or non-existent bucket, the bucket.not.found error is returned.
    * 
    * @example
-   * [{\\"Bucket\\":\\"bucket01-test\\",\\"Region\\":\\"cn-beijing\\"}]
+   * [{\"Bucket\":\"bucket01-test\",\"Region\":\"cn-beijing\"}]
    */
   buckets?: string;
   /**

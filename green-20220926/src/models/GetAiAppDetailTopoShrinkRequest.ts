@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAiAppDetailTopoShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AI application.
+   * The ID of the application, which is used to identify a specific AI application.
    * 
    * This parameter is required.
    * 

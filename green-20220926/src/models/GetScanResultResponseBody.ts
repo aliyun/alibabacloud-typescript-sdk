@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetScanResultResponseBodyDataItemsResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
+   * The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
    * 
    * @example
    * 50.0
@@ -55,7 +55,7 @@ export class GetScanResultResponseBodyDataItemsResult extends $dara.Model {
 export class GetScanResultResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The AccountId parameter provided by the customer.
+   * The AccountId input parameter.
    * 
    * @example
    * accountIdtest123
@@ -71,7 +71,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   apiLabels?: string;
   /**
    * @remarks
-   * The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
+   * The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1755501226
@@ -111,7 +111,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+   * The attack level, which is returned based on the configured risk score thresholds. Valid values:
    * - high: High risk.
    * - medium: Medium risk.
    * - low: Low risk.
@@ -123,7 +123,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   attackLevel?: string;
   /**
    * @remarks
-   * The Model Studio request ID.
+   * The Model Studio RequestId.
    * 
    * @example
    * 93a2f484-ac61-9b2e-9765-88600c83c1ea
@@ -134,7 +134,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
    * The content.
    * 
    * @example
-   * This is a sample text content for detection
+   * This is sample text content to be moderated
    */
   content?: string;
   /**
@@ -166,12 +166,12 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
    * The feedback information.
    * 
    * @example
-   * Violating content was detected, and the review conclusion is a violation
+   * The scan detected violating content, and the manual review conclusion is a violation
    */
   extFeedback?: string;
   /**
    * @remarks
-   * The reserved parameter.
+   * The reserved parameters.
    * 
    * @example
    * {}
@@ -239,7 +239,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   labels?: string;
   /**
    * @remarks
-   * The LiveId parameter provided by the customer.
+   * The LiveId input parameter.
    * 
    * @example
    * liveIdtest123
@@ -263,7 +263,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   maliciousUrlLevel?: string;
   /**
    * @remarks
-   * Specifies whether the task is exclusively manually reviewed.
+   * Specifies whether the moderation is exclusively manual.
    * 
    * @example
    * false
@@ -276,7 +276,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   noLabels?: string[];
   /**
    * @remarks
-   * The frame capture offset value.
+   * The frame capture offset.
    * 
    * @example
    * 1
@@ -324,12 +324,12 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The returned collection.
+   * The returned result set.
    */
   result?: GetScanResultResponseBodyDataItemsResult[];
   /**
    * @remarks
-   * The review labels.
+   * The manual review labels.
    * 
    * @example
    * porn
@@ -337,7 +337,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   reviewLabels?: string;
   /**
    * @remarks
-   * The review status.
+   * The manual review status.
    * 
    * @example
    * high
@@ -345,7 +345,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   reviewRiskLevel?: string;
   /**
    * @remarks
-   * The review time. The value is a UNIX/POSIX timestamp in milliseconds.
+   * The manual review time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1755501226
@@ -353,7 +353,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   reviewTime?: string;
   /**
    * @remarks
-   * The reviewer.
+   * The manual reviewer.
    * 
    * @example
    * 1234567890123456
@@ -361,7 +361,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   reviewUid?: string;
   /**
    * @remarks
-   * Specifies whether the task has been reviewed.
+   * Specifies whether the task has been manually reviewed.
    * 
    * @example
    * false
@@ -369,7 +369,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   reviewed?: boolean;
   /**
    * @remarks
-   * The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+   * The risk level, which is returned based on the configured risk score thresholds. Valid values:
    * - high: High risk.
    * - medium: Medium risk.
    * - low: Low risk.
@@ -381,7 +381,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   riskLevel?: string;
   /**
    * @remarks
-   * The details of the hit risk.
+   * The details of the matched risk.
    * 
    * @example
    * Pornographic services
@@ -389,7 +389,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   riskTips?: string;
   /**
    * @remarks
-   * The hit risk keywords.
+   * The matched risk keywords.
    * 
    * @example
    * Pornography_vulgar words
@@ -413,11 +413,11 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:
+   * The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
    * - **S1**: Low sensitivity.
    * - **S2**: Medium sensitivity.
-   * - **S3**: Relatively high sensitivity.
-   * - **S4**: High sensitivity.
+   * - **S3**: High sensitivity.
+   * - **S4**: Extremely high sensitivity.
    * - **S0**: Non-sensitive.
    * 
    * @example
@@ -492,7 +492,7 @@ export class GetScanResultResponseBodyDataItems extends $dara.Model {
   voiceLabels?: { [key: string]: any }[];
   /**
    * @remarks
-   * Specifies whether audio detection is enabled.
+   * Specifies whether audio scanning is enabled.
    * 
    * @example
    * True
@@ -760,7 +760,7 @@ export class GetScanResultResponseBody extends $dara.Model {
   msg?: string;
   /**
    * @remarks
-   * The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+   * The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****

@@ -40,7 +40,7 @@ export class ListAiAppRiskEventByPageRequest extends $dara.Model {
    * The query parameters.
    * 
    * @example
-   * {\\"Lang\\":\\"zh\\"}
+   * {\"Lang\":\"zh\"}
    */
   query?: string;
   /**

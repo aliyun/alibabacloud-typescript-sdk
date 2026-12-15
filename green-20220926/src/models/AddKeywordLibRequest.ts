@@ -9,7 +9,7 @@ export class AddKeywordLibRequest extends $dara.Model {
    * .
    * 
    * @example
-   * Keyword1\\nKeyword2
+   * Keyword1\nKeyword2
    */
   keywords?: string;
   /**

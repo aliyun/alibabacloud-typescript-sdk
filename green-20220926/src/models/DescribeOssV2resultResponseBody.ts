@@ -105,7 +105,7 @@ export class DescribeOssV2ResultResponseBodyItemsLabelDetails2 extends $dara.Mod
 export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The bucket.
+   * The OSS bucket.
    * 
    * @example
    * buckect_test
@@ -121,7 +121,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The detection modality type.
+   * The modality type.
    * 
    * @example
    * image
@@ -153,7 +153,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   freezeType?: string;
   /**
    * @remarks
-   * The label details, which correspond to labels.
+   * The label details, which correspond to the labels.
    */
   labelDetails?: DescribeOssV2ResultResponseBodyItemsLabelDetails[];
   /**
@@ -192,7 +192,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
    * The operator.
    * 
    * @example
-   * Sample reviewer
+   * Sample moderator
    */
   manualOperator?: string;
   /**
@@ -237,7 +237,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   riskLevel0?: string;
   /**
    * @remarks
-   * The audio and text risk levels.
+   * The audio and text risk level.
    * 
    * @example
    * none
@@ -245,7 +245,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   riskLevel2?: string;
   /**
    * @remarks
-   * The result details.
+   * The scan result details.
    * 
    * @example
    * {}
@@ -261,7 +261,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
   serviceCode?: string;
   /**
    * @remarks
-   * The automatic system freeze operation.
+   * The automatic freeze operation performed by the system.
    * 
    * @example
    * COPY
@@ -280,7 +280,7 @@ export class DescribeOssV2ResultResponseBodyItems extends $dara.Model {
    * The task URL.
    * 
    * @example
-   * xx
+   * https://example.com/sample-image.jpg
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -378,7 +378,7 @@ export class DescribeOssV2ResultResponseBody extends $dara.Model {
   items?: DescribeOssV2ResultResponseBodyItems[];
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10

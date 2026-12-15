@@ -13,7 +13,7 @@ export class GetAiAppDetailTopoRequestTimeQuery extends $dara.Model {
   dimension?: string;
   /**
    * @remarks
-   * The end time. Format: YYYY-MM-DD HH:mm:ss.
+   * The end time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-07-28 17:04:08
@@ -21,7 +21,7 @@ export class GetAiAppDetailTopoRequestTimeQuery extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The start time. Format: YYYY-MM-DD HH:mm:ss.
+   * The start time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-07-22 17:04:08
@@ -55,7 +55,7 @@ export class GetAiAppDetailTopoRequestTimeQuery extends $dara.Model {
 export class GetAiAppDetailTopoRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AI application.
+   * The ID of the application, which is used to identify a specific AI application.
    * 
    * This parameter is required.
    * 

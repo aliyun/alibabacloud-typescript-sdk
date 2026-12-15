@@ -21,6 +21,22 @@ export class ExportScanResultShrinkRequest extends $dara.Model {
   endDate?: string;
   /**
    * @remarks
+   * The export mode.
+   * 
+   * @example
+   * async
+   */
+  exportMode?: string;
+  /**
+   * @remarks
+   * The export name.
+   * 
+   * @example
+   * Model Protection-2026-12-09 00:00:00 to 2026-12-15 23:59:59
+   */
+  exportName?: string;
+  /**
+   * @remarks
    * The number of entries per page.
    * 
    * @example
@@ -53,6 +69,14 @@ export class ExportScanResultShrinkRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
+   * The export scenario.
+   * 
+   * @example
+   * SCAN_RESULT_EXPORT_MODEL_PROTECTION
+   */
+  scene?: string;
+  /**
+   * @remarks
    * The sort field.
    * 
    * @example
@@ -71,10 +95,13 @@ export class ExportScanResultShrinkRequest extends $dara.Model {
     return {
       currentPage: 'CurrentPage',
       endDate: 'EndDate',
+      exportMode: 'ExportMode',
+      exportName: 'ExportName',
       pageSize: 'PageSize',
       queryShrink: 'Query',
       regionId: 'RegionId',
       resourceType: 'ResourceType',
+      scene: 'Scene',
       sortShrink: 'Sort',
       startDate: 'StartDate',
     };
@@ -84,10 +111,13 @@ export class ExportScanResultShrinkRequest extends $dara.Model {
     return {
       currentPage: 'number',
       endDate: 'string',
+      exportMode: 'string',
+      exportName: 'string',
       pageSize: 'number',
       queryShrink: 'string',
       regionId: 'string',
       resourceType: 'string',
+      scene: 'string',
       sortShrink: 'string',
       startDate: 'string',
     };

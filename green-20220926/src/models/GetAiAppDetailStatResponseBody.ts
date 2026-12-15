@@ -45,7 +45,7 @@ export class GetAiAppDetailStatResponseBody extends $dara.Model {
   modelCountDau?: number;
   /**
    * @remarks
-   * The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+   * The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
    * 
    * @example
    * AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
@@ -61,7 +61,7 @@ export class GetAiAppDetailStatResponseBody extends $dara.Model {
   riskEventCount?: number;
   /**
    * @remarks
-   * The number of tokens consumed.
+   * The number of consumed tokens.
    * 
    * @example
    * 11000
@@ -69,7 +69,7 @@ export class GetAiAppDetailStatResponseBody extends $dara.Model {
   tokenCount?: number;
   /**
    * @remarks
-   * The day-over-day comparison of the number of tokens consumed.
+   * The day-over-day comparison of the number of consumed tokens.
    * 
    * @example
    * -0.15

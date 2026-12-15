@@ -40,7 +40,7 @@ export class GetOssCheckFreezeResultShrinkRequest extends $dara.Model {
    * The query conditions. Note: This parameter is actually required. You must provide a JSON string that contains the TaskId field, such as {"TaskId":"P_XXX"}. If this parameter is not provided, the API returns a 400 error (oss.check.task.not.exists).
    * 
    * @example
-   * {\\"TaskId\\":\\"P_O3SI0I\\"}
+   * {\"TaskId\":\"P_O3SI0I\"}
    */
   query?: string;
   /**

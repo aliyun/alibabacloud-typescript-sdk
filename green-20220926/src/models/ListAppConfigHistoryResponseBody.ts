@@ -24,7 +24,7 @@ export class ListAppConfigHistoryResponseBodyHistory extends $dara.Model {
    * **[Deprecated]** The configuration details.
    * 
    * @example
-   * {"agentItemConfigs": "[{\\"agentId\\":\\"ag.abcxxx\\",\\"enable\\":true,\\"name\\":\\"Agent 1\\"}]"}
+   * {"agentItemConfigs": "[{\"agentId\":\"ag.abcxxx\",\"enable\":true,\"name\":\"Agent 1\"}]"}
    */
   customConfig?: { [key: string]: any };
   /**
@@ -147,7 +147,7 @@ export class ListAppConfigHistoryResponseBodyPublish extends $dara.Model {
    * **[Deprecated]** The configuration details.
    * 
    * @example
-   * {"agentItemConfigs": "[{\\"agentId\\":\\"ag.abcxxx\\",\\"enable\\":true,\\"name\\":\\"Agent 1\\"}]"}
+   * {"agentItemConfigs": "[{\"agentId\":\"ag.abcxxx\",\"enable\":true,\"name\":\"Agent 1\"}]"}
    */
   customConfig?: { [key: string]: any };
   /**

@@ -24,7 +24,7 @@ export class ListAppConfigsResponseBodyData extends $dara.Model {
    * The configuration details.
    * 
    * @example
-   * {"agentItemConfigs": "[{\\"agentId\\":\\"ag.abcxxx\\",\\"enable\\":true,\\"name\\":\\"Agent 1\\"}]"}
+   * {"agentItemConfigs": "[{\"agentId\":\"ag.abcxxx\",\"enable\":true,\"name\":\"Agent 1\"}]"}
    */
   customConfig?: { [key: string]: any };
   /**

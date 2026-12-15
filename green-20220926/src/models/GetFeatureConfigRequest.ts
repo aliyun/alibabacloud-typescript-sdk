@@ -8,7 +8,7 @@ export class GetFeatureConfigRequest extends $dara.Model {
    * The query conditions.
    * 
    * @example
-   * {\\"Lang\\":\\"zh\\",\\"CategoryType\\":1,\\"Default\\":false,\\"ParentCategoryId\\":1720}
+   * {\"Lang\":\"zh\",\"CategoryType\":1,\"Default\":false,\"ParentCategoryId\":1720}
    */
   query?: string;
   /**
