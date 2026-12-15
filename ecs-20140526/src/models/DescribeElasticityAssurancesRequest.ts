@@ -35,9 +35,9 @@ export class DescribeElasticityAssurancesRequestPrivatePoolOptions extends $dara
 export class DescribeElasticityAssurancesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. N indicates that you can set multiple tag keys for filtering. Valid values of N: 1 to 20.
+   * The tag key. N specifies the Settings for multiple tag keys for filtering. Valid values of N: 1 to 20.
    * 
-   * If you use a single tag to filter resources, the resource count with this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+   * When you use a single tag to filter resources, the returned resource count cannot exceed 1,000. When you use multiple tags to filter resources, the resource count for resources attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
    * 
    * @example
    * TestKey
@@ -45,7 +45,7 @@ export class DescribeElasticityAssurancesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. N indicates that you can specify multiple tag keys for filtering. Valid values of N: 1 to 20.
+   * The tag value. N specifies that you can set multiple tag values for filtering. Valid values of N: 1 to 20.
    * 
    * @example
    * TestValue
@@ -78,7 +78,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   privatePoolOptions?: DescribeElasticityAssurancesRequestPrivatePoolOptions;
   /**
    * @remarks
-   * The billing method of the instance. Valid values: PostPaid. Only pay-as-you-go is supported.
+   * The billing method of the instance. Valid values: PostPaid. Currently, only pay-as-you-go is supported.
    * 
    * Default value: PostPaid.
    * 
@@ -88,7 +88,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   instanceChargeType?: string;
   /**
    * @remarks
-   * The instance type. You can use the instance type to query only active elasticity assurances. Released elasticity assurances can be queried only by using `PrivatePoolOptions.Ids`.
+   * The instance type. You can use the instance type to query only active elasticity assurances. To query released elasticity assurances, use PrivatePoolOptions.Ids.
    * 
    * @example
    * ecs.c6.large
@@ -96,7 +96,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query.
+   * The number of entries per page for paging.
    * 
    * Maximum value: 100.
    * 
@@ -108,7 +108,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the elasticity assurance query. Obtain the value from the result of the previous request.
+   * The pagination token for querying elasticity assurances. You can obtain the token from the response of the previous request.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -120,9 +120,9 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
    * @remarks
    * The type of the elasticity assurance. Valid values:
    * 
-   * - ElasticityAssurance: standard elasticity assurance. This is the type when RecurrenceRules is not specified.
+   * - ElasticityAssurance: regular elasticity assurance. If RecurrenceRules is not specified, the elasticity assurance is a regular elasticity assurance.
    * 
-   * - TimeDivisionElasticityAssurance: time-division elasticity assurance. This is the type when RecurrenceRules is specified.
+   * - TimeDivisionElasticityAssurance: time-based elasticity assurance. If RecurrenceRules is specified, the elasticity assurance is a time-based elasticity assurance.
    * 
    * @example
    * ElasticityAssurance
@@ -130,7 +130,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   packageType?: string;
   /**
    * @remarks
-   * > This parameter is deprecated.
+   * **[Deprecated]** This parameter is deprecated.
    * 
    * @example
    * null
@@ -138,7 +138,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   platform?: string;
   /**
    * @remarks
-   * The ID of the region to which the elasticity assurance belongs. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID of the elasticity assurance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -148,9 +148,9 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+   * The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
    * 
-   * >Filtering by the default resource group is not supported.
+   * > Filtering by the default resource group is not supported.
    * 
    * @example
    * rg-bp67acfmxazb4p****
@@ -162,14 +162,14 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
    * @remarks
    * The status of the elasticity assurance. Valid values:
    * 
-   * - All: all states.
-   * - Deactived: to be activated. This state is in invitational preview.
-   * - Preparing: being prepared.
-   * - Prepared: to take effect.
-   * - Active: in effect.
+   * - All: all statuses.
+   * - Deactived: pending activation. This status is in invitational preview.
+   * - Preparing: preparing.
+   * - Prepared: pending effectiveness.
+   * - Active: active.
    * - Released: released.
    * 
-   * If you do not specify this parameter, elasticity assurances in all states except Pending and Released are queried.
+   * If you do not specify this parameter, elasticity assurances in all statuses except Pending and Released are queried.
    * 
    * @example
    * Active
@@ -182,7 +182,7 @@ export class DescribeElasticityAssurancesRequest extends $dara.Model {
   tag?: DescribeElasticityAssurancesRequestTag[];
   /**
    * @remarks
-   * The zone ID in the region to which the elasticity assurance belongs.
+   * The zone ID of the region to which the elasticity assurance belongs.
    * 
    * @example
    * cn-hangzhou-h

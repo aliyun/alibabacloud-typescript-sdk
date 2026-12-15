@@ -35,9 +35,9 @@ export class DescribeCapacityReservationsRequestPrivatePoolOptions extends $dara
 export class DescribeCapacityReservationsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. N specifies that you can configure multiple tag keys for filtering. Valid values of N: 1 to 20.
+   * The tag key. N indicates that you can specify multiple tag keys in the Settings for filtering. Valid values of N: 1 to 20.
    * 
-   * If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+   * When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
    * 
    * @example
    * TestKey
@@ -45,7 +45,7 @@ export class DescribeCapacityReservationsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. N specifies that you can configure multiple tag values for filtering. Valid values of N: 1 to 20.
+   * The tag value. N indicates that you can specify multiple tag values for filtering. Valid values of N: 1 to 20.
    * 
    * @example
    * TestValue
@@ -80,8 +80,8 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
    * @remarks
    * The billing method of the instance. Valid values:
    * 
-   * - PostPaid: Pay-as-you-go.
-   * - PrePaid: Subscription.
+   * - PostPaid: pay-as-you-go
+   * - PrePaid: subscription
    * 
    * Default value: PostPaid.
    * 
@@ -91,7 +91,7 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
   instanceChargeType?: string;
   /**
    * @remarks
-   * The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you can only use the PrivatePoolOptions.Ids parameter.
+   * The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you must specify the PrivatePoolOptions.Ids parameter.
    * 
    * @example
    * ecs.c6.large
@@ -99,7 +99,7 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The number of entries per page in a paging query.
+   * The number of entries to return per page in a paging query.
    * 
    * Maximum value: 100.
    * 
@@ -111,7 +111,7 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the capacity reservation query. Obtain the token from the response of the previous request.
+   * The pagination token for the query. You can obtain the token from the response of the previous request.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -147,7 +147,7 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
    * @remarks
    * The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
    * 
-   * > Default resource group filtering is not supported.
+   * > Filtering by the default resource group is not supported.
    * 
    * @example
    * rg-bp67acfmxazb4p****
@@ -159,10 +159,10 @@ export class DescribeCapacityReservationsRequest extends $dara.Model {
    * @remarks
    * The status of the capacity reservation. Valid values:
    * 
-   * - All: All statuses.
-   * - Pending: Initialization. Capacity reservations that take effect at a specified time enter the initialization status first.
-   * - Preparing: Preparing. Capacity reservations that take effect at a specified time are in the preparing status during resource delivery.
-   * - Prepared: Pending. Capacity reservations that take effect at a specified time are in the pending status after resource delivery is complete and before the service officially takes effect.
+   * - All: all statuses.
+   * - Pending: Initializing. A capacity reservation that takes effect at a specified time first enters the initializing state.
+   * - Preparing: Preparing. A capacity reservation that takes effect at a specified time is in the preparing state during the resource delivery phase.
+   * - Prepared: Pending. A capacity reservation that takes effect at a specified time is in the pending state after resource delivery is complete and before the service officially takes effect.
    * - Active: Active.
    * - Released: Released, including manual release and automatic release upon expiration.
    * 

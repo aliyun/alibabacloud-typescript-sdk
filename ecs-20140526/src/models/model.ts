@@ -83,6 +83,8 @@ export { CreateImagePipelineRequestImportImageOptionsDiskDeviceMappings } from '
 export { CreateImagePipelineRequestImportImageOptionsFeatures } from './CreateImagePipelineRequest';
 export { CreateImagePipelineRequestImportImageOptionsImportImageTags } from './CreateImagePipelineRequest';
 export { CreateImagePipelineRequestImportImageOptions } from './CreateImagePipelineRequest';
+export { CreateImagePipelineRequestInstanceTypeFamilyOptions } from './CreateImagePipelineRequest';
+export { CreateImagePipelineRequestResourceRetentionOptions } from './CreateImagePipelineRequest';
 export { CreateImagePipelineRequestTag } from './CreateImagePipelineRequest';
 export { CreateInstanceRequestHibernationOptions } from './CreateInstanceRequest';
 export { CreateInstanceRequestPrivatePoolOptions } from './CreateInstanceRequest';
@@ -385,7 +387,12 @@ export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportIm
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsImportImageTagsImportImageTag } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsImportImageTags } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions } from './DescribeImagePipelinesResponseBody';
+export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores } from './DescribeImagePipelinesResponseBody';
+export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies } from './DescribeImagePipelinesResponseBody';
+export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes } from './DescribeImagePipelinesResponseBody';
+export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems } from './DescribeImagePipelinesResponseBody';
+export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTagsTag } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTags } from './DescribeImagePipelinesResponseBody';
 export { DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetToRegionIds } from './DescribeImagePipelinesResponseBody';

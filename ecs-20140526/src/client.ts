@@ -675,12 +675,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies an automatic snapshot policy to one or more cloud disks.
+   * Applies an automatic snapshot policy to one or more disks.
    * 
    * @remarks
-   * - Each cloud disk supports up to 10 automatic snapshot policies.
-   * - If the target cloud disk already has an automatic snapshot policy applied, when you invoke this operation, new policies are added without replacing the existing ones.
-   * > Cancel unnecessary automatic snapshot policies to avoid unexpected costs.
+   * - Each disk supports multiple automatic snapshot policies, up to 10.
+   * - If the target disk already has an automatic snapshot policy applied, when you invoke this operation, the specified policy is added without replacing the existing one.
+   * > Cancel any unnecessary automatic snapshot policies to avoid unexpected fees.
    * 
    * @param request - ApplyAutoSnapshotPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -731,12 +731,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies an automatic snapshot policy to one or more cloud disks.
+   * Applies an automatic snapshot policy to one or more disks.
    * 
    * @remarks
-   * - Each cloud disk supports up to 10 automatic snapshot policies.
-   * - If the target cloud disk already has an automatic snapshot policy applied, when you invoke this operation, new policies are added without replacing the existing ones.
-   * > Cancel unnecessary automatic snapshot policies to avoid unexpected costs.
+   * - Each disk supports multiple automatic snapshot policies, up to 10.
+   * - If the target disk already has an automatic snapshot policy applied, when you invoke this operation, the specified policy is added without replacing the existing one.
+   * > Cancel any unnecessary automatic snapshot policies to avoid unexpected fees.
    * 
    * @param request - ApplyAutoSnapshotPolicyRequest
    * @returns ApplyAutoSnapshotPolicyResponse
@@ -751,14 +751,14 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can specify IPv6 addresses from the CIDR block of the vSwitch to which the Elastic network interface controller (NIC) belongs, or specify the number of IPv6 addresses for automatic creation. Take note of the following items:
-   * - You must enable IPv6 for the vSwitch to which the Elastic network interface controller (NIC) belongs. For more information, see [Enable the IPv6 CIDR block for an existing vSwitch](https://help.aliyun.com/document_detail/98923.html).
-   * - The Elastic network interface controller (NIC) must be in the active (Available) or attached (InUse) state.
+   * You can specify IPv6 addresses from the CIDR block of the vSwitch to which the Elastic Network Interface (ENI) belongs, or specify the number of IPv6 addresses for automatic creation. Take note of the following items:
+   * - You must enable IPv6 for the vSwitch to which the Elastic Network Interface (ENI) belongs. For more information, see [Enable an IPv6 CIDR block for an existing vSwitch](https://help.aliyun.com/document_detail/98923.html).
+   * - The Elastic Network Interface (ENI) must be in the active (Available) or InUse state.
    * - When you manage the primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the Running or Stopped state.
    * - The number of IPv6 addresses that can be allocated to a single network interface controller (NIC) depends on the instance type of the instance to which the network interface controller (NIC) is attached.
-   *     - If the Elastic network interface controller (NIC) is in the active (Available) state, a maximum of 10 IPv6 addresses can be allocated.
-   *     - If the Elastic network interface controller (NIC) is attached to an instance, the number of IPv6 addresses that can be allocated is limited by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
-   * - After you invoke this operation, you can obtain the allocated IPv6 addresses from the response.
+   *     - If the Elastic Network Interface (ENI) is in the active (Available) state, a maximum of 10 IPv6 addresses can be allocated.
+   *     - If the Elastic Network Interface (ENI) is attached to an instance, the number of IPv6 addresses that can be allocated is limited by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+   * - After you successfully invoke this operation, you can obtain the allocated IPv6 address information from the response.
    * 
    * @param request - AssignIpv6AddressesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -837,14 +837,14 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can specify IPv6 addresses from the CIDR block of the vSwitch to which the Elastic network interface controller (NIC) belongs, or specify the number of IPv6 addresses for automatic creation. Take note of the following items:
-   * - You must enable IPv6 for the vSwitch to which the Elastic network interface controller (NIC) belongs. For more information, see [Enable the IPv6 CIDR block for an existing vSwitch](https://help.aliyun.com/document_detail/98923.html).
-   * - The Elastic network interface controller (NIC) must be in the active (Available) or attached (InUse) state.
+   * You can specify IPv6 addresses from the CIDR block of the vSwitch to which the Elastic Network Interface (ENI) belongs, or specify the number of IPv6 addresses for automatic creation. Take note of the following items:
+   * - You must enable IPv6 for the vSwitch to which the Elastic Network Interface (ENI) belongs. For more information, see [Enable an IPv6 CIDR block for an existing vSwitch](https://help.aliyun.com/document_detail/98923.html).
+   * - The Elastic Network Interface (ENI) must be in the active (Available) or InUse state.
    * - When you manage the primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the Running or Stopped state.
    * - The number of IPv6 addresses that can be allocated to a single network interface controller (NIC) depends on the instance type of the instance to which the network interface controller (NIC) is attached.
-   *     - If the Elastic network interface controller (NIC) is in the active (Available) state, a maximum of 10 IPv6 addresses can be allocated.
-   *     - If the Elastic network interface controller (NIC) is attached to an instance, the number of IPv6 addresses that can be allocated is limited by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
-   * - After you invoke this operation, you can obtain the allocated IPv6 addresses from the response.
+   *     - If the Elastic Network Interface (ENI) is in the active (Available) state, a maximum of 10 IPv6 addresses can be allocated.
+   *     - If the Elastic Network Interface (ENI) is attached to an instance, the number of IPv6 addresses that can be allocated is limited by the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+   * - After you successfully invoke this operation, you can obtain the allocated IPv6 address information from the response.
    * 
    * @param request - AssignIpv6AddressesRequest
    * @returns AssignIpv6AddressesResponse
@@ -1184,22 +1184,22 @@ export default class Client extends OpenApi {
    * @remarks
    * When you call this operation, take note of the following items:
    * - The instance and the disk must reside in the same zone.
-   * - The disk must be in the **Available** state. 
+   * - The disk must be in the **Available** (`Available`) state. 
    * - When you attach a data disk:
-   *     - The destination ECS instance must be in the **Running** or **Stopped** state. 
-   *     - If the disk was purchased separately, its billing method must be pay-as-you-go.
+   *     - The target ECS instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state. 
+   *     - If the disk was purchased separately, the billing method must be pay-as-you-go.
    *     - If a system disk detached from an ECS instance is attached as a data disk, its billing method is not restricted. 
    *     - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * - When you attach a system disk:
-   *     - The destination ECS instance must be the source instance from which the system disk was detached.
-   *     - The destination ECS instance must be in the **Stopped** state. 
-   *     - You must configure the logon credentials for the instance.
+   *     - The target ECS instance must be the source instance from which the system disk was detached.
+   *     - The target ECS instance must be in the **Stopped** (`Stopped`) state. 
+   *     - You must configure the instance logon credentials.
    *     - Elastic ephemeral disks cannot be attached as system disks.
    *     - For more information about attaching a system disk, see [Detach or attach a system disk](https://help.aliyun.com/document_detail/146752.html).
    * - When you query the information of an ECS instance, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations on the instance are prohibited.
    * <props="china">
    * - Disks with the multi-attach attribute enabled can only be attached to instances that support the NVMe protocol. 
-   *    For more information, see [Enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Enable the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
+   *    For more information, see [enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Use the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
    * 
    * @param request - AttachDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1279,22 +1279,22 @@ export default class Client extends OpenApi {
    * @remarks
    * When you call this operation, take note of the following items:
    * - The instance and the disk must reside in the same zone.
-   * - The disk must be in the **Available** state. 
+   * - The disk must be in the **Available** (`Available`) state. 
    * - When you attach a data disk:
-   *     - The destination ECS instance must be in the **Running** or **Stopped** state. 
-   *     - If the disk was purchased separately, its billing method must be pay-as-you-go.
+   *     - The target ECS instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state. 
+   *     - If the disk was purchased separately, the billing method must be pay-as-you-go.
    *     - If a system disk detached from an ECS instance is attached as a data disk, its billing method is not restricted. 
    *     - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * - When you attach a system disk:
-   *     - The destination ECS instance must be the source instance from which the system disk was detached.
-   *     - The destination ECS instance must be in the **Stopped** state. 
-   *     - You must configure the logon credentials for the instance.
+   *     - The target ECS instance must be the source instance from which the system disk was detached.
+   *     - The target ECS instance must be in the **Stopped** (`Stopped`) state. 
+   *     - You must configure the instance logon credentials.
    *     - Elastic ephemeral disks cannot be attached as system disks.
    *     - For more information about attaching a system disk, see [Detach or attach a system disk](https://help.aliyun.com/document_detail/146752.html).
    * - When you query the information of an ECS instance, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations on the instance are prohibited.
    * <props="china">
    * - Disks with the multi-attach attribute enabled can only be attached to instances that support the NVMe protocol. 
-   *    For more information, see [Enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Enable the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
+   *    For more information, see [enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Use the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
    * 
    * @param request - AttachDiskRequest
    * @returns AttachDiskResponse
@@ -1465,22 +1465,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the AttachNetworkInterface operation to attach an Elastic Network Interface (ENI) network interface controller (NIC) to a VPC-type ECS instance by specifying parameters such as NetworkInterfaceId, InstanceId, and NetworkCardIndex.
+   * Invokes the AttachNetworkInterface operation and attaches an Elastic Network Interface (ENI) to a VPC-connected ECS instance by specifying parameters such as NetworkInterfaceId, InstanceId, and NetworkCardIndex.
    * 
    * @remarks
-   * Take note of the following items when you call this operation:
-   * - The Elastic Network Interface (ENI) network interface controller (NIC) must be in the **active** (`Available`) state. An Elastic Network Interface (ENI) network interface controller (NIC) can be attached to only one instance in the same zone and VPC at a time.
-   * - The instance must be in the Running or Stopped state. Instances of certain instance types must be in the Stopped state when an Elastic Network Interface (ENI) network interface controller (NIC) is attached. For more information, see the "ECS instance types that require the instance to be stopped" section in [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/58503.html).
-   *     > If the instance was last started before April 1, 2018, including but not limited to starting a newly purchased instance, restarting, or rebooting, you must invoke the RebootInstance operation in advance to restart the instance that has been continuously running. Otherwise, the Elastic Network Interface (ENI) network interface controller (NIC) cannot be attached.
-   * - An instance can have multiple Elastic Network Interface (ENI) network interface controller (NIC) attached at the same time. For more information, see [Elastic Network Interface (ENI) network interface controller (NIC) overview](https://help.aliyun.com/document_detail/58496.html).
+   * When you call this operation, note the following items:
+   * - The Elastic Network Interface (ENI) must be in the **active** (`Available`) state. An Elastic Network Interface (ENI) can be attached to only one instance in the same zone and VPC at a time.
+   * - The instance must be in the Running or Stopped state. Instances of certain instance types must be in the Stopped state when you attach an Elastic Network Interface (ENI). For more information, see the "ECS instance types that require the instance to be stopped" section in [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/58503.html).
+   *     > If the instance was last started before April 1, 2018 (including but not limited to starting a newly purchased instance, restarting, or rebooting), you must invoke the RebootInstance operation to restart the instance that has been kept in the Running state. Otherwise, the Elastic Network Interface (ENI) cannot be attached.
+   * - You can attach multiple Elastic Network Interfaces (ENIs) to an instance at the same time. For more information, see [Elastic Network Interface (ENI) overview](https://help.aliyun.com/document_detail/58496.html).
    *   
-   * - The vSwitch to which the Elastic Network Interface (ENI) network interface controller (NIC) belongs must be in the same zone (active) and VPC as the vSwitch to which the instance belongs.
+   * - The vSwitch to which the Elastic Network Interface (ENI) belongs must be in the same zone and VPC as the vSwitch to which the instance belongs.
    * - This operation is asynchronous. After you invoke the operation successfully, you can query the Elastic Network Interface (ENI) status or listen for network interface controller (NIC) operation events to obtain the operation result. The Elastic Network Interface (ENI) state machine is shown in the following figure:
    * ![](https://static-aliyun-doc.oss-cn-hangzhou.aliyuncs.com/file-manage-files/zh-CN/20221124/esgu/AttachNetworkInterface.jpg)
-   *     - Attaching indicates that you send the request to attach the Elastic Network Interface (ENI) successfully, and the Elastic Network Interface (ENI) is being attached to the ECS instance.
+   *     - Attaching indicates that the system sends the request to attach the Elastic Network Interface (ENI) successfully and the Elastic Network Interface (ENI) is being attached to the ECS instance.
    *     - InUse indicates that the Elastic Network Interface (ENI) is attached to the ECS instance.
    *     - Available indicates that the Elastic Network Interface (ENI) failed to be attached to the ECS instance.
-   * **For details about examples on how to invoke the operation**, see [Attach an Elastic Network Interface (ENI) network interface controller (NIC)](https://help.aliyun.com/document_detail/471550.html).
+   * **For details about invoke examples, see** [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/471550.html).
    * 
    * @param request - AttachNetworkInterfaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1551,22 +1551,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the AttachNetworkInterface operation to attach an Elastic Network Interface (ENI) network interface controller (NIC) to a VPC-type ECS instance by specifying parameters such as NetworkInterfaceId, InstanceId, and NetworkCardIndex.
+   * Invokes the AttachNetworkInterface operation and attaches an Elastic Network Interface (ENI) to a VPC-connected ECS instance by specifying parameters such as NetworkInterfaceId, InstanceId, and NetworkCardIndex.
    * 
    * @remarks
-   * Take note of the following items when you call this operation:
-   * - The Elastic Network Interface (ENI) network interface controller (NIC) must be in the **active** (`Available`) state. An Elastic Network Interface (ENI) network interface controller (NIC) can be attached to only one instance in the same zone and VPC at a time.
-   * - The instance must be in the Running or Stopped state. Instances of certain instance types must be in the Stopped state when an Elastic Network Interface (ENI) network interface controller (NIC) is attached. For more information, see the "ECS instance types that require the instance to be stopped" section in [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/58503.html).
-   *     > If the instance was last started before April 1, 2018, including but not limited to starting a newly purchased instance, restarting, or rebooting, you must invoke the RebootInstance operation in advance to restart the instance that has been continuously running. Otherwise, the Elastic Network Interface (ENI) network interface controller (NIC) cannot be attached.
-   * - An instance can have multiple Elastic Network Interface (ENI) network interface controller (NIC) attached at the same time. For more information, see [Elastic Network Interface (ENI) network interface controller (NIC) overview](https://help.aliyun.com/document_detail/58496.html).
+   * When you call this operation, note the following items:
+   * - The Elastic Network Interface (ENI) must be in the **active** (`Available`) state. An Elastic Network Interface (ENI) can be attached to only one instance in the same zone and VPC at a time.
+   * - The instance must be in the Running or Stopped state. Instances of certain instance types must be in the Stopped state when you attach an Elastic Network Interface (ENI). For more information, see the "ECS instance types that require the instance to be stopped" section in [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/58503.html).
+   *     > If the instance was last started before April 1, 2018 (including but not limited to starting a newly purchased instance, restarting, or rebooting), you must invoke the RebootInstance operation to restart the instance that has been kept in the Running state. Otherwise, the Elastic Network Interface (ENI) cannot be attached.
+   * - You can attach multiple Elastic Network Interfaces (ENIs) to an instance at the same time. For more information, see [Elastic Network Interface (ENI) overview](https://help.aliyun.com/document_detail/58496.html).
    *   
-   * - The vSwitch to which the Elastic Network Interface (ENI) network interface controller (NIC) belongs must be in the same zone (active) and VPC as the vSwitch to which the instance belongs.
+   * - The vSwitch to which the Elastic Network Interface (ENI) belongs must be in the same zone and VPC as the vSwitch to which the instance belongs.
    * - This operation is asynchronous. After you invoke the operation successfully, you can query the Elastic Network Interface (ENI) status or listen for network interface controller (NIC) operation events to obtain the operation result. The Elastic Network Interface (ENI) state machine is shown in the following figure:
    * ![](https://static-aliyun-doc.oss-cn-hangzhou.aliyuncs.com/file-manage-files/zh-CN/20221124/esgu/AttachNetworkInterface.jpg)
-   *     - Attaching indicates that you send the request to attach the Elastic Network Interface (ENI) successfully, and the Elastic Network Interface (ENI) is being attached to the ECS instance.
+   *     - Attaching indicates that the system sends the request to attach the Elastic Network Interface (ENI) successfully and the Elastic Network Interface (ENI) is being attached to the ECS instance.
    *     - InUse indicates that the Elastic Network Interface (ENI) is attached to the ECS instance.
    *     - Available indicates that the Elastic Network Interface (ENI) failed to be attached to the ECS instance.
-   * **For details about examples on how to invoke the operation**, see [Attach an Elastic Network Interface (ENI) network interface controller (NIC)](https://help.aliyun.com/document_detail/471550.html).
+   * **For details about invoke examples, see** [Attach an Elastic Network Interface (ENI)](https://help.aliyun.com/document_detail/471550.html).
    * 
    * @param request - AttachNetworkInterfaceRequest
    * @returns AttachNetworkInterfaceResponse
@@ -1577,48 +1577,48 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more inbound rules to a security group. This operation allows you to specify inbound access permissions for a security group to allow or deny inbound traffic from other devices to instances in the security group, which implements fine-grained network access control.
+   * Adds one or more inbound rules to a security group. You can use this operation to specify inbound access permissions for a security group, allowing or denying inbound traffic from other devices to instances within the security group for fine-grained network access control.
    * 
    * @remarks
    * ### Before you begin
-   * - **Quota limit:** The total number of rules (including inbound and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about specific limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
-   * - **Priority settings:** The priority of an inbound rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, rules that deny access (drop) take precedence.
+   * - **Quota limit:** The total number of security group rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
+   * - **Priority settings:** The priority of an inbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, the rule that denies access (drop) takes precedence.
    * ### Precautions
    * If the specified security group rule already exists, the call succeeds but no new rule is added.
    * ### Rule definition
-   * To define an inbound rule, you must specify the following parameters:
+   * Required parameters for defining an inbound security group rule:
    * - Source settings: Specify one of the following parameters: SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
    * - Destination port range: PortRange.
    * - Protocol type: IpProtocol.
    * - Access policy: Policy.
-   * > Advanced security groups do not support authorization of access from other security groups. A basic security group supports authorization of up to 20 security groups.
+   * > Advanced security groups do not support authorization for access from other security groups. A basic security group supports authorization for up to 20 security groups.
    * ### Request examples
    * Assume that you want to add several inbound rules with different sources to a specified security group in the China (Hangzhou) region:
    *   - Add access permissions for a specified IP address range.
-   *     ```json
-   *     "RegionId":"cn-hangzhou", // Specify the region.
-   *     "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group.
+   *     ```
+   *     "RegionId":"cn-hangzhou", // Set the region ID.
+   *     "SecurityGroupId":"sg-bp67acfmxazb4p****", // Set the security group ID.
    *     "Permissions":[
    *          {
-   *            "SourceCidrIp":"10.0.0.0/8", // Specify the source IPv4 address.
-   *            "PortRange":"22/22", // Specify the port range.
-   *            "IpProtocol":"TCP", // Specify the protocol type.
-   *            "Policy":"Accept" // Specify the access policy.
+   *            "SourceCidrIp":"10.0.0.0/8", // Set the source IPv4 address.
+   *            "PortRange":"22/22", // Set the port range.
+   *            "IpProtocol":"TCP", // Set the protocol type.
+   *            "Policy":"Accept" // Set the access policy.
    *          }
    *     ]
    *     ```
    *   - Add access permissions for another security group and a prefix list.
-   *     ```json
+   *     ```
    *     "RegionId":"cn-hangzhou",
    *     "SecurityGroupId":"sg-bp67acfmxazb4p****",
    *     "Permissions":[
    *          {
-   *            "SourceGroupId":"sg-bp17vs63txqxbd****", // Specify the source security group.
+   *            "SourceGroupId":"sg-bp17vs63txqxbd****", // Set the source security group ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
    *          },{
-   *            "SourcePrefixListId":"pl-x1j1k5ykzqlixdcy****", // Specify the source prefix list.
+   *            "SourcePrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the source prefix list ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
@@ -1759,48 +1759,48 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more inbound rules to a security group. This operation allows you to specify inbound access permissions for a security group to allow or deny inbound traffic from other devices to instances in the security group, which implements fine-grained network access control.
+   * Adds one or more inbound rules to a security group. You can use this operation to specify inbound access permissions for a security group, allowing or denying inbound traffic from other devices to instances within the security group for fine-grained network access control.
    * 
    * @remarks
    * ### Before you begin
-   * - **Quota limit:** The total number of rules (including inbound and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about specific limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
-   * - **Priority settings:** The priority of an inbound rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, rules that deny access (drop) take precedence.
+   * - **Quota limit:** The total number of security group rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
+   * - **Priority settings:** The priority of an inbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, the rule that denies access (drop) takes precedence.
    * ### Precautions
    * If the specified security group rule already exists, the call succeeds but no new rule is added.
    * ### Rule definition
-   * To define an inbound rule, you must specify the following parameters:
+   * Required parameters for defining an inbound security group rule:
    * - Source settings: Specify one of the following parameters: SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
    * - Destination port range: PortRange.
    * - Protocol type: IpProtocol.
    * - Access policy: Policy.
-   * > Advanced security groups do not support authorization of access from other security groups. A basic security group supports authorization of up to 20 security groups.
+   * > Advanced security groups do not support authorization for access from other security groups. A basic security group supports authorization for up to 20 security groups.
    * ### Request examples
    * Assume that you want to add several inbound rules with different sources to a specified security group in the China (Hangzhou) region:
    *   - Add access permissions for a specified IP address range.
-   *     ```json
-   *     "RegionId":"cn-hangzhou", // Specify the region.
-   *     "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group.
+   *     ```
+   *     "RegionId":"cn-hangzhou", // Set the region ID.
+   *     "SecurityGroupId":"sg-bp67acfmxazb4p****", // Set the security group ID.
    *     "Permissions":[
    *          {
-   *            "SourceCidrIp":"10.0.0.0/8", // Specify the source IPv4 address.
-   *            "PortRange":"22/22", // Specify the port range.
-   *            "IpProtocol":"TCP", // Specify the protocol type.
-   *            "Policy":"Accept" // Specify the access policy.
+   *            "SourceCidrIp":"10.0.0.0/8", // Set the source IPv4 address.
+   *            "PortRange":"22/22", // Set the port range.
+   *            "IpProtocol":"TCP", // Set the protocol type.
+   *            "Policy":"Accept" // Set the access policy.
    *          }
    *     ]
    *     ```
    *   - Add access permissions for another security group and a prefix list.
-   *     ```json
+   *     ```
    *     "RegionId":"cn-hangzhou",
    *     "SecurityGroupId":"sg-bp67acfmxazb4p****",
    *     "Permissions":[
    *          {
-   *            "SourceGroupId":"sg-bp17vs63txqxbd****", // Specify the source security group.
+   *            "SourceGroupId":"sg-bp17vs63txqxbd****", // Set the source security group ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
    *          },{
-   *            "SourcePrefixListId":"pl-x1j1k5ykzqlixdcy****", // Specify the source prefix list.
+   *            "SourcePrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the source prefix list ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
@@ -1817,27 +1817,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more outbound security group rules. This operation allows you to specify outbound access permissions for a security group, permitting or denying instances in the security group from sending outbound traffic to other devices for fine-grained network access control.
+   * Adds one or more outbound rules to a security group. You can use this operation to specify outbound access permissions for a security group to allow or deny instances in the security group from sending outbound traffic to other devices. This enables fine-grained control over network access.
    * 
    * @remarks
    * ### Before you begin
-   * - **Quota limit:** The total number of rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about the limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
-   * - **Priority settings:** The priority of an outbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. If multiple security group rules have the same priority, the deny (drop) rule takes precedence.
+   * - **Quota limits:** The total number of rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about specific limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
+   * - **Priority settings:** The priority of an outbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, rules that deny access (drop) take precedence.
    * ### Precautions
    * If the specified security group rule already exists, the call succeeds but no new rule is added.
    * ### Rule definition
-   * To define an outbound security group rule, you must specify the following parameters:
-   * - Destination settings: Specify one of the following parameters: DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
+   * Parameters required to define an outbound rule:
+   * - Destination settings: Select one of DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
    * - Destination port range: PortRange.
    * - Protocol type: IpProtocol.
    * - Access policy: Policy.
-   * > Advanced security groups do not support authorization for other security groups. A basic security group supports authorization for up to 20 security groups.
-   * ### Request examples
+   * > Advanced security groups do not support authorization for other security groups. Basic security groups support authorization for a maximum of 20 security groups.
+   * ### Sample requests
    * Assume that you want to add several outbound rules with different destinations to a specified security group in the China (Hangzhou) region:
    *   - Add access permissions for a specified IP address range.
    *     ```
-   *     "RegionId":"cn-hangzhou",  // Set the region.
-   *     "SecurityGroupId":"sg-bp17vs63txqxbds9***", // Set the security group.
+   *     "RegionId":"cn-hangzhou",  // Set the region ID.
+   *     "SecurityGroupId":"sg-bp17vs63txqxbds9***", // Set the security group ID.
    *     "Permissions":[
    *          {
    *            "DestCidrIp":"10.0.0.0/8", // Set the destination IPv4 address.
@@ -1853,12 +1853,12 @@ export default class Client extends OpenApi {
    *     "SecurityGroupId":"sg-bp17vs63txqxbds9***",
    *     "Permissions":[
    *          {
-   *            "DestGroupId":"sg-bp67acfmxazb4pi***", // Set the destination security group.
+   *            "DestGroupId":"sg-bp67acfmxazb4pi***", // Set the destination security group ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
    *          },{
-   *            "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the destination prefix list.
+   *            "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the destination prefix list ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
@@ -1999,27 +1999,27 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds one or more outbound security group rules. This operation allows you to specify outbound access permissions for a security group, permitting or denying instances in the security group from sending outbound traffic to other devices for fine-grained network access control.
+   * Adds one or more outbound rules to a security group. You can use this operation to specify outbound access permissions for a security group to allow or deny instances in the security group from sending outbound traffic to other devices. This enables fine-grained control over network access.
    * 
    * @remarks
    * ### Before you begin
-   * - **Quota limit:** The total number of rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about the limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
-   * - **Priority settings:** The priority of an outbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. If multiple security group rules have the same priority, the deny (drop) rule takes precedence.
+   * - **Quota limits:** The total number of rules (including inbound rules and outbound rules) in all security groups associated with a single Elastic Network Interface (ENI) cannot exceed 1,000. For more information about specific limits, see [Security group limits](~~25412#SecurityGroupQuota1~~).  
+   * - **Priority settings:** The priority of an outbound security group rule ranges from 1 to 100. A smaller value indicates a higher priority. For security group rules with the same priority, rules that deny access (drop) take precedence.
    * ### Precautions
    * If the specified security group rule already exists, the call succeeds but no new rule is added.
    * ### Rule definition
-   * To define an outbound security group rule, you must specify the following parameters:
-   * - Destination settings: Specify one of the following parameters: DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
+   * Parameters required to define an outbound rule:
+   * - Destination settings: Select one of DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
    * - Destination port range: PortRange.
    * - Protocol type: IpProtocol.
    * - Access policy: Policy.
-   * > Advanced security groups do not support authorization for other security groups. A basic security group supports authorization for up to 20 security groups.
-   * ### Request examples
+   * > Advanced security groups do not support authorization for other security groups. Basic security groups support authorization for a maximum of 20 security groups.
+   * ### Sample requests
    * Assume that you want to add several outbound rules with different destinations to a specified security group in the China (Hangzhou) region:
    *   - Add access permissions for a specified IP address range.
    *     ```
-   *     "RegionId":"cn-hangzhou",  // Set the region.
-   *     "SecurityGroupId":"sg-bp17vs63txqxbds9***", // Set the security group.
+   *     "RegionId":"cn-hangzhou",  // Set the region ID.
+   *     "SecurityGroupId":"sg-bp17vs63txqxbds9***", // Set the security group ID.
    *     "Permissions":[
    *          {
    *            "DestCidrIp":"10.0.0.0/8", // Set the destination IPv4 address.
@@ -2035,12 +2035,12 @@ export default class Client extends OpenApi {
    *     "SecurityGroupId":"sg-bp17vs63txqxbds9***",
    *     "Permissions":[
    *          {
-   *            "DestGroupId":"sg-bp67acfmxazb4pi***", // Set the destination security group.
+   *            "DestGroupId":"sg-bp67acfmxazb4pi***", // Set the destination security group ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
    *          },{
-   *            "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the destination prefix list.
+   *            "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Set the destination prefix list ID.
    *            "PortRange":"22/22",
    *            "IpProtocol":"TCP",
    *            "Policy":"Drop"
@@ -2466,29 +2466,29 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clones a cloud disk to quickly create a new cloud disk with the same data as the source disk in the same zone. The cloned disk supports custom capacity, disk type, and encryption attributes. After the disk is attached to an instance, you can use it to quickly replicate business data or horizontally scale services.
+   * Clones a cloud disk to quickly create a new cloud disk with the same data as the source disk in the same zone. The cloned disk supports custom capacity, disk type, and encryption attributes. After being attached to an instance, the cloned disk enables rapid replication of business data or horizontal scaling of services.
    * 
    * @remarks
    * > The cloud disk cloning feature itself is free of charge, but the new cloud disk generated by cloning is billed according to the block storage billing rules. The billable items of a cloud disk vary by type and include disk capacity fees, provisioned performance fees, and performance burst fees. Except for performance burst fees, which are billed after a burst occurs, all other fees are billed immediately after the disk is created, regardless of whether it is attached to an instance.
    * ### Usage
-   * - This operation is asynchronous. After the call is successful, use the taskGroupId parameter and call the DescribeTasks operation to obtain the execution result.
-   * ### Features
-   * - Cloning only supports creating a new cloud disk directly from an enterprise SSD series cloud disk (cloud_essd, cloud_auto, cloud_essd_entry, or cloud_regional_disk_auto). The cloned new cloud disk only supports enterprise SSD series disk types.
-   *   - A non-zone-redundant cloud disk can only be cloned to a non-zone-redundant type, and a zone-redundant cloud disk can only be cloned to a zone-redundant type.
-   *   - Local disks and elastic ephemeral disks cannot be cloned or used as source disks for cloning.
-   * - You can specify the type and performance level of the new cloud disk.
-   * - You can specify the capacity of the new cloud disk, but the capacity of the new cloud disk must be greater than or equal to that of the source cloud disk.
-   * - You can configure provisioned performance and performance burst for the new cloud disk, provided that the target disk type supports these attributes.
-   * - You can enable encryption and change the encryption key for the new cloud disk. If the source cloud disk is encrypted, you cannot clone it into an unencrypted cloud disk, but you can change the encryption key.
-   * - You can use a subscription cloud disk as the source cloud disk. Even if the subscription cloud disk has expired, it can still be used as the source cloud disk.
-   * - The cloned new cloud disk does not support re-initialization.
-   * - Cloning does not support storage sets or dedicated storage clusters. However, disks in these sets or clusters can be used as the source cloud disk, and the cloned disk will not belong to the storage set or dedicated storage cluster.
-   * - Source cloud disk status restrictions:
-   *   - The source cloud disk is in the In Use state, and the corresponding instance status is Running or Stopped.
-   *   - The source cloud disk is in the Unattached state, and the disk has been attached before.
-   *   - Disks that are undergoing Upgrade/Downgrade cannot be used as the source cloud disk.
-   *   - Disks that are undergoing scale-out cannot be used as the source cloud disk.
-   * - Cloud disk cloning is not supported in instance hibernation scenarios. That is, if a disk is attached to a hibernated instance, it cannot be used as the source cloud disk.
+   * - This operation is asynchronous. After the call succeeds, use the TaskGroupId parameter and call the DescribeTasks operation to query the execution result.
+   * ### Features and attributes
+   * - Cloning only supports creating a `new cloud disk` directly from the full range of ESSD disks (cloud_essd, cloud_auto, cloud_essd_entry, and cloud_regional_disk_auto). The cloned `new cloud disk` only supports the full range of ESSD disk types.
+   *   - Non-zone-redundant cloud disks can only be cloned to non-zone-redundant types, and zone-redundant cloud disks can only be cloned to zone-redundant cloud disks.
+   *   - Local disks and elastic ephemeral disks cannot be cloned, nor can they be used as source disks for cloning.
+   * - You can specify the type and performance level of the `new cloud disk` during cloning.
+   * - You can specify the capacity of the `new cloud disk` during cloning, but the capacity of the new cloud disk must be greater than or equal to that of the `source cloud disk`.
+   * - You can configure provisioned performance and performance burst for the `new cloud disk` during cloning, provided that the target disk type supports these features.
+   * - You can enable encryption and change the encryption key for the `new cloud disk` during cloning. If the `source cloud disk` is encrypted, you cannot clone it into an unencrypted cloud disk, but you can change the encryption key.
+   * - You can use a subscription cloud disk as the `source cloud disk` for cloning. Even if the subscription cloud disk has expired, it can still be used as the `source cloud disk`.
+   * - The cloned `new cloud disk` does not support re-initialization.
+   * - Cloning does not support storage sets or dedicated storage clusters. However, disks in these sets or clusters can be used as the `source cloud disk`, and the cloned disk will not belong to the storage set or dedicated storage cluster.
+   * - Status limits for the `source cloud disk`:
+   *   - The `source cloud disk` is in the In Use state, and the corresponding instance status is Running or Stopped.
+   *   - The `source cloud disk` is in the Available state, and the disk has been attached before.
+   *   - Disks undergoing Upgrade/Downgrade cannot be used as the `source cloud disk`.
+   *   - Disks undergoing scale-out cannot be used as the `source cloud disk`.
+   * - Cloud disk cloning is not supported in instance hibernation scenarios. That is, if a disk is attached to a hibernated instance, it cannot be used as the `source cloud disk`.
    * 
    * @param request - CloneDisksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2595,29 +2595,29 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Clones a cloud disk to quickly create a new cloud disk with the same data as the source disk in the same zone. The cloned disk supports custom capacity, disk type, and encryption attributes. After the disk is attached to an instance, you can use it to quickly replicate business data or horizontally scale services.
+   * Clones a cloud disk to quickly create a new cloud disk with the same data as the source disk in the same zone. The cloned disk supports custom capacity, disk type, and encryption attributes. After being attached to an instance, the cloned disk enables rapid replication of business data or horizontal scaling of services.
    * 
    * @remarks
    * > The cloud disk cloning feature itself is free of charge, but the new cloud disk generated by cloning is billed according to the block storage billing rules. The billable items of a cloud disk vary by type and include disk capacity fees, provisioned performance fees, and performance burst fees. Except for performance burst fees, which are billed after a burst occurs, all other fees are billed immediately after the disk is created, regardless of whether it is attached to an instance.
    * ### Usage
-   * - This operation is asynchronous. After the call is successful, use the taskGroupId parameter and call the DescribeTasks operation to obtain the execution result.
-   * ### Features
-   * - Cloning only supports creating a new cloud disk directly from an enterprise SSD series cloud disk (cloud_essd, cloud_auto, cloud_essd_entry, or cloud_regional_disk_auto). The cloned new cloud disk only supports enterprise SSD series disk types.
-   *   - A non-zone-redundant cloud disk can only be cloned to a non-zone-redundant type, and a zone-redundant cloud disk can only be cloned to a zone-redundant type.
-   *   - Local disks and elastic ephemeral disks cannot be cloned or used as source disks for cloning.
-   * - You can specify the type and performance level of the new cloud disk.
-   * - You can specify the capacity of the new cloud disk, but the capacity of the new cloud disk must be greater than or equal to that of the source cloud disk.
-   * - You can configure provisioned performance and performance burst for the new cloud disk, provided that the target disk type supports these attributes.
-   * - You can enable encryption and change the encryption key for the new cloud disk. If the source cloud disk is encrypted, you cannot clone it into an unencrypted cloud disk, but you can change the encryption key.
-   * - You can use a subscription cloud disk as the source cloud disk. Even if the subscription cloud disk has expired, it can still be used as the source cloud disk.
-   * - The cloned new cloud disk does not support re-initialization.
-   * - Cloning does not support storage sets or dedicated storage clusters. However, disks in these sets or clusters can be used as the source cloud disk, and the cloned disk will not belong to the storage set or dedicated storage cluster.
-   * - Source cloud disk status restrictions:
-   *   - The source cloud disk is in the In Use state, and the corresponding instance status is Running or Stopped.
-   *   - The source cloud disk is in the Unattached state, and the disk has been attached before.
-   *   - Disks that are undergoing Upgrade/Downgrade cannot be used as the source cloud disk.
-   *   - Disks that are undergoing scale-out cannot be used as the source cloud disk.
-   * - Cloud disk cloning is not supported in instance hibernation scenarios. That is, if a disk is attached to a hibernated instance, it cannot be used as the source cloud disk.
+   * - This operation is asynchronous. After the call succeeds, use the TaskGroupId parameter and call the DescribeTasks operation to query the execution result.
+   * ### Features and attributes
+   * - Cloning only supports creating a `new cloud disk` directly from the full range of ESSD disks (cloud_essd, cloud_auto, cloud_essd_entry, and cloud_regional_disk_auto). The cloned `new cloud disk` only supports the full range of ESSD disk types.
+   *   - Non-zone-redundant cloud disks can only be cloned to non-zone-redundant types, and zone-redundant cloud disks can only be cloned to zone-redundant cloud disks.
+   *   - Local disks and elastic ephemeral disks cannot be cloned, nor can they be used as source disks for cloning.
+   * - You can specify the type and performance level of the `new cloud disk` during cloning.
+   * - You can specify the capacity of the `new cloud disk` during cloning, but the capacity of the new cloud disk must be greater than or equal to that of the `source cloud disk`.
+   * - You can configure provisioned performance and performance burst for the `new cloud disk` during cloning, provided that the target disk type supports these features.
+   * - You can enable encryption and change the encryption key for the `new cloud disk` during cloning. If the `source cloud disk` is encrypted, you cannot clone it into an unencrypted cloud disk, but you can change the encryption key.
+   * - You can use a subscription cloud disk as the `source cloud disk` for cloning. Even if the subscription cloud disk has expired, it can still be used as the `source cloud disk`.
+   * - The cloned `new cloud disk` does not support re-initialization.
+   * - Cloning does not support storage sets or dedicated storage clusters. However, disks in these sets or clusters can be used as the `source cloud disk`, and the cloned disk will not belong to the storage set or dedicated storage cluster.
+   * - Status limits for the `source cloud disk`:
+   *   - The `source cloud disk` is in the In Use state, and the corresponding instance status is Running or Stopped.
+   *   - The `source cloud disk` is in the Available state, and the disk has been attached before.
+   *   - Disks undergoing Upgrade/Downgrade cannot be used as the `source cloud disk`.
+   *   - Disks undergoing scale-out cannot be used as the `source cloud disk`.
+   * - Cloud disk cloning is not supported in instance hibernation scenarios. That is, if a disk is attached to a hibernated instance, it cannot be used as the `source cloud disk`.
    * 
    * @param request - CloneDisksRequest
    * @returns CloneDisksResponse
@@ -2775,13 +2775,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can use the copied image to create an ECS instance by calling the RunInstances operation, or replace the system cloud disk of an instance by calling the ReplaceSystemDisk operation in the destination region. 
+   * You can use the copied image to create an ECS instance by calling the RunInstances operation, or replace the system disk of an instance by calling the ReplaceSystemDisk operation in the destination region. 
    * When you call this operation, take note of the following items:
    * - The custom image must be in the Available state.  
-   * - If the image is a custom image under your account, you can copy it across regions. If the image is shared by another account, you can only copy it within the same region. 
+   * - If the image is a custom image within your account, you can copy it across regions. If the image is shared by another account, you can only copy it within the same region. 
    * - During the image copy process, you cannot directly delete the image that is being copied by calling the [DeleteImage](https://help.aliyun.com/document_detail/25537.html) operation. However, you can delete the image by canceling the copy task by calling the [CancelCopyImage](https://help.aliyun.com/document_detail/25539.html) operation.  
    * - A maximum of five image copy tasks can run concurrently in the same region. Other tasks must wait in queue until one of the running tasks is completed.
-   * - You can use the ResourceGroupId parameter to specify the resource group to which the copied image belongs. If you do not specify the ResourceGroupId parameter, the copied image belongs to the default resource group.
+   * - You can use the `ResourceGroupId` parameter to specify the resource group to which the copied image belongs. If you do not specify the `ResourceGroupId` parameter, the copied image belongs to the default resource group.
    * 
    * @param request - CopyImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2876,13 +2876,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can use the copied image to create an ECS instance by calling the RunInstances operation, or replace the system cloud disk of an instance by calling the ReplaceSystemDisk operation in the destination region. 
+   * You can use the copied image to create an ECS instance by calling the RunInstances operation, or replace the system disk of an instance by calling the ReplaceSystemDisk operation in the destination region. 
    * When you call this operation, take note of the following items:
    * - The custom image must be in the Available state.  
-   * - If the image is a custom image under your account, you can copy it across regions. If the image is shared by another account, you can only copy it within the same region. 
+   * - If the image is a custom image within your account, you can copy it across regions. If the image is shared by another account, you can only copy it within the same region. 
    * - During the image copy process, you cannot directly delete the image that is being copied by calling the [DeleteImage](https://help.aliyun.com/document_detail/25537.html) operation. However, you can delete the image by canceling the copy task by calling the [CancelCopyImage](https://help.aliyun.com/document_detail/25539.html) operation.  
    * - A maximum of five image copy tasks can run concurrently in the same region. Other tasks must wait in queue until one of the running tasks is completed.
-   * - You can use the ResourceGroupId parameter to specify the resource group to which the copied image belongs. If you do not specify the ResourceGroupId parameter, the copied image belongs to the default resource group.
+   * - You can use the `ResourceGroupId` parameter to specify the resource group to which the copied image belongs. If you do not specify the `ResourceGroupId` parameter, the copied image belongs to the default resource group.
    * 
    * @param request - CopyImageRequest
    * @returns CopyImageResponse
@@ -2897,7 +2897,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, note the following items:
-   * - The new snapshot cannot be used to roll back the cloud disk associated with the source snapshot.
+   * - You cannot use the new snapshot to roll back the cloud disk from which the source snapshot was created.
    * - You cannot copy local snapshots.
    * 
    * @param request - CopySnapshotRequest
@@ -2993,7 +2993,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, note the following items:
-   * - The new snapshot cannot be used to roll back the cloud disk associated with the source snapshot.
+   * - You cannot use the new snapshot to roll back the cloud disk from which the source snapshot was created.
    * - You cannot copy local snapshots.
    * 
    * @param request - CopySnapshotRequest
@@ -3134,10 +3134,10 @@ export default class Client extends OpenApi {
    * Creates an auto provisioning group.
    * 
    * @remarks
-   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across Billable methods, zones, and instance family. For more information, see [Use the auto provisioning group API to create ECS instances in batches](https://help.aliyun.com/document_detail/200772.html).
-   * - Auto provisioning uses auto provisioning groups as the carrier for scheduling and maintenance of compute resources. You can use auto provisioning groups to provide stable computing power and mitigate the instability caused by the revoke mechanism of spot instances.
-   * - The auto provisioning feature is free of charge. However, you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
-   * - If you specify both a launch template (LaunchTemplateId) and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.
+   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
+   * - Auto provisioning uses auto provisioning groups to schedule and maintain compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the release mechanism of spot instances.
+   * - Auto provisioning is a free feature, but you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - If you specify both a launch template (`LaunchTemplateId`) and launch configuration information (`LaunchConfiguration.*`), the system preferentially uses the launch template.
    * 
    * @param tmpReq - CreateAutoProvisioningGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3321,10 +3321,10 @@ export default class Client extends OpenApi {
    * Creates an auto provisioning group.
    * 
    * @remarks
-   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across Billable methods, zones, and instance family. For more information, see [Use the auto provisioning group API to create ECS instances in batches](https://help.aliyun.com/document_detail/200772.html).
-   * - Auto provisioning uses auto provisioning groups as the carrier for scheduling and maintenance of compute resources. You can use auto provisioning groups to provide stable computing power and mitigate the instability caused by the revoke mechanism of spot instances.
-   * - The auto provisioning feature is free of charge. However, you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
-   * - If you specify both a launch template (LaunchTemplateId) and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.
+   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
+   * - Auto provisioning uses auto provisioning groups to schedule and maintain compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the release mechanism of spot instances.
+   * - Auto provisioning is a free feature, but you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - If you specify both a launch template (`LaunchTemplateId`) and launch configuration information (`LaunchConfiguration.*`), the system preferentially uses the launch template.
    * 
    * @param request - CreateAutoProvisioningGroupRequest
    * @returns CreateAutoProvisioningGroupResponse
@@ -3335,14 +3335,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an automatic snapshot policy in a specified region. The policy specifies the repetition cycle, retention period, and cross-region backup settings to create snapshot backups for system disks or data disks.
+   * Creates an automatic snapshot policy in a specified region. You can specify the repetition cycle, retention period, and cross-region backup settings to create snapshot backups for system disks or data disks.
    * 
    * @remarks
    * Before calling this operation, carefully read [Create an automatic snapshot policy](https://help.aliyun.com/document_detail/127767.html).
-   * Note the following when you call this operation:
-   * - An Alibaba Cloud account can create up to 100 automatic snapshot policies in a region. When the number of automatic snapshots for a disk reaches the quota limit, the system deletes the earliest automatic snapshot created by the automatic snapshot policy when creating a new snapshot task.
-   * - The system does not execute the automatic snapshot policy when an ECS instance has a stop or restart task.
-   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the destination service key by default. For precautions about cross-region snapshot replication, see [Copy a snapshot](https://help.aliyun.com/document_detail/159441.html).
+   * Take note of the following items when calling this operation:
+   * - An Alibaba Cloud account can create up to 100 automatic snapshot policies in a region. When the number of automatic snapshots for a disk reaches the quota limit, the system deletes the earliest automatic snapshot generated by the automatic snapshot policy when creating a new snapshot task.
+   * - The system does not execute automatic snapshot policies when an ECS instance has a stop or restart task.
+   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the destination service key by default. For precautions on cross-region snapshot replication, see [Copy a snapshot](https://help.aliyun.com/document_detail/159441.html).
    * After creating an automatic snapshot policy, you must call [ApplyAutoSnapshotPolicy](https://help.aliyun.com/document_detail/25531.html) to apply the policy to the target disk. To modify the automatic snapshot policy, call [ModifyAutoSnapshotPolicyEx](https://help.aliyun.com/document_detail/25529.html).
    * 
    * @param request - CreateAutoSnapshotPolicyRequest
@@ -3438,14 +3438,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an automatic snapshot policy in a specified region. The policy specifies the repetition cycle, retention period, and cross-region backup settings to create snapshot backups for system disks or data disks.
+   * Creates an automatic snapshot policy in a specified region. You can specify the repetition cycle, retention period, and cross-region backup settings to create snapshot backups for system disks or data disks.
    * 
    * @remarks
    * Before calling this operation, carefully read [Create an automatic snapshot policy](https://help.aliyun.com/document_detail/127767.html).
-   * Note the following when you call this operation:
-   * - An Alibaba Cloud account can create up to 100 automatic snapshot policies in a region. When the number of automatic snapshots for a disk reaches the quota limit, the system deletes the earliest automatic snapshot created by the automatic snapshot policy when creating a new snapshot task.
-   * - The system does not execute the automatic snapshot policy when an ECS instance has a stop or restart task.
-   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the destination service key by default. For precautions about cross-region snapshot replication, see [Copy a snapshot](https://help.aliyun.com/document_detail/159441.html).
+   * Take note of the following items when calling this operation:
+   * - An Alibaba Cloud account can create up to 100 automatic snapshot policies in a region. When the number of automatic snapshots for a disk reaches the quota limit, the system deletes the earliest automatic snapshot generated by the automatic snapshot policy when creating a new snapshot task.
+   * - The system does not execute automatic snapshot policies when an ECS instance has a stop or restart task.
+   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the destination service key by default. For precautions on cross-region snapshot replication, see [Copy a snapshot](https://help.aliyun.com/document_detail/159441.html).
    * After creating an automatic snapshot policy, you must call [ApplyAutoSnapshotPolicy](https://help.aliyun.com/document_detail/25531.html) to apply the policy to the target disk. To modify the automatic snapshot policy, call [ModifyAutoSnapshotPolicyEx](https://help.aliyun.com/document_detail/25529.html).
    * 
    * @param request - CreateAutoSnapshotPolicyRequest
@@ -3457,16 +3457,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a capacity reservation by specifying the instance type, total number of instances, effective mode, and zone.
+   * Creates a capacity reservation by specifying the instance type, total number of instances, activation mode, and zone.
    * 
    * @remarks
    * ## Operation description
-   * You can use a capacity reservation to specify the zone, instance type, and other property settings. The system reserves resources that match the specified property in a private pool. For more information, see [Overview of immediate capacity reservations](https://help.aliyun.com/document_detail/193633.html).
-   * - Currently, this service only supports the immediate effective pattern. After you purchase an immediate capacity reservation, the instance type follows the pay-as-you-go billing standard regardless of whether pay-as-you-go instances are actually created, until you perform a manual release or the system performs an automatic release upon expiration.
-   *     - You can set the private pool capacity options when you invoke [CreateInstance](https://help.aliyun.com/document_detail/25499.html) or [RunInstances](https://help.aliyun.com/document_detail/63440.html) to create an instance, or invoke [ModifyInstanceAttachmentAttributes](https://help.aliyun.com/document_detail/190006.html) to modify the private pool capacity options of an instance. After an instance successfully matches the private pool capacity, you are billed for resources such as the instance type, cloud disks, and public bandwidth based on your instance configurations.
-   *     - If no pay-as-you-go instances are actually created, you are billed only for the instance type.
-   * - Bills for matched instances and unused capacity of immediate capacity reservations can be offset by savings plans or regional reserved instances on an hourly basis, but cannot be offset by zonal reserved instances. We recommend that you purchase reserved instances or savings plans first. Using immediate capacity reservations under the overwrite of reserved instances or savings plans allows you to obtain guaranteed resources for free.
-   * > When you invoke this API operation, you can only create immediate capacity reservations. You can create immediate capacity reservations or scheduled capacity reservations in the ECS console. For more information, see [Resource reservation](~~193626#section-oil-qh5-xvx~~).
+   * You can use a capacity reservation to specify property configurations such as the zone and instance type. The system reserves resources that match the specified property configurations in a private pool. For more information, see [Overview of immediately active capacity reservations](https://help.aliyun.com/document_detail/193633.html).
+   * - Currently, this operation only supports the immediately active mode. After you purchase an immediately active capacity reservation, the instance type is billed on a pay-as-you-go basis regardless of whether pay-as-you-go instances are actually created. The billing continues until you perform a manual release or the system performs an automatic release upon expiration.
+   *     - You can configure the private pool capacity options when you create an instance by invoking [CreateInstance](https://help.aliyun.com/document_detail/25499.html) or [RunInstances](https://help.aliyun.com/document_detail/63440.html), or modify the private pool capacity options of an instance by invoking [ModifyInstanceAttachmentAttributes](https://help.aliyun.com/document_detail/190006.html). After an instance successfully matches the private pool capacity, you are charged for resources such as the instance type, disks, and public bandwidth based on your instance configurations.
+   *     - If no pay-as-you-go instances are actually created, you are charged only for the instance type.
+   * - Bills for matched instances and unused capacity of immediately active capacity reservations can be offset by savings plans or regional reserved instances on an hourly basis. Zone-level reserved instances cannot be used to offset these hourly bills. Consider purchasing reserved instances or savings plans first. Using reserved instances or savings plans to overwrite immediately active capacity reservations allows you to obtain guaranteed resources for free.
+   * > You can only invoke the API to create immediately active capacity reservations. You can create immediately active capacity reservations or scheduled capacity reservations in the ECS console. For more information, see [Resource reservation](~~193626#section-oil-qh5-xvx~~).
    * 
    * @param request - CreateCapacityReservationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3565,16 +3565,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a capacity reservation by specifying the instance type, total number of instances, effective mode, and zone.
+   * Creates a capacity reservation by specifying the instance type, total number of instances, activation mode, and zone.
    * 
    * @remarks
    * ## Operation description
-   * You can use a capacity reservation to specify the zone, instance type, and other property settings. The system reserves resources that match the specified property in a private pool. For more information, see [Overview of immediate capacity reservations](https://help.aliyun.com/document_detail/193633.html).
-   * - Currently, this service only supports the immediate effective pattern. After you purchase an immediate capacity reservation, the instance type follows the pay-as-you-go billing standard regardless of whether pay-as-you-go instances are actually created, until you perform a manual release or the system performs an automatic release upon expiration.
-   *     - You can set the private pool capacity options when you invoke [CreateInstance](https://help.aliyun.com/document_detail/25499.html) or [RunInstances](https://help.aliyun.com/document_detail/63440.html) to create an instance, or invoke [ModifyInstanceAttachmentAttributes](https://help.aliyun.com/document_detail/190006.html) to modify the private pool capacity options of an instance. After an instance successfully matches the private pool capacity, you are billed for resources such as the instance type, cloud disks, and public bandwidth based on your instance configurations.
-   *     - If no pay-as-you-go instances are actually created, you are billed only for the instance type.
-   * - Bills for matched instances and unused capacity of immediate capacity reservations can be offset by savings plans or regional reserved instances on an hourly basis, but cannot be offset by zonal reserved instances. We recommend that you purchase reserved instances or savings plans first. Using immediate capacity reservations under the overwrite of reserved instances or savings plans allows you to obtain guaranteed resources for free.
-   * > When you invoke this API operation, you can only create immediate capacity reservations. You can create immediate capacity reservations or scheduled capacity reservations in the ECS console. For more information, see [Resource reservation](~~193626#section-oil-qh5-xvx~~).
+   * You can use a capacity reservation to specify property configurations such as the zone and instance type. The system reserves resources that match the specified property configurations in a private pool. For more information, see [Overview of immediately active capacity reservations](https://help.aliyun.com/document_detail/193633.html).
+   * - Currently, this operation only supports the immediately active mode. After you purchase an immediately active capacity reservation, the instance type is billed on a pay-as-you-go basis regardless of whether pay-as-you-go instances are actually created. The billing continues until you perform a manual release or the system performs an automatic release upon expiration.
+   *     - You can configure the private pool capacity options when you create an instance by invoking [CreateInstance](https://help.aliyun.com/document_detail/25499.html) or [RunInstances](https://help.aliyun.com/document_detail/63440.html), or modify the private pool capacity options of an instance by invoking [ModifyInstanceAttachmentAttributes](https://help.aliyun.com/document_detail/190006.html). After an instance successfully matches the private pool capacity, you are charged for resources such as the instance type, disks, and public bandwidth based on your instance configurations.
+   *     - If no pay-as-you-go instances are actually created, you are charged only for the instance type.
+   * - Bills for matched instances and unused capacity of immediately active capacity reservations can be offset by savings plans or regional reserved instances on an hourly basis. Zone-level reserved instances cannot be used to offset these hourly bills. Consider purchasing reserved instances or savings plans first. Using reserved instances or savings plans to overwrite immediately active capacity reservations allows you to obtain guaranteed resources for free.
+   * > You can only invoke the API to create immediately active capacity reservations. You can create immediately active capacity reservations or scheduled capacity reservations in the ECS console. For more information, see [Resource reservation](~~193626#section-oil-qh5-xvx~~).
    * 
    * @param request - CreateCapacityReservationRequest
    * @returns CreateCapacityReservationResponse
@@ -3965,7 +3965,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource diagnostic report. Generates a diagnostic report for multiple metrics based on the specified metric set ID. You can call DescribeDiagnosticReportAttributes to query the details of the resource diagnostic report by using the returned report ID.
+   * Creates a resource diagnostic report. This operation generates a diagnostic report for multiple metrics based on the specified metric set ID. You can use the returned report ID to call DescribeDiagnosticReportAttributes and query the details of the resource diagnostic report.
    * 
    * @param tmpReq - CreateDiagnosticReportRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4022,7 +4022,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a resource diagnostic report. Generates a diagnostic report for multiple metrics based on the specified metric set ID. You can call DescribeDiagnosticReportAttributes to query the details of the resource diagnostic report by using the returned report ID.
+   * Creates a resource diagnostic report. This operation generates a diagnostic report for multiple metrics based on the specified metric set ID. You can use the returned report ID to call DescribeDiagnosticReportAttributes and query the details of the resource diagnostic report.
    * 
    * @param request - CreateDiagnosticReportRequest
    * @returns CreateDiagnosticReportResponse
@@ -4036,14 +4036,14 @@ export default class Client extends OpenApi {
    * Creates a pay-as-you-go or subscription data disk.
    * 
    * @remarks
-   * - When you create a disk, you can enable the multi-attach feature (`MultiAttach`). Understand this feature and its limits before you enable it. For more information, see [enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Enable the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
-   * - Supported disk types: basic disks, ultra disks, standard SSDs, enterprise SSDs, ESSD Entry disks, regional ESSDs, ESSD AutoPL disks, standard elastic ephemeral disks, and elastic ephemeral disks - Premium Edition.
-   * - You must pass real-name verification to create a disk. Go to [Real-name Verification](https://account.console.aliyun.com/#/auth/home) to complete the verification.
-   * - Creating a disk incurs fees. Understand the billing methods of Elastic Compute Service (ECS) in advance. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
-   * - Default settings when you create a disk:
-   *   - Automatic snapshots are deleted when the disk is deleted. This means that `DeleteAutoSnapshot` is set to `true`. You can call [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) to query the parameter settings and call [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to modify the parameter.
-   *   - When you create an enterprise SSD (standard SSDs do not have performance levels), if you do not specify the performance level, the default performance level is PL1. You can call [ModifyDiskSpec](https://help.aliyun.com/document_detail/123780.html) to change the performance level.
-   *   - The billing method is pay-as-you-go, which means that the `Portable` property is set to `true` by default.
+   * - When creating a disk, you can enable the multi-attach feature (`MultiAttach`). Understand this feature and its limits before use. For more information, see [NVMe support for enterprise SSDs](https://help.aliyun.com/document_detail/256487.html) and [Use the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
+   * - Supported disk types: basic disks, ultra disks, standard SSD, enterprise SSD, ESSD Entry disks, regional Enterprise SSD (ESSD), ESSD AutoPL disks, standard elastic ephemeral disks, and Premium Edition elastic ephemeral disks.
+   * - Real-name registration is required to create a disk. Go to [Real-name Registration](https://account.console.aliyun.com/#/auth/home) in the account center.
+   * - Creating a disk incurs resource fees. Understand the Billable methods of the Elastic Compute Service (ECS) server in advance. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
+   * - Default settings when creating a disk:
+   *   - Automatic snapshots are deleted when the disk is deleted. This means the `DeleteAutoSnapshot` parameter is set to `true`. You can invoke the [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) operation to query these parameter Settings and invoke the [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) operation to modify it.
+   *   - When creating an enterprise SSD (unlike a standard SSD), if you do not specify a performance level, the default performance level is PL1. You can invoke the [ModifyDiskSpec](https://help.aliyun.com/document_detail/123780.html) operation to modify the performance level.
+   *   - The Billable methods are pay-as-you-go, which means the `Portable` property is set to `true` by default.
    * 
    * @param request - CreateDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4185,14 +4185,14 @@ export default class Client extends OpenApi {
    * Creates a pay-as-you-go or subscription data disk.
    * 
    * @remarks
-   * - When you create a disk, you can enable the multi-attach feature (`MultiAttach`). Understand this feature and its limits before you enable it. For more information, see [enterprise SSDs support NVMe](https://help.aliyun.com/document_detail/256487.html) and [Enable the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
-   * - Supported disk types: basic disks, ultra disks, standard SSDs, enterprise SSDs, ESSD Entry disks, regional ESSDs, ESSD AutoPL disks, standard elastic ephemeral disks, and elastic ephemeral disks - Premium Edition.
-   * - You must pass real-name verification to create a disk. Go to [Real-name Verification](https://account.console.aliyun.com/#/auth/home) to complete the verification.
-   * - Creating a disk incurs fees. Understand the billing methods of Elastic Compute Service (ECS) in advance. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
-   * - Default settings when you create a disk:
-   *   - Automatic snapshots are deleted when the disk is deleted. This means that `DeleteAutoSnapshot` is set to `true`. You can call [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) to query the parameter settings and call [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to modify the parameter.
-   *   - When you create an enterprise SSD (standard SSDs do not have performance levels), if you do not specify the performance level, the default performance level is PL1. You can call [ModifyDiskSpec](https://help.aliyun.com/document_detail/123780.html) to change the performance level.
-   *   - The billing method is pay-as-you-go, which means that the `Portable` property is set to `true` by default.
+   * - When creating a disk, you can enable the multi-attach feature (`MultiAttach`). Understand this feature and its limits before use. For more information, see [NVMe support for enterprise SSDs](https://help.aliyun.com/document_detail/256487.html) and [Use the multi-attach feature](https://help.aliyun.com/document_detail/262105.html).
+   * - Supported disk types: basic disks, ultra disks, standard SSD, enterprise SSD, ESSD Entry disks, regional Enterprise SSD (ESSD), ESSD AutoPL disks, standard elastic ephemeral disks, and Premium Edition elastic ephemeral disks.
+   * - Real-name registration is required to create a disk. Go to [Real-name Registration](https://account.console.aliyun.com/#/auth/home) in the account center.
+   * - Creating a disk incurs resource fees. Understand the Billable methods of the Elastic Compute Service (ECS) server in advance. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
+   * - Default settings when creating a disk:
+   *   - Automatic snapshots are deleted when the disk is deleted. This means the `DeleteAutoSnapshot` parameter is set to `true`. You can invoke the [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) operation to query these parameter Settings and invoke the [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) operation to modify it.
+   *   - When creating an enterprise SSD (unlike a standard SSD), if you do not specify a performance level, the default performance level is PL1. You can invoke the [ModifyDiskSpec](https://help.aliyun.com/document_detail/123780.html) operation to modify the performance level.
+   *   - The Billable methods are pay-as-you-go, which means the `Portable` property is set to `true` by default.
    * 
    * @param request - CreateDiskRequest
    * @returns CreateDiskResponse
@@ -4203,13 +4203,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an elasticity assurance service by specifying parameters such as the zone, instance type, purchase duration, and auto-renewal settings within the region of the elasticity assurance service.
+   * Creates an elasticity assurance service by specifying parameters such as the zone, instance type, subscription duration, and auto-renewal settings in the region where the service is deployed.
    * 
    * @remarks
-   * Elasticity assurance provides a new resource purchase and usage method that balances flexibility and certainty. It is a resource reservation service that provides guaranteed resources for pay-as-you-go ECS instances. For more information, see [Overview of Elasticity Assurance](https://help.aliyun.com/document_detail/193630.html).
-   * - After you purchase an elasticity assurance service, refunds are supported for regular elasticity assurance services but not for time-sharing elasticity assurance services. For billing information, see [Resource Assurance](https://help.aliyun.com/document_detail/432502.html).
-   * - Elasticity assurance can be used to create only ECS instances whose billable methods are pay-as-you-go.
-   * - Currently, only the unlimited pattern is available for elasticity assurance times. This means that the `AssuranceTimes` parameter supports only the `Unlimited` value. An elasticity assurance service in unlimited pattern automatically starts after the assurance takes effect.
+   * Elasticity Assurance provides a new resource purchasing and usage method that balances flexibility and certainty. It is a resource reservation service that provides guaranteed resources for pay-as-you-go Elastic Compute Service (ECS) instances. For more information, see [Elasticity Assurance overview](https://help.aliyun.com/document_detail/193630.html).
+   * - After you purchase an elasticity assurance service, standard elasticity assurance services support refunds, whereas scheduled elasticity assurance services do not. For billing information, see [Resource Assurance](https://help.aliyun.com/document_detail/432502.html).
+   * - You can use elasticity assurance services to create only ECS instances whose Billable methods are pay-as-you-go.
+   * - Currently, the number of elasticity assurances only supports the unlimited pattern, which means the AssuranceTimes parameter Settings only support Unlimited. An elasticity assurance service in the unlimited pattern automatically starts after it takes effect.
    * 
    * @param request - CreateElasticityAssuranceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4320,13 +4320,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an elasticity assurance service by specifying parameters such as the zone, instance type, purchase duration, and auto-renewal settings within the region of the elasticity assurance service.
+   * Creates an elasticity assurance service by specifying parameters such as the zone, instance type, subscription duration, and auto-renewal settings in the region where the service is deployed.
    * 
    * @remarks
-   * Elasticity assurance provides a new resource purchase and usage method that balances flexibility and certainty. It is a resource reservation service that provides guaranteed resources for pay-as-you-go ECS instances. For more information, see [Overview of Elasticity Assurance](https://help.aliyun.com/document_detail/193630.html).
-   * - After you purchase an elasticity assurance service, refunds are supported for regular elasticity assurance services but not for time-sharing elasticity assurance services. For billing information, see [Resource Assurance](https://help.aliyun.com/document_detail/432502.html).
-   * - Elasticity assurance can be used to create only ECS instances whose billable methods are pay-as-you-go.
-   * - Currently, only the unlimited pattern is available for elasticity assurance times. This means that the `AssuranceTimes` parameter supports only the `Unlimited` value. An elasticity assurance service in unlimited pattern automatically starts after the assurance takes effect.
+   * Elasticity Assurance provides a new resource purchasing and usage method that balances flexibility and certainty. It is a resource reservation service that provides guaranteed resources for pay-as-you-go Elastic Compute Service (ECS) instances. For more information, see [Elasticity Assurance overview](https://help.aliyun.com/document_detail/193630.html).
+   * - After you purchase an elasticity assurance service, standard elasticity assurance services support refunds, whereas scheduled elasticity assurance services do not. For billing information, see [Resource Assurance](https://help.aliyun.com/document_detail/432502.html).
+   * - You can use elasticity assurance services to create only ECS instances whose Billable methods are pay-as-you-go.
+   * - Currently, the number of elasticity assurances only supports the unlimited pattern, which means the AssuranceTimes parameter Settings only support Unlimited. An elasticity assurance service in the unlimited pattern automatically starts after it takes effect.
    * 
    * @param request - CreateElasticityAssuranceRequest
    * @returns CreateElasticityAssuranceResponse
@@ -4577,23 +4577,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom image. You can use the custom image to create ECS instances or replace the system disk of an instance.
+   * Creates a custom image. You can then use the created custom image to create ECS instances by calling RunInstances, or replace the system disk of an instance by calling ReplaceSystemDisk.
    * 
    * @remarks
    * ### Precautions
    * - This operation is asynchronous. After a request to create a custom image is sent, an image ID is returned. The image is not created immediately. You must call [DescribeImage](https://help.aliyun.com/document_detail/2679797.html) to query the image information. When the returned status is `Available`, the image is created and available. For more information, see [Custom image overview](https://help.aliyun.com/document_detail/172789.html).
    * - When you query ECS instance information, if the returned data contains {"OperationLocks": {"LockReason" : "security"}}, you cannot create a custom image.
-   * - Configure the image detection parameter DetectionStrategy when you create an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
-   * The following section describes three methods to create a custom image by using this operation. The priority of request parameters is as follows: InstanceId > DiskDeviceMapping > SnapshotId. If your request contains two or more of these parameters, the parameter with the highest priority is used to create the image.
-   * - **Create a custom image from an instance**: Specify the instance ID (InstanceId).
+   * - Configure the image detection parameter `DetectionStrategy` when you create an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
+   * The following section describes three methods to create a custom image by using this operation. The priority of request parameters is as follows: InstanceId > DiskDeviceMapping > SnapshotId. If your request contains two or more of these parameters, the parameter with the highest priority is used by default to create the image.
+   * - **Create a custom image from an instance**: Specify the instance ID (`InstanceId`).
    *   - The instance must be in the Running (`Running`) or Stopped (`Stopped`) state.
-   *   - After the operation is called, a snapshot is created for each disk of the instance.
-   *   >Notice: Because an instance in the Running state may have cached data that is not written to disks, the data in the created custom image may not be completely consistent with the instance data. Therefore, stop the instance ([StopInstances](https://help.aliyun.com/document_detail/155372.html)) before you create an image.
+   *   - After the operation is called, a snapshot is created for each cloud disk of the instance.
+   *   >Notice: Because an instance in the running state may have cached data that is not written to disks, the data in the created custom image may not be completely consistent with the instance data. Therefore, we recommend that you stop the instance ([StopInstances](https://help.aliyun.com/document_detail/155372.html)) before you create an image.
    * - **Create a custom image from a snapshot (The specified snapshot cannot be created on or before July 15, 2013.)**
-   *   - **Create a custom image from a system disk snapshot**: Specify only the snapshot ID of the instance system disk (SnapshotId).
-   *   - **Create a custom image from a system disk snapshot and data disk snapshots**: This requires establishing data associations for multiple disks (DiskDeviceMapping).
+   *   - **Create a custom image from a system disk snapshot**: You only need to specify the snapshot ID of the instance system disk (`SnapshotId`).
+   *   - **Create a custom image from a system disk snapshot and data disk snapshots**: This requires establishing data associations for multiple cloud disks (`DiskDeviceMapping`).
    *     - Only one system disk snapshot can be specified. 
-   *     - Multiple data disk snapshots can be specified, up to 16. If DiskDeviceMapping.N.SnapshotId is not specified, an empty data disk with the default capacity is created.  
+   *     - Multiple data disk snapshots can be specified, up to a maximum of 16. If `DiskDeviceMapping.N.SnapshotId` is not specified, an empty data disk with the default capacity is created.  
    *  
    * > When an instance is released, the system disk is converted to a pay-as-you-go data disk and retained. Snapshots created from this disk cannot be used to create custom images. Create custom images before the instance is released as needed.
    * 
@@ -4710,23 +4710,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom image. You can use the custom image to create ECS instances or replace the system disk of an instance.
+   * Creates a custom image. You can then use the created custom image to create ECS instances by calling RunInstances, or replace the system disk of an instance by calling ReplaceSystemDisk.
    * 
    * @remarks
    * ### Precautions
    * - This operation is asynchronous. After a request to create a custom image is sent, an image ID is returned. The image is not created immediately. You must call [DescribeImage](https://help.aliyun.com/document_detail/2679797.html) to query the image information. When the returned status is `Available`, the image is created and available. For more information, see [Custom image overview](https://help.aliyun.com/document_detail/172789.html).
    * - When you query ECS instance information, if the returned data contains {"OperationLocks": {"LockReason" : "security"}}, you cannot create a custom image.
-   * - Configure the image detection parameter DetectionStrategy when you create an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
-   * The following section describes three methods to create a custom image by using this operation. The priority of request parameters is as follows: InstanceId > DiskDeviceMapping > SnapshotId. If your request contains two or more of these parameters, the parameter with the highest priority is used to create the image.
-   * - **Create a custom image from an instance**: Specify the instance ID (InstanceId).
+   * - Configure the image detection parameter `DetectionStrategy` when you create an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
+   * The following section describes three methods to create a custom image by using this operation. The priority of request parameters is as follows: InstanceId > DiskDeviceMapping > SnapshotId. If your request contains two or more of these parameters, the parameter with the highest priority is used by default to create the image.
+   * - **Create a custom image from an instance**: Specify the instance ID (`InstanceId`).
    *   - The instance must be in the Running (`Running`) or Stopped (`Stopped`) state.
-   *   - After the operation is called, a snapshot is created for each disk of the instance.
-   *   >Notice: Because an instance in the Running state may have cached data that is not written to disks, the data in the created custom image may not be completely consistent with the instance data. Therefore, stop the instance ([StopInstances](https://help.aliyun.com/document_detail/155372.html)) before you create an image.
+   *   - After the operation is called, a snapshot is created for each cloud disk of the instance.
+   *   >Notice: Because an instance in the running state may have cached data that is not written to disks, the data in the created custom image may not be completely consistent with the instance data. Therefore, we recommend that you stop the instance ([StopInstances](https://help.aliyun.com/document_detail/155372.html)) before you create an image.
    * - **Create a custom image from a snapshot (The specified snapshot cannot be created on or before July 15, 2013.)**
-   *   - **Create a custom image from a system disk snapshot**: Specify only the snapshot ID of the instance system disk (SnapshotId).
-   *   - **Create a custom image from a system disk snapshot and data disk snapshots**: This requires establishing data associations for multiple disks (DiskDeviceMapping).
+   *   - **Create a custom image from a system disk snapshot**: You only need to specify the snapshot ID of the instance system disk (`SnapshotId`).
+   *   - **Create a custom image from a system disk snapshot and data disk snapshots**: This requires establishing data associations for multiple cloud disks (`DiskDeviceMapping`).
    *     - Only one system disk snapshot can be specified. 
-   *     - Multiple data disk snapshots can be specified, up to 16. If DiskDeviceMapping.N.SnapshotId is not specified, an empty data disk with the default capacity is created.  
+   *     - Multiple data disk snapshots can be specified, up to a maximum of 16. If `DiskDeviceMapping.N.SnapshotId` is not specified, an empty data disk with the default capacity is created.  
    *  
    * > When an instance is released, the system disk is converted to a pay-as-you-go data disk and retained. Snapshots created from this disk cannot be used to create custom images. Create custom images before the instance is released as needed.
    * 
@@ -4861,13 +4861,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can use image templates to customize image content and support cross-region and cross-account image building. Before you create an image template, take note of the following items:
+   * You can customize image content by using image templates, and support cross-region and cross-account image building. Before you create an image template, take note of the following items:
    * - You can only create custom image templates.
-   * - You can only use public images, custom images, shared images, or image family as source images for building.
-   * - When you build an image by using an image template, multiple intermediate instances are created to assist in the build process. These intermediate instances are ECS instances using the pay-as-you-go billing method and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - You can only use public images, custom images, shared images, or an image family as source images for building.
+   * - When you build an image by using an image template, multiple intermediate instances are created to assist in the build process. Intermediate instances are ECS instances that use the pay-as-you-go billing method and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * Take note of the following items about the build template content BuildContent:
-   * - The FROM command is deprecated. Regardless of whether the Settings of the BuildContent parameter include the FROM command, the system selects the source image based on the BaseImageType and BaseImage parameters.
-   * - The content size of an image template cannot exceed 16 KB. For details about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
+   * - The FROM command is deprecated. Regardless of the FROM command Settings in the BuildContent parameter, the system selects the source image based on the BaseImageType and BaseImage parameters.
+   * - The content size of an image template cannot exceed 16 KB. For more details about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
    * For more information, see [Image Builder overview](https://help.aliyun.com/document_detail/197410.html).
    * 
    * @param request - CreateImagePipelineRequest
@@ -4933,6 +4933,10 @@ export default class Client extends OpenApi {
       query["InstanceType"] = request.instanceType;
     }
 
+    if (!$dara.isNull(request.instanceTypeFamilyOptions)) {
+      query["InstanceTypeFamilyOptions"] = request.instanceTypeFamilyOptions;
+    }
+
     if (!$dara.isNull(request.internetMaxBandwidthOut)) {
       query["InternetMaxBandwidthOut"] = request.internetMaxBandwidthOut;
     }
@@ -4985,6 +4989,14 @@ export default class Client extends OpenApi {
       query["ResourceOwnerId"] = request.resourceOwnerId;
     }
 
+    if (!$dara.isNull(request.resourceRetentionOptions)) {
+      query["ResourceRetentionOptions"] = request.resourceRetentionOptions;
+    }
+
+    if (!$dara.isNull(request.securityGroupId)) {
+      query["SecurityGroupId"] = request.securityGroupId;
+    }
+
     if (!$dara.isNull(request.systemDiskSize)) {
       query["SystemDiskSize"] = request.systemDiskSize;
     }
@@ -5027,13 +5039,13 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * You can use image templates to customize image content and support cross-region and cross-account image building. Before you create an image template, take note of the following items:
+   * You can customize image content by using image templates, and support cross-region and cross-account image building. Before you create an image template, take note of the following items:
    * - You can only create custom image templates.
-   * - You can only use public images, custom images, shared images, or image family as source images for building.
-   * - When you build an image by using an image template, multiple intermediate instances are created to assist in the build process. These intermediate instances are ECS instances using the pay-as-you-go billing method and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - You can only use public images, custom images, shared images, or an image family as source images for building.
+   * - When you build an image by using an image template, multiple intermediate instances are created to assist in the build process. Intermediate instances are ECS instances that use the pay-as-you-go billing method and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * Take note of the following items about the build template content BuildContent:
-   * - The FROM command is deprecated. Regardless of whether the Settings of the BuildContent parameter include the FROM command, the system selects the source image based on the BaseImageType and BaseImage parameters.
-   * - The content size of an image template cannot exceed 16 KB. For details about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
+   * - The FROM command is deprecated. Regardless of the FROM command Settings in the BuildContent parameter, the system selects the source image based on the BaseImageType and BaseImage parameters.
+   * - The content size of an image template cannot exceed 16 KB. For more details about supported commands, see [Commands supported by Image Builder](https://help.aliyun.com/document_detail/200206.html).
    * For more information, see [Image Builder overview](https://help.aliyun.com/document_detail/197410.html).
    * 
    * @param request - CreateImagePipelineRequest
@@ -5045,32 +5057,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a subscription or pay-as-you-go Elastic Compute Service (ECS) instance. You can configure various parameters to customize the instance based on your requirements.
+   * Creates an Elastic Compute Service (ECS) instance. You can create a subscription or pay-as-you-go instance and configure various parameters to customize the instance.
    * 
    * @remarks
    * > This operation is no longer updated. Use the [RunInstances](https://help.aliyun.com/document_detail/2679677.html) operation instead.
    * <props="china">
-   * **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
-   * **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * This operation is asynchronous. After a request to create an instance is sent, an instance ID is returned. However, the instance is not immediately created. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
+   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
    * - Creating an instance incurs fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
    *     
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
+   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
    * ### Precautions
-   * - When you invoke this operation, the system does not send notifications (including text messages, emails, and internal messages) about the successful creation of the instance.
+   * - When you call this operation, the system does not send notifications (such as text messages, emails, or internal messages) upon successful instance creation.
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
    * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel images. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
-   * - Instances created by using this operation are not assigned Internet IP addresses. If the public bandwidth is greater than 0, you can invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to allocate an Internet IP address. If the public bandwidth is 0, you must invoke the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to allocate an Internet IP address.
-   * > In a single region, the sum of peak public bandwidths billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Recommendations
-   * - **Instance type selection**: Refer to [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Selection Settings](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-   * - **Inventory query**: invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the resource availability in a specified region or zone.
-   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass in user data. When you send an API request, the UserData you specify is not encrypted. Do not pass in confidential information such as passwords and private keys in plaintext. If you must pass in such information, encrypt the information, use Base64 encoding, and then pass it in. Perform decryption on the information inside the instance before use.
+   * - Instances created by using this operation are not assigned public IP addresses. If the public bandwidth is greater than 0, you can call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address. If the public bandwidth is 0, you must call the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address.
+   * > In a single region, the total peak public bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
+   * ### Usage notes
+   * - **Instance type selection**: Refer to [instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Instance type selection and configuration](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
+   * - **Inventory query**: Call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the available resources in a specified region or zone.
+   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass the UserData parameter. When you send an API request, the UserData parameter is not encrypted. Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, use Base64 encoding, and then pass it. Decrypt the information inside the instance before use.
    * 
    * @param request - CreateInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5345,32 +5357,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a subscription or pay-as-you-go Elastic Compute Service (ECS) instance. You can configure various parameters to customize the instance based on your requirements.
+   * Creates an Elastic Compute Service (ECS) instance. You can create a subscription or pay-as-you-go instance and configure various parameters to customize the instance.
    * 
    * @remarks
    * > This operation is no longer updated. Use the [RunInstances](https://help.aliyun.com/document_detail/2679677.html) operation instead.
    * <props="china">
-   * **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
-   * **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * This operation is asynchronous. After a request to create an instance is sent, an instance ID is returned. However, the instance is not immediately created. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
+   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
    * - Creating an instance incurs fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
    *     
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
+   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
    * ### Precautions
-   * - When you invoke this operation, the system does not send notifications (including text messages, emails, and internal messages) about the successful creation of the instance.
+   * - When you call this operation, the system does not send notifications (such as text messages, emails, or internal messages) upon successful instance creation.
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
    * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel images. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
-   * - Instances created by using this operation are not assigned Internet IP addresses. If the public bandwidth is greater than 0, you can invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to allocate an Internet IP address. If the public bandwidth is 0, you must invoke the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to allocate an Internet IP address.
-   * > In a single region, the sum of peak public bandwidths billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Recommendations
-   * - **Instance type selection**: Refer to [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Selection Settings](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-   * - **Inventory query**: invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the resource availability in a specified region or zone.
-   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass in user data. When you send an API request, the UserData you specify is not encrypted. Do not pass in confidential information such as passwords and private keys in plaintext. If you must pass in such information, encrypt the information, use Base64 encoding, and then pass it in. Perform decryption on the information inside the instance before use.
+   * - Instances created by using this operation are not assigned public IP addresses. If the public bandwidth is greater than 0, you can call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address. If the public bandwidth is 0, you must call the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address.
+   * > In a single region, the total peak public bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
+   * ### Usage notes
+   * - **Instance type selection**: Refer to [instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Instance type selection and configuration](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
+   * - **Inventory query**: Call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the available resources in a specified region or zone.
+   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass the UserData parameter. When you send an API request, the UserData parameter is not encrypted. Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, use Base64 encoding, and then pass it. Decrypt the information inside the instance before use.
    * 
    * @param request - CreateInstanceRequest
    * @returns CreateInstanceResponse
@@ -5455,15 +5467,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ECS instance launch template. Instance launch templates eliminate the need to enter a large number of configuration parameters each time you create an instance.
+   * Creates an ECS instance launch template. A launch template eliminates the need to specify a large number of configuration parameters each time you create an ECS instance.
    * 
    * @remarks
-   * After you call CreateLaunchTemplate to create a template, a default version with the version number 1 is automatically generated for the template. You can then create multiple versions based on the template by calling `CreateLaunchTemplateVersion`. The version numbers increment sequentially starting from 1. If you do not specify a template version when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html), the default version is used.
-   * A version of an instance launch template contains the configurations required to create an instance, such as the region, image ID, instance type, security group ID, and public bandwidth. If a configuration is not specified in the version, you must specify it when you create the instance.
+   * After you call CreateLaunchTemplate to create a launch template, a default version with the version number 1 is automatically generated. You can subsequently create multiple versions based on the template by calling CreateLaunchTemplateVersion. The version numbers increment sequentially starting from 1. If you do not specify a template version when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html), the default version is used.
+   * A version of a launch template contains the configurations required to create an instance, such as the region, image ID, instance type, security group ID, and public bandwidth. If a specific instance configuration is not specified in the version, you must specify it when you create the instance.
    * When you call this operation, take note of the following items:
-   * - You can create up to 30 instance launch templates in a region within an account, and each template can have up to 30 versions.
-   * - Most parameters of an instance launch template are optional. When you create a template, Alibaba Cloud does not verify the existence or validity of the parameter values. The validity of the parameter values is verified only when an instance is actually created.
-   * - If a configuration is set in an instance launch template, you cannot filter out the configuration when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html). For example, if the template sets `HostName=LocalHost` and the `HostName` parameter in `RunInstances` is left empty, the hostname of the instance is still `LocalHost`. To override the `HostName=LocalHost` configuration, you can set `HostName` to `MyHost` or another value in `RunInstances`.
+   * - You can create up to 30 launch templates in a region for each account, and each template can have up to 30 versions.
+   * - Most parameters of a launch template are optional. When you create a template, Alibaba Cloud does not verify the existence or validity of the parameter values in the template. The validity of the parameter values is verified only when an instance is actually created.
+   * - If a configuration is set in a launch template, you cannot filter out the configuration when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html). For example, if the template sets HostName=LocalHost and the HostName parameter in RunInstances is left empty, the hostname of the instance remains LocalHost. To override the HostName=LocalHost configuration, you can set HostName to MyHost or another value in RunInstances.
    * 
    * @param request - CreateLaunchTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5714,15 +5726,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an ECS instance launch template. Instance launch templates eliminate the need to enter a large number of configuration parameters each time you create an instance.
+   * Creates an ECS instance launch template. A launch template eliminates the need to specify a large number of configuration parameters each time you create an ECS instance.
    * 
    * @remarks
-   * After you call CreateLaunchTemplate to create a template, a default version with the version number 1 is automatically generated for the template. You can then create multiple versions based on the template by calling `CreateLaunchTemplateVersion`. The version numbers increment sequentially starting from 1. If you do not specify a template version when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html), the default version is used.
-   * A version of an instance launch template contains the configurations required to create an instance, such as the region, image ID, instance type, security group ID, and public bandwidth. If a configuration is not specified in the version, you must specify it when you create the instance.
+   * After you call CreateLaunchTemplate to create a launch template, a default version with the version number 1 is automatically generated. You can subsequently create multiple versions based on the template by calling CreateLaunchTemplateVersion. The version numbers increment sequentially starting from 1. If you do not specify a template version when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html), the default version is used.
+   * A version of a launch template contains the configurations required to create an instance, such as the region, image ID, instance type, security group ID, and public bandwidth. If a specific instance configuration is not specified in the version, you must specify it when you create the instance.
    * When you call this operation, take note of the following items:
-   * - You can create up to 30 instance launch templates in a region within an account, and each template can have up to 30 versions.
-   * - Most parameters of an instance launch template are optional. When you create a template, Alibaba Cloud does not verify the existence or validity of the parameter values. The validity of the parameter values is verified only when an instance is actually created.
-   * - If a configuration is set in an instance launch template, you cannot filter out the configuration when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html). For example, if the template sets `HostName=LocalHost` and the `HostName` parameter in `RunInstances` is left empty, the hostname of the instance is still `LocalHost`. To override the `HostName=LocalHost` configuration, you can set `HostName` to `MyHost` or another value in `RunInstances`.
+   * - You can create up to 30 launch templates in a region for each account, and each template can have up to 30 versions.
+   * - Most parameters of a launch template are optional. When you create a template, Alibaba Cloud does not verify the existence or validity of the parameter values in the template. The validity of the parameter values is verified only when an instance is actually created.
+   * - If a configuration is set in a launch template, you cannot filter out the configuration when you create an instance by calling [RunInstances](https://help.aliyun.com/document_detail/63440.html). For example, if the template sets HostName=LocalHost and the HostName parameter in RunInstances is left empty, the hostname of the instance remains LocalHost. To override the HostName=LocalHost configuration, you can set HostName to MyHost or another value in RunInstances.
    * 
    * @param request - CreateLaunchTemplateRequest
    * @returns CreateLaunchTemplateResponse
@@ -6082,17 +6094,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Elastic Network Interface (ENI) and allows you to specify the primary private IP address.
+   * Creates an Elastic Network Interface (ENI) and allows you to specify a primary private IP address.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
-   * - This operation is a synchronization operation. A newly created Elastic Network Interface (ENI) is in the active (`Available`) state and can be attached to an instance immediately.
-   * - If the NetworkInterfaceId parameter in the response is empty, try to create the Elastic Network Interface (ENI) again.
-   * - An Elastic Network Interface (ENI) can be attached to only one instance in a virtual private cloud (VPC).
-   * - When an Elastic Network Interface (ENI) is reattached to another instance, its property remains unchanged, and network traffic is redirected to the new instance.
-   * - When you create an Elastic Network Interface (ENI), you can allocate up to 49 secondary private IP addresses by invoking this operation.
-   * - If you want to configure IPv6 addresses when you create an Elastic Network Interface (ENI), make sure that IPv6 is enabled for the specified vSwitch. For more information, see [What is an IPv6 gateway?](https://help.aliyun.com/document_detail/98896.html).
-   * - The number of Elastic Network Interfaces (ENIs) that an Alibaba Cloud account can create in a region is limited. You can view the resource quota in the ECS console. For more information, see [View and increase resource quotas](https://help.aliyun.com/document_detail/184115.html).
+   * When you call this operation, take note of the following items:
+   * - This operation is synchronous. A newly created elastic network interface (ENI) is in the Available state and can be directly attached to an instance.
+   * - If the NetworkInterfaceId parameter in the response is empty, try to create the ENI again.
+   * - An ENI can be attached to only one instance in a virtual private cloud (VPC).
+   * - When an ENI is reattached to another instance, its attributes remain unchanged, and network traffic is redirected to the new instance.
+   * - When you create an ENI, you can assign up to 49 secondary private IP addresses by calling this operation.
+   * - When you create an ENI and need to configure IPv6 addresses, make sure that IPv6 is enabled for the specified vSwitch. For more information, see [What is an IPv6 gateway?](https://help.aliyun.com/document_detail/98896.html).
+   * - The number of ENIs that an Alibaba Cloud account can create in a region is limited. You can view the resource quota in the ECS console. For more information, see [View and increase resource quotas](https://help.aliyun.com/document_detail/184115.html).
    * ### Request examples
    * <details>
    * <summary>Create an Elastic Network Interface (ENI)</summary>
@@ -6103,7 +6115,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Create an Elastic Network Interface (ENI) and specify the primary private IP address</summary>
+   * <summary>Create an Elastic Network Interface (ENI) and specify a primary private IP address</summary>
    * ```
    * RegionId:  cn-hangzhou,   // The China (Hangzhou) region.
    * SecurityGroupId:  sg-bp10jztp6b0sdsyl****,   // The security group ID.
@@ -6285,17 +6297,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Elastic Network Interface (ENI) and allows you to specify the primary private IP address.
+   * Creates an Elastic Network Interface (ENI) and allows you to specify a primary private IP address.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
-   * - This operation is a synchronization operation. A newly created Elastic Network Interface (ENI) is in the active (`Available`) state and can be attached to an instance immediately.
-   * - If the NetworkInterfaceId parameter in the response is empty, try to create the Elastic Network Interface (ENI) again.
-   * - An Elastic Network Interface (ENI) can be attached to only one instance in a virtual private cloud (VPC).
-   * - When an Elastic Network Interface (ENI) is reattached to another instance, its property remains unchanged, and network traffic is redirected to the new instance.
-   * - When you create an Elastic Network Interface (ENI), you can allocate up to 49 secondary private IP addresses by invoking this operation.
-   * - If you want to configure IPv6 addresses when you create an Elastic Network Interface (ENI), make sure that IPv6 is enabled for the specified vSwitch. For more information, see [What is an IPv6 gateway?](https://help.aliyun.com/document_detail/98896.html).
-   * - The number of Elastic Network Interfaces (ENIs) that an Alibaba Cloud account can create in a region is limited. You can view the resource quota in the ECS console. For more information, see [View and increase resource quotas](https://help.aliyun.com/document_detail/184115.html).
+   * When you call this operation, take note of the following items:
+   * - This operation is synchronous. A newly created elastic network interface (ENI) is in the Available state and can be directly attached to an instance.
+   * - If the NetworkInterfaceId parameter in the response is empty, try to create the ENI again.
+   * - An ENI can be attached to only one instance in a virtual private cloud (VPC).
+   * - When an ENI is reattached to another instance, its attributes remain unchanged, and network traffic is redirected to the new instance.
+   * - When you create an ENI, you can assign up to 49 secondary private IP addresses by calling this operation.
+   * - When you create an ENI and need to configure IPv6 addresses, make sure that IPv6 is enabled for the specified vSwitch. For more information, see [What is an IPv6 gateway?](https://help.aliyun.com/document_detail/98896.html).
+   * - The number of ENIs that an Alibaba Cloud account can create in a region is limited. You can view the resource quota in the ECS console. For more information, see [View and increase resource quotas](https://help.aliyun.com/document_detail/184115.html).
    * ### Request examples
    * <details>
    * <summary>Create an Elastic Network Interface (ENI)</summary>
@@ -6306,7 +6318,7 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Create an Elastic Network Interface (ENI) and specify the primary private IP address</summary>
+   * <summary>Create an Elastic Network Interface (ENI) and specify a primary private IP address</summary>
    * ```
    * RegionId:  cn-hangzhou,   // The China (Hangzhou) region.
    * SecurityGroupId:  sg-bp10jztp6b0sdsyl****,   // The security group ID.
@@ -6324,10 +6336,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants permissions on an Elastic Network Interface (ENI) to Alibaba Cloud partners (certified ISVs) or individual users.
+   * Invokes CreateNetworkInterfacePermission to grant Elastic Network Interface (ENI) authorization to Alibaba Cloud partners (certified ISVs) or individual users.
    * 
    * @remarks
-   * 调用该接口前，请提交工单申请使用该功能。
+   * Submit a ticket to apply for this feature before you call this operation.
    * 
    * @param request - CreateNetworkInterfacePermissionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6390,10 +6402,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Grants permissions on an Elastic Network Interface (ENI) to Alibaba Cloud partners (certified ISVs) or individual users.
+   * Invokes CreateNetworkInterfacePermission to grant Elastic Network Interface (ENI) authorization to Alibaba Cloud partners (certified ISVs) or individual users.
    * 
    * @remarks
-   * 调用该接口前，请提交工单申请使用该功能。
+   * Submit a ticket to apply for this feature before you call this operation.
    * 
    * @param request - CreateNetworkInterfacePermissionRequest
    * @returns CreateNetworkInterfacePermissionResponse
@@ -7317,28 +7329,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a snapshot for a cloud disk.
+   * Creates a snapshot for a disk.
    * 
    * @remarks
-   * Local snapshots have been replaced by the snapshot instant access feature. The parameter descriptions are as follows:
-   * - If you used local snapshots before December 14, 2020, you can continue to use the `Category` parameter.
-   * - If you did not use local snapshots before December 14, 2020, no additional configuration is required. Snapshots created for ESSD series disks (ESSD, ESSD AutoPL, ESSD Entry, and regional ESSD) have snapshot instant access enabled by default after creation, and both the manual snapshot and automatic snapshot features are supported. The `InstantAccess`, `InstantAccessRetentionDays`, and `DisableInstantAccess` parameters related to the snapshot instant access feature in API operations no longer take effect. The `DescribeSnapshots` and `DescribeSnapshotGroups` API operations add the `Available` response parameter to describe the availability status of snapshots.
+   * Local snapshots have been replaced by snapshot instant access. The parameter descriptions are as follows:
+   * - If you used local snapshots before December 14, 2020, you can continue to use the `Category` parameter normally.
+   * - If you did not use local snapshots before December 14, 2020, no additional configuration is required. Snapshots created for enterprise SSD series disks (enterprise SSD, ESSD AutoPL, ESSD Entry, and regional enterprise SSD) are instantly active after creation by default, and both manual snapshots and automatic snapshots are supported. The `InstantAccess`, `InstantAccessRetentionDays`, and `DisableInstantAccess` parameters related to snapshot instant access no longer take effect in API operations. The `DescribeSnapshots` and `DescribeSnapshotGroups` API operations add the `Available` response parameter to describe the active status of snapshots.
    * Before you begin:
-   * - The snapshot service is activated. For more information, see [Activate the snapshot service](https://help.aliyun.com/document_detail/108381.html).
-   * - The cloud disk must be in the **In Use** or **Available** state. Precautions for different states are as follows:
-   *   - If the cloud disk is in the **In Use** state, the instance must be in the **Running** or **Stopped** state.
-   *   - If the cloud disk is in the **Available** state, ensure that the cloud disk has been attached to an ECS instance before. You cannot create snapshots for cloud disks that have never been attached to an ECS instance.
-   *   - When a cloud disk is used to create a dynamic extended volume or a RAID array, we recommend that you use a snapshot-consistent group and enable application-consistent snapshots to back up data. A snapshot-consistent group ensures the chronological consistency of data written to cloud disks and guarantees crash consistency in scenarios where a business system spans multiple cloud disks. For more information, see [Create a snapshot-consistent group](https://help.aliyun.com/document_detail/199625.html) and [Create an application-consistent snapshot](https://help.aliyun.com/document_detail/208589.html).
+   * - The snapshot feature is activated. For more information, see [Activate the snapshot feature](https://help.aliyun.com/document_detail/108381.html).
+   * - The disk must be in the **In Use** or **Available** state. Precautions for different states are as follows:
+   *   - If the disk is in the **In Use** state, the instance must be in the **Running** or **Stopped** state.
+   *   - If the disk is in the **Available** state, ensure that the disk has been attached to an ECS instance before. You cannot create snapshots for disks that have never been attached to an ECS instance.
+   *   - When a disk is used to create a dynamic extended volume or a RAID array, we recommend that you use a snapshot-consistent group and enable application-consistent snapshots to back up data. A snapshot-consistent group ensures the chronological consistency of data written to disks and guarantees crash consistency in scenarios where a business system spans multiple disks. For more information, see [Create a snapshot-consistent group](https://help.aliyun.com/document_detail/199625.html) and [Create an application-consistent snapshot](https://help.aliyun.com/document_detail/208589.html).
    * When you create a snapshot, take note of the following items:
-   * - Avoid creating snapshots during peak business hours. When a snapshot is being created, the I/O performance of the cloud disk decreases by less than 10%, and the read and write performance may experience brief instantaneous slowdowns.
+   * - Avoid creating snapshots during peak business hours. When a snapshot is being created, the disk I/O performance decreases by less than 10%, and the read and write performance may experience brief transient slowdowns.
    * - If the snapshot creation is not complete, the snapshot cannot be used to create a custom image ([CreateImage](https://help.aliyun.com/document_detail/25535.html)).
-   * - Incremental data generated by operations on the cloud disk during snapshot creation is not backed up to the snapshot.
-   * - If the cloud disk is attached to an ECS instance, do not change the instance status, such as stopping or restarting the ECS instance, during snapshot creation. Otherwise, the snapshot creation fails.
-   * - You cannot resize a cloud disk for which a snapshot is being created. Wait until the snapshot is created before you resize the cloud disk.
-   * - You can create snapshots for cloud disks in the **Expired** (`Expired`) state. If a cloud disk reaches its expiration and release time while a snapshot is being created, the snapshot in the **Creating** (`Creating`) state is deleted when the cloud disk is released.
+   * - During snapshot creation, incremental data generated by disk operations is not backed up to the snapshot.
+   * - If the disk is attached to an ECS instance, do not change the instance status during snapshot creation, such as stopping or restarting the ECS instance. Otherwise, the snapshot creation will fail.
+   * - Disks for which a snapshot is being created do not support scale-out. Wait until the snapshot is created before you execute the scale-out operation.
+   * - You can create snapshots for disks in the **Expired** (`Expired`) state. If a disk reaches its expiration and release time while a snapshot is being created, the snapshot in the **Creating** (`Creating`) state is deleted when the disk is released.
    * - After a snapshot is created, the system bills you based on the snapshot size in each region. For more information, see [Snapshot billing](https://help.aliyun.com/document_detail/56159.html).
-   * - You cannot create snapshots for a specified cloud disk in the following scenarios:
-   *   - The number of manual snapshots retained for the cloud disk reaches the upper limit. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
+   * - You cannot create snapshots for a specified disk in the following scenarios:
+   *   - The number of manual snapshots retained for the disk reaches the upper limit. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
    *   - Concurrent snapshot creation is limited. Exceeding the limit causes the creation to fail. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
    *   - When you query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations are prohibited.
    * 
@@ -7427,28 +7439,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a snapshot for a cloud disk.
+   * Creates a snapshot for a disk.
    * 
    * @remarks
-   * Local snapshots have been replaced by the snapshot instant access feature. The parameter descriptions are as follows:
-   * - If you used local snapshots before December 14, 2020, you can continue to use the `Category` parameter.
-   * - If you did not use local snapshots before December 14, 2020, no additional configuration is required. Snapshots created for ESSD series disks (ESSD, ESSD AutoPL, ESSD Entry, and regional ESSD) have snapshot instant access enabled by default after creation, and both the manual snapshot and automatic snapshot features are supported. The `InstantAccess`, `InstantAccessRetentionDays`, and `DisableInstantAccess` parameters related to the snapshot instant access feature in API operations no longer take effect. The `DescribeSnapshots` and `DescribeSnapshotGroups` API operations add the `Available` response parameter to describe the availability status of snapshots.
+   * Local snapshots have been replaced by snapshot instant access. The parameter descriptions are as follows:
+   * - If you used local snapshots before December 14, 2020, you can continue to use the `Category` parameter normally.
+   * - If you did not use local snapshots before December 14, 2020, no additional configuration is required. Snapshots created for enterprise SSD series disks (enterprise SSD, ESSD AutoPL, ESSD Entry, and regional enterprise SSD) are instantly active after creation by default, and both manual snapshots and automatic snapshots are supported. The `InstantAccess`, `InstantAccessRetentionDays`, and `DisableInstantAccess` parameters related to snapshot instant access no longer take effect in API operations. The `DescribeSnapshots` and `DescribeSnapshotGroups` API operations add the `Available` response parameter to describe the active status of snapshots.
    * Before you begin:
-   * - The snapshot service is activated. For more information, see [Activate the snapshot service](https://help.aliyun.com/document_detail/108381.html).
-   * - The cloud disk must be in the **In Use** or **Available** state. Precautions for different states are as follows:
-   *   - If the cloud disk is in the **In Use** state, the instance must be in the **Running** or **Stopped** state.
-   *   - If the cloud disk is in the **Available** state, ensure that the cloud disk has been attached to an ECS instance before. You cannot create snapshots for cloud disks that have never been attached to an ECS instance.
-   *   - When a cloud disk is used to create a dynamic extended volume or a RAID array, we recommend that you use a snapshot-consistent group and enable application-consistent snapshots to back up data. A snapshot-consistent group ensures the chronological consistency of data written to cloud disks and guarantees crash consistency in scenarios where a business system spans multiple cloud disks. For more information, see [Create a snapshot-consistent group](https://help.aliyun.com/document_detail/199625.html) and [Create an application-consistent snapshot](https://help.aliyun.com/document_detail/208589.html).
+   * - The snapshot feature is activated. For more information, see [Activate the snapshot feature](https://help.aliyun.com/document_detail/108381.html).
+   * - The disk must be in the **In Use** or **Available** state. Precautions for different states are as follows:
+   *   - If the disk is in the **In Use** state, the instance must be in the **Running** or **Stopped** state.
+   *   - If the disk is in the **Available** state, ensure that the disk has been attached to an ECS instance before. You cannot create snapshots for disks that have never been attached to an ECS instance.
+   *   - When a disk is used to create a dynamic extended volume or a RAID array, we recommend that you use a snapshot-consistent group and enable application-consistent snapshots to back up data. A snapshot-consistent group ensures the chronological consistency of data written to disks and guarantees crash consistency in scenarios where a business system spans multiple disks. For more information, see [Create a snapshot-consistent group](https://help.aliyun.com/document_detail/199625.html) and [Create an application-consistent snapshot](https://help.aliyun.com/document_detail/208589.html).
    * When you create a snapshot, take note of the following items:
-   * - Avoid creating snapshots during peak business hours. When a snapshot is being created, the I/O performance of the cloud disk decreases by less than 10%, and the read and write performance may experience brief instantaneous slowdowns.
+   * - Avoid creating snapshots during peak business hours. When a snapshot is being created, the disk I/O performance decreases by less than 10%, and the read and write performance may experience brief transient slowdowns.
    * - If the snapshot creation is not complete, the snapshot cannot be used to create a custom image ([CreateImage](https://help.aliyun.com/document_detail/25535.html)).
-   * - Incremental data generated by operations on the cloud disk during snapshot creation is not backed up to the snapshot.
-   * - If the cloud disk is attached to an ECS instance, do not change the instance status, such as stopping or restarting the ECS instance, during snapshot creation. Otherwise, the snapshot creation fails.
-   * - You cannot resize a cloud disk for which a snapshot is being created. Wait until the snapshot is created before you resize the cloud disk.
-   * - You can create snapshots for cloud disks in the **Expired** (`Expired`) state. If a cloud disk reaches its expiration and release time while a snapshot is being created, the snapshot in the **Creating** (`Creating`) state is deleted when the cloud disk is released.
+   * - During snapshot creation, incremental data generated by disk operations is not backed up to the snapshot.
+   * - If the disk is attached to an ECS instance, do not change the instance status during snapshot creation, such as stopping or restarting the ECS instance. Otherwise, the snapshot creation will fail.
+   * - Disks for which a snapshot is being created do not support scale-out. Wait until the snapshot is created before you execute the scale-out operation.
+   * - You can create snapshots for disks in the **Expired** (`Expired`) state. If a disk reaches its expiration and release time while a snapshot is being created, the snapshot in the **Creating** (`Creating`) state is deleted when the disk is released.
    * - After a snapshot is created, the system bills you based on the snapshot size in each region. For more information, see [Snapshot billing](https://help.aliyun.com/document_detail/56159.html).
-   * - You cannot create snapshots for a specified cloud disk in the following scenarios:
-   *   - The number of manual snapshots retained for the cloud disk reaches the upper limit. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
+   * - You cannot create snapshots for a specified disk in the following scenarios:
+   *   - The number of manual snapshots retained for the disk reaches the upper limit. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
    *   - Concurrent snapshot creation is limited. Exceeding the limit causes the creation to fail. For more information, see [Snapshot limits](~~25412#SnapshotQuota1~~).
    *   - When you query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations are prohibited.
    * 
@@ -7461,19 +7473,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a snapshot-consistent group for disks of a specified ECS instance. A snapshot-consistent group contains snapshots of one or more disks.
+   * Creates a snapshot-consistent group for disks in a specified ECS instance. A snapshot-consistent group contains snapshots of one or more disks.
    * 
    * @remarks
-   * You can set InstanceId to create a snapshot-consistent group for specified disks within an instance. Alternatively, you can use only DiskId.N to create a snapshot-consistent group for multiple disks attached to multiple ECS instances in the same zone.
-   * > DiskId.N and ExcludeDiskId.N cannot be set at the same time. In addition, if InstanceId is set, DiskId.N can only be set to the IDs of disks attached to the specified instance. Setting multiple cross-instance disk IDs is no longer supported.
+   * You can set `InstanceId` to create a snapshot-consistent group for specified disks in an instance. Alternatively, you can use only `DiskId.N` to create a snapshot-consistent group for multiple disks attached to multiple ECS instances in the same zone.
+   * > `DiskId.N` and `ExcludeDiskId.N` cannot be set at the same time. In addition, if `InstanceId` is set, `DiskId.N` can only be set to the IDs of disks attached to the specified instance. Specifying multiple disk IDs across instances is no longer supported.
    * When you create a snapshot-consistent group, take note of the following items:
    * - The disks for which you want to create snapshots must be in the **In Use** (`In_use`) or **Available** (`Available`) state.
    *     - If a disk is in the **In Use** (`In_use`) state, the ECS instance status must be **Running** (`Running`) or **Stopped** (`Stopped`).
    *     - If a disk is in the **Available** (`Available`) state, make sure that the disk was previously attached to an ECS instance. Snapshots cannot be created for disks that have never been attached to an ECS instance.
-   * - Snapshot-consistent groups support only ESSD series disks (ESSD, ESSD AutoPL, and ESSD Entry).
+   * - Currently, snapshot-consistent groups support only ESSD series disks (ESSD, ESSD AutoPL, and ESSD Entry).
    * - A single snapshot-consistent group can contain up to 128 disks, including system disks and data disks, and the total capacity cannot exceed 256 TiB.
-   * - Snapshots that you create are retained indefinitely. Delete snapshots that are no longer needed on a regular basis to avoid continuous billing for snapshot size.
-   * - Disks for which the multi-attach feature is enabled do not support snapshot-consistent groups. If an instance has a disk with the multi-attach feature enabled, you must set the `ExcludeDiskId.N` parameter to exclude the disk.
+   * - Snapshots that you create are retained indefinitely. Delete snapshots that are no longer needed on a regular basis to avoid continuous billing for the snapshot size.
+   * - Disks with the multi-attach feature enabled do not support snapshot-consistent groups. If an instance has a disk with the multi-attach feature enabled, you must set the `ExcludeDiskId.N` parameter to exclude the disk.
    * For more information about the features and billing of snapshot-consistent groups, see [Snapshot-consistent groups](https://help.aliyun.com/document_detail/199625.html).
    * 
    * @param request - CreateSnapshotGroupRequest
@@ -7565,19 +7577,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a snapshot-consistent group for disks of a specified ECS instance. A snapshot-consistent group contains snapshots of one or more disks.
+   * Creates a snapshot-consistent group for disks in a specified ECS instance. A snapshot-consistent group contains snapshots of one or more disks.
    * 
    * @remarks
-   * You can set InstanceId to create a snapshot-consistent group for specified disks within an instance. Alternatively, you can use only DiskId.N to create a snapshot-consistent group for multiple disks attached to multiple ECS instances in the same zone.
-   * > DiskId.N and ExcludeDiskId.N cannot be set at the same time. In addition, if InstanceId is set, DiskId.N can only be set to the IDs of disks attached to the specified instance. Setting multiple cross-instance disk IDs is no longer supported.
+   * You can set `InstanceId` to create a snapshot-consistent group for specified disks in an instance. Alternatively, you can use only `DiskId.N` to create a snapshot-consistent group for multiple disks attached to multiple ECS instances in the same zone.
+   * > `DiskId.N` and `ExcludeDiskId.N` cannot be set at the same time. In addition, if `InstanceId` is set, `DiskId.N` can only be set to the IDs of disks attached to the specified instance. Specifying multiple disk IDs across instances is no longer supported.
    * When you create a snapshot-consistent group, take note of the following items:
    * - The disks for which you want to create snapshots must be in the **In Use** (`In_use`) or **Available** (`Available`) state.
    *     - If a disk is in the **In Use** (`In_use`) state, the ECS instance status must be **Running** (`Running`) or **Stopped** (`Stopped`).
    *     - If a disk is in the **Available** (`Available`) state, make sure that the disk was previously attached to an ECS instance. Snapshots cannot be created for disks that have never been attached to an ECS instance.
-   * - Snapshot-consistent groups support only ESSD series disks (ESSD, ESSD AutoPL, and ESSD Entry).
+   * - Currently, snapshot-consistent groups support only ESSD series disks (ESSD, ESSD AutoPL, and ESSD Entry).
    * - A single snapshot-consistent group can contain up to 128 disks, including system disks and data disks, and the total capacity cannot exceed 256 TiB.
-   * - Snapshots that you create are retained indefinitely. Delete snapshots that are no longer needed on a regular basis to avoid continuous billing for snapshot size.
-   * - Disks for which the multi-attach feature is enabled do not support snapshot-consistent groups. If an instance has a disk with the multi-attach feature enabled, you must set the `ExcludeDiskId.N` parameter to exclude the disk.
+   * - Snapshots that you create are retained indefinitely. Delete snapshots that are no longer needed on a regular basis to avoid continuous billing for the snapshot size.
+   * - Disks with the multi-attach feature enabled do not support snapshot-consistent groups. If an instance has a disk with the multi-attach feature enabled, you must set the `ExcludeDiskId.N` parameter to exclude the disk.
    * For more information about the features and billing of snapshot-consistent groups, see [Snapshot-consistent groups](https://help.aliyun.com/document_detail/199625.html).
    * 
    * @param request - CreateSnapshotGroupRequest
@@ -8257,7 +8269,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an automatic snapshot policy. If the target automatic snapshot policy has been applied to cloud disks, the cloud disks no longer execute the policy after it is deleted.
+   * Deletes an automatic snapshot policy. If the target automatic snapshot policy has been applied to cloud disks, these cloud disks no longer execute the policy after it is deleted.
    * 
    * @param request - DeleteAutoSnapshotPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8304,7 +8316,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an automatic snapshot policy. If the target automatic snapshot policy has been applied to cloud disks, the cloud disks no longer execute the policy after it is deleted.
+   * Deletes an automatic snapshot policy. If the target automatic snapshot policy has been applied to cloud disks, these cloud disks no longer execute the policy after it is deleted.
    * 
    * @param request - DeleteAutoSnapshotPolicyRequest
    * @returns DeleteAutoSnapshotPolicyResponse
@@ -8622,7 +8634,7 @@ export default class Client extends OpenApi {
    * Deletes resource diagnostic reports.
    * 
    * @remarks
-   * Reports that are currently being diagnosed cannot be deleted.
+   * You cannot delete reports in the InProgress state. You can only delete reports in the Finished or Failed state. To obtain the report status, call the DescribeDiagnosticReports operation and check the Status field.
    * 
    * @param request - DeleteDiagnosticReportsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8660,7 +8672,7 @@ export default class Client extends OpenApi {
    * Deletes resource diagnostic reports.
    * 
    * @remarks
-   * Reports that are currently being diagnosed cannot be deleted.
+   * You cannot delete reports in the InProgress state. You can only delete reports in the Finished or Failed state. To obtain the report status, call the DescribeDiagnosticReports operation and check the Status field.
    * 
    * @param request - DeleteDiagnosticReportsRequest
    * @returns DeleteDiagnosticReportsResponse
@@ -8675,9 +8687,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you invoke this operation, take note of the following items:
-   * - Manual snapshots of the disk are retained.
-   * - You can call [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to configure the Settings to specify whether to retain or release automatic snapshots along with the disk. Delete unnecessary snapshots promptly to ensure a sufficient snapshot quota to complete the automatic snapshot policy for each epoch.
-   * - When you release a disk, the disk must be in the Available state and available to attach.
+   * - Manual snapshots of your disk are retained.
+   * - You can invoke [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to configure the Settings for whether to retain or release automatic snapshots along with the disk. Delete unnecessary snapshots promptly to maintain a sufficient snapshot quota for the epoch-based automatic snapshot policy.
+   * - The disk must be in the Available state and ready to attach when it is released.
    * - If the disk with the specified ID does not exist, the request is ignored.
    * 
    * @param request - DeleteDiskRequest
@@ -8729,9 +8741,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you invoke this operation, take note of the following items:
-   * - Manual snapshots of the disk are retained.
-   * - You can call [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to configure the Settings to specify whether to retain or release automatic snapshots along with the disk. Delete unnecessary snapshots promptly to ensure a sufficient snapshot quota to complete the automatic snapshot policy for each epoch.
-   * - When you release a disk, the disk must be in the Available state and available to attach.
+   * - Manual snapshots of your disk are retained.
+   * - You can invoke [ModifyDiskAttribute](https://help.aliyun.com/document_detail/25517.html) to configure the Settings for whether to retain or release automatic snapshots along with the disk. Delete unnecessary snapshots promptly to maintain a sufficient snapshot quota for the epoch-based automatic snapshot policy.
+   * - The disk must be in the Available state and ready to attach when it is released.
    * - If the disk with the specified ID does not exist, the request is ignored.
    * 
    * @param request - DeleteDiskRequest
@@ -9271,17 +9283,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases multiple pay-as-you-go instances or expired subscription instances in a batch. You can specify whether to release or convert associated disks to pay-as-you-go disks.
+   * Deletes or releases one or more pay-as-you-go instances or expired subscription instances in batches, and allows you to specify whether to release the disks or convert them to pay-as-you-go disks for retention.
    * 
    * @remarks
    * >Warning: 
-   * After an instance is released, all physical resources used by the instance are recycled. All related data is permanently lost and cannot be recovered.
-   * - Manual snapshots of disks are retained and continue to incur fees. You can call [DeleteSnapshot](https://help.aliyun.com/document_detail/2679824.html) to delete them.
-   * - Whether disks and automatic snapshots attached to the instance are released depends on the parameter settings specified when they were created. Before releasing an instance, you can call [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) and [ModifyDiskAttribute](https://help.aliyun.com/document_detail/2679770.html) to query and modify the related parameter settings:
-   *   - If `DeleteWithInstance=false`, the disk is converted to a pay-as-you-go disk and retained. Otherwise, the disk is released along with the instance.
-   *   - If `DeleteAutoSnapshot=false`, automatic snapshots are retained. Otherwise, they are released along with the instance.
-   * - Elastic IP addresses (EIPs) are not released along with the instance. You can call [ReleaseEipAddress](https://help.aliyun.com/document_detail/448702.html) to release them.
-   * >Notice: For security-locked instances, even if the `DeleteWithInstance` parameter of a disk is set to `false`, this attribute is ignored and the disk is released along with the instance.
+   * After an instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.
+   * - Manual snapshots of disks are retained and continue to incur charges. You can call the [DeleteSnapshot](https://help.aliyun.com/document_detail/2679824.html) operation to delete them.
+   * - Whether the disks attached to the instance and automatic snapshots are released depends on the parameter settings configured when the instance was created. Before releasing the instance, you can call the [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) and [ModifyDiskAttribute](https://help.aliyun.com/document_detail/2679770.html) operations to query and modify the relevant parameter settings:
+   *   - If `DeleteWithInstance` is set to `false`, the disk is converted to a pay-as-you-go disk and retained. Otherwise, the disk is released along with the instance.
+   *   - If `DeleteAutoSnapshot` is set to `false`, automatic snapshots are retained. Otherwise, they are released along with the instance.
+   * - Elastic IP addresses (EIPs) are not released along with the instance. You can call the [ReleaseEipAddress](https://help.aliyun.com/document_detail/448702.html) operation to release them.
+   * >Notice: For an instance that is locked for security reasons, the disk is released even if the `DeleteWithInstance` parameter of the disk is set to `false`.
    * 
    * @param request - DeleteInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9352,17 +9364,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Releases multiple pay-as-you-go instances or expired subscription instances in a batch. You can specify whether to release or convert associated disks to pay-as-you-go disks.
+   * Deletes or releases one or more pay-as-you-go instances or expired subscription instances in batches, and allows you to specify whether to release the disks or convert them to pay-as-you-go disks for retention.
    * 
    * @remarks
    * >Warning: 
-   * After an instance is released, all physical resources used by the instance are recycled. All related data is permanently lost and cannot be recovered.
-   * - Manual snapshots of disks are retained and continue to incur fees. You can call [DeleteSnapshot](https://help.aliyun.com/document_detail/2679824.html) to delete them.
-   * - Whether disks and automatic snapshots attached to the instance are released depends on the parameter settings specified when they were created. Before releasing an instance, you can call [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) and [ModifyDiskAttribute](https://help.aliyun.com/document_detail/2679770.html) to query and modify the related parameter settings:
-   *   - If `DeleteWithInstance=false`, the disk is converted to a pay-as-you-go disk and retained. Otherwise, the disk is released along with the instance.
-   *   - If `DeleteAutoSnapshot=false`, automatic snapshots are retained. Otherwise, they are released along with the instance.
-   * - Elastic IP addresses (EIPs) are not released along with the instance. You can call [ReleaseEipAddress](https://help.aliyun.com/document_detail/448702.html) to release them.
-   * >Notice: For security-locked instances, even if the `DeleteWithInstance` parameter of a disk is set to `false`, this attribute is ignored and the disk is released along with the instance.
+   * After an instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.
+   * - Manual snapshots of disks are retained and continue to incur charges. You can call the [DeleteSnapshot](https://help.aliyun.com/document_detail/2679824.html) operation to delete them.
+   * - Whether the disks attached to the instance and automatic snapshots are released depends on the parameter settings configured when the instance was created. Before releasing the instance, you can call the [DescribeDisks](https://help.aliyun.com/document_detail/2679767.html) and [ModifyDiskAttribute](https://help.aliyun.com/document_detail/2679770.html) operations to query and modify the relevant parameter settings:
+   *   - If `DeleteWithInstance` is set to `false`, the disk is converted to a pay-as-you-go disk and retained. Otherwise, the disk is released along with the instance.
+   *   - If `DeleteAutoSnapshot` is set to `false`, automatic snapshots are retained. Otherwise, they are released along with the instance.
+   * - Elastic IP addresses (EIPs) are not released along with the instance. You can call the [ReleaseEipAddress](https://help.aliyun.com/document_detail/448702.html) operation to release them.
+   * >Notice: For an instance that is locked for security reasons, the disk is released even if the `DeleteWithInstance` parameter of the disk is set to `false`.
    * 
    * @param request - DeleteInstancesRequest
    * @returns DeleteInstancesResponse
@@ -9441,12 +9453,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a launch template in a specified region by specifying the LaunchTemplateId or LaunchTemplateName parameter.
+   * Deletes a launch template in the specified region by specifying LaunchTemplateId or LaunchTemplateName.
    * 
    * @remarks
    * When you call this operation, take note of the following items:
-   * - After you delete a launch template, ECS instances that were created by using the launch template are not affected.
-   * - After you delete a launch template, all versions of the template are also deleted and cannot be recovered. If you want to delete only a specific version of a launch template, see [DeleteLaunchTemplateVersion](https://help.aliyun.com/document_detail/2679735.html).
+   * - After a launch template is deleted, the ECS instances created by using the launch template are not affected.
+   * - After a launch template is deleted, all versions of the template are also deleted and cannot be recovered. If you want to delete only a specific version of a launch template, refer to [DeleteLaunchTemplateVersion](https://help.aliyun.com/document_detail/2679735.html).
    * 
    * @param request - DeleteLaunchTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9501,12 +9513,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a launch template in a specified region by specifying the LaunchTemplateId or LaunchTemplateName parameter.
+   * Deletes a launch template in the specified region by specifying LaunchTemplateId or LaunchTemplateName.
    * 
    * @remarks
    * When you call this operation, take note of the following items:
-   * - After you delete a launch template, ECS instances that were created by using the launch template are not affected.
-   * - After you delete a launch template, all versions of the template are also deleted and cannot be recovered. If you want to delete only a specific version of a launch template, see [DeleteLaunchTemplateVersion](https://help.aliyun.com/document_detail/2679735.html).
+   * - After a launch template is deleted, the ECS instances created by using the launch template are not affected.
+   * - After a launch template is deleted, all versions of the template are also deleted and cannot be recovered. If you want to delete only a specific version of a launch template, refer to [DeleteLaunchTemplateVersion](https://help.aliyun.com/document_detail/2679735.html).
    * 
    * @param request - DeleteLaunchTemplateRequest
    * @returns DeleteLaunchTemplateResponse
@@ -9520,10 +9532,10 @@ export default class Client extends OpenApi {
    * Deletes one or more versions of a specified launch template by specifying parameters such as LaunchTemplateId and DeleteVersion.
    * 
    * @remarks
-   * When you call this operation, take note of the following items:
-   * - The default version cannot be deleted. You must delete the entire launch template to delete the default version.
-   * - If the version you want to delete is the default version, call [ModifyLaunchTemplateDefaultVersion](https://help.aliyun.com/document_detail/2679734.html) or switch the default version in the **Launch Templates** console before you perform the deletion.
-   * - Deleting a version does not affect instances that were already created by using that version.
+   * When you call this operation, note the following:
+   * - You cannot delete the default version. To delete the default version, you must delete the entire launch template.
+   * - If the version you want to delete is the default version, you can call [ModifyLaunchTemplateDefaultVersion](https://help.aliyun.com/document_detail/2679734.html) or change the default version in the **Launch Templates** console before you delete the version.
+   * - Deleting a version does not affect instances that were created by using the version.
    * 
    * @param request - DeleteLaunchTemplateVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9585,10 +9597,10 @@ export default class Client extends OpenApi {
    * Deletes one or more versions of a specified launch template by specifying parameters such as LaunchTemplateId and DeleteVersion.
    * 
    * @remarks
-   * When you call this operation, take note of the following items:
-   * - The default version cannot be deleted. You must delete the entire launch template to delete the default version.
-   * - If the version you want to delete is the default version, call [ModifyLaunchTemplateDefaultVersion](https://help.aliyun.com/document_detail/2679734.html) or switch the default version in the **Launch Templates** console before you perform the deletion.
-   * - Deleting a version does not affect instances that were already created by using that version.
+   * When you call this operation, note the following:
+   * - You cannot delete the default version. To delete the default version, you must delete the entire launch template.
+   * - If the version you want to delete is the default version, you can call [ModifyLaunchTemplateDefaultVersion](https://help.aliyun.com/document_detail/2679734.html) or change the default version in the **Launch Templates** console before you delete the version.
+   * - Deleting a version does not affect instances that were created by using the version.
    * 
    * @param request - DeleteLaunchTemplateVersionRequest
    * @returns DeleteLaunchTemplateVersionResponse
@@ -10318,13 +10330,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified snapshot. To cancel a snapshot creation task, you can also call this operation to delete the snapshot that is being created.
+   * Deletes a specified snapshot. You can also call this operation to cancel a snapshot creation task by deleting a snapshot that is being created.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you call this operation, take note of the following items:
    * - If the specified snapshot ID does not exist, the request is ignored. 
-   * - If the snapshot has been used to create a custom image, you cannot execute the delete operation. You must first delete the created custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) before you can continue to delete the snapshot.
-   * - If the snapshot has been used to create a disk, and the Settings of the `Force` parameter are not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure that you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding disk cannot execute initialization.
+   * - If the snapshot has been used to create a custom image, it cannot be deleted. You must delete the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) before you can delete the snapshot.
+   * - If the snapshot has been used to create a disk and the `Force` parameter is not specified or is set to `false`, the snapshot cannot be directly deleted. If you are sure that you want to delete the snapshot, set `Force` to `true` to force delete the snapshot. After the snapshot is force deleted, the corresponding disk cannot be reinitialized.
    * 
    * @param request - DeleteSnapshotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10375,13 +10387,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified snapshot. To cancel a snapshot creation task, you can also call this operation to delete the snapshot that is being created.
+   * Deletes a specified snapshot. You can also call this operation to cancel a snapshot creation task by deleting a snapshot that is being created.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you call this operation, take note of the following items:
    * - If the specified snapshot ID does not exist, the request is ignored. 
-   * - If the snapshot has been used to create a custom image, you cannot execute the delete operation. You must first delete the created custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) before you can continue to delete the snapshot.
-   * - If the snapshot has been used to create a disk, and the Settings of the `Force` parameter are not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure that you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding disk cannot execute initialization.
+   * - If the snapshot has been used to create a custom image, it cannot be deleted. You must delete the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) before you can delete the snapshot.
+   * - If the snapshot has been used to create a disk and the `Force` parameter is not specified or is set to `false`, the snapshot cannot be directly deleted. If you are sure that you want to delete the snapshot, set `Force` to `true` to force delete the snapshot. After the snapshot is force deleted, the corresponding disk cannot be reinitialized.
    * 
    * @param request - DeleteSnapshotRequest
    * @returns DeleteSnapshotResponse
@@ -10392,10 +10404,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a snapshot-consistent group.
+   * Deletes a snapshot group.
    * 
    * @remarks
-   * If disk snapshots in a snapshot-consistent group have been used to create custom images, the related disk snapshots are not deleted when the snapshot-consistent group is deleted. To delete the related disk snapshots, first delete the custom images ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), and then delete the related disk snapshots ([DeleteSnapshot](https://help.aliyun.com/document_detail/25525.html)).
+   * If the disk snapshots in a snapshot group have been used to create custom images, the related disk snapshots are not deleted when the snapshot group is deleted. To delete the related disk snapshots, you must first delete the custom images ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) and then delete the disk snapshots ([DeleteSnapshot](https://help.aliyun.com/document_detail/25525.html)).
    * 
    * @param request - DeleteSnapshotGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10446,10 +10458,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a snapshot-consistent group.
+   * Deletes a snapshot group.
    * 
    * @remarks
-   * If disk snapshots in a snapshot-consistent group have been used to create custom images, the related disk snapshots are not deleted when the snapshot-consistent group is deleted. To delete the related disk snapshots, first delete the custom images ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), and then delete the related disk snapshots ([DeleteSnapshot](https://help.aliyun.com/document_detail/25525.html)).
+   * If the disk snapshots in a snapshot group have been used to create custom images, the related disk snapshots are not deleted when the snapshot group is deleted. To delete the related disk snapshots, you must first delete the custom images ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)) and then delete the disk snapshots ([DeleteSnapshot](https://help.aliyun.com/document_detail/25525.html)).
    * 
    * @param request - DeleteSnapshotGroupRequest
    * @returns DeleteSnapshotGroupResponse
@@ -10738,10 +10750,10 @@ export default class Client extends OpenApi {
    * Deletes a virtual storage channel.
    * 
    * @remarks
-   * When you call this operation, take note of the following items:
-   * - Before you delete a VSC, you must unbind file systems such as Cloud Parallel File Storage (CPFS) from it.
-   * - To release a VSC, the instance operating system must respond. If the instance operating system does not respond, the VSC deletion fails and the VSC enters the DetachFailed state. You can check whether the operating system is running normally, or stop the instance and then try to delete the VSC again.
-   * - When an instance is released, the VSCs on the instance are released together with the instance.
+   * When you call this operation, note the following items:
+   * - Unbind file systems such as CPFS from the VSC before you delete the VSC.
+   * - To release a VSC, the operating system of the instance must respond. If the operating system does not respond, the VSC fails to be deleted and enters the DetachFailed state. You can check whether the operating system is running normally, or stop the instance and try again.
+   * - When you release an instance, the VSCs attached to the instance are also released.
    * 
    * @param request - DeleteVscRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10803,10 +10815,10 @@ export default class Client extends OpenApi {
    * Deletes a virtual storage channel.
    * 
    * @remarks
-   * When you call this operation, take note of the following items:
-   * - Before you delete a VSC, you must unbind file systems such as Cloud Parallel File Storage (CPFS) from it.
-   * - To release a VSC, the instance operating system must respond. If the instance operating system does not respond, the VSC deletion fails and the VSC enters the DetachFailed state. You can check whether the operating system is running normally, or stop the instance and then try to delete the VSC again.
-   * - When an instance is released, the VSCs on the instance are released together with the instance.
+   * When you call this operation, note the following items:
+   * - Unbind file systems such as CPFS from the VSC before you delete the VSC.
+   * - To release a VSC, the operating system of the instance must respond. If the operating system does not respond, the VSC fails to be deleted and enters the DetachFailed state. You can check whether the operating system is running normally, or stop the instance and try again.
+   * - When you release an instance, the VSCs attached to the instance are also released.
    * 
    * @param request - DeleteVscRequest
    * @returns DeleteVscResponse
@@ -10962,12 +10974,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource quotas that you can create in an Alibaba Cloud region. The quotas include the maximum numbers of security groups, Elastic Network Interfaces (ENIs), pay-as-you-go instance vCPUs, spot instance vCPUs, pay-as-you-go cloud disk capacity, dedicated hosts, network interface controllers (NICs), network types, and whether the account has completed real-name registration.
+   * Queries the ECS resource quotas in an Alibaba Cloud region. This includes the quotas for security groups, elastic network interface controllers (NICs), pay-as-you-go vCPUs, spot instance vCPUs, total capacity of pay-as-you-go disks, dedicated hosts, network types, and the real-name registration status of the account.
    * 
    * @remarks
    * <props="china">After you [register](https://account.aliyun.com/register/register.htm) an Alibaba Cloud account, you can create a specific number of ECS resources in different Alibaba Cloud regions. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
    * <props="intl">After you [register](https://account.alibabacloud.com/register/intl_register.htm) an Alibaba Cloud account, you can create a specific number of ECS resources in different Alibaba Cloud regions. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
-   * You can also request a quota increase in the [Quota Center](https://quotas.console.aliyun.com/products) based on your needs.
+   * You can also apply to increase resource quotas in [Quota Center](https://quotas.console.aliyun.com/products) based on your needs.
    * 
    * @param request - DescribeAccountAttributesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11018,12 +11030,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource quotas that you can create in an Alibaba Cloud region. The quotas include the maximum numbers of security groups, Elastic Network Interfaces (ENIs), pay-as-you-go instance vCPUs, spot instance vCPUs, pay-as-you-go cloud disk capacity, dedicated hosts, network interface controllers (NICs), network types, and whether the account has completed real-name registration.
+   * Queries the ECS resource quotas in an Alibaba Cloud region. This includes the quotas for security groups, elastic network interface controllers (NICs), pay-as-you-go vCPUs, spot instance vCPUs, total capacity of pay-as-you-go disks, dedicated hosts, network types, and the real-name registration status of the account.
    * 
    * @remarks
    * <props="china">After you [register](https://account.aliyun.com/register/register.htm) an Alibaba Cloud account, you can create a specific number of ECS resources in different Alibaba Cloud regions. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
    * <props="intl">After you [register](https://account.alibabacloud.com/register/intl_register.htm) an Alibaba Cloud account, you can create a specific number of ECS resources in different Alibaba Cloud regions. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
-   * You can also request a quota increase in the [Quota Center](https://quotas.console.aliyun.com/products) based on your needs.
+   * You can also apply to increase resource quotas in [Quota Center](https://quotas.console.aliyun.com/products) based on your needs.
    * 
    * @param request - DescribeAccountAttributesRequest
    * @returns DescribeAccountAttributesResponse
@@ -11452,7 +11464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the automatic snapshot policy created in a specified region.
+   * Queries the list of detailed information of the automatic snapshot policy created in a specified region.
    * 
    * @param request - DescribeAutoSnapshotPolicyExRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11523,7 +11535,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the automatic snapshot policy created in a specified region.
+   * Queries the list of detailed information of the automatic snapshot policy created in a specified region.
    * 
    * @param request - DescribeAutoSnapshotPolicyExRequest
    * @returns DescribeAutoSnapshotPolicyExResponse
@@ -11970,7 +11982,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more capacity reservations, such as the status, effective and expiration time, private pool mode, and number of used instances.
+   * Queries the details of one or more capacity reservations, such as the status, effective and expiration time, private pool mode, and the number of used instances.
    * 
    * @param request - DescribeCapacityReservationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12057,7 +12069,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more capacity reservations, such as the status, effective and expiration time, private pool mode, and number of used instances.
+   * Queries the details of one or more capacity reservations, such as the status, effective and expiration time, private pool mode, and the number of used instances.
    * 
    * @param request - DescribeCapacityReservationsRequest
    * @returns DescribeCapacityReservationsResponse
@@ -12725,11 +12737,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more dedicated hosts. This operation retrieves information such as physical performance metrics, machine codes, usage status, and the list of created ECS instances. You can specify parameters such as dedicated host IDs, dedicated host cluster ID, hostname, and status to query specific dedicated host details for efficient management and optimization of cloud computing resources.
+   * Queries the details of one or more dedicated hosts. This operation allows you to obtain information such as the physical performance metrics, machine codes, status, and the list of created ECS instances. You can specify parameters such as dedicated host IDs, dedicated host cluster ID, hostname, and status to query the required details for efficient management and optimization of cloud computing resources.
    * 
    * @remarks
    * ## Operation description
-   * You can query the details of one or more dedicated hosts in one of the following ways:
+   * You can query the details of one or more dedicated hosts by using one of the following methods:
    * - Specify `DedicatedHostIds` to query the details of dedicated hosts.
    * - Specify `DedicatedHostClusterId` to query the details of dedicated hosts in a dedicated host cluster.
    * 
@@ -12842,11 +12854,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more dedicated hosts. This operation retrieves information such as physical performance metrics, machine codes, usage status, and the list of created ECS instances. You can specify parameters such as dedicated host IDs, dedicated host cluster ID, hostname, and status to query specific dedicated host details for efficient management and optimization of cloud computing resources.
+   * Queries the details of one or more dedicated hosts. This operation allows you to obtain information such as the physical performance metrics, machine codes, status, and the list of created ECS instances. You can specify parameters such as dedicated host IDs, dedicated host cluster ID, hostname, and status to query the required details for efficient management and optimization of cloud computing resources.
    * 
    * @remarks
    * ## Operation description
-   * You can query the details of one or more dedicated hosts in one of the following ways:
+   * You can query the details of one or more dedicated hosts by using one of the following methods:
    * - Specify `DedicatedHostIds` to query the details of dedicated hosts.
    * - Specify `DedicatedHostClusterId` to query the details of dedicated hosts in a dedicated host cluster.
    * 
@@ -13255,7 +13267,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attachments of a disk. Pagination is supported.
+   * Queries the attachments of a cloud disk. Pagination is supported.
    * 
    * @param request - DescribeDiskAttachmentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13306,7 +13318,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the attachments of a disk. Pagination is supported.
+   * Queries the attachments of a cloud disk. Pagination is supported.
    * 
    * @param request - DescribeDiskAttachmentsRequest
    * @returns DescribeDiskAttachmentsResponse
@@ -13421,12 +13433,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, take note of the following limits:
-   * - You can only query the usage information of disks that are in the `In_use` state. For more information, see [Basic disk status table](https://help.aliyun.com/document_detail/25689.html).
-   *     > If the returned information is incomplete, it is because the usage information for that time period cannot be obtained, which means the disk was not in the `In_use` state.
-   * - A maximum of 400 data entries can be returned at a time. The condition `(EndTime - StartTime) / Period` must be less than or equal to 400. That is, the value of the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
-   * - You can query monitoring information for up to the last 30 days. That is, the specified `StartTime` parameter cannot be more than 30 days before the current time.
+   * - You can only query the usage information of disks that are in the In Use (`In_use`) state. For more information, see [Basic disk status table](https://help.aliyun.com/document_detail/25689.html).
+   *     > If the returned information is incomplete, it is because the usage information for that time period cannot be obtained. This occurs when the disk is not in the In Use (`In_use`) state.
+   * - A maximum of 400 data entries can be returned at a time. The value of `(EndTime - StartTime) / Period` must be less than or equal to 400. This means that the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
+   * - You can query monitoring information for up to the last 30 days at a time. The specified `StartTime` parameter cannot be more than 30 days before the current time.
    * ## Request example
-   * Suppose you want to query the usage information of a disk with the ID `d-bp14emm68wx98vjk****` in the China (Hangzhou) region from `2025-02-17T00:00:00Z` to `2025-02-18T10:00:00Z` at an interval of 600 seconds. The request parameters are configured as follows:
+   * Assume that you want to query the usage information of a disk whose ID is `d-bp14emm68wx98vjk****` in the China (Hangzhou) region from `2025-02-17T00:00:00Z` to `2025-02-18T10:00:00Z` at an interval of 600 seconds. Configure the request parameters as follows:
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * DiskId:"d-bp14emm68wx98vjk****", // Set the disk ID.
@@ -13496,12 +13508,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, take note of the following limits:
-   * - You can only query the usage information of disks that are in the `In_use` state. For more information, see [Basic disk status table](https://help.aliyun.com/document_detail/25689.html).
-   *     > If the returned information is incomplete, it is because the usage information for that time period cannot be obtained, which means the disk was not in the `In_use` state.
-   * - A maximum of 400 data entries can be returned at a time. The condition `(EndTime - StartTime) / Period` must be less than or equal to 400. That is, the value of the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
-   * - You can query monitoring information for up to the last 30 days. That is, the specified `StartTime` parameter cannot be more than 30 days before the current time.
+   * - You can only query the usage information of disks that are in the In Use (`In_use`) state. For more information, see [Basic disk status table](https://help.aliyun.com/document_detail/25689.html).
+   *     > If the returned information is incomplete, it is because the usage information for that time period cannot be obtained. This occurs when the disk is not in the In Use (`In_use`) state.
+   * - A maximum of 400 data entries can be returned at a time. The value of `(EndTime - StartTime) / Period` must be less than or equal to 400. This means that the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
+   * - You can query monitoring information for up to the last 30 days at a time. The specified `StartTime` parameter cannot be more than 30 days before the current time.
    * ## Request example
-   * Suppose you want to query the usage information of a disk with the ID `d-bp14emm68wx98vjk****` in the China (Hangzhou) region from `2025-02-17T00:00:00Z` to `2025-02-18T10:00:00Z` at an interval of 600 seconds. The request parameters are configured as follows:
+   * Assume that you want to query the usage information of a disk whose ID is `d-bp14emm68wx98vjk****` in the China (Hangzhou) region from `2025-02-17T00:00:00Z` to `2025-02-18T10:00:00Z` at an interval of 600 seconds. Configure the request parameters as follows:
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * DiskId:"d-bp14emm68wx98vjk****", // Set the disk ID.
@@ -13519,14 +13531,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more block storage devices, including disks, local disks, and elastic ephemeral disks.
+   * Queries the details of one or more block storage devices, including cloud disks, local disks, and elastic ephemeral disks.
    * 
    * @remarks
-   * - Request parameters such as RegionId, ZoneId, DiskIds, and InstanceId act as filters and are connected by the logical AND operator.
-   * - The DiskIds parameter is a JSON array. If this parameter is not specified, the filter does not take effect. However, if DiskIds is specified as an empty array, the filter takes effect and an empty result is returned.
-   * - Token-based paging is supported. You can use NextToken to specify the query token, which is the NextToken value returned from the previous call to the DescribeDisks operation. You can also use MaxResults to specify the maximum number of entries to return on each page.
-   * - A disk for which the multi-attach feature is enabled can be attached to multiple instances. You can view all attachment information of the disk in the `Attachment` list of the response.
-   * When you call API operations by using Alibaba Cloud CLI, the values of request parameters of different data types must follow the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
+   * - Request parameters such as `RegionId`, `ZoneId`, `DiskIds`, and `InstanceId` act as filters and are connected by the logical AND operator.
+   * - The `DiskIds` parameter is a JSON-formatted array. If this parameter is not specified, the filter does not take effect. However, if `DiskIds` is specified as an empty array, the filter takes effect and no results are returned.
+   * - Token-based paging is supported. You can use the `NextToken` parameter to specify the query token, which is the `NextToken` value returned from the previous DescribeDisks call. You can also use the `MaxResults` parameter to specify the maximum number of entries to return on each page.
+   * - A cloud disk for which the multi-attach feature is enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the `Attachment` list in the response.
+   * When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
    * 
    * @param request - DescribeDisksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13693,14 +13705,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more block storage devices, including disks, local disks, and elastic ephemeral disks.
+   * Queries the details of one or more block storage devices, including cloud disks, local disks, and elastic ephemeral disks.
    * 
    * @remarks
-   * - Request parameters such as RegionId, ZoneId, DiskIds, and InstanceId act as filters and are connected by the logical AND operator.
-   * - The DiskIds parameter is a JSON array. If this parameter is not specified, the filter does not take effect. However, if DiskIds is specified as an empty array, the filter takes effect and an empty result is returned.
-   * - Token-based paging is supported. You can use NextToken to specify the query token, which is the NextToken value returned from the previous call to the DescribeDisks operation. You can also use MaxResults to specify the maximum number of entries to return on each page.
-   * - A disk for which the multi-attach feature is enabled can be attached to multiple instances. You can view all attachment information of the disk in the `Attachment` list of the response.
-   * When you call API operations by using Alibaba Cloud CLI, the values of request parameters of different data types must follow the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
+   * - Request parameters such as `RegionId`, `ZoneId`, `DiskIds`, and `InstanceId` act as filters and are connected by the logical AND operator.
+   * - The `DiskIds` parameter is a JSON-formatted array. If this parameter is not specified, the filter does not take effect. However, if `DiskIds` is specified as an empty array, the filter takes effect and no results are returned.
+   * - Token-based paging is supported. You can use the `NextToken` parameter to specify the query token, which is the `NextToken` value returned from the previous DescribeDisks call. You can also use the `MaxResults` parameter to specify the maximum number of entries to return on each page.
+   * - A cloud disk for which the multi-attach feature is enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the `Attachment` list in the response.
+   * When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
    * 
    * @param request - DescribeDisksRequest
    * @returns DescribeDisksResponse
@@ -13711,11 +13723,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full status information of one or more block storage devices.
+   * Queries the full status of one or more block storage devices.
    * 
    * @remarks
-   * -  The full status information of a block storage device includes the block storage lifecycle status (`Status`), block storage health status (`HealthStatus`), and block storage event type (`EventType`).  
-   * -  Because the publish time, scheduled execution time, and actual execution time of block storage-related events are the same, you can specify a time period (`EventTime.Start` to `EventTime.End`) to query all historical events that occurred during that period. You can query historical events from the last seven days at most.
+   * - The full status of a block storage device includes its lifecycle status (`Status`), health status (`HealthStatus`), and event type (`EventType`).  
+   * - Because the release time, scheduled execution time, and actual execution time of block storage-related events are the same, you can query all historical events that occurred within a specified time period (`EventTime.Start` to `EventTime.End`). Currently, you can query historical events from the last week at most.
    * 
    * @param request - DescribeDisksFullStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13806,11 +13818,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full status information of one or more block storage devices.
+   * Queries the full status of one or more block storage devices.
    * 
    * @remarks
-   * -  The full status information of a block storage device includes the block storage lifecycle status (`Status`), block storage health status (`HealthStatus`), and block storage event type (`EventType`).  
-   * -  Because the publish time, scheduled execution time, and actual execution time of block storage-related events are the same, you can specify a time period (`EventTime.Start` to `EventTime.End`) to query all historical events that occurred during that period. You can query historical events from the last seven days at most.
+   * - The full status of a block storage device includes its lifecycle status (`Status`), health status (`HealthStatus`), and event type (`EventType`).  
+   * - Because the release time, scheduled execution time, and actual execution time of block storage-related events are the same, you can query all historical events that occurred within a specified time period (`EventTime.Start` to `EventTime.End`). Currently, you can query historical events from the last week at most.
    * 
    * @param request - DescribeDisksFullStatusRequest
    * @returns DescribeDisksFullStatusResponse
@@ -13821,7 +13833,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries elastic IP addresses (EIPs).
+   * Queries the Elastic IP addresses (EIPs) in a specified region.
    * 
    * @deprecated OpenAPI DescribeEipAddresses is deprecated, please use Vpc::2016-04-28::DescribeEipAddresses instead.
    * 
@@ -13914,7 +13926,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries elastic IP addresses (EIPs).
+   * Queries the Elastic IP addresses (EIPs) in a specified region.
    * 
    * @deprecated OpenAPI DescribeEipAddresses is deprecated, please use Vpc::2016-04-28::DescribeEipAddresses instead.
    * 
@@ -14007,7 +14019,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the auto-renewal attributes of one or more elasticity assurances.
+   * Queries the auto-renewal attributes of one or more elasticity assurance services.
    * 
    * @param request - DescribeElasticityAssuranceAutoRenewAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14058,7 +14070,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the auto-renewal attributes of one or more elasticity assurances.
+   * Queries the auto-renewal attributes of one or more elasticity assurance services.
    * 
    * @param request - DescribeElasticityAssuranceAutoRenewAttributeRequest
    * @returns DescribeElasticityAssuranceAutoRenewAttributeResponse
@@ -14145,7 +14157,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an elasticity assurance. For example, you can query the status, match mode, effective mode, expiration time, and number of used instances of an elasticity assurance.
+   * Queries the details of elasticity assurances, such as the status, matching mode, activation method, expiration time, and the number of used instances.
    * 
    * @param request - DescribeElasticityAssurancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14236,7 +14248,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an elasticity assurance. For example, you can query the status, match mode, effective mode, expiration time, and number of used instances of an elasticity assurance.
+   * Queries the details of elasticity assurances, such as the status, matching mode, activation method, expiration time, and the number of used instances.
    * 
    * @param request - DescribeElasticityAssurancesRequest
    * @returns DescribeElasticityAssurancesResponse
@@ -14685,7 +14697,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * If no available image exists in the specified image family, the response is empty.
+   * If no available image exists in the specified image family, an empty result is returned.
    * 
    * @param request - DescribeImageFromFamilyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14740,7 +14752,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * If no available image exists in the specified image family, the response is empty.
+   * If no available image exists in the specified image family, an empty result is returned.
    * 
    * @param request - DescribeImageFromFamilyRequest
    * @returns DescribeImageFromFamilyResponse
@@ -14852,7 +14864,7 @@ export default class Client extends OpenApi {
    * Queries the details of one or more image templates.
    * 
    * @remarks
-   * You can set the `NextToken` query token, which is the value of the `NextToken` parameter returned by the last call to the `DescribeImagePipelines` operation, and use the `MaxResults` parameter to specify the maximum number of entries to return on each page.
+   * You can set the `NextToken` query token to the `NextToken` value returned by the previous call to `DescribeImagePipelines`, and use `MaxResults` to specify the maximum number of entries per page.
    * 
    * @param request - DescribeImagePipelinesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14934,7 +14946,7 @@ export default class Client extends OpenApi {
    * Queries the details of one or more image templates.
    * 
    * @remarks
-   * You can set the `NextToken` query token, which is the value of the `NextToken` parameter returned by the last call to the `DescribeImagePipelines` operation, and use the `MaxResults` parameter to specify the maximum number of entries to return on each page.
+   * You can set the `NextToken` query token to the `NextToken` value returned by the previous call to `DescribeImagePipelines`, and use `MaxResults` to specify the maximum number of entries per page.
    * 
    * @param request - DescribeImagePipelinesRequest
    * @returns DescribeImagePipelinesResponse
@@ -15606,9 +15618,9 @@ export default class Client extends OpenApi {
    * Queries the maintenance attributes of an instance.
    * 
    * @remarks
-   * Queries the configured maintenance policy, which includes two maintenance properties:
-   * - Maintenance time window: A time window that you specify during which maintenance is performed.
-   * - Maintenance action: An instance downtime handling policy that you specify.
+   * Queries the configured maintenance policies. A policy mainly includes the following two maintenance properties:
+   * - Maintenance time window: a specified time period during which O&M operations are performed.
+   * - Maintenance action: the specified policy for handling instance downtime.
    * 
    * @param request - DescribeInstanceMaintenanceAttributesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15670,9 +15682,9 @@ export default class Client extends OpenApi {
    * Queries the maintenance attributes of an instance.
    * 
    * @remarks
-   * Queries the configured maintenance policy, which includes two maintenance properties:
-   * - Maintenance time window: A time window that you specify during which maintenance is performed.
-   * - Maintenance action: An instance downtime handling policy that you specify.
+   * Queries the configured maintenance policies. A policy mainly includes the following two maintenance properties:
+   * - Maintenance time window: a specified time period during which O&M operations are performed.
+   * - Maintenance action: the specified policy for handling instance downtime.
    * 
    * @param request - DescribeInstanceMaintenanceAttributesRequest
    * @returns DescribeInstanceMaintenanceAttributesResponse
@@ -15955,24 +15967,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status of one or more Elastic Compute Service (ECS) instances. You can also call this operation to query the list of ECS instances that match the specified filter conditions.
+   * Queries the status of one or more specified ECS instances and retrieves a list of instances that meet specified conditions.
    * 
    * @remarks
-   * For information about the lifecycle states of an ECS instance, see [Instance lifecycle](https://help.aliyun.com/document_detail/25687.html).
-   * ## [](#)Sample requests
-   * - Query the ECS instances and the status of the instances in a **specific region**. Sample request:
-   * <!---->
+   * For the lifecycle states of ECS instances, see [Instance status table](https://help.aliyun.com/document_detail/25687.html). 
+   * ## Request examples
+   * - To query instances and their statuses in a **specified region**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou"
    * ```
-   * - Query the ECS instances and the status of the instances in a **zone** of a **specific region**. Sample request:
-   * <!---->
+   * - To query instances and their statuses in a **specific zone** within a **specified region**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou",
    * "ZoneID": "cn-hangzhou-a"
    * ```
-   * - Query the status of an ECS instance in a **specific region** based on the **instance ID**. Sample request:
-   * <!---->
+   * - To query the statuses of instances in a **specified region** by **instance IDs**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou",
    * "InstancesID": ["i-bp1f7c1zqp999zvp****", "i-bp1dqjv36biueg61****"]
@@ -16043,24 +16052,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status of one or more Elastic Compute Service (ECS) instances. You can also call this operation to query the list of ECS instances that match the specified filter conditions.
+   * Queries the status of one or more specified ECS instances and retrieves a list of instances that meet specified conditions.
    * 
    * @remarks
-   * For information about the lifecycle states of an ECS instance, see [Instance lifecycle](https://help.aliyun.com/document_detail/25687.html).
-   * ## [](#)Sample requests
-   * - Query the ECS instances and the status of the instances in a **specific region**. Sample request:
-   * <!---->
+   * For the lifecycle states of ECS instances, see [Instance status table](https://help.aliyun.com/document_detail/25687.html). 
+   * ## Request examples
+   * - To query instances and their statuses in a **specified region**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou"
    * ```
-   * - Query the ECS instances and the status of the instances in a **zone** of a **specific region**. Sample request:
-   * <!---->
+   * - To query instances and their statuses in a **specific zone** within a **specified region**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou",
    * "ZoneID": "cn-hangzhou-a"
    * ```
-   * - Query the status of an ECS instance in a **specific region** based on the **instance ID**. Sample request:
-   * <!---->
+   * - To query the statuses of instances in a **specified region** by **instance IDs**, use the following request parameters:
    * ```
    * "RegionID": "cn-hangzhou",
    * "InstancesID": ["i-bp1f7c1zqp999zvp****", "i-bp1dqjv36biueg61****"]
@@ -16195,18 +16201,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of all instance types provided by Elastic Compute Service (ECS) and retrieves the detailed information of instance types. You can also perform a conditional query to retrieve information about specific instance types, helping you understand the configurations and performance of different instance types to select the ones that best suit your business needs.
+   * Queries the list of all instance types provided by Elastic Computing Service (ECS) and associates them with their detailed information. You can also perform a conditional query to retrieve the information of specified instance types. This helps you understand the configurations and performance of different instance types and select the instance types that best suit your business needs.
    * 
    * @remarks
-   * - **Paged query**: You can set the MaxResults parameter to limit the number of instance types returned. If only a subset of the queried instance types is returned, the NextToken parameter is also returned. You can call this operation again and set the NextToken parameter to the value returned in the previous call along with the MaxResults parameter to query instance type information in pages.
-   * - If you do not specify the NextToken parameter for pagination when you call this operation, only the first page of data (up to 100 entries) is returned by default. To obtain more data, specify the NextToken parameter for pagination or specify filter conditions to limit the scope of the returned data.
+   * - **Paged query**: You can set the MaxResults parameter to limit the number of instance types returned. If only a subset of the queried instance types is returned, the NextToken parameter is also returned. To query the next page, call this operation again and set the NextToken parameter to the value returned from the previous call and specify the MaxResults parameter.
+   * - If you do not specify the NextToken parameter when you call this operation, only the first page of data (up to 100 entries) is returned by default. To retrieve more data, specify the NextToken parameter for pagination or specify filter conditions to limit the scope of the returned data.
    * > The maximum value of the MaxResults (maximum number of entries per page) parameter is 100. For users who called this operation in 2022, the maximum value of the MaxResults parameter remains 1600. On and after November 15, 2023, the maximum value of the MaxResults parameter is reduced to 100 for all users, and 1600 is no longer supported.
-   * - DescribeInstanceTypes only queries the configuration and performance information of instance types. If you need to query the instance types available for purchase in a specific region, use [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html).
+   * - DescribeInstanceTypes only queries the configuration and performance information of instance types. To query the instance types available for purchase in a specific region, use [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html).
    * <props="china">
-   * - If you need to use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex).
+   * - To use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex).
    *   
    * <props="intl">
-   * - If you need to use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
+   * - To use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
    * 
    * @param request - DescribeInstanceTypesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16425,18 +16431,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of all instance types provided by Elastic Compute Service (ECS) and retrieves the detailed information of instance types. You can also perform a conditional query to retrieve information about specific instance types, helping you understand the configurations and performance of different instance types to select the ones that best suit your business needs.
+   * Queries the list of all instance types provided by Elastic Computing Service (ECS) and associates them with their detailed information. You can also perform a conditional query to retrieve the information of specified instance types. This helps you understand the configurations and performance of different instance types and select the instance types that best suit your business needs.
    * 
    * @remarks
-   * - **Paged query**: You can set the MaxResults parameter to limit the number of instance types returned. If only a subset of the queried instance types is returned, the NextToken parameter is also returned. You can call this operation again and set the NextToken parameter to the value returned in the previous call along with the MaxResults parameter to query instance type information in pages.
-   * - If you do not specify the NextToken parameter for pagination when you call this operation, only the first page of data (up to 100 entries) is returned by default. To obtain more data, specify the NextToken parameter for pagination or specify filter conditions to limit the scope of the returned data.
+   * - **Paged query**: You can set the MaxResults parameter to limit the number of instance types returned. If only a subset of the queried instance types is returned, the NextToken parameter is also returned. To query the next page, call this operation again and set the NextToken parameter to the value returned from the previous call and specify the MaxResults parameter.
+   * - If you do not specify the NextToken parameter when you call this operation, only the first page of data (up to 100 entries) is returned by default. To retrieve more data, specify the NextToken parameter for pagination or specify filter conditions to limit the scope of the returned data.
    * > The maximum value of the MaxResults (maximum number of entries per page) parameter is 100. For users who called this operation in 2022, the maximum value of the MaxResults parameter remains 1600. On and after November 15, 2023, the maximum value of the MaxResults parameter is reduced to 100 for all users, and 1600 is no longer supported.
-   * - DescribeInstanceTypes only queries the configuration and performance information of instance types. If you need to query the instance types available for purchase in a specific region, use [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html).
+   * - DescribeInstanceTypes only queries the configuration and performance information of instance types. To query the instance types available for purchase in a specific region, use [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html).
    * <props="china">
-   * - If you need to use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex).
+   * - To use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex).
    *   
    * <props="intl">
-   * - If you need to use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
+   * - To use instance types that are not publicly available for sale or have special specification requirements, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
    * 
    * @param request - DescribeInstanceTypesRequest
    * @returns DescribeInstanceTypesResponse
@@ -16537,14 +16543,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of instances based on specified request conditions and retrieves the detailed information of the instances.
+   * Queries a list of instances based on specified request conditions and retrieves the details of the instances.
    * 
    * @remarks
    * ### Before you begin
-   * - When you call an API operation by using Alibaba Cloud CLI, the values of request parameters of different data types must follow format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
+   * - When you call API operations by using the Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
    * ### Usage notes
-   * - You can send a dry run request by using the DryRun request parameter to check parameter validity and authorization status.
-   * - When performing a paged query for the first page, you only need to set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for the next page, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
+   * - Send a dry run request by using the DryRun parameter to check parameter validity and authorization status.
+   * - When performing a paged query for the first page, simply set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
    * 
    * @param request - DescribeInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16739,14 +16745,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of instances based on specified request conditions and retrieves the detailed information of the instances.
+   * Queries a list of instances based on specified request conditions and retrieves the details of the instances.
    * 
    * @remarks
    * ### Before you begin
-   * - When you call an API operation by using Alibaba Cloud CLI, the values of request parameters of different data types must follow format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
+   * - When you call API operations by using the Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
    * ### Usage notes
-   * - You can send a dry run request by using the DryRun request parameter to check parameter validity and authorization status.
-   * - When performing a paged query for the first page, you only need to set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for the next page, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
+   * - Send a dry run request by using the DryRun parameter to check parameter validity and authorization status.
+   * - When performing a paged query for the first page, simply set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
    * 
    * @param request - DescribeInstancesRequest
    * @returns DescribeInstancesResponse
@@ -16757,7 +16763,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full status information of one or more Elastic Compute Service (ECS) instances. The full status information includes ECS instance status and ECS instance system event status. ECS instance status indicates the lifecycle status of ECS instance, and ECS instance system event status indicates the health status of maintenance events.
+   * Queries the full status of one or more Elastic Compute Service (ECS) instances. The full status includes ECS instance status and the system event status. ECS instance status indicates the lifecycle status of ECS instance, and the system event status indicates the health status of maintenance events.
    * 
    * @remarks
    * ## Operation description
@@ -16853,7 +16859,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the full status information of one or more Elastic Compute Service (ECS) instances. The full status information includes ECS instance status and ECS instance system event status. ECS instance status indicates the lifecycle status of ECS instance, and ECS instance system event status indicates the health status of maintenance events.
+   * Queries the full status of one or more Elastic Compute Service (ECS) instances. The full status includes ECS instance status and the system event status. ECS instance status indicates the lifecycle status of ECS instance, and the system event status indicates the health status of maintenance events.
    * 
    * @remarks
    * ## Operation description
@@ -17339,7 +17345,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the DescribeLaunchTemplates operation to query information about one or more launch templates. You can specify parameters such as TemplateTag, TemplateResourceGroupId, and LaunchTemplateId. The returned information includes the total number of launch templates, template creation time, and latest template version number.
+   * Queries the details of one or more instance launch templates. You can specify parameters such as TemplateTag, TemplateResourceGroupId, and LaunchTemplateId to retrieve information including the total number of launch templates, creation time, and latest version number.
    * 
    * @param request - DescribeLaunchTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17410,7 +17416,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the DescribeLaunchTemplates operation to query information about one or more launch templates. You can specify parameters such as TemplateTag, TemplateResourceGroupId, and LaunchTemplateId. The returned information includes the total number of launch templates, template creation time, and latest template version number.
+   * Queries the details of one or more instance launch templates. You can specify parameters such as TemplateTag, TemplateResourceGroupId, and LaunchTemplateId to retrieve information including the total number of launch templates, creation time, and latest version number.
    * 
    * @param request - DescribeLaunchTemplatesRequest
    * @returns DescribeLaunchTemplatesResponse
@@ -17835,7 +17841,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of Elastic Network Interface (ENI) permissions that you have granted to Alibaba Cloud partners (certified ISVs) or individual users.
+   * Queries the list of Elastic Network Interface (ENI) permissions granted to Alibaba Cloud partners (certified ISVs) or individual users.
    * 
    * @param request - DescribeNetworkInterfacePermissionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17902,7 +17908,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of Elastic Network Interface (ENI) permissions that you have granted to Alibaba Cloud partners (certified ISVs) or individual users.
+   * Queries the list of Elastic Network Interface (ENI) permissions granted to Alibaba Cloud partners (certified ISVs) or individual users.
    * 
    * @param request - DescribeNetworkInterfacePermissionsRequest
    * @returns DescribeNetworkInterfacePermissionsResponse
@@ -17913,13 +17919,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more Elastic Network Interfaces (ENIs).
+   * Queries the details of one or more elastic network interface controller (NIC).
    * 
    * @remarks
    * ## Operation description
    * The `DescribeNetworkInterfaces` operation supports paged queries by specifying the `MaxResults` or `NextToken` parameter. Usage notes:
-   * - Paged query the first page, specify only `MaxResults` to limit the number of entries returned. The `NextToken` value in the response can be used as the token paged query the next page.
-   * - Paged query subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and specify `MaxResults` to limit the number of entries returned.
+   * - When paged query the first page, you only need to set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page.
+   * - When paged query subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
    * 
    * @param request - DescribeNetworkInterfacesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18046,13 +18052,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more Elastic Network Interfaces (ENIs).
+   * Queries the details of one or more elastic network interface controller (NIC).
    * 
    * @remarks
    * ## Operation description
    * The `DescribeNetworkInterfaces` operation supports paged queries by specifying the `MaxResults` or `NextToken` parameter. Usage notes:
-   * - Paged query the first page, specify only `MaxResults` to limit the number of entries returned. The `NextToken` value in the response can be used as the token paged query the next page.
-   * - Paged query subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and specify `MaxResults` to limit the number of entries returned.
+   * - When paged query the first page, you only need to set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page.
+   * - When paged query subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
    * 
    * @param request - DescribeNetworkInterfacesRequest
    * @returns DescribeNetworkInterfacesResponse
@@ -18677,10 +18683,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about one or more prefix lists.
+   * Queries the details of one or more prefix lists.
    * 
    * @remarks
-   * The request parameters `AddressFamily`, `PrefixListId.N`, and `PrefixListName` act as filters and have a logical AND relationship. If a parameter is empty, the corresponding filter does not take effect.
+   * The request parameters AddressFamily, PrefixListId.N, and PrefixListName act as filters and use the logical AND operator. If a parameter is left empty, the corresponding filter does not take effect.
    * 
    * @param request - DescribePrefixListsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18759,10 +18765,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about one or more prefix lists.
+   * Queries the details of one or more prefix lists.
    * 
    * @remarks
-   * The request parameters `AddressFamily`, `PrefixListId.N`, and `PrefixListName` act as filters and have a logical AND relationship. If a parameter is empty, the corresponding filter does not take effect.
+   * The request parameters AddressFamily, PrefixListId.N, and PrefixListName act as filters and use the logical AND operator. If a parameter is left empty, the corresponding filter does not take effect.
    * 
    * @param request - DescribePrefixListsRequest
    * @returns DescribePrefixListsResponse
@@ -18773,18 +18779,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the latest prices of specified resources. You can query the latest prices of ECS instances, disks, dedicated hosts, elasticity assurance services, and capacity reservation services based on resource types. The prices include information such as campaign rules, prices, and discounts.
+   * Queries the latest prices of specified resources, including ECS instances, cloud disks, dedicated hosts, elasticity assurances, and capacity reservations. The response includes promotion rules, prices, and discounts.
    * 
    * @remarks
-   * The parameter settings vary based on the type of resource whose price you want to query:
-   *   - If `ResourceType=instance`, you must also specify the `InstanceType` parameter.
-   *     By default, the price of the pay-as-you-go (`PostPaid`) billing method (`ChargeType`) is queried. You can specify the `PriceUnit` parameter to query the prices of Elastic Compute Service (ECS) servers for different billing cycles.
-   *  - If `ResourceType=disk`, you must also specify the `DataDisk.1.Category` and `DataDisk.1.Size` parameters. When you query the price of a `disk` resource, only the pay-as-you-go price of the disk is returned. This means that the `PriceUnit` parameter can only be set to `Hour`.
-   * - If `ResourceType=diskperformance`, you must also specify the `DataDisk.1.Category` and `DataDisk.1.ProvisionedIops` parameters.
-   *  - If `ResourceType=ddh`, you must also specify the `DedicatedHostType` parameter.
-   *  - If `ResourceType=ElasticityAssurance`, you must also specify the `InstanceType` parameter.
-   *  - If `ResourceType=CapacityReservation`, you must also specify the `InstanceType` parameter.
-   * - If `ResourceType=bandwidth`, only the pay-by-traffic (`PayByTraffic`) price is returned.
+   * When you query the prices of different types of resources, the parameter settings vary:
+   *   - When `ResourceType` is set to `instance`, you must specify the `InstanceType` parameter.
+   *     By default, the billing method (`ChargeType`) is pay-as-you-go (`PostPaid`). You can specify the `PriceUnit` parameter to query the prices of Elastic Compute Service (ECS) instances for different billing cycles.
+   *  - When `ResourceType` is set to `disk`, you must specify the `DataDisk.1.Category` and `DataDisk.1.Size` parameters. When you query the prices of `disk` resources, only the pay-as-you-go prices of cloud disks are returned. In this case, the `PriceUnit` parameter can only be set to `Hour`.
+   * - When `ResourceType` is set to `diskperformance`, you must specify the `DataDisk.1.Category` and `DataDisk.1.ProvisionedIops` parameters.
+   *  - When `ResourceType` is set to `ddh`, you must specify the `DedicatedHostType` parameter.
+   *  - When `ResourceType` is set to `ElasticityAssurance`, you must specify the `InstanceType` parameter.
+   *  - When `ResourceType` is set to `CapacityReservation`, you must specify the `InstanceType` parameter.
+   * - When `ResourceType` is set to `bandwidth`, only the prices of pay-by-traffic (`PayByTraffic`) resources are returned.
    * 
    * @param request - DescribePriceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -18943,18 +18949,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the latest prices of specified resources. You can query the latest prices of ECS instances, disks, dedicated hosts, elasticity assurance services, and capacity reservation services based on resource types. The prices include information such as campaign rules, prices, and discounts.
+   * Queries the latest prices of specified resources, including ECS instances, cloud disks, dedicated hosts, elasticity assurances, and capacity reservations. The response includes promotion rules, prices, and discounts.
    * 
    * @remarks
-   * The parameter settings vary based on the type of resource whose price you want to query:
-   *   - If `ResourceType=instance`, you must also specify the `InstanceType` parameter.
-   *     By default, the price of the pay-as-you-go (`PostPaid`) billing method (`ChargeType`) is queried. You can specify the `PriceUnit` parameter to query the prices of Elastic Compute Service (ECS) servers for different billing cycles.
-   *  - If `ResourceType=disk`, you must also specify the `DataDisk.1.Category` and `DataDisk.1.Size` parameters. When you query the price of a `disk` resource, only the pay-as-you-go price of the disk is returned. This means that the `PriceUnit` parameter can only be set to `Hour`.
-   * - If `ResourceType=diskperformance`, you must also specify the `DataDisk.1.Category` and `DataDisk.1.ProvisionedIops` parameters.
-   *  - If `ResourceType=ddh`, you must also specify the `DedicatedHostType` parameter.
-   *  - If `ResourceType=ElasticityAssurance`, you must also specify the `InstanceType` parameter.
-   *  - If `ResourceType=CapacityReservation`, you must also specify the `InstanceType` parameter.
-   * - If `ResourceType=bandwidth`, only the pay-by-traffic (`PayByTraffic`) price is returned.
+   * When you query the prices of different types of resources, the parameter settings vary:
+   *   - When `ResourceType` is set to `instance`, you must specify the `InstanceType` parameter.
+   *     By default, the billing method (`ChargeType`) is pay-as-you-go (`PostPaid`). You can specify the `PriceUnit` parameter to query the prices of Elastic Compute Service (ECS) instances for different billing cycles.
+   *  - When `ResourceType` is set to `disk`, you must specify the `DataDisk.1.Category` and `DataDisk.1.Size` parameters. When you query the prices of `disk` resources, only the pay-as-you-go prices of cloud disks are returned. In this case, the `PriceUnit` parameter can only be set to `Hour`.
+   * - When `ResourceType` is set to `diskperformance`, you must specify the `DataDisk.1.Category` and `DataDisk.1.ProvisionedIops` parameters.
+   *  - When `ResourceType` is set to `ddh`, you must specify the `DedicatedHostType` parameter.
+   *  - When `ResourceType` is set to `ElasticityAssurance`, you must specify the `InstanceType` parameter.
+   *  - When `ResourceType` is set to `CapacityReservation`, you must specify the `InstanceType` parameter.
+   * - When `ResourceType` is set to `bandwidth`, only the prices of pay-by-traffic (`PayByTraffic`) resources are returned.
    * 
    * @param request - DescribePriceRequest
    * @returns DescribePriceResponse
@@ -18965,7 +18971,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * (Beta) Queries one or more alternative instance types based on a specified instance type. For retired or soon-to-be-retired instance types, DescribeRecommendInstanceType lists all instance types that can serve as replacements.
+   * (Beta) Queries one or more alternative instance types based on a specified instance type. For retired or soon-to-be-retired instance types, this operation lists all available alternatives.
    * 
    * @param request - DescribeRecommendInstanceTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -19072,7 +19078,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * (Beta) Queries one or more alternative instance types based on a specified instance type. For retired or soon-to-be-retired instance types, DescribeRecommendInstanceType lists all instance types that can serve as replacements.
+   * (Beta) Queries one or more alternative instance types based on a specified instance type. For retired or soon-to-be-retired instance types, this operation lists all available alternatives.
    * 
    * @param request - DescribeRecommendInstanceTypeRequest
    * @returns DescribeRecommendInstanceTypeResponse
@@ -19301,14 +19307,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the reserved instances that you have purchased in a specified region. This operation allows you to filter the results by tags, reserved instance attributes, and other parameters to obtain the details of the reserved instances.
+   * Queries the reserved instances that you have purchased in a specified region. You can filter the results by tags, reserved instance attributes, and other parameters to obtain the detailed list of reserved instances.
    * 
    * @remarks
    * ### Scenarios
    * - Query all reserved instances in a specified region.
    * - Query the details of a reserved instance by its ID or name.
-   * - Filter the reserved instances that you have purchased by instance type or instance family.
-   * - Filter the reserved instances that you have purchased by scope or status.
+   * - Filter and query the reserved instances that you have purchased by instance type or instance family.
+   * - Filter and query the reserved instances that you have purchased by scope or status.
    * ### Request examples
    * <details>
    * <summary>Example: Query all reserved instances that you have purchased in the China (Hangzhou) region</summary>
@@ -19324,14 +19330,14 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example: Query the reserved instances that can be applied to the ecs.c5.2xlarge instance type in the China (Hangzhou) region</summary>
+   * <summary>Example: Query the reserved instances that can be applied to offset the pay-as-you-go bills of ecs.c5.2xlarge instances in the China (Hangzhou) region</summary>
    * ```
    * "Region":"cn-hangzhou", // Set the region to China (Hangzhou).
    * "InstanceType":"ecs.c5.2xlarge" // Set the instance type.
    * ```
    * </details>
    * <details>
-   * <summary>Example: Query the active regional reserved instances in the China (Hangzhou) region</summary>
+   * <summary>Example: Query the regional reserved instances that are active in the China (Hangzhou) region</summary>
    * ```
    * "Region":"cn-hangzhou", // Set the region to China (Hangzhou).
    * "Scope":"Region", // Set the scope of the reserved instance.
@@ -19440,14 +19446,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the reserved instances that you have purchased in a specified region. This operation allows you to filter the results by tags, reserved instance attributes, and other parameters to obtain the details of the reserved instances.
+   * Queries the reserved instances that you have purchased in a specified region. You can filter the results by tags, reserved instance attributes, and other parameters to obtain the detailed list of reserved instances.
    * 
    * @remarks
    * ### Scenarios
    * - Query all reserved instances in a specified region.
    * - Query the details of a reserved instance by its ID or name.
-   * - Filter the reserved instances that you have purchased by instance type or instance family.
-   * - Filter the reserved instances that you have purchased by scope or status.
+   * - Filter and query the reserved instances that you have purchased by instance type or instance family.
+   * - Filter and query the reserved instances that you have purchased by scope or status.
    * ### Request examples
    * <details>
    * <summary>Example: Query all reserved instances that you have purchased in the China (Hangzhou) region</summary>
@@ -19463,14 +19469,14 @@ export default class Client extends OpenApi {
    * ```
    * </details>
    * <details>
-   * <summary>Example: Query the reserved instances that can be applied to the ecs.c5.2xlarge instance type in the China (Hangzhou) region</summary>
+   * <summary>Example: Query the reserved instances that can be applied to offset the pay-as-you-go bills of ecs.c5.2xlarge instances in the China (Hangzhou) region</summary>
    * ```
    * "Region":"cn-hangzhou", // Set the region to China (Hangzhou).
    * "InstanceType":"ecs.c5.2xlarge" // Set the instance type.
    * ```
    * </details>
    * <details>
-   * <summary>Example: Query the active regional reserved instances in the China (Hangzhou) region</summary>
+   * <summary>Example: Query the regional reserved instances that are active in the China (Hangzhou) region</summary>
    * ```
    * "Region":"cn-hangzhou", // Set the region to China (Hangzhou).
    * "Scope":"Region", // Set the scope of the reserved instance.
@@ -20184,15 +20190,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the basic information about security groups. You can filter results by region, security group ID, security group type, and other parameter query conditions.
+   * Queries the basic information list of security groups. You can use parameter query by region, security group ID, security group type, and other parameters.
    * 
    * @remarks
-   * - **Paged query**: Use `MaxResults` and `NextToken` for paging.
-   *   - If the response does not contain `NextToken`, the current page is the last page.
-   *   - For the first page, set only `MaxResults` to limit the number of entries returned. The `NextToken` value in the response serves as the token for querying subsequent pages.
-   *   - For subsequent pages, set `NextToken` to the value obtained from the previous response and set `MaxResults` to limit the number of entries returned.
-   * - When you invoke this operation by using Cloud Assistant CLI, specify request parameters in their required formats. For more information, see [Parameter format overview](https://help.aliyun.com/document_detail/110340.html).
-   * > Settings for request parameters of different data types must follow specific format requirements when calling the API through Alibaba Cloud CLI.
+   * - **Paged query**: We recommend that you use the `MaxResults` and `NextToken` parameters for paging.
+   *   - If the response does not contain `NextToken`, the current page is the last page and no more pages are available.
+   *   - For the first page of a paged query, only the Settings of `MaxResults` are required to limit the number of entries returned. The `NextToken` value in the response is used as the token to query the next page.
+   *   - To query subsequent pages, set the `NextToken` parameter to the `NextToken` value returned in the previous response, and specify `MaxResults` to limit the number of entries returned.
+   * - When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow specific format requirements. For more information, see [CLI parameter formats](https://help.aliyun.com/document_detail/110340.html).
    * 
    * @param request - DescribeSecurityGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20303,15 +20308,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the basic information about security groups. You can filter results by region, security group ID, security group type, and other parameter query conditions.
+   * Queries the basic information list of security groups. You can use parameter query by region, security group ID, security group type, and other parameters.
    * 
    * @remarks
-   * - **Paged query**: Use `MaxResults` and `NextToken` for paging.
-   *   - If the response does not contain `NextToken`, the current page is the last page.
-   *   - For the first page, set only `MaxResults` to limit the number of entries returned. The `NextToken` value in the response serves as the token for querying subsequent pages.
-   *   - For subsequent pages, set `NextToken` to the value obtained from the previous response and set `MaxResults` to limit the number of entries returned.
-   * - When you invoke this operation by using Cloud Assistant CLI, specify request parameters in their required formats. For more information, see [Parameter format overview](https://help.aliyun.com/document_detail/110340.html).
-   * > Settings for request parameters of different data types must follow specific format requirements when calling the API through Alibaba Cloud CLI.
+   * - **Paged query**: We recommend that you use the `MaxResults` and `NextToken` parameters for paging.
+   *   - If the response does not contain `NextToken`, the current page is the last page and no more pages are available.
+   *   - For the first page of a paged query, only the Settings of `MaxResults` are required to limit the number of entries returned. The `NextToken` value in the response is used as the token to query the next page.
+   *   - To query subsequent pages, set the `NextToken` parameter to the `NextToken` value returned in the previous response, and specify `MaxResults` to limit the number of entries returned.
+   * - When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow specific format requirements. For more information, see [CLI parameter formats](https://help.aliyun.com/document_detail/110340.html).
    * 
    * @param request - DescribeSecurityGroupsRequest
    * @returns DescribeSecurityGroupsResponse
@@ -20436,10 +20440,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more snapshot-consistent groups, such as the status, the associated instance ID, and the snapshot creation progress.
+   * Queries the details of one or more snapshot-consistent groups, such as the status, instance ID, and snapshot creation progress.
    * 
    * @remarks
-   * `InstanceId`, `SnapshotGroupId.N`, and `Status.N` are not required request parameters, but you can use them to build filter logic. The parameters are combined with the logical AND operator.
+   * `InstanceId`, `SnapshotGroupId.N`, and `Status.N` are not required request parameters, but you can use them to build filter logic. The logical relationship between these parameters is AND.
    * 
    * @param request - DescribeSnapshotGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20522,10 +20526,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of one or more snapshot-consistent groups, such as the status, the associated instance ID, and the snapshot creation progress.
+   * Queries the details of one or more snapshot-consistent groups, such as the status, instance ID, and snapshot creation progress.
    * 
    * @remarks
-   * `InstanceId`, `SnapshotGroupId.N`, and `Status.N` are not required request parameters, but you can use them to build filter logic. The parameters are combined with the logical AND operator.
+   * `InstanceId`, `SnapshotGroupId.N`, and `Status.N` are not required request parameters, but you can use them to build filter logic. The logical relationship between these parameters is AND.
    * 
    * @param request - DescribeSnapshotGroupsRequest
    * @returns DescribeSnapshotGroupsResponse
@@ -20536,13 +20540,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot chains of disks. A snapshot chain consists of all snapshots of a single disk, and each disk corresponds to one snapshot chain.
+   * Queries the snapshot chains of disks. A snapshot chain consists of all snapshots of a disk, and each disk corresponds to one snapshot chain.
    * 
    * @remarks
    * ## Operation description
    * When you call this operation, take note of the following items:
    * - Request parameters such as `RegionId`, `DiskIds`, and `InstanceId` act as filters and are connected by the logical AND operator.  
-   * - If you do not specify any parameters, the filters do not take effect. If both `DiskIds` and `SnapshotLinkIds` are set to empty arrays, the filters are considered valid, but an empty result is returned.
+   * - If you do not specify any parameters, the filters do not take effect. If both `DiskIds` and `SnapshotLinkIds` are empty arrays, the filters are considered valid, but an empty result is returned.
    * 
    * @param request - DescribeSnapshotLinksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20617,13 +20621,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot chains of disks. A snapshot chain consists of all snapshots of a single disk, and each disk corresponds to one snapshot chain.
+   * Queries the snapshot chains of disks. A snapshot chain consists of all snapshots of a disk, and each disk corresponds to one snapshot chain.
    * 
    * @remarks
    * ## Operation description
    * When you call this operation, take note of the following items:
    * - Request parameters such as `RegionId`, `DiskIds`, and `InstanceId` act as filters and are connected by the logical AND operator.  
-   * - If you do not specify any parameters, the filters do not take effect. If both `DiskIds` and `SnapshotLinkIds` are set to empty arrays, the filters are considered valid, but an empty result is returned.
+   * - If you do not specify any parameters, the filters do not take effect. If both `DiskIds` and `SnapshotLinkIds` are empty arrays, the filters are considered valid, but an empty result is returned.
    * 
    * @param request - DescribeSnapshotLinksRequest
    * @returns DescribeSnapshotLinksResponse
@@ -20634,13 +20638,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot size change monitoring data within the last 30 days in a region.
+   * Invokes the DescribeSnapshotMonitorData operation to query the monitoring data of snapshot size changes in a region over the past 30 days.
    * 
    * @remarks
    * ## Operation description
-   * When you call this operation, take note of the following items:
-   * -  A maximum of 400 data entries can be returned at a time. The condition `(EndTime – StartTime) / Period` must be less than or equal to 400. In other words, the response parameter `TotalCount` cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
-   * - You can query monitoring data only within the last 30 days. The `StartTime` parameter cannot be more than 30 days earlier than the current time.
+   * When you call this operation, note the following items:
+   * - A maximum of 400 data entries can be returned at a time. The value of `(EndTime - StartTime) / Period` must be less than or equal to 400. This means that the value of the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
+   * - You can query monitoring information for up to the last 30 days at a time. The specified `StartTime` parameter cannot be more than 30 days before the current time.
    * 
    * @param request - DescribeSnapshotMonitorDataRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20703,13 +20707,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the snapshot size change monitoring data within the last 30 days in a region.
+   * Invokes the DescribeSnapshotMonitorData operation to query the monitoring data of snapshot size changes in a region over the past 30 days.
    * 
    * @remarks
    * ## Operation description
-   * When you call this operation, take note of the following items:
-   * -  A maximum of 400 data entries can be returned at a time. The condition `(EndTime – StartTime) / Period` must be less than or equal to 400. In other words, the response parameter `TotalCount` cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
-   * - You can query monitoring data only within the last 30 days. The `StartTime` parameter cannot be more than 30 days earlier than the current time.
+   * When you call this operation, note the following items:
+   * - A maximum of 400 data entries can be returned at a time. The value of `(EndTime - StartTime) / Period` must be less than or equal to 400. This means that the value of the `TotalCount` response parameter cannot exceed 400. Otherwise, the `InvalidParameter.TooManyDataQueried` error is returned.  
+   * - You can query monitoring information for up to the last 30 days at a time. The specified `StartTime` parameter cannot be more than 30 days before the current time.
    * 
    * @param request - DescribeSnapshotMonitorDataRequest
    * @returns DescribeSnapshotMonitorDataResponse
@@ -20786,38 +20790,38 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of snapshots for a disk, such as the snapshot status, the remaining time for snapshot creation, and the retention period of automatic snapshots.
+   * Queries a list of snapshots for a disk, including the snapshot status, the remaining time for snapshot creation, and the retention period of automatic snapshots.
    * 
    * @remarks
    * `InstanceId`, `DiskId`, and `SnapshotIds` are not required request parameters, but you can use them to build filter logic. The logical relationship between these parameters is AND.
-   * When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow specific format requirements. For details, see [CLI parameter format specifications](https://help.aliyun.com/document_detail/110340.html).
-   * Sample requests:
+   * When you invoke API operations by using the Cloud Assistant CLI, request parameters of different data types must follow specific format requirements. For details, see [CLI parameter formats](https://help.aliyun.com/document_detail/110340.html).
+   * Request examples:
    * <details>
-   * <summary>Query the list of snapshots for all disks of an ECS instance in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots of all disks attached to an ECS instance in the China (Hangzhou) region</summary>
    * ```
-   * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * InstanceId:  i-bp1fh7by6d9mw7zr****   // Set the ID of the instance to be queried.
+   * RegionId:  cn-hangzhou,   // Settings: China (Hangzhou) region.
+   * InstanceId:  i-bp1fh7by6d9mw7zr****   // Settings: instance ID to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the snapshot information of a specific disk in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots of a specific disk in the China (Hangzhou) region</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * DiskId:   d-bp10e7ej8z743dmu****   // Set the ID of the disk to be queried.
+   * DiskId:   d-bp10e7ej8z743dmu****   // Set the ID of the disk to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the information of two snapshots by snapshot ID in the China (Hangzhou) region</summary>
+   * <summary>Query the information of two snapshots in the China (Hangzhou) region by snapshot ID</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * SnapshotIds:   ["d-bp10e7ej8z743dmu****", "s-bp19vd1lorzgzt2s****"]   // Set the array of snapshot IDs to be queried.
+   * SnapshotIds:   ["d-bp10e7ej8z743dmu****", "s-bp19vd1lorzgzt2s****"]   // Set the array of snapshot IDs to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the information of snapshots created after a specific point in time in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots created after a specific point in time in the China (Hangzhou) region</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * Filter.1.Key:   CreationStartTime,   // Set the array of snapshot IDs to be queried.
+   * Filter.1.Key:   CreationStartTime,   // Set the array of snapshot IDs to query.
    * Filter.1.Value:   2024-11-27T00:00Z.
    * ```
    * </details>
@@ -20947,38 +20951,38 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of snapshots for a disk, such as the snapshot status, the remaining time for snapshot creation, and the retention period of automatic snapshots.
+   * Queries a list of snapshots for a disk, including the snapshot status, the remaining time for snapshot creation, and the retention period of automatic snapshots.
    * 
    * @remarks
    * `InstanceId`, `DiskId`, and `SnapshotIds` are not required request parameters, but you can use them to build filter logic. The logical relationship between these parameters is AND.
-   * When you invoke API operations by using Cloud Assistant CLI, the values of request parameters of different data types must follow specific format requirements. For details, see [CLI parameter format specifications](https://help.aliyun.com/document_detail/110340.html).
-   * Sample requests:
+   * When you invoke API operations by using the Cloud Assistant CLI, request parameters of different data types must follow specific format requirements. For details, see [CLI parameter formats](https://help.aliyun.com/document_detail/110340.html).
+   * Request examples:
    * <details>
-   * <summary>Query the list of snapshots for all disks of an ECS instance in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots of all disks attached to an ECS instance in the China (Hangzhou) region</summary>
    * ```
-   * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * InstanceId:  i-bp1fh7by6d9mw7zr****   // Set the ID of the instance to be queried.
+   * RegionId:  cn-hangzhou,   // Settings: China (Hangzhou) region.
+   * InstanceId:  i-bp1fh7by6d9mw7zr****   // Settings: instance ID to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the snapshot information of a specific disk in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots of a specific disk in the China (Hangzhou) region</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * DiskId:   d-bp10e7ej8z743dmu****   // Set the ID of the disk to be queried.
+   * DiskId:   d-bp10e7ej8z743dmu****   // Set the ID of the disk to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the information of two snapshots by snapshot ID in the China (Hangzhou) region</summary>
+   * <summary>Query the information of two snapshots in the China (Hangzhou) region by snapshot ID</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * SnapshotIds:   ["d-bp10e7ej8z743dmu****", "s-bp19vd1lorzgzt2s****"]   // Set the array of snapshot IDs to be queried.
+   * SnapshotIds:   ["d-bp10e7ej8z743dmu****", "s-bp19vd1lorzgzt2s****"]   // Set the array of snapshot IDs to query.
    * ```
    * </details>
    * <details>
-   * <summary>Query the information of snapshots created after a specific point in time in the China (Hangzhou) region</summary>
+   * <summary>Query the snapshots created after a specific point in time in the China (Hangzhou) region</summary>
    * ```
    * RegionId:  cn-hangzhou,   // Set the region to China (Hangzhou).
-   * Filter.1.Key:   CreationStartTime,   // Set the array of snapshot IDs to be queried.
+   * Filter.1.Key:   CreationStartTime,   // Set the array of snapshot IDs to query.
    * Filter.1.Value:   2024-11-27T00:00Z.
    * ```
    * </details>
@@ -20992,11 +20996,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of snapshots and the total snapshot size in a region.
+   * Queries the number of snapshots and the snapshot size in a region.
    * 
    * @remarks
    * ## Operation description
-   * To view the snapshot usage of each cloud disk in the current region, call [DescribeSnapshotLinks](https://help.aliyun.com/document_detail/55837.html) to query snapshot chains.
+   * To view the snapshot usage of each disk in the current region, call [DescribeSnapshotLinks](https://help.aliyun.com/document_detail/55837.html) to query snapshot chains.
    * 
    * @param request - DescribeSnapshotsUsageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21043,11 +21047,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the number of snapshots and the total snapshot size in a region.
+   * Queries the number of snapshots and the snapshot size in a region.
    * 
    * @remarks
    * ## Operation description
-   * To view the snapshot usage of each cloud disk in the current region, call [DescribeSnapshotLinks](https://help.aliyun.com/document_detail/55837.html) to query snapshot chains.
+   * To view the snapshot usage of each disk in the current region, call [DescribeSnapshotLinks](https://help.aliyun.com/document_detail/55837.html) to query snapshot chains.
    * 
    * @param request - DescribeSnapshotsUsageRequest
    * @returns DescribeSnapshotsUsageResponse
@@ -21058,14 +21062,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the average release rate, average discount rate, and other information about spot instances in a specified region over the last 30 days.
+   * Queries the average release rate and average discount rate of spot instances over the last 30 days in a specified region.
    * 
    * @remarks
-   * - Only spot instances that are deployed in VPCs and are I/O optimized are supported.
-   * - You can call this operation by using one of the following methods:
-   *     - Set the `Cores` and `Memory` parameters or the `MinCores` and `MinMemory` parameters to query instance types that meet the vCPU and memory requirements.
+   * - Only VPC-connected and I/O optimized spot instances are supported.
+   * - You can call this operation in one of the following ways:
+   *     - Set the `Cores` and `Memory` parameters, or the `MinCores` and `MinMemory` parameters, to query instance types that meet the vCPU and memory requirements.
    *     - Set the `InstanceTypes.N` parameter to query specified instance types.
-   *     - Set the `Cores` and `Memory` parameters or the `MinCores` and `MinMemory` parameters, and then set the `InstanceTypeFamily` or `InstanceFamilyLevel` parameter to query instance types that meet the vCPU and memory requirements within a specific instance family or at a specific level.
+   *     - Set the `Cores` and `Memory` parameters, or the `MinCores` and `MinMemory` parameters, and then set the `InstanceTypeFamily` or `InstanceFamilyLevel` parameter to query instance types that meet the vCPU and memory requirements within a specific instance family or level.
    * - You can calculate the average price of spot instances based on the average discount rate and the price of pay-as-you-go instances.
    * 
    * @param request - DescribeSpotAdviceRequest
@@ -21153,14 +21157,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the average release rate, average discount rate, and other information about spot instances in a specified region over the last 30 days.
+   * Queries the average release rate and average discount rate of spot instances over the last 30 days in a specified region.
    * 
    * @remarks
-   * - Only spot instances that are deployed in VPCs and are I/O optimized are supported.
-   * - You can call this operation by using one of the following methods:
-   *     - Set the `Cores` and `Memory` parameters or the `MinCores` and `MinMemory` parameters to query instance types that meet the vCPU and memory requirements.
+   * - Only VPC-connected and I/O optimized spot instances are supported.
+   * - You can call this operation in one of the following ways:
+   *     - Set the `Cores` and `Memory` parameters, or the `MinCores` and `MinMemory` parameters, to query instance types that meet the vCPU and memory requirements.
    *     - Set the `InstanceTypes.N` parameter to query specified instance types.
-   *     - Set the `Cores` and `Memory` parameters or the `MinCores` and `MinMemory` parameters, and then set the `InstanceTypeFamily` or `InstanceFamilyLevel` parameter to query instance types that meet the vCPU and memory requirements within a specific instance family or at a specific level.
+   *     - Set the `Cores` and `Memory` parameters, or the `MinCores` and `MinMemory` parameters, and then set the `InstanceTypeFamily` or `InstanceFamilyLevel` parameter to query instance types that meet the vCPU and memory requirements within a specific instance family or level.
    * - You can calculate the average price of spot instances based on the average discount rate and the price of pay-as-you-go instances.
    * 
    * @param request - DescribeSpotAdviceRequest
@@ -22363,10 +22367,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries virtual storage channels and supports filtering by VSC ID, instance, status, and tag.
+   * Queries virtual storage channels. You can filter the results by VSC ID, instance, status, and tag.
    * 
    * @remarks
-   * If you specify a tag key (Tag.N.Key) but do not specify a tag value (Tag.N.Value), all key-value pairs that match the tag key are queried. If you specify a tag key-value pair, tags that are an exact match for the key-value pair are queried.
+   * If you specify a tag key (Tag.N.Key) but do not specify a tag value (Tag.N.Value), all key-value pairs that match the tag key are queried. If you specify a tag key-value pair, the tags that are an exact match for the key-value pair are queried.
    * 
    * @param request - DescribeVscsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -22441,10 +22445,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries virtual storage channels and supports filtering by VSC ID, instance, status, and tag.
+   * Queries virtual storage channels. You can filter the results by VSC ID, instance, status, and tag.
    * 
    * @remarks
-   * If you specify a tag key (Tag.N.Key) but do not specify a tag value (Tag.N.Value), all key-value pairs that match the tag key are queried. If you specify a tag key-value pair, tags that are an exact match for the key-value pair are queried.
+   * If you specify a tag key (Tag.N.Key) but do not specify a tag value (Tag.N.Value), all key-value pairs that match the tag key are queried. If you specify a tag key-value pair, the tags that are an exact match for the key-value pair are queried.
    * 
    * @param request - DescribeVscsRequest
    * @returns DescribeVscsResponse
@@ -22537,6 +22541,13 @@ export default class Client extends OpenApi {
   /**
    * Invokes DetachClassicLinkVpc to disconnect a classic network type ECS instance from a virtual private cloud (VPC) by removing the ClassicLink connection. After the ClassicLink connection is removed, the classic network type instance cannot communicate with instances in the VPC.
    * 
+   * @remarks
+   * 取消一台经典网络类型 ECS 实例与专有网络 VPC 的连接（ClassicLink）。取消连接后，该经典网络类型实例无法再与 VPC 内的实例互通。
+   * 调用前请确认：
+   * - 实例为经典网络类型，否则接口返回 InvalidInstanceId.MalFormed。
+   * - 实例已与目标 VPC 建立 ClassicLink 连接，否则接口返回 InvalidOperation.InvalidVpc。
+   * > 经典网络功能已下线，详情请参见[下线公告](https://help.aliyun.com/document_detail/2833134.html)。
+   * 
    * @param request - DetachClassicLinkVpcRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns DetachClassicLinkVpcResponse
@@ -22588,6 +22599,13 @@ export default class Client extends OpenApi {
   /**
    * Invokes DetachClassicLinkVpc to disconnect a classic network type ECS instance from a virtual private cloud (VPC) by removing the ClassicLink connection. After the ClassicLink connection is removed, the classic network type instance cannot communicate with instances in the VPC.
    * 
+   * @remarks
+   * 取消一台经典网络类型 ECS 实例与专有网络 VPC 的连接（ClassicLink）。取消连接后，该经典网络类型实例无法再与 VPC 内的实例互通。
+   * 调用前请确认：
+   * - 实例为经典网络类型，否则接口返回 InvalidInstanceId.MalFormed。
+   * - 实例已与目标 VPC 建立 ClassicLink 连接，否则接口返回 InvalidOperation.InvalidVpc。
+   * > 经典网络功能已下线，详情请参见[下线公告](https://help.aliyun.com/document_detail/2833134.html)。
+   * 
    * @param request - DetachClassicLinkVpcRequest
    * @returns DetachClassicLinkVpcResponse
    */
@@ -22600,9 +22618,9 @@ export default class Client extends OpenApi {
    * Detaches a pay-as-you-go data disk or system disk from an ECS instance.
    * 
    * @remarks
-   * Take note of the following items when you call this operation:
-   * - This operation is asynchronous. After a successful call, it takes about one minute to complete the detachment.
-   * - The instance to which the disk is attached must not be locked for security reasons. That is, the `OperationLocks` value cannot include `"LockReason":"security"`.
+   * When you call this operation, take note of the following items:
+   * - This operation is asynchronous. After the call is successful, wait about one minute for the detachment to complete.
+   * - The instance to which the disk is attached must not be locked for security reasons. Specifically, the `OperationLocks` parameter cannot contain the `"LockReason" : "security"` lock state.
    * - After an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * 
    * @param request - DetachDiskRequest
@@ -22661,9 +22679,9 @@ export default class Client extends OpenApi {
    * Detaches a pay-as-you-go data disk or system disk from an ECS instance.
    * 
    * @remarks
-   * Take note of the following items when you call this operation:
-   * - This operation is asynchronous. After a successful call, it takes about one minute to complete the detachment.
-   * - The instance to which the disk is attached must not be locked for security reasons. That is, the `OperationLocks` value cannot include `"LockReason":"security"`.
+   * When you call this operation, take note of the following items:
+   * - This operation is asynchronous. After the call is successful, wait about one minute for the detachment to complete.
+   * - The instance to which the disk is attached must not be locked for security reasons. Specifically, the `OperationLocks` parameter cannot contain the `"LockReason" : "security"` lock state.
    * - After an elastic ephemeral disk is detached, it can only be reattached to its original instance.
    * 
    * @param request - DetachDiskRequest
@@ -22985,10 +23003,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - **Before you begin**
-   *   - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
+   *   - Resource Access Management (RAM) users require the `AliyunECSFullAccess` permission. For authorization operations, see [Authorize a RAM user](https://help.aliyun.com/document_detail/116146.html).
    * - **Precautions**
-   *   - After you disable account-level default encryption for block storage, the encryption status of existing cloud disks is not affected.
-   *   - After you disable account-level default encryption for block storage, you can still manually select encryption when you purchase new cloud disks.
+   *   - After the shutdown of account-level default encryption for block storage, the encryption status of existing cloud disks is not affected.
+   *   - After the shutdown of account-level default encryption for block storage, you can still manually select encrypted cloud disks when purchasing new cloud disks.
    * 
    * @param request - DisableDiskEncryptionByDefaultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23031,10 +23049,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - **Before you begin**
-   *   - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
+   *   - Resource Access Management (RAM) users require the `AliyunECSFullAccess` permission. For authorization operations, see [Authorize a RAM user](https://help.aliyun.com/document_detail/116146.html).
    * - **Precautions**
-   *   - After you disable account-level default encryption for block storage, the encryption status of existing cloud disks is not affected.
-   *   - After you disable account-level default encryption for block storage, you can still manually select encryption when you purchase new cloud disks.
+   *   - After the shutdown of account-level default encryption for block storage, the encryption status of existing cloud disks is not affected.
+   *   - After the shutdown of account-level default encryption for block storage, you can still manually select encrypted cloud disks when purchasing new cloud disks.
    * 
    * @param request - DisableDiskEncryptionByDefaultRequest
    * @returns DisableDiskEncryptionByDefaultResponse
@@ -23120,14 +23138,14 @@ export default class Client extends OpenApi {
    * > The EBS account-level default encryption feature is currently available only in specific regions and to specific users. To use this feature, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
    * - **Before you begin**
    *   - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   *   - Before you enable account-level default encryption for block storage, you must [activate Key Management Service (KMS)](https://help.aliyun.com/document_detail/480156.html).
-   *   - After you enable account-level default encryption for block storage, you can purchase only encrypted disks. For more information, see [Limits on encrypted disks](~~59643#50de175230erj~~).
+   *   - Before you enable account-level default encryption for block storage, you must first [activate Key Management Service (KMS)](https://help.aliyun.com/document_detail/480156.html).
+   *   - After you enable account-level default encryption for block storage, you can only purchase encrypted cloud disks. For more information, see [Limits on encrypted cloud disks](~~59643#50de175230erj~~).
    * - **Precautions**
-   *     - After you enable account-level default encryption for block storage, all newly purchased pay-as-you-go or subscription disks must be encrypted. You can use the KMS key ID configured for account-level default encryption, or change it to any other KMS key ID.
+   *     - After you enable account-level default encryption for block storage, all newly purchased pay-as-you-go or subscription cloud disks must be encrypted. You can use the KMS key ID configured for account-level default encryption, or change it to any other KMS key ID.
    *     - When you enable account-level default encryption for block storage for the first time, the service key is used by default.
    * - **Recommendations**
-   *     - You can call [DescribeDiskEncryptionByDefaultStatus](https://help.aliyun.com/document_detail/2851493.html) and [DescribeDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851490.html) to query whether account-level default encryption for block storage is enabled in a specified region and to obtain the KMS key ID in use.
-   *     - You can call [ModifyDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851492.html) or [ResetDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851539.html) to modify or reset the KMS key for account-level default encryption.
+   *     - You can call [DescribeDiskEncryptionByDefaultStatus](https://help.aliyun.com/document_detail/2851493.html) and [DescribeDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851490.html) to query whether account-level default encryption for block storage is enabled in a specified region and the KMS key ID in use.
+   *     - You can call [ModifyDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851492.html) or [ResetDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851539.html) to modify or reset the KMS key for account-level default encryption for block storage.
    *     - You can call [DisableDiskEncryptionByDefault](https://help.aliyun.com/document_detail/2851491.html) to disable account-level default encryption for block storage in a specified region.
    * 
    * @param request - EnableDiskEncryptionByDefaultRequest
@@ -23184,14 +23202,14 @@ export default class Client extends OpenApi {
    * > The EBS account-level default encryption feature is currently available only in specific regions and to specific users. To use this feature, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl).
    * - **Before you begin**
    *   - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   *   - Before you enable account-level default encryption for block storage, you must [activate Key Management Service (KMS)](https://help.aliyun.com/document_detail/480156.html).
-   *   - After you enable account-level default encryption for block storage, you can purchase only encrypted disks. For more information, see [Limits on encrypted disks](~~59643#50de175230erj~~).
+   *   - Before you enable account-level default encryption for block storage, you must first [activate Key Management Service (KMS)](https://help.aliyun.com/document_detail/480156.html).
+   *   - After you enable account-level default encryption for block storage, you can only purchase encrypted cloud disks. For more information, see [Limits on encrypted cloud disks](~~59643#50de175230erj~~).
    * - **Precautions**
-   *     - After you enable account-level default encryption for block storage, all newly purchased pay-as-you-go or subscription disks must be encrypted. You can use the KMS key ID configured for account-level default encryption, or change it to any other KMS key ID.
+   *     - After you enable account-level default encryption for block storage, all newly purchased pay-as-you-go or subscription cloud disks must be encrypted. You can use the KMS key ID configured for account-level default encryption, or change it to any other KMS key ID.
    *     - When you enable account-level default encryption for block storage for the first time, the service key is used by default.
    * - **Recommendations**
-   *     - You can call [DescribeDiskEncryptionByDefaultStatus](https://help.aliyun.com/document_detail/2851493.html) and [DescribeDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851490.html) to query whether account-level default encryption for block storage is enabled in a specified region and to obtain the KMS key ID in use.
-   *     - You can call [ModifyDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851492.html) or [ResetDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851539.html) to modify or reset the KMS key for account-level default encryption.
+   *     - You can call [DescribeDiskEncryptionByDefaultStatus](https://help.aliyun.com/document_detail/2851493.html) and [DescribeDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851490.html) to query whether account-level default encryption for block storage is enabled in a specified region and the KMS key ID in use.
+   *     - You can call [ModifyDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851492.html) or [ResetDiskDefaultKMSKeyId](https://help.aliyun.com/document_detail/2851539.html) to modify or reset the KMS key for account-level default encryption for block storage.
    *     - You can call [DisableDiskEncryptionByDefault](https://help.aliyun.com/document_detail/2851491.html) to disable account-level default encryption for block storage in a specified region.
    * 
    * @param request - EnableDiskEncryptionByDefaultRequest
@@ -23422,10 +23440,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before exporting an image:
-   * - Review the prerequisites and precautions. For more information, see [Export an image](https://help.aliyun.com/document_detail/58181.html).
-   * - The ImageFormat parameter that specifies the image export format is available only in specific regions, including Japan (Tokyo), Indonesia (Jakarta), Germany (Frankfurt), UAE (Dubai), US (Virginia), UK (London), Singapore, Malaysia (Kuala Lumpur), and US (Silicon Valley). In regions that do not support specifying the image format, images are exported in RAW format by default.
-   * - You must use RAM to authorize Elastic Compute Service to write data to OSS. The procedure is as follows:
-   *     - Create a role named `AliyunECSImageExportDefaultRole` (any other role name is invalid), and configure the following role policy:
+   * - Understand the prerequisites and precautions. For more information, see [Export an image](https://help.aliyun.com/document_detail/58181.html).
+   * - The feature to set the `ImageFormat` parameter for the image export format is available only in specific regions: Japan (Tokyo), Indonesia (Jakarta), Germany (Frankfurt), UAE (Dubai), US (Virginia), UK (London), Singapore, Malaysia (Kuala Lumpur), and US (Silicon Valley). In regions where the image format cannot be specified, images are exported in RAW format by default.
+   * - You must use RAM authorization to grant Elastic Compute Service the permissions to write to OSS. The procedure is as follows:
+   *     - Create a role named `AliyunECSImageExportDefaultRole` (any other role name is invalid) and apply the following settings to the role policy:
    *       ```
    *          {
    *            "Statement": [
@@ -23442,7 +23460,7 @@ export default class Client extends OpenApi {
    *            "Version": "1"
    *          }
    *       ```
-   *     - Attach the default system access policy `AliyunECSImageExportRolePolicy` to the `AliyunECSImageExportDefaultRole` role. This policy is the default policy provided by Elastic Compute Service for exporting images. For more details, see [Cloud resource access authorization](https://ram.console.aliyun.com/?spm=5176.2020520101.0.0.64c64df5dfpmdY#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunECSImageImportDefaultRole%22,%20%22TemplateId%22:%20%22ECSImportRole%22%7D,%20%22request2%22:%20%7B%22RoleName%22:%20%22AliyunECSImageExportDefaultRole%22,%20%22TemplateId%22:%20%22ECSExportRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fecs.console.aliyun.com%2F%22,%20%22Service%22:%20%22ECS%22%7D). You can also create a custom access policy, which must include the following permissions:
+   *   - Attach the default system access policy `AliyunECSImageExportRolePolicy` to the `AliyunECSImageExportDefaultRole` role. This is the default access policy provided by Elastic Compute Service for exporting images. For more details, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/?spm=5176.2020520101.0.0.64c64df5dfpmdY#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunECSImageImportDefaultRole%22,%20%22TemplateId%22:%20%22ECSImportRole%22%7D,%20%22request2%22:%20%7B%22RoleName%22:%20%22AliyunECSImageExportDefaultRole%22,%20%22TemplateId%22:%20%22ECSExportRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fecs.console.aliyun.com%2F%22,%20%22Service%22:%20%22ECS%22%7D). You can also create a custom access policy that includes the following permissions:
    *     ```
    *          {
    *            "Version": "1",
@@ -23463,9 +23481,9 @@ export default class Client extends OpenApi {
    *              }
    *            ]
    *          }
-   *       ```
+   *     ```
    * After exporting the image:
-   * The custom image is saved in the specified OSS bucket, and you can download the custom image. For more information, see [Download a custom image file](https://help.aliyun.com/document_detail/31912.html).
+   * The custom image is saved in the specified OSS bucket. You can download the custom image. For more information, see [Download a custom image file](https://help.aliyun.com/document_detail/31912.html).
    * 
    * @param request - ExportImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23536,10 +23554,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before exporting an image:
-   * - Review the prerequisites and precautions. For more information, see [Export an image](https://help.aliyun.com/document_detail/58181.html).
-   * - The ImageFormat parameter that specifies the image export format is available only in specific regions, including Japan (Tokyo), Indonesia (Jakarta), Germany (Frankfurt), UAE (Dubai), US (Virginia), UK (London), Singapore, Malaysia (Kuala Lumpur), and US (Silicon Valley). In regions that do not support specifying the image format, images are exported in RAW format by default.
-   * - You must use RAM to authorize Elastic Compute Service to write data to OSS. The procedure is as follows:
-   *     - Create a role named `AliyunECSImageExportDefaultRole` (any other role name is invalid), and configure the following role policy:
+   * - Understand the prerequisites and precautions. For more information, see [Export an image](https://help.aliyun.com/document_detail/58181.html).
+   * - The feature to set the `ImageFormat` parameter for the image export format is available only in specific regions: Japan (Tokyo), Indonesia (Jakarta), Germany (Frankfurt), UAE (Dubai), US (Virginia), UK (London), Singapore, Malaysia (Kuala Lumpur), and US (Silicon Valley). In regions where the image format cannot be specified, images are exported in RAW format by default.
+   * - You must use RAM authorization to grant Elastic Compute Service the permissions to write to OSS. The procedure is as follows:
+   *     - Create a role named `AliyunECSImageExportDefaultRole` (any other role name is invalid) and apply the following settings to the role policy:
    *       ```
    *          {
    *            "Statement": [
@@ -23556,7 +23574,7 @@ export default class Client extends OpenApi {
    *            "Version": "1"
    *          }
    *       ```
-   *     - Attach the default system access policy `AliyunECSImageExportRolePolicy` to the `AliyunECSImageExportDefaultRole` role. This policy is the default policy provided by Elastic Compute Service for exporting images. For more details, see [Cloud resource access authorization](https://ram.console.aliyun.com/?spm=5176.2020520101.0.0.64c64df5dfpmdY#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunECSImageImportDefaultRole%22,%20%22TemplateId%22:%20%22ECSImportRole%22%7D,%20%22request2%22:%20%7B%22RoleName%22:%20%22AliyunECSImageExportDefaultRole%22,%20%22TemplateId%22:%20%22ECSExportRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fecs.console.aliyun.com%2F%22,%20%22Service%22:%20%22ECS%22%7D). You can also create a custom access policy, which must include the following permissions:
+   *   - Attach the default system access policy `AliyunECSImageExportRolePolicy` to the `AliyunECSImageExportDefaultRole` role. This is the default access policy provided by Elastic Compute Service for exporting images. For more details, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/?spm=5176.2020520101.0.0.64c64df5dfpmdY#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunECSImageImportDefaultRole%22,%20%22TemplateId%22:%20%22ECSImportRole%22%7D,%20%22request2%22:%20%7B%22RoleName%22:%20%22AliyunECSImageExportDefaultRole%22,%20%22TemplateId%22:%20%22ECSExportRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fecs.console.aliyun.com%2F%22,%20%22Service%22:%20%22ECS%22%7D). You can also create a custom access policy that includes the following permissions:
    *     ```
    *          {
    *            "Version": "1",
@@ -23577,9 +23595,9 @@ export default class Client extends OpenApi {
    *              }
    *            ]
    *          }
-   *       ```
+   *     ```
    * After exporting the image:
-   * The custom image is saved in the specified OSS bucket, and you can download the custom image. For more information, see [Download a custom image file](https://help.aliyun.com/document_detail/31912.html).
+   * The custom image is saved in the specified OSS bucket. You can download the custom image. For more information, see [Download a custom image file](https://help.aliyun.com/document_detail/31912.html).
    * 
    * @param request - ExportImageRequest
    * @returns ExportImageResponse
@@ -23661,12 +23679,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the system command line output of an instance. The data is returned in Base64-encoded format.
+   * Retrieves the system command-line output of an instance. The data is returned in Base64-encoded format.
    * 
    * @remarks
-   * - Elastic Compute Service (ECS) is a virtualization-based cloud server that cannot be connected to display devices or manually screenshotted. However, Alibaba Cloud caches the system command line output from the last time an instance was started, restarted, or shut down. You can invoke GetInstanceConsoleOutput to retrieve this output.
-   * - You cannot retrieve the system command line output of [retired instance types](https://help.aliyun.com/document_detail/55263.html).
-   * - Windows instances do not support retrieving system command line output.
+   * - Elastic Compute Service (ECS) is a virtualized cloud service. You cannot connect display devices to the server or manually capture screenshots. However, Alibaba Cloud caches the system command-line output from the most recent start, restart, or shutdown of an instance. You can call GetInstanceConsoleOutput to retrieve this output.
+   * - System command-line output cannot be retrieved for [retired instance types](https://help.aliyun.com/document_detail/55263.html).
+   * - System command-line output is not supported for Windows instances.
    * 
    * @param request - GetInstanceConsoleOutputRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23725,12 +23743,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the system command line output of an instance. The data is returned in Base64-encoded format.
+   * Retrieves the system command-line output of an instance. The data is returned in Base64-encoded format.
    * 
    * @remarks
-   * - Elastic Compute Service (ECS) is a virtualization-based cloud server that cannot be connected to display devices or manually screenshotted. However, Alibaba Cloud caches the system command line output from the last time an instance was started, restarted, or shut down. You can invoke GetInstanceConsoleOutput to retrieve this output.
-   * - You cannot retrieve the system command line output of [retired instance types](https://help.aliyun.com/document_detail/55263.html).
-   * - Windows instances do not support retrieving system command line output.
+   * - Elastic Compute Service (ECS) is a virtualized cloud service. You cannot connect display devices to the server or manually capture screenshots. However, Alibaba Cloud caches the system command-line output from the most recent start, restart, or shutdown of an instance. You can call GetInstanceConsoleOutput to retrieve this output.
+   * - System command-line output cannot be retrieved for [retired instance types](https://help.aliyun.com/document_detail/55263.html).
+   * - System command-line output is not supported for Windows instances.
    * 
    * @param request - GetInstanceConsoleOutputRequest
    * @returns GetInstanceConsoleOutputResponse
@@ -23823,16 +23841,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports a local image file to Elastic Compute Service (ECS) as a custom image that appears in the specified region. You can then use the imported image to create ECS instances (RunInstances) or replace the system disk of an instance (ReplaceSystemDisk).
+   * Imports a local image file to Elastic Compute Service (ECS) as a custom image in the specified region. You can then use the imported image to create ECS instances by calling the RunInstances operation or replace the system disk of an instance by calling the ReplaceSystemDisk operation.
    * 
    * @remarks
    * ### Operation description
    * When you call this operation, take note of the following items:
    * - You must upload the image file to Object Storage Service (OSS) in advance. For more information, see [Upload objects](https://help.aliyun.com/document_detail/31886.html).
-   * - To prevent ECS instances created from the imported custom image from failing to start due to operating system issues on some servers, virtual machines, or cloud hosts, check whether you need to install the virtio driver on the source server before importing the image. For more information, see [Install a virtio driver](https://help.aliyun.com/document_detail/62423.html).
-   * - When you import an image for the first time, you must use Resource Access Management (RAM) to authorize ECS to access your OSS bucket. Otherwise, the `NoSetRoletoECSServiceAccount` or `InvalidOperation.CloudBoxImageImportRoleRequired` error is reported. The following two scenarios apply:
-   *   - **Import an image file without using CloudBox**: You can complete RAM authorization with one click in the RAM console. For RAM authorization page, see [Cloud resource access authorization](https://ram.console.aliyun.com/?spm=5176.2020520101image.0.0.2ffa4df57kSoHX#/role/authorize?request=%7B%22Requests%22%3A%20%7B%22request1%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageImportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSImportRole%22%7D%2C%20%22request2%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageExportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSExportRole%22%7D%7D%2C%20%22ReturnUrl%22%3A%20%22https%3A//ecs.console.aliyun.com/%22%2C%20%22Service%22%3A%20%22ECS%22%7D). You can also manually complete RAM authorization. The following policies and permissions are required for some operations. For more information, see [Account access control](https://help.aliyun.com/document_detail/25481.html).
-   *     1. Create a role named `AliyunECSImageImportDefaultRole` (this exact name is required, otherwise the image import fails). The policy for the role is:
+   * - To prevent ECS instances created from the imported custom image from failing to start due to the operating systems of some servers, virtual machines, or cloud hosts, you must check whether the virtio driver needs to be installed on the source server before you import the image. For more information, see [Install a virtio driver](https://help.aliyun.com/document_detail/62423.html).
+   * - When you import an image for the first time, you must authorize ECS to access your OSS buckets by using Resource Access Management (RAM) in advance. Otherwise, the `NoSetRoletoECSServiceAccount` or `InvalidOperation.CloudBoxImageImportRoleRequired` error is returned. RAM authorization process varies based on the following scenarios:
+   *   - **Import an image file without using CloudBox**: You can complete RAM authorization with one click in the RAM console. For the specific authorization page, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/?spm=5176.2020520101image.0.0.2ffa4df57kSoHX#/role/authorize?request=%7B%22Requests%22%3A%20%7B%22request1%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageImportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSImportRole%22%7D%2C%20%22request2%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageExportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSExportRole%22%7D%7D%2C%20%22ReturnUrl%22%3A%20%22https%3A//ecs.console.aliyun.com/%22%2C%20%22Service%22%3A%20%22ECS%22%7D). You can also manually complete RAM authorization. The following section describes the policies and permissions required for some operations. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/25481.html).
+   *     1. Create a role named `AliyunECSImageImportDefaultRole`. The role name must be exactly as specified. Otherwise, the image import fails. Attach the following trust policy to the role:
    *         ```
    *         {
    * 			"Statement": [
@@ -23849,7 +23867,7 @@ export default class Client extends OpenApi {
    * 			"Version": "1"
    *         }
    *         ```
-   *     2. Attach the system policy `AliyunECSImageImportRolePolicy` to the role. You can also create a custom policy that must include the following permissions:
+   *     2. Attach the system policy `AliyunECSImageImportRolePolicy` to the role. You can also create a custom policy. The policy must include the following permissions:
    *         ```
    *         {
    * 			"Version": "1",
@@ -23867,8 +23885,8 @@ export default class Client extends OpenApi {
    *         }
    *         
    *         ```
-   *   - **Import an image file by using CloudBox**: You can complete RAM authorization with one click in the RAM console. For RAM authorization page, see [Cloud resource access authorization](https://ram.console.aliyun.com/role/authorize?request=%7B%22ReturnUrl%22%3A%22https%3A%2F%2Fecs.console.aliyun.com%2F%22%2C%22Services%22%3A%5B%7B%22Roles%22%3A%5B%7B%22RoleName%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%2C%22TemplateId%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%7D%5D%2C%22Service%22%3A%22ECS%22%7D%5D%7D). You can also manually complete RAM authorization. The following policies and permissions are required for some operations. For more information, see [Account access control](https://help.aliyun.com/document_detail/25481.html).
-   *     1. Create a role named `AliyunECSCloudBoxImageImportDefaultRole` (this exact name is required, otherwise the image import fails). The policy for the role is:
+   *   - **Import an image file by using CloudBox**: You can complete RAM authorization with one click in the RAM console. For the specific authorization page, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/role/authorize?request=%7B%22ReturnUrl%22%3A%22https%3A%2F%2Fecs.console.aliyun.com%2F%22%2C%22Services%22%3A%5B%7B%22Roles%22%3A%5B%7B%22RoleName%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%2C%22TemplateId%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%7D%5D%2C%22Service%22%3A%22ECS%22%7D%5D%7D). You can also manually complete RAM authorization. The following section describes the policies and permissions required for some operations. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/25481.html).
+   *     1. Create a role named `AliyunECSCloudBoxImageImportDefaultRole`. The role name must be exactly as specified. Otherwise, the image import fails. Attach the following trust policy to the role:
    *         ```
    *         {
    * 			"Statement": [
@@ -23885,7 +23903,7 @@ export default class Client extends OpenApi {
    * 			"Version": "1"
    *         }
    *         ```
-   *     2. Attach the system policy `AliyunECSCloudBoxImageImportRolePolicy` to the role. You can also create a custom policy that must include the following permissions:
+   *     2. Attach the system policy `AliyunECSCloudBoxImageImportRolePolicy` to the role. You can also create a custom policy. The policy must include the following permissions:
    *         ```
    *         {
    * 			"Version": "1",
@@ -23903,21 +23921,22 @@ export default class Client extends OpenApi {
    *         }
    *         
    *         ```
-   * - You cannot delete an image that is being imported. You can only call [CancelTask](https://help.aliyun.com/document_detail/25624.html) to cancel the image import task.
-   * - The region to which the image is imported must be the same as the region of the OSS bucket to which the image file is uploaded.
-   * - Valid values of N in the `DiskDeviceMapping.N` parameter: 1 to 17. N=1 indicates the system disk. N=2 to 17 indicates data disks. When N is greater than 17, the system automatically ignores the value.
-   * - When the `Architecture` parameter is set to `arm64`, or the `Platform` parameter is set to `CentOS Stream`, `Anolis`, `AlmaLinux`, `UOS`, `Kylin`, or `Rocky Linux`, take note of the following items:
-   *     - To enable the imported image to support password configuration or key pair modification, the image must meet the following conditions:
-   *         - The operating system kernel must support the `CONFIG_FW_CFG_SYSFS` feature. Linux community kernels later than version 4.6 support this feature by default. CentOS kernels later than version 3.10.0-826.el7 support this feature by default. You can run the `grep -nr CONFIG_FW_CFG_SYSFS /boot/config-$(uname -r)` command on the server that corresponds to the image. If the output contains `CONFIG_FW_CFG_SYSFS=y`, the kernel in the image supports the `CONFIG_FW_CFG_SYSFS` feature.
-   *         - The latest version of Alibaba Cloud cloud-init is installed on the operating system. Cloud-init 19.1 must Milvus version 19.1.3 or later. Cloud-init 0.7.6a on some earlier operating systems must Milvus version 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
+   * - You cannot delete an image that is being imported. You can only call the CancelTask operation to cancel the image import task.
+   * - The region where the image is imported must be the same as the region of the OSS bucket to which the image file is uploaded.
+   * - In the DiskDeviceMapping.N parameter, N ranges from 1 to 17. A value of 1 indicates the system disk. A value of 2 to 17 indicates a data disk. If N is greater than 17, the system automatically ignores the value.
+   * - When the Architecture parameter is set to `arm64`, or the Platform parameter is set to `CentOS Stream`, `Anolis`, `AlmaLinux`, `UOS`, `Kylin`, or `Rocky Linux`, take note of the following items:
+   *     - To ensure that the imported image supports password configuration or key pair modification, the image must meet the following conditions:
+   *         - The operating system kernel must support the `CONFIG_FW_CFG_SYSFS` feature. Linux community kernels of version 4.6 and later support this feature by default. CentOS kernels of version 3.10.0-826.el7 and later support this feature by default. You can run the `grep -nr CONFIG_FW_CFG_SYSFS /boot/config-$(uname -r)` command on the server corresponding to the image. If the output contains `CONFIG_FW_CFG_SYSFS=y`, the kernel in the image supports the `CONFIG_FW_CFG_SYSFS` feature.
+   *         - The latest version of Alibaba Cloud cloud-init is installed in the operating system. The cloud-Milvus version 19.1 must be 19.1.3 or later. For some earlier operating systems, the cloud-Milvus version 0.7.6a must be 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
    *         - The operating system must support the SHA-512 encryption algorithm.
-   *     - To enable the imported image to support disk resizing and file system resizing, the image must meet the following conditions:
+   *     - To ensure that the imported image supports disk and file system expansion, the image must meet the following conditions:
    *         - The operating system kernel version must be later than 3.6.
-   *         - The growpart command is supported. To support this command, install the `cloud-utils-growpart` package. The installation method varies depending on the operating system. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~).
-   *         - The resize2fs command is supported. To support this command, install the `e2fsprogs` package. This package is installed by default on the operating system. If it is not installed, install it manually.
-   *         - The latest version of Alibaba Cloud cloud-init is installed on the operating system. Cloud-init 19.1 must Milvus version 19.1.3 or later. Cloud-init 0.7.6a on some earlier operating systems must Milvus version 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
-   * - If the system architecture of the custom image that you want to import is arm64, set the RTC clock to use the UTC time standard. For more information, see [Linux time and time zone description](https://help.aliyun.com/document_detail/405080.html).
-   * - We strongly recommend that you configure image detection parameters when importing an image. This helps the system optimize your image. For more information, see [Overview of image detection](https://help.aliyun.com/document_detail/439819.html).
+   *         - The growpart command is supported. To support this command, you must install the `cloud-utils-growpart` package. The installation method varies based on the operating system. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~).
+   *         - The resize2fs command is supported. To support this command, you must install the `e2fsprogs` package. This package is installed by default in the operating system. If it is not installed, you must install it manually.
+   *         - The latest version of Alibaba Cloud cloud-init is installed in the operating system. The cloud-Milvus version 19.1 must be 19.1.3 or later. For some earlier operating systems, the cloud-Milvus version 0.7.6a must be 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
+   * - If the system architecture of the custom image to be imported is arm64, you must configure the RTC clock to use the UTC time standard. For more information, see [Time and time zone settings for Linux](https://help.aliyun.com/document_detail/405080.html).
+   * - Configure the image detection parameters when you import an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
+   * [CancelTask](https://help.aliyun.com/document_detail/25624.html)
    * 
    * @param request - ImportImageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24024,16 +24043,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Imports a local image file to Elastic Compute Service (ECS) as a custom image that appears in the specified region. You can then use the imported image to create ECS instances (RunInstances) or replace the system disk of an instance (ReplaceSystemDisk).
+   * Imports a local image file to Elastic Compute Service (ECS) as a custom image in the specified region. You can then use the imported image to create ECS instances by calling the RunInstances operation or replace the system disk of an instance by calling the ReplaceSystemDisk operation.
    * 
    * @remarks
    * ### Operation description
    * When you call this operation, take note of the following items:
    * - You must upload the image file to Object Storage Service (OSS) in advance. For more information, see [Upload objects](https://help.aliyun.com/document_detail/31886.html).
-   * - To prevent ECS instances created from the imported custom image from failing to start due to operating system issues on some servers, virtual machines, or cloud hosts, check whether you need to install the virtio driver on the source server before importing the image. For more information, see [Install a virtio driver](https://help.aliyun.com/document_detail/62423.html).
-   * - When you import an image for the first time, you must use Resource Access Management (RAM) to authorize ECS to access your OSS bucket. Otherwise, the `NoSetRoletoECSServiceAccount` or `InvalidOperation.CloudBoxImageImportRoleRequired` error is reported. The following two scenarios apply:
-   *   - **Import an image file without using CloudBox**: You can complete RAM authorization with one click in the RAM console. For RAM authorization page, see [Cloud resource access authorization](https://ram.console.aliyun.com/?spm=5176.2020520101image.0.0.2ffa4df57kSoHX#/role/authorize?request=%7B%22Requests%22%3A%20%7B%22request1%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageImportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSImportRole%22%7D%2C%20%22request2%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageExportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSExportRole%22%7D%7D%2C%20%22ReturnUrl%22%3A%20%22https%3A//ecs.console.aliyun.com/%22%2C%20%22Service%22%3A%20%22ECS%22%7D). You can also manually complete RAM authorization. The following policies and permissions are required for some operations. For more information, see [Account access control](https://help.aliyun.com/document_detail/25481.html).
-   *     1. Create a role named `AliyunECSImageImportDefaultRole` (this exact name is required, otherwise the image import fails). The policy for the role is:
+   * - To prevent ECS instances created from the imported custom image from failing to start due to the operating systems of some servers, virtual machines, or cloud hosts, you must check whether the virtio driver needs to be installed on the source server before you import the image. For more information, see [Install a virtio driver](https://help.aliyun.com/document_detail/62423.html).
+   * - When you import an image for the first time, you must authorize ECS to access your OSS buckets by using Resource Access Management (RAM) in advance. Otherwise, the `NoSetRoletoECSServiceAccount` or `InvalidOperation.CloudBoxImageImportRoleRequired` error is returned. RAM authorization process varies based on the following scenarios:
+   *   - **Import an image file without using CloudBox**: You can complete RAM authorization with one click in the RAM console. For the specific authorization page, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/?spm=5176.2020520101image.0.0.2ffa4df57kSoHX#/role/authorize?request=%7B%22Requests%22%3A%20%7B%22request1%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageImportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSImportRole%22%7D%2C%20%22request2%22%3A%20%7B%22RoleName%22%3A%20%22AliyunECSImageExportDefaultRole%22%2C%20%22TemplateId%22%3A%20%22ECSExportRole%22%7D%7D%2C%20%22ReturnUrl%22%3A%20%22https%3A//ecs.console.aliyun.com/%22%2C%20%22Service%22%3A%20%22ECS%22%7D). You can also manually complete RAM authorization. The following section describes the policies and permissions required for some operations. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/25481.html).
+   *     1. Create a role named `AliyunECSImageImportDefaultRole`. The role name must be exactly as specified. Otherwise, the image import fails. Attach the following trust policy to the role:
    *         ```
    *         {
    * 			"Statement": [
@@ -24050,7 +24069,7 @@ export default class Client extends OpenApi {
    * 			"Version": "1"
    *         }
    *         ```
-   *     2. Attach the system policy `AliyunECSImageImportRolePolicy` to the role. You can also create a custom policy that must include the following permissions:
+   *     2. Attach the system policy `AliyunECSImageImportRolePolicy` to the role. You can also create a custom policy. The policy must include the following permissions:
    *         ```
    *         {
    * 			"Version": "1",
@@ -24068,8 +24087,8 @@ export default class Client extends OpenApi {
    *         }
    *         
    *         ```
-   *   - **Import an image file by using CloudBox**: You can complete RAM authorization with one click in the RAM console. For RAM authorization page, see [Cloud resource access authorization](https://ram.console.aliyun.com/role/authorize?request=%7B%22ReturnUrl%22%3A%22https%3A%2F%2Fecs.console.aliyun.com%2F%22%2C%22Services%22%3A%5B%7B%22Roles%22%3A%5B%7B%22RoleName%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%2C%22TemplateId%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%7D%5D%2C%22Service%22%3A%22ECS%22%7D%5D%7D). You can also manually complete RAM authorization. The following policies and permissions are required for some operations. For more information, see [Account access control](https://help.aliyun.com/document_detail/25481.html).
-   *     1. Create a role named `AliyunECSCloudBoxImageImportDefaultRole` (this exact name is required, otherwise the image import fails). The policy for the role is:
+   *   - **Import an image file by using CloudBox**: You can complete RAM authorization with one click in the RAM console. For the specific authorization page, see [Cloud Resource Access Authorization](https://ram.console.aliyun.com/role/authorize?request=%7B%22ReturnUrl%22%3A%22https%3A%2F%2Fecs.console.aliyun.com%2F%22%2C%22Services%22%3A%5B%7B%22Roles%22%3A%5B%7B%22RoleName%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%2C%22TemplateId%22%3A%22AliyunECSCloudBoxImageImportDefaultRole%22%7D%5D%2C%22Service%22%3A%22ECS%22%7D%5D%7D). You can also manually complete RAM authorization. The following section describes the policies and permissions required for some operations. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/25481.html).
+   *     1. Create a role named `AliyunECSCloudBoxImageImportDefaultRole`. The role name must be exactly as specified. Otherwise, the image import fails. Attach the following trust policy to the role:
    *         ```
    *         {
    * 			"Statement": [
@@ -24086,7 +24105,7 @@ export default class Client extends OpenApi {
    * 			"Version": "1"
    *         }
    *         ```
-   *     2. Attach the system policy `AliyunECSCloudBoxImageImportRolePolicy` to the role. You can also create a custom policy that must include the following permissions:
+   *     2. Attach the system policy `AliyunECSCloudBoxImageImportRolePolicy` to the role. You can also create a custom policy. The policy must include the following permissions:
    *         ```
    *         {
    * 			"Version": "1",
@@ -24104,21 +24123,22 @@ export default class Client extends OpenApi {
    *         }
    *         
    *         ```
-   * - You cannot delete an image that is being imported. You can only call [CancelTask](https://help.aliyun.com/document_detail/25624.html) to cancel the image import task.
-   * - The region to which the image is imported must be the same as the region of the OSS bucket to which the image file is uploaded.
-   * - Valid values of N in the `DiskDeviceMapping.N` parameter: 1 to 17. N=1 indicates the system disk. N=2 to 17 indicates data disks. When N is greater than 17, the system automatically ignores the value.
-   * - When the `Architecture` parameter is set to `arm64`, or the `Platform` parameter is set to `CentOS Stream`, `Anolis`, `AlmaLinux`, `UOS`, `Kylin`, or `Rocky Linux`, take note of the following items:
-   *     - To enable the imported image to support password configuration or key pair modification, the image must meet the following conditions:
-   *         - The operating system kernel must support the `CONFIG_FW_CFG_SYSFS` feature. Linux community kernels later than version 4.6 support this feature by default. CentOS kernels later than version 3.10.0-826.el7 support this feature by default. You can run the `grep -nr CONFIG_FW_CFG_SYSFS /boot/config-$(uname -r)` command on the server that corresponds to the image. If the output contains `CONFIG_FW_CFG_SYSFS=y`, the kernel in the image supports the `CONFIG_FW_CFG_SYSFS` feature.
-   *         - The latest version of Alibaba Cloud cloud-init is installed on the operating system. Cloud-init 19.1 must Milvus version 19.1.3 or later. Cloud-init 0.7.6a on some earlier operating systems must Milvus version 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
+   * - You cannot delete an image that is being imported. You can only call the CancelTask operation to cancel the image import task.
+   * - The region where the image is imported must be the same as the region of the OSS bucket to which the image file is uploaded.
+   * - In the DiskDeviceMapping.N parameter, N ranges from 1 to 17. A value of 1 indicates the system disk. A value of 2 to 17 indicates a data disk. If N is greater than 17, the system automatically ignores the value.
+   * - When the Architecture parameter is set to `arm64`, or the Platform parameter is set to `CentOS Stream`, `Anolis`, `AlmaLinux`, `UOS`, `Kylin`, or `Rocky Linux`, take note of the following items:
+   *     - To ensure that the imported image supports password configuration or key pair modification, the image must meet the following conditions:
+   *         - The operating system kernel must support the `CONFIG_FW_CFG_SYSFS` feature. Linux community kernels of version 4.6 and later support this feature by default. CentOS kernels of version 3.10.0-826.el7 and later support this feature by default. You can run the `grep -nr CONFIG_FW_CFG_SYSFS /boot/config-$(uname -r)` command on the server corresponding to the image. If the output contains `CONFIG_FW_CFG_SYSFS=y`, the kernel in the image supports the `CONFIG_FW_CFG_SYSFS` feature.
+   *         - The latest version of Alibaba Cloud cloud-init is installed in the operating system. The cloud-Milvus version 19.1 must be 19.1.3 or later. For some earlier operating systems, the cloud-Milvus version 0.7.6a must be 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
    *         - The operating system must support the SHA-512 encryption algorithm.
-   *     - To enable the imported image to support disk resizing and file system resizing, the image must meet the following conditions:
+   *     - To ensure that the imported image supports disk and file system expansion, the image must meet the following conditions:
    *         - The operating system kernel version must be later than 3.6.
-   *         - The growpart command is supported. To support this command, install the `cloud-utils-growpart` package. The installation method varies depending on the operating system. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~).
-   *         - The resize2fs command is supported. To support this command, install the `e2fsprogs` package. This package is installed by default on the operating system. If it is not installed, install it manually.
-   *         - The latest version of Alibaba Cloud cloud-init is installed on the operating system. Cloud-init 19.1 must Milvus version 19.1.3 or later. Cloud-init 0.7.6a on some earlier operating systems must Milvus version 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
-   * - If the system architecture of the custom image that you want to import is arm64, set the RTC clock to use the UTC time standard. For more information, see [Linux time and time zone description](https://help.aliyun.com/document_detail/405080.html).
-   * - We strongly recommend that you configure image detection parameters when importing an image. This helps the system optimize your image. For more information, see [Overview of image detection](https://help.aliyun.com/document_detail/439819.html).
+   *         - The growpart command is supported. To support this command, you must install the `cloud-utils-growpart` package. The installation method varies based on the operating system. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~).
+   *         - The resize2fs command is supported. To support this command, you must install the `e2fsprogs` package. This package is installed by default in the operating system. If it is not installed, you must install it manually.
+   *         - The latest version of Alibaba Cloud cloud-init is installed in the operating system. The cloud-Milvus version 19.1 must be 19.1.3 or later. For some earlier operating systems, the cloud-Milvus version 0.7.6a must be 0.7.6a15 or later. For more information, see [Install cloud-init](https://help.aliyun.com/document_detail/57803.html).
+   * - If the system architecture of the custom image to be imported is arm64, you must configure the RTC clock to use the UTC time standard. For more information, see [Time and time zone settings for Linux](https://help.aliyun.com/document_detail/405080.html).
+   * - Configure the image detection parameters when you import an image to help the system optimize your image. For more information, see [Image detection overview](https://help.aliyun.com/document_detail/439819.html).
+   * [CancelTask](https://help.aliyun.com/document_detail/25624.html)
    * 
    * @param request - ImportImageRequest
    * @returns ImportImageResponse
@@ -24301,34 +24321,34 @@ export default class Client extends OpenApi {
    * ## Operation description
    * <props="china">
    * - The target ECS instances are subject to the following limits. If you select multiple ECS instances and one of them does not meet the execution conditions, you must call the operation again.
-   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance state.
-   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is installed on target instance. 
-   *     - If you run a PowerShell command, the PowerShell module must be configured on target instance. 
+   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance status.
+   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is pre-installed. 
+   *     - When you run a PowerShell command, the PowerShell module must be configured on target instance. 
    * - One-time execution: The command is run only once.
    * - Scheduled execution:
-   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect subsequent executions.
-   *     - If you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
-   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
+   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect the next execution.
+   *     - When you schedule a task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
+   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks (execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution). If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
    *     - Linux: 2.2.3.282.
    *     - Windows: 2.1.3.282.
-   * - A command may fail to run due to abnormal instance states, network exceptions, or Cloud Assistant Agent exceptions. If a command fails to run, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
+   * - A command may fail to be executed due to abnormal instance status, network exceptions, or Cloud Assistant Agent exceptions. In this case, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
    * - If you enabled the custom parameter feature when you created the command, you must pass custom parameters (`Parameters`) when you run the command.
-   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command. Run the command only when the CloudAssistantStatus parameter is set to true, especially for newly purchased instances.
+   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command, especially for newly purchased instances. Run the command only when the CloudAssistantStatus parameter is set to true.
    * <props="intl">
    * - The target ECS instances are subject to the following limits. If you select multiple ECS instances and one of them does not meet the execution conditions, you must call the operation again.
-   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance state.
-   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is installed on target instance. 
-   *     - If you run a PowerShell command, the PowerShell module must be configured on target instance. 
+   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance status.
+   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is pre-installed. 
+   *     - When you run a PowerShell command, the PowerShell module must be configured on target instance. 
    * - One-time execution: The command is run only once.
    * - Scheduled execution:
-   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect subsequent executions.
-   *     - If you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
-   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
+   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect the next execution.
+   *     - When you schedule a task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
+   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks (execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution). If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
    *     - Linux: 2.2.3.282.
    *     - Windows: 2.1.3.282.
-   * - A command may fail to run due to abnormal instance states, network exceptions, or Cloud Assistant Agent exceptions. If a command fails to run, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
+   * - A command may fail to be executed due to abnormal instance status, network exceptions, or Cloud Assistant Agent exceptions. In this case, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
    * - If you enabled the custom parameter feature when you created the command, you must pass custom parameters (`Parameters`) when you run the command.
-   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command. Run the command only when the CloudAssistantStatus parameter is set to true, especially for newly purchased instances.
+   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command, especially for newly purchased instances. Run the command only when the CloudAssistantStatus parameter is set to true.
    * 
    * @param tmpReq - InvokeCommandRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24467,34 +24487,34 @@ export default class Client extends OpenApi {
    * ## Operation description
    * <props="china">
    * - The target ECS instances are subject to the following limits. If you select multiple ECS instances and one of them does not meet the execution conditions, you must call the operation again.
-   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance state.
-   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is installed on target instance. 
-   *     - If you run a PowerShell command, the PowerShell module must be configured on target instance. 
+   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance status.
+   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is pre-installed. 
+   *     - When you run a PowerShell command, the PowerShell module must be configured on target instance. 
    * - One-time execution: The command is run only once.
    * - Scheduled execution:
-   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect subsequent executions.
-   *     - If you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
-   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
+   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect the next execution.
+   *     - When you schedule a task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
+   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks (execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution). If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
    *     - Linux: 2.2.3.282.
    *     - Windows: 2.1.3.282.
-   * - A command may fail to run due to abnormal instance states, network exceptions, or Cloud Assistant Agent exceptions. If a command fails to run, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
+   * - A command may fail to be executed due to abnormal instance status, network exceptions, or Cloud Assistant Agent exceptions. In this case, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
    * - If you enabled the custom parameter feature when you created the command, you must pass custom parameters (`Parameters`) when you run the command.
-   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command. Run the command only when the CloudAssistantStatus parameter is set to true, especially for newly purchased instances.
+   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command, especially for newly purchased instances. Run the command only when the CloudAssistantStatus parameter is set to true.
    * <props="intl">
    * - The target ECS instances are subject to the following limits. If you select multiple ECS instances and one of them does not meet the execution conditions, you must call the operation again.
-   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance state.
-   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is installed on target instance. 
-   *     - If you run a PowerShell command, the PowerShell module must be configured on target instance. 
+   *     - Target instance must be in the `Running` state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query target instance status.
+   *     - The [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html) is pre-installed. 
+   *     - When you run a PowerShell command, the PowerShell module must be configured on target instance. 
    * - One-time execution: The command is run only once.
    * - Scheduled execution:
-   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect subsequent executions.
-   *     - If you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
-   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
+   *     - The command is run on a schedule based on the frequency specified by the Frequency parameter. The result of a previous execution does not affect the next execution.
+   *     - When you schedule a task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of target instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Manage the time synchronization service](https://help.aliyun.com/document_detail/92704.html).
+   *      The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks (execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution). If the ClientNeedUpgrade error code is returned, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html) to update the client to the latest version.
    *     - Linux: 2.2.3.282.
    *     - Windows: 2.1.3.282.
-   * - A command may fail to run due to abnormal instance states, network exceptions, or Cloud Assistant Agent exceptions. If a command fails to run, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
+   * - A command may fail to be executed due to abnormal instance status, network exceptions, or Cloud Assistant Agent exceptions. In this case, no execution information is generated. For more information, see [Common errors and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html). 
    * - If you enabled the custom parameter feature when you created the command, you must pass custom parameters (`Parameters`) when you run the command.
-   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command. Run the command only when the CloudAssistantStatus parameter is set to true, especially for newly purchased instances.
+   * - Call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) operation to query the Cloud Assistant status of target instance before you run the command, especially for newly purchased instances. Run the command only when the CloudAssistantStatus parameter is set to true.
    * 
    * @param request - InvokeCommandRequest
    * @returns InvokeCommandResponse
@@ -24853,15 +24873,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags bound to one or more ECS resources.
+   * Queries the tags bound to one or more Elastic Compute Service (ECS) resources.
    * 
    * @remarks
    * ## Operation description
-   * You must specify at least one of the following parameters in the request to determine the query object:
+   * Specify at least one of the following parameters in the request to determine the query object.
    * - ResourceId.N
    * - Tag.N (Tag.N.Key and Tag.N.Value)
    * - TagFilter.N
-   * If you specify the following parameters at the same time, the response only includes ECS resources that meet both conditions:
+   * If you specify the following parameters at the same time, the response only includes ECS resources that meet both conditions.
    * - Tag.N and ResourceId.N
    * - TagFilter.N and ResourceId.N
    * 
@@ -24934,15 +24954,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags bound to one or more ECS resources.
+   * Queries the tags bound to one or more Elastic Compute Service (ECS) resources.
    * 
    * @remarks
    * ## Operation description
-   * You must specify at least one of the following parameters in the request to determine the query object:
+   * Specify at least one of the following parameters in the request to determine the query object.
    * - ResourceId.N
    * - Tag.N (Tag.N.Key and Tag.N.Value)
    * - TagFilter.N
-   * If you specify the following parameters at the same time, the response only includes ECS resources that meet both conditions:
+   * If you specify the following parameters at the same time, the response only includes ECS resources that meet both conditions.
    * - Tag.N and ResourceId.N
    * - TagFilter.N and ResourceId.N
    * 
@@ -24955,13 +24975,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Locks a snapshot in compliance mode to prevent accidental or malicious deletion. No user can delete a locked snapshot.
+   * Locks a snapshot in compliance mode to prevent accidental or malicious deletion. No user can delete the snapshot while it is locked.
    * 
    * @remarks
    * You can also use this operation to reconfigure a locked snapshot. The configurable items depend on the lock mode and lock status:
-   * - If the snapshot is locked in compliance mode and is in the cool-off period, you can extend or shorten the cool-off period, or extend or shorten the lock duration.
-   * - If the snapshot is locked in compliance mode and the cool-off period has passed, you can only extend the lock duration.
-   * > If you reconfigure a locked snapshot during the cool-off period, the system treats it as a re-lock operation, and all lock parameters are reset rather than adjusted individually.
+   * - If the snapshot is locked in compliance mode and is in the cool-off period, you can extend or shorten the cool-off period, and extend or shorten the lock duration.
+   * - If the snapshot is locked in compliance mode and the cool-off period has expired, you can only extend the lock duration.
+   * > If you reconfigure a locked snapshot during the cool-off period, the system treats it as a re-lock operation. All lock parameters are reset instead of being adjusted individually.
    * 
    * @param request - LockSnapshotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25032,13 +25052,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Locks a snapshot in compliance mode to prevent accidental or malicious deletion. No user can delete a locked snapshot.
+   * Locks a snapshot in compliance mode to prevent accidental or malicious deletion. No user can delete the snapshot while it is locked.
    * 
    * @remarks
    * You can also use this operation to reconfigure a locked snapshot. The configurable items depend on the lock mode and lock status:
-   * - If the snapshot is locked in compliance mode and is in the cool-off period, you can extend or shorten the cool-off period, or extend or shorten the lock duration.
-   * - If the snapshot is locked in compliance mode and the cool-off period has passed, you can only extend the lock duration.
-   * > If you reconfigure a locked snapshot during the cool-off period, the system treats it as a re-lock operation, and all lock parameters are reset rather than adjusted individually.
+   * - If the snapshot is locked in compliance mode and is in the cool-off period, you can extend or shorten the cool-off period, and extend or shorten the lock duration.
+   * - If the snapshot is locked in compliance mode and the cool-off period has expired, you can only extend the lock duration.
+   * > If you reconfigure a locked snapshot during the cool-off period, the system treats it as a re-lock operation. All lock parameters are reset instead of being adjusted individually.
    * 
    * @param request - LockSnapshotRequest
    * @returns LockSnapshotResponse
@@ -25161,9 +25181,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, take note of the following items:
-   * - System policies cannot be modified.
-   * - After you modify an automatic snapshot policy, the modified policy immediately takes effect on the cloud disks to which the policy is applied.
-   * - If cross-region snapshot replication is enabled and no encryption parameters are configured, encrypted snapshots are copied and encrypted by using the service key of the destination region by default.
+   * - You cannot modify system policies.
+   * - After you modify an automatic snapshot policy, the modified policy immediately takes effect on the disks to which the policy is applied.
+   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the service key of the destination region by default.
    * 
    * @param request - ModifyAutoSnapshotPolicyExRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25250,9 +25270,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, take note of the following items:
-   * - System policies cannot be modified.
-   * - After you modify an automatic snapshot policy, the modified policy immediately takes effect on the cloud disks to which the policy is applied.
-   * - If cross-region snapshot replication is enabled and no encryption parameters are configured, encrypted snapshots are copied and encrypted by using the service key of the destination region by default.
+   * - You cannot modify system policies.
+   * - After you modify an automatic snapshot policy, the modified policy immediately takes effect on the disks to which the policy is applied.
+   * - If cross-region snapshot replication is enabled and encryption parameters are not configured, encrypted snapshots are copied and encrypted by using the service key of the destination region by default.
    * 
    * @param request - ModifyAutoSnapshotPolicyExRequest
    * @returns ModifyAutoSnapshotPolicyExResponse
@@ -25714,11 +25734,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the automatic release time for a pay-as-you-go dedicated host or cancels its automatic release.
+   * Sets the automatic release time for a pay-as-you-go dedicated host or cancels the automatic release of a pay-as-you-go dedicated host.
    * 
    * @remarks
-   * ## Usage notes
-   * A pay-as-you-go dedicated host can be automatically released at the specified time. Before you release a pay-as-you-go dedicated host, make sure that the host is no longer required and all necessary application data is backed up.
+   * After the specified automatic release time is reached, the pay-as-you-go dedicated host is automatically released. Make sure that you no longer use the dedicated host and have backed up your application data as needed.
    * 
    * @param request - ModifyDedicatedHostAutoReleaseTimeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25773,11 +25792,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Sets the automatic release time for a pay-as-you-go dedicated host or cancels its automatic release.
+   * Sets the automatic release time for a pay-as-you-go dedicated host or cancels the automatic release of a pay-as-you-go dedicated host.
    * 
    * @remarks
-   * ## Usage notes
-   * A pay-as-you-go dedicated host can be automatically released at the specified time. Before you release a pay-as-you-go dedicated host, make sure that the host is no longer required and all necessary application data is backed up.
+   * After the specified automatic release time is reached, the pay-as-you-go dedicated host is automatically released. Make sure that you no longer use the dedicated host and have backed up your application data as needed.
    * 
    * @param request - ModifyDedicatedHostAutoReleaseTimeRequest
    * @returns ModifyDedicatedHostAutoReleaseTimeResponse
@@ -26174,10 +26192,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of one or more block storage devices, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior, automatic snapshot policy, and performance burst feature.
+   * Modifies the name, description, release-with-instance setting, automatic snapshot deletion setting, automatic snapshot policy status, and performance burst status of one or more block storage devices.
    * 
    * @remarks
-   * You can specify the DiskId parameter to modify the attributes of a single block storage device, such as the name, description, and release behavior with the instance. You can also specify the DiskIds.N parameter to batch modify the attributes of multiple block storage devices.
+   * You can use the DiskId parameter to modify the name, description, and release-with-instance setting of a single block storage device, or use the DiskIds.N parameter to modify the attributes of multiple block storage devices in a batch.
    * 
    * @param request - ModifyDiskAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26256,10 +26274,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of one or more block storage devices, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior, automatic snapshot policy, and performance burst feature.
+   * Modifies the name, description, release-with-instance setting, automatic snapshot deletion setting, automatic snapshot policy status, and performance burst status of one or more block storage devices.
    * 
    * @remarks
-   * You can specify the DiskId parameter to modify the attributes of a single block storage device, such as the name, description, and release behavior with the instance. You can also specify the DiskIds.N parameter to batch modify the attributes of multiple block storage devices.
+   * You can use the DiskId parameter to modify the name, description, and release-with-instance setting of a single block storage device, or use the DiskIds.N parameter to modify the attributes of multiple block storage devices in a batch.
    * 
    * @param request - ModifyDiskAttributeRequest
    * @returns ModifyDiskAttributeResponse
@@ -26270,17 +26288,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method of data disks attached to a subscription ECS instance between pay-as-you-go and subscription.
+   * Transforms the billing method of data disks attached to a subscription ECS instance between pay-as-you-go and subscription.
    * 
    * @remarks
    * Before changing the billing method of a data disk, read [Change the billing method of a disk](https://help.aliyun.com/document_detail/145018.html).
-   * When you call this operation, note the following:
+   * When you call this operation, note the following items:
    * - You cannot change the billing method of data disks attached to pay-as-you-go instances. Pay-as-you-go instances only support pay-as-you-go disks.
-   * - The instance to which the data disk is attached must not be stopped due to expiration.
+   * - The instance to which the data disk is attached cannot be in the Stopped state due to expiration.
    * - Refunds for the price difference after the billing method is changed are returned to your original billing method. Used vouchers are not refunded.
-   * - After the billing method of a disk is changed, you cannot change it again within 5 minutes.  
-   * <props="china">- Disks with the multi-attach feature enabled only support the pay-as-you-go billing method and cannot be changed to the subscription billing method.
-   * After you change the billing method, automatic payment is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled. If your account balance is insufficient, you can set the AutoPay parameter to false. In this case, a normal unpaid order is generated. You can log on to the Alibaba Cloud **Expenses and Costs** console and pay the order on the <props="china"><ph>[My Orders](https://usercenter2.aliyun.com/order/list)</ph><props="intl"><ph>[Orders](https://usercenter2-intl.aliyun.com/order/list)</ph> page.
+   * - After the billing method of a disk is successfully changed, you cannot change it again within 5 minutes.  
+   * <props="china">- Disks with the multi-attach attribute enabled only support the pay-as-you-go billing method and cannot be changed to the subscription billing method.
+   * After you change the billing method, automatic payment is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled. If your account balance is insufficient, you can set the AutoPay parameter to false. In this case, a normal unpaid order is generated. You can logon to the Alibaba Cloud **Expenses and Costs** console and pay the order on the <props="china"><ph>[My Orders](https://usercenter2.aliyun.com/order/list)</ph><props="intl"><ph>[Order Management](https://usercenter2-intl.aliyun.com/order/list)</ph> page.
    * 
    * @param request - ModifyDiskChargeTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26347,17 +26365,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the billing method of data disks attached to a subscription ECS instance between pay-as-you-go and subscription.
+   * Transforms the billing method of data disks attached to a subscription ECS instance between pay-as-you-go and subscription.
    * 
    * @remarks
    * Before changing the billing method of a data disk, read [Change the billing method of a disk](https://help.aliyun.com/document_detail/145018.html).
-   * When you call this operation, note the following:
+   * When you call this operation, note the following items:
    * - You cannot change the billing method of data disks attached to pay-as-you-go instances. Pay-as-you-go instances only support pay-as-you-go disks.
-   * - The instance to which the data disk is attached must not be stopped due to expiration.
+   * - The instance to which the data disk is attached cannot be in the Stopped state due to expiration.
    * - Refunds for the price difference after the billing method is changed are returned to your original billing method. Used vouchers are not refunded.
-   * - After the billing method of a disk is changed, you cannot change it again within 5 minutes.  
-   * <props="china">- Disks with the multi-attach feature enabled only support the pay-as-you-go billing method and cannot be changed to the subscription billing method.
-   * After you change the billing method, automatic payment is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled. If your account balance is insufficient, you can set the AutoPay parameter to false. In this case, a normal unpaid order is generated. You can log on to the Alibaba Cloud **Expenses and Costs** console and pay the order on the <props="china"><ph>[My Orders](https://usercenter2.aliyun.com/order/list)</ph><props="intl"><ph>[Orders](https://usercenter2-intl.aliyun.com/order/list)</ph> page.
+   * - After the billing method of a disk is successfully changed, you cannot change it again within 5 minutes.  
+   * <props="china">- Disks with the multi-attach attribute enabled only support the pay-as-you-go billing method and cannot be changed to the subscription billing method.
+   * After you change the billing method, automatic payment is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled. If your account balance is insufficient, you can set the AutoPay parameter to false. In this case, a normal unpaid order is generated. You can logon to the Alibaba Cloud **Expenses and Costs** console and pay the order on the <props="china"><ph>[My Orders](https://usercenter2.aliyun.com/order/list)</ph><props="intl"><ph>[Order Management](https://usercenter2-intl.aliyun.com/order/list)</ph> page.
    * 
    * @param request - ModifyDiskChargeTypeRequest
    * @returns ModifyDiskChargeTypeResponse
@@ -26372,7 +26390,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   * - You must first call the EnableDiskEncryptionByDefault operation to enable account-level default encryption of block storage in the specified region before you call this operation to modify the default key.
+   * - Before you call this operation to modify the default key in a specified region, you must first call EnableDiskEncryptionByDefault to enable the account-level default encryption feature for block storage.
    * - If you use a master key for the first time, you must first authorize ECS to assume the `AliyunECSDiskEncryptDefaultRole` role to allow ECS to access Key Management Service (KMS) resources. For more information, see [Grant permissions to access KMS keys by using a RAM role](https://help.aliyun.com/document_detail/2838993.html).
    * 
    * @param request - ModifyDiskDefaultKMSKeyIdRequest
@@ -26420,7 +26438,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   * - You must first call the EnableDiskEncryptionByDefault operation to enable account-level default encryption of block storage in the specified region before you call this operation to modify the default key.
+   * - Before you call this operation to modify the default key in a specified region, you must first call EnableDiskEncryptionByDefault to enable the account-level default encryption feature for block storage.
    * - If you use a master key for the first time, you must first authorize ECS to assume the `AliyunECSDiskEncryptDefaultRole` role to allow ECS to access Key Management Service (KMS) resources. For more information, see [Grant permissions to access KMS keys by using a RAM role](https://help.aliyun.com/document_detail/2838993.html).
    * 
    * @param request - ModifyDiskDefaultKMSKeyIdRequest
@@ -26432,21 +26450,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates a disk into or out of a dedicated block storage cluster, or migrates a disk between different dedicated block storage clusters.
+   * Migrates a disk into or out of a dedicated block storage cluster, or between dedicated block storage clusters.
    * 
    * @remarks
    * > The dedicated block storage cluster feature is currently available in the China (Hangzhou), China (Shanghai), China (Beijing), China (Zhangjiakou), China (Ulanqab), China (Shenzhen), China (Heyuan), Indonesia (Jakarta), Germany (Frankfurt), and China South 1 Finance regions.
-   * Before you call this operation, make sure that you fully understand the billing methods and pricing of disks and dedicated block storage clusters. Also, ensure that the dedicated block storage cluster has not expired and your account has no overdue payments. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * Before you use this operation, make sure that you fully understand the billing methods and pricing of disks and dedicated block storage clusters. Also, ensure that the dedicated block storage cluster has not expired and your account has no overdue payments. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * When you call this operation, take note of the following items:
    * - The disk and the dedicated block storage cluster must be in the same zone.
-   * - Only pay-as-you-go disks are supported. If a disk uses the subscription billing method, you must switch its billing method to pay-as-you-go first. For more information, see [Switch between billing methods of a disk](https://help.aliyun.com/document_detail/145018.html).
-   * - During migration, the disk specifications must be consistent with the disk specifications supported by the destination cluster. When you perform disk migration between different dedicated block storage clusters, you can change the disk specifications to match those supported by the destination cluster.
-   * - The disk must be in the **In Use** (In_use) or **Available** (Available) state.
-   * - If the disk is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and the instance must not be expired.
-   * - The ESSD performance level is limited by its capacity. If you cannot upgrade the performance level, you can expand the disk and try again. For more information, see [ResizeDisk](https://help.aliyun.com/document_detail/25522.html) and [ESSD](https://help.aliyun.com/document_detail/122389.html).
-   * - A single account can run a maximum of five disk migration tasks concurrently in the same region.
-   * - During the migration process, you cannot cancel the migration, create snapshots, change specifications, expand the disk, attach or detach the disk, or reinitialize the disk.
-   * > After disk migration, the disk follows the billing method, specifications, and capabilities of the destination cluster. The changes take effect immediately after you call this operation. Alibaba Cloud bills the disk based on the new disk type and ESSD performance level. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * - Only pay-as-you-go disks are supported. Subscription disks must be switched to the pay-as-you-go billing method first. For more information, see [Switch between billing methods](https://help.aliyun.com/document_detail/145018.html).
+   * - During migration, the disk category must match the disk categories supported by the destination cluster. When migrating between different dedicated block storage clusters, you can change the disk category to match the categories supported by the destination cluster.
+   * - The disk must be in the **In Use** (In_use) or **Unattached** (Available) state.
+   * - If the disk is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and the ECS instance must not be expired.
+   * - The ESSD performance level is limited by its capacity. If you cannot upgrade the ESSD performance level, expand the capacity and try again. For more information, see [ResizeDisk](https://help.aliyun.com/document_detail/25522.html) and [ESSD](https://help.aliyun.com/document_detail/122389.html).
+   * - A single account can run up to five disk migration tasks concurrently in the same region.
+   * - During the migration, you cannot cancel the migration, create snapshots, or change specifications, expand the disk, attach, uninstall, or re-initialize the disk.
+   * > After disk migration, it follows the billing method, disk category, and capabilities of the destination cluster. The changes take effect immediately after you call the operation. Alibaba Cloud bills the disk based on the new disk category and ESSD performance level. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskDeploymentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26509,21 +26527,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Migrates a disk into or out of a dedicated block storage cluster, or migrates a disk between different dedicated block storage clusters.
+   * Migrates a disk into or out of a dedicated block storage cluster, or between dedicated block storage clusters.
    * 
    * @remarks
    * > The dedicated block storage cluster feature is currently available in the China (Hangzhou), China (Shanghai), China (Beijing), China (Zhangjiakou), China (Ulanqab), China (Shenzhen), China (Heyuan), Indonesia (Jakarta), Germany (Frankfurt), and China South 1 Finance regions.
-   * Before you call this operation, make sure that you fully understand the billing methods and pricing of disks and dedicated block storage clusters. Also, ensure that the dedicated block storage cluster has not expired and your account has no overdue payments. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * Before you use this operation, make sure that you fully understand the billing methods and pricing of disks and dedicated block storage clusters. Also, ensure that the dedicated block storage cluster has not expired and your account has no overdue payments. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * When you call this operation, take note of the following items:
    * - The disk and the dedicated block storage cluster must be in the same zone.
-   * - Only pay-as-you-go disks are supported. If a disk uses the subscription billing method, you must switch its billing method to pay-as-you-go first. For more information, see [Switch between billing methods of a disk](https://help.aliyun.com/document_detail/145018.html).
-   * - During migration, the disk specifications must be consistent with the disk specifications supported by the destination cluster. When you perform disk migration between different dedicated block storage clusters, you can change the disk specifications to match those supported by the destination cluster.
-   * - The disk must be in the **In Use** (In_use) or **Available** (Available) state.
-   * - If the disk is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and the instance must not be expired.
-   * - The ESSD performance level is limited by its capacity. If you cannot upgrade the performance level, you can expand the disk and try again. For more information, see [ResizeDisk](https://help.aliyun.com/document_detail/25522.html) and [ESSD](https://help.aliyun.com/document_detail/122389.html).
-   * - A single account can run a maximum of five disk migration tasks concurrently in the same region.
-   * - During the migration process, you cannot cancel the migration, create snapshots, change specifications, expand the disk, attach or detach the disk, or reinitialize the disk.
-   * > After disk migration, the disk follows the billing method, specifications, and capabilities of the destination cluster. The changes take effect immediately after you call this operation. Alibaba Cloud bills the disk based on the new disk type and ESSD performance level. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * - Only pay-as-you-go disks are supported. Subscription disks must be switched to the pay-as-you-go billing method first. For more information, see [Switch between billing methods](https://help.aliyun.com/document_detail/145018.html).
+   * - During migration, the disk category must match the disk categories supported by the destination cluster. When migrating between different dedicated block storage clusters, you can change the disk category to match the categories supported by the destination cluster.
+   * - The disk must be in the **In Use** (In_use) or **Unattached** (Available) state.
+   * - If the disk is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and the ECS instance must not be expired.
+   * - The ESSD performance level is limited by its capacity. If you cannot upgrade the ESSD performance level, expand the capacity and try again. For more information, see [ResizeDisk](https://help.aliyun.com/document_detail/25522.html) and [ESSD](https://help.aliyun.com/document_detail/122389.html).
+   * - A single account can run up to five disk migration tasks concurrently in the same region.
+   * - During the migration, you cannot cancel the migration, create snapshots, or change specifications, expand the disk, attach, uninstall, or re-initialize the disk.
+   * > After disk migration, it follows the billing method, disk category, and capabilities of the destination cluster. The changes take effect immediately after you call the operation. Alibaba Cloud bills the disk based on the new disk category and ESSD performance level. For more information, see [Billing of dedicated block storage](https://help.aliyun.com/document_detail/208883.html) and [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskDeploymentRequest
    * @returns ModifyDiskDeploymentResponse
@@ -26534,24 +26552,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the category of a disk or modifies the performance level (PL) of an ESSD. You cannot change the category of a regional ESSD, basic disk, elastic ephemeral disk, or local disk.
+   * Modifies the category of a disk or the ESSD performance level of an enterprise SSD disk (not a standard SSD). You cannot change the category of a regional Enterprise SSD (ESSD), basic disk, elastic ephemeral disk, or local disk.
    * 
    * @remarks
    * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/disk/detail) of disks.
-   * To minimize the impact on your services, change the specifications during off-peak hours.
+   * Change the specifications during off-peak hours to minimize the impact on your business.
    * When you call this operation, take note of the following items:
-   * - Modify the ESSD performance level:
-   *     - You can only upgrade the performance level (PL) of a subscription ESSD.
-   *     - You can upgrade or downgrade the performance level (PL) of a pay-as-you-go ESSD, but you cannot downgrade it to PL0.
-   *     - The ESSD must be in the **In Use** (In_use) or **Available** (Available) state.
-   *     - If the ESSD is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and cannot be expired or have overdue payments.
-   *     - The ESSD performance level is limited by capacity. If you cannot upgrade the performance level, you can expand the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
-   * - For precautions about changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
-   * - For information about the specification changes supported by different disk categories, see [Disk categories that support specification changes](~~161980#eb8bb54032nho~~).
-   * <props="china">* Disks for which the multi-attach attribute is enabled do not support specification changes.
+   * - Modify the ESSD performance level of an enterprise SSD disk (not a standard SSD):
+   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD disk (not a standard SSD).
+   *     - You can upgrade or lower the performance level (PL) of a pay-as-you-go enterprise SSD disk (not a standard SSD), but you cannot downgrade to PL0.
+   *     - The enterprise SSD disk (not a standard SSD) must be in the **In use** (In_use) or **Available to attach** (Available) state.
+   *     - If the enterprise SSD disk (not a standard SSD) is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
+   *     - The ESSD performance level of an enterprise SSD disk (not a standard SSD) is limited by its capacity. If you cannot upgrade the performance level (PL), resize the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+   * - For precautions on changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
+   * - For the upgrade or downgrade support of different disk categories, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
+   * <props="china">* Disks with the multi-attach attribute enabled do not support specification changes.
    * After the specifications of a disk are changed, the billing changes as follows:
    * - Pay-as-you-go disks: Billed based on the new disk category.
-   * - Subscription disks: During the billing cycle, the supplementary fee is calculated based on the price difference between the old and new specifications and the remaining days (from 00:00 the next day to the end of the validity period).
+   * - Subscription disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).
    * For more information about disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskSpecRequest
@@ -26623,24 +26641,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Changes the category of a disk or modifies the performance level (PL) of an ESSD. You cannot change the category of a regional ESSD, basic disk, elastic ephemeral disk, or local disk.
+   * Modifies the category of a disk or the ESSD performance level of an enterprise SSD disk (not a standard SSD). You cannot change the category of a regional Enterprise SSD (ESSD), basic disk, elastic ephemeral disk, or local disk.
    * 
    * @remarks
    * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/disk/detail) of disks.
-   * To minimize the impact on your services, change the specifications during off-peak hours.
+   * Change the specifications during off-peak hours to minimize the impact on your business.
    * When you call this operation, take note of the following items:
-   * - Modify the ESSD performance level:
-   *     - You can only upgrade the performance level (PL) of a subscription ESSD.
-   *     - You can upgrade or downgrade the performance level (PL) of a pay-as-you-go ESSD, but you cannot downgrade it to PL0.
-   *     - The ESSD must be in the **In Use** (In_use) or **Available** (Available) state.
-   *     - If the ESSD is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state, and cannot be expired or have overdue payments.
-   *     - The ESSD performance level is limited by capacity. If you cannot upgrade the performance level, you can expand the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
-   * - For precautions about changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
-   * - For information about the specification changes supported by different disk categories, see [Disk categories that support specification changes](~~161980#eb8bb54032nho~~).
-   * <props="china">* Disks for which the multi-attach attribute is enabled do not support specification changes.
+   * - Modify the ESSD performance level of an enterprise SSD disk (not a standard SSD):
+   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD disk (not a standard SSD).
+   *     - You can upgrade or lower the performance level (PL) of a pay-as-you-go enterprise SSD disk (not a standard SSD), but you cannot downgrade to PL0.
+   *     - The enterprise SSD disk (not a standard SSD) must be in the **In use** (In_use) or **Available to attach** (Available) state.
+   *     - If the enterprise SSD disk (not a standard SSD) is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
+   *     - The ESSD performance level of an enterprise SSD disk (not a standard SSD) is limited by its capacity. If you cannot upgrade the performance level (PL), resize the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+   * - For precautions on changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
+   * - For the upgrade or downgrade support of different disk categories, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
+   * <props="china">* Disks with the multi-attach attribute enabled do not support specification changes.
    * After the specifications of a disk are changed, the billing changes as follows:
    * - Pay-as-you-go disks: Billed based on the new disk category.
-   * - Subscription disks: During the billing cycle, the supplementary fee is calculated based on the price difference between the old and new specifications and the remaining days (from 00:00 the next day to the end of the validity period).
+   * - Subscription disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).
    * For more information about disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskSpecRequest
@@ -27288,18 +27306,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages image sharing permissions. You can share your custom images with other Alibaba Cloud accounts or publish them as community images for others to use.
+   * Manages image sharing permissions. You can share your custom images with other Alibaba Cloud accounts or publish them as community images for public use.
    * 
    * @remarks
    * Before you call this operation, carefully read [Share custom images](https://help.aliyun.com/document_detail/25463.html).
    * When you call this operation, take note of the following sharing rules:
-   * - **Sharing limits**: You can only share custom images created under your own account. Each image can be shared with up to 50 Alibaba Cloud accounts, and up to 10 Alibaba Cloud accounts at a time.
-   * - **Instance impact**: After you create an ECS instance by using a shared image ([RunInstances](https://help.aliyun.com/document_detail/63440.html)), if the owner of the custom image removes the image sharing relationship or deletes the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), the initialization of the system disk of the instance ([ReInitDisk](https://help.aliyun.com/document_detail/25519.html)) will fail.
-   * >Notice: Changes to the rules for sharing encrypted images in Elastic Compute Service (ECS): Only images encrypted by using a customer master key (CMK) can be shared. Images with service key encryption can no longer be shared, and an error is reported if you attempt to share them. If you have images with service key encryption and plan to share them, perform image replication (CopyImage) and change the image encryption key to a CMK.
+   * - **Sharing limits**: You can only share custom images created within your account. Each image can be shared with up to 50 Alibaba Cloud accounts, and up to 10 Alibaba Cloud accounts at a time.
+   * - **Instance impact**: After you create an ECS instance ([RunInstances](https://help.aliyun.com/document_detail/63440.html)) by using a shared image, if the owner of the custom image removes the image sharing relationship or deletes the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), you cannot perform the initialization of the system disk ([ReInitDisk](https://help.aliyun.com/document_detail/25519.html)) of the instance.
+   * >Notice: Changes to the Elastic Compute Service encrypted image sharing rules: Only images encrypted by using a customer master key (CMK) can be shared. Images encrypted by using a service key are no longer supported for sharing and will result in an error. If you have images encrypted by using a service key and plan to share them, copy the image (CopyImage) to change the image key to a CMK.
    * When you publish or unpublish a community image, take note of the following items:
    * - **Responsibilities and agreements**: The owner of a community image is responsible for its quality and iterative updates. Alibaba Cloud only provides platform support. Before publishing, make sure that you have read and signed the community image agreement. Otherwise, you are not allowed to publish the image. For more information, see [Publish a community image](https://help.aliyun.com/document_detail/208370.html).
    * - **Encryption limits**: Encrypted images cannot be published as community images.
-   * - **Public availability**: Community images are fully public and can be used by all Alibaba Cloud accounts in the region where the images reside.
+   * - **Public availability**: Community images are fully public. All Alibaba Cloud accounts can use them in the region where the images reside.
    * - **Feature limits**: Community images cannot be shared, exported, or copied.
    * - **Impact of unpublishing**: After a community image is unpublished, it is no longer public to other Alibaba Cloud accounts, but existing sharing relationships are retained.
    * 
@@ -27372,18 +27390,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manages image sharing permissions. You can share your custom images with other Alibaba Cloud accounts or publish them as community images for others to use.
+   * Manages image sharing permissions. You can share your custom images with other Alibaba Cloud accounts or publish them as community images for public use.
    * 
    * @remarks
    * Before you call this operation, carefully read [Share custom images](https://help.aliyun.com/document_detail/25463.html).
    * When you call this operation, take note of the following sharing rules:
-   * - **Sharing limits**: You can only share custom images created under your own account. Each image can be shared with up to 50 Alibaba Cloud accounts, and up to 10 Alibaba Cloud accounts at a time.
-   * - **Instance impact**: After you create an ECS instance by using a shared image ([RunInstances](https://help.aliyun.com/document_detail/63440.html)), if the owner of the custom image removes the image sharing relationship or deletes the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), the initialization of the system disk of the instance ([ReInitDisk](https://help.aliyun.com/document_detail/25519.html)) will fail.
-   * >Notice: Changes to the rules for sharing encrypted images in Elastic Compute Service (ECS): Only images encrypted by using a customer master key (CMK) can be shared. Images with service key encryption can no longer be shared, and an error is reported if you attempt to share them. If you have images with service key encryption and plan to share them, perform image replication (CopyImage) and change the image encryption key to a CMK.
+   * - **Sharing limits**: You can only share custom images created within your account. Each image can be shared with up to 50 Alibaba Cloud accounts, and up to 10 Alibaba Cloud accounts at a time.
+   * - **Instance impact**: After you create an ECS instance ([RunInstances](https://help.aliyun.com/document_detail/63440.html)) by using a shared image, if the owner of the custom image removes the image sharing relationship or deletes the custom image ([DeleteImage](https://help.aliyun.com/document_detail/25537.html)), you cannot perform the initialization of the system disk ([ReInitDisk](https://help.aliyun.com/document_detail/25519.html)) of the instance.
+   * >Notice: Changes to the Elastic Compute Service encrypted image sharing rules: Only images encrypted by using a customer master key (CMK) can be shared. Images encrypted by using a service key are no longer supported for sharing and will result in an error. If you have images encrypted by using a service key and plan to share them, copy the image (CopyImage) to change the image key to a CMK.
    * When you publish or unpublish a community image, take note of the following items:
    * - **Responsibilities and agreements**: The owner of a community image is responsible for its quality and iterative updates. Alibaba Cloud only provides platform support. Before publishing, make sure that you have read and signed the community image agreement. Otherwise, you are not allowed to publish the image. For more information, see [Publish a community image](https://help.aliyun.com/document_detail/208370.html).
    * - **Encryption limits**: Encrypted images cannot be published as community images.
-   * - **Public availability**: Community images are fully public and can be used by all Alibaba Cloud accounts in the region where the images reside.
+   * - **Public availability**: Community images are fully public. All Alibaba Cloud accounts can use them in the region where the images reside.
    * - **Feature limits**: Community images cannot be shared, exported, or copied.
    * - **Impact of unpublishing**: After a community image is unpublished, it is no longer public to other Alibaba Cloud accounts, but existing sharing relationships are retained.
    * 
@@ -27482,10 +27500,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies some properties of an ECS instance, such as the password, instance name, hostname, security groups, MTU, and instance user data.
+   * Modifies the attributes of an ECS instance, including the password, instance name, hostname, security groups, MTU, and user data.
    * 
    * @remarks
-   * You cannot call this operation on a security-locked instance. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API operations](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27592,10 +27610,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies some properties of an ECS instance, such as the password, instance name, hostname, security groups, MTU, and instance user data.
+   * Modifies the attributes of an ECS instance, including the password, instance name, hostname, security groups, MTU, and user data.
    * 
    * @remarks
-   * You cannot call this operation on a security-locked instance. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API operations](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @returns ModifyInstanceAttributeResponse
@@ -28103,9 +28121,9 @@ export default class Client extends OpenApi {
    * Modifies the maintenance attributes of an instance.
    * 
    * @remarks
-   * Modifies the maintenance policy of an instance. The policy contains two maintenance properties:
-   * - Maintenance time window: A time period that you specify. Maintenance is performed only within this period.
-   * - Maintenance action: The action that you specify to handle instance downtime.
+   * Modifies the maintenance policy of an instance. The policy includes the following two maintenance property settings:
+   * - Maintenance time window: a specified period during which O&M operations are performed.
+   * - Maintenance action: the policy for handling instance downtime.
    * 
    * @param request - ModifyInstanceMaintenanceAttributesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28171,9 +28189,9 @@ export default class Client extends OpenApi {
    * Modifies the maintenance attributes of an instance.
    * 
    * @remarks
-   * Modifies the maintenance policy of an instance. The policy contains two maintenance properties:
-   * - Maintenance time window: A time period that you specify. Maintenance is performed only within this period.
-   * - Maintenance action: The action that you specify to handle instance downtime.
+   * Modifies the maintenance policy of an instance. The policy includes the following two maintenance property settings:
+   * - Maintenance time window: a specified period during which O&M operations are performed.
+   * - Maintenance action: the policy for handling instance downtime.
    * 
    * @param request - ModifyInstanceMaintenanceAttributesRequest
    * @returns ModifyInstanceMaintenanceAttributesResponse
@@ -28508,20 +28526,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the instance type or Internet bandwidth of a pay-as-you-go ECS instance.
+   * Modifies the instance type or public bandwidth of a pay-as-you-go ECS instance.
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).**
    * <props="intl">
    * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) to query the instance types to which the current instance can be changed.
+   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) operation to query the instance types to which the current instance can be changed.
    * **Precautions**
-   * - Your account must have no overdue payments.
-   * - You can modify only one configuration item each time you invoke the operation. Specifically, you can only modify the instance type or adjust the Internet bandwidth when you invoke the operation.
-   * - The instance status must be **Running** (`Running`) or **Stopped** (`Stopped`) when you adjust the Internet bandwidth. The modification takes effect immediately.
-   * - The instance status must be **Stopped** (`Stopped`) when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
-   * > In a single region, the sum of the peak Internet bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * - Your account must not have overdue payments.
+   * - Each time you call this operation, you can modify only one configuration item. Specifically, you can either modify the instance type or adjust the public bandwidth in a single call.
+   * - The instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state when you adjust the public bandwidth. The modification takes effect immediately.
+   * - The instance must be in the **Stopped** (`Stopped`) state when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * 
    * @param request - ModifyInstanceSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28612,20 +28630,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the instance type or Internet bandwidth of a pay-as-you-go ECS instance.
+   * Modifies the instance type or public bandwidth of a pay-as-you-go ECS instance.
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).**
    * <props="intl">
    * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) to query the instance types to which the current instance can be changed.
+   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) operation to query the instance types to which the current instance can be changed.
    * **Precautions**
-   * - Your account must have no overdue payments.
-   * - You can modify only one configuration item each time you invoke the operation. Specifically, you can only modify the instance type or adjust the Internet bandwidth when you invoke the operation.
-   * - The instance status must be **Running** (`Running`) or **Stopped** (`Stopped`) when you adjust the Internet bandwidth. The modification takes effect immediately.
-   * - The instance status must be **Stopped** (`Stopped`) when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
-   * > In a single region, the sum of the peak Internet bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * - Your account must not have overdue payments.
+   * - Each time you call this operation, you can modify only one configuration item. Specifically, you can either modify the instance type or adjust the public bandwidth in a single call.
+   * - The instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state when you adjust the public bandwidth. The modification takes effect immediately.
+   * - The instance must be in the **Stopped** (`Stopped`) state when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * 
    * @param request - ModifyInstanceSpecRequest
    * @returns ModifyInstanceSpecResponse
@@ -28718,27 +28736,27 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, the ECS instance must be in the **Stopped** (`Stopped`) state.
-   * - When you modify the private IP address or vSwitch of an instance, note the following:
+   * - When you modify the private IP address or vSwitch of an instance, take note of the following items:
    *     - A newly created ECS instance must be restarted before you can call this operation.
    *     - After a successful modification, the ECS instance must be restarted before you can call this operation again.
-   * - When you modify the VPC of an instance, note the following:
+   * - When you modify the VPC of an instance, take note of the following items:
    *     - **Instance:**
-   *         - Instance status: The instance cannot be in the locked, pending release, expired, expiring, or overdue payment states. For more information, see [Instance lifetime](https://help.aliyun.com/document_detail/25380.html).
-   *         - ECS instances associated with a load balancing instance are not supported.
-   *         - The instance cannot be in use by other cloud services. For example, the instance cannot be undergoing migration, cannot already be switching VPCs, and databases deployed on the instance cannot be managed by DTS.
+   *         - Instance status: The instance cannot be locked, pending release, expired, being reclaimed due to expiration, or being reclaimed due to overdue payments. For more information, see [Instance lifetime](https://help.aliyun.com/document_detail/25380.html).
+   *         - ECS instances associated with Server Load Balancer (SLB) instances are not supported.
+   *         - The instance cannot be used in other cloud services. For example, the instance cannot be in migration, cannot be changing its VPC, or cannot have databases deployed on it that are managed by Data Transmission Service (DTS).
    *    
    *     - **Network:**
-   *         - Instances configured with EIP-visible mode or multi-EIP-visible mode on their Elastic Network Interfaces (ENIs) are not supported.
-   *         - Instances attached to a High Availability Virtual IP (HaVip) are not supported.
-   *         - Instances whose vSwitch is attached to a custom route table are not supported.
+   *         - Instances configured with the EIP NIC visibility mode or multi-EIP NIC visibility mode are not supported.
+   *         - Instances attached to a high-availability virtual IP address (HAVIP) are not supported.
+   *         - Instances whose vSwitch is associated with a custom route table are not supported.
    *         - Instances with Global Accelerator (GA) enabled are not supported.
-   *         - Instances attached to secondary Elastic Network Interfaces (ENIs) are not supported.
-   *         - Instances with IPv6 addresses allocated are not supported.
-   *         - Instances whose primary network interface controller (NIC) has multiple IP addresses are not supported.
-   *         - The specified vSwitch must belong to the target VPC.
+   *         - Instances attached to a secondary Elastic Network Interface (ENI) are not supported.
+   *         - Instances assigned IPv6 addresses are not supported.
+   *         - Instances whose primary ENI has multiple IP addresses are not supported.
+   *         - The specified vSwitch must belong to the destination VPC.
    *         - The zone of the vSwitch must remain the same before and after the modification.
-   *         - If you specify a private IP for the primary network interface controller (NIC), the IP address must be within the vSwitch CIDR block and available. If you do not specify one, an IP address is randomly allocated, and the target vSwitch must have sufficient available IP addresses.
-   *         - If you are using a VPC shared with you by another account, make sure that the target security group is created by your account in the shared VPC, not by the VPC owner\\"s account.
+   *         - If you specify a private IP address for the primary ENI, the IP address must fall within the CIDR block of the vSwitch and be available. If you do not specify an IP address, one is randomly allocated, provided that the destination vSwitch has a sufficient number of available IP addresses.
+   *         - If you use a VPC shared by another account, you must ensure that the destination security group is created by your account in the shared VPC, rather than by the account that owns the VPC.
    * 
    * @param request - ModifyInstanceVpcAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28805,27 +28823,27 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * When you call this operation, the ECS instance must be in the **Stopped** (`Stopped`) state.
-   * - When you modify the private IP address or vSwitch of an instance, note the following:
+   * - When you modify the private IP address or vSwitch of an instance, take note of the following items:
    *     - A newly created ECS instance must be restarted before you can call this operation.
    *     - After a successful modification, the ECS instance must be restarted before you can call this operation again.
-   * - When you modify the VPC of an instance, note the following:
+   * - When you modify the VPC of an instance, take note of the following items:
    *     - **Instance:**
-   *         - Instance status: The instance cannot be in the locked, pending release, expired, expiring, or overdue payment states. For more information, see [Instance lifetime](https://help.aliyun.com/document_detail/25380.html).
-   *         - ECS instances associated with a load balancing instance are not supported.
-   *         - The instance cannot be in use by other cloud services. For example, the instance cannot be undergoing migration, cannot already be switching VPCs, and databases deployed on the instance cannot be managed by DTS.
+   *         - Instance status: The instance cannot be locked, pending release, expired, being reclaimed due to expiration, or being reclaimed due to overdue payments. For more information, see [Instance lifetime](https://help.aliyun.com/document_detail/25380.html).
+   *         - ECS instances associated with Server Load Balancer (SLB) instances are not supported.
+   *         - The instance cannot be used in other cloud services. For example, the instance cannot be in migration, cannot be changing its VPC, or cannot have databases deployed on it that are managed by Data Transmission Service (DTS).
    *    
    *     - **Network:**
-   *         - Instances configured with EIP-visible mode or multi-EIP-visible mode on their Elastic Network Interfaces (ENIs) are not supported.
-   *         - Instances attached to a High Availability Virtual IP (HaVip) are not supported.
-   *         - Instances whose vSwitch is attached to a custom route table are not supported.
+   *         - Instances configured with the EIP NIC visibility mode or multi-EIP NIC visibility mode are not supported.
+   *         - Instances attached to a high-availability virtual IP address (HAVIP) are not supported.
+   *         - Instances whose vSwitch is associated with a custom route table are not supported.
    *         - Instances with Global Accelerator (GA) enabled are not supported.
-   *         - Instances attached to secondary Elastic Network Interfaces (ENIs) are not supported.
-   *         - Instances with IPv6 addresses allocated are not supported.
-   *         - Instances whose primary network interface controller (NIC) has multiple IP addresses are not supported.
-   *         - The specified vSwitch must belong to the target VPC.
+   *         - Instances attached to a secondary Elastic Network Interface (ENI) are not supported.
+   *         - Instances assigned IPv6 addresses are not supported.
+   *         - Instances whose primary ENI has multiple IP addresses are not supported.
+   *         - The specified vSwitch must belong to the destination VPC.
    *         - The zone of the vSwitch must remain the same before and after the modification.
-   *         - If you specify a private IP for the primary network interface controller (NIC), the IP address must be within the vSwitch CIDR block and available. If you do not specify one, an IP address is randomly allocated, and the target vSwitch must have sufficient available IP addresses.
-   *         - If you are using a VPC shared with you by another account, make sure that the target security group is created by your account in the shared VPC, not by the VPC owner\\"s account.
+   *         - If you specify a private IP address for the primary ENI, the IP address must fall within the CIDR block of the vSwitch and be available. If you do not specify an IP address, one is randomly allocated, provided that the destination vSwitch has a sufficient number of available IP addresses.
+   *         - If you use a VPC shared by another account, you must ensure that the destination security group is created by your account in the shared VPC, rather than by the account that owns the VPC.
    * 
    * @param request - ModifyInstanceVpcAttributeRequest
    * @returns ModifyInstanceVpcAttributeResponse
@@ -29615,23 +29633,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies ECS instance type of a subscription Elastic Compute Service (ECS) instance. This operation supports upgrading or downgrading ECS instance type. The modified instance type takes effect for the entire lifecycle of ECS instance.
+   * Modifies ECS instance type of a subscription Elastic Compute Service (ECS) instance. You can upgrade or downgrade ECS instance type. The new instance type remains effective throughout the lifecycle of ECS instance.
    * 
    * @remarks
    * <props="china">
-   * **Before calling this operation, make sure that you fully understand the billing methods, [pricing](https://www.aliyun.com/price/product#/ecs/detail), and [refund rules for downgrades](https://help.aliyun.com/document_detail/116043.html) of Elastic Compute Service (ECS).**
+   * **Before you call this operation, make sure that you fully understand the billing methods, [pricing](https://www.aliyun.com/price/product#/ecs/detail), and [refund rules for downgrades](https://help.aliyun.com/document_detail/116043.html) of ECS.**
    * <props="intl">
-   * **Before calling this operation, make sure that you fully understand the billing methods, [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl), and [refund rules for downgrades](https://help.aliyun.com/document_detail/476339.html) of Elastic Compute Service (ECS).**
-   * This operation is asynchronous. Wait 5 to 10 seconds for the configuration change to complete. Before upgrading or downgrading ECS instance type of a subscription ECS instance, you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/2679954.html) operation to query ECS instance types available for the current instance.
+   * **Before you call this operation, make sure that you fully understand the billing methods, [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl), and [refund rules for downgrades](https://help.aliyun.com/document_detail/476339.html) of ECS.**
+   * This operation is asynchronous. Wait about 5 to 10 seconds for the configuration change to complete. Before you upgrade or downgrade ECS instance type of a subscription ECS instance, you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/2679954.html) operation to query ECS instance types to which the current instance can be changed.
    * **Precautions**
-   *   - If the NVMe property of the original instance type is different from that of the target instance type (the `NvmeSupport` field in [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html)) and the operating system is Windows (the `OSType` field in [DescribeInstances](https://help.aliyun.com/document_detail/2679689.html)), you must complete the operations described in [Preventive measures](~~2978777#7de04a1c9fo50~~) before you upgrade or downgrade the instance type.
-   *   - You cannot modify the instance type of an expired instance. You can renew the instance and try again.
+   *   - If the NVMe property of the original instance type is different from that of the target instance type (the `NvmeSupport` field in [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html)) and the operating system is Windows (the `OSType` field in [DescribeInstances](https://help.aliyun.com/document_detail/2679689.html)), you must complete the operations described in [Preventive measures](~~2978777#7de04a1c9fo50~~) before the upgrade or downgrade.
+   *   - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
    *   - Downgrade the instance type:
    *     - The instance must be in the **Stopped** (`Stopped`) state.
-   *     - The price difference between the original and new instance types is refunded to your original payment method. Used vouchers are not refunded.
+   *     - The price difference between the original and new instance types is refunded to the original payer. Used vouchers are not refunded.
    *     - The new instance type takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
    *   - Upgrade the instance type: 
-   *     - The instance must be in the **Stopped** (`Stopped`) or **Running** (`Running`) state.
+   *     - The instance must be in the **Stopped** (Stopped) or **Running** (Running) state.
    *     - The new instance type takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html) or [restart the instance](https://help.aliyun.com/document_detail/25440.html).
    * 
    * @param request - ModifyPrepayInstanceSpecRequest
@@ -29727,23 +29745,23 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies ECS instance type of a subscription Elastic Compute Service (ECS) instance. This operation supports upgrading or downgrading ECS instance type. The modified instance type takes effect for the entire lifecycle of ECS instance.
+   * Modifies ECS instance type of a subscription Elastic Compute Service (ECS) instance. You can upgrade or downgrade ECS instance type. The new instance type remains effective throughout the lifecycle of ECS instance.
    * 
    * @remarks
    * <props="china">
-   * **Before calling this operation, make sure that you fully understand the billing methods, [pricing](https://www.aliyun.com/price/product#/ecs/detail), and [refund rules for downgrades](https://help.aliyun.com/document_detail/116043.html) of Elastic Compute Service (ECS).**
+   * **Before you call this operation, make sure that you fully understand the billing methods, [pricing](https://www.aliyun.com/price/product#/ecs/detail), and [refund rules for downgrades](https://help.aliyun.com/document_detail/116043.html) of ECS.**
    * <props="intl">
-   * **Before calling this operation, make sure that you fully understand the billing methods, [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl), and [refund rules for downgrades](https://help.aliyun.com/document_detail/476339.html) of Elastic Compute Service (ECS).**
-   * This operation is asynchronous. Wait 5 to 10 seconds for the configuration change to complete. Before upgrading or downgrading ECS instance type of a subscription ECS instance, you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/2679954.html) operation to query ECS instance types available for the current instance.
+   * **Before you call this operation, make sure that you fully understand the billing methods, [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl), and [refund rules for downgrades](https://help.aliyun.com/document_detail/476339.html) of ECS.**
+   * This operation is asynchronous. Wait about 5 to 10 seconds for the configuration change to complete. Before you upgrade or downgrade ECS instance type of a subscription ECS instance, you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/2679954.html) operation to query ECS instance types to which the current instance can be changed.
    * **Precautions**
-   *   - If the NVMe property of the original instance type is different from that of the target instance type (the `NvmeSupport` field in [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html)) and the operating system is Windows (the `OSType` field in [DescribeInstances](https://help.aliyun.com/document_detail/2679689.html)), you must complete the operations described in [Preventive measures](~~2978777#7de04a1c9fo50~~) before you upgrade or downgrade the instance type.
-   *   - You cannot modify the instance type of an expired instance. You can renew the instance and try again.
+   *   - If the NVMe property of the original instance type is different from that of the target instance type (the `NvmeSupport` field in [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html)) and the operating system is Windows (the `OSType` field in [DescribeInstances](https://help.aliyun.com/document_detail/2679689.html)), you must complete the operations described in [Preventive measures](~~2978777#7de04a1c9fo50~~) before the upgrade or downgrade.
+   *   - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
    *   - Downgrade the instance type:
    *     - The instance must be in the **Stopped** (`Stopped`) state.
-   *     - The price difference between the original and new instance types is refunded to your original payment method. Used vouchers are not refunded.
+   *     - The price difference between the original and new instance types is refunded to the original payer. Used vouchers are not refunded.
    *     - The new instance type takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
    *   - Upgrade the instance type: 
-   *     - The instance must be in the **Stopped** (`Stopped`) or **Running** (`Running`) state.
+   *     - The instance must be in the **Stopped** (Stopped) or **Running** (Running) state.
    *     - The new instance type takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html) or [restart the instance](https://help.aliyun.com/document_detail/25440.html).
    * 
    * @param request - ModifyPrepayInstanceSpecRequest
@@ -29899,25 +29917,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Splits, merges, or changes the scope of reserved instances by modifying configurations such as instance type, quantity, and zone.
+   * Modifies the configurations of one or more reserved instances, such as the instance type, quantity, and zone, to split, merge, or change the scope of the reserved instances.
    * 
    * @remarks
-   * This is an asynchronous operation. After a successful call, the IDs of the new reserved instances are returned. The original reserved instances enter the `Updating` state and eventually become `Expired`. At the same time, new reserved instances in the Creating state are generated and eventually become Active. You can call [DescribeReservedInstances](https://help.aliyun.com/document_detail/2679781.html) to query the status.
-   * - Reserved instances can be modified only when they are in the **Active** state.
-   * - Ensure that the [normalization factor](~~140660#2742f3844abzz~~) remains unchanged before and after the modification. Otherwise, the request fails.
-   * - Splitting, merging, and scope changes of reserved instances cannot be performed simultaneously.
+   * This operation is asynchronous. After the operation is called, the IDs of the new reserved instances are returned. The original reserved instances enter the Updating state and eventually become Inactive. Meanwhile, new reserved instances in the Creating state are generated and eventually become Active. You can call the [DescribeReservedInstances](https://help.aliyun.com/document_detail/2679781.html) operation to query the reserved instances.
+   * - You can modify the configurations of reserved instances only when they are in the **Active** state.
+   * - Make sure that the [computing power](~~140660#2742f3844abzz~~) of the reserved instances remains unchanged before and after the modification. Otherwise, the modification request fails.
+   * - You cannot split, merge, or change the scope of reserved instances at the same time.
    * For more information, see [Split, merge, or modify reserved instances](https://help.aliyun.com/document_detail/100375.html).
    * ## Request examples
-   * - **Split**: Split a reserved instance in the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 2 into two reserved instances with instance type ecs.g5.large and a quantity of 1 each.
+   * - **Split**: Split a reserved instance in the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 2 into two reserved instances with the ecs.g5.large instance type and a matched quantity of 1.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv19e75****"], // ID of the reserved instance to split
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv19e75****"], // The ID of the reserved instance to be split.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName1", // Name of the new reserved instance
-   *     "InstanceType":"ecs.g5.large", // Set the new instance type
-   *     "Scope":"Region", // The scope of the reserved instance cannot be changed
-   *     "InstanceAmount":1 // The reserved instance can match 1 pay-as-you-go instance of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName1", // The name of the modified reserved instance.
+   *     "InstanceType":"ecs.g5.large", // Set the modified instance type.
+   *     "Scope":"Region", // The scope of the reserved instance cannot be changed.
+   *     "InstanceAmount":1 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 1.
    *   },
    *   {
    *     "ReservedInstanceName":"testReservedInstanceName2",
@@ -29927,30 +29945,30 @@ export default class Client extends OpenApi {
    *   }
    * ]
    * ```
-   * - **Merge**: Merge two reserved instances in Zone H of the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 4 into one reserved instance with instance type ecs.g5.4xlarge and a quantity of 2.
+   * - **Merge**: Merge two reserved instances in Zone H of the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 4 into one reserved instance with the ecs.g5.4xlarge instance type and a matched quantity of 2.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b75****",""ecsri-bp1hd03e9uv16b76****""], // IDs of the reserved instances to merge
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b75****",""ecsri-bp1hd03e9uv16b76****""], // The IDs of the reserved instances to be merged.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName", // Name of the new reserved instance
-   *     "InstanceType":"ecs.g5.4xlarge", // Set the new instance type
-   *     "Scope":"Zone", // The scope of the reserved instance cannot be changed
-   *     "ZoneId":"ap-southeast-1a", //
-   *     "InstanceAmount":2 // The reserved instance can match 2 pay-as-you-go instances of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName", // The name of the modified reserved instance.
+   *     "InstanceType":"ecs.g5.4xlarge", // Set the modified instance type.
+   *     "Scope":"Zone", // The scope of the reserved instance cannot be changed.
+   *     "ZoneId":"cn-hangzhou-h", // The zone ID.
+   *     "InstanceAmount":2 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 2.
    *   }
    * ]
    * ```
-   * - **Change scope**: Change a reserved instance in Zone H of the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 6 to a region-level reserved instance in the China (Hangzhou) region with instance type ecs.g5.2xlarge and a quantity of 3.
+   * - **Change scope**: Change the scope of a reserved instance in Zone H of the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 6 to a reserved instance in the China (Hangzhou) region with the ecs.g5.2xlarge instance type and a matched quantity of 3.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b77****"], // ID of the reserved instance whose scope you want to change
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b77****"], // The ID of the reserved instance whose scope is to be changed.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName", // Name of the reserved instance after the scope change
-   *     "InstanceType":"ecs.g5.2xlarge", // Set the new instance type
-   *     "Scope":"Region", // The scope of the reserved instance after the change
-   *     "InstanceAmount":3 // The reserved instance can match 3 pay-as-you-go instances of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName", // The name of the reserved instance after the scope is changed.
+   *     "InstanceType":"ecs.g5.2xlarge", // Set the modified instance type.
+   *     "Scope":"Region", // The scope of the reserved instance after the change.
+   *     "InstanceAmount":3 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 3.
    *   }
    * ]
    * ```
@@ -30008,25 +30026,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Splits, merges, or changes the scope of reserved instances by modifying configurations such as instance type, quantity, and zone.
+   * Modifies the configurations of one or more reserved instances, such as the instance type, quantity, and zone, to split, merge, or change the scope of the reserved instances.
    * 
    * @remarks
-   * This is an asynchronous operation. After a successful call, the IDs of the new reserved instances are returned. The original reserved instances enter the `Updating` state and eventually become `Expired`. At the same time, new reserved instances in the Creating state are generated and eventually become Active. You can call [DescribeReservedInstances](https://help.aliyun.com/document_detail/2679781.html) to query the status.
-   * - Reserved instances can be modified only when they are in the **Active** state.
-   * - Ensure that the [normalization factor](~~140660#2742f3844abzz~~) remains unchanged before and after the modification. Otherwise, the request fails.
-   * - Splitting, merging, and scope changes of reserved instances cannot be performed simultaneously.
+   * This operation is asynchronous. After the operation is called, the IDs of the new reserved instances are returned. The original reserved instances enter the Updating state and eventually become Inactive. Meanwhile, new reserved instances in the Creating state are generated and eventually become Active. You can call the [DescribeReservedInstances](https://help.aliyun.com/document_detail/2679781.html) operation to query the reserved instances.
+   * - You can modify the configurations of reserved instances only when they are in the **Active** state.
+   * - Make sure that the [computing power](~~140660#2742f3844abzz~~) of the reserved instances remains unchanged before and after the modification. Otherwise, the modification request fails.
+   * - You cannot split, merge, or change the scope of reserved instances at the same time.
    * For more information, see [Split, merge, or modify reserved instances](https://help.aliyun.com/document_detail/100375.html).
    * ## Request examples
-   * - **Split**: Split a reserved instance in the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 2 into two reserved instances with instance type ecs.g5.large and a quantity of 1 each.
+   * - **Split**: Split a reserved instance in the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 2 into two reserved instances with the ecs.g5.large instance type and a matched quantity of 1.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv19e75****"], // ID of the reserved instance to split
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv19e75****"], // The ID of the reserved instance to be split.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName1", // Name of the new reserved instance
-   *     "InstanceType":"ecs.g5.large", // Set the new instance type
-   *     "Scope":"Region", // The scope of the reserved instance cannot be changed
-   *     "InstanceAmount":1 // The reserved instance can match 1 pay-as-you-go instance of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName1", // The name of the modified reserved instance.
+   *     "InstanceType":"ecs.g5.large", // Set the modified instance type.
+   *     "Scope":"Region", // The scope of the reserved instance cannot be changed.
+   *     "InstanceAmount":1 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 1.
    *   },
    *   {
    *     "ReservedInstanceName":"testReservedInstanceName2",
@@ -30036,30 +30054,30 @@ export default class Client extends OpenApi {
    *   }
    * ]
    * ```
-   * - **Merge**: Merge two reserved instances in Zone H of the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 4 into one reserved instance with instance type ecs.g5.4xlarge and a quantity of 2.
+   * - **Merge**: Merge two reserved instances in Zone H of the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 4 into one reserved instance with the ecs.g5.4xlarge instance type and a matched quantity of 2.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b75****",""ecsri-bp1hd03e9uv16b76****""], // IDs of the reserved instances to merge
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b75****",""ecsri-bp1hd03e9uv16b76****""], // The IDs of the reserved instances to be merged.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName", // Name of the new reserved instance
-   *     "InstanceType":"ecs.g5.4xlarge", // Set the new instance type
-   *     "Scope":"Zone", // The scope of the reserved instance cannot be changed
-   *     "ZoneId":"ap-southeast-1a", //
-   *     "InstanceAmount":2 // The reserved instance can match 2 pay-as-you-go instances of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName", // The name of the modified reserved instance.
+   *     "InstanceType":"ecs.g5.4xlarge", // Set the modified instance type.
+   *     "Scope":"Zone", // The scope of the reserved instance cannot be changed.
+   *     "ZoneId":"cn-hangzhou-h", // The zone ID.
+   *     "InstanceAmount":2 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 2.
    *   }
    * ]
    * ```
-   * - **Change scope**: Change a reserved instance in Zone H of the China (Hangzhou) region with instance type ecs.g5.xlarge and a quantity of 6 to a region-level reserved instance in the China (Hangzhou) region with instance type ecs.g5.2xlarge and a quantity of 3.
+   * - **Change scope**: Change the scope of a reserved instance in Zone H of the China (Hangzhou) region with the ecs.g5.xlarge instance type and a matched quantity of 6 to a reserved instance in the China (Hangzhou) region with the ecs.g5.2xlarge instance type and a matched quantity of 3.
    * ```
-   * "RegionId":"ap-southeast-1", // Set the region
-   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b77****"], // ID of the reserved instance whose scope you want to change
+   * "RegionId":"cn-hangzhou", // Set the region to China (Hangzhou).
+   * "ReservedInstanceId":["ecsri-bp1hd03e9uv16b77****"], // The ID of the reserved instance whose scope is to be changed.
    * "Configuration":[
    *   {
-   *     "ReservedInstanceName":"testReservedInstanceName", // Name of the reserved instance after the scope change
-   *     "InstanceType":"ecs.g5.2xlarge", // Set the new instance type
-   *     "Scope":"Region", // The scope of the reserved instance after the change
-   *     "InstanceAmount":3 // The reserved instance can match 3 pay-as-you-go instances of the same type
+   *     "ReservedInstanceName":"testReservedInstanceName", // The name of the reserved instance after the scope is changed.
+   *     "InstanceType":"ecs.g5.2xlarge", // Set the modified instance type.
+   *     "Scope":"Region", // The scope of the reserved instance after the change.
+   *     "InstanceAmount":3 // The number of pay-as-you-go instances of the same instance type that the reserved instance can match at the same time is 3.
    *   }
    * ]
    * ```
@@ -30769,14 +30787,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the type of a snapshot. You can use this operation to convert a standard snapshot into an archived snapshot.
+   * Modifies the snapshot type. You can use this operation to convert a standard snapshot to an archive snapshot.
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/disk/detail/disk) of archived snapshots.**
-   * - Archived snapshots cannot be restored to standard snapshots.
+   * **Before using this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/disk/detail/disk) of archive snapshots.**
+   * - Archive snapshots cannot be restored to standard snapshots.
    * - A standard snapshot must be retained for at least 14 days after it is created before it can be archived.
-   * - Shared snapshots, snapshots managed by other Alibaba Cloud services, and snapshots in CloudBox cannot be archived.
+   * - Shared snapshots, snapshots managed by cloud services, and snapshots in CloudBox cannot be archived.
    * 
    * @param request - ModifySnapshotCategoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -30831,14 +30849,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the type of a snapshot. You can use this operation to convert a standard snapshot into an archived snapshot.
+   * Modifies the snapshot type. You can use this operation to convert a standard snapshot to an archive snapshot.
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/disk/detail/disk) of archived snapshots.**
-   * - Archived snapshots cannot be restored to standard snapshots.
+   * **Before using this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/disk/detail/disk) of archive snapshots.**
+   * - Archive snapshots cannot be restored to standard snapshots.
    * - A standard snapshot must be retained for at least 14 days after it is created before it can be archived.
-   * - Shared snapshots, snapshots managed by other Alibaba Cloud services, and snapshots in CloudBox cannot be archived.
+   * - Shared snapshots, snapshots managed by cloud services, and snapshots in CloudBox cannot be archived.
    * 
    * @param request - ModifySnapshotCategoryRequest
    * @returns ModifySnapshotCategoryResponse
@@ -31778,13 +31796,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Purchases one or more storage capacity unit (SCU).
+   * Purchases one or more storage capacity units (SCUs).
    * 
    * @remarks
    * <props="china">
-   * **Ensure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the storage capacity unit (SCU) before you call this operation.**
+   * **Before you call this operation, make sure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the storage capacity unit (SCU).**
    * <props="intl">
-   * **Ensure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of the storage capacity unit (SCU) before you call this operation.**
+   * **Before you call this operation, make sure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of the storage capacity unit (SCU).**
    * 
    * @param request - PurchaseStorageCapacityUnitRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31875,13 +31893,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Purchases one or more storage capacity unit (SCU).
+   * Purchases one or more storage capacity units (SCUs).
    * 
    * @remarks
    * <props="china">
-   * **Ensure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the storage capacity unit (SCU) before you call this operation.**
+   * **Before you call this operation, make sure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the storage capacity unit (SCU).**
    * <props="intl">
-   * **Ensure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of the storage capacity unit (SCU) before you call this operation.**
+   * **Before you call this operation, make sure that you fully understand the [Billable methods](https://help.aliyun.com/document_detail/137897.html) and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of the storage capacity unit (SCU).**
    * 
    * @param request - PurchaseStorageCapacityUnitRequest
    * @returns PurchaseStorageCapacityUnitResponse
@@ -31971,13 +31989,13 @@ export default class Client extends OpenApi {
    * Reinitializes a disk to its initial state at creation.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you call this operation, take note of the following items:
    * - The disk must be in the **In Use** (`In_use`) state, and the ECS instance to which the disk is attached must be in the **Stopped** (`Stopped`) state.
    * - You cannot reinitialize a disk attached to an instance before the instance is started for the first time.
    * - You cannot reinitialize a disk for which local snapshots exist.
-   * <props="china">- You cannot reinitialize a disk for which the multi-attach attribute is enabled.
-   * - For a system disk, initialization restores the disk to the initial state of the image. If the source image used to create the disk is deleted, initialization cannot be performed.
-   * - For a directly created data disk, initialization restores the disk to an empty state. For a data disk created from a snapshot, initialization restores the disk to the state of the snapshot. If the source snapshot is deleted, initialization cannot be performed and an error is returned.
+   * <props="china">- You cannot reinitialize a disk for which the multi-attach feature is enabled.
+   * - For a system disk, the disk is reinitialized to the initial state of the image. If the source image from which the disk was created is deleted, the disk cannot be reinitialized.
+   * - For a data disk that was created directly, the disk is reinitialized to an empty state. For a data disk that was created from a snapshot, the disk is reinitialized to the state of the snapshot. If the source snapshot is deleted, the disk cannot be reinitialized and an error is returned.
    * 
    * @param request - ReInitDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32043,13 +32061,13 @@ export default class Client extends OpenApi {
    * Reinitializes a disk to its initial state at creation.
    * 
    * @remarks
-   * When you invoke this operation, take note of the following items:
+   * When you call this operation, take note of the following items:
    * - The disk must be in the **In Use** (`In_use`) state, and the ECS instance to which the disk is attached must be in the **Stopped** (`Stopped`) state.
    * - You cannot reinitialize a disk attached to an instance before the instance is started for the first time.
    * - You cannot reinitialize a disk for which local snapshots exist.
-   * <props="china">- You cannot reinitialize a disk for which the multi-attach attribute is enabled.
-   * - For a system disk, initialization restores the disk to the initial state of the image. If the source image used to create the disk is deleted, initialization cannot be performed.
-   * - For a directly created data disk, initialization restores the disk to an empty state. For a data disk created from a snapshot, initialization restores the disk to the state of the snapshot. If the source snapshot is deleted, initialization cannot be performed and an error is returned.
+   * <props="china">- You cannot reinitialize a disk for which the multi-attach feature is enabled.
+   * - For a system disk, the disk is reinitialized to the initial state of the image. If the source image from which the disk was created is deleted, the disk cannot be reinitialized.
+   * - For a data disk that was created directly, the disk is reinitialized to an empty state. For a data disk that was created from a snapshot, the disk is reinitialized to the state of the snapshot. If the source snapshot is deleted, the disk cannot be reinitialized and an error is returned.
    * 
    * @param request - ReInitDiskRequest
    * @returns ReInitDiskResponse
@@ -32138,12 +32156,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restarts one or more ECS instances. You can specify whether to force restart instances and set different batch operation modes.
+   * Restarts one or more ECS instances. You can specify whether to force a restart and set different batch operation modes.
    * 
    * @remarks
-   * This is an asynchronous operation. Instance restarts are not completed immediately. After a successful call, the instance enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the restart is successful.
+   * This operation is asynchronous. The restart of an instance is not completed immediately. After a successful call, the instance first enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is Running, the restart is successful.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be restarted by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - Instances locked for security reasons cannot be restarted by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * - The ECS instance must be in the **Running** state.
    * 
    * @param request - RebootInstancesRequest
@@ -32207,12 +32225,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Restarts one or more ECS instances. You can specify whether to force restart instances and set different batch operation modes.
+   * Restarts one or more ECS instances. You can specify whether to force a restart and set different batch operation modes.
    * 
    * @remarks
-   * This is an asynchronous operation. Instance restarts are not completed immediately. After a successful call, the instance enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the restart is successful.
+   * This operation is asynchronous. The restart of an instance is not completed immediately. After a successful call, the instance first enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is Running, the restart is successful.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be restarted by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - Instances locked for security reasons cannot be restarted by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * - The ECS instance must be in the **Running** state.
    * 
    * @param request - RebootInstancesRequest
@@ -32371,31 +32389,31 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the RedeployInstance operation to redeploy an ECS instance when the ECS instance receives a system event notification.
+   * Invokes the RedeployInstance operation for the deployment of an ECS instance when the ECS instance receives a system event notification.
    * 
    * @remarks
    * ## Operation description
-   * RedeployInstance is an asynchronous invocation that restarts and migrates an instance. After the deployment succeeds, the instance enters the Running state. If the deployment failed, the instance is returned to the original physical server and recovers to the state before the deployment.
-   * When you invoke this operation, take note of the following items:
-   * - The target instance must be in the Running or Stopped state. The instance status changes after the operation is invoked:
-   *     - An instance in the Running state enters the Stopping state.
-   *     - An instance in the Stopped state enters the Starting state.
-   * - Instances on dedicated hosts cannot be redeployed.
-   * - If `"LockReason": "security"` is marked in the OperationLocks of a security-controlled instance, the instance cannot be redeployed.
-   * - Simulated events created by invoking CreateSimulatedSystemEvent cannot be responded to.
-   * - During the flow of isolating a local disk in a system event, you can also invoke RedeployInstance when the damaged local disk has been isolated but the **SystemMaintenance.RebootAndReInitErrorDisk** event has not been sent. For more information, see [Overview of local disk instance system events](https://help.aliyun.com/document_detail/107693.html).
-   * The following table describes the system event types and event states that RedeployInstance can response to.
-   * | Event name and parameter | Event status |
+   * RedeployInstance is an asynchronous operation to invoke, which restarts and performs a migration of the instance. After a successful redeployment, the instance enters the `Running` state. If the redeployment has failed, the instance is returned to the original physical server and will recover to its pre-redeployment state.
+   * Take note of the following items when you invoke this operation:
+   * - The target instance must be in the Running or Stopped state. After you invoke this operation, the instance status changes as follows:
+   *     - An instance in the `Running` state enters the `Stopping` state.
+   *     - An instance in the `Stopped` state enters the `Starting` state.
+   * - You cannot redeploy instances on dedicated hosts.
+   * - You cannot redeploy an instance that is locked for security reasons, which is when the `OperationLocks` parameter contains the mark `"LockReason": "security"`.
+   * - This operation cannot provide a response to impersonation events created by invoking CreateSimulatedSystemEvent.
+   * - During the system event flow for isolating local disks, you can also invoke RedeployInstance if a damaged local disk has been isolated but the **SystemMaintenance.RebootAndReInitErrorDisk** event (instance restart and damaged disk re-initialization due to system maintenance) has not been triggered. For more information, see [Overview of system events for instances with local disks](https://help.aliyun.com/document_detail/107693.html).
+   * The following table describes the system event types and event states to which RedeployInstance can provide a response.
+   * | Event names and parameters | Event state |
    * | --- | --- |
    * | Instance restart due to system maintenance (SystemMaintenance.Reboot) | Inquiring, Scheduled |
    * | Instance redeployment due to system maintenance (SystemMaintenance.Redeploy) | Inquiring, Scheduled |
    * | Instance restart and damaged disk replacement due to system maintenance (SystemMaintenance.RebootAndIsolateErrorDisk) | Inquiring |
-   * | Instance restart and damaged disk reinitialization due to system maintenance (SystemMaintenance.RebootAndReInitErrorDisk) | Inquiring |
+   * | Instance restart and damaged disk re-initialization due to system maintenance (SystemMaintenance.RebootAndReInitErrorDisk) | Inquiring |
    * | Instance redeployment due to system fault (SystemFailure.Redeploy) | Inquiring |
-   * | Only for ECS instances with local disks: Instance restart due to system fault (SystemFailure.Reboot) | Executing |
+   * | Instance restart due to system fault (SystemFailure.Reboot). This applies only to ECS instances with local disks. | Executing |
    * | Damaged disk isolation due to system maintenance (SystemMaintenance.IsolateErrorDisk) | Inquiring |
-   * | Damaged disk reinitialization due to system maintenance (SystemMaintenance.ReInitErrorDisk) | Inquiring |
-   * > Redeploying an instance with local disks reinitializes the local disks, and all data on the storage devices is cleared.
+   * | Damaged disk re-initialization due to system maintenance (SystemMaintenance.ReInitErrorDisk) | Inquiring |
+   * > Redeploying an instance with local disks re-initializes the local disks, and all data on the storage devices is cleared.
    * 
    * @param request - RedeployInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32446,31 +32464,31 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the RedeployInstance operation to redeploy an ECS instance when the ECS instance receives a system event notification.
+   * Invokes the RedeployInstance operation for the deployment of an ECS instance when the ECS instance receives a system event notification.
    * 
    * @remarks
    * ## Operation description
-   * RedeployInstance is an asynchronous invocation that restarts and migrates an instance. After the deployment succeeds, the instance enters the Running state. If the deployment failed, the instance is returned to the original physical server and recovers to the state before the deployment.
-   * When you invoke this operation, take note of the following items:
-   * - The target instance must be in the Running or Stopped state. The instance status changes after the operation is invoked:
-   *     - An instance in the Running state enters the Stopping state.
-   *     - An instance in the Stopped state enters the Starting state.
-   * - Instances on dedicated hosts cannot be redeployed.
-   * - If `"LockReason": "security"` is marked in the OperationLocks of a security-controlled instance, the instance cannot be redeployed.
-   * - Simulated events created by invoking CreateSimulatedSystemEvent cannot be responded to.
-   * - During the flow of isolating a local disk in a system event, you can also invoke RedeployInstance when the damaged local disk has been isolated but the **SystemMaintenance.RebootAndReInitErrorDisk** event has not been sent. For more information, see [Overview of local disk instance system events](https://help.aliyun.com/document_detail/107693.html).
-   * The following table describes the system event types and event states that RedeployInstance can response to.
-   * | Event name and parameter | Event status |
+   * RedeployInstance is an asynchronous operation to invoke, which restarts and performs a migration of the instance. After a successful redeployment, the instance enters the `Running` state. If the redeployment has failed, the instance is returned to the original physical server and will recover to its pre-redeployment state.
+   * Take note of the following items when you invoke this operation:
+   * - The target instance must be in the Running or Stopped state. After you invoke this operation, the instance status changes as follows:
+   *     - An instance in the `Running` state enters the `Stopping` state.
+   *     - An instance in the `Stopped` state enters the `Starting` state.
+   * - You cannot redeploy instances on dedicated hosts.
+   * - You cannot redeploy an instance that is locked for security reasons, which is when the `OperationLocks` parameter contains the mark `"LockReason": "security"`.
+   * - This operation cannot provide a response to impersonation events created by invoking CreateSimulatedSystemEvent.
+   * - During the system event flow for isolating local disks, you can also invoke RedeployInstance if a damaged local disk has been isolated but the **SystemMaintenance.RebootAndReInitErrorDisk** event (instance restart and damaged disk re-initialization due to system maintenance) has not been triggered. For more information, see [Overview of system events for instances with local disks](https://help.aliyun.com/document_detail/107693.html).
+   * The following table describes the system event types and event states to which RedeployInstance can provide a response.
+   * | Event names and parameters | Event state |
    * | --- | --- |
    * | Instance restart due to system maintenance (SystemMaintenance.Reboot) | Inquiring, Scheduled |
    * | Instance redeployment due to system maintenance (SystemMaintenance.Redeploy) | Inquiring, Scheduled |
    * | Instance restart and damaged disk replacement due to system maintenance (SystemMaintenance.RebootAndIsolateErrorDisk) | Inquiring |
-   * | Instance restart and damaged disk reinitialization due to system maintenance (SystemMaintenance.RebootAndReInitErrorDisk) | Inquiring |
+   * | Instance restart and damaged disk re-initialization due to system maintenance (SystemMaintenance.RebootAndReInitErrorDisk) | Inquiring |
    * | Instance redeployment due to system fault (SystemFailure.Redeploy) | Inquiring |
-   * | Only for ECS instances with local disks: Instance restart due to system fault (SystemFailure.Reboot) | Executing |
+   * | Instance restart due to system fault (SystemFailure.Reboot). This applies only to ECS instances with local disks. | Executing |
    * | Damaged disk isolation due to system maintenance (SystemMaintenance.IsolateErrorDisk) | Inquiring |
-   * | Damaged disk reinitialization due to system maintenance (SystemMaintenance.ReInitErrorDisk) | Inquiring |
-   * > Redeploying an instance with local disks reinitializes the local disks, and all data on the storage devices is cleared.
+   * | Damaged disk re-initialization due to system maintenance (SystemMaintenance.ReInitErrorDisk) | Inquiring |
+   * > Redeploying an instance with local disks re-initializes the local disks, and all data on the storage devices is cleared.
    * 
    * @param request - RedeployInstanceRequest
    * @returns RedeployInstanceResponse
@@ -32751,7 +32769,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes IP addresses from a bandwidth package.
+   * Removes one or more public IP addresses from a specified NAT gateway bandwidth plan.
    * 
    * @param request - RemoveBandwidthPackageIpsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -32810,7 +32828,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes IP addresses from a bandwidth package.
+   * Removes one or more public IP addresses from a specified NAT gateway bandwidth plan.
    * 
    * @param request - RemoveBandwidthPackageIpsRequest
    * @returns RemoveBandwidthPackageIpsResponse
@@ -33248,20 +33266,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Replaces the operating system by replacing the system disk of an ECS instance. After the replacement, the disk ID of the system disk changes, and the original disk is released.
+   * Replaces the operating system of an ECS instance by replacing its system disk. After the replacement, the disk ID of the system disk changes, and the original disk is released.
    * 
    * @remarks
-   * Before you invoke this operation, carefully read [Replace the system disk (replace the operating system)](https://help.aliyun.com/document_detail/50134.html).
-   * When you replace the system disk, note the following items:
+   * Before calling this operation, carefully read [Replace the system disk to change the operating system](https://help.aliyun.com/document_detail/50134.html).
+   * When you replace the system disk, take note of the following items:
    * - The billing method of the system disk cannot be changed.
    * - The disk category of the system disk cannot be changed.
    * - The ECS instance to which the system disk is attached must not have unpaid orders. 
    *  
    * - The instance must be in the `Stopped` state.
-   *     > This applies only to VPC-type instances. If the ECS instance uses the pay-as-you-go billing method and the default economical mode is enabled, you must set the stop mode to normal stop mode when you stop the instance. This prevents the instance from failing to restart after the system disk is replaced due to insufficient ECS instance inventory in the region. For more information, see [StopInstance](https://help.aliyun.com/document_detail/25501.html).
-   * - You can use the SystemDisk.Size parameter to specify a new capacity for the system disk. The new capacity cannot be smaller than the original capacity.
-   * - If the ECS instance is locked for security reasons, which means the OperationLocks parameter value of the instance contains `"LockReason": "security"`, the system disk cannot be replaced. For more information, see [API behavior when instances are locked for security reasons](https://help.aliyun.com/document_detail/25695.html).
-   * After the system disk is replaced, you can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the status of the instance and verify whether the replacement is successful. If the returned value of OperationLocks is empty, the replacement is complete.
+   *     > This applies only to VPC-connected instances. If the ECS instance uses the pay-as-you-go billing method and economical mode is enabled by default, you must set the stop mode to normal stop mode when you stop the instance. This prevents the instance from failing to restart after the system disk is replaced due to insufficient instance inventory in the region. For more information, see [StopInstance](https://help.aliyun.com/document_detail/25501.html).
+   * - You can use the `SystemDisk.Size` parameter to specify a new capacity for the system disk. The new capacity cannot be smaller than the original capacity.
+   * - If the ECS instance is locked for security reasons, which means the `OperationLocks` parameter of the instance contains `"LockReason": "security"`, the system disk cannot be replaced. For more information, see [API behavior when an instance is locked for security reasons](https://help.aliyun.com/document_detail/25695.html).
+   * After the system disk is replaced, you can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the status of the instance and verify whether the replacement is successful. If the returned value of `OperationLocks` is empty, the replacement is complete.
    * 
    * @param request - ReplaceSystemDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33368,20 +33386,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Replaces the operating system by replacing the system disk of an ECS instance. After the replacement, the disk ID of the system disk changes, and the original disk is released.
+   * Replaces the operating system of an ECS instance by replacing its system disk. After the replacement, the disk ID of the system disk changes, and the original disk is released.
    * 
    * @remarks
-   * Before you invoke this operation, carefully read [Replace the system disk (replace the operating system)](https://help.aliyun.com/document_detail/50134.html).
-   * When you replace the system disk, note the following items:
+   * Before calling this operation, carefully read [Replace the system disk to change the operating system](https://help.aliyun.com/document_detail/50134.html).
+   * When you replace the system disk, take note of the following items:
    * - The billing method of the system disk cannot be changed.
    * - The disk category of the system disk cannot be changed.
    * - The ECS instance to which the system disk is attached must not have unpaid orders. 
    *  
    * - The instance must be in the `Stopped` state.
-   *     > This applies only to VPC-type instances. If the ECS instance uses the pay-as-you-go billing method and the default economical mode is enabled, you must set the stop mode to normal stop mode when you stop the instance. This prevents the instance from failing to restart after the system disk is replaced due to insufficient ECS instance inventory in the region. For more information, see [StopInstance](https://help.aliyun.com/document_detail/25501.html).
-   * - You can use the SystemDisk.Size parameter to specify a new capacity for the system disk. The new capacity cannot be smaller than the original capacity.
-   * - If the ECS instance is locked for security reasons, which means the OperationLocks parameter value of the instance contains `"LockReason": "security"`, the system disk cannot be replaced. For more information, see [API behavior when instances are locked for security reasons](https://help.aliyun.com/document_detail/25695.html).
-   * After the system disk is replaced, you can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the status of the instance and verify whether the replacement is successful. If the returned value of OperationLocks is empty, the replacement is complete.
+   *     > This applies only to VPC-connected instances. If the ECS instance uses the pay-as-you-go billing method and economical mode is enabled by default, you must set the stop mode to normal stop mode when you stop the instance. This prevents the instance from failing to restart after the system disk is replaced due to insufficient instance inventory in the region. For more information, see [StopInstance](https://help.aliyun.com/document_detail/25501.html).
+   * - You can use the `SystemDisk.Size` parameter to specify a new capacity for the system disk. The new capacity cannot be smaller than the original capacity.
+   * - If the ECS instance is locked for security reasons, which means the `OperationLocks` parameter of the instance contains `"LockReason": "security"`, the system disk cannot be replaced. For more information, see [API behavior when an instance is locked for security reasons](https://help.aliyun.com/document_detail/25695.html).
+   * After the system disk is replaced, you can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the status of the instance and verify whether the replacement is successful. If the returned value of `OperationLocks` is empty, the replacement is complete.
    * 
    * @param request - ReplaceSystemDiskRequest
    * @returns ReplaceSystemDiskResponse
@@ -33392,7 +33410,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports exceptions for one or more Elastic Compute Service (ECS) instances. You can report the same exception that occurs on multiple ECS instances or multiple disks of a single ECS instance.
+   * Reports exceptions for one or more Elastic Compute Service (ECS) instances. You can report the same issue that occurs on multiple ECS instances or multiple disks of a single ECS instance.
    * 
    * @param request - ReportInstancesStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33475,7 +33493,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Reports exceptions for one or more Elastic Compute Service (ECS) instances. You can report the same exception that occurs on multiple ECS instances or multiple disks of a single ECS instance.
+   * Reports exceptions for one or more Elastic Compute Service (ECS) instances. You can report the same issue that occurs on multiple ECS instances or multiple disks of a single ECS instance.
    * 
    * @param request - ReportInstancesStatusRequest
    * @returns ReportInstancesStatusResponse
@@ -33486,15 +33504,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back a disk to a specific historical state by using a snapshot.
+   * Rolls back a disk to a specific historical state by using a disk snapshot.
    * 
    * @remarks
-   * Before calling this operation, read [Roll back a disk by using a snapshot](https://help.aliyun.com/document_detail/25450.html).
+   * Before you call this operation, read [Roll back a disk by using a snapshot](https://help.aliyun.com/document_detail/25450.html).
    * Take note of the following items when you call this operation:
    * - The disk must be in the in use (`In_use`) or available (`Available`) state.  
    * - The instance to which the disk is attached must be in the stopped (`Stopped`) state. You can call [StopInstances](https://help.aliyun.com/document_detail/155372.html) to stop the instance.  
-   * - The specified SnapshotId parameter must be a historical snapshot created from the disk specified by DiskId.  
-   * - When you call [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) to query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, no operations are allowed.
+   * - The specified `SnapshotId` parameter must be a historical snapshot created from the disk specified by `DiskId`.  
+   * - When you call [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) to query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations are prohibited.
    * 
    * @param request - ResetDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33549,15 +33567,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back a disk to a specific historical state by using a snapshot.
+   * Rolls back a disk to a specific historical state by using a disk snapshot.
    * 
    * @remarks
-   * Before calling this operation, read [Roll back a disk by using a snapshot](https://help.aliyun.com/document_detail/25450.html).
+   * Before you call this operation, read [Roll back a disk by using a snapshot](https://help.aliyun.com/document_detail/25450.html).
    * Take note of the following items when you call this operation:
    * - The disk must be in the in use (`In_use`) or available (`Available`) state.  
    * - The instance to which the disk is attached must be in the stopped (`Stopped`) state. You can call [StopInstances](https://help.aliyun.com/document_detail/155372.html) to stop the instance.  
-   * - The specified SnapshotId parameter must be a historical snapshot created from the disk specified by DiskId.  
-   * - When you call [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) to query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, no operations are allowed.
+   * - The specified `SnapshotId` parameter must be a historical snapshot created from the disk specified by `DiskId`.  
+   * - When you call [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) to query ECS instance information, if the response contains `{"OperationLocks": {"LockReason" : "security"}}`, all operations are prohibited.
    * 
    * @param request - ResetDiskRequest
    * @returns ResetDiskResponse
@@ -33572,8 +33590,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   * - The account must have the permissions to use disk encryption. If the API returns UserNotInTheWhiteList, apply to join the disk encryption whitelist first.
-   * - You must call EnableDiskEncryptionByDefault to enable account-level default encryption for block storage in the specified region before you call this operation to reset the default key.
+   * - The account must have the permissions to use cloud disk encryption. If the API operation returns UserNotInTheWhiteList, apply to be added to the cloud disk encryption whitelist first.
+   * - You must first call EnableDiskEncryptionByDefault to enable account-level default encryption for block storage in the specified region, and then call this operation to reset the default key.
    * 
    * @param request - ResetDiskDefaultKMSKeyIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33616,8 +33634,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - RAM users require the `AliyunECSFullAccess` permission. For more information about how to grant Resource Access Management (RAM) user, see [Grant Resource Access Management (RAM) user](https://help.aliyun.com/document_detail/116146.html).
-   * - The account must have the permissions to use disk encryption. If the API returns UserNotInTheWhiteList, apply to join the disk encryption whitelist first.
-   * - You must call EnableDiskEncryptionByDefault to enable account-level default encryption for block storage in the specified region before you call this operation to reset the default key.
+   * - The account must have the permissions to use cloud disk encryption. If the API operation returns UserNotInTheWhiteList, apply to be added to the cloud disk encryption whitelist first.
+   * - You must first call EnableDiskEncryptionByDefault to enable account-level default encryption for block storage in the specified region, and then call this operation to reset the default key.
    * 
    * @param request - ResetDiskDefaultKMSKeyIdRequest
    * @returns ResetDiskDefaultKMSKeyIdResponse
@@ -33628,10 +33646,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back one or more disks by using an instance snapshot.
+   * Rolls back one or more cloud disks by using an instance snapshot.
    * 
    * @remarks
-   * This operation is deprecated. Use [ResetDisk](https://help.aliyun.com/document_detail/25520.html) to roll back a disk. Before calling this operation, ensure that the ECS instance to which the disk is attached is in the Stopped state.
+   * This operation will be deprecated soon. Use [ResetDisk](https://help.aliyun.com/document_detail/25520.html) to roll back cloud disks. Before calling this operation, ensure that the ECS instance to which the cloud disks to be rolled back are attached is in the Stopped state.
    * 
    * @param request - ResetDisksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33686,10 +33704,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Rolls back one or more disks by using an instance snapshot.
+   * Rolls back one or more cloud disks by using an instance snapshot.
    * 
    * @remarks
-   * This operation is deprecated. Use [ResetDisk](https://help.aliyun.com/document_detail/25520.html) to roll back a disk. Before calling this operation, ensure that the ECS instance to which the disk is attached is in the Stopped state.
+   * This operation will be deprecated soon. Use [ResetDisk](https://help.aliyun.com/document_detail/25520.html) to roll back cloud disks. Before calling this operation, ensure that the ECS instance to which the cloud disks to be rolled back are attached is in the Stopped state.
    * 
    * @param request - ResetDisksRequest
    * @returns ResetDisksResponse
@@ -33700,20 +33718,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resizes a disk. Both system disks and data disks are supported.
+   * Expands the capacity of a disk. Both system cloud disks and data cloud disks are supported.
    * 
    * @remarks
-   * > Before resizing a disk, check the partition format of the disk. If the disk uses the Master Boot Record (MBR) partition format, you cannot resize the disk to larger than 2 TiB. Otherwise, data loss may occur. To resize an MBR-partitioned disk, create and attach a new data disk that uses the GUID Partition Table (GPT) partition format, and then copy the existing data to the new data disk. For more information, see [Resize disks](https://help.aliyun.com/document_detail/44986.html).
-   * - The disk types that support resizing include basic disks (`cloud`), ultra disks (`cloud_efficiency`), standard SSDs (`cloud_ssd`), ESSDs (`cloud_essd`)<props="china"><ph>, ESSD Entry disks (cloud_essd_entry)</ph>, ESSD AutoPL disks (cloud_auto), standard elastic ephemeral disks (elastic_ephemeral_disk_standard), premium elastic ephemeral disks (elastic_ephemeral_disk_premium), and regional Enterprise SSDs (ESSDs) (cloud_regional_disk_auto).
-   * - Disks for which snapshots are being created cannot be resized. Wait until the snapshot is created before you resize the disk.
-   * - This operation does not resize partitions or file systems. After you resize the disk, you must manually extend the partitions and file systems. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~) and [Resize partitions and file systems (Windows)](~~2932233#a9f9b78f3fujb~~).
-   * - Disks for which the multi-attach feature is enabled support online resizing and offline resizing. Make sure that the instance to which the disk is attached meets the following requirements:
-   *   - For online scale-out, the instance status must be **Running** (`Running`).
-   *   - For offline scale-out, the instance status must be **Running** (`Running`) or **Stopped** (`Stopped`).
-   * - Make sure that the disk meets the following requirements:
-   *   - The disk is in the **In Use** (`In Use`) or **Available** (`Available`) state.
-   *   - (Strongly recommended) Create a snapshot for the disk to back up data. For more information, see [Create a snapshot](https://help.aliyun.com/document_detail/25455.html).
-   *   - If the data disk is newly purchased, initialize the disk before you resize it. For more information, see [Initialization overview](https://help.aliyun.com/document_detail/466323.html).
+   * > Before expanding a cloud disk, check the partition format of the cloud disk. If the cloud disk uses the Master Boot Record (MBR) partition format, it cannot be expanded beyond 2 TiB. Otherwise, data loss may occur. To expand an MBR-partitioned cloud disk, create and attach a new data cloud disk, format the new cloud disk with the GUID Partition Table (GPT) partition format, and then copy the existing data to the new cloud disk. For more information, see [Expand cloud disk capacity](https://help.aliyun.com/document_detail/44986.html).
+   * - Supported disk types for scale-out include basic disks (`cloud`), ultra disks (`cloud_efficiency`), standard SSDs (`cloud_ssd`), enterprise SSDs (`cloud_essd`)<props="china"><ph>, ESSD Entry disks (cloud_essd_entry)</ph>, ESSD AutoPL disks (cloud_auto), elastic ephemeral disks - Standard Edition (elastic_ephemeral_disk_standard), elastic ephemeral disks - Premium Edition (elastic_ephemeral_disk_premium), and regional enterprise SSDs (cloud_regional_disk_auto).
+   * - You cannot scale out a disk while a snapshot is being created for it. Wait until the snapshot is created before you execute the scale-out operation.
+   * - This operation does not scale out partitions or file systems. After you scale out the disk capacity, you must manually allocate partitions and file systems. For more information, see [Resize partitions and file systems of disks on a Linux instance](~~2949817#bb3b1f02e51pj~~) and [Resize partitions and file systems of disks on a Windows instance](~~2932233#a9f9b78f3fujb~~).
+   * - Cloud disks with the multi-attach feature enabled support both online and offline expansion. Make sure that the instance to which the cloud disk is attached meets the following conditions:
+   *   - For online scale-out, the instance status is **Running** (`Running`).
+   *   - For offline scale-out, the instance status is **Running** (`Running`) or **Stopped** (`Stopped`).
+   * - Make sure that the cloud disk meets the following conditions:
+   *   - The cloud disk is in the `In Use` or `Available` state.
+   *   - (Strongly recommended) A snapshot is created for the cloud disk to back up data. For more information, see [Create a snapshot](https://help.aliyun.com/document_detail/25455.html).
+   *   - If the data cloud disk is newly purchased, initialize the cloud disk before you expand it. For more information, see [Initialization overview](https://help.aliyun.com/document_detail/466323.html).
    * 
    * @param request - ResizeDiskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -33772,20 +33790,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Resizes a disk. Both system disks and data disks are supported.
+   * Expands the capacity of a disk. Both system cloud disks and data cloud disks are supported.
    * 
    * @remarks
-   * > Before resizing a disk, check the partition format of the disk. If the disk uses the Master Boot Record (MBR) partition format, you cannot resize the disk to larger than 2 TiB. Otherwise, data loss may occur. To resize an MBR-partitioned disk, create and attach a new data disk that uses the GUID Partition Table (GPT) partition format, and then copy the existing data to the new data disk. For more information, see [Resize disks](https://help.aliyun.com/document_detail/44986.html).
-   * - The disk types that support resizing include basic disks (`cloud`), ultra disks (`cloud_efficiency`), standard SSDs (`cloud_ssd`), ESSDs (`cloud_essd`)<props="china"><ph>, ESSD Entry disks (cloud_essd_entry)</ph>, ESSD AutoPL disks (cloud_auto), standard elastic ephemeral disks (elastic_ephemeral_disk_standard), premium elastic ephemeral disks (elastic_ephemeral_disk_premium), and regional Enterprise SSDs (ESSDs) (cloud_regional_disk_auto).
-   * - Disks for which snapshots are being created cannot be resized. Wait until the snapshot is created before you resize the disk.
-   * - This operation does not resize partitions or file systems. After you resize the disk, you must manually extend the partitions and file systems. For more information, see [Resize partitions and file systems (Linux)](~~2949817#bb3b1f02e51pj~~) and [Resize partitions and file systems (Windows)](~~2932233#a9f9b78f3fujb~~).
-   * - Disks for which the multi-attach feature is enabled support online resizing and offline resizing. Make sure that the instance to which the disk is attached meets the following requirements:
-   *   - For online scale-out, the instance status must be **Running** (`Running`).
-   *   - For offline scale-out, the instance status must be **Running** (`Running`) or **Stopped** (`Stopped`).
-   * - Make sure that the disk meets the following requirements:
-   *   - The disk is in the **In Use** (`In Use`) or **Available** (`Available`) state.
-   *   - (Strongly recommended) Create a snapshot for the disk to back up data. For more information, see [Create a snapshot](https://help.aliyun.com/document_detail/25455.html).
-   *   - If the data disk is newly purchased, initialize the disk before you resize it. For more information, see [Initialization overview](https://help.aliyun.com/document_detail/466323.html).
+   * > Before expanding a cloud disk, check the partition format of the cloud disk. If the cloud disk uses the Master Boot Record (MBR) partition format, it cannot be expanded beyond 2 TiB. Otherwise, data loss may occur. To expand an MBR-partitioned cloud disk, create and attach a new data cloud disk, format the new cloud disk with the GUID Partition Table (GPT) partition format, and then copy the existing data to the new cloud disk. For more information, see [Expand cloud disk capacity](https://help.aliyun.com/document_detail/44986.html).
+   * - Supported disk types for scale-out include basic disks (`cloud`), ultra disks (`cloud_efficiency`), standard SSDs (`cloud_ssd`), enterprise SSDs (`cloud_essd`)<props="china"><ph>, ESSD Entry disks (cloud_essd_entry)</ph>, ESSD AutoPL disks (cloud_auto), elastic ephemeral disks - Standard Edition (elastic_ephemeral_disk_standard), elastic ephemeral disks - Premium Edition (elastic_ephemeral_disk_premium), and regional enterprise SSDs (cloud_regional_disk_auto).
+   * - You cannot scale out a disk while a snapshot is being created for it. Wait until the snapshot is created before you execute the scale-out operation.
+   * - This operation does not scale out partitions or file systems. After you scale out the disk capacity, you must manually allocate partitions and file systems. For more information, see [Resize partitions and file systems of disks on a Linux instance](~~2949817#bb3b1f02e51pj~~) and [Resize partitions and file systems of disks on a Windows instance](~~2932233#a9f9b78f3fujb~~).
+   * - Cloud disks with the multi-attach feature enabled support both online and offline expansion. Make sure that the instance to which the cloud disk is attached meets the following conditions:
+   *   - For online scale-out, the instance status is **Running** (`Running`).
+   *   - For offline scale-out, the instance status is **Running** (`Running`) or **Stopped** (`Stopped`).
+   * - Make sure that the cloud disk meets the following conditions:
+   *   - The cloud disk is in the `In Use` or `Available` state.
+   *   - (Strongly recommended) A snapshot is created for the cloud disk to back up data. For more information, see [Create a snapshot](https://help.aliyun.com/document_detail/25455.html).
+   *   - If the data cloud disk is newly purchased, initialize the cloud disk before you expand it. For more information, see [Initialization overview](https://help.aliyun.com/document_detail/466323.html).
    * 
    * @param request - ResizeDiskRequest
    * @returns ResizeDiskResponse
@@ -33799,54 +33817,54 @@ export default class Client extends OpenApi {
    * Deletes one or more inbound security group rules from a specified security group.
    * 
    * @remarks
-   * >Notice: Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidParam.SecurityGroupRuleId" instead of a success response. Ensure your code is compatible with this error code to prevent impacts on your online business.
-   * This operation provides two methods to pass parameters to delete rules:
-   * - Specify the security group rule IDs to delete rules (recommended).
-   *      - If a specified security group rule ID does not exist, the call failed.
-   * - Specify the Permissions parameter to delete rules.
-   *     - If the matched security group rule does not exist, the call succeeds but no rule is deleted.
+   * >Notice: Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidParam.SecurityGroupRuleId" instead of a success response. Promptly ensure compatibility with the error code to avoid impacts on your online services.
+   * This operation provides two methods to pass parameters for deleting rules:
+   * - Delete rules by specifying the security group rule ID parameter (recommended).
+   *      - If the specified security group rule ID does not exist, the API call fails.
+   * - Delete rules by specifying Permissions.
+   *     - If the matched security group rule does not exist, the call succeeds but no rules are deleted.
    *     - The following parameters are required to identify an inbound rule:
-   *       - Source settings: Specify one of the following parameters: SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
+   *       - Source settings: Select one of SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
    *       - Destination port range: PortRange.
    *       - Protocol type: IpProtocol.
    *       - Access policy: Policy.
-   * > You cannot specify both the security group rule IDs and the Permissions parameter at the same time.
-   * ### Sample requests
-   * - Delete rules by specifying security group rule IDs.
+   * > You cannot specify both the security group rule ID and the Permissions parameter at the same time.
+   * ### Request examples
+   * - Delete by specified security group rule ID.
    * ```
-   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group ID.
-   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Specify the security group rule IDs.
+   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Set the security group ID.
+   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Set the security group rule IDs.
    * ```
-   * - Delete rules by specifying an IP address range.
+   * - Delete by specified IP address range.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourceCidrIp":"10.0.0.0/8", // Specify the source IPv4 CIDR block.
-   *     "IpProtocol":"TCP", // Specify the protocol type.
-   *     "PortRange":"80/80", // Specify the destination port range.
-   *     "Policy":"accept" // Specify the authorization policy.
+   *     "SourceCidrIp":"10.0.0.0/8", // Set the source IP address range.
+   *     "IpProtocol":"TCP", // Set the protocol type.
+   *     "PortRange":"80/80", // Set the destination port range.
+   *     "Policy":"accept" // Set the access policy.
    *   }
    * ]
    * ```
-   * - Delete rules by specifying another security group.
+   * - Delete by another security group.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourceGroupId":"sg-bp67acfmxa123b****", // Specify the source security group ID.
+   *     "SourceGroupId":"sg-bp67acfmxa123b****", // Set the source security group ID.
    *     "IpProtocol":"TCP,"
    *     "PortRange":"80/80",
    *     "Policy":"accept"
    *   }
    * }
    * ```
-   * - Delete rules by specifying a prefix list.
+   * - Delete by specified prefix list.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourcePrefixListId":pl-x1j1k5ykzqlixdcy****", // Specify the source prefix list ID.
+   *     "SourcePrefixListId":pl-x1j1k5ykzqlixdcy****", // Set the source prefix list ID.
    *     "IpProtocol":"TCP",
    *     "PortRange":"80/80",
    *     "Policy":"accept"
@@ -33990,54 +34008,54 @@ export default class Client extends OpenApi {
    * Deletes one or more inbound security group rules from a specified security group.
    * 
    * @remarks
-   * >Notice: Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidParam.SecurityGroupRuleId" instead of a success response. Ensure your code is compatible with this error code to prevent impacts on your online business.
-   * This operation provides two methods to pass parameters to delete rules:
-   * - Specify the security group rule IDs to delete rules (recommended).
-   *      - If a specified security group rule ID does not exist, the call failed.
-   * - Specify the Permissions parameter to delete rules.
-   *     - If the matched security group rule does not exist, the call succeeds but no rule is deleted.
+   * >Notice: Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidParam.SecurityGroupRuleId" instead of a success response. Promptly ensure compatibility with the error code to avoid impacts on your online services.
+   * This operation provides two methods to pass parameters for deleting rules:
+   * - Delete rules by specifying the security group rule ID parameter (recommended).
+   *      - If the specified security group rule ID does not exist, the API call fails.
+   * - Delete rules by specifying Permissions.
+   *     - If the matched security group rule does not exist, the call succeeds but no rules are deleted.
    *     - The following parameters are required to identify an inbound rule:
-   *       - Source settings: Specify one of the following parameters: SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
+   *       - Source settings: Select one of SourceCidrIp (IPv4 address), Ipv6SourceCidrIp (IPv6 address), SourcePrefixListId (prefix list ID), or SourceGroupId (source security group).
    *       - Destination port range: PortRange.
    *       - Protocol type: IpProtocol.
    *       - Access policy: Policy.
-   * > You cannot specify both the security group rule IDs and the Permissions parameter at the same time.
-   * ### Sample requests
-   * - Delete rules by specifying security group rule IDs.
+   * > You cannot specify both the security group rule ID and the Permissions parameter at the same time.
+   * ### Request examples
+   * - Delete by specified security group rule ID.
    * ```
-   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group ID.
-   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Specify the security group rule IDs.
+   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Set the security group ID.
+   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Set the security group rule IDs.
    * ```
-   * - Delete rules by specifying an IP address range.
+   * - Delete by specified IP address range.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourceCidrIp":"10.0.0.0/8", // Specify the source IPv4 CIDR block.
-   *     "IpProtocol":"TCP", // Specify the protocol type.
-   *     "PortRange":"80/80", // Specify the destination port range.
-   *     "Policy":"accept" // Specify the authorization policy.
+   *     "SourceCidrIp":"10.0.0.0/8", // Set the source IP address range.
+   *     "IpProtocol":"TCP", // Set the protocol type.
+   *     "PortRange":"80/80", // Set the destination port range.
+   *     "Policy":"accept" // Set the access policy.
    *   }
    * ]
    * ```
-   * - Delete rules by specifying another security group.
+   * - Delete by another security group.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourceGroupId":"sg-bp67acfmxa123b****", // Specify the source security group ID.
+   *     "SourceGroupId":"sg-bp67acfmxa123b****", // Set the source security group ID.
    *     "IpProtocol":"TCP,"
    *     "PortRange":"80/80",
    *     "Policy":"accept"
    *   }
    * }
    * ```
-   * - Delete rules by specifying a prefix list.
+   * - Delete by specified prefix list.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4p****",
    * "Permissions":[
    *   {
-   *     "SourcePrefixListId":pl-x1j1k5ykzqlixdcy****", // Specify the source prefix list ID.
+   *     "SourcePrefixListId":pl-x1j1k5ykzqlixdcy****", // Set the source prefix list ID.
    *     "IpProtocol":"TCP",
    *     "PortRange":"80/80",
    *     "Policy":"accept"
@@ -34057,56 +34075,56 @@ export default class Client extends OpenApi {
    * Deletes one or more outbound security group rules from a specified security group.
    * 
    * @remarks
-   * >Notice: Alibaba Cloud adjusted the validation rules for this API operation on July 8, 2024. When you delete a security group rule that does not exist, the API operation returns the fault code "InvalidSecurityGroupRule.RuleNotExist" instead of a success response. Ensure your code is compatible with this fault code to prevent impacts on your online services.
-   * You can use one of the following methods to pass parameters and delete security group rules:
-   * - Specify the security group rule ID to delete rules. This method is recommended.
-   *   - If the specified security group rule ID does not exist, an exception is reported.
-   * - Specify the Permissions parameter to delete rules.
-   *   - If no matching security group rule exists, the invoke succeeds but no rule is deleted.
-   *   - Required parameters for deleting a security group rule:
-   *     - Destination Settings: Specify one of the following parameters: DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
-   *     - Destination port range: PortRange.
-   *     - Protocol type: IpProtocol.
-   *     - Access policy: Policy.
-   * > You cannot specify both the security group rule ID and the Permissions parameter at the same time.
+   * <notice>Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidSecurityGroupRule.RuleNotExist" instead of a success response. Ensure your error code handling is compatible promptly to avoid affecting your online services.</notice>
+   * You can use one of the following two methods to pass parameters and delete security group rules:
+   * - Delete rules by specifying security group rule IDs (recommended).
+   *   - If a specified security group rule ID does not exist, an error is returned.
+   * - Delete rules by specifying the Permissions parameter.
+   *     - If no matching security group rule is found, the invoke succeeds but no rule is deleted.
+   *     - Required parameters for deleting a security group rule:
+   *       - Destination Settings: Specify one of DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
+   *       - Destination port range: PortRange.
+   *       - Protocol type: IpProtocol.
+   *       - Access policy: Policy.
+   * > You cannot specify both security group rule IDs and the Permissions parameter at the same time.
    * ### Request examples
-   * - Delete rules by security group rule ID.
+   * - Delete by security group rule ID.
    * ```
-   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group ID.
-   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Specify the security group rule IDs.
+   * "SecurityGroupId":"sg-bp67acfmxazb4p****", //Specify the security group ID.
+   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] //Specify the security group rule IDs.
    * ```
-   * - Delete rules by IP address range.
+   * - Delete by IP CIDR block.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
-   *     "IpProtocol":"TCP", // Specify the protocol type.
-   *     "DestCidrIp":"10.0.0.0/8", // Specify the destination IP address range.
-   *     "PortRange":"22/22", // Specify the destination port range.
-   *     "Policy":"accept" // Specify the authorization policy.
+   *     "IpProtocol":"TCP", //Specify the protocol type.
+   *     "DestCidrIp":"10.0.0.0/8", //Specify the destination IPv4 CIDR block.
+   *     "PortRange":"22/22", //Specify the destination port range.
+   *     "Policy":"accept" //Specify the authorization policy.
    *   }
    * ]
    * ```
    *     
-   * - Delete rules by destination security group.
+   * - Delete by destination security group.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
-   *     "DestGroupId":"sg-bp67acfmxa123b****", // Specify the destination security group ID.
+   *     "DestGroupId":"sg-bp67acfmxa123b****", //Specify the destination security group ID.
    *     "IpProtocol":"TCP",
    *     "PortRange":"22/22",
    *     "Policy":"accept"
    *   }
    * ]
    * ```
-   * - Delete rules by specified prefix list.
+   * - Delete by prefix list.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
    *     "IpProtocol":"TCP",
-   *     "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Specify the destination prefix list ID.
+   *     "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", //Specify the destination prefix list ID.
    *     "PortRange":"22/22",
    *     "Policy":"accept",
    *   }
@@ -34253,56 +34271,56 @@ export default class Client extends OpenApi {
    * Deletes one or more outbound security group rules from a specified security group.
    * 
    * @remarks
-   * >Notice: Alibaba Cloud adjusted the validation rules for this API operation on July 8, 2024. When you delete a security group rule that does not exist, the API operation returns the fault code "InvalidSecurityGroupRule.RuleNotExist" instead of a success response. Ensure your code is compatible with this fault code to prevent impacts on your online services.
-   * You can use one of the following methods to pass parameters and delete security group rules:
-   * - Specify the security group rule ID to delete rules. This method is recommended.
-   *   - If the specified security group rule ID does not exist, an exception is reported.
-   * - Specify the Permissions parameter to delete rules.
-   *   - If no matching security group rule exists, the invoke succeeds but no rule is deleted.
-   *   - Required parameters for deleting a security group rule:
-   *     - Destination Settings: Specify one of the following parameters: DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
-   *     - Destination port range: PortRange.
-   *     - Protocol type: IpProtocol.
-   *     - Access policy: Policy.
-   * > You cannot specify both the security group rule ID and the Permissions parameter at the same time.
+   * <notice>Alibaba Cloud adjusted the validation rules for this operation on July 8, 2024. When you delete a security group rule that does not exist, the operation returns the error code "InvalidSecurityGroupRule.RuleNotExist" instead of a success response. Ensure your error code handling is compatible promptly to avoid affecting your online services.</notice>
+   * You can use one of the following two methods to pass parameters and delete security group rules:
+   * - Delete rules by specifying security group rule IDs (recommended).
+   *   - If a specified security group rule ID does not exist, an error is returned.
+   * - Delete rules by specifying the Permissions parameter.
+   *     - If no matching security group rule is found, the invoke succeeds but no rule is deleted.
+   *     - Required parameters for deleting a security group rule:
+   *       - Destination Settings: Specify one of DestCidrIp (IPv4 address), Ipv6DestCidrIp (IPv6 address), DestPrefixListId (prefix list ID), or DestGroupId (destination security group).
+   *       - Destination port range: PortRange.
+   *       - Protocol type: IpProtocol.
+   *       - Access policy: Policy.
+   * > You cannot specify both security group rule IDs and the Permissions parameter at the same time.
    * ### Request examples
-   * - Delete rules by security group rule ID.
+   * - Delete by security group rule ID.
    * ```
-   * "SecurityGroupId":"sg-bp67acfmxazb4p****", // Specify the security group ID.
-   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] // Specify the security group rule IDs.
+   * "SecurityGroupId":"sg-bp67acfmxazb4p****", //Specify the security group ID.
+   * "SecurityGroupRuleId":["sgr-bpdfmk****","sgr-bpdfmg****"] //Specify the security group rule IDs.
    * ```
-   * - Delete rules by IP address range.
+   * - Delete by IP CIDR block.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
-   *     "IpProtocol":"TCP", // Specify the protocol type.
-   *     "DestCidrIp":"10.0.0.0/8", // Specify the destination IP address range.
-   *     "PortRange":"22/22", // Specify the destination port range.
-   *     "Policy":"accept" // Specify the authorization policy.
+   *     "IpProtocol":"TCP", //Specify the protocol type.
+   *     "DestCidrIp":"10.0.0.0/8", //Specify the destination IPv4 CIDR block.
+   *     "PortRange":"22/22", //Specify the destination port range.
+   *     "Policy":"accept" //Specify the authorization policy.
    *   }
    * ]
    * ```
    *     
-   * - Delete rules by destination security group.
+   * - Delete by destination security group.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
-   *     "DestGroupId":"sg-bp67acfmxa123b****", // Specify the destination security group ID.
+   *     "DestGroupId":"sg-bp67acfmxa123b****", //Specify the destination security group ID.
    *     "IpProtocol":"TCP",
    *     "PortRange":"22/22",
    *     "Policy":"accept"
    *   }
    * ]
    * ```
-   * - Delete rules by specified prefix list.
+   * - Delete by prefix list.
    * ```
    * "SecurityGroupId":"sg-bp67acfmxazb4ph***",
    * "Permissions":[
    *   {
    *     "IpProtocol":"TCP",
-   *     "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", // Specify the destination prefix list ID.
+   *     "DestPrefixListId":"pl-x1j1k5ykzqlixdcy****", //Specify the destination prefix list ID.
    *     "PortRange":"22/22",
    *     "Policy":"accept",
    *   }
@@ -34323,23 +34341,23 @@ export default class Client extends OpenApi {
    * @remarks
    * This operation is asynchronous. After the request is sent, you can call the [DescribeInvocations](https://help.aliyun.com/document_detail/2679916.html) or [DescribeInvocationResults](https://help.aliyun.com/document_detail/2679916.html) operation and use the returned command ID or invocation ID to query the execution results.
    * ### Before you begin
-   * - The target instances are in the Running state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the instance status.
+   * - The target instances must be in the Running state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the instance status.
    * - The Cloud Assistant Agent is installed on the target instances. You can call the [InstallCloudAssistant](https://help.aliyun.com/document_detail/2679925.html) operation to install the agent and call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/2679924.html) operation to query the installation status.
    *   > The Cloud Assistant Agent is pre-installed on ECS instances that are created from public images after December 1, 2017.
    * - To run PowerShell commands, make sure that the PowerShell module is configured on the Windows operating system of the target ECS instances.
    * [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html)
    * ### Precautions
    * - You can retain 500 to 50,000 Cloud Assistant commands in a single region. You can apply for a quota increase. For more information, see [Quota management](https://help.aliyun.com/document_detail/184116.html).
-   * - The Cloud Assistant Agent must be of the following versions or later to support new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, update the client to the latest version. For more information, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+   * - The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, update the client to the latest version. For more information, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
    *       - Linux: 2.2.3.282.
    *       - Windows: 2.1.3.282.
    * - When you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of the instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Set the time zone and NTP service for a Linux instance](https://help.aliyun.com/document_detail/92803.html) or [Set the NTP service for a Windows instance](https://help.aliyun.com/document_detail/51890.html).
-   * ### Best practices
-   * - **Timeout settings**: You can specify the `Timeout` parameter to set the maximum timeout period for command execution on the ECS instance. If the command execution times out, the Cloud Assistant Agent forcibly stops the process.
-   *     - If a one-time execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) of the command changes to Failed.
-   *     - The timeout period for scheduled execution applies to each execution record. A timeout in the previous execution does not affect the next execution. If an execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) changes to Failed.
-   * - **Execution failures**: A command may fail to execute due to abnormal target instance status, network exceptions, or Cloud Assistant Agent exceptions. No execution information is generated when the command cannot be executed. For more information, see [Common faults and troubleshooting suggestions for execution failures](https://help.aliyun.com/document_detail/87029.html).
-   * - **Custom parameters**: If you set `EnableParameter` to true, the custom parameter feature is enabled. When you set `CommandContent`, you can use the `{{parameter}}` format to define custom parameters and pass custom parameter key-value pairs when you execute the command.
+   * ### Usage suggestions
+   * - **Timeout settings**: You can specify the Timeout parameter to set the maximum timeout period for command execution on an ECS instance. If the command execution times out, the Cloud Assistant Agent forcibly stops the process.
+   *     - After a one-time execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) of the command changes to Failed.
+   *     - The timeout period for scheduled execution applies to each execution record. A timeout in the previous execution does not affect the next execution. After an execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) changes to Failed.
+   * - **Execution failures**: A command may fail to execute due to abnormal target instance status, network exceptions, or Cloud Assistant Agent exceptions. No execution information is generated when the command fails to execute. For more information, see [Common faults and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html).
+   * - **Custom parameters**: When EnableParameter is set to true, the custom parameter feature is enabled. When you set CommandContent, you can use the {{parameter}} format to represent custom parameters and pass in custom parameter key-value pairs when you run the command.
    * 
    * @param tmpReq - RunCommandRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -34501,23 +34519,23 @@ export default class Client extends OpenApi {
    * @remarks
    * This operation is asynchronous. After the request is sent, you can call the [DescribeInvocations](https://help.aliyun.com/document_detail/2679916.html) or [DescribeInvocationResults](https://help.aliyun.com/document_detail/2679916.html) operation and use the returned command ID or invocation ID to query the execution results.
    * ### Before you begin
-   * - The target instances are in the Running state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the instance status.
+   * - The target instances must be in the Running state. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the instance status.
    * - The Cloud Assistant Agent is installed on the target instances. You can call the [InstallCloudAssistant](https://help.aliyun.com/document_detail/2679925.html) operation to install the agent and call the [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/2679924.html) operation to query the installation status.
    *   > The Cloud Assistant Agent is pre-installed on ECS instances that are created from public images after December 1, 2017.
    * - To run PowerShell commands, make sure that the PowerShell module is configured on the Windows operating system of the target ECS instances.
    * [Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html)
    * ### Precautions
    * - You can retain 500 to 50,000 Cloud Assistant commands in a single region. You can apply for a quota increase. For more information, see [Quota management](https://help.aliyun.com/document_detail/184116.html).
-   * - The Cloud Assistant Agent must be of the following versions or later to support new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, update the client to the latest version. For more information, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+   * - The Cloud Assistant Agent must be of the following versions or later to support the new features of scheduled tasks, such as execution at fixed intervals, one-time execution at a specified time, and specifying the year or time zone for cron expression-based scheduled execution. If the ClientNeedUpgrade error code is returned, update the client to the latest version. For more information, see [Upgrade or disable the upgrade of the Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
    *       - Linux: 2.2.3.282.
    *       - Windows: 2.1.3.282.
    * - When you run a scheduled task based on a cron expression and specify a time zone, the scheduled execution time is based on the specified time zone. If you do not specify a time zone, the scheduled execution time is based on the system time zone of the ECS instance, and the execution time is subject to the system time of the instance. Make sure that the time or time zone of the ECS instance is consistent with your expected time. For more information about time zones, see [Set the time zone and NTP service for a Linux instance](https://help.aliyun.com/document_detail/92803.html) or [Set the NTP service for a Windows instance](https://help.aliyun.com/document_detail/51890.html).
-   * ### Best practices
-   * - **Timeout settings**: You can specify the `Timeout` parameter to set the maximum timeout period for command execution on the ECS instance. If the command execution times out, the Cloud Assistant Agent forcibly stops the process.
-   *     - If a one-time execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) of the command changes to Failed.
-   *     - The timeout period for scheduled execution applies to each execution record. A timeout in the previous execution does not affect the next execution. If an execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) changes to Failed.
-   * - **Execution failures**: A command may fail to execute due to abnormal target instance status, network exceptions, or Cloud Assistant Agent exceptions. No execution information is generated when the command cannot be executed. For more information, see [Common faults and troubleshooting suggestions for execution failures](https://help.aliyun.com/document_detail/87029.html).
-   * - **Custom parameters**: If you set `EnableParameter` to true, the custom parameter feature is enabled. When you set `CommandContent`, you can use the `{{parameter}}` format to define custom parameters and pass custom parameter key-value pairs when you execute the command.
+   * ### Usage suggestions
+   * - **Timeout settings**: You can specify the Timeout parameter to set the maximum timeout period for command execution on an ECS instance. If the command execution times out, the Cloud Assistant Agent forcibly stops the process.
+   *     - After a one-time execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) of the command changes to Failed.
+   *     - The timeout period for scheduled execution applies to each execution record. A timeout in the previous execution does not affect the next execution. After an execution times out, the execution status ([InvokeRecordStatus](https://help.aliyun.com/document_detail/64845.html)) changes to Failed.
+   * - **Execution failures**: A command may fail to execute due to abnormal target instance status, network exceptions, or Cloud Assistant Agent exceptions. No execution information is generated when the command fails to execute. For more information, see [Common faults and solutions for execution failures](https://help.aliyun.com/document_detail/87029.html).
+   * - **Custom parameters**: When EnableParameter is set to true, the custom parameter feature is enabled. When you set CommandContent, you can use the {{parameter}} format to represent custom parameters and pass in custom parameter key-value pairs when you run the command.
    * 
    * @param request - RunCommandRequest
    * @returns RunCommandResponse
@@ -34528,108 +34546,108 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates ECS instances in a batch, supports automatic startup, allocates Internet IP addresses, and configures automatic release time Settings.
+   * Creates multiple ECS instances in a batch. This operation supports automatic startup, public IP address allocation, and automatic release time configuration.
    * 
    * @remarks
    * <props="china">
-   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS before you call this operation.
-   * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS before you call this operation.
-   * This operation is asynchronous. After a create instance request is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is Running, the instances are created and started.
+   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).
+   * <props="intl">Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
+   * This operation is asynchronous. After a request to create instances is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. If the returned status is Running, the instances are created and started.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends a SystemFailure.Delete event. You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether a creation failure event exists. For more information, see [System events for instance creation failures](https://help.aliyun.com/document_detail/2545990.html).
-   * - Make sure that the total number of instances or the total number of vCPUs for all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
+   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
+   * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
+   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
-   * - You can create up to 100 instances in a single request. To create more than 100 instances, we recommend that you send multiple requests in batches or concurrently invoke.
-   * - If the `InternetMaxBandwidthOut` parameter is set to a value greater than 0, an Internet IP address is automatically allocated to the instance.
-   * > In a single region, the sum of peak public bandwidths of all instances that use the pay-by-bandwidth billing method under a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * - A single request can create up to 100 instances. To create more than 100 instances, we recommend that you invoke multiple requests in batches or concurrently.
+   * - If the value of the `InternetMaxBandwidthOut` parameter is greater than 0, a public IP address is automatically allocated to the instance.
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * ### Best practices
-   * - **Testing**: Use the Settings `DryRun=true` to send a dry run request.
-   * - **Releasing instances**: Set the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) for manual release.
-   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances created in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
-   * - **Launch templates**: Launch templates save you the trouble of specifying a large number of configuration parameters each time you create an instance. You can invoke [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the template.
-   * - **shutdown hyper-threading**: In memory-intensive scenarios, you can set `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory-to-vCPU ratio.
-   * - **Enabling jumbo frames**: Specify `NetworkOptions.EnableJumboFrame=true` to enable the `Jumbo frame` attribute during creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * - **Testing scenarios**: You can use the setting `DryRun=true` to send a dry run request.
+   * - **Releasing instances**: You can use the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release.
+   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances launched in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * - **Launch templates**: Instance launch templates save you the trouble of entering a large number of configuration parameters each time you create an instance. You can invoke the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the launch template.
+   * - **Disabling hyper-threading**: In memory-intensive business scenarios, you can use the setting `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory ratio.
+   * - **Enabling jumbo frames**: You can specify `NetworkOptions.EnableJumboFrame=true` to enable the jumbo frame attribute during instance creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
    * ## Sample requests
-   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, allocate an Internet IP address, and set the instance name and password. The request parameters are configured as follows:
+   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, and allocate a public IP address and set an instance name and password. The relevant request parameters are configured as follows:
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", //Set the image ID.
-   * InstanceType:"ecs.g7.large", //Set the instance type.
-   * SecurityGroupId:"sg-bp150uqocpf9jj70****", //Set the security group ID.
-   * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", //Set the vSwitch ID.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", // Set the image ID.
+   * InstanceType:"ecs.g7.large", // Set the instance type.
+   * SecurityGroupId:"sg-bp150uqocpf9jj70****", // Set the security group ID.
+   * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", // Set the vSwitch ID.
    * SystemDisk:{
-   *   Category:"cloud_essd", //Set the system disk category to enterprise SSD.
-   *   Size:40, //Set the system disk size to 40 GiB.
+   *   Category:"cloud_essd", // Set the system disk category to ESSD.
+   *   Size:40, // Set the system disk size to 40 GiB.
    * },
    * DataDisk:[
    *   {
-   *     Category:"cloud_essd", //Set the data disk category to enterprise SSD.
-   *     Size:100, //Set the data disk size to 100 GiB.
+   *     Category:"cloud_essd", // Set the data disk category to ESSD.
+   *     Size:100, // Set the data disk size to 100 GiB.
    *   }
    * ],
-   * HostName:"ECS-test", //Set the hostname.
-   * Password:"ECS@test1234", //Set the logon password.
-   * InternetMaxBandwidthOut:10 //Set the outbound public bandwidth to 10 Mbit/s.
+   * HostName:"ECS-test", // Set the instance hostname.
+   * Password:"ECS@test1234", // Set the instance logon password.
+   * InternetMaxBandwidthOut:10 // Set the outbound public bandwidth to 10 Mbit/s.
    * ```
    * Based on the preceding configurations, create instances of different types:
    * <details>
    * <summary>Example: Create five subscription instances with auto-renewal enabled</summary>
    * ```
-   * Amount:5, //Set the number spot instances to 5.
-   * InstanceChargeType:"PrePaid", //Set the billing method to subscription.
-   * PeriodUnit:"Month", //Set the billing cycle unit to Month.
-   * Period:1, //Set the billing cycle to 1 month.
-   * AutoRenew:true, //Enable auto-renewal.
-   * AutoRenewPeriod:1 //Set the auto-renewal cycle to 1 month.
+   * Amount:5, // Set the number of instances to 5.
+   * InstanceChargeType:"PrePaid", // Set the billing method to subscription.
+   * PeriodUnit:"Month", // Set the billing cycle unit to Month.
+   * Period:1, // Set the billing cycle to 1 month.
+   * AutoRenew:true, // Enable auto-renewal.
+   * AutoRenewPeriod:1 // Set the auto-renewal cycle to 1 month.
    * ```
    * </details>
    * <details>
    * <summary>Example: Create 10 pay-as-you-go instances</summary>
    * ```
-   * Amount:10, //Set the number spot instances to 10.
-   * InstanceChargeType:"PostPaid", //Set the billing method to pay-as-you-go.
-   * SpotStrategy:"NoSpot" //Default value. Normal pay-as-you-go instance.
+   * Amount:10, // Set the number of instances to 10.
+   * InstanceChargeType:"PostPaid", // Set the billing method to pay-as-you-go.
+   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instances.
    * ```
    * </details>
    * <details>
-   * <summary>Example: Create 20 preemptible instances and configure the bidding policy and protection period</summary>
+   * <summary>Example: Create 20 spot instances and configure the bidding policy and protection period</summary>
    * ```
-   * Amount:20, //Set the number spot instances to 20.
+   * Amount:20, // Set the number of instances to 20.
    * InstanceChargeType:"PostPaid",
-   * SpotStrategy:"SpotAsPriceGo", //Set the bidding policy to SpotAsPriceGo, which means the system automatically places bids based on the marketplace price.
-   * SpotDuration:1 //Set the protection period to 1 hour.
+   * SpotStrategy:"SpotAsPriceGo", // Set the bidding policy for spot instances to automatically bid based on the marketplace price.
+   * SpotDuration:1 // Set the protection period of the spot instances to 1 hour.
    * ```
    * </details>
-   * Assume that you have created a launch template by invoke [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) and want to use the template to create ECS instances in the China (Hangzhou) region. Example:
+   * Assume that you have created a launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
    * <details>
    * <summary>Example: Create 10 ECS instances based on a launch template</summary>
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * Amount:10, //Set the number spot instances to 10.
-   * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" //Set the launch template ID.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * Amount:10, // Set the number of instances to 10.
+   * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" // Set the launch template ID.
    * ```
    * </details>
-   * >Notice: If both instance parameter and template parameter are specified, the instance parameter take precedence. For example, if the billing method in the template is subscription but `InstanceChargeType` is set to `PostPaid`, a pay-as-you-go instance is created.</notice>
+   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, the created instances are pay-as-you-go instances.</notice>
    * <details>
-   * <summary>Example: Create one instance by using a full image (a full instance image that includes the system disk and data disks)</summary>
+   * <summary>Example: Create one instance by using a full image (a full image that includes both the system disk and data disks)</summary>
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * ImageId = m-bp13ohd32cvzpq9e****, //Custom image ID
-   * InstanceType = ecs.u1-c1m1.large, //Instance type
-   * SecurityGroupId = sg-bp10jztp6b0sdsyl****, //Security group ID
-   * VSwitchId = vsw-bp19wo63nleroq22g****, //vSwitch ID
-   * SystemDisk.Size = 50, //Set the size of the system disk included in the full image.
-   * SystemDisk.Category = cloud_auto, //Set the category of the system disk included in the full image.
-   * DataDisk.1.Device = /dev/xvdb, //Set the attach point of the data disk included in the full image.
-   * DataDisk.1.Size = 50, //Set the size of the data disk included in the full image.
-   * DataDisk.1.Category = cloud_essd, //Set the category of the data disk included in the full image.
-   * DataDisk.2.Device = /dev/xvdc, //Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
-   * DataDisk.2.Size = 70, //Set the size of the new data disk.
-   * DataDisk.2.Category = cloud_auto, //Set the category of the new data disk.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * ImageId = m-bp13ohd32cvzpq9e****, // Custom image ID
+   * InstanceType = ecs.u1-c1m1.large, // Instance type
+   * SecurityGroupId = sg-bp10jztp6b0sdsyl****, // Security group ID
+   * VSwitchId = vsw-bp19wo63nleroq22g****, // vSwitch ID
+   * SystemDisk.Size = 50, // Set the size of the system disk included in the full image.
+   * SystemDisk.Category = cloud_auto, // Set the category of the system disk included in the full image.
+   * DataDisk.1.Device = /dev/xvdb, // Set the attach point of the data disk included in the full image.
+   * DataDisk.1.Size = 50, // Set the size of the data disk included in the full image.
+   * DataDisk.1.Category = cloud_essd, // Set the category of the data disk included in the full image.
+   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
+   * DataDisk.2.Size = 70, // Set the size of the new data disk.
+   * DataDisk.2.Category = cloud_auto, // Set the category of the new data disk.
    * ```
    * </details>
    * 
@@ -34978,108 +34996,108 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates ECS instances in a batch, supports automatic startup, allocates Internet IP addresses, and configures automatic release time Settings.
+   * Creates multiple ECS instances in a batch. This operation supports automatic startup, public IP address allocation, and automatic release time configuration.
    * 
    * @remarks
    * <props="china">
-   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS before you call this operation.
-   * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS before you call this operation.
-   * This operation is asynchronous. After a create instance request is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is Running, the instances are created and started.
+   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).
+   * <props="intl">Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
+   * This operation is asynchronous. After a request to create instances is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. If the returned status is Running, the instances are created and started.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends a SystemFailure.Delete event. You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether a creation failure event exists. For more information, see [System events for instance creation failures](https://help.aliyun.com/document_detail/2545990.html).
-   * - Make sure that the total number of instances or the total number of vCPUs for all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
+   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
+   * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
+   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
-   * - You can create up to 100 instances in a single request. To create more than 100 instances, we recommend that you send multiple requests in batches or concurrently invoke.
-   * - If the `InternetMaxBandwidthOut` parameter is set to a value greater than 0, an Internet IP address is automatically allocated to the instance.
-   * > In a single region, the sum of peak public bandwidths of all instances that use the pay-by-bandwidth billing method under a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * - A single request can create up to 100 instances. To create more than 100 instances, we recommend that you invoke multiple requests in batches or concurrently.
+   * - If the value of the `InternetMaxBandwidthOut` parameter is greater than 0, a public IP address is automatically allocated to the instance.
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * ### Best practices
-   * - **Testing**: Use the Settings `DryRun=true` to send a dry run request.
-   * - **Releasing instances**: Set the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) for manual release.
-   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances created in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
-   * - **Launch templates**: Launch templates save you the trouble of specifying a large number of configuration parameters each time you create an instance. You can invoke [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the template.
-   * - **shutdown hyper-threading**: In memory-intensive scenarios, you can set `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory-to-vCPU ratio.
-   * - **Enabling jumbo frames**: Specify `NetworkOptions.EnableJumboFrame=true` to enable the `Jumbo frame` attribute during creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * - **Testing scenarios**: You can use the setting `DryRun=true` to send a dry run request.
+   * - **Releasing instances**: You can use the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release.
+   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances launched in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * - **Launch templates**: Instance launch templates save you the trouble of entering a large number of configuration parameters each time you create an instance. You can invoke the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the launch template.
+   * - **Disabling hyper-threading**: In memory-intensive business scenarios, you can use the setting `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory ratio.
+   * - **Enabling jumbo frames**: You can specify `NetworkOptions.EnableJumboFrame=true` to enable the jumbo frame attribute during instance creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
    * ## Sample requests
-   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, allocate an Internet IP address, and set the instance name and password. The request parameters are configured as follows:
+   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, and allocate a public IP address and set an instance name and password. The relevant request parameters are configured as follows:
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", //Set the image ID.
-   * InstanceType:"ecs.g7.large", //Set the instance type.
-   * SecurityGroupId:"sg-bp150uqocpf9jj70****", //Set the security group ID.
-   * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", //Set the vSwitch ID.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", // Set the image ID.
+   * InstanceType:"ecs.g7.large", // Set the instance type.
+   * SecurityGroupId:"sg-bp150uqocpf9jj70****", // Set the security group ID.
+   * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", // Set the vSwitch ID.
    * SystemDisk:{
-   *   Category:"cloud_essd", //Set the system disk category to enterprise SSD.
-   *   Size:40, //Set the system disk size to 40 GiB.
+   *   Category:"cloud_essd", // Set the system disk category to ESSD.
+   *   Size:40, // Set the system disk size to 40 GiB.
    * },
    * DataDisk:[
    *   {
-   *     Category:"cloud_essd", //Set the data disk category to enterprise SSD.
-   *     Size:100, //Set the data disk size to 100 GiB.
+   *     Category:"cloud_essd", // Set the data disk category to ESSD.
+   *     Size:100, // Set the data disk size to 100 GiB.
    *   }
    * ],
-   * HostName:"ECS-test", //Set the hostname.
-   * Password:"ECS@test1234", //Set the logon password.
-   * InternetMaxBandwidthOut:10 //Set the outbound public bandwidth to 10 Mbit/s.
+   * HostName:"ECS-test", // Set the instance hostname.
+   * Password:"ECS@test1234", // Set the instance logon password.
+   * InternetMaxBandwidthOut:10 // Set the outbound public bandwidth to 10 Mbit/s.
    * ```
    * Based on the preceding configurations, create instances of different types:
    * <details>
    * <summary>Example: Create five subscription instances with auto-renewal enabled</summary>
    * ```
-   * Amount:5, //Set the number spot instances to 5.
-   * InstanceChargeType:"PrePaid", //Set the billing method to subscription.
-   * PeriodUnit:"Month", //Set the billing cycle unit to Month.
-   * Period:1, //Set the billing cycle to 1 month.
-   * AutoRenew:true, //Enable auto-renewal.
-   * AutoRenewPeriod:1 //Set the auto-renewal cycle to 1 month.
+   * Amount:5, // Set the number of instances to 5.
+   * InstanceChargeType:"PrePaid", // Set the billing method to subscription.
+   * PeriodUnit:"Month", // Set the billing cycle unit to Month.
+   * Period:1, // Set the billing cycle to 1 month.
+   * AutoRenew:true, // Enable auto-renewal.
+   * AutoRenewPeriod:1 // Set the auto-renewal cycle to 1 month.
    * ```
    * </details>
    * <details>
    * <summary>Example: Create 10 pay-as-you-go instances</summary>
    * ```
-   * Amount:10, //Set the number spot instances to 10.
-   * InstanceChargeType:"PostPaid", //Set the billing method to pay-as-you-go.
-   * SpotStrategy:"NoSpot" //Default value. Normal pay-as-you-go instance.
+   * Amount:10, // Set the number of instances to 10.
+   * InstanceChargeType:"PostPaid", // Set the billing method to pay-as-you-go.
+   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instances.
    * ```
    * </details>
    * <details>
-   * <summary>Example: Create 20 preemptible instances and configure the bidding policy and protection period</summary>
+   * <summary>Example: Create 20 spot instances and configure the bidding policy and protection period</summary>
    * ```
-   * Amount:20, //Set the number spot instances to 20.
+   * Amount:20, // Set the number of instances to 20.
    * InstanceChargeType:"PostPaid",
-   * SpotStrategy:"SpotAsPriceGo", //Set the bidding policy to SpotAsPriceGo, which means the system automatically places bids based on the marketplace price.
-   * SpotDuration:1 //Set the protection period to 1 hour.
+   * SpotStrategy:"SpotAsPriceGo", // Set the bidding policy for spot instances to automatically bid based on the marketplace price.
+   * SpotDuration:1 // Set the protection period of the spot instances to 1 hour.
    * ```
    * </details>
-   * Assume that you have created a launch template by invoke [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) and want to use the template to create ECS instances in the China (Hangzhou) region. Example:
+   * Assume that you have created a launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
    * <details>
    * <summary>Example: Create 10 ECS instances based on a launch template</summary>
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * Amount:10, //Set the number spot instances to 10.
-   * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" //Set the launch template ID.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * Amount:10, // Set the number of instances to 10.
+   * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" // Set the launch template ID.
    * ```
    * </details>
-   * >Notice: If both instance parameter and template parameter are specified, the instance parameter take precedence. For example, if the billing method in the template is subscription but `InstanceChargeType` is set to `PostPaid`, a pay-as-you-go instance is created.</notice>
+   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, the created instances are pay-as-you-go instances.</notice>
    * <details>
-   * <summary>Example: Create one instance by using a full image (a full instance image that includes the system disk and data disks)</summary>
+   * <summary>Example: Create one instance by using a full image (a full image that includes both the system disk and data disks)</summary>
    * ```
-   * RegionId:"cn-hangzhou", //Set the region to China (Hangzhou).
-   * ImageId = m-bp13ohd32cvzpq9e****, //Custom image ID
-   * InstanceType = ecs.u1-c1m1.large, //Instance type
-   * SecurityGroupId = sg-bp10jztp6b0sdsyl****, //Security group ID
-   * VSwitchId = vsw-bp19wo63nleroq22g****, //vSwitch ID
-   * SystemDisk.Size = 50, //Set the size of the system disk included in the full image.
-   * SystemDisk.Category = cloud_auto, //Set the category of the system disk included in the full image.
-   * DataDisk.1.Device = /dev/xvdb, //Set the attach point of the data disk included in the full image.
-   * DataDisk.1.Size = 50, //Set the size of the data disk included in the full image.
-   * DataDisk.1.Category = cloud_essd, //Set the category of the data disk included in the full image.
-   * DataDisk.2.Device = /dev/xvdc, //Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
-   * DataDisk.2.Size = 70, //Set the size of the new data disk.
-   * DataDisk.2.Category = cloud_auto, //Set the category of the new data disk.
+   * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
+   * ImageId = m-bp13ohd32cvzpq9e****, // Custom image ID
+   * InstanceType = ecs.u1-c1m1.large, // Instance type
+   * SecurityGroupId = sg-bp10jztp6b0sdsyl****, // Security group ID
+   * VSwitchId = vsw-bp19wo63nleroq22g****, // vSwitch ID
+   * SystemDisk.Size = 50, // Set the size of the system disk included in the full image.
+   * SystemDisk.Category = cloud_auto, // Set the category of the system disk included in the full image.
+   * DataDisk.1.Device = /dev/xvdb, // Set the attach point of the data disk included in the full image.
+   * DataDisk.1.Size = 50, // Set the size of the data disk included in the full image.
+   * DataDisk.1.Category = cloud_essd, // Set the category of the data disk included in the full image.
+   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
+   * DataDisk.2.Size = 70, // Set the size of the new data disk.
+   * DataDisk.2.Category = cloud_auto, // Set the category of the new data disk.
    * ```
    * </details>
    * 
@@ -35294,10 +35312,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes an image build task based on an image template.
+   * Executes an image build task by using an image template.
    * 
    * @remarks
-   * - After an image template is created, you must call this operation to execute an image build task. The system builds, distributes, and creates a shared image based on the parameters configured in the image template.
+   * - After an image template is created, you must call this operation to execute the image build task. The system builds, distributes, and creates shared images based on the parameters configured in the image template.
    * - Only one image build task can be executed for the same image template at a time. You can call the CancelImagePipelineExecution operation multiple times concurrently to cancel image build tasks. Canceling an image build task does not interfere with other image build tasks.
    * - When you execute an image build template, multiple intermediate instances are created to assist in building the image. Intermediate instances are pay-as-you-go ECS instances and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * 
@@ -35366,10 +35384,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes an image build task based on an image template.
+   * Executes an image build task by using an image template.
    * 
    * @remarks
-   * - After an image template is created, you must call this operation to execute an image build task. The system builds, distributes, and creates a shared image based on the parameters configured in the image template.
+   * - After an image template is created, you must call this operation to execute the image build task. The system builds, distributes, and creates shared images based on the parameters configured in the image template.
    * - Only one image build task can be executed for the same image template at a time. You can call the CancelImagePipelineExecution operation multiple times concurrently to cancel image build tasks. Canceling an image build task does not interfere with other image build tasks.
    * - When you execute an image build template, multiple intermediate instances are created to assist in building the image. Intermediate instances are pay-as-you-go ECS instances and incur fees. For more information, see [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * 
@@ -35382,14 +35400,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an ECS instance. You can start an instance by specifying the instance ID and optionally setting parameters such as InitLocalDisk.
+   * Starts an Elastic Compute Service (ECS) instance. You can specify ECS instance ID and configure parameters such as InitLocalDisk as needed to start ECS instance.
    * 
    * @remarks
-   * This is an asynchronous operation. The instance is not started immediately after a successful call. The instance first enters the Starting state. Call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the instance is started.
+   * This operation is asynchronous. The instance is not started immediately. After a successful call, the instance enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Running`, the instance is started.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [China site (Impacts of resource security locks on API calls)](https://help.aliyun.com/document_detail/25695.html).
+   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [Impacts of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * - The ECS instance must be in the **Stopped** (`Stopped`) state.
-   * - Instances in economical mode may fail to start due to insufficient inventory.
+   * - In economical mode, the instance may fail to start due to insufficient resources.
    * 
    * @param request - StartInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35444,14 +35462,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an ECS instance. You can start an instance by specifying the instance ID and optionally setting parameters such as InitLocalDisk.
+   * Starts an Elastic Compute Service (ECS) instance. You can specify ECS instance ID and configure parameters such as InitLocalDisk as needed to start ECS instance.
    * 
    * @remarks
-   * This is an asynchronous operation. The instance is not started immediately after a successful call. The instance first enters the Starting state. Call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the instance is started.
+   * This operation is asynchronous. The instance is not started immediately. After a successful call, the instance enters the Starting state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Running`, the instance is started.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [China site (Impacts of resource security locks on API calls)](https://help.aliyun.com/document_detail/25695.html).
+   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [Impacts of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * - The ECS instance must be in the **Stopped** (`Stopped`) state.
-   * - Instances in economical mode may fail to start due to insufficient inventory.
+   * - In economical mode, the instance may fail to start due to insufficient resources.
    * 
    * @param request - StartInstanceRequest
    * @returns StartInstanceResponse
@@ -35462,14 +35480,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts multiple ECS instances in a batch. You can specify parameters to select different batch operation modes for flexible startup.
+   * Starts multiple Elastic Compute Service (ECS) instances in batches and allows you to specify parameters to select different batch operation modes for flexible startup.
    * 
    * @remarks
-   * This is an asynchronous operation. Instance startup is not immediate. After you invoke the operation, the instances enter the Starting state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the instances are started.
+   * This operation is asynchronous. The instances are not started immediately. After a successful call, the instances enter the **Starting** state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Running`, the instances are started.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be started by invoking this operation. For more information, see [Impacts of security lock on API operations](https://help.aliyun.com/document_detail/25695.html).
-   * - The ECS instances must be in the **Stopped** (`Stopped`) state.
-   * - Starting instances in economical mode may fail because of insufficient resources.
+   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [Impacts of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - The ECS instances must be in the **Stopped** state.
+   * - In economical mode, the startup may fail due to insufficient resources.
    * 
    * @param request - StartInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35528,14 +35546,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts multiple ECS instances in a batch. You can specify parameters to select different batch operation modes for flexible startup.
+   * Starts multiple Elastic Compute Service (ECS) instances in batches and allows you to specify parameters to select different batch operation modes for flexible startup.
    * 
    * @remarks
-   * This is an asynchronous operation. Instance startup is not immediate. After you invoke the operation, the instances enter the Starting state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Running`, the instances are started.
+   * This operation is asynchronous. The instances are not started immediately. After a successful call, the instances enter the **Starting** state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Running`, the instances are started.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be started by invoking this operation. For more information, see [Impacts of security lock on API operations](https://help.aliyun.com/document_detail/25695.html).
-   * - The ECS instances must be in the **Stopped** (`Stopped`) state.
-   * - Starting instances in economical mode may fail because of insufficient resources.
+   * - Instances that are locked for security reasons cannot be started by calling this operation. For more information, see [Impacts of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - The ECS instances must be in the **Stopped** state.
+   * - In economical mode, the startup may fail due to insufficient resources.
    * 
    * @param request - StartInstancesRequest
    * @returns StartInstancesResponse
@@ -35546,22 +35564,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes StartTerminalSession to create a session based on the session management feature. You can establish a WebSocket session with an ECS instance by specifying the instance ID and establish a remote connection to the instance by using the WebSocket URL returned in the response.
+   * Invokes StartTerminalSession to create a session based on the session management feature. You can establish a WebSocket session with an ECS instance by specifying the instance ID and establish a remote connection to the ECS instance by using the WebSocket URL returned in the response.
    * 
    * @remarks
    * ## Operation description
    * When you customize a remote connection client by using code, you can invoke this operation to obtain the WebSocket URL for a remote connection to an ECS instance. Take note of the following items when you invoke this operation:
    * - The specified ECS instance must be in the Running state.
-   * - Cloud Assistant Agent must be installed on the specified ECS instance. You can invoke [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) to query whether Cloud Assistant Agent is installed on the ECS instance and query the version number of Cloud Assistant Agent.
-   *     - If Cloud Assistant Agent is not installed on your ECS instance, invoke [InstallCloudAssistant](https://help.aliyun.com/document_detail/85916.html) to install it.
-   *     - The session management feature is supported only when the version of Cloud Assistant Agent is later than the following versions. To upgrade Cloud Assistant Agent, see [Upgrade or disable the upgrade of Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+   * - The Cloud Assistant agent must be installed on the specified ECS instance. You can invoke [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) to query whether the Cloud Assistant agent is installed on the ECS instance and query the version number of the Cloud Assistant agent.
+   *     - If the Cloud Assistant agent is not installed on your ECS instance, invoke [InstallCloudAssistant](https://help.aliyun.com/document_detail/85916.html) to install it.
+   *     - The Cloud Assistant agent must be of a version later than the following versions to support the session management feature. To upgrade the Cloud Assistant agent, see [Upgrade or disable the upgrade of the Cloud Assistant agent](https://help.aliyun.com/document_detail/134383.html).
    *         - Linux operating system: 2.2.3.256
    *         - Windows operating system: 2.1.3.256
    * - After this operation is successfully invoked, the WebSocket URL is valid for 10 minutes.
-   * - If no data is transmitted within 3 minutes after the session is established, Cloud Assistant initiates a connection shutdown.
-   * - In the same region, the number of created and active sessions cannot exceed 100, the number of connected sessions for a single ECS instance cannot exceed 20, and the bandwidth limit for a single session connection is 200 Kbit/s.
-   * - The port forwarding feature supports only TCP port forwarding and does not support UDP.
-   * - To permanently perform a session shutdown and invalidate the WebSocket URL, invoke the EndTerminalSession operation.
+   * - If no data is transmitted within 3 minutes after a session is established, Cloud Assistant will shutdown the connection.
+   * - In the same region, the number of created and active sessions cannot exceed 100, the number of sessions in the connected state for a single ECS instance cannot exceed 20, and the bandwidth limit for a single session connection is 200 Kbit/s.
+   * - The port forwarding feature only supports TCP port forwarding and does not support UDP.
+   * - To permanently shutdown a session and invalidate the WebSocket URL, invoke the EndTerminalSession operation.
    * 
    * @param tmpReq - StartTerminalSessionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35654,22 +35672,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes StartTerminalSession to create a session based on the session management feature. You can establish a WebSocket session with an ECS instance by specifying the instance ID and establish a remote connection to the instance by using the WebSocket URL returned in the response.
+   * Invokes StartTerminalSession to create a session based on the session management feature. You can establish a WebSocket session with an ECS instance by specifying the instance ID and establish a remote connection to the ECS instance by using the WebSocket URL returned in the response.
    * 
    * @remarks
    * ## Operation description
    * When you customize a remote connection client by using code, you can invoke this operation to obtain the WebSocket URL for a remote connection to an ECS instance. Take note of the following items when you invoke this operation:
    * - The specified ECS instance must be in the Running state.
-   * - Cloud Assistant Agent must be installed on the specified ECS instance. You can invoke [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) to query whether Cloud Assistant Agent is installed on the ECS instance and query the version number of Cloud Assistant Agent.
-   *     - If Cloud Assistant Agent is not installed on your ECS instance, invoke [InstallCloudAssistant](https://help.aliyun.com/document_detail/85916.html) to install it.
-   *     - The session management feature is supported only when the version of Cloud Assistant Agent is later than the following versions. To upgrade Cloud Assistant Agent, see [Upgrade or disable the upgrade of Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+   * - The Cloud Assistant agent must be installed on the specified ECS instance. You can invoke [DescribeCloudAssistantStatus](https://help.aliyun.com/document_detail/87346.html) to query whether the Cloud Assistant agent is installed on the ECS instance and query the version number of the Cloud Assistant agent.
+   *     - If the Cloud Assistant agent is not installed on your ECS instance, invoke [InstallCloudAssistant](https://help.aliyun.com/document_detail/85916.html) to install it.
+   *     - The Cloud Assistant agent must be of a version later than the following versions to support the session management feature. To upgrade the Cloud Assistant agent, see [Upgrade or disable the upgrade of the Cloud Assistant agent](https://help.aliyun.com/document_detail/134383.html).
    *         - Linux operating system: 2.2.3.256
    *         - Windows operating system: 2.1.3.256
    * - After this operation is successfully invoked, the WebSocket URL is valid for 10 minutes.
-   * - If no data is transmitted within 3 minutes after the session is established, Cloud Assistant initiates a connection shutdown.
-   * - In the same region, the number of created and active sessions cannot exceed 100, the number of connected sessions for a single ECS instance cannot exceed 20, and the bandwidth limit for a single session connection is 200 Kbit/s.
-   * - The port forwarding feature supports only TCP port forwarding and does not support UDP.
-   * - To permanently perform a session shutdown and invalidate the WebSocket URL, invoke the EndTerminalSession operation.
+   * - If no data is transmitted within 3 minutes after a session is established, Cloud Assistant will shutdown the connection.
+   * - In the same region, the number of created and active sessions cannot exceed 100, the number of sessions in the connected state for a single ECS instance cannot exceed 20, and the bandwidth limit for a single session connection is 200 Kbit/s.
+   * - The port forwarding feature only supports TCP port forwarding and does not support UDP.
+   * - To permanently shutdown a session and invalidate the WebSocket URL, invoke the EndTerminalSession operation.
    * 
    * @param request - StartTerminalSessionRequest
    * @returns StartTerminalSessionResponse
@@ -35680,13 +35698,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops an ECS instance. You can choose different shutdown methods, stop modes, and batch operation modes to stop the instance.
+   * Stops an ECS instance. You can specify different stop methods, stop modes, and batch operation modes.
    * 
    * @remarks
-   * This operation is asynchronous. The instance is not stopped immediately. After a successful call, the instance first enters the Stopping state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Stopped`, the instance is stopped successfully.
+   * This operation is asynchronous. The instance is not stopped immediately. After a successful invocation, the instance enters the Stopping state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is `Stopped`, the instance is stopped successfully.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be stopped by invoking this operation. For more information, see [Effects of resource security lock on API calls](https://help.aliyun.com/document_detail/25695.html).
-   * - After you enable the economical mode for instances in a VPC, you can configure `StoppedMode=KeepCharging` in Settings to enable the standard stop mode. After the ECS instance is stopped, billing continues, and the ECS instance type inventory and Internet IP address are retained.
+   * - Instances that are locked for security reasons cannot be stopped by invoking this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - After you enable the economical mode for instances in a VPC, you can set `StoppedMode` to `KeepCharging` to enable the standard stop mode. In this mode, billing continues for the ECS instance after it is stopped, and the ECS instance type inventory and Internet IP address are reserved for you.
    * 
    * @param request - StopInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35753,13 +35771,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops an ECS instance. You can choose different shutdown methods, stop modes, and batch operation modes to stop the instance.
+   * Stops an ECS instance. You can specify different stop methods, stop modes, and batch operation modes.
    * 
    * @remarks
-   * This operation is asynchronous. The instance is not stopped immediately. After a successful call, the instance first enters the Stopping state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. When the returned status is `Stopped`, the instance is stopped successfully.
+   * This operation is asynchronous. The instance is not stopped immediately. After a successful invocation, the instance enters the Stopping state. You can invoke [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is `Stopped`, the instance is stopped successfully.
    * ### Before you begin
-   * - Instances that are locked for security reasons cannot be stopped by invoking this operation. For more information, see [Effects of resource security lock on API calls](https://help.aliyun.com/document_detail/25695.html).
-   * - After you enable the economical mode for instances in a VPC, you can configure `StoppedMode=KeepCharging` in Settings to enable the standard stop mode. After the ECS instance is stopped, billing continues, and the ECS instance type inventory and Internet IP address are retained.
+   * - Instances that are locked for security reasons cannot be stopped by invoking this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
+   * - After you enable the economical mode for instances in a VPC, you can set `StoppedMode` to `KeepCharging` to enable the standard stop mode. In this mode, billing continues for the ECS instance after it is stopped, and the ECS instance type inventory and Internet IP address are reserved for you.
    * 
    * @param request - StopInstanceRequest
    * @returns StopInstanceResponse
@@ -35770,12 +35788,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops one or more ECS instances and allows you to specify different stop methods, stop modes, and batch operation modes.
+   * Stops one or more Elastic Compute Service (ECS) instances. This operation supports different stop modes and batch operation modes.
    * 
    * @remarks
-   * This operation is asynchronous. The instances are not stopped immediately. After a successful call, the instances enter the Stopping state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is `Stopped`, the instances are successfully stopped.
+   * This operation is asynchronous. The instance is not stopped immediately after a successful call. Instead, the instance enters the Stopping state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Stopped`, the instance is stopped.
    * ### Before you begin
-   * - After an instance is stopped, it becomes unavailable. Make sure that stopping the instance does not affect your business. You can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) or [StartInstances](https://help.aliyun.com/document_detail/2679680.html) operation to start the instance.
+   * - After an instance is stopped, it becomes unavailable. Make sure that stopping the instance does not affect your business. You can call [StartInstance](https://help.aliyun.com/document_detail/2679679.html) or [StartInstances](https://help.aliyun.com/document_detail/2679680.html) to start the instance.
    * - Instances that are locked for security reasons cannot be stopped by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - StopInstancesRequest
@@ -35843,12 +35861,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Stops one or more ECS instances and allows you to specify different stop methods, stop modes, and batch operation modes.
+   * Stops one or more Elastic Compute Service (ECS) instances. This operation supports different stop modes and batch operation modes.
    * 
    * @remarks
-   * This operation is asynchronous. The instances are not stopped immediately. After a successful call, the instances enter the Stopping state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. When the returned status is `Stopped`, the instances are successfully stopped.
+   * This operation is asynchronous. The instance is not stopped immediately after a successful call. Instead, the instance enters the Stopping state. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to check the instance status. If the returned status is `Stopped`, the instance is stopped.
    * ### Before you begin
-   * - After an instance is stopped, it becomes unavailable. Make sure that stopping the instance does not affect your business. You can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) or [StartInstances](https://help.aliyun.com/document_detail/2679680.html) operation to start the instance.
+   * - After an instance is stopped, it becomes unavailable. Make sure that stopping the instance does not affect your business. You can call [StartInstance](https://help.aliyun.com/document_detail/2679679.html) or [StartInstances](https://help.aliyun.com/document_detail/2679680.html) to start the instance.
    * - Instances that are locked for security reasons cannot be stopped by calling this operation. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - StopInstancesRequest
@@ -35944,7 +35962,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
+   * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
    * 
    * @param request - TagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36007,7 +36025,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Operation description
-   * Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
+   * Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
    * 
    * @param request - TagResourcesRequest
    * @returns TagResourcesResponse
@@ -36168,12 +36186,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes one or more IPv6 addresses from an Elastic Network Interface (ENI).
+   * Unassigns one or more IPv6 addresses from an Elastic Network Interface (ENI).
    * 
    * @remarks
    * ## Operation description
-   * When you invoke this operation, take note of the following items:
-   * - The Elastic Network Interface (ENI) must be in the **Available** (Available) or **InUse** state.
+   * Take note of the following items when you invoke this operation:
+   * - The Elastic Network Interface (ENI) must be in the **active** (Available) or **InUse** state.
    * - When you manage the primary network interface controller (NIC), the ECS instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
    * 
    * @param request - UnassignIpv6AddressesRequest
@@ -36237,12 +36255,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes one or more IPv6 addresses from an Elastic Network Interface (ENI).
+   * Unassigns one or more IPv6 addresses from an Elastic Network Interface (ENI).
    * 
    * @remarks
    * ## Operation description
-   * When you invoke this operation, take note of the following items:
-   * - The Elastic Network Interface (ENI) must be in the **Available** (Available) or **InUse** state.
+   * Take note of the following items when you invoke this operation:
+   * - The Elastic Network Interface (ENI) must be in the **active** (Available) or **InUse** state.
    * - When you manage the primary network interface controller (NIC), the ECS instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
    * 
    * @param request - UnassignIpv6AddressesRequest
@@ -36254,12 +36272,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes one or more secondary private IP addresses from an elastic network interface (ENI).
+   * Removes one or more secondary private IP addresses from an Elastic Network Interface (ENI).
    * 
    * @remarks
    * ## Operation description
-   * - Only an Elastic Network Interface (ENI) (network interface controller (NIC)) in the **Available** or **InUse** state is supported.
-   * - When you manage a primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
+   * - Only Elastic Network Interface (ENI) resources in the **Available** or **InUse** state are supported.
+   * - When you perform operations on a primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
    * 
    * @param request - UnassignPrivateIpAddressesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36322,12 +36340,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes one or more secondary private IP addresses from an elastic network interface (ENI).
+   * Removes one or more secondary private IP addresses from an Elastic Network Interface (ENI).
    * 
    * @remarks
    * ## Operation description
-   * - Only an Elastic Network Interface (ENI) (network interface controller (NIC)) in the **Available** or **InUse** state is supported.
-   * - When you manage a primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
+   * - Only Elastic Network Interface (ENI) resources in the **Available** or **InUse** state are supported.
+   * - When you perform operations on a primary network interface controller (NIC), the instance to which the network interface controller (NIC) is attached must be in the **Running** or **Stopped** state.
    * 
    * @param request - UnassignPrivateIpAddressesRequest
    * @returns UnassignPrivateIpAddressesResponse
@@ -36492,7 +36510,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unlocks a snapshot that is locked in compliance mode and is still within the cooling-off period. If the snapshot is locked in compliance mode and the cooling-off period has ended, it cannot be unlocked.
+   * Unlocks a snapshot that is locked in compliance mode and is still within the cooling-off period. If a snapshot is locked in compliance mode and the cooling-off period has ended, it cannot be unlocked.
    * 
    * @param request - UnlockSnapshotRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36551,7 +36569,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Unlocks a snapshot that is locked in compliance mode and is still within the cooling-off period. If the snapshot is locked in compliance mode and the cooling-off period has ended, it cannot be unlocked.
+   * Unlocks a snapshot that is locked in compliance mode and is still within the cooling-off period. If a snapshot is locked in compliance mode and the cooling-off period has ended, it cannot be unlocked.
    * 
    * @param request - UnlockSnapshotRequest
    * @returns UnlockSnapshotResponse
@@ -36562,7 +36580,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from the specified Elastic Compute Service (ECS) resources. If a tag is not attached to any other resources after it is removed, the tag is automatically deleted.
+   * Removes tags from a specified list of Elastic Compute Service (ECS) resources. If a tag is not attached to any other resources after it is removed, the tag is automatically deleted.
    * 
    * @param request - UntagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -36629,7 +36647,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from the specified Elastic Compute Service (ECS) resources. If a tag is not attached to any other resources after it is removed, the tag is automatically deleted.
+   * Removes tags from a specified list of Elastic Compute Service (ECS) resources. If a tag is not attached to any other resources after it is removed, the tag is automatically deleted.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse

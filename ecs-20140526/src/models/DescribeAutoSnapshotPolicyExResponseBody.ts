@@ -260,7 +260,7 @@ export class DescribeAutoSnapshotPolicyExResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page when the returned automatic snapshot policy list is displayed in a paging manner.
+   * The number of entries per page when paging the returned automatic snapshot policy.
    * 
    * @example
    * 10
@@ -276,7 +276,7 @@ export class DescribeAutoSnapshotPolicyExResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of automatic snapshot policy records.
+   * The total number of the automatic snapshot policy.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSnapshotsRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter key used when querying resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query the resources created after the specified point in time.
+   * The filter key used to query resources. Set the value to `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query the resources created after the specified point in time.
    * 
    * @example
    * CreationStartTime
@@ -13,7 +13,7 @@ export class DescribeSnapshotsRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The filter value used when querying resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
+   * The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
    * 
    * @example
    * 2019-12-13T17:00Z
@@ -88,12 +88,12 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   filter?: DescribeSnapshotsRequestFilter[];
   /**
    * @remarks
-   * The snapshot category. Valid values:
-   * - Standard: Standard snapshot.
-   * - Flash: Local snapshot. This value will soon be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:
-   *   - If you used local snapshots before December 14, 2020, you can use this parameter normally.
+   * The category of the snapshot. Valid values:
+   * - Standard: standard snapshot
+   * - Flash: local snapshot. This parameter value will be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:
+   *   - If you used local snapshots before December 14, 2020, you can use this parameter.
    *   - If you did not use local snapshots before December 14, 2020, you cannot use this parameter.
-   * - archive: Archive snapshot.
+   * - archive: archive snapshot
    * 
    * 
    * 
@@ -113,10 +113,10 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   diskId?: string;
   /**
    * @remarks
-   * Specifies whether to only perform a dry run for this request.
+   * Specifies whether to perform a dry run. Valid values:
    * 
-   * - true: The system sends a check request without querying resources. The check items include whether the AccessKey pair is valid, the authorization of Resource Access Management (RAM) users, and whether required parameters are specified. If the check fails, the system returns an error. If the check succeeds, the system returns the error code DryRunOperation.
-   * - false (default): The system sends a normal request. If the request passes the check, the system returns an HTTP status code 2xx and queries resources.
+   * - true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, an error message is returned. If the check succeeds, the error code DryRunOperation is returned.
+   * - false (default): sends a Normal request. If the check succeeds, a 2xx HTTP status code is returned and resources are queried.
    * 
    * @example
    * false
@@ -132,7 +132,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   encrypted?: boolean;
   /**
    * @remarks
-   * The specified instance ID. This parameter specifies the instance whose disk snapshots you want to query.
+   * The instance ID. Specify this parameter to query the snapshots of the disks attached to the instance.
    * 
    * @example
    * i-bp67acfmxazb4p****
@@ -140,7 +140,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the KMS key that corresponds to the data disk.
+   * The ID of the Key Management Service (KMS) key used for the data disk.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -148,7 +148,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   KMSKeyId?: string;
   /**
    * @remarks
-   * The number of entries per page for a paged query. Maximum value: 100.
+   * The number of entries per page for paging. Maximum value: 100.
    * 
    * Default value: 10.
    * 
@@ -168,7 +168,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * > This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.
+   * > This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.
    * 
    * @example
    * 1
@@ -176,7 +176,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * > This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.
+   * > This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.
    * 
    * @example
    * 10
@@ -196,7 +196,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
    * @remarks
    * The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
    * 
-   * > Filtering by the default resource group is not supported.
+   * > You cannot use the default resource group for filtering.
    * 
    * @example
    * rg-bp67acfmxazb4p****
@@ -206,7 +206,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The snapshot IDs. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).
+   * The IDs of the snapshots. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).
    * 
    * @example
    * ["s-bp67acfmxazb4p****", "s-bp67acfmxazb5p****", … "s-bp67acfmxazb6p****"]
@@ -222,7 +222,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   snapshotLinkId?: string;
   /**
    * @remarks
-   * The snapshot name.
+   * The name of the snapshot.
    * 
    * @example
    * testSnapshotName
@@ -234,7 +234,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
    *          
    * - auto: The snapshot is automatically created.
    * - user: The snapshot is manually created.
-   * - all (default): All automatic creation types.
+   * - all: All automatic creation types. This is the default value.
    * 
    * @example
    * all
@@ -242,10 +242,10 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   snapshotType?: string;
   /**
    * @remarks
-   * The type of the source disk from which the snapshot is created. Valid values: 
+   * The type of the source disk. Valid values: 
    *      
-   * - system: System disk.
-   * - data: Data disk.
+   * - system: system disk
+   * - data: data disk
    * 
    * > The values are not case-sensitive.
    * 
@@ -255,12 +255,12 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   sourceDiskType?: string;
   /**
    * @remarks
-   * The snapshot status. Valid values: 
+   * The status of the snapshot. Valid values: 
    *          
    * - progressing: The snapshot is being created.
    * - accomplished: The snapshot is created.
    * - failed: The snapshot fails to be created.
-   * - all (default): All snapshot statuses.
+   * - all: All snapshot statuses. This is the default value.
    * 
    * @example
    * all
@@ -273,7 +273,7 @@ export class DescribeSnapshotsRequest extends $dara.Model {
   tag?: DescribeSnapshotsRequestTag[];
   /**
    * @remarks
-   * The usage of the snapshot. Valid values: 
+   * Specifies whether the snapshot is used to create an image or a disk. Valid values: 
    * 
    * - image: The snapshot is used to create a custom image.
    * - disk: The snapshot is used to create a disk.

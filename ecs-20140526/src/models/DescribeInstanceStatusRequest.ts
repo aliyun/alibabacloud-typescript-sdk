@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to which the ECS instances belong.
+   * The ID of the cluster to which the instance belongs.
    * 
-   * > This parameter is deprecated. We recommend that you do not use this parameter.
+   * >Notice: This parameter is deprecated. Do not use it.
    * 
    * @example
    * cls-bp67acfmxazb4p****
@@ -15,21 +15,21 @@ export class DescribeInstanceStatusRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The IDs of ECS instances. You can specify 1 to 100 instance IDs.
+   * The instance IDs. Array length: 1 to 100.
    * 
-   * Example: ["i-bp1j4i2jdf3owlhe\\*\\*\\*\\*", "i-bp1j4i2jdf3o1234\\*\\*\\*\\*"].
+   * Example: ["i-bp1j4i2jdf3owlhe****", "i-bp1j4i2jdf3o1234****"].
    * 
    * @example
-   * i-bp1j4i2jdf3owlhe****
+   * ["i-bp1j4i2jdf3owlhe****"]
    */
   instanceId?: string[];
   ownerAccount?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the instance status list.
    * 
-   * Pages start from page 1.
+   * Starting value: 1.
    * 
    * Default value: 1.
    * 
@@ -39,7 +39,7 @@ export class DescribeInstanceStatusRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 50.
+   * The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 50.
    * 
    * Default value: 10.
    * 
@@ -49,7 +49,7 @@ export class DescribeInstanceStatusRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the instances. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -61,7 +61,7 @@ export class DescribeInstanceStatusRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The zone ID of the instances. You can call the [DescribeZones](https://help.aliyun.com/document_detail/25610.html) operation to query the most recent zone list.
+   * The zone to which the instance belongs. You can call the [DescribeZones](https://help.aliyun.com/document_detail/25610.html) operation to query the most recent list of zones.
    * 
    * @example
    * cn-hangzhou-d

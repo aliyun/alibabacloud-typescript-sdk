@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class RebootInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The batch operation mode. Valid values:
+   * Specifies the batch operation mode. Valid values:
    * 
-   * - AllTogether: In this mode, a success message is returned if all instances are restarted. If any instance fails validation, all instances fail to restart and an error message is returned.
+   * - AllTogether: In this mode, if all instances are restarted successfully, a success message is returned. If any instance fails the verification, all instances fail to restart, and a failure message is returned.
    * 
-   * - SuccessFirst: In this mode, each instance is restarted separately. The response includes the operation result for each instance.
+   * - SuccessFirst: In this mode, each instance is restarted separately, and the returned result includes the operation result of each instance.
    * 
    * Default value: AllTogether.
    * 
@@ -19,12 +19,12 @@ export class RebootInstancesRequest extends $dara.Model {
   batchOptimization?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
+   * Specifies whether to only precheck this request. Valid values:
    * 
-   * - true: performs only a dry run without restarting the instance. The system checks the required parameters, request format, and instance status. If the check fails, the corresponding error is returned. If the check passes, `DRYRUN.SUCCESS` is returned.
-   * > If the BatchOptimization parameter is set to `SuccessFirst`, the dry run result for `DryRun=true` returns only `DRYRUN.SUCCESS`.
+   * - true: sends a check request and does not restart the instance. Check items include whether required parameters are specified, the request format, and the instance status. If the check fails, the corresponding error is returned. If the check succeeds, DRYRUN.SUCCESS is returned.
+   * > If the BatchOptimization parameter is set to SuccessFirst, the precheck result for DryRun=true only returns DRYRUN.SUCCESS.
    * 
-   * - false: performs a dry run and sends the request. After the check passes, the instance is restarted.
+   * - false: sends a normal request and directly restarts the instance after the check succeeds.
    * 
    * Default value: false.
    * 
@@ -34,11 +34,11 @@ export class RebootInstancesRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * Specifies whether to force restart the instance. Valid values:
+   * Specifies whether to force a restart. Valid values:
    * 
-   * -   true: forces a restart. This is equivalent to a power-off operation. Cached data that has not been written to storage devices is lost.
+   * - true: forces a restart. This is equivalent to a typical power-off operation. All cached data that is not written to the storage device is lost.
    * 
-   * -   false: performs a normal restart.
+   * - false: performs a normal restart.
    * 
    * Default value: false.
    * 
@@ -48,19 +48,19 @@ export class RebootInstancesRequest extends $dara.Model {
   forceReboot?: boolean;
   /**
    * @remarks
-   * The instance ID array. Array length: 1 to 100.
+   * The array of instance IDs. Array length: 1 to 100.
    * 
    * This parameter is required.
    * 
    * @example
-   * i-bp67acfmxazb4p****
+   * ["i-bp67acfmxazb4p****"]
    */
   instanceId?: string[];
   ownerAccount?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
    * 
    * This parameter is required.
    * 

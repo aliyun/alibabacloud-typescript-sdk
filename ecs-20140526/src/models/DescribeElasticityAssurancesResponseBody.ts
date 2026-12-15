@@ -364,7 +364,7 @@ export class DescribeElasticityAssurancesResponseBody extends $dara.Model {
   elasticityAssuranceSet?: DescribeElasticityAssurancesResponseBodyElasticityAssuranceSet;
   /**
    * @remarks
-   * The maximum number of entries per page for the elasticity assurance.
+   * The number of entries returned per page for the elasticity assurance query.
    * 
    * @example
    * 10
@@ -372,7 +372,7 @@ export class DescribeElasticityAssurancesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query.
+   * The pagination token for the next query of elasticity assurances.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -388,7 +388,7 @@ export class DescribeElasticityAssurancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries that match the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 1

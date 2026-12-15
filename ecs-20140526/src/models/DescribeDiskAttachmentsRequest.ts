@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiskAttachmentsRequest extends $dara.Model {
   /**
    * @remarks
-   * The disk ID.
+   * The cloud disk ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeDiskAttachmentsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.
+   * The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -32,7 +32,7 @@ export class DescribeDiskAttachmentsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID.
+   * The region ID of the cloud disk.
    * 
    * This parameter is required.
    * 

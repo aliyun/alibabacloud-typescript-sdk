@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteLaunchTemplateVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The version numbers of the template to be deleted.
+   * The version numbers of the launch template to delete.
    * 
    * This parameter is required.
    * 
    * @example
-   * 2
+   * [2]
    */
   deleteVersion?: number[];
   /**

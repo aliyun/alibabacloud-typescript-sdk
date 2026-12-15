@@ -216,7 +216,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+   * > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
    * 
    * @example
    * 1
@@ -224,7 +224,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+   * > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
    * 
    * @example
    * 10
@@ -243,7 +243,7 @@ export class DescribeSnapshotsResponseBody extends $dara.Model {
    * @remarks
    * The total number of snapshots.
    * 
-   * > When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.
+   * > When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.
    * 
    * @example
    * 1

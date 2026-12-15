@@ -7,7 +7,7 @@ export class RunInstancesRequestCpuOptions extends $dara.Model {
    * @remarks
    * The number of CPU cores.
    * 
-   * <props="china">Default value: see [Custom CPU options](https://help.aliyun.com/document_detail/145895.html).
+   * <props="china">Default value: see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
    * 
    * @example
    * 2
@@ -23,13 +23,13 @@ export class RunInstancesRequestCpuOptions extends $dara.Model {
   numa?: string;
   /**
    * @remarks
-   * The number of threads per core. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.
+   * The number of threads per core. The number of vCPUs of the ECS instance = the value of `CpuOptions.Core` × the value of `CpuOptions.ThreadsPerCore`.
    * 
-   * - CpuOptions.ThreadsPerCore=1 indicates that CPU hyper-threading is disabled.
+   * - `CpuOptions.ThreadsPerCore=1` indicates that CPU hyper-threading is disabled.
    * 
    * - Only specific instance types support configuring the number of CPU threads.
    * 
-   * <props="china">Valid values and default value: see [Custom CPU options](https://help.aliyun.com/document_detail/145895.html).
+   * <props="china">Valid values and default value: see [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
    * 
    * @example
    * 2
@@ -39,8 +39,8 @@ export class RunInstancesRequestCpuOptions extends $dara.Model {
    * @remarks
    * The CPU topology type of the instance. Valid values:
    * 
-   * - ContinuousCoreToHTMapping: When this value is selected, the hyper-threads of the same core in the CPU topology of the instance are continuous.
-   * - DiscreteCoreToHTMapping: When this value is selected, the hyper-threads of the same core in the instance are discrete.
+   * - ContinuousCoreToHTMapping: When `ContinuousCoreToHTMapping` is selected, the hyper-threads (HTs) of the same core in the CPU topology of the instance are continuous.
+   * - DiscreteCoreToHTMapping: When `DiscreteCoreToHTMapping` is selected, the HTs of the same core in the instance are discrete.
    * 
    * Default value: none.
    * 
@@ -90,7 +90,7 @@ export class RunInstancesRequestCpuOptions extends $dara.Model {
 export class RunInstancesRequestHibernationOptions extends $dara.Model {
   /**
    * @remarks
-   * >This parameter is in invitational preview and is not available for public use.
+   * > This parameter is in invitational preview and is not available for use.
    * 
    * @example
    * false
@@ -120,7 +120,7 @@ export class RunInstancesRequestHibernationOptions extends $dara.Model {
 export class RunInstancesRequestPrivatePoolOptions extends $dara.Model {
   /**
    * @remarks
-   * The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.
+   * The private pool ID, which is the elasticity assurance ID or capacity reservation ID.
    * 
    * @example
    * eap-bp67acfmxazb4****
@@ -128,17 +128,17 @@ export class RunInstancesRequestPrivatePoolOptions extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The private pool matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start an instance. Valid values:
+   * The private pool capacity option for instance startup. After the elasticity assurance or capacity reservation service takes effect, private pool capacity is generated for you to select when you start the instance. Valid values:
    * 
-   * - Open: open mode. The system automatically matches an open private pool. If no eligible private pool is available, the instance uses public pool resources to start. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
-   * - Target: specified mode. The instance uses the specified private pool to start. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.
-   * - None: no private pool mode. The instance does not use a private pool to start.
+   * - Open: Open mode. The system automatically matches the private pool capacity of the open type. If no eligible private pool capacity is available, the instance is started by using public pool resources. In this mode, you do not need to specify the `PrivatePoolOptions.Id` parameter.
+   * - Target: Specified mode. The instance is started by using the specified private pool capacity. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means the `PrivatePoolOptions.Id` parameter is required.
+   * - None: No private pool mode. The instance is started without using private pool capacity.
    * 
    * Default value: None.
    * 
-   * In any of the following scenarios, the private pool matching criteria for instance startup can only be set to None or left unspecified:
+   * In any of the following scenarios, the private pool capacity option for instance startup can only be set to `None` or left unspecified:
    * - Creating a spot instance.
-   * - Creating an ECS instance on a dedicated host.
+   * - Creating an ECS instance on a dedicated host (DDH).
    * 
    * @example
    * Open
@@ -172,9 +172,9 @@ export class RunInstancesRequestSchedulerOptions extends $dara.Model {
    * @remarks
    * The ID of the dedicated host cluster to which the ECS instance belongs. The system automatically selects a dedicated host from the specified dedicated host cluster to deploy the ECS instance.
    * 
-   * > This parameter takes effect only when Tenancy is set to host.
+   * > This parameter takes effect only when `Tenancy` is set to `host`.
    * 
-   * When you specify both a dedicated host (DedicatedHostId) and a dedicated host cluster (SchedulerOptions.DedicatedHostClusterId):
+   * When you specify both a dedicated host (`DedicatedHostId`) and a dedicated host cluster (`SchedulerOptions.DedicatedHostClusterId`):
    * - If the dedicated host belongs to the dedicated host cluster, the ECS instance is preferentially deployed on the specified dedicated host.
    * - If the dedicated host does not belong to the dedicated host cluster, the ECS instance fails to be created.
    * 
@@ -214,15 +214,15 @@ export class RunInstancesRequestSecurityOptions extends $dara.Model {
    * @remarks
    * The confidential computing mode. Valid value: Enclave.
    * 
-   * When this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter when you call RunInstances to use Enclave confidential computing. Note the following:
+   * When this parameter is set to Enclave, the ECS instance uses Enclave to build a confidential computing environment. Currently, only the c7, g7, and r7 instance families support specifying this parameter to use Enclave-based confidential computing when you call the `RunInstances` operation. Take note of the following items:
    * 
    * - The confidential computing feature is in invitational preview.
    * 
-   * - To create an ECS instance with Enclave confidential computing by calling API operations, you can only call RunInstances. CreateInstance does not support the SecurityOptions.ConfidentialComputingMode parameter.
+   * - When you create an ECS instance with Enclave-based confidential computing enabled by calling an API operation, you can only call the `RunInstances` operation. The `CreateInstance` operation does not support setting the `SecurityOptions.ConfidentialComputingMode` parameter.
    * 
-   * - Enclave confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, when you call this operation, if you set SecurityOptions.ConfidentialComputingMode=Enclave, the created ECS instance will have both the Enclave confidential computing mode and the trusted system enabled, regardless of whether you set SecurityOptions.TrustedSystemMode=vTPM.
+   * - Enclave-based confidential computing relies on the trusted system (vTPM). When you specify that an ECS instance uses Enclave to build a confidential computing environment, the trusted system is also enabled for the instance. Therefore, when you call this operation and set `SecurityOptions.ConfidentialComputingMode=Enclave`, the created ECS instance will have both the Enclave-based confidential computing mode and the trusted system enabled, regardless of whether you set `SecurityOptions.TrustedSystemMode=vTPM`.
    * 
-   * For more information about confidential computing, see [Use Enclave to build a confidential computing environment](https://help.aliyun.com/document_detail/203433.html).
+   * For more information about confidential computing, see [Build a confidential computing environment by using Enclave](https://help.aliyun.com/document_detail/203433.html).
    * 
    * @example
    * Enclave
@@ -236,11 +236,11 @@ export class RunInstancesRequestSecurityOptions extends $dara.Model {
    * - g7, c7, and r7.
    * - Security-enhanced instance families (g7t, c7t, and r7t).
    * 
-   * When you create an ECS instance of the preceding instance families, you must configure this parameter. Details:
+   * When you create ECS instances of the preceding instance families, you must set this parameter. Details:
    * 
-   * - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system during startup.
-   * - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unspecified. However, note that if the ECS instance you create uses the Enclave confidential computing mode (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.
-   * - To create a trusted ECS instance by calling API operations, you can only call RunInstances. CreateInstance does not support the SecurityOptions.TrustedSystemMode parameter.
+   * - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. The trusted verification is completed through the Alibaba Cloud trusted system when the instance starts.
+   * - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unset. However, note that if the created ECS instance uses the Enclave-based confidential computing mode (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the ECS instance.
+   * - When you create an ECS instance with the trusted system enabled by calling an API operation, you can only call the `RunInstances` operation. The `CreateInstance` operation does not support setting the `SecurityOptions.TrustedSystemMode` parameter.
    * > If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.
    * 
    * For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instances](https://help.aliyun.com/document_detail/201394.html).
@@ -297,21 +297,21 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   autoSnapshotPolicyId?: string;
   /**
    * @remarks
-   * The system disk category. Valid values:
+   * The category of the system disk. Valid values:
    * 
    * - cloud_efficiency: ultra disk.
    * - cloud_ssd: standard SSD.
-   * - cloud_essd: enterprise SSD.
+   * - cloud_essd: ESSD.
    * - cloud: basic disk.
    * - cloud_auto: ESSD AutoPL disk.
    * - cloud_essd_entry: ESSD Entry disk.
    * 
    * Default value description:
    * 
-   * - If InstanceType is a retired and non-I/O optimization instance type, the default value is `cloud`.
-   * - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, for instance types that only support `cloud_essd`, the default value will be changed from `cloud_efficiency` to `cloud_essd` PL0. For more details, see [Announcement](https://www.aliyun.com/notice/117844).
+   * - If the InstanceType parameter is set to a retired and non-I/O optimization instance type, the default value is `cloud`.
+   * - In other cases, the default value is `cloud_efficiency`. <props="china">After January 30, 2026, for instance types that only support cloud_essd, the default value is changed from cloud_efficiency to cloud_essd PL0. For more details, see [Announcement](https://www.aliyun.com/notice/117844).
    * 
-   * >The value of this parameter can be `cloud_essd_entry` only when the value of `InstanceType` is [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
+   * > This parameter can be set to `cloud_essd_entry` only when `InstanceType` is set to [u1, universal instance family](https://help.aliyun.com/document_detail/457079.html) (`ecs.u1`) or [e, economy instance family](https://help.aliyun.com/document_detail/108489.html) (`ecs.e`).
    * 
    * @example
    * cloud_ssd
@@ -327,7 +327,7 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The system disk name. The name must be 2 to 128 characters in length. It can contain letters and digits in Unicode, and can include colons (:), underscores (_), periods (.), and hyphens (-).
+   * The system disk name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese characters) and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
    * cloud_ssdSystem
@@ -335,14 +335,14 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   diskName?: string;
   /**
    * @remarks
-   * When creating an enterprise SSD as the system disk, Settings the performance level of the disk. Valid values:
+   * The performance level of the ESSD used as the system disk. Valid values:
    * 
-   * - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
-   * - PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.
-   * - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
-   * - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
+   * - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
+   * - PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.
+   * - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
+   * - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
    * 
-   * For more information about how to select an enterprise SSD performance level, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
+   * For more details about how to set an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
    * 
    * @example
    * PL0
@@ -350,10 +350,10 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The system disk size. Unit: GiB. Valid values:
+   * The size of the system disk. Unit: GiB. Valid values:
    * 
    * - Basic disk: 20 to 500.
-   * - enterprise SSD:
+   * - ESSD:
    *   - PL0: 1 to 2048.
    *   - PL1: 20 to 2048.
    *   - PL2: 461 to 2048.
@@ -376,7 +376,7 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
    * - true: Enables the feature.
    * - false: Disables the feature.
    * 
-   * > This parameter is supported only when SystemDisk.Category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+   * > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
    * 
    * @example
    * false
@@ -394,15 +394,15 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
    * @remarks
    * Specifies whether to encrypt the system disk. Valid values:
    * 
-   * - true: Encrypts the system disk.
+   * - true: Encrypts the disk.
    * 
-   * - false: Does not encrypt the system disk.
+   * - false: Does not encrypt the disk.
    * 
    * Default value: false.
    * 
-   * > You cannot encrypt the system disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.
+   * >System disk encryption during instance creation is not supported in Zone D of the China (Hong Kong) region and Zone A of the Singapore region.
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the user to whom the image is shared.
+   * >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
    * 
    * @example
    * false
@@ -410,13 +410,13 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   encrypted?: string;
   /**
    * @remarks
-   * The ID of the KMS key that is used to encrypt the system disk.
+   * The ID of the KMS key used for the system disk.
    * 
-   * > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * > - - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
-   * > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-   * > - - If the cloud disk is created in a region where account-level default encryption for block storage is enabled, the specified account-level key is used by default.
-   * > - - In other cases, the service key is used by default.
+   * > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * > - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * > - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+   * > - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+   * > - In other cases, the service key is used by default.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -428,7 +428,7 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
    * 
    * Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
    * 
-   * > This parameter is supported only when SystemDisk.Category is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+   * > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
    * 
    * @example
    * 40000
@@ -436,7 +436,7 @@ export class RunInstancesRequestSystemDisk extends $dara.Model {
   provisionedIops?: number;
   /**
    * @remarks
-   * The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as the system disk when you create an ECS instance, specify this parameter.
+   * The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as the system disk when you create an ECS instance, set this parameter.
    * 
    * @example
    * dbsc-j5e1sf2vaf5he8m2****
@@ -491,7 +491,7 @@ export class RunInstancesRequestArn extends $dara.Model {
    * > This parameter is not available.
    * 
    * @example
-   * null
+   * 0
    */
   assumeRoleFor?: number;
   /**
@@ -538,7 +538,7 @@ export class RunInstancesRequestArn extends $dara.Model {
 export class RunInstancesRequestClockOptions extends $dara.Model {
   /**
    * @remarks
-   * The Precision Time Protocol (PTP) status. Valid values:
+   * The PTP status. Valid values:
    * 
    * - enabled: Enables PTP.
    * 
@@ -574,7 +574,7 @@ export class RunInstancesRequestClockOptions extends $dara.Model {
 export class RunInstancesRequestDataDisk extends $dara.Model {
   /**
    * @remarks
-   * The ID of the automatic snapshot policy that is applied to the data disk.
+   * The ID of the automatic snapshot policy applied to the data disk.
    * 
    * @example
    * sp-bp67acfmxazb4p****
@@ -599,20 +599,20 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * 
    * - cloud_efficiency: ultra disk.
    * - cloud_ssd: standard SSD.
-   * - cloud_essd: ESSD.
+   * - cloud_essd: enterprise SSD.
    * - cloud: basic disk.
    * - cloud_auto: ESSD AutoPL disk.
-   * - cloud_regional_disk_auto: regional ESSD.
+   * - cloud_regional_disk_auto: regional enterprise SSD.
    * - cloud_essd_entry: ESSD Entry disk.
-   *   > This parameter supports cloud_essd_entry only when InstanceType is specified as an instance type in the ecs.u1 or ecs.e instance family.
+   *   >This value is supported only when `InstanceType` is an instance type in the `ecs.u1` or `ecs.e` instance family.
    * - elastic_ephemeral_disk_standard: elastic ephemeral disk - Standard Edition.
    * - elastic_ephemeral_disk_premium: elastic ephemeral disk - Premium Edition.
    * 
-   * For I/O optimized instances, the default Settings are cloud_efficiency. For non-I/O optimized instances, the default Settings are cloud.
-   * Default value description:
+   * For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
+   * Default values of the parameter:
    * 
-   * - If InstanceType is configured as a retired and non-I/O optimized instance type, the default Settings are cloud.
-   * - In other cases, the default Settings are cloud_efficiency. <props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default Settings are cloud_efficiency. Otherwise, the default Settings are cloud_auto, and the performance burst feature is enabled by default. This feature incurs additional fees. For details, see [Billing examples](~~368372#p_75k_2hp_7gp~~). For more information, see [Announcement](https://www.aliyun.com/notice/117844).
+   * - If InstanceType is a retired and non-I/O optimized instance type, the default value is `cloud`.
+   * - In other cases, the default value is `cloud_efficiency`.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more information, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more information, see [Announcement](https://www.aliyun.com/notice/117844).
    * 
    * @example
    * cloud_ssd
@@ -622,7 +622,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * @remarks
    * Specifies whether to release the data disk when the instance is released. Valid values:
    * - true: Releases the data disk when the instance is released.
-   * - false: Retains the data disk when the instance is released.
+   * - false: Does not release the data disk when the instance is released.
    * 
    * Default value: true.
    * 
@@ -632,7 +632,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   deleteWithInstance?: boolean;
   /**
    * @remarks
-   * The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+   * The description of the data disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
    * 
    * @example
    * DataDisk_Description
@@ -642,12 +642,12 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * @remarks
    * The mount point of the data disk. The naming convention for mount points varies based on the number of attached data disks:
    * 
-   * - 1 to 25 data disks: /dev/xvd[b-z]
+   * - 1 to 25 data disks: /dev/xvd`[b-z]`
    * 
-   * - More than 25 data disks: /dev/xvd[aa-zz]. For example, the 26th data disk is named /dev/xvdaa, the 27th data disk is named /dev/xvdab, and so on.
+   * - More than 25 data disks: /dev/xvd`[aa-zz]`. For example, the 26th data disk is named /dev/xvdaa, and the 27th data disk is named /dev/xvdab.
    * 
-   * > - This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image and modify the DataDisk.N.Size and DataDisk.N.Category parameters to change the category and size of the data disk in the full image.
-   * > - When you use a full image to create an instance, the data disks in the full image are created as the first n data disks of the ECS instance.
+   * > - This parameter is applicable only to full images (instance images). You can set this parameter to the mount point of the data disk in the full image, and modify the `DataDisk.N.Size` and `DataDisk.N.Category` parameters to change the disk category and size of the data disk in the full image.
+   * > - When you use a full image to create an instance, the data disks in the full image are created as the first N data disks of the ECS instance.
    * 
    * @example
    * /dev/xvdb
@@ -655,7 +655,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   device?: string;
   /**
    * @remarks
-   * The name of the data disk. The name must be 2 to 128 characters in length. It can contain characters that fall under the letter category in Unicode, such as letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+   * The name of the data disk. The name must be 2 to 128 characters in length and can contain letters and digits in the Unicode Letter category. It can contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
    * cloud_ssdData
@@ -672,13 +672,13 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to encrypt data disk N. Valid values:
-   * - true: Encrypts the data disk.
-   * - false: Does not encrypt the data disk.
+   * - true: Encrypts the disk.
+   * - false: Does not encrypt the disk.
    * 
    * Default value: false.
    * 
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the user to whom the image is shared.
+   * >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the shared image recipient.
    * 
    * @example
    * false
@@ -686,13 +686,13 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   encrypted?: string;
   /**
    * @remarks
-   * The ID of the KMS key that is used to encrypt the data disk.
+   * The ID of the KMS key used for the data disk.
    * 
-   * > If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-   * > - - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
-   * > - - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-   * > - - If the cloud disk is created in a region where account-level default encryption for block storage is enabled, the specified account-level key is used by default.
-   * > - - In other cases, the service key is used by default.
+   * > If you set Encrypted to true but do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+   * > - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
+   * > - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
+   * > - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
+   * > - In other cases, the service key is used by default.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40****
@@ -700,14 +700,14 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   KMSKeyId?: string;
   /**
    * @remarks
-   * When you create an ESSD as a data disk, configure the Settings for the performance level of the disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:
+   * When you use an ESSD as a data disk, specify the performance level of the disk. The value of N must be the same as that in `DataDisk.N.Category=cloud_essd`. Valid values:
    * 
-   * - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
-   * - PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.
-   * - PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
-   * - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
+   * - PL0: A single disk delivers up to 10,000 random read/write IOPS.
+   * - PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.
+   * - PL2: A single disk delivers up to 100,000 random read/write IOPS.
+   * - PL3: A single disk delivers up to 1,000,000 random read/write IOPS.
    * 
-   * For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+   * For more information about how to select an ESSD performance level, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
    * 
    * @example
    * PL1
@@ -717,7 +717,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * @remarks
    * The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.
    * 
-   * Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
+   * Baseline performance = min{1,800 + 50 × Capacity, 50000}.
    * 
    * > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
    * 
@@ -731,7 +731,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * 
    * - cloud_efficiency: 20 to 32768.
    * - cloud_ssd: 20 to 32768.
-   * - cloud_essd: The valid values depend on the value of DataDisk.N.PerformanceLevel. 
+   * - cloud_essd: The valid values depend on the value of `DataDisk.N.PerformanceLevel`. 
    *     - PL0: 1 to 65,536.
    *     - PL1: 20 to 65,536.
    *     - PL2: 461 to 65,536.
@@ -740,7 +740,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
    * - cloud_auto: 1 to 65,536.
    * - cloud_essd_entry: 10 to 32768.
    * 
-   * > The value of this parameter must be greater than or equal to the size of the snapshot specified by the SnapshotId parameter.
+   * > The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
    * 
    * @example
    * 2000
@@ -748,9 +748,9 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The ID of the snapshot that is used to create data disk N. Valid values of N: 1 to 16.
+   * The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.
    * 
-   * If you specify the DataDisk.N.SnapshotId parameter, the DataDisk.N.Size parameter is ignored. The size of the created cloud disk is the same as the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is reported.
+   * If you specify the `DataDisk.N.SnapshotId` parameter, the `DataDisk.N.Size` parameter is ignored, and the size of the created cloud disk is the same as the size of the specified snapshot. You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.
    * 
    * @example
    * s-bp17441ohwka0yuh****
@@ -758,7 +758,7 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
   snapshotId?: string;
   /**
    * @remarks
-   * The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.
+   * The ID of the dedicated block storage cluster. If you want to use cloud disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, set this parameter.
    * 
    * @example
    * dbsc-j5e1sf2vaf5he8m2****
@@ -816,11 +816,11 @@ export class RunInstancesRequestDataDisk extends $dara.Model {
 export class RunInstancesRequestImageOptions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the instance that uses the image supports logons by using the ecs-user username. Valid values:
+   * Specifies whether the instance that uses this image supports logon as the ecs-user user. Valid values:
    * 
-   * - true: Supports logons by using the ecs-user username.
+   * - true: Supports logon as the ecs-user user.
    * 
-   * - false: Does not support logons by using the ecs-user username.
+   * - false: Does not support logon as the ecs-user user.
    * 
    * @example
    * false
@@ -866,13 +866,13 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   deleteOnRelease?: boolean;
   /**
    * @remarks
-   * The description of the ENI.
+   * The description of the Elastic Network Interface (ENI).
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
-   * - The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-   * - If NetworkInterface.N.InstanceType is specified as Primary, you do not need to configure the Settings for this parameter.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
+   * - The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, you do not need to specify this parameter.
    * 
    * @example
    * Network_Description
@@ -880,7 +880,7 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The type of the ENI. The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
+   * The type of the Elastic Network Interface (ENI). The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
    * 
    * Valid values of the parameter:
    * 
@@ -895,26 +895,26 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The IPv6 addresses that are assigned to the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of the second N: 1 to 10.
+   * Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of the second N are 1 to 10.
    * 
-   * Example: Ipv6Address.1=2001:db8:1234:1a00::***.
+   * Example: `Ipv6Address.1=2001:db8:1234:1a00::***`
    * 
    * Note:
    * 
-   * - This parameter takes effect only when NetworkInterface.N.InstanceType is set to Primary. If NetworkInterface.N.InstanceType is set to Secondary or left empty, you cannot specify this parameter.
+   * - This parameter takes effect only when `NetworkInterface.N.InstanceType` is set to `Primary`. If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, you cannot specify this parameter.
    * 
-   * - After you specify this parameter, the value of Amount can only be 1, and you cannot specify Ipv6AddressCount, Ipv6Address.N, or NetworkInterface.N.Ipv6AddressCount.
+   * - After you specify this parameter, the value of `Amount` can only be 1, and you cannot specify `Ipv6AddressCount`, `Ipv6Address.N`, or `NetworkInterface.N.Ipv6AddressCount`.
    */
   ipv6Address?: string[];
   /**
    * @remarks
-   * The number of IPv6 addresses that are randomly generated for the primary ENI. Valid values: 1 to 10.
+   * The number of randomly generated IPv6 addresses for the primary ENI. Valid values: 1 to 10.
    * 
    * Note:
    * 
-   * - This parameter takes effect only when NetworkInterface.N.InstanceType is set to Primary. If NetworkInterface.N.InstanceType is set to Secondary or left empty, you cannot specify this parameter.
+   * - This parameter takes effect only when `NetworkInterface.N.InstanceType` is set to `Primary`. If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, you cannot specify this parameter.
    * 
-   * - After you specify this parameter, you cannot specify Ipv6AddressCount, Ipv6Address.N, or NetworkInterface.N.Ipv6Address.N.
+   * - After you specify this parameter, you cannot specify `Ipv6AddressCount`, `Ipv6Address.N`, or `NetworkInterface.N.Ipv6Address.N`.
    * 
    * @example
    * 1
@@ -922,12 +922,12 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   ipv6AddressCount?: number;
   /**
    * @remarks
-   * The index of the network card specified for the network interface controller (NIC).
+   * The index of the network card specified for the ENI.
    * 
-   * Note:
+   * Take note of the following items:
    * - Only specific instance types support specifying the network card index.
-   * - If NetworkInterface.N.InstanceType is specified as Primary and the instance type supports network card, you can only configure the Settings for this parameter to 0.
-   * - If NetworkInterface.N.InstanceType is specified as Secondary or left empty and the instance type supports network card, you can configure the Settings for this parameter based on the instance family. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+   * - If `NetworkInterface.N.InstanceType` is `Primary` and the instance type supports network cards, you can only specify this parameter as 0.
+   * - If `NetworkInterface.N.InstanceType` is `Secondary` or left empty and the instance type supports network cards, you can specify this parameter based on the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
    * 
    * @example
    * 0
@@ -935,11 +935,11 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   networkCardIndex?: number;
   /**
    * @remarks
-   * The ID of the ENI that is attached to the instance.
+   * The ID of the Elastic Network Interface (ENI) to attach to the instance.
    * 
-   * After you configure the Settings for this parameter, the value of Amount can only be 1.
+   * After you specify this parameter, you can only specify `Amount` as 1.
    * 
-   * > This parameter takes effect only for secondary ENIs. After you specify an existing secondary ENI, you cannot configure other network interface controller (NIC) creation parameters.
+   * >This parameter takes effect only on secondary ENIs. After you specify an existing secondary ENI, you cannot configure other network interface controller (NIC) creation parameters.
    * 
    * @example
    * eni-bp1gn106np8jhxhj****
@@ -947,13 +947,13 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   networkInterfaceId?: string;
   /**
    * @remarks
-   * The name of the ENI. The name must be 2 to 128 characters in length. It can contain characters that fall under the letter categorization in Unicode, such as letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+   * The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain letters and digits in the Unicode Letter categorization. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance family.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Primary, you do not need to configure the Settings for this parameter.
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, you do not need to specify this parameter.
    * 
    * @example
    * Network_Name
@@ -963,12 +963,12 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
    * @remarks
    * The communication pattern of the network interface controller (NIC). Valid values of the parameter:
    * 
-   * - Standard: Uses the TCP communication pattern.
-   * - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.
+   * - Standard: uses the TCP communication pattern.
+   * - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.
    * 
    * Default value: Standard.
    * 
-   * > The number of Elastic Network Interface (ENI) in RDMA mode cannot exceed the limit of the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+   * >The number of Elastic Network Interface (ENI)s in RDMA pattern cannot exceed the limit of the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
    * 
    * @example
    * Standard
@@ -976,38 +976,38 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   networkInterfaceTrafficMode?: string;
   /**
    * @remarks
-   * Adds an ENI and configures the primary IP address.
+   * Adds an Elastic Network Interface (ENI) and specifies a primary IP address.
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
-   *     - When you configure the Settings for one ENI, you can configure one primary ENI or one secondary ENI. If the value of the Amount parameter is greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses are allocated to multiple ECS instances starting from the specified primary IP address when you create target instances in batches. Note that you cannot attach secondary ENIs to target instances in this case.
-   *     - Note that if the value of the Amount parameter is greater than 1 and you have configured the Settings for this parameter for the primary ENI, you cannot configure secondary ENIs. This means you cannot specify NetworkInterface.2.InstanceType as Secondary.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
+   *     - When you configure one ENI, you can configure either one primary ENI or one secondary ENI. If the `Amount` parameter is greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses starting from the specified primary IP address are allocated to the ECS instances created in a batch. Note that you cannot attach secondary ENIs to target instances in this case.
+   *     - Note that if the `Amount` parameter is greater than 1 and you have specified this parameter for the primary ENI, you cannot configure secondary ENIs (that is, you cannot specify `NetworkInterface.2.InstanceType` as `Secondary`).
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Primary, this parameter serves the same purpose as PrivateIpAddress. Note that you cannot specify both this parameter and PrivateIpAddress at the same time.
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, this parameter serves the same purpose as `PrivateIpAddress`. Note that you cannot specify both this parameter and `PrivateIpAddress` at the same time.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Secondary or left empty, this parameter specifies the primary IP address of the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block of the vSwitch to which the ENI belongs.
+   * - If `NetworkInterface.N.InstanceType` is `Secondary` or left empty, this parameter specifies the primary IP address for a secondary ENI. By default, an IP address is randomly selected from vSwitch CIDR block of the vSwitch to which the ENI belongs.
    * 
    * >- The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
-   * For example, if the vSwitch CIDR block of the vSwitch is 192.168.1.0/24, the four IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved IP addresses.
+   * For example, if vSwitch CIDR block of the vSwitch is 192.168.1.0/24, the following four IP addresses are system reserved IP addresses: 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
    * 
    * @example
-   * ``172.16.**.**``
+   * `172.16.**.**`
    */
   primaryIpAddress?: string;
   /**
    * @remarks
-   * The number of queues for the ENI.
+   * The number of queues for the Elastic Network Interface (ENI).
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
    * 
-   * - The value cannot exceed the maximum number of queues per ENI allowed by the target instance type.
+   * - The value cannot exceed the maximum number of queues per ENI allowed for target instance type.
    * 
-   * - The total number of queues for all ENIs of the target instance cannot exceed the total queue quota allowed by the target instance type. You can invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total queue quota of the target instance type.
+   * - The total number of queues for all ENIs of target instance cannot exceed the total queue quota allowed for target instance type. You can invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the `MaximumQueueNumberPerEni` and `TotalEniQueueQuantity` fields for the maximum number of queues per ENI and the total queue quota of target instance type.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Primary and you specify this parameter, you cannot configure the Settings for the NetworkInterfaceQueueNumber parameter.
+   * - If `NetworkInterface.N.InstanceType` is `Primary` and you specify this parameter, you cannot specify the `NetworkInterfaceQueueNumber` parameter.
    * 
    * @example
    * 8
@@ -1015,11 +1015,11 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   queueNumber?: number;
   /**
    * @remarks
-   * The number of queues for the RDMA ENI.
+   * The number of RDMA ENI queues.
    * 
-   * If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify QueuePairNumber for each ENI based on the maximum QueuePairNumber supported by the instance type and the number of ENIs you plan to use. Make sure that the total QueuePairNumber of all ENIs does not exceed the maximum value allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum value for the instance type.
+   * If you want to attach multiple RDMA ENIs to the instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the planned number of ENIs. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the upper limit of the instance type.
    * 
-   * >Notice: If QueuePairNumber is not specified for an RDMA ENI, the maximum QueuePairNumber supported by all RDMA ENIs of the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs. Regular ENIs are not subject to this limit.</notice>
+   * >Notice: If QueuePairNumber is not specified for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, once an RDMA ENI without QueuePairNumber specified is attached, you cannot attach more RDMA ENIs (regular ENIs are not subject to this limit).</notice>
    * 
    * @example
    * 0
@@ -1027,12 +1027,12 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   queuePairNumber?: number;
   /**
    * @remarks
-   * The inbound queue depth of the ENI.
+   * The inbound queue depth of the network interface controller (NIC).
    * 
    * 
    * <props="china">
    * 
-   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for the whitelist.
+   * >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
    * 
    * 
    * 
@@ -1041,17 +1041,17 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
    * 
    * <props="intl">
    * 
-   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for the whitelist.
+   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
    * 
    * 
    * 
    * When you use this parameter, take note of the following items:
    * 
-   * - This parameter is applicable only to seventh-generation and later ECS instance types.
+   * - This parameter applies only to ECS instance types of Generation 7 and later.
    * 
-   * - This parameter is applicable only to Linux images.
+   * - This parameter applies only to Linux images.
    * 
-   * - A larger inbound queue depth can improve inbound throughput and reduce the packet loss rate, but it consumes more memory.
+   * - A larger inbound queue depth can increase inbound throughput and reduce the packet loss rate, but it consumes more memory.
    * 
    * @example
    * 8192
@@ -1059,10 +1059,10 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   rxQueueSize?: number;
   /**
    * @remarks
-   * The number of secondary private IPv4 addresses that are allocated to the network interface controller (NIC). Valid values: 1 to 49.
+   * The number of secondary private network IPv4 addresses to allocate to the network interface controller (NIC). Valid values: 1 to 49.
    * 
-   * - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [instance family](~~~25378~~).
-   * - NetworkInterface.N.SecondaryPrivateIpAddressCount specifies the number of secondary private IPv4 addresses that are allocated to the network interface controller (NIC), excluding the primary private IP address of the network interface controller (NIC). The system randomly allocates these addresses from the active CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the network interface controller (NIC) belongs.
+   * - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html).
+   * - `NetworkInterface.N.SecondaryPrivateIpAddressCount` specifies the number of secondary private network IPv4 addresses to allocate to the network interface controller (NIC) (excluding the primary private IP address of the ENI). The system randomly allocates the addresses from the active CIDR block of the vSwitch (`NetworkInterface.N.VSwitchId`) to which the ENI belongs.
    * 
    * @example
    * 10
@@ -1070,15 +1070,15 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   secondaryPrivateIpAddressCount?: number;
   /**
    * @remarks
-   * The ID of the security group to which the ENI belongs.
+   * The ID of the security group to which the Elastic Network Interface (ENI) belongs.
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Primary, you must configure the Settings for this parameter. In this case, this parameter serves the same purpose as SecurityGroupId. Note that you cannot configure the Settings for SecurityGroupId, SecurityGroupIds.N, or NetworkInterface.N.SecurityGroupIds.N at the same time.
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`. Note that you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Secondary or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
+   * - If `NetworkInterface.N.InstanceType` is `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
    * 
    * @example
    * sg-bp67acfmxazb4p****
@@ -1086,19 +1086,16 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * The IDs of one or more security groups to which the ENI belongs.
+   * The IDs of one or more security groups to which the Elastic Network Interface (ENI) belongs.
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.
-   * - The second N specifies the IDs of one or more security groups. The valid values of N depend on the quota of security groups that the target instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.
+   * - The second N represents one or more security group IDs. The value range of N depends on the quota of security groups that target instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Primary, you must configure the Settings for this parameter or NetworkInterface.N.SecurityGroupId. In this case, this parameter serves the same purpose as SecurityGroupIds.N. Note that you cannot configure the Settings for SecurityGroupId, SecurityGroupIds.N, or NetworkInterface.N.SecurityGroupId at the same time.
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, you must specify this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`. Note that you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Secondary or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
-   * 
-   * @example
-   * sg-bp15ed6xe1yxeycg7****
+   * - If `NetworkInterface.N.InstanceType` is `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
    */
   securityGroupIds?: string[];
   /**
@@ -1111,7 +1108,7 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
    * 
    * Default value: false.
    * 
-   * > This feature is supported only in specific regions. Before you use this feature, read [Source/destination checking](https://help.aliyun.com/document_detail/2863210.html).
+   * > This feature is supported only in specific regions. Before you use this feature, read [Source/destination checking](https://help.aliyun.com/document_detail/2863210.html) carefully.
    * 
    * @example
    * false
@@ -1119,12 +1116,12 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   sourceDestCheck?: boolean;
   /**
    * @remarks
-   * The outbound queue depth of the ENI.
+   * The outbound queue depth of the network interface controller (NIC).
    * 
    * 
    * <props="china">
    * 
-   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for the whitelist.
+   * >This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to apply for whitelist access.
    * 
    * 
    * 
@@ -1133,17 +1130,17 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
    * 
    * <props="intl">
    * 
-   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for the whitelist.
+   * > This parameter is in invitational preview and is not available. If you want to use this parameter, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket-intl) to apply for whitelist access.
    * 
    * 
    * 
    * When you use this parameter, take note of the following items:
    * 
-   * - This parameter is applicable only to seventh-generation and later ECS instance types.
+   * - This parameter applies only to ECS instance types of Generation 7 and later.
    * 
-   * - This parameter is applicable only to Linux images.
+   * - This parameter applies only to Linux images.
    * 
-   * - A larger outbound queue depth can improve outbound throughput and reduce the packet loss rate, but it consumes more memory.
+   * - A larger outbound queue depth can increase outbound throughput and reduce the packet loss rate, but it consumes more memory.
    * 
    * @example
    * 8192
@@ -1151,14 +1148,14 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
   txQueueSize?: number;
   /**
    * @remarks
-   * The ID of the vSwitch to which the ENI belongs.
+   * The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs.
    * 
-   * Note:
+   * Take note of the following items:
    * 
-   * - The valid values of N cannot exceed the maximum number of network interface controller (NIC) supported by the target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC) supported by the target instance type.  
-   * - If NetworkInterface.N.InstanceType is specified as Primary, you must configure the Settings for this parameter. In this case, this parameter serves the same purpose as VSwitchId. Note that you cannot configure the Settings for both this parameter and VSwitchId at the same time.
+   * - The value of N cannot exceed the maximum number of network interface controller (NIC)s supported by target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the maximum number of network interface controller (NIC)s supported by target instance type.  
+   * - If `NetworkInterface.N.InstanceType` is `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `VSwitchId`. Note that you cannot specify both this parameter and `VSwitchId` at the same time.
    * 
-   * - If NetworkInterface.N.InstanceType is specified as Secondary or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
+   * - If `NetworkInterface.N.InstanceType` is `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
    * 
    * @example
    * vsw-bp67acfmxazb4p****
@@ -1230,7 +1227,7 @@ export class RunInstancesRequestNetworkInterface extends $dara.Model {
 export class RunInstancesRequestNetworkOptions extends $dara.Model {
   /**
    * @remarks
-   * The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values for a specific instance type. The BandwidthWeighting field in the response indicates the bandwidth weight levels supported by the instance type. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
+   * The bandwidth weight of the instance. The valid values vary based on the instance type. You can call the DescribeInstanceTypes operation to query the valid values supported by a specific instance type. The BandwidthWeighting field in the response indicates the bandwidth weight levels supported by the instance type. You can use the name field in the response as the dictionary value, such as Vpc-L1 and Ebs-L1.
    * 
    * @example
    * Default
@@ -1240,13 +1237,13 @@ export class RunInstancesRequestNetworkOptions extends $dara.Model {
    * @remarks
    * Specifies whether to enable the Jumbo Frame feature for the instance. Valid values:
    * 
-   * - false: Disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs, including the primary ENI and secondary ENIs, is set to 1500.
+   * - false: Disables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) under this instance is 1500.
    * 
-   * - true: Enables the Jumbo Frame feature. The MTU of all ENIs, including the primary ENI and secondary ENIs, is set to 8500.
+   * - true: Enables the Jumbo Frame feature. The MTU value of all ENIs (including the primary ENI and secondary ENIs) under this instance is 8500.
    * 
    * Default value: true.
    * 
-   * > Only specific eighth-generation and later instance types support the Jumbo Frame feature. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * > Only specific instance types of Generation 8 and later support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
    * 
    * @example
    * false
@@ -1326,7 +1323,7 @@ export class RunInstancesRequestPrivateDnsNameOptions extends $dara.Model {
   enableIpDnsARecord?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
+   * Specifies whether to enable or disable the resolution of IPv4 addresses to IP-based domain names. Valid values:
    * 
    * - true: Enables the resolution.
    * - false: Disables the resolution.
@@ -1383,7 +1380,7 @@ export class RunInstancesRequestPrivateDnsNameOptions extends $dara.Model {
 export class RunInstancesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+   * The tag key of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * @example
    * TestKey
@@ -1391,7 +1388,7 @@ export class RunInstancesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
+   * The tag value of the instance, cloud disks, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
    * @example
    * TestValue
@@ -1433,7 +1430,7 @@ export class RunInstancesRequest extends $dara.Model {
    * 
    * - default: The instance is not associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, and the original dedicated host has insufficient available resources, the instance is placed on another dedicated host in the automatic deployment resource pool.
    * 
-   * - host: The instance is associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, it remains on the original dedicated host. If the original dedicated host has insufficient available resources, the instance fails to start.
+   * - host: The instance is associated with a dedicated host. If an instance with economical mode enabled is stopped and then started, it is still placed on the original dedicated host. If the original dedicated host has insufficient available resources, the instance fails to restart.
    * 
    * Default value: default.
    * 
@@ -1445,14 +1442,14 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * The number of ECS instances to create. Valid values: 1 to 100.
    * 
-   * The number of successfully created ECS instances depends on the specified Amount and minAmount:
+   * The number of successfully created ECS instances depends on the specified Amount and MinAmount values:
    * 
-   * - When minAmount is not specified: Instances are created based on the Amount value. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
+   * - When MinAmount is not specified: The number of instances created is equal to Amount. If the inventory is insufficient, the API returns a creation failure, and no instances are created.
    * 
-   * - When minAmount is specified:
-   *   - If the ECS inventory < minAmount: No ECS instances are created, and the API returns a creation failure.
-   *   - If minAmount ≤ ECS inventory < Amount: Instances are created based on the inventory, and the API returns a creation success.
-   *   - If the ECS inventory ≥ Amount: Instances are created based on the specified Amount, and the API returns a creation success.
+   * - When MinAmount is specified:
+   *   - If the ECS inventory < MinAmount: No ECS instances are created, and the API returns a creation failure.
+   *   - If MinAmount <= ECS inventory < Amount: Instances are created based on the inventory, and the API returns a creation success.
+   *   - If the ECS inventory >= Amount: Instances are created based on the specified Amount, and the API returns a creation success.
    * 
    * Default value: 1.
    * 
@@ -1467,15 +1464,15 @@ export class RunInstancesRequest extends $dara.Model {
   arn?: RunInstancesRequestArn[];
   /**
    * @remarks
-   * Specifies whether to automatically pay for the instance when you create the instance. Valid values:
+   * Specifies whether to automatically pay for the instance when you create it. Valid values:
    * 
    * - true: Automatically pays for the instance.
    * 
-   *     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
+   *     > If you set this parameter to true, make sure that automatic payment method has sufficient balance. Otherwise, an abnormal order is generated and can only be canceled. If automatic payment method has insufficient balance, you can set the `AutoPay` parameter to `false`. In this case, an unpaid order is generated, and you can log on to the ECS console to pay for the order.
    * 
    * - false: Generates an order without deducting fees.
    * 
-   *     > If InstanceChargeType is set to PostPaid, you cannot set AutoPay to false.
+   *     > If `InstanceChargeType` is set to `PostPaid`, you cannot set `AutoPay` to `false`.
    * 
    * Default value: true.
    * 
@@ -1485,14 +1482,13 @@ export class RunInstancesRequest extends $dara.Model {
   autoPay?: boolean;
   /**
    * @remarks
-   * The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * - If the seconds (ss) value is not 00, it is automatically set to the start of the current minute (mm).
    * 
-   * - The minimum release time is half an hour after the current time.
+   * - The shortest release time is half an hour after the current time.
    * 
-   * - The maximum release time cannot exceed three years from the current time.
-   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+   * - The longest release time cannot exceed three years from the current time.
    * 
    * @example
    * 2018-01-01T12:05:00Z
@@ -1502,8 +1498,8 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable auto-renewal. This parameter takes effect only when InstanceChargeType is set to PrePaid. Valid values:
    * 
-   * - true: enables auto-renewal.
-   * - false: disables auto-renewal.
+   * - true: Enables auto-renewal.
+   * - false: Disables auto-renewal.
    * 
    * Default value: false.
    * 
@@ -1513,7 +1509,7 @@ export class RunInstancesRequest extends $dara.Model {
   autoRenew?: boolean;
   /**
    * @remarks
-   * The auto-renewal period. Valid values: 
+   * The auto-renewal cycle. Valid values: 
    *          
    * <props="china">
    * - When PeriodUnit is set to Week: 1, 2, and 3.
@@ -1531,7 +1527,7 @@ export class RunInstancesRequest extends $dara.Model {
   autoRenewPeriod?: number;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The **ClientToken** can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -1539,15 +1535,15 @@ export class RunInstancesRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The clock configurations of the instance.
+   * The clock attribute parameters of the instance.
    */
   clockOptions?: RunInstancesRequestClockOptions;
   /**
    * @remarks
-   * The performance mode of the burstable instance. Valid values:
+   * The running mode of the burstable instance. Valid values:
    * 
-   * - Standard: standard mode. For more information about instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
-   * - Unlimited: unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+   * - Standard: standard mode. For information about instance performance, see the "Performance constraint mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
+   * - Unlimited: unlimited mode. For information about instance performance, see the "Unlimited mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
    * 
    * @example
    * Standard
@@ -1555,17 +1551,17 @@ export class RunInstancesRequest extends $dara.Model {
   creditSpecification?: string;
   /**
    * @remarks
-   * The data disk configurations.
+   * The list of data disk configurations.
    */
   dataDisk?: RunInstancesRequestDataDisk[];
   /**
    * @remarks
    * The dedicated host ID.
-   * <props="china">You can invoke [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
+   * <props="china">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
    * 
-   * <props="intl">You can invoke [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the dedicated host ID list.
+   * <props="intl">You can call [DescribeDedicatedHosts](https://help.aliyun.com/document_detail/134242.html) to query the list of dedicated host IDs.
    * 
-   * >Notice: Dedicated hosts do not support the creation of spot instance. After you specify the `DedicatedHostId` parameter, the `SpotStrategy` and `SpotPriceLimit` Settings in the request are automatically ignored.</notice>
+   * >Notice: Dedicated hosts do not support the creation of spot instances. After you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice>
    * 
    * @example
    * dh-bp67acfmxazb4p****
@@ -1573,14 +1569,14 @@ export class RunInstancesRequest extends $dara.Model {
   dedicatedHostId?: string;
   /**
    * @remarks
-   * The release protection property of the instance. It specifies whether the instance can be released through the console or API ([DeleteInstance](https://help.aliyun.com/document_detail/25507.html)). Valid values: 
+   * The release protection attribute of the instance, which specifies whether the instance can be released through the console or API ([DeleteInstance](https://help.aliyun.com/document_detail/25507.html)). Valid values: 
    * 
-   * -  true: enables release protection.
-   * -  false: disables release protection.
+   * -  true: Enables release protection.
+   * -  false: Disables release protection.
    * 
    * Default value: false.
    * 
-   * > This property applies only to pay-as-you-go instances and can only restrict manual release operations. It does not take effect on system release operations.
+   * > This attribute applies only to pay-as-you-go instances and can only restrict manual release operations. It does not take effect for system release operations.
    * 
    * @example
    * false
@@ -1588,7 +1584,7 @@ export class RunInstancesRequest extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The group number of the instance in the deployment set. If the deployment set policy is set to AvailabilityGroup, you can use this parameter to specify the group number. Valid values: 1 to 7.
+   * If the policy of the configured deployment set is the deployment set group high availability policy (AvailabilityGroup), you can use this parameter to specify the group number of the instance in the deployment set. Valid values: 1 to 7.
    * 
    * @example
    * 1
@@ -1612,10 +1608,10 @@ export class RunInstancesRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run on the request. Valid values:
+   * Specifies whether to only perform a dry run on this request. Valid values:
    * 
-   * -  true: performs a dry run and does not create the instance. Check items include whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
-   * -  false (default): performs a normal request and creates the instance directly after the check succeeds.
+   * -  true: Sends a check request without creating the instance. Check items include whether required parameters are filled in, request format, business limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+   * -  false (default): Sends a normal request and creates the instance directly after the check passes.
    * 
    * @example
    * false
@@ -1623,18 +1619,18 @@ export class RunInstancesRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The hostname of the instance. Limits:
+   * The instance hostname. Limits:
    * 
    * - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
-   * - Windows instances: The name must be 2 to 15 characters in length. It cannot contain periods (.) or contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+   * - Windows instances: The name must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
    * - Other instances (such as Linux instances):
-   *     - The name must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).
+   *     - The name must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain uppercase and lowercase letters, digits, and hyphens (-).
    *     - You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName=k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.
    * 
-   * When you create multiple ECS instances, you can:
+   * When creating multiple ECS instances, you can:
    * 
-   * - Specify sequential hostnames in batches. For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
-   * - Specify hostnames for multiple instances separately by using the HostNames.N parameter. Note that you cannot specify both HostName and HostNames.N.
+   * - Batch configure sequential hostnames. For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * - Use the HostNames.N parameter to set hostnames for multiple instances separately. Note that you cannot specify both HostName and HostNames.N.
    * 
    * @example
    * k8s-node-[1,4]-ecshost
@@ -1643,16 +1639,13 @@ export class RunInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies different hostnames for each instance when you create multiple instances.
-   * 
-   * @example
-   * ecs-host-01
    */
   hostNames?: string[];
   /**
    * @remarks
    * The ID of the HPC cluster to which the instance belongs. 
    * 
-   * This parameter is required when you create an SCC instance. You can call [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
+   * This parameter is required when you create an SCC instance. You can refer to [CreateHpcCluster](https://help.aliyun.com/document_detail/109138.html) to create an HPC cluster.
    * 
    * @example
    * hpc-bp67acfmxazb4p****
@@ -1661,8 +1654,8 @@ export class RunInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable the access channel for instance metadata. Valid values:
-   * - enabled: enables the access channel.
-   * - disabled: disables the access channel.
+   * - enabled: Enables the access channel.
+   * - disabled: Disables the access channel.
    * 
    * Default value: enabled.
    * > For more information about instance metadata, see [Overview of instance metadata](https://help.aliyun.com/document_detail/49122.html).
@@ -1681,12 +1674,12 @@ export class RunInstancesRequest extends $dara.Model {
   httpPutResponseHopLimit?: number;
   /**
    * @remarks
-   * Specifies whether to forcibly use the security hardening mode (IMDSv2) when you access instance metadata. Valid values:
-   * - optional: does not forcibly use the security hardening mode.
-   * - required: forcibly uses the security hardening mode. After this value is set, instance metadata cannot be accessed in normal mode.
+   * Specifies whether to forcibly use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
+   * - optional: Does not forcibly use the hardened mode.
+   * - required: Forcibly uses the hardened mode. After you set this value, instance metadata cannot be accessed in normal mode.
    * 
    * Default value: optional.
-   * > For more information about the modes for accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
+   * > For more information about the modes for accessing instance metadata, see [Instance metadata access modes](https://help.aliyun.com/document_detail/150575.html).
    * 
    * @example
    * optional
@@ -1694,9 +1687,9 @@ export class RunInstancesRequest extends $dara.Model {
   httpTokens?: string;
   /**
    * @remarks
-   * The image family name. Set this parameter to use the latest available image in the specified image family to create the instance.
+   * The image family name. Set this parameter to obtain the latest available image in the specified image family to create the instance.
    * 
-   * The name must be 2 to 128 characters in length. It cannot start with a special character, digit, http://, or https://. It can contain only the following special characters: periods (.), underscores (_), hyphens (-), and colons (:).
+   * The name must be 2 to 128 characters in length. It cannot start with a special character, digit, http://, or https://. It can contain only the following special characters: ".", "_", "-", and ":".
    * 
    * Take note of the following items:
    * 
@@ -1704,7 +1697,7 @@ export class RunInstancesRequest extends $dara.Model {
    * - If ImageId is not specified but the launch template specified by LaunchTemplateId or LaunchTemplateName has ImageId configured, you cannot specify this parameter.
    * - If ImageId is not specified and the launch template specified by LaunchTemplateId or LaunchTemplateName does not have ImageId configured, you can specify this parameter.
    * - If neither ImageId nor LaunchTemplateId and LaunchTemplateName are specified, you can specify this parameter.
-   * > For information about the image families associated with Alibaba Cloud official images, see [Public images](https://help.aliyun.com/document_detail/108393.html).
+   * > For information about image families associated with Alibaba Cloud official images, see [Public image overview](https://help.aliyun.com/document_detail/108393.html).
    * 
    * @example
    * hangzhou-daily-update
@@ -1712,7 +1705,7 @@ export class RunInstancesRequest extends $dara.Model {
   imageFamily?: string;
   /**
    * @remarks
-   * The image ID. The image resource selected when the instance is started. You can call [DescribeImages](https://help.aliyun.com/document_detail/25534.html) to query available image resources. If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, and do not specify ImageFamily to use the latest available image in an image family, ImageId is required.
+   * The image ID. This is the image resource selected when the instance is started. You can call [DescribeImages](https://help.aliyun.com/document_detail/25534.html) to query available image resources. If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, and do not specify ImageFamily to use the latest available image in an image family, ImageId is required.
    * 
    * @example
    * aliyun_2_1903_x64_20G_alibase_20200324.vhd
@@ -1720,7 +1713,7 @@ export class RunInstancesRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The image configurations.
+   * The image attribute information.
    */
   imageOptions?: RunInstancesRequestImageOptions;
   /**
@@ -1742,9 +1735,9 @@ export class RunInstancesRequest extends $dara.Model {
   instanceChargeType?: string;
   /**
    * @remarks
-   * The instance name. The name must be 2 to 128 characters in length. It can contain letters and digits in Unicode, and can include colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
+   * The instance name. The name must be 2 to 128 characters in length. It can contain letters (including English and Chinese characters) and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
    * 
-   * When you create multiple ECS instances, you can specify sequential instance names in batches, which can include square brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * When creating multiple ECS instances, you can batch configure sequential instance names, which can include square brackets ([]) and commas (,). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
    * 
    * @example
    * k8s-node-[1,4]-alibabacloud
@@ -1754,8 +1747,8 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * The instance type. If you do not specify `LaunchTemplateId` or `LaunchTemplateName` to determine a launch template, `InstanceType` is a required parameter.  
    * 
-   * - Instance type selection: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) to view the performance data of the target instance type, or see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-   * - Inventory query: invoke [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) to view the active resource supply in a specific region or zone.
+   * - Instance type selection: For more information about the performance data of the target instance family, see [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation. For more information about how to select an instance type, see [Best practices for instance type selection](https://help.aliyun.com/document_detail/58291.html).
+   * - Inventory query: invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the active resource availability in a specific region or zone.
    * 
    * @example
    * ecs.g6.large
@@ -1770,7 +1763,7 @@ export class RunInstancesRequest extends $dara.Model {
    * 
    * Default value: PayByTraffic.
    * 
-   * > In **pay-by-traffic** mode, the peak inbound and outbound bandwidths are bandwidth upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
+   * > In **pay-by-traffic** mode, the peak inbound and outbound bandwidths are bandwidth upper limits and are not guaranteed service metrics. When resource contention occurs, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
    * 
    * @example
    * PayByTraffic
@@ -1799,10 +1792,10 @@ export class RunInstancesRequest extends $dara.Model {
   internetMaxBandwidthOut?: number;
   /**
    * @remarks
-   * Specifies whether the instance is an I/O optimized instance. For [retired instance types](https://help.aliyun.com/document_detail/55263.html), the default value is none. For other instance types, the default value is optimization. Valid values:
+   * Specifies whether the instance is an I/O optimized instance. The default value is none for [retired instance types](https://help.aliyun.com/document_detail/55263.html) and optimization for other instance types. Valid values:
    * 
-   * - none: The instance is not I/O optimization.
-   * - optimized: The instance is I/O optimization.
+   * - none: The instance is not I/O optimized.
+   * - optimized: The instance is I/O optimized.
    * 
    * @example
    * optimized
@@ -1810,15 +1803,15 @@ export class RunInstancesRequest extends $dara.Model {
   ioOptimized?: string;
   /**
    * @remarks
-   * The IPv6 addresses that are assigned to the primary ENI. You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.
+   * Specifies one or more IPv6 addresses for the primary ENI. You can specify up to 10 IPv6 addresses. That is, the valid values of N are 1 to 10.
    * 
-   * Example: Ipv6Address.1=2001:db8:1234:1a00::***.
+   * Example: `Ipv6Address.1=2001:db8:1234:1a00::***`.
    * 
    * Note:
    * 
-   * - If you specify Ipv6Address.N, the value of Amount can only be 1, and you cannot specify Ipv6AddressCount at the same time.
+   * - If you specify `Ipv6Address.N`, the value of the `Amount` parameter can only be 1, and you cannot specify `Ipv6AddressCount` at the same time.
    * 
-   * - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify Ipv6Addresses.N or Ipv6AddressCount. Instead, you must specify NetworkInterface.N.Ipv6Addresses.N or NetworkInterface.N.Ipv6AddressCount.
+   * - If `NetworkInterface.N.InstanceType` is set to `Primary`, you cannot specify `Ipv6Addresses.N` or `Ipv6AddressCount`. Instead, you must specify `NetworkInterface.N.Ipv6Addresses.N` or `NetworkInterface.N.Ipv6AddressCount`.
    * 
    * @example
    * Ipv6Address.1=2001:db8:1234:1a00::***
@@ -1840,7 +1833,7 @@ export class RunInstancesRequest extends $dara.Model {
   ipv6AddressCount?: number;
   /**
    * @remarks
-   * >This parameter is in invitational preview and is not available for public use.
+   * > This parameter is in invitational preview and is not available for use.
    * 
    * @example
    * null
@@ -1849,7 +1842,7 @@ export class RunInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The key pair name.
-   * >For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password parameter takes effect.
+   * > For Windows instances, this parameter is ignored. The default value is empty. Even if this parameter is specified, only the Password parameter takes effect.
    * 
    * @example
    * KeyPair_Name
@@ -1877,7 +1870,7 @@ export class RunInstancesRequest extends $dara.Model {
   launchTemplateName?: string;
   /**
    * @remarks
-   * The launch template version. If you specify LaunchTemplateId or LaunchTemplateName but do not specify the launch template version, the default version is used.
+   * The launch template version. If you specify LaunchTemplateId or LaunchTemplateName without specifying the launch template version number, the default version is used.
    * 
    * @example
    * 3
@@ -1895,14 +1888,14 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * The minimum Quantity of ECS instances to purchase. Valid values: 1 to 100.
    * 
-   * The number of successfully created ECS instances depends on the specified Amount and minAmount:
+   * The number of created ECS instances depends on the specified Amount and MinAmount values:
    * 
-   * - When minAmount is not specified: Instances are created based on the Amount value. If the inventory is insufficient, the API returns a creation failed, and no instances are created.
+   * - If MinAmount is not specified: Instances are created based on the Amount value. If the inventory is insufficient, the API returns a creation failed, and no instances are created.
    * 
-   * - When minAmount is specified:
-   *   - If the ECS inventory < minAmount: No ECS instances are created, and the API returns a creation failed.
-   *   - If minAmount ≤ ECS inventory < Amount: Instances are created based on the inventory, and the API returns a creation success.
-   *   - If the ECS inventory ≥ Amount: Instances are created based on the specified Amount, and the API returns a creation success.
+   * - If MinAmount is specified:
+   *   - If the ECS inventory is less than MinAmount: No ECS instances are created, and the API returns a creation failed.
+   *   - If MinAmount is less than or equal to the ECS inventory and the ECS inventory is less than Amount: Instances are created based on the inventory, and the API returns a creation success.
+   *   - If the ECS inventory is greater than or equal to Amount: Instances are created based on the specified Amount value, and the API returns a creation success.
    * 
    * @example
    * 2
@@ -1910,7 +1903,7 @@ export class RunInstancesRequest extends $dara.Model {
   minAmount?: number;
   /**
    * @remarks
-   * The ENI information.
+   * The Elastic Network Interface (ENI) information.
    */
   networkInterface?: RunInstancesRequestNetworkInterface[];
   /**
@@ -1919,7 +1912,7 @@ export class RunInstancesRequest extends $dara.Model {
    * 
    * - The value cannot exceed the maximum number of queues per ENI allowed by the instance type.
    * 
-   * - The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields for the maximum number of queues per ENI and the total quota of the instance type.
+   * - The sum of queues for all ENIs of the instance cannot exceed the total queue quota allowed by the instance type. You can query the MaximumQueueNumberPerEni and TotalEniQueueQuantity fields by calling the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the maximum number of queues per ENI and the total quota for the instance type.
    * 
    * - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify NetworkInterfaceQueueNumber. You can only specify NetworkInterface.N.QueueNumber.
    * 
@@ -1929,7 +1922,7 @@ export class RunInstancesRequest extends $dara.Model {
   networkInterfaceQueueNumber?: number;
   /**
    * @remarks
-   * The network configurations.
+   * The network attribute parameters.
    */
   networkOptions?: RunInstancesRequestNetworkOptions;
   ownerAccount?: string;
@@ -1939,12 +1932,12 @@ export class RunInstancesRequest extends $dara.Model {
    * The instance password. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:
    * 
    * ```
-   * ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
+   * ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
    * ```
    * 
    * For Windows instances, the password cannot start with a forward slash (/).
    * 
-   * > If you specify the Password parameter, we recommend that you send the request over HTTPS to prevent password leaks.
+   * > If you specify the Password parameter, use HTTPS to send the request to prevent password leakage.
    * 
    * @example
    * EcsV587!
@@ -1959,7 +1952,7 @@ export class RunInstancesRequest extends $dara.Model {
    * 
    * Default value: false.
    * 
-   * > When you use this parameter, the Password parameter must be empty, and you must ensure that the image you use has a password configured.
+   * > When you use this parameter, the Password parameter must be empty, and you must ensure that the image in use has a password configured.
    * 
    * @example
    * false
@@ -1967,7 +1960,7 @@ export class RunInstancesRequest extends $dara.Model {
   passwordInherit?: boolean;
   /**
    * @remarks
-   * The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when InstanceChargeType is set to PrePaid. If DedicatedHostId is specified, the value cannot exceed the subscription period of the dedicated host. Valid values:
+   * The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when InstanceChargeType is set to PrePaid. Once DedicatedHostId is specified, the value cannot exceed the subscription period of the dedicated host. Valid values:
    * 
    * <props="china">
    * - When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.
@@ -1983,7 +1976,7 @@ export class RunInstancesRequest extends $dara.Model {
   period?: number;
   /**
    * @remarks
-   * The billing unit of the subscription billing method. Valid values: 
+   * The unit of the billing cycle for the subscription billing method. Valid values: 
    * 
    * <props="china">
    * - Week.
@@ -1999,29 +1992,29 @@ export class RunInstancesRequest extends $dara.Model {
   periodUnit?: string;
   /**
    * @remarks
-   * The private DNS name configurations of the instance.
+   * The private domain name configuration information of the instance.
    * 
    * 
-   * For more information about private Private domain resolution, see [Private Private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
+   * For more information about private private domain resolution, see [Private private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
    */
   privateDnsNameOptions?: RunInstancesRequestPrivateDnsNameOptions;
   /**
    * @remarks
-   * The private IP address of the instance. When you specify system reserved IP address for a VPC-type ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch (VSwitchId).
+   * The private IP address of the instance. When you configure a private IP address for a VPC-type ECS instance, you must select an idle CIDR block from the vSwitch (`VSwitchId`).
    * 
    * Take note of the following items:
    * 
-   * - After PrivateIpAddress is specified:
-   *     - If the Amount parameter is set to 1, it indicates that system reserved IP address is assigned to the single ECS instance being created.
-   *     - If the Amount parameter is set to a value greater than 1, it indicates that when multiple ECS instances are created in batches, consecutive private IP addresses starting from the specified private IP address are assigned to the instances. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot specify parameters like NetworkInterface.N.*).
+   * - After you set `PrivateIpAddress`:
+   *     - If the `Amount` parameter is set to 1, a private IP address is assigned to the created ECS instance.
+   *     - If the `Amount` parameter is set to a value greater than 1, consecutive private IP addresses starting from the specified private IP address are assigned to the ECS instances created in batches. Note that in this case, you cannot bind secondary ENIs to the instances (that is, you cannot set parameters such as `NetworkInterface.N.*`).
    * 
-   * -  If NetworkInterface.N.InstanceType is set to Primary, you cannot specify PrivateIpAddress. You can only specify NetworkInterface.N.PrimaryIpAddress.
+   * - If `NetworkInterface.N.InstanceType` is set to `Primary`, you cannot set `PrivateIpAddress`. You can only set `NetworkInterface.N.PrimaryIpAddress`.
    * 
-   * >The first and the last three IP addresses of each vSwitch are reserved by the system and cannot be specified.
-   * For example, if the vSwitch CIDR block is 192.168.1.0/24, the four IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are reserved by the system.
+   * > The first and last three IP addresses of each vSwitch are system reserved IP addresses and cannot be specified.
+   * For example, if the CIDR block of the vSwitch is 192.168.1.0/24, the four IP addresses 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255 are system reserved IP addresses.
    * 
    * @example
-   * ``10.1.**.**``
+   * `10.1.**.**`
    */
   privateIpAddress?: string;
   /**
@@ -2056,8 +2049,8 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to enable security hardening. Valid values:
    * 
-   * - Active: enables security hardening. This value takes effect only for public images.
-   * - Deactive: disables security hardening. This value takes effect for all image types.
+   * - Active: Enables security hardening. This value takes effect only for public images.
+   * - Deactive: Disables security hardening. This value takes effect for all image types.
    * 
    * @example
    * Active
@@ -2065,9 +2058,9 @@ export class RunInstancesRequest extends $dara.Model {
   securityEnhancementStrategy?: string;
   /**
    * @remarks
-   * The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the "Security group limits" section in [Limits](~~25412#SecurityGroupQuota~~).
+   * The ID of the security group to which the new instance belongs. Instances within the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the "Security group" section in [Limits](~~25412#SecurityGroupQuota~~).
    * 
-   * > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-type instance and the VSwitchId parameter must be specified.
+   * > SecurityGroupId determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-type instance, and you must also specify VSwitchId.
    * 
    * If you do not specify LaunchTemplateId or LaunchTemplateName to determine a launch template, the security group ID is required. Take note of the following items:
    * 
@@ -2081,27 +2074,25 @@ export class RunInstancesRequest extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * Adds the instance to multiple security groups at the same time. The valid values of N depend on the quota of security groups that the instance can join. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
+   * Adds the instance to multiple security groups at the same time. The valid values of N depend on the quota of security groups to which the instance can be added. For more information, see [Security group limits](https://help.aliyun.com/document_detail/101348.html).
    * 
    * Note:
-   * - You cannot specify both SecurityGroupId and SecurityGroupIds.N at the same time.
-   * - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify SecurityGroupId or SecurityGroupIds.N. You can only specify NetworkInterface.N.SecurityGroupId or NetworkInterface.N.SecurityGroupIds.N.
    * 
-   * @example
-   * sg-bp15ed6xe1yxeycg7****
+   * - You cannot specify both `SecurityGroupId` and `SecurityGroupIds.N`.
+   * - If `NetworkInterface.N.InstanceType` is set to `Primary`, you cannot specify `SecurityGroupId` or `SecurityGroupIds.N`. You can only specify `NetworkInterface.N.SecurityGroupId` or `NetworkInterface.N.SecurityGroupIds.N`.
    */
   securityGroupIds?: string[];
   /**
    * @remarks
    * The protection period of the spot instance. Unit: hours. Valid values:
-   * - 1: After the spot instance is created, Alibaba Cloud guarantees that the spot instance will not be automatic release within 1 hour. After 1 hour, the system compares the bid price with the marketplace price and checks the resource inventory in real-time to determine whether to retain or revoke the spot instance.
-   * - 0: After the spot instance is created, Alibaba Cloud does not guarantee the runtime of the spot instance. The system compares the bid price with the marketplace price and checks the resource inventory in real-time to determine whether to retain or revoke the spot instance.
+   * - 1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and is not automatic release. After 1 hour, the system compares the bid price with the marketplace price and checks the resource inventory in real-time to determine whether to retain or revoke the instance.
+   * - 0: Alibaba Cloud does not guarantee the runtime duration of the instance after it is created. The system compares the bid price with the marketplace price and checks the resource inventory in real-time to determine whether to retain or revoke the instance.
    * 
    * Default value: 1.
    * > 
-   * > - This parameter currently only supports 0 or 1.
-   * > - Preemptible instances are billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific node.
-   * > - Alibaba Cloud sends a notification through an ECS system event 5 minutes before the spot instance is reclaimed.
+   * > - This parameter can only be set to 0 or 1.
+   * > - Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the time it takes to execute your specific task.
+   * > - Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked.
    * 
    * @example
    * 1
@@ -2109,10 +2100,10 @@ export class RunInstancesRequest extends $dara.Model {
   spotDuration?: number;
   /**
    * @remarks
-   * The break mode of the preemptible instance. Valid values:
+   * The break mode of the spot instance. Valid values:
    * 
-   * - Terminate: releases the instance.
-   * - Stop: puts the instance into economical mode.
+   * - Terminate: The instance is released.
+   * - Stop: The instance enters economical mode.
    * 
    *   For more information about economical mode, see [economical mode for pay-as-you-go instances](https://help.aliyun.com/document_detail/63353.html).
    * 
@@ -2124,7 +2115,7 @@ export class RunInstancesRequest extends $dara.Model {
   spotInterruptionBehavior?: string;
   /**
    * @remarks
-   * The maximum hourly price for the instance. It supports up to three decimal places. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+   * The maximum hourly price of the instance. It supports up to three decimal places. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
    * 
    * @example
    * 0.97
@@ -2135,8 +2126,8 @@ export class RunInstancesRequest extends $dara.Model {
    * The bidding policy for the pay-as-you-go instance. This parameter takes effect only when InstanceChargeType is set to PostPaid. Valid values:
    * 
    * - NoSpot: regular pay-as-you-go instance.
-   * - SpotWithPriceLimit: spot instance with a maximum price.
-   * - SpotAsPriceGo: spot instance for which the system automatically places bids based on the market price.
+   * - SpotWithPriceLimit: spot instance with a maximum price limit.
+   * - SpotAsPriceGo: system automatically bids based on the current market price.
    * 
    * Default value: NoSpot.
    * 
@@ -2146,7 +2137,7 @@ export class RunInstancesRequest extends $dara.Model {
   spotStrategy?: string;
   /**
    * @remarks
-   * The ID of the storage set.
+   * The storage set ID.
    * 
    * @example
    * ss-bp67acfmxazb4p****
@@ -2162,14 +2153,14 @@ export class RunInstancesRequest extends $dara.Model {
   storageSetPartitionNumber?: number;
   /**
    * @remarks
-   * The tag configurations of the instance, cloud disks, and primary ENI.
+   * The tag information of the instance, cloud disks, and primary ENI.
    */
   tag?: RunInstancesRequestTag[];
   /**
    * @remarks
    * Specifies whether to create the instance on a dedicated host. Valid values:
-   * - default: creates the instance on a non-dedicated host.
-   * - host: creates the instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host to place the instance.
+   * - default: Creates the instance on a non-dedicated host.
+   * - host: Creates the instance on a dedicated host. If you do not specify `DedicatedHostId`, Alibaba Cloud automatically selects a dedicated host for the instance.
    * Default value: default.
    * 
    * @example
@@ -2178,15 +2169,15 @@ export class RunInstancesRequest extends $dara.Model {
   tenancy?: string;
   /**
    * @remarks
-   * Specifies whether to automatically append sequential suffixes to HostName and InstanceName when you create multiple instances. The sequential suffix starts from 001 and increments up to 999. Valid values:
-   * - true: Appends sequential suffixes.
-   * - false: Does not append sequential suffixes.
+   * Specifies whether to automatically add sequential suffixes to HostName and InstanceName when multiple instances are created. The sequential suffix starts from 001 and increments up to 999. Valid values:
+   * - true: Adds sequential suffixes.
+   * - false: Does not add sequential suffixes.
    * 
    * Default value: false.
    * 
-   * If HostName or InstanceName is set in a specified sorting format without the name_suffix naming suffix, meaning the naming format is name_prefix[begin_number,bits], UniqueSuffix does not take effect, and the names are sorted only in the specified order.
+   * If HostName or InstanceName is set in the specified sorting format without the name_suffix naming suffix (that is, the naming format is name_prefix[begin_number,bits]), UniqueSuffix does not take effect, and the names are sorted only in the specified order.
    * 
-   * For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
    * 
    * @example
    * true
@@ -2194,11 +2185,11 @@ export class RunInstancesRequest extends $dara.Model {
   uniqueSuffix?: boolean;
   /**
    * @remarks
-   * The instance user data. The data must be Base64-encoded, and the size of the custom data before Base64 encoding cannot exceed 32 KB.
+   * The instance user data. The data must be Base64-encoded. The size of the custom data before Base64 encoding cannot exceed 32 KB.
    * 
-   * For more information about the limits, format, and execution frequency of instance user data, see [Instance user data](https://help.aliyun.com/document_detail/49121.html).
+   * For information about the limits, format, and execution frequency of instance user data, see [Instance user data](https://help.aliyun.com/document_detail/49121.html).
    * 
-   * >To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, we recommend that you encrypt the data first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
+   * > To ensure the security of UserData during transmission, avoid transmitting sensitive data such as passwords and private keys in plaintext. If you need to transmit such information, encrypt it first, encode it in Base64, and then decrypt it inside the instance to ensure information security.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh
@@ -2210,7 +2201,7 @@ export class RunInstancesRequest extends $dara.Model {
    * 
    * Take note of the following items:
    * 
-   * - If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId unspecified, and the system automatically selects the zone where the specified vSwitch resides.
+   * - If you specify VSwitchId, the ZoneId parameter must be consistent with the zone where the vSwitch resides. You can also leave ZoneId unspecified, and the system automatically selects the zone where the specified vSwitch resides.
    * 
    * - If NetworkInterface.N.InstanceType is set to Primary, you cannot specify VSwitchId. You can only specify NetworkInterface.N.VSwitchId.
    * 
@@ -2222,7 +2213,7 @@ export class RunInstancesRequest extends $dara.Model {
    * @remarks
    * The zone ID of the instance. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to obtain the zone list.
    * 
-   * > If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter unspecified, and the system automatically selects the zone where the specified vSwitch resides.
+   * > If you specify the VSwitchId parameter, the specified ZoneId parameter must be consistent with the zone where the vSwitch resides. You can also leave the ZoneId parameter unspecified, and the system automatically selects the zone where the specified vSwitch resides.
    * 
    * Default value: automatically selected by the system.
    * 

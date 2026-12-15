@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDiskAttachmentsResponseBodyDiskAttachments extends $dara.Model {
   /**
    * @remarks
-   * The time when the disk was successfully attached, in ISO 8601 format (UTC).
+   * The time when the cloud disk was successfully attached, in ISO 8601 UTC format.
    * 
    * @example
    * 2026-10-12T06:08:54Z
@@ -21,7 +21,7 @@ export class DescribeDiskAttachmentsResponseBodyDiskAttachments extends $dara.Mo
   device?: string;
   /**
    * @remarks
-   * The disk ID.
+   * The cloud disk ID.
    * 
    * @example
    * d-bp131n0q38u3a4zi****
@@ -29,7 +29,7 @@ export class DescribeDiskAttachmentsResponseBodyDiskAttachments extends $dara.Mo
   diskId?: string;
   /**
    * @remarks
-   * The ID of the instance to which the disk is attached.
+   * The ID of the instance to which the cloud disk is attached.
    * 
    * @example
    * i-bp18pnlg1ds9rky4****
@@ -65,12 +65,12 @@ export class DescribeDiskAttachmentsResponseBodyDiskAttachments extends $dara.Mo
 export class DescribeDiskAttachmentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of disk attachments.
+   * The list of attachments for the cloud disk.
    */
   diskAttachments?: DescribeDiskAttachmentsResponseBodyDiskAttachments[];
   /**
    * @remarks
-   * The maximum number of attachments returned in a single request.
+   * The maximum number of attachments returned per request.
    * 
    * @example
    * 50

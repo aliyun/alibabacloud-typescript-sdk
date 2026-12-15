@@ -5,25 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyStorageCapacityUnitAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The new description of the SCU. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+   * The new description of the storage capacity unit.
    * 
    * @example
-   * testNewScuDescription
+   * This is description.
    */
   description?: string;
   /**
    * @remarks
-   * The new name of the SCU. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+   * The new name of the storage capacity unit.
    * 
    * @example
-   * testNewScuName
+   * testName
    */
   name?: string;
   ownerAccount?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the SCU. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID of the SCU.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ModifyStorageCapacityUnitAttributeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The SCU ID.
+   * The ID of the storage capacity unit (SCU).
    * 
    * This parameter is required.
    * 

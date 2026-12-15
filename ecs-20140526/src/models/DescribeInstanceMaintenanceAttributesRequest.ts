@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceMaintenanceAttributesRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of instance IDs. You can specify up to 100 instance IDs.
+   * The IDs of the instances. You can specify up to 100 instance IDs.
    * 
    * @example
-   * i-bp67acfmxazb4p****
+   * ["i-bp67acfmxazb4p****"]
    */
   instanceId?: string[];
   ownerAccount?: string;
@@ -17,9 +17,9 @@ export class DescribeInstanceMaintenanceAttributesRequest extends $dara.Model {
    * @remarks
    * The page number of the maintenance attribute list.
    * 
-   * Minimum value: 1
+   * Starting value: 1.
    * 
-   * Default value: 1
+   * Default value: 1.
    * 
    * @example
    * 1
@@ -27,9 +27,9 @@ export class DescribeInstanceMaintenanceAttributesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100.
+   * The number of entries returned per page. Valid values: 1 to 100.
    * 
-   * Default value: 10
+   * Default value: 10.
    * 
    * @example
    * 10

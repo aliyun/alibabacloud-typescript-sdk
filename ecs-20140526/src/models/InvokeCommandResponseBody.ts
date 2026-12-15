@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InvokeCommandResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The command execution ID.
+   * The ID of the command execution.
    * 
    * @example
    * t-7d2a745b412b4601b2d47f6a768d****

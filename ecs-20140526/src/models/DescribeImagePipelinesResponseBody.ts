@@ -29,10 +29,16 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAddA
 }
 
 export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions extends $dara.Model {
+  /**
+   * @example
+   * true
+   */
+  completeOnImageInstantAccess?: boolean;
   imageNameSuffix?: string;
   retainCloudAssistant?: boolean;
   static names(): { [key: string]: string } {
     return {
+      completeOnImageInstantAccess: 'CompleteOnImageInstantAccess',
       imageNameSuffix: 'ImageNameSuffix',
       retainCloudAssistant: 'RetainCloudAssistant',
     };
@@ -40,6 +46,7 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdva
 
   static types(): { [key: string]: any } {
     return {
+      completeOnImageInstantAccess: 'boolean',
       imageNameSuffix: 'string',
       retainCloudAssistant: 'boolean',
     };
@@ -340,7 +347,13 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImpo
   licenseType?: string;
   OSType?: string;
   platform?: string;
+  /**
+   * @deprecated
+   */
   retainImportedImage?: boolean;
+  /**
+   * @deprecated
+   */
   retentionStrategy?: string;
   roleName?: string;
   static names(): { [key: string]: string } {
@@ -397,6 +410,122 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImpo
   }
 }
 
+export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores extends $dara.Model {
+  cpuCore?: number[];
+  static names(): { [key: string]: string } {
+    return {
+      cpuCore: 'CpuCore',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      cpuCore: { 'type': 'array', 'itemType': 'number' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.cpuCore)) {
+      $dara.Model.validateArray(this.cpuCore);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies extends $dara.Model {
+  instanceTypeFamily?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      instanceTypeFamily: 'InstanceTypeFamily',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      instanceTypeFamily: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.instanceTypeFamily)) {
+      $dara.Model.validateArray(this.instanceTypeFamily);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes extends $dara.Model {
+  memorySize?: number[];
+  static names(): { [key: string]: string } {
+    return {
+      memorySize: 'MemorySize',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      memorySize: { 'type': 'array', 'itemType': 'number' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.memorySize)) {
+      $dara.Model.validateArray(this.memorySize);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions extends $dara.Model {
+  cpuCores?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores;
+  instanceTypeFamilies?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies;
+  memorySizes?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes;
+  static names(): { [key: string]: string } {
+    return {
+      cpuCores: 'CpuCores',
+      instanceTypeFamilies: 'InstanceTypeFamilies',
+      memorySizes: 'MemorySizes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      cpuCores: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores,
+      instanceTypeFamilies: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies,
+      memorySizes: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes,
+    };
+  }
+
+  validate() {
+    if(this.cpuCores && typeof (this.cpuCores as any).validate === 'function') {
+      (this.cpuCores as any).validate();
+    }
+    if(this.instanceTypeFamilies && typeof (this.instanceTypeFamilies as any).validate === 'function') {
+      (this.instanceTypeFamilies as any).validate();
+    }
+    if(this.memorySizes && typeof (this.memorySizes as any).validate === 'function') {
+      (this.memorySizes as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems extends $dara.Model {
   repairItem?: string[];
   static names(): { [key: string]: string } {
@@ -415,6 +544,33 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepa
     if(Array.isArray(this.repairItem)) {
       $dara.Model.validateArray(this.repairItem);
     }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions extends $dara.Model {
+  /**
+   * @example
+   * RetainOnlyFailed
+   */
+  importImageRetentionStrategy?: string;
+  static names(): { [key: string]: string } {
+    return {
+      importImageRetentionStrategy: 'ImportImageRetentionStrategy',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      importImageRetentionStrategy: 'string',
+    };
+  }
+
+  validate() {
     super.validate();
   }
 
@@ -523,6 +679,7 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet ext
   imageSecurityOptions?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSecurityOptions;
   importImageOptions?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions;
   instanceType?: string;
+  instanceTypeFamilyOptions?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions;
   internetMaxBandwidthOut?: number;
   name?: string;
   /**
@@ -532,6 +689,12 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet ext
   repairItems?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems;
   repairMode?: string;
   resourceGroupId?: string;
+  resourceRetentionOptions?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions;
+  /**
+   * @example
+   * sg-bp1xxxxxxx
+   */
+  securityGroupId?: string;
   systemDiskSize?: number;
   tags?: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTags;
   testContent?: string;
@@ -554,12 +717,15 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet ext
       imageSecurityOptions: 'ImageSecurityOptions',
       importImageOptions: 'ImportImageOptions',
       instanceType: 'InstanceType',
+      instanceTypeFamilyOptions: 'InstanceTypeFamilyOptions',
       internetMaxBandwidthOut: 'InternetMaxBandwidthOut',
       name: 'Name',
       nvmeSupport: 'NvmeSupport',
       repairItems: 'RepairItems',
       repairMode: 'RepairMode',
       resourceGroupId: 'ResourceGroupId',
+      resourceRetentionOptions: 'ResourceRetentionOptions',
+      securityGroupId: 'SecurityGroupId',
       systemDiskSize: 'SystemDiskSize',
       tags: 'Tags',
       testContent: 'TestContent',
@@ -585,12 +751,15 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet ext
       imageSecurityOptions: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSecurityOptions,
       importImageOptions: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions,
       instanceType: 'string',
+      instanceTypeFamilyOptions: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions,
       internetMaxBandwidthOut: 'number',
       name: 'string',
       nvmeSupport: 'string',
       repairItems: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems,
       repairMode: 'string',
       resourceGroupId: 'string',
+      resourceRetentionOptions: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions,
+      securityGroupId: 'string',
       systemDiskSize: 'number',
       tags: DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTags,
       testContent: 'string',
@@ -615,8 +784,14 @@ export class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet ext
     if(this.importImageOptions && typeof (this.importImageOptions as any).validate === 'function') {
       (this.importImageOptions as any).validate();
     }
+    if(this.instanceTypeFamilyOptions && typeof (this.instanceTypeFamilyOptions as any).validate === 'function') {
+      (this.instanceTypeFamilyOptions as any).validate();
+    }
     if(this.repairItems && typeof (this.repairItems as any).validate === 'function') {
       (this.repairItems as any).validate();
+    }
+    if(this.resourceRetentionOptions && typeof (this.resourceRetentionOptions as any).validate === 'function') {
+      (this.resourceRetentionOptions as any).validate();
     }
     if(this.tags && typeof (this.tags as any).validate === 'function') {
       (this.tags as any).validate();
@@ -662,7 +837,7 @@ export class DescribeImagePipelinesResponseBody extends $dara.Model {
   imagePipeline?: DescribeImagePipelinesResponseBodyImagePipeline;
   /**
    * @remarks
-   * The number of rows returned per page during paging in a paged query.
+   * The number of entries returned per page in a paging query.
    * 
    * @example
    * 50
@@ -670,7 +845,7 @@ export class DescribeImagePipelinesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned by the current request. For more information, see the operation description.
+   * The query token returned by this call. For more information, see the operation description.
    * 
    * @example
    * AAAAAdDWBF2****

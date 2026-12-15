@@ -48,7 +48,7 @@ export class AssignPrivateIpAddressesRequest extends $dara.Model {
    * When you allocate secondary private IP addresses (private IP addresses or private IPs), you cannot specify both `PrivateIpAddress.N` and `SecondaryPrivateIpAddressCount`.
    * 
    * @example
-   * ["``10.1.**.**``"]
+   * ["`10.1.**.**`"]
    */
   privateIpAddress?: string[];
   /**

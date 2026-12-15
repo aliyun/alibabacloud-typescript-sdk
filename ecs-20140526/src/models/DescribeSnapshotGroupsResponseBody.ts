@@ -264,7 +264,7 @@ export class DescribeSnapshotGroupsResponseBodySnapshotGroups extends $dara.Mode
 export class DescribeSnapshotGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The pagination token for the next query.
+   * The token for the next query.
    * 
    * > If this value is empty, no more data is returned.
    * 

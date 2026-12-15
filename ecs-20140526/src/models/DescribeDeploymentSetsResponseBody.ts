@@ -216,7 +216,7 @@ export class DescribeDeploymentSetsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of queried deployment sets.
+   * The total number of deployment sets returned.
    * 
    * @example
    * 5

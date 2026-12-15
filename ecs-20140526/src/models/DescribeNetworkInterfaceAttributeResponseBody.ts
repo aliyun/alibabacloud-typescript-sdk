@@ -16,7 +16,7 @@ export class DescribeNetworkInterfaceAttributeResponseBodyAssociatedPublicIp ext
    * The EIP.
    * 
    * @example
-   * ``116.62.**.**``
+   * `116.62.**.**`
    */
   publicIpAddress?: string;
   static names(): { [key: string]: string } {
@@ -998,7 +998,7 @@ export class DescribeNetworkInterfaceAttributeResponseBody extends $dara.Model {
    * The private IP address of the Elastic Network Interface (ENI).
    * 
    * @example
-   * ``10.1.**.**``
+   * `10.1.**.**`
    */
   privateIpAddress?: string;
   privateIpSets?: DescribeNetworkInterfaceAttributeResponseBodyPrivateIpSets;

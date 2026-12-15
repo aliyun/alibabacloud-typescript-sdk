@@ -5,7 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVscsRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the command. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. If you use a single tag to filter resources, the resource count cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all the specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, you must call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag key of the command. Valid values of N: 1 to 20. The tag key cannot be an empty string.
+   * 
+   * If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+   * 
+   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * Environment
@@ -13,7 +17,7 @@ export class DescribeVscsRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+   * The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * TestValue
@@ -45,7 +49,7 @@ export class DescribeVscsRequestTag extends $dara.Model {
 export class DescribeVscsRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID to which the cloud disk or local disk is attached.
+   * The instance ID to which the disk or local disk is attached.
    * 
    * @example
    * i-bp67acfmxazb4ph****
@@ -53,7 +57,7 @@ export class DescribeVscsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return. Valid values: 10 to 500. Default value: 10. If you do not specify this parameter or specify a value less than 10, the default value is 10. If you specify a value greater than 500, the default value is 500.
+   * The maximum number of entries to return. Valid values: 10 to 500. Default value: 10. If you do not specify this parameter or specify a value less than 10, the default value 10 is used. If you specify a value greater than 500, the default value 500 is used.
    * 
    * @example
    * 10
@@ -61,7 +65,7 @@ export class DescribeVscsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token returned by this request.
+   * The query token returned for the current request.
    * 
    * @example
    * AAAAAdDWBF2
@@ -71,7 +75,7 @@ export class DescribeVscsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent Alibaba Cloud region list.
    * 
    * This parameter is required.
    * 
@@ -81,7 +85,7 @@ export class DescribeVscsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the instance belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000. Note: You cannot filter resources by the default resource group.
+   * The ID of the resource group to which the instance belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000. Note: Filtering by the default resource group is not supported.
    * 
    * @example
    * rg-bp67acfmxazb4p****
@@ -92,12 +96,14 @@ export class DescribeVscsRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the VSCs to query. If you do not specify this parameter, VSCs in all states are returned. Valid values:
-   * - In_use: In use.
-   * - Attaching: Being attached.
-   * - Detaching: Being detached.
-   * - AttachFailed: Attachment failed.
-   * - DetachFailed: Detachment failed.
+   * 
+   * - In_use: The VSC is in use.
+   * - Attaching: The VSC is being attached.
+   * - Detaching: The VSC is being detached.
+   * - AttachFailed: The VSC failed to be attached.
+   * - DetachFailed: The VSC failed to be detached.
    * - All: All states.
+   * 
    * Default value: All.
    * 
    * @example
@@ -106,12 +112,14 @@ export class DescribeVscsRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: DescribeVscsRequestTag[];
   /**
    * @remarks
-   * The IDs of the VSCs to query. Specify up to 100 VSC IDs.
+   * The IDs of the VSCs to query.
+   * 
+   * You can specify up to 100 VSC IDs.
    */
   vscIds?: string[];
   static names(): { [key: string]: string } {

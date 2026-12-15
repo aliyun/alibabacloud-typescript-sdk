@@ -21,7 +21,7 @@ export class CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermiss
   networkInterfaceId?: string;
   /**
    * @remarks
-   * The ID of the elastic network interface controller (NIC) permission.
+   * The ID of the Elastic Network Interface (ENI) authorization.
    * 
    * @example
    * eni-perm-bp1cs4lwn56lfb****
@@ -29,7 +29,7 @@ export class CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermiss
   networkInterfacePermissionId?: string;
   /**
    * @remarks
-   * The elastic network interface controller (NIC) permission.
+   * The Elastic Network Interface (ENI) authorization.
    * 
    * @example
    * InstanceAttach
@@ -37,10 +37,10 @@ export class CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermiss
   permission?: string;
   /**
    * @remarks
-   * The state of the elastic network interface controller (NIC) permission. Valid values:
+   * The state of the Elastic Network Interface (ENI) authorization. Valid values:
    * 
    * - Pending: The authorization is in progress.
-   * - Granted: The authorization is granted.
+   * - Granted: Authorized.
    * - Revoking: The authorization is being revoked.
    * - Revoked: The authorization is revoked.
    * 
@@ -90,7 +90,7 @@ export class CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermiss
 export class CreateNetworkInterfacePermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The collection of elastic network interface controller (NIC) permissions.
+   * The collection of information consisting of the Elastic Network Interface (ENI) authorization list.
    */
   networkInterfacePermission?: CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermission;
   /**

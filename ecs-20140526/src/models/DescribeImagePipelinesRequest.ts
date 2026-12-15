@@ -48,12 +48,12 @@ export class DescribeImagePipelinesRequest extends $dara.Model {
    * The ID of the image template. Valid values of N: 1 to 20.
    * 
    * @example
-   * ip-2ze5tsl5bp6nf2b3****
+   * ["ip-2ze5tsl5bp6nf2b3****"]
    */
   imagePipelineId?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query. Valid values: 1 to 500.
+   * The number of entries per page for paging. Valid values: 1 to 500.
    * 
    * Default value: 50.
    * 
@@ -71,7 +71,7 @@ export class DescribeImagePipelinesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The query token. The value is the `NextToken` parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.
+   * The query token. Set the value to the `NextToken` value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -81,7 +81,7 @@ export class DescribeImagePipelinesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud region list.
    * 
    * This parameter is required.
    * 

@@ -221,7 +221,7 @@ export class DescribeDisksFullStatusResponseBody extends $dara.Model {
   diskFullStatusSet?: DescribeDisksFullStatusResponseBodyDiskFullStatusSet;
   /**
    * @remarks
-   * The page number.
+   * The page number of the returned list.
    * 
    * @example
    * 1

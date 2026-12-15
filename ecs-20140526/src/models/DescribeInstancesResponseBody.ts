@@ -1238,7 +1238,7 @@ export class DescribeInstancesResponseBody extends $dara.Model {
   instances?: DescribeInstancesResponseBodyInstances;
   /**
    * @remarks
-   * The pagination token returned by this call.
+   * The query token returned by the current call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -1270,9 +1270,9 @@ export class DescribeInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of instances returned.
+   * The total number of instances queried.
    * 
-   * > When you use the `MaxResults` and `NextToken` parameters for paging in a paged query, the returned value of the `TotalCount` parameter is meaningless.
+   * > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
    * 
    * @example
    * 1

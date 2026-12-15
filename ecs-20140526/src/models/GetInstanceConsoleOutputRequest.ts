@@ -17,7 +17,7 @@ export class GetInstanceConsoleOutputRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent list of Alibaba Cloud regions.
+   * The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
    * 
    * This parameter is required.
    * 
@@ -27,10 +27,9 @@ export class GetInstanceConsoleOutputRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Specifies whether to remove formatting symbols from the returned text. Valid values:
-   * 
-   * - true: Remove formatting symbols.
-   * - false: Do not remove formatting symbols.
+   * Specifies whether to remove typographic symbols from the returned text. Valid values:
+   * - true: Removes the symbols.
+   * - false: Does not remove the symbols.
    * 
    * Default value: false.
    * 

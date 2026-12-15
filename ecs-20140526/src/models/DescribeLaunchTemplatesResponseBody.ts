@@ -142,7 +142,7 @@ export class DescribeLaunchTemplatesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page set for the paged query. This is the paging settings value.
+   * The Settings for the number of entries returned per page during paging in a paged query.
    * 
    * @example
    * 10
@@ -158,7 +158,7 @@ export class DescribeLaunchTemplatesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of launch templates.
+   * The total number of instance launch templates.
    * 
    * @example
    * 1

@@ -60,7 +60,7 @@ export class CreateAutoSnapshotPolicyRequestCopyEncryptionConfiguration extends 
   arn?: CreateAutoSnapshotPolicyRequestCopyEncryptionConfigurationArn[];
   /**
    * @remarks
-   * Specifies whether to enable encryption for cross-region snapshot backup. Valid values:
+   * Specifies whether to enable encrypted backup for cross-region snapshots. Valid values:
    * 
    * - true: Yes.
    * - false: No.
@@ -73,7 +73,7 @@ export class CreateAutoSnapshotPolicyRequestCopyEncryptionConfiguration extends 
   encrypted?: boolean;
   /**
    * @remarks
-   * The KMS key ID used for encrypted snapshot geo-redundancy backups.
+   * The KMS key ID used for snapshot geo-redundancy and backup encryption.
    * 
    * @example
    * 0e478b7a-4262-4802-b8cb-00d3fb40826X
@@ -110,7 +110,7 @@ export class CreateAutoSnapshotPolicyRequestCopyEncryptionConfiguration extends 
 export class CreateAutoSnapshotPolicyRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the automatic snapshot policy. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs: or contain http:// or https://.
+   * The tag key of the automatic snapshot policy. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
    * 
    * @example
    * TestKey
@@ -118,7 +118,7 @@ export class CreateAutoSnapshotPolicyRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the automatic snapshot policy. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot start with acs: or contain http:// or https://.
+   * The tag value of the automatic snapshot policy. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://.
    * 
    * @example
    * TestValue
@@ -154,7 +154,7 @@ export class CreateAutoSnapshotPolicyRequestTargetTags extends $dara.Model {
    * 
    * Valid values of N: 1 to 5.
    * 
-   * If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs: or contain http:// or https://.
+   * If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
    * 
    * @example
    * TestKey
@@ -168,7 +168,7 @@ export class CreateAutoSnapshotPolicyRequestTargetTags extends $dara.Model {
    * 
    * The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
    * 
-   * > If you leave this parameter empty or specify an empty string, it indicates any value.
+   * > If this parameter is left empty or set to an empty string, it indicates any value.
    * 
    * @example
    * TestValue
@@ -215,7 +215,7 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
    * The retention period of cross-region replicated snapshots. Unit: days. Valid values:
    * 
    * - -1: The snapshots are permanently retained.
-   * - 1 to 65535: The snapshots are retained for the specified number of days.
+   * - 1 to 65535: The specified number of days for which the snapshots are retained.
    * 
    * Default value: -1.
    * 
@@ -225,15 +225,15 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   copiedSnapshotsRetentionDays?: number;
   /**
    * @remarks
-   * The parameter object for snapshot geo-redundancy backup encryption.
+   * The parameter object for snapshot geo-redundancy and backup encryption.
    */
   copyEncryptionConfiguration?: CreateAutoSnapshotPolicyRequestCopyEncryptionConfiguration;
   /**
    * @remarks
    * Specifies whether to enable automatic cross-region replication. Valid values:
    * 
-   * - true: Enabled.
-   * - false: Disabled.
+   * - true: Allowed.
+   * - false: Not allowed.
    * 
    * @example
    * false
@@ -265,7 +265,7 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   tag?: CreateAutoSnapshotPolicyRequestTag[];
   /**
    * @remarks
-   * The destination region for cross-region snapshot replication. You can specify only one destination region.
+   * The destination region for cross-region snapshot replication. Currently, only one destination region can be specified.
    * 
    * @example
    * ["cn-hangzhou"]
@@ -273,15 +273,14 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   targetCopyRegions?: string;
   /**
    * @remarks
-   * The list of target resource tags. The automatic snapshot policy matches target resources based on tags.
-   * This parameter is required when `AssociationType` is set to `AssociatedWithInstanceTag`.
+   * The list of target resource tags. The automatic snapshot policy matches target resources based on tags. This parameter is required when `AssociationType` is set to `AssociatedWithInstanceTag`.
    */
   targetTags?: CreateAutoSnapshotPolicyRequestTargetTags[];
   /**
    * @remarks
-   * The name of the automatic snapshot policy. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+   * The name of the automatic snapshot policy. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
-   * Default value: null.
+   * Default value: empty.
    * 
    * @example
    * TestName
@@ -289,7 +288,7 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   autoSnapshotPolicyName?: string;
   /**
    * @remarks
-   * The region to which the automatic snapshot policy belongs. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region to which the automatic snapshot policy belongs. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
    * 
    * This parameter is required.
    * 
@@ -299,10 +298,10 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The days of the week when automatic snapshots are created. Valid values: 1 to 7, which represent Monday to Sunday. For example, 1 indicates Monday. Format:
+   * The days of the week on which automatic snapshots are created. Valid values: 1 to 7, which represent Monday to Sunday. For example, 1 indicates Monday. Format description:
    * 
-   * - The parameter must be a JSON array. For example, ["1"] indicates that automatic snapshots are created every Monday.
-   * - If you want to create automatic snapshots multiple times a week, you can specify multiple days separated by commas (,). You can specify up to 7 days. For example, ["1","3","5"] indicates that automatic snapshots are created every Monday, Wednesday, and Friday.
+   * - The parameter must be in JSON array format. For example, ["1"\] indicates that automatic snapshots are created every Monday.
+   * - If you need to create multiple automatic snapshots in a week, you can specify multiple days separated by commas (,). You can specify up to 7 days. For example, ["1","3","5"\] indicates that automatic snapshots are created every Monday, Wednesday, and Friday.
    * 
    * This parameter is required.
    * 
@@ -315,7 +314,7 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
    * The retention period of automatic snapshots. Unit: days. Valid values:
    * 
    * - -1: The snapshots are permanently retained.
-   * - 1 to 65535: The snapshots are retained for the specified number of days.
+   * - 1 to 65535: The specified number of days for which the snapshots are retained.
    * 
    * Default value: -1.
    * 
@@ -327,12 +326,12 @@ export class CreateAutoSnapshotPolicyRequest extends $dara.Model {
   retentionDays?: number;
   /**
    * @remarks
-   * The points in time when automatic snapshots are created. The time is in UTC+8 and measured in hours. Valid values: 0 to 23, which represent the 24 points in time from 00:00 to 23:00. For example, 1 indicates 01:00. Format:
+   * The points in time at which automatic snapshots are created. The time is in UTC+8 and measured in hours. Valid values: 0 to 23, which represent the 24 points in time from 00:00 to 23:00. For example, 1 indicates 01:00. Format description:
    * 
-   * - The parameter must be a JSON array. For example, ["1"] indicates that automatic snapshots are created at 01:00.
-   * - If you want to create multiple automatic snapshots in a day, you can specify multiple points in time separated by commas (,). You can specify up to 24 points in time. For example, ["1","3","5"] indicates that automatic snapshots are created at 01:00, 03:00, and 05:00.
+   * - The parameter must be in JSON array format. For example, ["1"\] indicates that automatic snapshots are created at 01:00.
+   * - If you need to create multiple automatic snapshots in a day, you can specify multiple points in time separated by commas (,). You can specify up to 24 points in time. For example, ["1","3","5"\] indicates that automatic snapshots are created at 01:00, 03:00, and 05:00.
    * 
-   * > If the disk contains a large amount of data and the time taken to create a single automatic snapshot exceeds the interval between two points in time, the system skips the next point in time. For example, if you set the points in time to 09:00, 10:00, 11:00, and 12:00, and the snapshot creation starts at 09:00 and finishes at 10:20, taking 80 minutes, the system skips the 10:00 point in time and creates the next automatic snapshot at 11:00.
+   * > If the disk contains a large amount of data and the duration of a single automatic snapshot creation exceeds the interval between two points in time, the next point in time is automatically skipped. For example, if you set the points in time to 09:00, 10:00, 11:00, and 12:00, and the snapshot creation starts at 09:00 and completes at 10:20 due to a large amount of data on the disk, taking 80 minutes, the system skips the 10:00 point in time and creates the next automatic snapshot at 11:00.
    * 
    * This parameter is required.
    * 

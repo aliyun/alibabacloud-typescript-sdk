@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UnassignPrivateIpAddressesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IPv4 prefixes to delete.
+   * The IPv4 prefixes to be removed.
    */
   ipv4Prefix?: string[];
   /**
@@ -22,15 +22,15 @@ export class UnassignPrivateIpAddressesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The secondary private IP addresses to delete.
+   * The secondary private IP addresses to be removed.
    * 
    * @example
-   * ``192.168.**.**``
+   * ["`192.168.**.**`"]
    */
   privateIpAddress?: string[];
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud regions.
+   * The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 

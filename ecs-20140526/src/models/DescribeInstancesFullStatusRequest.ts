@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstancesFullStatusRequestEventPublishTime extends $dara.Model {
   /**
    * @remarks
-   * The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+   * The end time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2017-12-07T00:00:00Z
@@ -14,8 +13,7 @@ export class DescribeInstancesFullStatusRequestEventPublishTime extends $dara.Mo
   end?: string;
   /**
    * @remarks
-   * The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+   * The start time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2017-11-30T00:00:00Z
@@ -47,8 +45,7 @@ export class DescribeInstancesFullStatusRequestEventPublishTime extends $dara.Mo
 export class DescribeInstancesFullStatusRequestNotBefore extends $dara.Model {
   /**
    * @remarks
-   * The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+   * The end time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2017-11-30T00:00:00Z
@@ -56,8 +53,7 @@ export class DescribeInstancesFullStatusRequestNotBefore extends $dara.Model {
   end?: string;
   /**
    * @remarks
-   * The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-   * [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+   * The start time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2017-12-07T00:00:00Z
@@ -94,7 +90,7 @@ export class DescribeInstancesFullStatusRequest extends $dara.Model {
    * The list of event IDs. You can specify up to 100 event IDs.
    * 
    * @example
-   * e-bp1hygp5b04o56l0****
+   * ["e-bp1hygp5b04o56l0****"]
    */
   eventId?: string[];
   /**
@@ -117,7 +113,7 @@ export class DescribeInstancesFullStatusRequest extends $dara.Model {
    * @remarks
    * The health status of the instance. Valid values: 
    * 
-   * - Impaired: The service is damaged. 
+   * - Impaired: The service is impaired. 
    * - Warning: A warning is issued. Instance performance may be degraded due to maintenance.
    * - Maintaining: The instance is being maintained.
    * - Initializing: The instance is being initialized. 
@@ -135,7 +131,7 @@ export class DescribeInstancesFullStatusRequest extends $dara.Model {
    * The list of instance event types. You can specify up to 30 instance event types.
    * 
    * @example
-   * InstanceExpiration.Stop
+   * ["InstanceExpiration.Stop"]
    */
   instanceEventType?: string[];
   /**
@@ -143,7 +139,7 @@ export class DescribeInstancesFullStatusRequest extends $dara.Model {
    * The list of instance IDs. You can specify up to 100 instance IDs.
    * 
    * @example
-   * i-bp67acfmxazb4p****
+   * ["i-bp67acfmxazb4p****"]
    */
   instanceId?: string[];
   ownerAccount?: string;

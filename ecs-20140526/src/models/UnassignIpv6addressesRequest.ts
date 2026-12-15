@@ -5,20 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class UnassignIpv6AddressesRequest extends $dara.Model {
   /**
    * @remarks
-   * The IPv6 addresses to be revoked. Valid values of N: 1 to 10.
+   * The IPv6 addresses to be unassigned. Valid values of N: 1 to 10.
    * 
    * @example
-   * 2001:db8:1234:1a00::***
+   * ["2001:db8:1234:1a00::***"]
    */
   ipv6Address?: string[];
   /**
    * @remarks
-   * The IPv6 prefixes to be revoked. Valid values of N: 1 to 10.
+   * The IPv6 prefixes to be reclaimed. Valid values of N: 1 to 10.
    */
   ipv6Prefix?: string[];
   /**
    * @remarks
-   * The ID of the elastic network interface controller (NIC).
+   * The ID of the network interface controller (NIC).
    * 
    * This parameter is required.
    * 
@@ -30,7 +30,7 @@ export class UnassignIpv6AddressesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the elastic network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID of the network interface controller (NIC). You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 

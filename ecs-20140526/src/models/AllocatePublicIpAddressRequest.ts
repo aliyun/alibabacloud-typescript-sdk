@@ -22,7 +22,7 @@ export class AllocatePublicIpAddressRequest extends $dara.Model {
    * > Only whitelisted users can specify this parameter. Regular users cannot specify an IP address.
    * 
    * @example
-   * ``112.124.**.**``
+   * `112.124.**.**`
    */
   ipAddress?: string;
   ownerAccount?: string;

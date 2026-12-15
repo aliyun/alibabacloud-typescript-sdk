@@ -144,11 +144,17 @@ export class DescribeEipAddressesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The current page number.
+   * 
+   * @example
+   * 1
    */
   pageNumber?: number;
   /**
    * @remarks
    * The number of entries per page.
+   * 
+   * @example
+   * 10
    */
   pageSize?: number;
   /**
@@ -162,6 +168,9 @@ export class DescribeEipAddressesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The total number of entries.
+   * 
+   * @example
+   * 10
    */
   totalCount?: number;
   static names(): { [key: string]: string } {

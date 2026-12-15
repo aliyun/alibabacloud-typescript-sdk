@@ -285,7 +285,7 @@ export class CreateNetworkInterfaceResponseBodyTags extends $dara.Model {
 export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The description of the Elastic Network Interface (ENI).
+   * The description of the ENI.
    * 
    * @example
    * testDescription
@@ -296,7 +296,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   ipv6Sets?: CreateNetworkInterfaceResponseBodyIpv6Sets;
   /**
    * @remarks
-   * The MAC address of the Elastic Network Interface (ENI).
+   * The MAC address of the ENI.
    * 
    * @example
    * 00:16:3e:12:**:**
@@ -304,7 +304,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   macAddress?: string;
   /**
    * @remarks
-   * The ID of the Elastic Network Interface (ENI).
+   * The ID of the ENI.
    * 
    * @example
    * eni-bp14v2sdd3v8htln****
@@ -312,7 +312,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   networkInterfaceId?: string;
   /**
    * @remarks
-   * The name of the Elastic Network Interface (ENI).
+   * The name of the ENI.
    * 
    * @example
    * my-eni-name
@@ -320,7 +320,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   networkInterfaceName?: string;
   /**
    * @remarks
-   * The ID of the account to which the Elastic Network Interface (ENI) belongs.
+   * The ID of the account that owns the ENI.
    * 
    * @example
    * 123456****
@@ -328,10 +328,10 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The private IP address of the Elastic Network Interface (ENI).
+   * The private IP address of the ENI.
    * 
    * @example
-   * ``172.17.**.**``
+   * `172.17.**.**`
    */
   privateIpAddress?: string;
   privateIpSets?: CreateNetworkInterfaceResponseBodyPrivateIpSets;
@@ -354,7 +354,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   securityGroupIds?: CreateNetworkInterfaceResponseBodySecurityGroupIds;
   /**
    * @remarks
-   * The ID of the Virtual Network Operator (VNO) corresponding to the Elastic Network Interface (ENI).
+   * The ID of the virtual network operator (VNO) associated with the ENI.
    * 
    * @example
    * 12345678910
@@ -362,7 +362,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   serviceID?: number;
   /**
    * @remarks
-   * Indicates whether the user of the Elastic Network Interface (ENI) is a cloud service or a VNO.
+   * Specifies whether the ENI is used by a cloud service or a virtual network operator (VNO).
    * 
    * @example
    * true
@@ -370,7 +370,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   serviceManaged?: boolean;
   /**
    * @remarks
-   * > This parameter is in invitational preview and is not yet available.
+   * > This parameter is in invitational preview and is not available.
    * 
    * @example
    * false
@@ -378,7 +378,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   sourceDestCheck?: boolean;
   /**
    * @remarks
-   * The status of the elastic network interface (ENI).
+   * The status of the Elastic Network Interface (ENI).
    * 
    * @example
    * Available
@@ -387,7 +387,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   tags?: CreateNetworkInterfaceResponseBodyTags;
   /**
    * @remarks
-   * The type of the Elastic Network Interface (ENI).
+   * The type of the ENI.
    * 
    * @example
    * Secondary
@@ -403,7 +403,7 @@ export class CreateNetworkInterfaceResponseBody extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The ID of the VPC to which the ENI belongs.
+   * The ID of the virtual private cloud (VPC) to which the ENI belongs.
    * 
    * @example
    * vpc-bp1j7w3gc1cexjqd****

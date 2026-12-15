@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAutoSnapshotPolicyExRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of tag N of the automatic snapshot policy. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+   * The tag key of the automatic snapshot policy. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
    * 
    * @example
    * TestKey
@@ -13,7 +13,7 @@ export class DescribeAutoSnapshotPolicyExRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of tag N of the automatic snapshot policy. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+   * The tag value of the automatic snapshot policy. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
    * 
    * @example
    * TestValue
@@ -53,7 +53,7 @@ export class DescribeAutoSnapshotPolicyExRequest extends $dara.Model {
   autoSnapshotPolicyId?: string;
   /**
    * @remarks
-   * The name of the automatic snapshot policy. The name must be 2 to 128 characters in length, and can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+   * The name of the automatic snapshot policy. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
    * TestName
@@ -63,7 +63,11 @@ export class DescribeAutoSnapshotPolicyExRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number. The returned automatic snapshot policy list is displayed in a paging manner. Starting value: 1. Default value: 1.
+   * The page number of the returned automatic snapshot policy.
+   * 
+   * Starting value: 1.
+   * 
+   * Default value: 1.
    * 
    * @example
    * 1
@@ -71,7 +75,11 @@ export class DescribeAutoSnapshotPolicyExRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page when the returned automatic snapshot policy list is displayed in a paging manner. Maximum value: 100. Default value: 10.
+   * The number of entries per page when paging the returned automatic snapshot policy.
+   * 
+   * Maximum value: 100.
+   * 
+   * Default value: 10.
    * 
    * @example
    * 10
@@ -101,7 +109,7 @@ export class DescribeAutoSnapshotPolicyExRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The list of tags.
+   * The tags.
    */
   tag?: DescribeAutoSnapshotPolicyExRequestTag[];
   static names(): { [key: string]: string } {

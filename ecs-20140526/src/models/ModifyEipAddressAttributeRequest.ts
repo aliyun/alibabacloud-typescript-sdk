@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyEipAddressAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the EIP.
+   * The ID of the EIP that you want to modify.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ModifyEipAddressAttributeRequest extends $dara.Model {
   allocationId?: string;
   /**
    * @remarks
-   * The maximum bandwidth of the EIP. Unit: Mbit/s.
+   * The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.
    * 
    * This parameter is required.
    * 

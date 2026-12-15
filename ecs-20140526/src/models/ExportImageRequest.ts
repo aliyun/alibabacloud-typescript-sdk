@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExportImageRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
-   * - true: The request is checked, but the image is not exported.
-   * - false: The image is exported.
+   * Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the image is not exported. A value of false indicates that the image is exported.
    */
   dryRun?: boolean;
   /**

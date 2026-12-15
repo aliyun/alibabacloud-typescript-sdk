@@ -536,7 +536,7 @@ export class DescribeNetworkInterfacesResponseBody extends $dara.Model {
   networkInterfaceSets?: DescribeNetworkInterfacesResponseBodyNetworkInterfaceSets;
   /**
    * @remarks
-   * The pagination token returned by the current request.
+   * The pagination token returned by this call.
    * 
    * @example
    * AAAAAdDWBF2****
@@ -544,8 +544,9 @@ export class DescribeNetworkInterfacesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number for paged queries.
-   * > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+   * The paging query parameter.
+   * 
+   * > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
    * 
    * @example
    * 1
@@ -553,8 +554,9 @@ export class DescribeNetworkInterfacesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size for paged queries.
-   * > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+   * The paging query parameter.
+   * 
+   * > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
    * 
    * @example
    * 1
@@ -570,8 +572,8 @@ export class DescribeNetworkInterfacesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of returned ENIs.
-   * > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is meaningless.
+   * The total number of elastic network interface controllers (NIC) returned.
+   * > When you use the `MaxResults` and `NextToken` parameters for a paging query, the returned value of the `TotalCount` parameter is meaningless.
    * 
    * @example
    * 2

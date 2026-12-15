@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow extends $dara.Model {
   /**
    * @remarks
-   * The end time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window can be specified.
+   * The end time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window is supported.
    * 
    * @example
    * 18:00:00
@@ -13,7 +13,7 @@ export class ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow extends
   endTime?: string;
   /**
    * @remarks
-   * The start time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window can be specified.
+   * The start time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the `HH:mm:ss` format. Valid values of N: 1. Only one time window is supported.
    * 
    * @example
    * 02:00:00
@@ -47,9 +47,9 @@ export class ModifyInstanceMaintenanceAttributesRequest extends $dara.Model {
    * @remarks
    * The maintenance action. Valid values:
    * 
-   * - Stop: The instance is stopped (that is, the instance goes down).
-   * - AutoRecover: The instance is automatically recovered.
-   * - AutoRedeploy: The instance is redeployed upon downtime, with possible data disk loss.
+   * - Stop: stops the instance, which simulates a downtime event.
+   * - AutoRecover: automatically recovers the instance.
+   * - AutoRedeploy: redeploys the instance upon downtime. Data on data disks is lost.
    * 
    * @example
    * AutoRecover
@@ -60,7 +60,7 @@ export class ModifyInstanceMaintenanceAttributesRequest extends $dara.Model {
    * The instance ID. Valid values of N: 1 to 100.
    * 
    * @example
-   * i-bp67acfmxazb4ph****
+   * ["i-bp67acfmxazb4ph****"]
    */
   instanceId?: string[];
   /**
@@ -70,10 +70,10 @@ export class ModifyInstanceMaintenanceAttributesRequest extends $dara.Model {
   maintenanceWindow?: ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow[];
   /**
    * @remarks
-   * Specifies whether to send an event notification before instance downtime maintenance. Valid values:
+   * Specifies whether to send event notifications before O&M operations for instance downtime. Valid values:
    * 
-   * - true: An event notification is sent.
-   * - false: No event notification is sent.
+   * - true: sends event notifications.
+   * - false: does not send event notifications.
    * 
    * Default value: false.
    * 

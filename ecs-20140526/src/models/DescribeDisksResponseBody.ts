@@ -506,7 +506,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+   * > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
    * 
    * @example
    * 1
@@ -514,7 +514,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+   * > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
    * 
    * @example
    * 1
@@ -531,7 +531,7 @@ export class DescribeDisksResponseBody extends $dara.Model {
   /**
    * @remarks
    * The total number of queried entries.
-   * > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is invalid.
+   * > When you use the `MaxResults` and `NextToken` parameters for paged queries, the returned value of the `TotalCount` parameter is invalid.
    * 
    * @example
    * 15

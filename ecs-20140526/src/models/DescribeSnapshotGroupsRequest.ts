@@ -48,7 +48,7 @@ export class DescribeSnapshotGroupsRequest extends $dara.Model {
    * This parameter is not available.
    * 
    * @example
-   * hide
+   * ["hide"]
    */
   additionalAttributes?: string[];
   /**
@@ -61,7 +61,7 @@ export class DescribeSnapshotGroupsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The number of entries to return per page in a paging query.
+   * The number of entries to return per page for paging in a paged query.
    * 
    * Maximum value: 100.
    * 
@@ -81,7 +81,7 @@ export class DescribeSnapshotGroupsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The query token. The value is the NextToken value returned from the previous API call.
+   * The query token. Set the value to the NextToken value returned in the last API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -114,7 +114,7 @@ export class DescribeSnapshotGroupsRequest extends $dara.Model {
    * The ID of snapshot-consistent group N. Valid values of N: 1 to 10.
    * 
    * @example
-   * ssg-j6ciyh3k52qp7ovm****
+   * ["ssg-j6ciyh3k52qp7ovm****"]
    */
   snapshotGroupId?: string[];
   /**
@@ -125,10 +125,10 @@ export class DescribeSnapshotGroupsRequest extends $dara.Model {
    * 
    * - accomplished: The snapshot-consistent group is created.
    * 
-   * - failed: The snapshot-consistent group fails to be created.
+   * - failed: The snapshot-consistent group failed to be created.
    * 
    * @example
-   * accomplished
+   * ["accomplished"]
    */
   status?: string[];
   /**

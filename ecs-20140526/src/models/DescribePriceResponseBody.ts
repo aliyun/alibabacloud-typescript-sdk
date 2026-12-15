@@ -123,7 +123,7 @@ export class DescribePriceResponseBodyPriceInfoPrice extends $dara.Model {
    * @remarks
    * The currency unit.
    * 
-   * China site: CNY.
+   * Chinese site: CNY.
    * 
    * International site: USD.
    * 
@@ -203,7 +203,7 @@ export class DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice
    * @remarks
    * The currency unit.
    * 
-   * China site: CNY.
+   * Chinese site: CNY.
    * 
    * International site: USD.
    * 
@@ -265,7 +265,7 @@ export class DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice
 export class DescribePriceResponseBodyPriceInfoRelatedPrice extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud Marketplace image price.
+   * The price of the Alibaba Cloud Marketplace image.
    */
   marketplaceImagePrice?: DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice;
   static names(): { [key: string]: string } {
@@ -393,7 +393,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
 export class DescribePriceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The price information, including the price and discount rules.
+   * The price information, including prices and discount rules.
    */
   priceInfo?: DescribePriceResponseBodyPriceInfo;
   /**

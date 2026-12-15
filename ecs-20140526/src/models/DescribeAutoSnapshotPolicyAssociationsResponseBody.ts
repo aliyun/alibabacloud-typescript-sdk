@@ -58,7 +58,7 @@ export class DescribeAutoSnapshotPolicyAssociationsResponseBody extends $dara.Mo
   autoSnapshotPolicyAssociations?: DescribeAutoSnapshotPolicyAssociationsResponseBodyAutoSnapshotPolicyAssociations;
   /**
    * @remarks
-   * The query token returned by the current call.
+   * The pagination token returned from this call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****

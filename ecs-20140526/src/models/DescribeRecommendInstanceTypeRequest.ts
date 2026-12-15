@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of vCPUs of the ECS instance.
+   * The number of vCPUs for the ECS instance.
    * 
-   * > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU and memory requirements.
+   * > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU count and memory size.
    * 
    * @example
    * 2
@@ -17,8 +17,8 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The billing method of the ECS instance. For details, see [Billing overview](https://help.aliyun.com/document_detail/25398.html). Valid values:
    * 
-   * - PrePaid: subscription
-   * - PostPaid: pay-as-you-go
+   * - PrePaid: Subscription.
+   * - PostPaid: Pay-as-you-go.
    * 
    * Default value: PostPaid.
    * 
@@ -30,9 +30,9 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The level of the instance family. Valid values:
    * 
-   * - EntryLevel: entry level.
-   * - EnterpriseLevel: enterprise level.
-   * - CreditEntryLevel: credit-based entry level. For details, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
+   * - EntryLevel: Entry-level.
+   * - EnterpriseLevel: Enterprise-level.
+   * - CreditEntryLevel: Credit entry-level. For details, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
    * 
    * @example
    * EnterpriseLevel
@@ -40,7 +40,7 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   instanceFamilyLevel?: string;
   /**
    * @remarks
-   * The specified instance type. For details, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the most recent instance type list.
+   * The specified instance type. For details, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the latest instance type list.
    * 
    * > If you specify InstanceType, you cannot specify Cores or Memory.
    * 
@@ -50,20 +50,20 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The set of alternative instance families from which alternative instance types are selected. You can specify up to 10 instance families.
+   * Settings for the alternative instance family set. Alternative instance types are selected from the instance families specified by this parameter. You can specify up to 10 instance families.
    * 
    * @example
-   * ecs.hfg6
+   * ["ecs.hfg6"]
    */
   instanceTypeFamily?: string[];
   /**
    * @remarks
-   * Specifies whether the instance is I/O optimized. If the instance type supports only non-I/O optimized instances, you cannot set the IoOptimized parameter. Valid values:
+   * Specifies whether the instance is I/O optimized. If the instance type only supports non-I/O optimized instances, you cannot set the IoOptimized parameter. Valid values:
    * 
-   * - optimized: I/O optimized
-   * - none: non-I/O optimized
+   * - optimized: I/O optimized.
+   * - none: Non-I/O optimized.
    * 
-   * Default value: optimized
+   * Default value: optimized.
    * 
    * If you specify a retired instance type, the default value is none.
    * 
@@ -73,9 +73,9 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   ioOptimized?: string;
   /**
    * @remarks
-   * The maximum hourly price for pay-as-you-go or spot instances.
+   * The maximum acceptable hourly price for a pay-as-you-go or spot instance.
    * 
-   * > When you set the maximum price for a spot instance, SpotStrategy must be set to SpotWithPriceLimit.
+   * > When you set the maximum unit price for a spot instance, SpotStrategy must be set to SpotWithPriceLimit.
    * 
    * @example
    * 10.0
@@ -85,7 +85,7 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The memory size of the ECS instance. Unit: GiB.
    * 
-   * > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU and memory requirements.
+   * > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU count and memory size.
    * 
    * @example
    * 8.0
@@ -95,8 +95,8 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The network type of the ECS instance. Valid values:
    * 
-   * - vpc: virtual private cloud (VPC).
-   * - classic: classic network. The classic network is no longer available. For more information, see [Discontinuation notice](https://help.aliyun.com/document_detail/2833134.html).
+   * - vpc: Virtual Private Cloud (VPC).
+   * - classic: Classic network. The classic network feature has been discontinued. For more information, see [Discontinuation announcement](https://help.aliyun.com/document_detail/2833134.html).
    * 
    * Default value: vpc.
    * 
@@ -110,11 +110,11 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The priority-based recommendation strategy. Valid values:
+   * The priority recommendation strategy. Valid values:
    * 
-   * - InventoryFirst: inventory first.
-   * - PriceFirst: price first. Instance types are sorted by the hourly price per vCPU in ascending order.
-   * - NewProductFirst: newest product first.
+   * - InventoryFirst: Inventory first.
+   * - PriceFirst: Price first. Instance types are sorted by hourly vCPU unit price in ascending order.
+   * - NewProductFirst: Newest product first.
    * 
    * Default value: InventoryFirst.
    * 
@@ -124,7 +124,7 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   priorityStrategy?: string;
   /**
    * @remarks
-   * The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest Alibaba Cloud region list.
    * 
    * This parameter is required.
    * 
@@ -136,10 +136,10 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The scenario in which instance types are recommended. Valid values:
+   * The scenario in which to recommend instance types. Valid values:
    * 
-   * - UPGRADE: upgrade or downgrade an instance type.
-   * - CREATE: create an instance.
+   * - UPGRADE: Upgrade or downgrade the instance type.
+   * - CREATE: Create an instance.
    * 
    * Default value: CREATE.
    * 
@@ -151,11 +151,11 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The bidding policy for the spot instance. Valid values:
    * 
-   * - NoSpot: a pay-as-you-go instance.
-   * - SpotWithPriceLimit: a spot instance with a maximum hourly price.
-   * - SpotAsPriceGo: a spot instance for which the system automatically bids at up to the pay-as-you-go price.
+   * - NoSpot: Regular pay-as-you-go instance.
+   * - SpotWithPriceLimit: Spot instance with a maximum price limit.
+   * - SpotAsPriceGo: The system automatically places a bid, up to the maximum pay-as-you-go price.
    * 
-   * > When you use SpotStrategy, InstanceChargerType must be set to PostPaid.
+   * > When you use SpotStrategy, InstanceChargeType must be set to PostPaid.
    * 
    * Default value: NoSpot.
    * 
@@ -167,12 +167,12 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * The category of the system disk. Valid values:
    * 
-   * - cloud_efficiency: ultra disk
-   * - cloud_ssd: standard SSD
-   * - cloud_essd: enterprise SSD (ESSD)
-   * - cloud: basic disk
+   * - cloud_efficiency: Ultra disk.
+   * - cloud_ssd: Standard SSD.
+   * - cloud_essd: Enterprise SSD.
+   * - cloud: Basic disk.
    * 
-   * Default value for non-I/O optimized instances: cloud
+   * Default value for non-I/O optimized instances: cloud.
    * 
    * Default value for I/O optimized instances: cloud_efficiency.
    * 
@@ -182,9 +182,9 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
   systemDiskCategory?: string;
   /**
    * @remarks
-   * The zone ID. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to query the most recent zone list.
+   * The zone ID. You can call the [DescribeZones](https://help.aliyun.com/document_detail/25610.html) operation to view the latest Alibaba Cloud zone list.
    * 
-   * Set ZoneMatchMode to Include (default value) to preferentially recommend instance types in the zone specified by ZoneId and also list instance types in other zones within the same region.
+   * Set ZoneMatchMode to Include (the default value) to prioritize instance types in the specified zone and list instance types in other zones within the same region.
    * 
    * @example
    * cn-hangzhou-f
@@ -194,12 +194,11 @@ export class DescribeRecommendInstanceTypeRequest extends $dara.Model {
    * @remarks
    * Specifies whether to recommend only instance types in the zone specified by ZoneId. Valid values:
    * 
-   * - Strict: recommends only instance types in the zone specified by ZoneId.
+   * - Strict: Recommends only instance types in the zone specified by ZoneId.
    * 
-   * - Include: recommends instance types in other zones within the same region.
+   * - Include: Recommends instance types in other zones within the same region.
    * 
-   * 
-   * When ZoneId is specified, the default value of this parameter is Strict, which indicates that only instance types in the zone specified by ZoneId are recommended.
+   * When ZoneId is specified, the default value is Strict, which indicates that only instance types in the specified zone are recommended.
    * 
    * @example
    * Strict

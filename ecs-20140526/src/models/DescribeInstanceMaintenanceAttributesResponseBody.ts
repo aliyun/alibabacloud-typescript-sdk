@@ -188,7 +188,7 @@ export class DescribeInstanceMaintenanceAttributesResponseBody extends $dara.Mod
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10

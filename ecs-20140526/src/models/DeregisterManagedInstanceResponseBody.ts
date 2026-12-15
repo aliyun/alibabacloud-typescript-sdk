@@ -48,7 +48,7 @@ export class DeregisterManagedInstanceResponseBodyInstance extends $dara.Model {
    * The public IP address of the managed instance.
    * 
    * @example
-   * ``47.8.**.**``
+   * `47.8.**.**`
    */
   internetIp?: string;
   /**
@@ -56,7 +56,7 @@ export class DeregisterManagedInstanceResponseBodyInstance extends $dara.Model {
    * The internal IP address of the managed instance.
    * 
    * @example
-   * ``10.0.**.**``
+   * `10.0.**.**`
    */
   intranetIp?: string;
   /**

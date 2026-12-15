@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDeploymentSetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of deployment sets. The value can be a JSON array that consists of multiple deployment set IDs in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. A maximum of 100 IDs are supported. Separate multiple IDs with commas (,).
+   * The IDs of the deployment sets. The value can be a JSON array that consists of multiple deployment set IDs, in the format of `["ds-xxxxxxxxx", "ds-yyyyyyyyy", … "ds-zzzzzzzzz"]`. You can specify up to 100 IDs. Separate multiple IDs with commas (,).
    * 
    * @example
    * ["ds-bp67acfmxazb4ph****", "ds-bp67acfmxazb4pi****", … "ds-bp67acfmxazb4pj****"]
@@ -13,7 +13,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   deploymentSetIds?: string;
   /**
    * @remarks
-   * The name of the deployment set. The name must be 2 to 128 characters in length and can contain characters that are categorized as letter in Unicode, including English letters, Chinese characters, and digits. The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+   * The name of the deployment set. The name must be 2 to 128 characters in length and can contain letters in the Unicode Letter category, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
    * testDeploymentSetName
@@ -21,7 +21,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   deploymentSetName?: string;
   /**
    * @remarks
-   * > This parameter is deprecated.
+   * > **[Deprecated]** This parameter is deprecated.
    * 
    * @example
    * null
@@ -29,7 +29,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * > This parameter is deprecated.
+   * > **[Deprecated]** This parameter is deprecated.
    * 
    * @example
    * null
@@ -37,7 +37,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   granularity?: string;
   /**
    * @remarks
-   * > This parameter is deprecated.
+   * > **[Deprecated]** This parameter is deprecated.
    * 
    * @example
    * null
@@ -49,7 +49,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
    * @remarks
    * The page number of the deployment set list.
    * 
-   * Minimum value: 1.
+   * Pages start from 1.
    * 
    * Default value: 1.
    * 
@@ -59,7 +59,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for the paged query.
+   * The Settings for the number of entries per page during paging in a paged query.
    * 
    * Maximum value: 50.
    * 
@@ -71,7 +71,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the deployment set. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID of the deployment set. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -86,7 +86,7 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
    * The deployment strategy. Valid values:
    * 
    * - Availability: high availability strategy.
-   * - AvailabilityGroup: high availability group strategy.
+   * - AvailabilityGroup: high availability strategy for deployment set groups.
    * - LowLatency: low network latency strategy.
    * 
    * @example
@@ -96,9 +96,9 @@ export class DescribeDeploymentSetsRequest extends $dara.Model {
   /**
    * @remarks
    * The deployment type. Valid values:
-   * - host: physical machine
-   * - sw: vSwitch
-   * - rack: rack
+   * - host: physical host.
+   * - sw: switch.
+   * - rack: rack.
    * 
    * Default value: host.
    * 

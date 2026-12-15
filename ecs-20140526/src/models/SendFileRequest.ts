@@ -67,7 +67,7 @@ export class SendFileRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * #!/bin/bash  echo "Current User is :"  echo $(ps | grep "$$" | awk \\"{print $2}\\")  --------  oss://bucketName/objectName
+   * #!/bin/bash  echo "Current User is :"  echo $(ps | grep "$$" | awk \"{print $2}\")  --------  oss://bucketName/objectName
    */
   content?: string;
   /**

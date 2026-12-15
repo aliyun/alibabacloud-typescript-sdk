@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDiagnosticMetricSetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the diagnostic metric sets. A maximum of 10 IDs are supported.
+   * The IDs of the diagnostic metric sets. You can specify up to 10 IDs.
    * 
    * This parameter is required.
    */

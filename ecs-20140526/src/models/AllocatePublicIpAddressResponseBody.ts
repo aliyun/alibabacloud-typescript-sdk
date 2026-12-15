@@ -8,7 +8,7 @@ export class AllocatePublicIpAddressResponseBody extends $dara.Model {
    * The public IP address of the instance.
    * 
    * @example
-   * ``112.124.**.**``
+   * `112.124.**.**`
    */
   ipAddress?: string;
   /**

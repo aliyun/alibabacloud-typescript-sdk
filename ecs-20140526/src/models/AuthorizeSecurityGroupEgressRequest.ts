@@ -13,7 +13,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   description?: string;
   /**
    * @remarks
-   * The destination IPv4 Classless Inter-Domain Routing (CIDR) block settings for access permissions. Supports Classless Inter-Domain Routing (CIDR) format and IPv4 format IP address ranges.
+   * The destination IPv4 Classless Inter-Domain Routing (CIDR) block for which access permission settings are required. IP address ranges in CIDR format and IPv4 format are supported.
    * 
    * @example
    * 10.0.0.0/8
@@ -21,11 +21,11 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   destCidrIp?: string;
   /**
    * @remarks
-   * The ID of the destination security group for which you want to configure access permissions.
+   * The ID of the destination security group for which access permission settings are required.
    * 
    * - You must specify at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.
    * 
-   * - If you specify DestGroupId but do not specify DestCidrIp, the NicType parameter can only be set to intranet.
+   * - If you specify DestGroupId but do not specify DestCidrIp, the default value of the NicType parameter can only be intranet.
    * 
    * - If you specify both DestGroupId and DestCidrIp, the DestCidrIp parameter takes precedence.
    * 
@@ -35,9 +35,9 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   destGroupId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account to which the destination security group belongs when you configure security group rules across accounts. 
+   * The Alibaba Cloud account that owns the destination security group when making security group rule settings across accounts. 
    *          
-   * - If neither DestGroupOwnerAccount nor DestGroupOwnerId is specified, the rule is considered to configure access permissions for your other security groups.
+   * - If neither DestGroupOwnerAccount nor DestGroupOwnerId is specified, it is considered to set the access permissions for your other security groups.
    * - If the DestCidrIp parameter is specified, the DestGroupOwnerAccount parameter is invalid.
    * 
    * @example
@@ -46,9 +46,9 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   destGroupOwnerAccount?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the destination security group belongs when you configure security group rules across accounts. 
+   * The ID of the Alibaba Cloud account that owns the destination security group when making security group rule settings across accounts. 
    *          
-   * - If neither DestGroupOwnerId nor DestGroupOwnerAccount is specified, the rule is considered to configure access permissions for your other security groups.
+   * - If neither DestGroupOwnerId nor DestGroupOwnerAccount is specified, it is considered to set the access permissions for your other security groups.
    * - If the DestCidrIp parameter is specified, the DestGroupOwnerId parameter is invalid.
    * 
    * @example
@@ -57,7 +57,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   destGroupOwnerId?: number;
   /**
    * @remarks
-   * The ID of the destination prefix list for which you want to configure access permissions. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
+   * The ID of the destination prefix list for which access permission settings are required. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query available prefix list IDs.
    * 
    * Precautions:
    * 
@@ -78,13 +78,13 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
    * - TCP
    * - UDP
    * - ALL: all protocols.
-   * 2. IANA-standard protocol numbers, which are integers from 0 to 255. This is supported in the following regions:
+   * 2. IANA-standard protocol numbers, which are integers from 0 to 255. Supported regions:
    * - Philippines
    * - UK
    * - Malaysia
-   * - China (Hohhot)
-   * - China (Qingdao)
-   * - US West
+   * - Hohhot
+   * - Qingdao
+   * - US (Silicon Valley)
    * - Singapore
    * 
    * @example
@@ -93,7 +93,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   ipProtocol?: string;
   /**
    * @remarks
-   * The destination IPv6 Classless Inter-Domain Routing (CIDR) block settings for access permissions. Supports Classless Inter-Domain Routing (CIDR) format and IPv6 format IP address ranges.
+   * The destination IPv6 Classless Inter-Domain Routing (CIDR) block for which access permission settings are required. IP address ranges in CIDR format and IPv6 format are supported.
    * 
    * > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.
    * 
@@ -103,11 +103,11 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   ipv6DestCidrIp?: string;
   /**
    * @remarks
-   * The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported. 
+   * The source IPv6 CIDR block. IP address ranges in CIDR format and IPv6 format are supported. 
    * 
    * This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
    * 
-   * > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.
+   * > This parameter is valid only for VPC-type ECS instances that support IPv6. This parameter and the DestCidrIp parameter cannot be specified in the settings at the same time.
    * 
    * @example
    * 2001:db8:1234:1a00::***
@@ -115,12 +115,12 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   ipv6SourceCidrIp?: string;
   /**
    * @remarks
-   * The network interface controller (NIC) type for security group rules in the classic network type. Valid values: 
+   * The network interface controller (NIC) type for security group rules of the classic network type. Valid values: 
    *          
    * - internet: public NIC.
    * - intranet: internal network NIC.
-   *     - For security group rules in a VPC, you do not need to set the NIC type settings. The default value is intranet.
-   *     - When you configure mutual access between security groups by specifying only the DestGroupId parameter, the default value is intranet.
+   *     - For security group rules in a VPC, no NIC type settings are required. The default value is intranet.
+   *     - When making settings for mutual access between security groups by specifying only the DestGroupId parameter, the default value is intranet.
    * 
    * Default value: internet.
    * 
@@ -133,7 +133,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
    * The access permission settings. Valid values: 
    *          
    * - accept: allows access.
-   * - drop: denies access and does not return a rejection message. The request from the source experiences a timeout or fails to establish a connection.
+   * - drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.
    * 
    * Default value: accept.
    * 
@@ -143,7 +143,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   policy?: string;
   /**
    * @remarks
-   * The destination port range for the protocols enabled in the security group. Valid values:
+   * The destination port range for the protocol specified in the security group rule. Valid values:
    *          
    * - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
    * - ICMP: -1/-1.
@@ -156,10 +156,10 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   portRange?: string;
   /**
    * @remarks
-   * The ID of the port range list.
-   * You can invoke the DescribePortRangeLists operation to query the IDs of available port range lists.
+   * The port list ID.
+   * You can invoke the DescribePortRangeLists operation to query available port list IDs.
    * - If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
-   * - Port range list settings are not supported when the network type of the security group is classic network. For more information about the limits on security groups and port range lists, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+   * - When the network type of the security group is classic network, port list settings are not supported. For more information about the limits on security groups and port lists, see [Security group limits](~~25412#SecurityGroupQuota1~~).
    * 
    * @example
    * prl-2ze9743****
@@ -177,7 +177,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   priority?: string;
   /**
    * @remarks
-   * The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.
+   * The source IPv4 CIDR block. IP address ranges in CIDR format and IPv4 format are supported.
    * 
    * This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
    * 
@@ -187,7 +187,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
   sourceCidrIp?: string;
   /**
    * @remarks
-   * The source port range for the protocols enabled in the security group. Valid values:
+   * The source port range for the protocol specified in the security group rule. Valid values:
    *          
    * - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
    * - ICMP: -1/-1.
@@ -254,7 +254,7 @@ export class AuthorizeSecurityGroupEgressRequestPermissions extends $dara.Model 
 export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -262,7 +262,7 @@ export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Description to specify the description of the rule.
+   * **[Deprecated]** Use Permissions.N.Description to specify the rule description.
    * 
    * @example
    * This is description.
@@ -292,7 +292,7 @@ export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   destGroupId?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.
+   * **[Deprecated]** Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account that owns the destination security group.
    * 
    * @example
    * Test@aliyun.com
@@ -302,7 +302,7 @@ export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   destGroupOwnerAccount?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
+   * **[Deprecated]** Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account that owns the destination security group.
    * 
    * @example
    * 12345678910
@@ -312,7 +312,7 @@ export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   destGroupOwnerId?: number;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.
+   * **[Deprecated]** Use Permissions.N.DestPrefixListId to specify the source prefix list ID.
    * 
    * @example
    * pl-x1j1k5ykzqlixdcy****
@@ -364,12 +364,12 @@ export class AuthorizeSecurityGroupEgressRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The array of security group rules. Length: 1 to 100.
+   * The security group rules. Array length: 1 to 100.
    */
   permissions?: AuthorizeSecurityGroupEgressRequestPermissions[];
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Policy for the access permission settings.
+   * **[Deprecated]** Use Permissions.N.Policy for access permission settings.
    * 
    * @example
    * accept

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkInterfacesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the ENI. Valid values of N: 1 to 20.
+   * The tag key of the elastic network interface controller (NIC). Valid values of N: 1 to 20.
    * 
    * @example
    * TestKey
@@ -13,9 +13,9 @@ export class DescribeNetworkInterfacesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the ENI. Valid values of N: 1 to 20.
+   * The tag value of the elastic network interface controller (NIC). Valid values of N: 1 to 20.
    * 
-   * If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+   * If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which multiple tags are attached cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
    * 
    * @example
    * TestValue
@@ -47,7 +47,7 @@ export class DescribeNetworkInterfacesRequestTag extends $dara.Model {
 export class DescribeNetworkInterfacesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to which the ENI is attached.
+   * The instance ID to which the elastic network interface controller (NIC) is currently attached.
    * 
    * @example
    * i-bp1e2l6djkndyuli****
@@ -55,19 +55,19 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The IPv6 address of the ENI. N indicates that you can specify multiple IPv6 addresses. Valid values of N: 1 to 100.
+   * The IPv6 address of the elastic network interface controller (NIC). N indicates that you can configure multiple IPv6 addresses. Valid values of N: 1 to 100.
    * 
    * @example
-   * 2408:4321:180:1701:94c7:bc38:3bfa:****
+   * ["2408:4321:180:1701:94c7:bc38:3bfa:****"]
    */
   ipv6Address?: string[];
   /**
    * @remarks
-   * The maximum number of entries per page for a paged query. Valid values: 10 to 500.
+   * The maximum number of entries to return on each page during a paging query. Valid values: 10 to 500.
    * 
    * Default value:
    * 
-   * - If this parameter is not specified or the specified value is less than 10, the default value is 10.
+   * - If you do not specify a value or the specified value is less than 10, the default value is 10.
    * - If the specified value is greater than 500, the default value is 500.
    * 
    * @example
@@ -76,15 +76,15 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The ENI ID. Valid values of N: 1 to 100.
+   * The elastic network interface controller (NIC) ID. Valid values of N: 1 to 100.
    * 
    * @example
-   * eni-bp125p95hhdhn3ot****
+   * ["eni-bp125p95hhdhn3ot****"]
    */
   networkInterfaceId?: string[];
   /**
    * @remarks
-   * The name of the ENI. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+   * The name of the elastic network interface controller (NIC). The name must be 2 to 128 characters in length, and can contain characters in the letter categorization of Unicode, including English, Chinese, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
    * 
    * @example
    * test-eni-name
@@ -104,7 +104,7 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * > **[Deprecated]** Use the `MaxResults` or `NextToken` parameter for paged queries.
+   * > **[Deprecated]** This parameter is deprecated. We recommend that you specify the MaxResults or NextToken parameter to perform paged queries.
    * 
    * @example
    * 1
@@ -114,7 +114,7 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * > **[Deprecated]** Use the `MaxResults` or `NextToken` parameter for paged queries.
+   * > **[Deprecated]** This parameter is deprecated. We recommend that you specify the MaxResults or NextToken parameter to perform paged queries.
    * 
    * @example
    * 100
@@ -124,18 +124,18 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The primary private IPv4 address of the ENI.
+   * The primary private network IPv4 address of the elastic network interface controller (NIC).
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   primaryIpAddress?: string;
   /**
    * @remarks
-   * The secondary private IPv4 address of the ENI. Valid values of N: 1 to 100.
+   * The secondary private IP address of the elastic network interface controller (NIC). Valid values of N: 1 to 100.
    * 
    * @example
-   * ``192.168.**.**``
+   * ["`192.168.**.**`"]
    */
   privateIpAddress?: string[];
   /**
@@ -173,7 +173,7 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   securityGroupId?: string;
   /**
    * @remarks
-   * Specifies whether the ENI is managed by an Alibaba Cloud service or a Virtual Network Operator (VNO).
+   * Specifies whether the user of the elastic network interface controller (NIC) is an Alibaba Cloud service or a Virtual Network Operator (VNO).
    * 
    * @example
    * true
@@ -181,15 +181,15 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   serviceManaged?: boolean;
   /**
    * @remarks
-   * The status of the ENI. Valid values:
+   * The stateful status of the elastic network interface controller (NIC). Valid values:
    * 
-   * * Available: available.
-   * * Attaching: attaching.
-   * * InUse: in use.
-   * * Detaching: detaching.
-   * * Deleting: deleting.
+   * * Available: active.
+   * * Attaching: The elastic network interface controller (NIC) is being attached.
+   * * InUse: The elastic network interface controller (NIC) is attached.
+   * * Detaching: The elastic network interface controller (NIC) is being detached.
+   * * Deleting: The elastic network interface controller (NIC) is being deleted.
    * 
-   * Default value: empty. An empty value indicates that all statuses are queried.
+   * Default value: empty, which indicates that elastic network interface controller (NIC) in all states are queried.
    * 
    * @example
    * Available
@@ -202,12 +202,12 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   tag?: DescribeNetworkInterfacesRequestTag[];
   /**
    * @remarks
-   * The ENI type. Valid values:
+   * The elastic network interface controller (NIC) type. Valid values:
    * 
    * - Primary: primary ENI.
    * - Secondary: secondary ENI.
    * 
-   * Default value: empty. An empty value indicates that all types are queried.
+   * Default value: empty, which indicates that elastic network interface controller (NIC) of all types are queried.
    * 
    * @example
    * Secondary
@@ -215,7 +215,7 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The vSwitch ID of the ENI.
+   * The vSwitch ID of the elastic network interface controller (NIC).
    * 
    * @example
    * vsw-bp16usj2p27htro3****
@@ -223,7 +223,7 @@ export class DescribeNetworkInterfacesRequest extends $dara.Model {
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID of the ENI.
+   * The VPC ID of the elastic network interface controller (NIC).
    * 
    * @example
    * vpc-bp1j7w3gc1cexjqd****

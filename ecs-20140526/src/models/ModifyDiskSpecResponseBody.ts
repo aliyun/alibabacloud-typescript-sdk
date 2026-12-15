@@ -23,9 +23,9 @@ export class ModifyDiskSpecResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the disk specification change task.
+   * The task ID of the disk specification change.
    * 
-   * > This parameter is not returned if you only modify the performance level (PL) of an ESSD.
+   * > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).
    * 
    * @example
    * t-bp67acfmxazb4p****

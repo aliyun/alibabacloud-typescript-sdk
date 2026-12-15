@@ -25,7 +25,7 @@ export class AttachNetworkInterfaceRequest extends $dara.Model {
   networkCardIndex?: number;
   /**
    * @remarks
-   * The ID of the Elastic Network Interface (ENI) network interface controller (NIC).
+   * The ID of the Elastic Network Interface (ENI).
    * 
    * This parameter is required.
    * 
@@ -50,7 +50,7 @@ export class AttachNetworkInterfaceRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the trunk ENI.
-   * > This parameter is not available.
+   * > This parameter is not yet available and is not supported.
    * 
    * @example
    * eni-f8zapqwj1v1j4ia3****

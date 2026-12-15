@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDiagnosticReportsRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud regions.
+   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest Alibaba Cloud region list.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DeleteDiagnosticReportsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the diagnostic reports. A maximum of 100 IDs are supported.
+   * The IDs of the diagnostic reports. You can specify up to 100 IDs.
    * 
    * This parameter is required.
    */

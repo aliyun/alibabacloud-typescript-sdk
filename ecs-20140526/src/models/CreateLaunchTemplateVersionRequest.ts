@@ -485,7 +485,7 @@ export class CreateLaunchTemplateVersionRequestNetworkInterface extends $dara.Mo
    * The primary private IP address of the secondary elastic network interface controller (NIC). The value of N in `NetworkInterface.N` cannot be greater than 1.
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   primaryIpAddress?: string;
   /**
@@ -994,7 +994,7 @@ export class CreateLaunchTemplateVersionRequest extends $dara.Model {
    * When you specify a private IP address for a VPC-type ECS instance, make sure that the IP address is an idle IP address within the CIDR block of the vSwitch specified by `VSwitchId`.
    * 
    * @example
-   * ``10.1.**.**``
+   * `10.1.**.**`
    */
   privateIpAddress?: string;
   /**

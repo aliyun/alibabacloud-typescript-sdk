@@ -106,7 +106,7 @@ export class DescribeManagedInstancesResponseBodyInstances extends $dara.Model {
    * The public IP address of the managed instance.
    * 
    * @example
-   * ``40.65.**.**``
+   * `40.65.**.**`
    */
   internetIp?: string;
   /**
@@ -114,7 +114,7 @@ export class DescribeManagedInstancesResponseBodyInstances extends $dara.Model {
    * The internal IP address of the managed instance.
    * 
    * @example
-   * ``10.0.**.**``
+   * `10.0.**.**`
    */
   intranetIp?: string;
   /**

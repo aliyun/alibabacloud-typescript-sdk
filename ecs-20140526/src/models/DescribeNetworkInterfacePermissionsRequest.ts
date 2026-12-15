@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeNetworkInterfacePermissionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the network interface controller (NIC). You must specify NetworkInterfaceId or NetworkInterfacePermissionId.N to determine the query scope.
+   * The Elastic Network Interface (ENI) ID. You must specify NetworkInterfaceId or NetworkInterfacePermissionId.N to determine the query scope.
    * 
    * @example
    * eni-bp17pdijfczax****
@@ -13,17 +13,17 @@ export class DescribeNetworkInterfacePermissionsRequest extends $dara.Model {
   networkInterfaceId?: string;
   /**
    * @remarks
-   * The list of network interface controller (NIC) permission IDs. Number of elements: 1 to 100.
+   * The list of Elastic Network Interface (ENI) permission IDs. Number of elements in the list: 1 to 100.
    * 
    * @example
-   * eni-perm-bp1cs4lwn56lfb****
+   * ["eni-perm-bp1cs4lwn56lfb****"]
    */
   networkInterfacePermissionId?: string[];
   ownerAccount?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The page number of the network interface controller (NIC) permission list.
+   * The page number of the Elastic Network Interface (ENI) permission list.
    * 
    * Starting value: 1
    * 
@@ -35,7 +35,7 @@ export class DescribeNetworkInterfacePermissionsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries per page for paging.
    * 
    * Maximum value: 100
    * 
@@ -47,7 +47,7 @@ export class DescribeNetworkInterfacePermissionsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the network interface controller (NIC) permission. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region of the Elastic Network Interface (ENI) permission. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class AttachDiskRequest extends $dara.Model {
    * 
    * Default value: false.
    * 
-   * > If you set Bootable to true, the destination ECS instance must not have a system disk attached.
+   * > If you set `Bootable` to `true`, the target ECS instance must not have a system disk.
    * 
    * @example
    * false
@@ -30,11 +30,11 @@ export class AttachDiskRequest extends $dara.Model {
    * 
    * When you configure this parameter, take note of the following items:
    * 
-   * - If you set DeleteWithInstance to false and the ECS instance is locked for security reasons (that is, `{"OperationLocks": {"LockReason" : "security"}}` is returned), this property of the disk is ignored and the disk is released along with the instance when the instance is released.
+   * - If you set `DeleteWithInstance` to `false` and the ECS instance is locked for security reasons (that is, `OperationLocks` contains `"LockReason" : "security"`), the disk is released together with the instance regardless of this attribute.
    * 
-   * - If the destination disk you want to attach is an elastic ephemeral disk, you must set DeleteWithInstance to true.
+   * - If the target disk you want to attach is an elastic ephemeral disk, you must set the `DeleteWithInstance` parameter to `true`.
    * 
-   * - This parameter cannot be configured for disks with the multi-attach feature enabled.
+   * - Disks with the multi-attach feature enabled do not support this parameter.
    * 
    * @example
    * false
@@ -44,7 +44,7 @@ export class AttachDiskRequest extends $dara.Model {
    * @remarks
    * The device name of the disk.
    * 
-   * > This parameter will be deprecated. To improve compatibility, use other parameters to identify the disk.
+   * > This parameter is being deprecated. To improve compatibility, we recommend that you use other parameters to identify the disk.
    * 
    * @example
    * testDeviceName
@@ -52,9 +52,9 @@ export class AttachDiskRequest extends $dara.Model {
   device?: string;
   /**
    * @remarks
-   * The ID of the disk that you want to attach. The disk (DiskId) and the instance (InstanceId) must reside in the same zone.
+   * The ID of the disk that you want to attach. The disk (`DiskId`) and the instance (`InstanceId`) must reside in the same zone.
    * 
-   * > You can attach both data disks and system disks. For the related constraints, see the operation description section above.
+   * > You can attach data disks and system disks. For the related constraints, see the operation description section above.
    * 
    * This parameter is required.
    * 
@@ -72,7 +72,7 @@ export class AttachDiskRequest extends $dara.Model {
    * Default value: false.
    * 
    * 
-   * > Currently, only regional Enterprise SSDs (ESSDs) (cloud_regional_disk_auto) support setting this parameter to true.
+   * > Only regional Enterprise SSDs (cloud_regional_disk_auto) support setting this parameter to true.
    * 
    * @example
    * false
@@ -92,9 +92,9 @@ export class AttachDiskRequest extends $dara.Model {
    * @remarks
    * The name of the SSH key pair to bind to a Linux ECS instance when you attach a system disk.
    * 
-   * - Windows Server: SSH key pairs are not supported. Even if you specify this parameter, only the Password configuration takes effect.
+   * - Windows Server: SSH key pairs are not supported. If you specify this parameter, only the `Password` configuration takes effect.
    * 
-   * - Linux: Password logon is disabled by default.
+   * - Linux: Password logon is disabled.
    * 
    * @example
    * KeyPairTestName
@@ -104,15 +104,14 @@ export class AttachDiskRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The logon password for the instance, which is configured when you attach a system disk. This parameter takes effect only for the administrator and root usernames. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:
+   * The logon password of the instance, which is configured when you attach a system disk. This parameter takes effect only for the administrator and root usernames. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
    * 
    * ```
-   * ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
+   * ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
    * ```
-   * 
    * For Windows instances, the password cannot start with a forward slash (/).
    * 
-   * > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
+   * > If you specify the `Password` parameter, send requests over HTTPS to prevent password leaks.
    * 
    * @example
    * EcsV587!

@@ -5,9 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDisksFullStatusRequestEventTime extends $dara.Model {
   /**
    * @remarks
-   * The end of the time range during which to query events.
+   * The end time of the event occurrence time to query.
    * 
-   * Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+   * Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * [ISO8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
    * 2018-05-08T02:48:52Z
@@ -15,9 +16,10 @@ export class DescribeDisksFullStatusRequestEventTime extends $dara.Model {
   end?: string;
   /**
    * @remarks
-   * The start of the time range during which to query events.
+   * The start time of the event occurrence time to query.
    * 
-   * Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+   * Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * [ISO8601](https://help.aliyun.com/document_detail/25696.html)
    * 
    * @example
    * 2018-05-06T02:43:10Z
@@ -49,9 +51,9 @@ export class DescribeDisksFullStatusRequestEventTime extends $dara.Model {
 export class DescribeDisksFullStatusRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key attached to the block storage resource. N specifies that you can set one or more tag keys. The value of N in this parameter corresponds to the value of N in the `Tag.N.Value` parameter to form a key-value pair. Valid values of N: 1 to 20.
+   * The tag key bound to the block storage resource. N indicates that you can specify one or more tag keys, and the value of N corresponds to the value of N in the `Tag.N.Value` parameter to form a key-value pair. Valid values of N: 1 to 20.
    * 
-   * If you use a single tag to filter resources, the resource count with that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all specified tags cannot exceed 1,000.
+   * When you use a single tag to filter resources, the number of resources under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources that are bound to all the specified tags cannot exceed 1,000.
    * 
    * @example
    * TestKey
@@ -59,7 +61,7 @@ export class DescribeDisksFullStatusRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value attached to the block storage resource. N specifies that you can set one or more tag values. The value of N in this parameter corresponds to the value of N in the `Tag.N.Key` parameter to form a key-value pair. Valid values of N: 1 to 20.
+   * The tag value bound to the block storage resource. N indicates that you can specify one or more tag values, and the value of N corresponds to the value of N in the `Tag.N.Key` parameter to form a key-value pair. Valid values of N: 1 to 20.
    * 
    * @example
    * TestValue
@@ -92,28 +94,28 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   eventTime?: DescribeDisksFullStatusRequestEventTime;
   /**
    * @remarks
-   * The block storage ID. Valid values of N: 1 to 100.
+   * The ID of the block storage device. Valid values of N: 1 to 100.
    * 
    * @example
-   * d-bp67acfmxazb4p****
+   * ["d-bp67acfmxazb4p****"]
    */
   diskId?: string[];
   /**
    * @remarks
-   * The event ID. Valid values of N: 1 to 100.
+   * The ID of the event. Valid values of N: 1 to 100.
    * 
    * @example
-   * e-bp67acfmxazb4p****
+   * ["e-bp67acfmxazb4p****"]
    */
   eventId?: string[];
   /**
    * @remarks
-   * The event type of the block storage device. Valid values: 
+   * Specifies the event type of the block storage device. Valid values: 
    * 
-   * - Degraded: The block storage performance is degraded.
-   * - SeverelyDegraded: The block storage performance is severely degraded.
-   * - Stalled: The block storage performance is severely impacted.
-   * - ErrorDetected: A local disk is damaged.
+   * - Degraded: Storage performance of the block storage device is degraded.
+   * - SeverelyDegraded: Storage performance of the block storage device is severely degraded.
+   * - Stalled: Storage performance of the block storage device is severely affected.
+   * - ErrorDetected: The local disk is damaged.
    * 
    * @example
    * Stalled
@@ -121,13 +123,13 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The health status of the block storage device. Valid values: 
+   * Specifies the health status of the block storage device. Valid values: 
    * 
-   * - Impaired: temporarily unreadable and unwritable.
-   * - Warning: degraded service.
-   * - Initializing: being initialized.
-   * - InsufficientData: insufficient data.
-   * - NotApplicable: not applicable.
+   * - Impaired: The disk is temporarily unreadable and unwritable.
+   * - Warning: The service is degraded.
+   * - Initializing: The disk is being initialized.
+   * - InsufficientData: Data is insufficient.
+   * - NotApplicable: Not applicable.
    * 
    * @example
    * Warning
@@ -157,7 +159,7 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the block storage device. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+   * The region ID of the block storage device. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
    * 
    * This parameter is required.
    * 
@@ -167,7 +169,7 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+   * The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the number of resources cannot exceed 1,000.
    * 
    * @example
    * rg-aek2kkmhmhs****
@@ -177,14 +179,14 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The lifecycle status of the block storage device. For more information, see [Disk states](https://help.aliyun.com/document_detail/25689.html). Valid values: 
+   * Specifies the lifecycle status of the block storage device. For more information, see [Disk status table](https://help.aliyun.com/document_detail/25689.html). Valid values: 
    * 
-   * - In_use: in use.
-   * - Available: to be attached.
-   * - Attaching: being attached.
-   * - Detaching: being detached.
-   * - Creating: being created.
-   * - ReIniting: being initialized.
+   * - In_use: The disk is in use.
+   * - Available: The disk is unattached.
+   * - Attaching: The disk is being attached.
+   * - Detaching: The disk is being detached.
+   * - Creating: The disk is being created.
+   * - ReIniting: The disk is being initialized.
    * 
    * @example
    * Available
@@ -192,7 +194,7 @@ export class DescribeDisksFullStatusRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags.
+   * The list of tags.
    */
   tag?: DescribeDisksFullStatusRequestTag[];
   static names(): { [key: string]: string } {

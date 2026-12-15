@@ -13,7 +13,7 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv4 format IP address ranges.
+   * The destination IPv4 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv4 format IP address range are supported.
    * 
    * @example
    * 10.0.0.0/8
@@ -23,9 +23,9 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
    * @remarks
    * The ID of the destination security group for which you want to revoke access permissions.
    * 
-   * - You must configure the Settings for at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.
-   * - If you specify DestGroupId but do not specify DestCidrIp, you must set NicType to intranet.
-   * - If you specify both DestGroupId and DestCidrIp, DestCidrIp takes precedence by default.
+   * - You must specify at least one of the following parameters: `DestGroupId`, `DestCidrIp`, `Ipv6DestCidrIp`, and `DestPrefixListId`.
+   * - If you specify `DestGroupId` but do not specify `DestCidrIp`, you must set the `NicType` parameter to intranet.
+   * - If you specify both `DestGroupId` and `DestCidrIp`, `DestCidrIp` takes precedence by default.
    * 
    * Take note of the following items:
    * 
@@ -38,10 +38,10 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   destGroupId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+   * The Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
    * 
-   * - If the Settings for neither DestGroupOwnerAccount nor DestGroupOwnerId are configured, it is considered as revoking the access permissions of your other security groups. 
-   * - If the Settings for the DestCidrIp parameter are configured, the DestGroupOwnerAccount parameter is invalid.
+   * - If neither `DestGroupOwnerAccount` nor `DestGroupOwnerId` is specified, the operation revokes access permissions from your other security groups. 
+   * - If `DestCidrIp` is specified, the `DestGroupOwnerAccount` parameter is invalid.
    * 
    * @example
    * Test@aliyun.com
@@ -49,10 +49,10 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   destGroupOwnerAccount?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account authorization security group rule.
+   * The ID of the Alibaba Cloud account to which the destination security group belongs when you revoke a cross-account security group rule.
    * 
-   * - If the Settings for neither DestGroupOwnerId nor DestGroupOwnerAccount are configured, it is considered as revoking the access permissions of your other security groups.  
-   * - If you have configured the Settings for the DestCidrIp parameter, the DestGroupOwnerId parameter is invalid.
+   * - If neither `DestGroupOwnerId` nor `DestGroupOwnerAccount` is specified, the operation revokes access permissions from your other security groups.  
+   * - If `DestCidrIp` is specified, the `DestGroupOwnerId` parameter is invalid.
    * 
    * @example
    * 12345678910
@@ -60,11 +60,11 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   destGroupOwnerId?: string;
   /**
    * @remarks
-   * The destination prefix list for which you want to revoke access permissions. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
+   * The destination prefix list for which you want to revoke access permissions. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query the IDs of available prefix lists.
    * 
    * Precautions:
    * 
-   * If you specify one of the DestCidrIp, Ipv6DestCidrIp, and DestGroupId parameters, this parameter is ignored.
+   * If you specify one of the `DestCidrIp`, `Ipv6DestCidrIp`, and `DestGroupId` parameters, this parameter is ignored.
    * 
    * For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
    * 
@@ -89,9 +89,9 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   ipProtocol?: string;
   /**
    * @remarks
-   * The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. Supports Classless Inter-Domain Routing format and IPv6 format IP address ranges.
+   * The destination IPv6 Classless Inter-Domain Routing for which you want to revoke access permissions. The CIDR format and IPv6 format IP address range are supported.
    * 
-   * > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure the Settings for both this parameter and the DestCidrIp parameter at the same time.
+   * > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
    * 
    * @example
    * 2001:db8:1233:1a00::***
@@ -99,11 +99,12 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   ipv6DestCidrIp?: string;
   /**
    * @remarks
-   * The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported.
+   * The source IPv6 CIDR block. The CIDR format and IPv6 format IP address range are supported.
    * 
    * This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html). 
    * 
-   * > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.
+   * 
+   * > This parameter is valid only for VPC-connected ECS instances that support IPv6, and the Settings for this parameter and the `DestCidrIp` parameter cannot be configured at the same time.
    * 
    * @example
    * 2001:db8:1234:1a00::***
@@ -111,9 +112,9 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   ipv6SourceCidrIp?: string;
   /**
    * @remarks
-   * The network interface controller (NIC) type of the security group rule. You do not need to configure the Settings for the NIC type for security group rules in a VPC. The default value is intranet, and only intranet is supported.
+   * The network interface controller (NIC) type of the security group rule. For security group rules in a VPC, no Settings for the NIC type are required. The default value is intranet, and only intranet is supported.
    * 
-   * > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for classic network type security group rules. Valid values:
+   * > The classic network feature is offline. For details, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html). The NIC type for security group rules in the classic network type. Valid values:
    * > - internet: public NIC.
    * > - intranet: internal network NIC.
    * 
@@ -125,8 +126,8 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
    * @remarks
    * The access permissions. Valid values: 
    *          
-   * - accept: allows access.
-   * - drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.
+   * - accept: Allows access.
+   * - drop: Denies access without returning a denial message. This manifests as a request timeout or connection failure on the initiator side.
    * 
    * Default value: accept.
    * 
@@ -136,9 +137,9 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The destination port range for the protocols opened in the security group. Valid values: 
+   * The destination port range for the protocols enabled in the security group. Valid values: 
    *          
-   * - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+   * - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
    * - ICMP: -1/-1.
    * - GRE: -1/-1.
    * - ALL: -1/-1.
@@ -149,10 +150,10 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   portRange?: string;
   /**
    * @remarks
-   * The ID of the port list.
-   * You can call the DescribePortRangeLists operation to query the IDs of available port lists.
+   * The port range list ID.
+   * You can call the `DescribePortRangeLists` operation to query the IDs of available port range lists.
    * 
-   * If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
+   * If you specify the `Permissions.N.PortRange` parameter, this parameter is ignored.
    * 
    * For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
    * 
@@ -172,7 +173,7 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   priority?: string;
   /**
    * @remarks
-   * The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.
+   * The source IPv4 CIDR block. The CIDR format and IPv4 format IP address range are supported.
    * 
    * This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
    * 
@@ -182,9 +183,9 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
   sourceCidrIp?: string;
   /**
    * @remarks
-   * The source port range for the protocols opened in the security group. Valid values:
+   * The source port range for the protocols enabled in the security group. Valid values:
    *          
-   * - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
+   * - TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
    * - ICMP: -1/-1.
    * - GRE: -1/-1.
    * - ALL: -1/-1.
@@ -249,7 +250,7 @@ export class RevokeSecurityGroupEgressRequestPermissions extends $dara.Model {
 export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among multiple requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The **ClientToken** parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -257,7 +258,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Description to specify the rule description.
+   * **[Deprecated]** Use `Permissions.N.Description` to specify the description of the rule.
    * 
    * @example
    * This is description.
@@ -267,7 +268,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestCidrIp to specify the destination IPv4 Classless Inter-Domain Routing.
+   * **[Deprecated]** Use `Permissions.N.DestCidrIp` to specify the destination IPv4 Classless Inter-Domain Routing.
    * 
    * @example
    * 10.0.0.0/8
@@ -277,7 +278,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   destCidrIp?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestGroupId to specify the destination security group ID.
+   * **[Deprecated]** Use `Permissions.N.DestGroupId` to specify the destination security group ID.
    * 
    * @example
    * sg-bp67acfmxa123b****
@@ -287,7 +288,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   destGroupId?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.
+   * **[Deprecated]** Use `Permissions.N.DestGroupOwnerAccount` to specify the Alibaba Cloud account to which the destination security group belongs.
    * 
    * @example
    * Test@aliyun.com
@@ -297,7 +298,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   destGroupOwnerAccount?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
+   * **[Deprecated]** Use `Permissions.N.DestGroupOwnerId` to specify the ID of the Alibaba Cloud account to which the destination security group belongs.
    * 
    * @example
    * 12345678910
@@ -307,7 +308,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   destGroupOwnerId?: number;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.
+   * **[Deprecated]** Use `Permissions.N.DestPrefixListId` to specify the destination prefix list ID.
    * 
    * @example
    * pl-x1j1k5ykzqlixdcy****
@@ -317,7 +318,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   destPrefixListId?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.IpProtocol to specify the protocol type.
+   * **[Deprecated]** Use `Permissions.N.IpProtocol` to specify the protocol type.
    * 
    * @example
    * TCP
@@ -327,7 +328,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   ipProtocol?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 Classless Inter-Domain Routing.
+   * **[Deprecated]** Use `Permissions.N.Ipv6DestCidrIp` to specify the destination IPv6 Classless Inter-Domain Routing.
    * 
    * @example
    * 2001:db8:1233:1a00::***
@@ -337,7 +338,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   ipv6DestCidrIp?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.
+   * **[Deprecated]** Use `Permissions.N.Ipv6SourceCidrIp` to specify the source IPv6 CIDR block.
    * 
    * @example
    * 2001:db8:1234:1a00::***
@@ -347,7 +348,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   ipv6SourceCidrIp?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.NicType to specify the NIC type.
+   * **[Deprecated]** Use `Permissions.N.NicType` to specify the NIC type.
    * 
    * @example
    * intranet
@@ -364,7 +365,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   permissions?: RevokeSecurityGroupEgressRequestPermissions[];
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Policy to configure the Settings for access permissions.
+   * **[Deprecated]** Use `Permissions.N.Policy` to configure the Settings for access permissions.
    * 
    * @example
    * accept
@@ -374,7 +375,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.PortRange to specify the port range.
+   * **[Deprecated]** Use `Permissions.N.PortRange` to specify the port range.
    * 
    * @example
    * 22/22
@@ -384,7 +385,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   portRange?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.Priority to specify the rule priority.
+   * **[Deprecated]** Use `Permissions.N.Priority` to specify the rule priority.
    * 
    * @example
    * 1
@@ -406,7 +407,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * This parameter is required.
    * 
@@ -421,7 +422,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   securityGroupRuleId?: string[];
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.
+   * **[Deprecated]** Use `Permissions.N.SourceCidrIp` to specify the source IPv4 CIDR block.
    * 
    * @example
    * 10.0.0.0/8
@@ -431,7 +432,7 @@ export class RevokeSecurityGroupEgressRequest extends $dara.Model {
   sourceCidrIp?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use Permissions.N.SourcePortRange to specify the source port range.
+   * **[Deprecated]** Use `Permissions.N.SourcePortRange` to specify the source port range.
    * 
    * @example
    * 22/22
