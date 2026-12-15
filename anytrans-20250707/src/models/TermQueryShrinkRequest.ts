@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TermQueryShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Extended parameters.
+   * The extended parameters.
    */
   extShrink?: string;
   /**
@@ -15,7 +15,7 @@ export class TermQueryShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
@@ -40,15 +40,15 @@ export class TermQueryShrinkRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The source text to search for intervention terms.
+   * The input sentence that contains terms for intervention.
    * 
    * @example
-   * 今天的天气非常不错，我准备去跟我的好朋友去学习一些大模型相关和应用接口的知识。
+   * The weather is really nice today. I plan to learn about large models and application interfaces with my good friend
    */
   text?: string;
   /**
    * @remarks
-   * The ID of the Model Studio workspace used for the request.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

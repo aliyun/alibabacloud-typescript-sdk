@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchTranslateRequestExtConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to skip the Content Moderation check. To set this to true, you must first complete the required process to disable Content Moderation.
+   * Specifies whether to skip the Content Moderation check. To skip the check, you must complete the process of disabling Content Moderation before making the call.
    * 
    * @example
    * false
@@ -40,7 +40,7 @@ export class BatchTranslateRequestExtExamples extends $dara.Model {
    * The source text.
    * 
    * @example
-   * 你好
+   * Hello
    */
   src?: string;
   /**
@@ -77,15 +77,15 @@ export class BatchTranslateRequestExtExamples extends $dara.Model {
 export class BatchTranslateRequestExtTerminologies extends $dara.Model {
   /**
    * @remarks
-   * The source text to be overridden.
+   * The source text.
    * 
    * @example
-   * 应用接口
+   * Application interface
    */
   src?: string;
   /**
    * @remarks
-   * The target text to use for the override.
+   * The target text after intervention.
    * 
    * @example
    * API
@@ -117,7 +117,7 @@ export class BatchTranslateRequestExtTerminologies extends $dara.Model {
 export class BatchTranslateRequestExtTextTransform extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to convert the entire translated text to lowercase.
+   * Specifies whether to convert all translated text to lowercase.
    * 
    * @example
    * false
@@ -125,7 +125,7 @@ export class BatchTranslateRequestExtTextTransform extends $dara.Model {
   toLower?: boolean;
   /**
    * @remarks
-   * Specifies whether to convert the entire translated text to title case.
+   * Specifies whether to convert the translated text to title case.
    * 
    * @example
    * false
@@ -133,7 +133,7 @@ export class BatchTranslateRequestExtTextTransform extends $dara.Model {
   toTitle?: boolean;
   /**
    * @remarks
-   * Specifies whether to convert the entire translated text to uppercase.
+   * Specifies whether to convert all translated text to uppercase.
    * 
    * @example
    * false
@@ -167,12 +167,12 @@ export class BatchTranslateRequestExtTextTransform extends $dara.Model {
 export class BatchTranslateRequestExt extends $dara.Model {
   /**
    * @remarks
-   * Controls the translation behavior.
+   * The configurations used to control translation behavior.
    */
   config?: BatchTranslateRequestExtConfig;
   /**
    * @remarks
-   * A natural language instruction in English that guides the model\\"s translation style.
+   * The domain hint, which is a natural language text in English used to specify the translation style of the large language model.
    * 
    * @example
    * this sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.
@@ -180,17 +180,20 @@ export class BatchTranslateRequestExt extends $dara.Model {
   domainHint?: string;
   /**
    * @remarks
-   * A list of translation examples.
+   * The list of translation examples.
    */
   examples?: BatchTranslateRequestExtExamples[];
   /**
    * @remarks
-   * Specifies whether to enable automatic detection of the source language. If set to true, the `sourceLanguage` parameter is ignored.
+   * Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
+   * 
+   * @example
+   * false
    */
   langDetect?: boolean;
   /**
    * @remarks
-   * Extended parameters for applying custom terminology that is isolated by user or business scenario.
+   * The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.
    * 
    * @example
    * {"bizUserld":"123456","bizType":session"}
@@ -198,17 +201,17 @@ export class BatchTranslateRequestExt extends $dara.Model {
   paramMap?: any;
   /**
    * @remarks
-   * A list of sensitive terms.
+   * The sensitive word library.
    */
   sensitives?: string[];
   /**
    * @remarks
-   * A list of custom terminology for overriding translations.
+   * The translation terminology library.
    */
   terminologies?: BatchTranslateRequestExtTerminologies[];
   /**
    * @remarks
-   * Specifies case transformations for the translated text.
+   * The text transformation applied to the translated text.
    */
   textTransform?: BatchTranslateRequestExtTextTransform;
   static names(): { [key: string]: string } {
@@ -264,7 +267,7 @@ export class BatchTranslateRequestExt extends $dara.Model {
 export class BatchTranslateRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the calling application.
+   * The call source.
    * 
    * @example
    * baidufanyi
@@ -272,7 +275,7 @@ export class BatchTranslateRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The extended parameters that control translation features.
+   * The extended parameters used to control the translation feature.
    */
   ext?: BatchTranslateRequestExt;
   /**
@@ -288,7 +291,7 @@ export class BatchTranslateRequest extends $dara.Model {
    * The translation model.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
@@ -313,17 +316,17 @@ export class BatchTranslateRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * A map of texts to translate, in which the key is a custom identifier and the value is the source text.
+   * The text to be translated in batches.
    * 
    * This parameter is required.
    * 
    * @example
-   * {"0":"明天天气怎么样？","1":"你中午吃饭了吗"}
+   * {"0":"How is the weather tomorrow?","1":"Did you have lunch?"}
    */
   text?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the Model Studio workspace used for this request.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

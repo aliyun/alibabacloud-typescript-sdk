@@ -14,6 +14,7 @@ export { BatchTranslateForHtmlRequestExt } from './BatchTranslateForHtmlRequest'
 export { BatchTranslateForHtmlResponseBodyDataTranslationListUsage } from './BatchTranslateForHtmlResponseBody';
 export { BatchTranslateForHtmlResponseBodyDataTranslationList } from './BatchTranslateForHtmlResponseBody';
 export { BatchTranslateForHtmlResponseBodyData } from './BatchTranslateForHtmlResponseBody';
+export { CacheTranslateResponseBodyData } from './CacheTranslateResponseBody';
 export { GetDocTranslateTaskResponseBodyData } from './GetDocTranslateTaskResponseBody';
 export { GetHtmlTranslateTaskResponseBodyDataUsage } from './GetHtmlTranslateTaskResponseBody';
 export { GetHtmlTranslateTaskResponseBodyData } from './GetHtmlTranslateTaskResponseBody';
@@ -73,6 +74,9 @@ export { BatchTranslateForHtmlRequest } from './BatchTranslateForHtmlRequest';
 export { BatchTranslateForHtmlShrinkRequest } from './BatchTranslateForHtmlShrinkRequest';
 export { BatchTranslateForHtmlResponseBody } from './BatchTranslateForHtmlResponseBody';
 export { BatchTranslateForHtmlResponse } from './BatchTranslateForHtmlResponse';
+export { CacheTranslateRequest } from './CacheTranslateRequest';
+export { CacheTranslateResponseBody } from './CacheTranslateResponseBody';
+export { CacheTranslateResponse } from './CacheTranslateResponse';
 export { GetDocTranslateTaskRequest } from './GetDocTranslateTaskRequest';
 export { GetDocTranslateTaskResponseBody } from './GetDocTranslateTaskResponseBody';
 export { GetDocTranslateTaskResponse } from './GetDocTranslateTaskResponse';

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitDocTranslateTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Extension parameters that control translation features.
+   * The extended parameters that control the translation feature.
    */
   extShrink?: string;
   /**
    * @remarks
-   * The format for the translation.
+   * The translation format.
    * 
    * @example
    * text
@@ -23,12 +23,12 @@ export class SubmitDocTranslateTaskShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
    * @remarks
-   * The source language code.
+   * The source language.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class SubmitDocTranslateTaskShrinkRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The target language code.
+   * The target language.
    * 
    * @example
    * en
@@ -46,7 +46,7 @@ export class SubmitDocTranslateTaskShrinkRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The URL of the document to translate.
+   * The URL of the file to be translated.
    * 
    * This parameter is required.
    * 
@@ -56,7 +56,7 @@ export class SubmitDocTranslateTaskShrinkRequest extends $dara.Model {
   text?: string;
   /**
    * @remarks
-   * The ID of the Model Studio workspace for the current request.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class SubmitDocTranslateTaskResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The document translation task ID.
+   * The ID of the document translation task.
    * 
    * @example
    * d3a2397bc2c14ab4a2e40a4f5b46241b
@@ -21,7 +21,7 @@ export class SubmitDocTranslateTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.
+   * The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
    * 
    * @example
    * {"traceId":"trace_123456"}
@@ -63,7 +63,7 @@ export class SubmitDocTranslateTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: SubmitDocTranslateTaskResponseBodyData;
   /**
@@ -84,7 +84,7 @@ export class SubmitDocTranslateTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, used to trace the API call.
+   * The request ID, which is used to trace the API call chain.
    * 
    * @example
    * 377A48D7-7CFA-53F9-8CA2-14FE3F2774B6
@@ -92,7 +92,7 @@ export class SubmitDocTranslateTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful.
+   * Indicates whether the call is successful.
    * 
    * @example
    * true

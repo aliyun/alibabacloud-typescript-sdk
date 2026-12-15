@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TermQueryRequestExt extends $dara.Model {
   /**
    * @remarks
-   * Specifies extended parameters to isolate term interventions.
+   * The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
    * 
    * @example
    * {"bizUserld":"123456","bizType":session"}
@@ -35,7 +35,7 @@ export class TermQueryRequestExt extends $dara.Model {
 export class TermQueryRequest extends $dara.Model {
   /**
    * @remarks
-   * Extended parameters.
+   * The extended parameters.
    */
   ext?: TermQueryRequestExt;
   /**
@@ -45,7 +45,7 @@ export class TermQueryRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
@@ -70,15 +70,15 @@ export class TermQueryRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The source text to search for intervention terms.
+   * The input sentence that contains terms for intervention.
    * 
    * @example
-   * 今天的天气非常不错，我准备去跟我的好朋友去学习一些大模型相关和应用接口的知识。
+   * The weather is really nice today. I plan to learn about large models and application interfaces with my good friend
    */
   text?: string;
   /**
    * @remarks
-   * The ID of the Model Studio workspace used for the request.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

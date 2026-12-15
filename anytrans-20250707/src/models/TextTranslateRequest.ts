@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class TextTranslateRequestExtConfig extends $dara.Model {
   /**
    * @remarks
-   * Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)
+   * Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.
    * 
    * @example
-   * fasle
+   * false
    */
   skipCsiCheck?: boolean;
   static names(): { [key: string]: string } {
@@ -35,15 +35,15 @@ export class TextTranslateRequestExtConfig extends $dara.Model {
 export class TextTranslateRequestExtExamples extends $dara.Model {
   /**
    * @remarks
-   * Source text
+   * The source text.
    * 
    * @example
-   * 你好
+   * Hello
    */
   src?: string;
   /**
    * @remarks
-   * Target text
+   * The target text.
    * 
    * @example
    * hello
@@ -75,15 +75,15 @@ export class TextTranslateRequestExtExamples extends $dara.Model {
 export class TextTranslateRequestExtTerminologies extends $dara.Model {
   /**
    * @remarks
-   * Source text
+   * The source text.
    * 
    * @example
-   * 机器学习
+   * Machine learning
    */
   src?: string;
   /**
    * @remarks
-   * Target text
+   * The target text.
    * 
    * @example
    * ML
@@ -115,7 +115,7 @@ export class TextTranslateRequestExtTerminologies extends $dara.Model {
 export class TextTranslateRequestExtTextTransform extends $dara.Model {
   /**
    * @remarks
-   * Convert to lowercase
+   * Specifies whether to convert the text to lowercase.
    * 
    * @example
    * false
@@ -123,7 +123,7 @@ export class TextTranslateRequestExtTextTransform extends $dara.Model {
   toLower?: boolean;
   /**
    * @remarks
-   * First letter capitalized
+   * Specifies whether to capitalize the first letter of each word.
    * 
    * @example
    * false
@@ -131,7 +131,7 @@ export class TextTranslateRequestExtTextTransform extends $dara.Model {
   toTitle?: boolean;
   /**
    * @remarks
-   * Convert to uppercase
+   * Specifies whether to convert the text to uppercase.
    * 
    * @example
    * false
@@ -165,7 +165,7 @@ export class TextTranslateRequestExtTextTransform extends $dara.Model {
 export class TextTranslateRequestExt extends $dara.Model {
   /**
    * @remarks
-   * Expert agent
+   * The expert agent. Add the agent to the whitelist before use.
    * 
    * @example
    * game
@@ -173,12 +173,12 @@ export class TextTranslateRequestExt extends $dara.Model {
   agent?: string;
   /**
    * @remarks
-   * Translation Behavior Control
+   * The configuration for translation behavior.
    */
   config?: TextTranslateRequestExtConfig;
   /**
    * @remarks
-   * Domain hint
+   * The domain hint.
    * 
    * @example
    * technology
@@ -186,13 +186,20 @@ export class TextTranslateRequestExt extends $dara.Model {
   domainHint?: string;
   /**
    * @remarks
-   * List of Translation Examples
+   * The list of translation examples.
    */
   examples?: TextTranslateRequestExtExamples[];
+  /**
+   * @remarks
+   * Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
+   * 
+   * @example
+   * false
+   */
   langDetect?: boolean;
   /**
    * @remarks
-   * Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements "user-based isolation" for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements "scenario-based isolation" for terminology intervention so that interventions for one scenario do not affect others.)
+   * The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
    * 
    * @example
    * {"bizUserld":"123456","bizType":session"}
@@ -200,25 +207,25 @@ export class TextTranslateRequestExt extends $dara.Model {
   paramMap?: any;
   /**
    * @remarks
-   * Prefix Configuration
+   * The prefix configuration.
    * 
    * @example
-   * Today\\"s weather
+   * Today\"s weather
    */
   prefix?: string;
   /**
    * @remarks
-   * Sensitive word list
+   * The list of sensitive words.
    */
   sensitives?: string[];
   /**
    * @remarks
-   * Translation terminology
+   * The translation terminology library.
    */
   terminologies?: TextTranslateRequestExtTerminologies[];
   /**
    * @remarks
-   * Translated Text Conversion
+   * The text transformation for the translated text.
    */
   textTransform?: TextTranslateRequestExtTextTransform;
   static names(): { [key: string]: string } {
@@ -278,12 +285,12 @@ export class TextTranslateRequestExt extends $dara.Model {
 export class TextTranslateRequest extends $dara.Model {
   /**
    * @remarks
-   * Extended parameters to control translation behavior
+   * The extended parameters that control translation behavior.
    */
   ext?: TextTranslateRequestExt;
   /**
    * @remarks
-   * text format
+   * The text format.
    * 
    * @example
    * text
@@ -291,15 +298,15 @@ export class TextTranslateRequest extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * Model type
+   * The model type.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
    * @remarks
-   * Source language code
+   * The source language code.
    * 
    * This parameter is required.
    * 
@@ -309,7 +316,7 @@ export class TextTranslateRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * Target Language Code
+   * The target language code.
    * 
    * This parameter is required.
    * 
@@ -319,17 +326,17 @@ export class TextTranslateRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * Text to be translated
+   * The text to be translated.
    * 
    * This parameter is required.
    * 
    * @example
-   * 今天天气怎么样
+   * How is the weather today?
    */
   text?: string;
   /**
    * @remarks
-   * Workspace ID
+   * The workspace ID.
    * 
    * This parameter is required.
    * 

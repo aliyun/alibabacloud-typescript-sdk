@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,10 +12,10 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "AnyTrans";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "regional";
-    this._endpointMap = {
-      'cn-beijing': "anytrans.cn-beijing.aliyuncs.com",
-    };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("anytrans", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
   }
@@ -33,7 +34,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tongyi Multimodal Translation: Batch Translation
+   * Translates text in batches by using the Qwen multimodal translation model.
    * 
    * @param tmpReq - BatchTranslateRequest
    * @param headers - map
@@ -104,7 +105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tongyi Multimodal Translation: Batch Translation
+   * Translates text in batches by using the Qwen multimodal translation model.
    * 
    * @param request - BatchTranslateRequest
    * @returns BatchTranslateResponse
@@ -196,6 +197,71 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.batchTranslateForHtmlWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 翻译结果缓存
+   * 
+   * @param request - CacheTranslateRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CacheTranslateResponse
+   */
+  async cacheTranslateWithOptions(request: $_model.CacheTranslateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CacheTranslateResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.model)) {
+      body["model"] = request.model;
+    }
+
+    if (!$dara.isNull(request.operation)) {
+      body["operation"] = request.operation;
+    }
+
+    if (!$dara.isNull(request.srcText)) {
+      body["srcText"] = request.srcText;
+    }
+
+    if (!$dara.isNull(request.tgtLang)) {
+      body["tgtLang"] = request.tgtLang;
+    }
+
+    if (!$dara.isNull(request.tgtText)) {
+      body["tgtText"] = request.tgtText;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      body["workspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CacheTranslate",
+      version: "2025-07-07",
+      protocol: "HTTPS",
+      pathname: `/pop/anytrans/translate/cache`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CacheTranslateResponse>(await this.callApi(params, req, runtime), new $_model.CacheTranslateResponse({}));
+  }
+
+  /**
+   * 翻译结果缓存
+   * 
+   * @param request - CacheTranslateRequest
+   * @returns CacheTranslateResponse
+   */
+  async cacheTranslate(request: $_model.CacheTranslateRequest): Promise<$_model.CacheTranslateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.cacheTranslateWithOptions(request, headers, runtime);
   }
 
   /**
@@ -401,7 +467,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submit a document translation task to Tongyi Multimodal Translation.
+   * Submits a document translation task.
    * 
    * @param tmpReq - SubmitDocTranslateTaskRequest
    * @param headers - map
@@ -464,7 +530,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submit a document translation task to Tongyi Multimodal Translation.
+   * Submits a document translation task.
    * 
    * @param request - SubmitDocTranslateTaskRequest
    * @returns SubmitDocTranslateTaskResponse
@@ -630,7 +696,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submitting a long text translation task using Translate Multimodal.
+   * Submits a long text translation task.
    * 
    * @param tmpReq - SubmitLongTextTranslateTaskRequest
    * @param headers - map
@@ -693,7 +759,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submitting a long text translation task using Translate Multimodal.
+   * Submits a long text translation task.
    * 
    * @param request - SubmitLongTextTranslateTaskRequest
    * @returns SubmitLongTextTranslateTaskResponse
@@ -705,7 +771,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Editing the Tongyi Multimodal Translation termbase
+   * Edits the glossary for Tongyi multimodal translation.
    * 
    * @param tmpReq - TermEditRequest
    * @param headers - map
@@ -764,7 +830,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Editing the Tongyi Multimodal Translation termbase
+   * Edits the glossary for Tongyi multimodal translation.
    * 
    * @param request - TermEditRequest
    * @returns TermEditResponse
@@ -776,7 +842,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Tongyi Multimodal Translation termbase for intervention terms.
+   * Queries the glossary for Tongyi multimodal translation.
    * 
    * @param tmpReq - TermQueryRequest
    * @param headers - map
@@ -835,7 +901,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Tongyi Multimodal Translation termbase for intervention terms.
+   * Queries the glossary for Tongyi multimodal translation.
    * 
    * @param request - TermQueryRequest
    * @returns TermQueryResponse
@@ -847,7 +913,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tongyi Multimodal Translation: Text Translation
+   * Translates text by using the Tongyi multimodal translation model.
    * 
    * @param tmpReq - TextTranslateRequest
    * @param headers - map
@@ -910,7 +976,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Tongyi Multimodal Translation: Text Translation
+   * Translates text by using the Tongyi multimodal translation model.
    * 
    * @param request - TextTranslateRequest
    * @returns TextTranslateResponse

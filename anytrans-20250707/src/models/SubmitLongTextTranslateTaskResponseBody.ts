@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitLongTextTranslateTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The status of the translation task.
+   * The translation status.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class SubmitLongTextTranslateTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.
+   * The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
    * 
    * @example
    * {"traceId":"trace_123456"}
@@ -55,7 +55,7 @@ export class SubmitLongTextTranslateTaskResponseBodyData extends $dara.Model {
 export class SubmitLongTextTranslateTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code of the API call.
+   * The response status code.
    * 
    * @example
    * success
@@ -63,7 +63,7 @@ export class SubmitLongTextTranslateTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The object that contains the returned data.
+   * The returned data.
    */
   data?: SubmitLongTextTranslateTaskResponseBodyData;
   /**
@@ -76,7 +76,7 @@ export class SubmitLongTextTranslateTaskResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * A message that corresponds to the code.
+   * The response message.
    * 
    * @example
    * success
@@ -84,7 +84,7 @@ export class SubmitLongTextTranslateTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique ID for the API request, used for tracing.
+   * The request ID used to trace the API call chain.
    * 
    * @example
    * C2D45266-3135-1A06-AD7F-69E782ED596F

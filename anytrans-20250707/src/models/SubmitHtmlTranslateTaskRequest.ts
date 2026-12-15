@@ -6,6 +6,9 @@ export class SubmitHtmlTranslateTaskRequestExtConfig extends $dara.Model {
   /**
    * @remarks
    * The callback URL for receiving translation results.
+   * 
+   * @example
+   * https://example.com/callback
    */
   callbackUrl?: string;
   /**
@@ -177,7 +180,7 @@ export class SubmitHtmlTranslateTaskRequestExt extends $dara.Model {
   config?: SubmitHtmlTranslateTaskRequestExtConfig;
   /**
    * @remarks
-   * A natural language prompt in English to guide the model\\"s translation style.
+   * A natural language prompt in English to guide the model\"s translation style.
    * 
    * @example
    * his sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.

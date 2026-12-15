@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class TermQueryResponseBodyDataTerms extends $dara.Model {
   /**
    * @remarks
-   * The term in the source language.
+   * The source text.
    * 
    * @example
-   * 大模型
+   * Large model
    */
   src?: string;
   /**
    * @remarks
-   * The ID of the intervention term.
+   * The ID of the intervened term.
    * 
    * @example
    * 92669963
@@ -21,7 +21,7 @@ export class TermQueryResponseBodyDataTerms extends $dara.Model {
   termId?: string;
   /**
    * @remarks
-   * The translated term in the target language.
+   * The translated text after intervention.
    * 
    * @example
    * LLM
@@ -55,7 +55,7 @@ export class TermQueryResponseBodyDataTerms extends $dara.Model {
 export class TermQueryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of items that failed processing.
+   * The number of failures.
    * 
    * @example
    * 0
@@ -63,7 +63,7 @@ export class TermQueryResponseBodyData extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * A list of identified intervention terms.
+   * The list of intervened terms.
    */
   terms?: TermQueryResponseBodyDataTerms[];
   static names(): { [key: string]: string } {
@@ -132,7 +132,7 @@ export class TermQueryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates if the API call succeeded.
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchTranslateResponseBodyDataTranslationListUsage extends $dara.Model {
   /**
    * @remarks
-   * The number of tokens in the source text.
+   * The number of input tokens.
    * 
    * @example
    * 53
@@ -13,7 +13,7 @@ export class BatchTranslateResponseBodyDataTranslationListUsage extends $dara.Mo
   inputTokens?: number;
   /**
    * @remarks
-   * The number of tokens in the generated translation.
+   * The number of output tokens.
    * 
    * @example
    * 8
@@ -21,7 +21,7 @@ export class BatchTranslateResponseBodyDataTranslationListUsage extends $dara.Mo
   outputTokens?: number;
   /**
    * @remarks
-   * The total number of tokens processed for the translation (the sum of `inputTokens` and `outputTokens`).
+   * The total number of tokens.
    * 
    * @example
    * 61
@@ -55,7 +55,7 @@ export class BatchTranslateResponseBodyDataTranslationListUsage extends $dara.Mo
 export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
   /**
    * @remarks
-   * The status code for the individual translation within the batch.
+   * The response status code.
    * 
    * @example
    * 200
@@ -63,12 +63,15 @@ export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The language code of the detected source language.
+   * The automatically detected source language code.
+   * 
+   * @example
+   * zh
    */
   detectedLang?: string;
   /**
    * @remarks
-   * The zero-based index of this result, which corresponds to the order of the source text in the original request.
+   * The index of the translation result.
    * 
    * @example
    * 0
@@ -76,7 +79,7 @@ export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
   index?: string;
   /**
    * @remarks
-   * The status message for the individual translation.
+   * The response message.
    * 
    * @example
    * OK
@@ -84,7 +87,7 @@ export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The translated text.
+   * The translation result corresponding to the index.
    * 
    * @example
    * What will the weather be like tomorrow?
@@ -92,7 +95,7 @@ export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
   translation?: string;
   /**
    * @remarks
-   * An object detailing the token usage for this translation.
+   * The token usage.
    */
   usage?: BatchTranslateResponseBodyDataTranslationListUsage;
   static names(): { [key: string]: string } {
@@ -132,7 +135,7 @@ export class BatchTranslateResponseBodyDataTranslationList extends $dara.Model {
 export class BatchTranslateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * An array of translation results, one for each text provided in the request.
+   * The batch translation results.
    */
   translationList?: BatchTranslateResponseBodyDataTranslationList[];
   static names(): { [key: string]: string } {
@@ -162,7 +165,7 @@ export class BatchTranslateResponseBodyData extends $dara.Model {
 export class BatchTranslateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code for the overall API call.
+   * The response status code.
    * 
    * @example
    * 200
@@ -170,7 +173,7 @@ export class BatchTranslateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response payload that contains the translation results.
+   * The returned data.
    */
   data?: BatchTranslateResponseBodyData;
   /**
@@ -191,7 +194,7 @@ export class BatchTranslateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier for the request. Use this ID for tracing and troubleshooting.
+   * The request ID used to trace the API call.
    * 
    * @example
    * 3BE338D3-16B1-513F-8DD2-57C8528DEAAA

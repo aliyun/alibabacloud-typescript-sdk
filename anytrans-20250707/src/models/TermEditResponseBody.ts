@@ -8,12 +8,12 @@ export class TermEditResponseBodyDataTerms extends $dara.Model {
    * The source text.
    * 
    * @example
-   * 大模型
+   * large model
    */
   src?: string;
   /**
    * @remarks
-   * The term ID.
+   * The ID of the term.
    * 
    * @example
    * 92669964
@@ -55,7 +55,7 @@ export class TermEditResponseBodyDataTerms extends $dara.Model {
 export class TermEditResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of items that failed to be processed.
+   * The number of failures.
    * 
    * @example
    * 0
@@ -63,7 +63,7 @@ export class TermEditResponseBodyData extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * An array of intervention term objects.
+   * The list of intervention terms.
    */
   terms?: TermEditResponseBodyDataTerms[];
   static names(): { [key: string]: string } {
@@ -95,7 +95,7 @@ export class TermEditResponseBodyData extends $dara.Model {
 export class TermEditResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The response status code.
    * 
    * @example
    * success
@@ -103,7 +103,7 @@ export class TermEditResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: TermEditResponseBodyData;
   /**
@@ -116,7 +116,7 @@ export class TermEditResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The message.
+   * The response message.
    * 
    * @example
    * success

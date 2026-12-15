@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TermEditShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The action type.
+   * The operation type.
    * 
    * This parameter is required.
    * 
@@ -27,12 +27,12 @@ export class TermEditShrinkRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
    * @remarks
-   * The source language. The value must be a valid BCP-47 language code.
+   * The source language.
    * 
    * This parameter is required.
    * 
@@ -42,7 +42,7 @@ export class TermEditShrinkRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The target language. The value must be a valid BCP-47 language code.
+   * The target language.
    * 
    * This parameter is required.
    * 
@@ -52,7 +52,7 @@ export class TermEditShrinkRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The ID of the Model Studio workspace.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

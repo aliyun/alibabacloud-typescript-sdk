@@ -10,12 +10,12 @@ export class TermEditRequestExtTerms extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 大模型
+   * large model
    */
   src?: string;
   /**
    * @remarks
-   * The intervention term ID.
+   * The ID of the intervention term.
    * 
    * @example
    * 92669964
@@ -23,7 +23,7 @@ export class TermEditRequestExtTerms extends $dara.Model {
   termId?: string;
   /**
    * @remarks
-   * The post-intervention translation.
+   * The translated text after intervention.
    * 
    * This parameter is required.
    * 
@@ -59,7 +59,7 @@ export class TermEditRequestExtTerms extends $dara.Model {
 export class TermEditRequestExt extends $dara.Model {
   /**
    * @remarks
-   * The extended parameter configuration.
+   * The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
    * 
    * @example
    * {"bizUserld":"123456","bizType":session"}
@@ -67,7 +67,7 @@ export class TermEditRequestExt extends $dara.Model {
   paramMap?: any;
   /**
    * @remarks
-   * The intervention term list.
+   * The list of intervention terms.
    * 
    * This parameter is required.
    */
@@ -101,7 +101,7 @@ export class TermEditRequestExt extends $dara.Model {
 export class TermEditRequest extends $dara.Model {
   /**
    * @remarks
-   * The action type.
+   * The operation type.
    * 
    * This parameter is required.
    * 
@@ -123,12 +123,12 @@ export class TermEditRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
    * @remarks
-   * The source language. The value must be a valid BCP-47 language code.
+   * The source language.
    * 
    * This parameter is required.
    * 
@@ -138,7 +138,7 @@ export class TermEditRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The target language. The value must be a valid BCP-47 language code.
+   * The target language.
    * 
    * This parameter is required.
    * 
@@ -148,7 +148,7 @@ export class TermEditRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The ID of the Model Studio workspace.
+   * The ID of the Model Studio workspace used for the current request.
    * 
    * This parameter is required.
    * 

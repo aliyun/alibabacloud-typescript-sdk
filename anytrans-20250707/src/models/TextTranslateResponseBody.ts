@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TextTranslateResponseBodyDataUsage extends $dara.Model {
   /**
    * @remarks
-   * The number of Tokens in the input text.
+   * The number of input tokens.
    * 
    * @example
    * 491
@@ -13,7 +13,7 @@ export class TextTranslateResponseBodyDataUsage extends $dara.Model {
   inputTokens?: number;
   /**
    * @remarks
-   * The number of Tokens in the output text.
+   * The number of output tokens.
    * 
    * @example
    * 400
@@ -21,7 +21,7 @@ export class TextTranslateResponseBodyDataUsage extends $dara.Model {
   outputTokens?: number;
   /**
    * @remarks
-   * The total number of Tokens consumed by the request.
+   * The total number of tokens.
    * 
    * @example
    * 891
@@ -55,12 +55,15 @@ export class TextTranslateResponseBodyDataUsage extends $dara.Model {
 export class TextTranslateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The detected source language.
+   * The automatically detected source language code.
+   * 
+   * @example
+   * zh
    */
   detectedLang?: string;
   /**
    * @remarks
-   * The translated text.
+   * The translation result.
    * 
    * @example
    * How does Mogujie solve the data annotation challenge by building a platform?
@@ -68,7 +71,7 @@ export class TextTranslateResponseBodyData extends $dara.Model {
   translation?: string;
   /**
    * @remarks
-   * Details about the Tokens consumed by the request.
+   * The token usage.
    */
   usage?: TextTranslateResponseBodyDataUsage;
   static names(): { [key: string]: string } {
@@ -110,7 +113,7 @@ export class TextTranslateResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data object returned by the request.
+   * The returned data.
    */
   data?: TextTranslateResponseBodyData;
   /**
@@ -123,7 +126,7 @@ export class TextTranslateResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * A message that provides details about the response.
+   * The error message.
    * 
    * @example
    * success
@@ -131,7 +134,7 @@ export class TextTranslateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier for the request.
+   * Id of the request
    * 
    * @example
    * 299C57B2-EBB4-57E2-A6FE-723B874ACB74
@@ -139,7 +142,7 @@ export class TextTranslateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the call was successful.
    * 
    * @example
    * true

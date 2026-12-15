@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class TextTranslateShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Extended parameters to control translation behavior
+   * The extended parameters that control translation behavior.
    */
   extShrink?: string;
   /**
    * @remarks
-   * text format
+   * The text format.
    * 
    * @example
    * text
@@ -18,15 +18,15 @@ export class TextTranslateShrinkRequest extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * Model type
+   * The model type.
    * 
    * @example
-   * mt-turbo
+   * mt-flash
    */
   scene?: string;
   /**
    * @remarks
-   * Source language code
+   * The source language code.
    * 
    * This parameter is required.
    * 
@@ -36,7 +36,7 @@ export class TextTranslateShrinkRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * Target Language Code
+   * The target language code.
    * 
    * This parameter is required.
    * 
@@ -46,17 +46,17 @@ export class TextTranslateShrinkRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * Text to be translated
+   * The text to be translated.
    * 
    * This parameter is required.
    * 
    * @example
-   * 今天天气怎么样
+   * How is the weather today?
    */
   text?: string;
   /**
    * @remarks
-   * Workspace ID
+   * The workspace ID.
    * 
    * This parameter is required.
    * 

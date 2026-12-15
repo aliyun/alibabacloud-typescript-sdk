@@ -328,7 +328,7 @@ export class GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos
 export class GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos extends $dara.Model {
   /**
    * @remarks
-   * An array of coordinates defining the cell\\"s bounding box.
+   * An array of coordinates defining the cell\"s bounding box.
    */
   pos?: GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfosPos[];
   /**
