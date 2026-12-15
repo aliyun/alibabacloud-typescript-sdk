@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListManagedAgentsResponseBodyItemsHarnessConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The ID of the connector account key record bound to qodercli, which is not the original service account key.
+   * The ID of the connector account key record bound to qodercli, not the original service account key.
    * 
    * @example
    * key-xxxx
@@ -105,7 +105,7 @@ export class ListManagedAgentsResponseBodyItemsHarness extends $dara.Model {
 export class ListManagedAgentsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The inbound access method.
+   * The inbound access mode.
    * 
    * @example
    * API_KEY
@@ -265,7 +265,7 @@ export class ListManagedAgentsResponseBodyItems extends $dara.Model {
 export class ListManagedAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS if the request is successful.
+   * The business status code. A value of SUCCESS indicates success.
    * 
    * @example
    * SUCCESS
@@ -273,7 +273,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 if the request is successful.
+   * The HTTP status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -305,7 +305,7 @@ export class ListManagedAgentsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token for the next page. An empty value indicates that the last page is reached.
+   * The token for the next page. An empty value indicates that the end of the list is reached.
    * 
    * @example
    * next-token-1

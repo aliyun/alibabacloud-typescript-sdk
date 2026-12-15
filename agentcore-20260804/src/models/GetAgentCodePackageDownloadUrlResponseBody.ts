@@ -13,7 +13,7 @@ export class GetAgentCodePackageDownloadUrlResponseBodyData extends $dara.Model 
   crc64?: string;
   /**
    * @remarks
-   * The time-limited read-only download URL for the code package.
+   * The time-limited read-only download URL of the code package.
    * 
    * @example
    * https://agentcore-platform-example.oss-cn-hangzhou.aliyuncs.com/code-packages/workspaces/ws-a1b2c3d4e5f6/550e8400-e29b-41d4-a716-446655440000/package.zip?OSSAccessKeyId=LTAI5tExample****&Expires=1792627800&Signature=ExampleSignature****
@@ -61,7 +61,7 @@ export class GetAgentCodePackageDownloadUrlResponseBodyData extends $dara.Model 
   format?: string;
   /**
    * @remarks
-   * The resource version ID corresponding to the currently saved configuration.
+   * The resource version ID that corresponds to the currently saved configuration.
    * 
    * @example
    * 42

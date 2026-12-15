@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The current execution step of the AgentCore asynchronous task. This may not be returned if the task has not started.
+     * The current execution stage of the AgentCore asynchronous task. This parameter may not be returned if the task has not started.
      *
      * @example
      * SYNC
@@ -10,7 +10,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
     currentStep?: string;
     /**
      * @remarks
-     * The failure summary of the asynchronous task. This is not returned if no failure information is available. You can use this along with taskId and requestId for troubleshooting.
+     * The failure summary of the asynchronous task. This parameter is not returned when no failure information is available. You can use it together with taskId and requestId for troubleshooting.
      *
      * @example
      * The identity provider synchronization job failed.
@@ -18,7 +18,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
     failureReason?: string;
     /**
      * @remarks
-     * The status of the synchronization task. Valid values: PENDING: to be executed. RUNNING: executing. PAUSED: paused. SUCCESS: successful. FAILED: failed. CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Query the status until a terminal state is reached to determine the result.
+     * The status of the synchronization task. PENDING: pending execution. RUNNING: running. PAUSED: paused. SUCCESS: successful. FAILED: failed. CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Query the task until it reaches a terminal state to determine the result.
      *
      * @example
      * SUCCESS
@@ -26,7 +26,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
     status?: string;
     /**
      * @remarks
-     * The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This is not returned if no statistics are available.
+     * The number of user entries that have been locally read and written or updated, including existing users. It does not represent the number of newly added users or the synchronization percentage. This parameter is not returned when no statistics are available.
      *
      * @example
      * 12
@@ -34,7 +34,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
     syncedUserCount?: number;
     /**
      * @remarks
-     * The downstream AgentIdentity synchronization task ID. This is not returned if the task is not yet created. You cannot use this ID instead of taskId to call GetIdentityProviderSyncJob.
+     * The downstream AgentIdentity synchronization task ID. This parameter is not returned if the task is not created. It cannot replace taskId when calling GetIdentityProviderSyncJob.
      *
      * @example
      * syncjob_0123456789abcdef0123456789abcdef
@@ -42,7 +42,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
     synchronizationJobId?: string;
     /**
      * @remarks
-     * The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.
+     * The local AgentCore task ID returned by CreateIdentityProviderSyncJob. It is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.
      *
      * @example
      * 12345678-1234-4234-8234-123456789abc
@@ -62,7 +62,7 @@ export declare class GetIdentityProviderSyncJobResponseBodyData extends $dara.Mo
 export declare class GetIdentityProviderSyncJobResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is complete.
+     * The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is completed.
      *
      * @example
      * SUCCESS
@@ -78,7 +78,7 @@ export declare class GetIdentityProviderSyncJobResponseBody extends $dara.Model 
     data?: GetIdentityProviderSyncJobResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code of the API request. This does not indicate the execution result of the asynchronous task.
+     * The HTTP status code of the API request. It does not indicate the execution result of the asynchronous task.
      *
      * @example
      * 200
@@ -102,7 +102,7 @@ export declare class GetIdentityProviderSyncJobResponseBody extends $dara.Model 
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the API request is successful. To check whether the asynchronous task is complete, query the task status.
+     * Indicates whether the API request is successful. To check whether the asynchronous task is completed, query the task status.
      *
      * @example
      * true

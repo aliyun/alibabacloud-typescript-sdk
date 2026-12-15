@@ -63,7 +63,7 @@ export class UpdateExternalAgentResponseBodyDataConfiguredSkills extends $dara.M
   sourceType?: string;
   /**
    * @remarks
-   * The legacy compatibility field. Use sourceType and versionSelector for new requests.
+   * The legacy compatibility field. Use sourceType and versionSelector in new requests.
    * 
    * @example
    * 1.0.0
@@ -71,7 +71,7 @@ export class UpdateExternalAgentResponseBodyDataConfiguredSkills extends $dara.M
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -137,7 +137,7 @@ export class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences 
 export class UpdateExternalAgentResponseBodyDataEnvironment extends $dara.Model {
   /**
    * @remarks
-   * When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
+   * This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.
    */
   credentialReferences?: UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences[];
   static names(): { [key: string]: string } {
@@ -167,10 +167,7 @@ export class UpdateExternalAgentResponseBodyDataEnvironment extends $dara.Model 
 export class UpdateExternalAgentResponseBodyDataExternalAgentStatus extends $dara.Model {
   /**
    * @remarks
-   * The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-   * - ONLINE: Online.
-   * - STALE: Heartbeat expired.
-   * - UNKNOWN: Unknown.
+   * The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (Online), STALE (Heartbeat expired), and UNKNOWN (Unknown).
    * 
    * @example
    * ONLINE
@@ -240,7 +237,7 @@ export class UpdateExternalAgentResponseBodyDataExternalAgentStatus extends $dar
 export class UpdateExternalAgentResponseBodyDataModelQuota extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the quota is enabled. This field is not returned if no quota is configured.
+   * Specifies whether the quota is enabled. This field is not returned if no quota is configured.
    * 
    * @example
    * true
@@ -256,7 +253,7 @@ export class UpdateExternalAgentResponseBodyDataModelQuota extends $dara.Model {
   limitType?: string;
   /**
    * @remarks
-   * Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+   * Specifies whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
    * 
    * @example
    * false
@@ -280,7 +277,7 @@ export class UpdateExternalAgentResponseBodyDataModelQuota extends $dara.Model {
   ruleStatus?: string;
   /**
    * @remarks
-   * The maximum number of tokens allowed to be consumed in a single period.
+   * The maximum number of tokens allowed to be consumed in a single cycle.
    * 
    * @example
    * 1000000
@@ -288,7 +285,7 @@ export class UpdateExternalAgentResponseBodyDataModelQuota extends $dara.Model {
   usageLimit?: number;
   /**
    * @remarks
-   * The number of tokens consumed in the current period. This field is read-only and returned by the backend.
+   * The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
    * 
    * @example
    * 12345
@@ -346,7 +343,7 @@ export class UpdateExternalAgentResponseBodyDataModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
+   * The model token quota configuration and the quota usage status for the current cycle. This field is empty if no quota is configured.
    */
   quota?: UpdateExternalAgentResponseBodyDataModelQuota;
   static names(): { [key: string]: string } {
@@ -420,7 +417,7 @@ export class UpdateExternalAgentResponseBodyDataSkillsVersionSelector extends $d
 export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   /**
    * @remarks
-   * The effective runtime version. This field is read-only.
+   * The effective version in the runtime. This field is read-only.
    * 
    * @example
    * 1.0.0
@@ -468,7 +465,7 @@ export class UpdateExternalAgentResponseBodyDataSkills extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+   * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
    */
   versionSelector?: UpdateExternalAgentResponseBodyDataSkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -628,7 +625,7 @@ export class UpdateExternalAgentResponseBodyDataTools extends $dara.Model {
 export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The runtime selected during onboarding. This field may be omitted in historical records.
+   * The runtime selected during adoption. This field may be omitted in historical records.
    * 
    * @example
    * codex
@@ -684,7 +681,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
    * The description of the managed agent.
    * 
    * @example
-   * A code review agent running in the user environment
+   * A code review agent that runs in the user environment
    */
   description?: string;
   /**
@@ -694,7 +691,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   environment?: UpdateExternalAgentResponseBodyDataEnvironment;
   /**
    * @remarks
-   * The runtime status information reported by the managed agent.
+   * The running status information reported by the managed agent.
    */
   externalAgentStatus?: UpdateExternalAgentResponseBodyDataExternalAgentStatus;
   /**
@@ -744,7 +741,7 @@ export class UpdateExternalAgentResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+   * The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
    * 
    * @example
    * linux-macos

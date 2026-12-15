@@ -54,7 +54,7 @@ export declare class UpdateModelResponseBodyDataCapabilities extends $dara.Model
 export declare class UpdateModelResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The model capability configurations.
+     * The model capability configuration.
      */
     capabilities?: UpdateModelResponseBodyDataCapabilities;
     /**
@@ -143,7 +143,7 @@ export declare class UpdateModelResponseBodyData extends $dara.Model {
 export declare class UpdateModelResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request is successful.
+     * The business status code. A value of SUCCESS indicates success.
      *
      * @example
      * SUCCESS
@@ -156,7 +156,7 @@ export declare class UpdateModelResponseBody extends $dara.Model {
     data?: UpdateModelResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request is successful.
+     * The HTTP status code. A value of 200 indicates success.
      *
      * @example
      * 200

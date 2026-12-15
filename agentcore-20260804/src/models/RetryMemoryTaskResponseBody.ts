@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class RetryMemoryTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+   * 
+   * @example
+   * task-7bd1e45fa9114e2f
+   */
+  retryOf?: string;
+  /**
+   * @remarks
    * status
    * 
    * This parameter is required.
@@ -25,6 +33,7 @@ export class RetryMemoryTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   static names(): { [key: string]: string } {
     return {
+      retryOf: 'retryOf',
       status: 'status',
       taskId: 'taskId',
     };
@@ -32,6 +41,7 @@ export class RetryMemoryTaskResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      retryOf: 'string',
       status: 'string',
       taskId: 'string',
     };

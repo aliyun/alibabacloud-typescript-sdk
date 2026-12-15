@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest extends $dara.Model {
     /**
      * @remarks
-     * The ID of the target NAS access point. This parameter corresponds to the server and fileSystemId parameters.
+     * The ID of the target NAS access point. This ID corresponds to the server and fileSystemId parameters.
      *
      * This parameter is required.
      *
@@ -12,7 +12,7 @@ export declare class GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest extends $d
     accessPointId?: string;
     /**
      * @remarks
-     * The ID of the NAS file system to which the target access point belongs. This parameter corresponds to the server and accessPointId parameters.
+     * The ID of the NAS file system to which the target access point belongs. This ID corresponds to the server and accessPointId parameters.
      *
      * This parameter is required.
      *
@@ -22,7 +22,7 @@ export declare class GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest extends $d
     fileSystemId?: string;
     /**
      * @remarks
-     * The domain name of the target access point. Use the DomainName returned by the NAS ListAccessPoints operation. Do not include the protocol, port, or path.
+     * The domain name of the target access point. Obtain this value from the DomainName field returned by the NAS ListAccessPoints operation. Do not include the protocol, port, or path.
      *
      * This parameter is required.
      *

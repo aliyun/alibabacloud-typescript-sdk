@@ -13,7 +13,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.
+   * The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
    * 
    * @example
    * workspace/data
@@ -21,7 +21,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.
+   * Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
    * 
    * @example
    * false
@@ -29,7 +29,7 @@ export class CreateManagedAgentRequestBodyAgenticFsMounts extends $dara.Model {
   readOnly?: boolean;
   /**
    * @remarks
-   * The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+   * The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
    * 
    * @example
    * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -267,7 +267,7 @@ export class CreateManagedAgentRequestBodyEnvironment extends $dara.Model {
 export class CreateManagedAgentRequestBodyHarnessConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The account key record ID in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. This parameter can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this parameter for qwenpaw.
+   * The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
    * 
    * @example
    * key-example
@@ -347,7 +347,7 @@ export class CreateManagedAgentRequestBodyHarness extends $dara.Model {
 export class CreateManagedAgentRequestBodyHitlAskUser extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
+   * Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
    * 
    * @example
    * true
@@ -421,7 +421,7 @@ export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
+   * The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
    * 
    * @example
    * token
@@ -429,7 +429,7 @@ export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
   limitType?: string;
   /**
    * @remarks
-   * The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+   * The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
    * 
    * @example
    * day
@@ -437,7 +437,7 @@ export class CreateManagedAgentRequestBodyModelQuota extends $dara.Model {
   periodType?: string;
   /**
    * @remarks
-   * The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
+   * The maximum number of tokens that can be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.
    * 
    * @example
    * 1000000
@@ -937,7 +937,7 @@ export class CreateManagedAgentRequestBodyRuntime extends $dara.Model {
 export class CreateManagedAgentRequestBodySkillsVersionSelector extends $dara.Model {
   /**
    * @remarks
-   * The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+   * The type of the version selector.
    * 
    * @example
    * LABEL
@@ -945,7 +945,7 @@ export class CreateManagedAgentRequestBodySkillsVersionSelector extends $dara.Mo
   type?: string;
   /**
    * @remarks
-   * The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+   * The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
    * 
    * @example
    * latest
@@ -987,7 +987,7 @@ export class CreateManagedAgentRequestBodySkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
+   * The source type of the skill.
    * 
    * @example
    * REFERENCE
@@ -1265,7 +1265,7 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is a list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. During an update, if this parameter is omitted, the existing configuration is retained. If it is set to [], the mounts are cleared. A value of null is not accepted.
+   * The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
    */
   agenticFsMounts?: CreateManagedAgentRequestBodyAgenticFsMounts[];
   /**
@@ -1329,12 +1329,12 @@ export class CreateManagedAgentRequestBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The runtime network configuration. If provided, it must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
+   * The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
    */
   network?: CreateManagedAgentRequestBodyNetwork;
   /**
    * @remarks
-   * The list of OSS directory mounts. You can configure up to 10 items in total with agenticFsMounts. When updating, the entire list is replaced. Pass [] to clear the list.
+   * The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
    */
   ossMounts?: CreateManagedAgentRequestBodyOssMounts[];
   /**
@@ -1476,7 +1476,7 @@ export class CreateManagedAgentRequest extends $dara.Model {
   body?: CreateManagedAgentRequestBody;
   /**
    * @remarks
-   * The reserved query parameter. The backend currently does not provide idempotency guarantees such as deduplication based on this identifier or restoring the original submission result.
+   * The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
    * 
    * @example
    * client-token-1

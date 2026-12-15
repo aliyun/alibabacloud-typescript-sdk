@@ -18,7 +18,7 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
     authMethod?: string;
     /**
      * @remarks
-     * The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
+     * The creation time. The time is displayed in UTC and follows the RFC 3339 format.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -29,12 +29,12 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
      * The display name of the user. The name must be 1 to 32 characters in length.
      *
      * @example
-     * Zhang San
+     * John Doe
      */
     displayName?: string;
     /**
      * @remarks
-     * The email address of the user. The address can be up to 256 characters in length.
+     * The email address of the user. The value can be up to 256 characters in length.
      *
      * @example
      * user-01@example.com
@@ -42,7 +42,7 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
     email?: string;
     /**
      * @remarks
-     * The username. The name must be unique within the workspace, can contain only lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 32 characters in length.
+     * The username. The name must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.
      *
      * @example
      * user-01
@@ -50,10 +50,10 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The remarks of the user. The remarks can be up to 1,024 characters in length.
+     * The user note. The value can be up to 1,024 characters in length.
      *
      * @example
-     * Agent operation team member
+     * Agent operations team member
      */
     note?: string;
     /**
@@ -66,7 +66,7 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The status of the user. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
+     * The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
      *
      * @example
      * Active
@@ -74,7 +74,7 @@ export declare class ListUsersResponseBodyItems extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
+     * The last update time. The time is displayed in UTC and follows the RFC 3339 format.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -123,7 +123,7 @@ export declare class ListUsersResponseBody extends $dara.Model {
     items?: ListUsersResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of records per page that takes effect in this query.
+     * The maximum number of records per page that takes effect for the current query.
      *
      * @example
      * 10

@@ -35,7 +35,7 @@ export class VerifyWorkspaceAcrRamAuthorizationResponseBodyData extends $dara.Mo
   eligibilityStatus?: string;
   /**
    * @remarks
-   * The stable reason code for unauthorized or ineligible status. This field is omitted when there is no reason.
+   * The stable reason code for unauthorized or unmet conditions. Omitted when there is no reason.
    * 
    * @example
    * AcrRamUnauthorized
@@ -46,7 +46,7 @@ export class VerifyWorkspaceAcrRamAuthorizationResponseBodyData extends $dara.Mo
   reasonCode?: string;
   /**
    * @remarks
-   * The user-readable reason. This field is omitted when there is no reason.
+   * The user-readable reason. Omitted when there is no reason.
    * 
    * @example
    * Authorize the Workspace role for this ACR instance.
@@ -57,7 +57,7 @@ export class VerifyWorkspaceAcrRamAuthorizationResponseBodyData extends $dara.Mo
   reasonMessage?: string;
   /**
    * @remarks
-   * The shared role name selected by the backend. This field is not editable on the frontend.
+   * The name of the shared role selected by the backend. This field is not editable on the frontend.
    * 
    * This parameter is required.
    * 

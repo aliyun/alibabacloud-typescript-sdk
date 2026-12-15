@@ -18,7 +18,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyDataCms extend
     licenseKey?: string;
     /**
      * @remarks
-     * The CMS workspace name.
+     * The name of the CMS workspace.
      *
      * @example
      * cms-workspace
@@ -46,7 +46,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
     agentId?: string;
     /**
      * @remarks
-     * The bootstrap token used for the managed agent to access the service.
+     * The bootstrap token used for managed agent onboarding.
      *
      * @example
      * bootstrap-token
@@ -54,7 +54,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
     bootstrapToken?: string;
     /**
      * @remarks
-     * The CMS configuration used for the managed agent to access the service.
+     * The CMS configuration used for managed agent onboarding.
      */
     cms?: CreateExternalAgentBootstrapTokenResponseBodyDataCms;
     /**
@@ -95,7 +95,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBodyData extends $
 export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request is successful.
+     * The business status code. A value of SUCCESS indicates success.
      *
      * @example
      * SUCCESS
@@ -103,12 +103,12 @@ export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara
     code?: string;
     /**
      * @remarks
-     * The bootstrap token and CMS configuration required for the managed agent to access the service.
+     * The bootstrap token and CMS configuration required for managed agent onboarding.
      */
     data?: CreateExternalAgentBootstrapTokenResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request is successful.
+     * The HTTP status code. A value of 200 indicates success.
      *
      * @example
      * 200
@@ -116,7 +116,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara
     httpStatusCode?: number;
     /**
      * @remarks
-     * The message about the request processing result.
+     * The result message of the request.
      *
      * @example
      * success
@@ -132,7 +132,7 @@ export declare class CreateExternalAgentBootstrapTokenResponseBody extends $dara
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request is successful.
+     * Indicates whether the request was successful.
      */
     success?: boolean;
     static names(): {

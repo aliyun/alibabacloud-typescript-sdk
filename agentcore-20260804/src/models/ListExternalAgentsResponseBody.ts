@@ -13,7 +13,7 @@ export class ListExternalAgentsResponseBodyItems extends $dara.Model {
   adoptRuntime?: string;
   /**
    * @remarks
-   * The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+   * The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.
    * 
    * @example
    * CONNECTED
@@ -187,7 +187,7 @@ export class ListExternalAgentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The request processing result message.
    * 
    * @example
    * success

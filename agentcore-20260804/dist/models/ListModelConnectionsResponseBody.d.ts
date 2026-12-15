@@ -75,12 +75,12 @@ export declare class ListModelConnectionsResponseBodyItems extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The list of model summaries associated with the model connection.
+     * The list of summaries of models associated with the model connection.
      */
     models?: ListModelConnectionsResponseBodyItemsModels[];
     /**
      * @remarks
-     * The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+     * The name of the model connection. The name must be 1 to 128 characters in length and cannot contain whitespace characters.
      *
      * @example
      * name
@@ -88,7 +88,7 @@ export declare class ListModelConnectionsResponseBodyItems extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when you create a model connection, this default value is used.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -112,7 +112,7 @@ export declare class ListModelConnectionsResponseBodyItems extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. This field is empty for other statuses.
+     * The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
      *
      * @example
      * GatewayOperationException
@@ -148,7 +148,7 @@ export declare class ListModelConnectionsResponseBodyItems extends $dara.Model {
 export declare class ListModelConnectionsResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. A value of SUCCESS indicates success.
+     * The business status code. The value is SUCCESS if the request is successful.
      *
      * @example
      * SUCCESS
@@ -156,7 +156,7 @@ export declare class ListModelConnectionsResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The HTTP status code. A value of 200 indicates success.
+     * The HTTP status code. The value is 200 if the request is successful.
      *
      * @example
      * 200
@@ -169,7 +169,7 @@ export declare class ListModelConnectionsResponseBody extends $dara.Model {
     items?: ListModelConnectionsResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of entries to return per page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
+     * The maximum number of entries to return on a single page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
      *
      * @example
      * 10
@@ -185,7 +185,7 @@ export declare class ListModelConnectionsResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The pagination token. Pass the token returned in the previous response to query the next page. If the response is empty, no more pages are available.
+     * The pagination token. Pass the token returned in the previous request to retrieve the next page. An empty response indicates that no more pages are available.
      *
      * @example
      * bW9kZWwtbWFuYWdlbWVudC1vZmZzZXQ6bW9kZWwtY29ubmVjdGlvbjoxMA

@@ -12,7 +12,7 @@ export declare class GetModelResponseBodyDataCapabilities extends $dara.Model {
     document?: boolean;
     /**
      * @remarks
-     * Specifies whether the model is able to invoke multiple tool calling operations in a single response.
+     * Indicates whether the model supports multiple tool calling operations in a single response.
      */
     multiToolCall?: boolean;
     /**
@@ -54,7 +54,7 @@ export declare class GetModelResponseBodyDataCapabilities extends $dara.Model {
 export declare class GetModelResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The capability configurations of the model.
+     * The model capability configurations.
      */
     capabilities?: GetModelResponseBodyDataCapabilities;
     /**
@@ -67,7 +67,7 @@ export declare class GetModelResponseBodyData extends $dara.Model {
     connectionId?: string;
     /**
      * @remarks
-     * The context window size of the model, in tokens. The value must be a positive integer.
+     * The context window size of the model, in tokens. It must be a positive integer.
      *
      * @example
      * 128000
@@ -83,7 +83,7 @@ export declare class GetModelResponseBodyData extends $dara.Model {
     createdAt?: string;
     /**
      * @remarks
-     * The model description, which can be up to 255 characters in length.
+     * The model description, up to 255 characters in length.
      *
      * @example
      * description
@@ -159,7 +159,7 @@ export declare class GetModelResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The detailed information about the model.
+     * The detailed information of the model.
      */
     data?: GetModelResponseBodyData;
     /**

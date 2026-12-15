@@ -13,7 +13,7 @@ export class InstallWorkspacePluginResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The component name.
+   * The name of the component.
    * 
    * @example
    * collaboration
@@ -21,7 +21,7 @@ export class InstallWorkspacePluginResponseBodyData extends $dara.Model {
   pluginName?: string;
   /**
    * @remarks
-   * The component status. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
+   * The status of the component. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
    * 
    * @example
    * ENABLING
@@ -29,7 +29,7 @@ export class InstallWorkspacePluginResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * ws-123456
@@ -94,7 +94,7 @@ export class InstallWorkspacePluginResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * request-123456

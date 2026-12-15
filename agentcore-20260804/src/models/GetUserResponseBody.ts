@@ -21,7 +21,7 @@ export class GetUserResponseBodyData extends $dara.Model {
   authMethod?: string;
   /**
    * @remarks
-   * The creation time in UTC format based on RFC 3339.
+   * The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
    * 
    * @example
    * 2026-08-12T03:04:05Z
@@ -32,7 +32,7 @@ export class GetUserResponseBodyData extends $dara.Model {
    * The display name of the user. It must be 1 to 32 characters in length.
    * 
    * @example
-   * Zhang San
+   * John Doe
    */
   displayName?: string;
   /**
@@ -53,7 +53,7 @@ export class GetUserResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The note for the user. It can be up to 1,024 characters in length.
+   * The remarks for the user. It can be up to 1,024 characters in length.
    * 
    * @example
    * Agent operations team member
@@ -77,7 +77,7 @@ export class GetUserResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last update time in UTC format based on RFC 3339.
+   * The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
    * 
    * @example
    * 2026-08-12T03:04:05Z

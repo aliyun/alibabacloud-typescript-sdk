@@ -52,6 +52,7 @@ class UpdateAgentIMChannelRequestBody extends $dara.Model {
         return {
             channelConfig: 'channelConfig',
             enabled: 'enabled',
+            protocolType: 'protocolType',
             serviceEndpointId: 'serviceEndpointId',
         };
     }
@@ -59,6 +60,7 @@ class UpdateAgentIMChannelRequestBody extends $dara.Model {
         return {
             channelConfig: UpdateAgentIMChannelRequestBodyChannelConfig,
             enabled: 'boolean',
+            protocolType: 'string',
             serviceEndpointId: 'string',
         };
     }

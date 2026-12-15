@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemoryTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The page size.
    * 
    * @example
    * 100
@@ -13,7 +13,7 @@ export class ListMemoryTasksRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned for the same resource and filter conditions.
+   * The cursor returned for the same resource and filter conditions.
    * 
    * @example
    * eyJvZmZzZXQiOjIwMH0=

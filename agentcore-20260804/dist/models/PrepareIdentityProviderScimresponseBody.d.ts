@@ -46,7 +46,7 @@ export declare class PrepareIdentityProviderSCIMResponseBodyDataCredential exten
     credentialId?: string;
     /**
      * @remarks
-     * The expiration time returned by AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available.
+     * The expiration time returned by AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available.
      *
      * @example
      * 2027-10-26T00:00:00Z
@@ -54,7 +54,7 @@ export declare class PrepareIdentityProviderSCIMResponseBodyDataCredential exten
     expireTime?: string;
     /**
      * @remarks
-     * The credential status of AgentIdentity. Only credentials with the status of Enabled that have not expired are considered available. This field is not the operationStatus of the SCIM task.
+     * The credential status of AgentIdentity. Only credentials that are in the Enabled state and have not expired are considered available. This field is not the operationStatus of the SCIM task.
      *
      * @example
      * Enabled
@@ -74,17 +74,17 @@ export declare class PrepareIdentityProviderSCIMResponseBodyDataCredential exten
 export declare class PrepareIdentityProviderSCIMResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The AgentIdentity receiving configuration. The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.
+     * The actual SAML configuration is read on demand only by calling GetIdentityProvider. SCIM query and preparation operations return the actual receiving status and URL.
      */
     configuration?: PrepareIdentityProviderSCIMResponseBodyDataConfiguration;
     /**
      * @remarks
-     * The summary of the current credential, including credentialId, status, createTime, and expireTime. It does not include the token.
+     * The summary of the current credential, including the credential ID, status, creation time, and expiration time. It does not include the repeatedly retrievable token.
      */
     credential?: PrepareIdentityProviderSCIMResponseBodyDataCredential;
     /**
      * @remarks
-     * The plaintext of the newly issued SCIM token, which is returned only in the current response. If an existing valid credential is reused, an empty string ("") is returned. In this case, use the saved token.
+     * The plaintext of the newly issued SCIM token. It is returned only in the current response when the token is issued. If an existing valid credential is reused, an empty string ("") is returned. In this case, use the saved token.
      *
      * @example
      * example-scim-token
@@ -104,7 +104,7 @@ export declare class PrepareIdentityProviderSCIMResponseBodyData extends $dara.M
 export declare class PrepareIdentityProviderSCIMResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.
+     * The business result code. If the request fails, troubleshoot the issue based on the HTTP status code and the message.
      *
      * @example
      * SUCCESS
@@ -112,12 +112,12 @@ export declare class PrepareIdentityProviderSCIMResponseBody extends $dara.Model
     code?: string;
     /**
      * @remarks
-     * The operation result. For the result structure, see the response parameters of this operation. For asynchronous write operations, the response indicates that the request is accepted and does not guarantee that the background task is completed.
+     * The operation result. For the result structure, see the response fields of this operation. For asynchronous write operations, the response indicates that the request is accepted, which does not guarantee that the background task is completed.
      */
     data?: PrepareIdentityProviderSCIMResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code of the request. This code indicates the processing status of the current request and does not represent the final result of the background task.
+     * The HTTP status code of the current request. This status code does not indicate the final result of the background task.
      *
      * @example
      * 200
@@ -125,7 +125,7 @@ export declare class PrepareIdentityProviderSCIMResponseBody extends $dara.Model
     httpStatusCode?: number;
     /**
      * @remarks
-     * The message returned when the request is accepted or a fault occurs. Verify the asynchronous node result by calling the corresponding query operation.
+     * The request acceptance or error message. For asynchronous task results, verify them by calling the corresponding query operation.
      *
      * @example
      * success
@@ -133,7 +133,7 @@ export declare class PrepareIdentityProviderSCIMResponseBody extends $dara.Model
     message?: string;
     /**
      * @remarks
-     * The request ID. Retain this ID for troubleshooting if the request fails.
+     * The request ID. You can use this ID to troubleshoot issues. Keep the ID for future reference if the request fails.
      *
      * @example
      * request-example
@@ -141,7 +141,7 @@ export declare class PrepareIdentityProviderSCIMResponseBody extends $dara.Model
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful. A value of true indicates that the request was successful. For asynchronous write operations, you must continue to query the task results.
+     * Indicates whether the current request is successful. A value of true indicates that the request is successful. For asynchronous write operations, you must continue to query the task results.
      */
     success?: boolean;
     static names(): {

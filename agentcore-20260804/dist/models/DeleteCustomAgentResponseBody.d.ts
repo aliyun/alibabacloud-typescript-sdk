@@ -26,7 +26,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
-     * The creation method of the agent. The value is CUSTOM for custom code or image agents.
+     * The creation method of the agent. The value is CUSTOM for a custom code or image agent.
      *
      * @example
      * CUSTOM
@@ -34,7 +34,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     createMode?: string;
     /**
      * @remarks
-     * The time when the agent was created. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.
+     * The time when the agent was created. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
      *
      * @example
      * 2026-10-10T06:00:00Z
@@ -42,7 +42,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     createdAt?: string;
     /**
      * @remarks
-     * The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
+     * The deployment method of the agent. The value is MANAGED for a custom code or image agent because it is deployed and managed by the platform.
      *
      * @example
      * MANAGED
@@ -58,7 +58,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The current latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
+     * The latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.
      *
      * @example
      * 1
@@ -82,7 +82,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     runtime?: string;
     /**
      * @remarks
-     * The overall status of the agent. Valid values: Creating (the agent is being created), Running (the agent is running), Failed (the agent failed), Updating (the agent is being updated), Deleting (the agent is being deleted), and Deleted (the agent is deleted). Call GetCustomAgent to query the execution progress of the latest configuration.
+     * The overall status of the agent. Valid values: Creating: The agent is being created. Running: The agent is running. Failed: The agent failed. Updating: The agent is being updated. Deleting: The agent is being deleted. Deleted: The agent is deleted. Call GetCustomAgent to query the execution progress of the latest configuration.
      *
      * @example
      * Running
@@ -90,7 +90,7 @@ export declare class DeleteCustomAgentResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The time when the agent was last updated. The time is in ISO 8601 format. A trailing Z indicates the UTC time zone. Fractional seconds may be included.
+     * The time when the agent was last updated. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
      *
      * @example
      * 2026-10-10T06:05:00Z
@@ -139,7 +139,7 @@ export declare class DeleteCustomAgentResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The processing result description of the request. The value is success if the request is successful.
+     * The message that indicates the processing result of the request. The value is success if the request is successful.
      *
      * @example
      * success
@@ -147,7 +147,7 @@ export declare class DeleteCustomAgentResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The unique identifier of the request. It is used to locate and troubleshoot issues.
+     * The unique identifier of the request, which is used to locate and troubleshoot issues.
      *
      * @example
      * 550E8400-E29B-41D4-A716-446655440000
@@ -155,7 +155,7 @@ export declare class DeleteCustomAgentResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful. A value of true indicates that the request was successful. A successful creation, update, or deletion does not mean that the background operations are complete.
+     * Indicates whether the request was successful. A value of true indicates that the request was successful. A successful creation, update, or deletion does not mean that the background operation is complete.
      */
     success?: boolean;
     static names(): {

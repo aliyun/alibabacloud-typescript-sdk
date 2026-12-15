@@ -1,4 +1,56 @@
 import * as $dara from '@darabonba/typescript';
+export declare class GetMemoryStoreResponseBodyDataEncryption extends $dara.Model {
+    /**
+     * @remarks
+     * The version of the verified coverage list.
+     *
+     * @example
+     * memory-common-pool-memories-ots-v1
+     */
+    coverageVersion?: string;
+    /**
+     * @remarks
+     * The authorization and availability status of the customer key. Refer to the details for the real-time status.
+     *
+     * @example
+     * AVAILABLE
+     */
+    keyStatus?: string;
+    /**
+     * @remarks
+     * The masked ID of the customer-managed key.
+     *
+     * @example
+     * ****abcdef
+     */
+    maskedKeyId?: string;
+    /**
+     * @remarks
+     * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+     *
+     * @example
+     * NONE
+     */
+    mode?: string;
+    /**
+     * @remarks
+     * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+     *
+     * @example
+     * OTS_BASE_TABLES
+     */
+    scope?: string;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class GetMemoryStoreResponseBodyData extends $dara.Model {
     /**
      * @remarks
@@ -10,15 +62,20 @@ export declare class GetMemoryStoreResponseBodyData extends $dara.Model {
     createdAt?: string;
     /**
      * @remarks
-     * The MemoryStore description.
+     * The description of the MemoryStore.
      *
      * @example
-     * Used to store long-term user preferences
+     * Used to save long-term user preferences
      */
     description?: string;
     /**
      * @remarks
-     * The number of events. You can query this value by calling GetMemoryStore.
+     * The encryption mode and verified coverage of the current memory store.
+     */
+    encryption?: GetMemoryStoreResponseBodyDataEncryption;
+    /**
+     * @remarks
+     * The number of events. You can query this by calling GetMemoryStore.
      *
      * @example
      * 20
@@ -34,7 +91,7 @@ export declare class GetMemoryStoreResponseBodyData extends $dara.Model {
     extractInstructions?: string;
     /**
      * @remarks
-     * The number of valid memories. You can query this value by calling GetMemoryStore.
+     * The number of valid memories. You can query this by calling GetMemoryStore.
      *
      * @example
      * 10
@@ -50,7 +107,7 @@ export declare class GetMemoryStoreResponseBodyData extends $dara.Model {
     memoryStoreId?: string;
     /**
      * @remarks
-     * The MemoryStore name. It cannot be modified after creation.
+     * The name of the MemoryStore. It cannot be modified after creation.
      *
      * @example
      * customer-memory

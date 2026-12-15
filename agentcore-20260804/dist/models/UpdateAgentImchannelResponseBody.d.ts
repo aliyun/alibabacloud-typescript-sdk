@@ -122,7 +122,7 @@ export declare class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
+     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
      *
      * @example
      * READY

@@ -26,6 +26,9 @@ export class SubmitAgentSpecVersionRequest extends $dara.Model {
   /**
    * @remarks
    * The request body.
+   * 
+   * @example
+   * {}
    */
   body?: SubmitAgentSpecVersionRequestBody;
   static names(): { [key: string]: string } {

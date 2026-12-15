@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateExternalAgentRequestBodyEnvironmentCredentialReferences extends $dara.Model {
   /**
    * @remarks
-   * Required when a credential reference item is passed. Verified by the backend.
+   * Required when a credential reference item is passed. Validated by the backend.
    * 
    * @example
    * cred-example
@@ -35,7 +35,7 @@ export class CreateExternalAgentRequestBodyEnvironmentCredentialReferences exten
 export class CreateExternalAgentRequestBodyEnvironment extends $dara.Model {
   /**
    * @remarks
-   * This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
+   * This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. During an update, if environment is not passed, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
    */
   credentialReferences?: CreateExternalAgentRequestBodyEnvironmentCredentialReferences[];
   static names(): { [key: string]: string } {
@@ -65,7 +65,7 @@ export class CreateExternalAgentRequestBodyEnvironment extends $dara.Model {
 export class CreateExternalAgentRequestBodyModelQuota extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.
+   * Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.
    * 
    * @example
    * true
@@ -73,7 +73,7 @@ export class CreateExternalAgentRequestBodyModelQuota extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
+   * The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
    * 
    * @example
    * token
@@ -81,7 +81,7 @@ export class CreateExternalAgentRequestBodyModelQuota extends $dara.Model {
   limitType?: string;
   /**
    * @remarks
-   * The quota statistical period. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+   * The statistical period for the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
    * 
    * @example
    * day
@@ -89,7 +89,7 @@ export class CreateExternalAgentRequestBodyModelQuota extends $dara.Model {
   periodType?: string;
   /**
    * @remarks
-   * The maximum number of tokens allowed to be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
+   * The maximum number of tokens allowed to be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.
    * 
    * @example
    * 1000000
@@ -145,7 +145,7 @@ export class CreateExternalAgentRequestBodyModel extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model token quota configuration. If this parameter is not passed, no quota is configured.
+   * The model token quota configuration. If not passed, no quota is configured.
    */
   quota?: CreateExternalAgentRequestBodyModelQuota;
   static names(): { [key: string]: string } {
@@ -179,7 +179,7 @@ export class CreateExternalAgentRequestBodyModel extends $dara.Model {
 export class CreateExternalAgentRequestBodySkillsVersionSelector extends $dara.Model {
   /**
    * @remarks
-   * The version selector type. LABEL selects by tag. VERSION selects by specific version.
+   * The version selector type. Valid values: LABEL (by tag) and VERSION (by specific version).
    * 
    * @example
    * LABEL
@@ -187,7 +187,7 @@ export class CreateExternalAgentRequestBodySkillsVersionSelector extends $dara.M
   type?: string;
   /**
    * @remarks
-   * The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+   * The selector value. When the type is LABEL, it is the tag name (such as latest). When the type is VERSION, it is the specific version number.
    * 
    * @example
    * latest
@@ -229,7 +229,7 @@ export class CreateExternalAgentRequestBodySkills extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
+   * The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
    * 
    * @example
    * REFERENCE
@@ -237,7 +237,7 @@ export class CreateExternalAgentRequestBodySkills extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The skill version field compatible with legacy requests. New requests use sourceType and versionSelector, and this parameter is not submitted in combination with sourceType.
+   * The skill version field for compatibility with legacy requests. New requests use sourceType and versionSelector, and this field is not submitted in combination with sourceType.
    * 
    * @example
    * 1.0.0
@@ -245,7 +245,7 @@ export class CreateExternalAgentRequestBodySkills extends $dara.Model {
   version?: string;
   /**
    * @remarks
-   * The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
+   * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
    */
   versionSelector?: CreateExternalAgentRequestBodySkillsVersionSelector;
   static names(): { [key: string]: string } {
@@ -281,7 +281,7 @@ export class CreateExternalAgentRequestBodySkills extends $dara.Model {
 export class CreateExternalAgentRequestBodyTemplateAiRegistry extends $dara.Model {
   /**
    * @remarks
-   * The name of the template in the AI registry.
+   * The name of the template in AI Registry.
    * 
    * This parameter is required.
    * 
@@ -291,7 +291,7 @@ export class CreateExternalAgentRequestBodyTemplateAiRegistry extends $dara.Mode
   name?: string;
   /**
    * @remarks
-   * The version of the template in the AI registry.
+   * The version of the template in AI Registry.
    * 
    * This parameter is required.
    * 
@@ -325,7 +325,7 @@ export class CreateExternalAgentRequestBodyTemplateAiRegistry extends $dara.Mode
 export class CreateExternalAgentRequestBodyTemplate extends $dara.Model {
   /**
    * @remarks
-   * The AI registry template configuration.
+   * The AI Registry template configuration.
    */
   aiRegistry?: CreateExternalAgentRequestBodyTemplateAiRegistry;
   static names(): { [key: string]: string } {
@@ -399,7 +399,7 @@ export class CreateExternalAgentRequestBodyTools extends $dara.Model {
 export class CreateExternalAgentRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The managed runtime. workbuddy and qwen-work-cn use the collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.
+   * The managed runtime. workbuddy and qwen-work-cn use collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.
    * 
    * @example
    * codex
@@ -410,7 +410,7 @@ export class CreateExternalAgentRequestBody extends $dara.Model {
   adoptRuntime?: string;
   /**
    * @remarks
-   * The legacy client compatibility field. If omitted, it is derived from adoptRuntime. The explicit value must match the derived result. Null or empty strings are not accepted.
+   * The legacy client compatibility field. If omitted, it is derived from adoptRuntime. An explicit value must match the derived result. Null or empty strings are not accepted.
    * 
    * @example
    * CONNECTED
@@ -424,7 +424,7 @@ export class CreateExternalAgentRequestBody extends $dara.Model {
    * The description of the managed agent.
    * 
    * @example
-   * A code review agent that runs in the user environment
+   * Code review agent running in the user environment
    */
   description?: string;
   /**
@@ -442,12 +442,12 @@ export class CreateExternalAgentRequestBody extends $dara.Model {
   instruction?: string;
   /**
    * @remarks
-   * The model configuration. This parameter is available only when modelSource is set to PLATFORM.
+   * The model configuration. Available only when modelSource is set to PLATFORM.
    */
   model?: CreateExternalAgentRequestBodyModel;
   /**
    * @remarks
-   * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+   * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
    * 
    * @example
    * PLATFORM
@@ -465,7 +465,7 @@ export class CreateExternalAgentRequestBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The managed operating system, such as linux-macos or windows. It must be provided or omitted together with adoptRuntime. Null or empty strings are not accepted.
+   * The managed operating system, which can be linux-macos or windows. It must be specified or omitted together with adoptRuntime. Null or empty strings are not accepted.
    * 
    * @example
    * linux-macos
@@ -555,7 +555,7 @@ export class CreateExternalAgentRequest extends $dara.Model {
   body?: CreateExternalAgentRequestBody;
   /**
    * @remarks
-   * The reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoration of the original acceptance result based on this identifier.
+   * A reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.
    * 
    * @example
    * client-token-1

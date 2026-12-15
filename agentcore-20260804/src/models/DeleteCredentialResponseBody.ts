@@ -13,7 +13,7 @@ export class DeleteCredentialResponseBodyData extends $dara.Model {
   credentialId?: string;
   /**
    * @remarks
-   * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. You cannot use runtime reserved names.
+   * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
    * 
    * @example
    * model-api-key
@@ -63,7 +63,7 @@ export class DeleteCredentialResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The deleted credential information.
+   * The information about the deleted credential.
    */
   data?: DeleteCredentialResponseBodyData;
   /**
@@ -76,7 +76,7 @@ export class DeleteCredentialResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The response message. Returns an error description when the request fails.
+   * The response message. Returns an error description if the request fails.
    * 
    * @example
    * success

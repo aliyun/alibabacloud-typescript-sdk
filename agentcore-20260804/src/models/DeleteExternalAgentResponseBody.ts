@@ -21,7 +21,7 @@ export class DeleteExternalAgentResponseBodyData extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The ID of the managed agent.
+   * The managed agent ID.
    * 
    * @example
    * agent-1
@@ -61,7 +61,7 @@ export class DeleteExternalAgentResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The latest specification version.
+   * The latest specification version number.
    * 
    * @example
    * 1
@@ -155,7 +155,7 @@ export class DeleteExternalAgentResponseBodyData extends $dara.Model {
 export class DeleteExternalAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. A value of SUCCESS indicates success.
+   * The business status code. The value is SUCCESS if the request is successful.
    * 
    * @example
    * SUCCESS
@@ -168,7 +168,7 @@ export class DeleteExternalAgentResponseBody extends $dara.Model {
   data?: DeleteExternalAgentResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates success.
+   * The HTTP status code. The value is 200 if the request is successful.
    * 
    * @example
    * 200
@@ -176,7 +176,7 @@ export class DeleteExternalAgentResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request result message.
+   * The message about the request processing result.
    * 
    * @example
    * success

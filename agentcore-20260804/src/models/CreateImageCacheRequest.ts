@@ -15,7 +15,7 @@ export class CreateImageCacheRequestBody extends $dara.Model {
   accessInternet?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow the use of a VPC for the current source reading and transfer. At least one of this parameter and accessInternet must be set to true. The server resolves the trusted network of the current workspace and does not modify the runtime network of the agent.
+   * Specifies whether to allow the use of a VPC for the current source reading and transfer. At least one of this parameter and accessInternet must be set to true. The server resolves the trusted network of the current workspace. This parameter does not modify the runtime network of the agent.
    * 
    * This parameter is required.
    * 
@@ -104,7 +104,7 @@ export class CreateImageCacheRequest extends $dara.Model {
   body?: CreateImageCacheRequestBody;
   /**
    * @remarks
-   * The non-empty request identifier passed as a query parameter. The current implementation does not guarantee deduplication by this identifier or recovery of the original acceptance result.
+   * The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.
    * 
    * This parameter is required.
    * 
@@ -114,7 +114,7 @@ export class CreateImageCacheRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The product entry region, passed as a query parameter. It must match the selected region endpoint and the workspace region.
+   * The product entry region. This parameter is passed as a query parameter and must match the selected region endpoint and the workspace region.
    * 
    * This parameter is required.
    * 

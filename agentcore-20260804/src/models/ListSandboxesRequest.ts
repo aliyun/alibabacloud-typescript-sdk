@@ -21,7 +21,7 @@ export class ListSandboxesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * Performs a case-insensitive fuzzy search by sandbox ID fragment.
+   * Performs a case-insensitive fuzzy search by Sandbox ID fragment.
    * 
    * @example
    * 2f360

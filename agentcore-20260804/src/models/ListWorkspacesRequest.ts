@@ -21,7 +21,7 @@ export class ListWorkspacesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * 指定时仅返回属于该资源组的工作空间。
+   * The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.
    * 
    * @example
    * rg-acfm1234567890

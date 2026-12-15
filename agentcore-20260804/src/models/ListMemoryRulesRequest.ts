@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListMemoryRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by the enabled status.
+   * Filters the rules by enabled status.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The maximum number of entries per page.
+   * The maximum number of records per page.
    * 
    * @example
    * 100

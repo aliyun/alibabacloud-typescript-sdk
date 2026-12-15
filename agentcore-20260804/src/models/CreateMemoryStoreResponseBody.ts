@@ -2,6 +2,76 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class CreateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
+  /**
+   * @remarks
+   * The version of the verified coverage list.
+   * 
+   * @example
+   * memory-common-pool-memories-ots-v1
+   */
+  coverageVersion?: string;
+  /**
+   * @remarks
+   * The authorization and availability status of the customer key. For the real-time status, refer to the details.
+   * 
+   * @example
+   * AVAILABLE
+   */
+  keyStatus?: string;
+  /**
+   * @remarks
+   * The masked ID of the customer-managed key.
+   * 
+   * @example
+   * ****abcdef
+   */
+  maskedKeyId?: string;
+  /**
+   * @remarks
+   * The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.
+   * 
+   * @example
+   * NONE
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.
+   * 
+   * @example
+   * OTS_BASE_TABLES
+   */
+  scope?: string;
+  static names(): { [key: string]: string } {
+    return {
+      coverageVersion: 'coverageVersion',
+      keyStatus: 'keyStatus',
+      maskedKeyId: 'maskedKeyId',
+      mode: 'mode',
+      scope: 'scope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      coverageVersion: 'string',
+      keyStatus: 'string',
+      maskedKeyId: 'string',
+      mode: 'string',
+      scope: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -16,12 +86,17 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
    * The description of the memory store.
    * 
    * @example
-   * Used to store the long-term preferences of users
+   * Saves long-term user preferences
    */
   description?: string;
   /**
    * @remarks
-   * The number of events. You can query this value by calling GetMemoryStore.
+   * The encryption mode and verified coverage of the current memory store.
+   */
+  encryption?: CreateMemoryStoreResponseBodyDataEncryption;
+  /**
+   * @remarks
+   * The number of events. You can call GetMemoryStore to query this value.
    * 
    * @example
    * 20
@@ -32,12 +107,12 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
    * The custom extraction instructions.
    * 
    * @example
-   * Extract only long-term preferences explicitly expressed by users
+   * Extract only long-term preferences explicitly expressed by the user
    */
   extractInstructions?: string;
   /**
    * @remarks
-   * The number of valid memories. You can query this value by calling GetMemoryStore.
+   * The number of valid memories. You can call GetMemoryStore to query this value.
    * 
    * @example
    * 10
@@ -69,7 +144,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+   * The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
    * 
    * @example
    * 2026-09-23T10:05:00Z
@@ -87,6 +162,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'createdAt',
       description: 'description',
+      encryption: 'encryption',
       eventCount: 'eventCount',
       extractInstructions: 'extractInstructions',
       memoryCount: 'memoryCount',
@@ -102,6 +178,7 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'string',
       description: 'string',
+      encryption: CreateMemoryStoreResponseBodyDataEncryption,
       eventCount: 'number',
       extractInstructions: 'string',
       memoryCount: 'number',
@@ -114,6 +191,9 @@ export class CreateMemoryStoreResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.encryption && typeof (this.encryption as any).validate === 'function') {
+      (this.encryption as any).validate();
+    }
     super.validate();
   }
 
@@ -133,7 +213,7 @@ export class CreateMemoryStoreResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The details of the memory store.
+   * The memory store details.
    */
   data?: CreateMemoryStoreResponseBodyData;
   /**

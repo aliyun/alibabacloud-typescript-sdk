@@ -38,7 +38,7 @@ export declare class CreateCredentialRequestBodyResourceRefs extends $dara.Model
 export declare class CreateCredentialRequestBody extends $dara.Model {
     /**
      * @remarks
-     * The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item contains a name and a value.
+     * The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, and each item contains a name and a value.
      *
      * This parameter is required.
      *
@@ -58,7 +58,7 @@ export declare class CreateCredentialRequestBody extends $dara.Model {
     credentialType?: string;
     /**
      * @remarks
-     * The credential description. It can be up to 256 characters in length.
+     * The credential description. The description can be up to 256 characters in length.
      *
      * @example
      * API key used to call the model service in the production environment
@@ -66,7 +66,7 @@ export declare class CreateCredentialRequestBody extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+     * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
      *
      * This parameter is required.
      *

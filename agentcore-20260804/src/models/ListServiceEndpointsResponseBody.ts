@@ -21,7 +21,7 @@ export class ListServiceEndpointsResponseBodyItemsAccessUrls extends $dara.Model
   status?: string;
   /**
    * @remarks
-   * The reason for the access URL status. Returns the specific reason when the status is abnormal.
+   * The reason for the access URL status. Returns the specific cause when the status is abnormal.
    * 
    * @example
    * ServiceEndpoint.Provider.Unavailable: no provider for the target type
@@ -95,7 +95,7 @@ export class ListServiceEndpointsResponseBodyItemsAuthentication extends $dara.M
 export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPoliciesTimePoints extends $dara.Model {
   /**
    * @remarks
-   * Required. The value ranges from 1 to 100.
+   * Required. Valid values: 1 to 100.
    * 
    * @example
    * 5
@@ -103,7 +103,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   maxInstances?: number;
   /**
    * @remarks
-   * Required. The value ranges from 0 to 100 and must not be greater than the maxInstances value in the same item.
+   * Required. Valid values: 0 to 100. The value cannot be greater than the maxInstances value in the same item.
    * 
    * @example
    * 1
@@ -111,12 +111,12 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   minInstances?: number;
   /**
    * @remarks
-   * Required only for each trigger point of the monthly cycle. Must be non-empty and contain unique integers from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, the trigger does not occur and is not postponed to the end of the month. Must be omitted for other cycles.
+   * Required only for each trigger point of the monthly cycle. The values must be non-empty, deduplicated, and range from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, the trigger does not occur and is not postponed to the end of the month. This parameter must be omitted for other cycles.
    */
   monthDays?: number[];
   /**
    * @remarks
-   * Required. The format is HH:mm:ss. The time is interpreted based on the time zone of the associated policy. The precision is down to the minute, and the seconds are fixed at 00.
+   * Required. The format is HH:mm:ss. The time is interpreted based on the time zone of the associated policy. The precision is up to minutes, and the seconds are fixed at 00.
    * 
    * @example
    * 09:00:00
@@ -124,7 +124,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   time?: string;
   /**
    * @remarks
-   * Required only for each trigger point of weekly policies. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.
+   * Required only for each trigger point of weekly. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.
    */
   weekdays?: number[];
   static names(): { [key: string]: string } {
@@ -181,7 +181,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   id?: string;
   /**
    * @remarks
-   * Required. Valid values: 5 for regular and 10 for high priority. New policies default to regular priority. It must be explicitly provided during submission, and no default value is set by the API. When dynamicPolicy.enabled is finally true, the validity periods of high-priority policies must not overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.
+   * Required. 5 indicates normal priority, and 10 indicates high priority. New policies default to normal priority. It must be explicitly provided during submission, and no default value is set by the API. When dynamicPolicy.enabled is finally true, the validity periods of high-priority policies must not overlap, except for end-to-end connections or long-term high-priority policies overlapping with other high-priority policies. Overlapping drafts can be saved when disabled, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. The priority must be explicitly provided.
    * 
    * @example
    * 5
@@ -189,7 +189,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   priority?: number;
   /**
    * @remarks
-   * Required. Valid values: daily for every day, weekly for every week, and monthly for every month. Only submit the fields corresponding to the specified cycle.
+   * Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.
    * 
    * @example
    * weekly
@@ -197,7 +197,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   repeat?: string;
   /**
    * @remarks
-   * Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the time zone of the policy, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When editing, the existing past start time is retained, and updates or retries are not rejected even if it is earlier than the current time.
+   * Required only when validity is set to range. The format is YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. When you edit the policy, the existing past start time is retained. The update or retry is not rejected even if the start time is earlier than the current time.
    * 
    * @example
    * 2026-11-01T00:00:00
@@ -205,12 +205,12 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   startTime?: string;
   /**
    * @remarks
-   * Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if they have the same time. Weekly and monthly policies conflict only if they have the same time and their date sets intersect. This is validated by the console.
+   * Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily policies conflict if the time is the same. Weekly and monthly policies conflict only if the time is the same and the date sets intersect. This is validated by the console.
    */
   timePoints?: ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPoliciesTimePoints[];
   /**
    * @remarks
-   * Required. It must be a valid IANA time zone. All dates and times in this policy are interpreted in this time zone.
+   * Required. A valid IANA time zone. All dates and times in this policy are interpreted in this time zone.
    * 
    * @example
    * Asia/Shanghai
@@ -218,7 +218,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
   timeZone?: string;
   /**
    * @remarks
-   * Required. Valid values: forever: The policy is permanently valid. range: The policy is valid for a specific period. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates are available, the baseline values are restored, and the saved configurations are not automatically deleted.
+   * Required. Valid values: forever and range. forever indicates long-term validity. range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidate is available, the baseline value is restored, and the saved configurations are not automatically deleted.
    * 
    * @example
    * range
@@ -265,7 +265,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyP
 export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicy extends $dara.Model {
   /**
    * @remarks
-   * Required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Enabling it again triggers immediate calculation. When finally enabled, policies must not be empty.
+   * Required when creating. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.
    * 
    * @example
    * true
@@ -273,7 +273,7 @@ export class ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicy 
   enabled?: boolean;
   /**
    * @remarks
-   * Required during creation. If omitted during an update, the original list is retained. If provided, it replaces the entire list and is not merged by ID. To clear the list, you must also ensure that the final enabled status is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.
+   * Required when creating. If omitted during an update, the original list is retained. If provided, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Required conditions and cross-field constraints are validated by the server. The display order does not determine the priority.
    */
   policies?: ListServiceEndpointsResponseBodyItemsElasticityPolicyDynamicPolicyPolicies[];
   static names(): { [key: string]: string } {
@@ -453,7 +453,7 @@ export class ListServiceEndpointsResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * Read-only. This is a shared response field. The list operation does not query RM row by row and returns null. For details, call the GetServiceEndpoint operation to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. Do not replace it with the baseline upper and lower limits, target quantity, or READY status.
+   * Read-only. This is a shared response field. The list operation does not query the resource manager row by row and returns null. For details, call GetServiceEndpoint to query sandboxPhaseCounts.RUNNING based on the endpoint runtimeKey. Do not replace this value with the baseline upper and lower limits, target quantity, or READY status.
    * 
    * @example
    * 2
@@ -464,12 +464,12 @@ export class ListServiceEndpointsResponseBodyItems extends $dara.Model {
   currentInstances?: number;
   /**
    * @remarks
-   * The result of combining publicAccessEnabled with the public inbound access upper limit of the workspace. The value is true only when both allow public inbound access. This only indicates the policy target and does not mean that the public endpoint has been published. The actual status is subject to accessUrls and status.
+   * The result of combining publicAccessEnabled with the public inbound access upper limit of the workspace. The value is true only when both allow public inbound access. This parameter only indicates the policy target and does not mean that the public endpoint has been published. The actual status is subject to accessUrls and status.
    */
   effectivePublicAccessEnabled?: boolean;
   /**
    * @remarks
-   * Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This parameter is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when you open the edit page.
+   * Includes the enabled status, basic minSandboxCount and maxSandboxCount, and dynamicPolicy. This does not represent the currently effective limits or the actual number of instances. If the basic configuration lacks dynamicPolicy before the feature is released, it is supplemented with enabled=false and policies=[]. This field is null if the endpoint configuration is not saved, and the list does not backfill the version source. Historical basic capacity can exceed 100. Retrieve the details again when you open the edit page.
    * 
    * **if can be null:**
    * true
@@ -493,7 +493,7 @@ export class ListServiceEndpointsResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The expected public inbound access configured by the user on the service endpoint. For historical service endpoints that have not been configured, true is returned. This only indicates the configuration expectation. The actual availability of the public IP address is subject to accessUrls and status.
+   * The expected public inbound access configured by the user on the service endpoint. For historical service endpoints that have not been configured, true is returned. This parameter only indicates the configuration expectation. The actual availability of the public IP address is subject to accessUrls and status.
    */
   publicAccessEnabled?: boolean;
   /**
@@ -522,7 +522,7 @@ export class ListServiceEndpointsResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The reason for the service endpoint status. Returns the specific reason when the status is abnormal.
+   * The reason for the service endpoint status. Returns the specific cause when the status is abnormal.
    * 
    * @example
    * ServiceEndpoint.Provider.Unavailable: no provider for the target type
@@ -636,7 +636,7 @@ export class ListServiceEndpointsResponseBody extends $dara.Model {
   items?: ListServiceEndpointsResponseBodyItems[];
   /**
    * @remarks
-   * The maximum number of records per page that takes effect in this query.
+   * The maximum number of records per page for this query.
    * 
    * @example
    * 20
@@ -652,7 +652,7 @@ export class ListServiceEndpointsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The cursor for the next page. This parameter is empty if there is no next page.
+   * The cursor for the next page. This parameter is empty if no next page exists.
    * 
    * @example
    * djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA
@@ -673,7 +673,7 @@ export class ListServiceEndpointsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of service endpoints that meet the query conditions.
+   * The total number of service endpoints that match the query conditions.
    * 
    * @example
    * 42

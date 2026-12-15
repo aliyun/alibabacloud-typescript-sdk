@@ -66,7 +66,7 @@ export declare class UpdateTeamRequestBody extends $dara.Model {
      * The new description of the team. If not specified, the description remains unchanged.
      *
      * @example
-     * Team responsible for intelligent customer service
+     * Team responsible for the intelligent customer service business
      */
     description?: string;
     /**
@@ -88,7 +88,7 @@ export declare class UpdateTeamRequestBody extends $dara.Model {
 export declare class UpdateTeamRequest extends $dara.Model {
     /**
      * @remarks
-     * The request body for updating a team.
+     * The request body for updating the team.
      */
     body?: UpdateTeamRequestBody;
     /**

@@ -10,7 +10,7 @@ export declare class UpdateCredentialResponseBodyDataResourceRefs extends $dara.
     resourceId?: string;
     /**
      * @remarks
-     * The resource name. This field is empty if the resource is deleted.
+     * The resource name. This field is empty if the resource has been deleted.
      *
      * @example
      * my-mcp-service
@@ -18,7 +18,7 @@ export declare class UpdateCredentialResponseBodyDataResourceRefs extends $dara.
     resourceName?: string;
     /**
      * @remarks
-     * The resource type. The current value is mcpServer, which indicates an MCP service.
+     * The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
      *
      * @example
      * mcpServer
@@ -38,7 +38,7 @@ export declare class UpdateCredentialResponseBodyDataResourceRefs extends $dara.
 export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The creation time in UTC format compliant with RFC 3339.
+     * The creation time, in UTC format compliant with RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -107,7 +107,7 @@ export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     resourceScope?: string;
     /**
      * @remarks
-     * The time of the last modification in UTC format compliant with RFC 3339.
+     * The time of the last modification, in UTC format compliant with RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z

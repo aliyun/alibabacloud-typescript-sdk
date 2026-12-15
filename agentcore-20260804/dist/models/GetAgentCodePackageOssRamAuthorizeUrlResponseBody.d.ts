@@ -54,7 +54,7 @@ export declare class GetAgentCodePackageOssRamAuthorizeUrlResponseBody extends $
     code?: string;
     /**
      * @remarks
-     * The returned result.
+     * The response data.
      */
     data?: GetAgentCodePackageOssRamAuthorizeUrlResponseBodyData;
     /**

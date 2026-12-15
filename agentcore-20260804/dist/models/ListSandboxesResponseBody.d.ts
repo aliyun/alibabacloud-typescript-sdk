@@ -42,7 +42,7 @@ export declare class ListSandboxesResponseBodyItems extends $dara.Model {
     lastHeartbeatAt?: string;
     /**
      * @remarks
-     * Used to continue calling GetSandboxRebuildOperation to query the overall result after a page refresh. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
+     * Used to continue calling GetSandboxRebuildOperation to query the overall result after the page is refreshed. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
      *
      * @example
      * 01a19f98-906d-7e82-96aa-8b7ea1d1a29d

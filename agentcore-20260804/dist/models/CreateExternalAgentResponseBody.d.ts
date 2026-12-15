@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector extends $dara.Model {
     /**
      * @remarks
-     * The version selector type. LABEL selects by tag. VERSION selects by specific version.
+     * The version selector type. Valid values: LABEL (by tag) and VERSION (by specific version).
      *
      * @example
      * LABEL
@@ -10,7 +10,7 @@ export declare class CreateExternalAgentResponseBodyDataConfiguredSkillsVersionS
     type?: string;
     /**
      * @remarks
-     * The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+     * The selector value. When the type is LABEL, it is the tag name (such as latest). When the type is VERSION, it is the specific version number.
      *
      * @example
      * latest
@@ -40,7 +40,7 @@ export declare class CreateExternalAgentResponseBodyDataConfiguredSkills extends
     name?: string;
     /**
      * @remarks
-     * The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
+     * The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
      *
      * @example
      * REFERENCE
@@ -56,7 +56,7 @@ export declare class CreateExternalAgentResponseBodyDataConfiguredSkills extends
     version?: string;
     /**
      * @remarks
-     * The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
+     * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
      */
     versionSelector?: CreateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector;
     static names(): {
@@ -73,7 +73,7 @@ export declare class CreateExternalAgentResponseBodyDataConfiguredSkills extends
 export declare class CreateExternalAgentResponseBodyDataEnvironmentCredentialReferences extends $dara.Model {
     /**
      * @remarks
-     * Required when a credential reference item is passed. Verified by the backend.
+     * Required when a credential reference item is passed. Validated by the backend.
      *
      * @example
      * cred-example
@@ -93,7 +93,7 @@ export declare class CreateExternalAgentResponseBodyDataEnvironmentCredentialRef
 export declare class CreateExternalAgentResponseBodyDataEnvironment extends $dara.Model {
     /**
      * @remarks
-     * This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
+     * This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. During an update, if environment is not passed, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
      */
     credentialReferences?: CreateExternalAgentResponseBodyDataEnvironmentCredentialReferences[];
     static names(): {
@@ -110,7 +110,7 @@ export declare class CreateExternalAgentResponseBodyDataEnvironment extends $dar
 export declare class CreateExternalAgentResponseBodyDataExternalAgentStatus extends $dara.Model {
     /**
      * @remarks
-     * The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (online), STALE (heartbeat expired), UNKNOWN (unknown).
+     * The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
      *
      * @example
      * ONLINE
@@ -118,7 +118,7 @@ export declare class CreateExternalAgentResponseBodyDataExternalAgentStatus exte
     heartbeatStatus?: string;
     /**
      * @remarks
-     * The time when the managed agent was last active, in RFC 3339 format.
+     * The last active time of the managed agent, in RFC 3339 format.
      *
      * @example
      * 2026-01-01T00:00:00Z
@@ -126,7 +126,7 @@ export declare class CreateExternalAgentResponseBodyDataExternalAgentStatus exte
     lastActiveAt?: string;
     /**
      * @remarks
-     * The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
+     * The time of the last heartbeat from the managed agent, in RFC 3339 format.
      *
      * @example
      * 2026-01-01T00:00:00Z
@@ -178,7 +178,7 @@ export declare class CreateExternalAgentResponseBodyDataModelQuota extends $dara
     limitType?: string;
     /**
      * @remarks
-     * Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+     * Indicates whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
      *
      * @example
      * false
@@ -186,7 +186,7 @@ export declare class CreateExternalAgentResponseBodyDataModelQuota extends $dara
     overLimit?: boolean;
     /**
      * @remarks
-     * The quota statistical period. A value of day indicates a daily epoch, and a value of month indicates a monthly epoch.
+     * The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.
      *
      * @example
      * day
@@ -202,7 +202,7 @@ export declare class CreateExternalAgentResponseBodyDataModelQuota extends $dara
     ruleStatus?: string;
     /**
      * @remarks
-     * The maximum number of tokens allowed to be consumed in a single period.
+     * The maximum number of tokens allowed to be consumed in a single cycle.
      *
      * @example
      * 1000000
@@ -210,7 +210,7 @@ export declare class CreateExternalAgentResponseBodyDataModelQuota extends $dara
     usageLimit?: number;
     /**
      * @remarks
-     * The number of tokens consumed in the current period. This field is read-only and returned by the backend.
+     * The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
      *
      * @example
      * 12345
@@ -246,7 +246,7 @@ export declare class CreateExternalAgentResponseBodyDataModel extends $dara.Mode
     modelName?: string;
     /**
      * @remarks
-     * The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
+     * The model token quota configuration and the quota usage status for the current cycle. This field is empty if no quota is configured.
      */
     quota?: CreateExternalAgentResponseBodyDataModelQuota;
     static names(): {
@@ -263,7 +263,7 @@ export declare class CreateExternalAgentResponseBodyDataModel extends $dara.Mode
 export declare class CreateExternalAgentResponseBodyDataSkillsVersionSelector extends $dara.Model {
     /**
      * @remarks
-     * The version selector type. LABEL selects by tag. VERSION selects by specific version.
+     * The version selector type. Valid values: LABEL (by tag) and VERSION (by specific version).
      *
      * @example
      * LABEL
@@ -271,7 +271,7 @@ export declare class CreateExternalAgentResponseBodyDataSkillsVersionSelector ex
     type?: string;
     /**
      * @remarks
-     * The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
+     * The selector value. When the type is LABEL, it is the tag name (such as latest). When the type is VERSION, it is the specific version number.
      *
      * @example
      * latest
@@ -291,7 +291,7 @@ export declare class CreateExternalAgentResponseBodyDataSkillsVersionSelector ex
 export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Model {
     /**
      * @remarks
-     * The effective version at runtime. This field is read-only.
+     * The version currently applied in the runtime. This field is read-only.
      *
      * @example
      * 1.0.0
@@ -299,7 +299,7 @@ export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Mod
     appliedVersion?: string;
     /**
      * @remarks
-     * Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
+     * Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
      *
      * @example
      * false
@@ -323,7 +323,7 @@ export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Mod
     resolvedVersion?: string;
     /**
      * @remarks
-     * The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
+     * The skill source type. Valid values: REFERENCE (references AI Registry) and STATIC (statically provided with the package).
      *
      * @example
      * REFERENCE
@@ -331,7 +331,7 @@ export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Mod
     sourceType?: string;
     /**
      * @remarks
-     * The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+     * The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
      *
      * @example
      * 1.0.0
@@ -339,7 +339,7 @@ export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Mod
     version?: string;
     /**
      * @remarks
-     * The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
+     * The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
      */
     versionSelector?: CreateExternalAgentResponseBodyDataSkillsVersionSelector;
     static names(): {
@@ -356,7 +356,7 @@ export declare class CreateExternalAgentResponseBodyDataSkills extends $dara.Mod
 export declare class CreateExternalAgentResponseBodyDataTemplateAiRegistry extends $dara.Model {
     /**
      * @remarks
-     * The name of the template in the AI registry.
+     * The name of the template in AI Registry.
      *
      * This parameter is required.
      *
@@ -366,7 +366,7 @@ export declare class CreateExternalAgentResponseBodyDataTemplateAiRegistry exten
     name?: string;
     /**
      * @remarks
-     * The version of the template in the AI registry.
+     * The version of the template in AI Registry.
      *
      * This parameter is required.
      *
@@ -388,7 +388,7 @@ export declare class CreateExternalAgentResponseBodyDataTemplateAiRegistry exten
 export declare class CreateExternalAgentResponseBodyDataTemplate extends $dara.Model {
     /**
      * @remarks
-     * The AI registry template configuration.
+     * The AI Registry template configuration.
      */
     aiRegistry?: CreateExternalAgentResponseBodyDataTemplateAiRegistry;
     static names(): {
@@ -493,7 +493,7 @@ export declare class CreateExternalAgentResponseBodyData extends $dara.Model {
      * The description of the managed agent.
      *
      * @example
-     * A code review agent that runs in the user environment
+     * Code review agent running in the user environment
      */
     description?: string;
     /**
@@ -532,12 +532,12 @@ export declare class CreateExternalAgentResponseBodyData extends $dara.Model {
     latestVersionStatus?: string;
     /**
      * @remarks
-     * The model configuration. This parameter is available only when modelSource is set to PLATFORM.
+     * The model configuration. Available only when modelSource is set to PLATFORM.
      */
     model?: CreateExternalAgentResponseBodyDataModel;
     /**
      * @remarks
-     * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+     * The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
      *
      * @example
      * PLATFORM
@@ -628,7 +628,7 @@ export declare class CreateExternalAgentResponseBodyData extends $dara.Model {
 export declare class CreateExternalAgentResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS if the request is successful.
+     * The business status code. The value is SUCCESS if the request succeeds.
      *
      * @example
      * SUCCESS
@@ -641,7 +641,7 @@ export declare class CreateExternalAgentResponseBody extends $dara.Model {
     data?: CreateExternalAgentResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 if the request is successful.
+     * The HTTP status code. The value is 200 if the request succeeds.
      *
      * @example
      * 200

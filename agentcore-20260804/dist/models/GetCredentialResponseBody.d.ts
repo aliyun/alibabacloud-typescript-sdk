@@ -46,7 +46,7 @@ export declare class GetCredentialResponseBodyDataResourceRefs extends $dara.Mod
     resourceName?: string;
     /**
      * @remarks
-     * The resource type. Currently, the value is mcpServer, which indicates an MCP service.
+     * The resource type. The current value is mcpServer, which indicates an MCP service.
      *
      * @example
      * mcpServer
@@ -71,7 +71,7 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     boundAgents?: GetCredentialResponseBodyDataBoundAgents[];
     /**
      * @remarks
-     * The creation time in UTC format based on RFC 3339.
+     * The creation time. The time is in UTC and follows the RFC 3339 format.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -87,7 +87,7 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     credentialId?: string;
     /**
      * @remarks
-     * The masked credential content. For the apiKey type, the masked key is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+     * The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
      *
      * @example
      * {"apiKey":"****************"}
@@ -103,7 +103,7 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     credentialType?: string;
     /**
      * @remarks
-     * The credential description. It can be up to 256 characters in length.
+     * The credential description. The length cannot exceed 256 characters.
      *
      * @example
      * API key used to call the model service in the production environment
@@ -111,7 +111,7 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+     * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
      *
      * @example
      * model-api-key
@@ -127,12 +127,12 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The list of MCP services applicable to the credential.
+     * The list of MCP services to which the credential applies.
      */
     resourceRefs?: GetCredentialResponseBodyDataResourceRefs[];
     /**
      * @remarks
-     * The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specific MCP services.
+     * The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
      *
      * @example
      * ALL
@@ -140,7 +140,7 @@ export declare class GetCredentialResponseBodyData extends $dara.Model {
     resourceScope?: string;
     /**
      * @remarks
-     * The last modification time in UTC format based on RFC 3339.
+     * The time of the last modification. The time is in UTC and follows the RFC 3339 format.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -189,7 +189,7 @@ export declare class GetCredentialResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The response message. An error description is returned if the request fails.
+     * The response message. An error description is returned when the request fails.
      *
      * @example
      * success

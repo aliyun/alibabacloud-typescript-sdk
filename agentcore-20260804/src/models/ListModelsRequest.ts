@@ -13,7 +13,7 @@ export class ListModelsRequest extends $dara.Model {
   connectionId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.
+   * The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class ListModelsRequest extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.
+   * The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.
    * 
    * @example
    * bW9kZWwtbWFuYWdlbWVudC1vZmZzZXQ6bW9kZWw6MTA

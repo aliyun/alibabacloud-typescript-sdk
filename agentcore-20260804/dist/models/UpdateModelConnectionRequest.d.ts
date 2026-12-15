@@ -10,7 +10,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceFallbackConfigTar
     connectionId?: string;
     /**
      * @remarks
-     * The model ID in the fallback connection.
+     * The ID of the model in the fallback connection.
      *
      * @example
      * model-1
@@ -30,7 +30,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceFallbackConfigTar
 export declare class UpdateModelConnectionRequestBodyGovernanceFallbackConfig extends $dara.Model {
     /**
      * @remarks
-     * The fallback target. A value of null clears the target but retains the switch status.
+     * The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
      *
      * **if can be null:**
      * true
@@ -66,7 +66,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceFallback extends 
     config?: UpdateModelConnectionRequestBodyGovernanceFallbackConfig;
     /**
      * @remarks
-     * Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
+     * The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
      */
     enabled?: boolean;
     static names(): {
@@ -83,7 +83,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceFallback extends 
 export declare class UpdateModelConnectionRequestBodyGovernanceRetryConfig extends $dara.Model {
     /**
      * @remarks
-     * The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.
+     * The number of retries. Valid values: 1 to 10. This number does not include the initial call.
      *
      * @example
      * 2
@@ -111,7 +111,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceRetry extends $da
     config?: UpdateModelConnectionRequestBodyGovernanceRetryConfig;
     /**
      * @remarks
-     * Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+     * The switch. If this parameter is missing, the original value is retained.
      */
     enabled?: boolean;
     static names(): {
@@ -128,7 +128,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceRetry extends $da
 export declare class UpdateModelConnectionRequestBodyGovernanceTimeoutConfig extends $dara.Model {
     /**
      * @remarks
-     * The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+     * The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
      *
      * @example
      * 60
@@ -156,7 +156,7 @@ export declare class UpdateModelConnectionRequestBodyGovernanceTimeout extends $
     config?: UpdateModelConnectionRequestBodyGovernanceTimeoutConfig;
     /**
      * @remarks
-     * Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+     * The switch. If this parameter is missing, the original value is retained.
      */
     enabled?: boolean;
     static names(): {
@@ -200,7 +200,7 @@ export declare class UpdateModelConnectionRequestBodyGovernance extends $dara.Mo
 export declare class UpdateModelConnectionRequestBody extends $dara.Model {
     /**
      * @remarks
-     * The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.
+     * The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.
      */
     apiKeys?: string[];
     /**
@@ -221,7 +221,7 @@ export declare class UpdateModelConnectionRequestBody extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.
+     * The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.
      *
      * **if can be null:**
      * false
@@ -229,7 +229,7 @@ export declare class UpdateModelConnectionRequestBody extends $dara.Model {
     governance?: UpdateModelConnectionRequestBodyGovernance;
     /**
      * @remarks
-     * The name of the model connection. The length is 1 to 128 non-whitespace characters.
+     * The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
      *
      * @example
      * name
@@ -237,7 +237,7 @@ export declare class UpdateModelConnectionRequestBody extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -245,7 +245,7 @@ export declare class UpdateModelConnectionRequestBody extends $dara.Model {
     protocol?: string;
     /**
      * @remarks
-     * The model provider type. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). Custom, anthropic, and gemini are also supported.
+     * The type of the model provider. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
      *
      * @example
      * qwen

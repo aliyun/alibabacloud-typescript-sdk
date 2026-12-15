@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DebugModelRequestBody extends $dara.Model {
     /**
      * @remarks
-     * The prompt used to verify the model invocation pipeline.
+     * The prompt used to verify the model invocation link.
      *
      * This parameter is required.
      *

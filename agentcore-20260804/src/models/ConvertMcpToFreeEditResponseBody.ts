@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+   * References an AgentCore credential when the mode is set to CREDENTIAL.
    * 
    * @example
    * credential-id
@@ -13,12 +13,12 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl e
   credentialId?: string;
   /**
    * @remarks
-   * Specifies whether entry access control is enabled.
+   * Specifies whether to enable entry access control.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates authentication by using AgentCore credentials.
+   * ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
    * 
    * @example
    * CREDENTIAL
@@ -52,7 +52,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl e
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether authorization is enabled.
+   * Specifies whether to enable authorization.
    */
   authorizationEnabled?: boolean;
   /**
@@ -73,7 +73,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityCo
   credentialProviderType?: string;
   /**
    * @remarks
-   * Specifies whether agent identity is enabled.
+   * Specifies whether to enable agent identity.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -106,7 +106,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityCo
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.
+   * The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after a presigned upload is completed.
    * 
    * @example
    * upload-token
@@ -156,7 +156,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfigurati
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends $dara.Model {
   /**
    * @remarks
-   * The password for the image repository. The password is encrypted and stored on the server, and is not returned in queries. If this field is omitted during an update, the existing password is retained.
+   * The password for the image repository. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this field during an update, the existing password is retained.
    * 
    * @example
    * example-password
@@ -196,7 +196,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to skip the verification of the TLS certificate for the image repository. A value of true indicates that the TLS certificate is not verified. Default value: false.
+   * Specifies whether to skip TLS certificate verification for the image repository. Default value: false.
    * 
    * @example
    * false
@@ -252,7 +252,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
   vSwitchId?: string;
   /**
    * @remarks
-   * The ID of the VPC where the image repository resides.
+   * The ID of the VPC where the image repository is located.
    * 
    * @example
    * vpc-example
@@ -286,7 +286,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig extends $dara.Model {
   /**
    * @remarks
-   * The image repository authentication configuration. Specify this when the image repository requires username and password authentication.
+   * The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
    */
   authConfig?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig;
   /**
@@ -296,7 +296,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
   certConfig?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig;
   /**
    * @remarks
-   * The network configuration for pulling images. Specify this field only when the image repository is accessible only within a VPC. Function Compute (FC) pulls images over this network.
+   * The network configuration used by Function Compute (FC) to pull images. Specify this parameter only when the image repository is accessible only within a VPC.
    */
   networkConfig?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig;
   static names(): { [key: string]: string } {
@@ -362,7 +362,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
   image?: string;
   /**
    * @remarks
-   * The image repository type.
+   * The image registry type.
    * 
    * @example
    * ACR
@@ -378,12 +378,12 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfig
   mcpRuntimeMode?: string;
   /**
    * @remarks
-   * The custom image repository configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull.
+   * The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
    */
   registryConfig?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig;
   /**
    * @remarks
-   * The container source type. Currently fixed to CONTAINER_IMAGE.
+   * The container source type, which is currently fixed to CONTAINER_IMAGE.
    * 
    * @example
    * CONTAINER_IMAGE
@@ -447,17 +447,17 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurati
    * The description of the hook.
    * 
    * @example
-   * Log MCP tool calls
+   * Log MCP tool invocations
    */
   description?: string;
   /**
    * @remarks
-   * Specifies whether the hook is enabled.
+   * Specifies whether to enable the hook.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The event that triggers the hook.
+   * The hook event.
    * 
    * @example
    * PRE_CALL_TOOL
@@ -470,7 +470,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurati
   headers?: { [key: string]: string };
   /**
    * @remarks
-   * The timeout period of the hook, in milliseconds.
+   * The timeout period in milliseconds.
    * 
    * @example
    * 3000
@@ -523,7 +523,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurati
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.
+   * Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
    */
   hooks?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks[];
   static names(): { [key: string]: string } {
@@ -579,7 +579,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigLogConfiguratio
   logstore?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service project.
+   * The name of the Log Service project.
    * 
    * @example
    * agentcore-mcp-logs
@@ -617,7 +617,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigLogConfiguratio
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The path of the MCP endpoint, such as /mcp or /sse.
+   * The MCP endpoint path, such as /mcp or /sse.
    * 
    * @example
    * /mcp
@@ -625,7 +625,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguratio
   endpointPath?: string;
   /**
    * @remarks
-   * The number of concurrent sessions per instance. Currently, this value is fixed at 1.
+   * The number of concurrent sessions per instance. The value is fixed to 1.
    * 
    * @example
    * 1
@@ -633,7 +633,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguratio
   sessionConcurrencyPerInstance?: number;
   /**
    * @remarks
-   * The idle timeout period for a session. Unit: seconds. Default value: 1800.
+   * The session idle timeout period, in seconds. Default value: 1800.
    * 
    * @example
    * 1800
@@ -641,7 +641,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguratio
   sessionIdleTimeoutSeconds?: number;
   /**
    * @remarks
-   * The maximum lifetime of a session. Unit: seconds. Default value: 21600.
+   * The maximum session lifetime, in seconds. Default value: 21600.
    * 
    * @example
    * 21600
@@ -649,7 +649,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguratio
   sessionMaxLifetimeSeconds?: number;
   /**
    * @remarks
-   * The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If this parameter is omitted during an update, the original value is retained. A value of STATELESS disables FC session affinity, and the stdio gateway does not enable the stateful mode. Native HTTP services must support stateless MCP.
+   * The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If you omit this parameter during an update, the original value is retained. A value of STATELESS disables FC session affinity and prevents the stdio gateway from enabling the stateful mode. Native HTTP services must support stateless MCP.
    * 
    * @example
    * STATEFUL
@@ -700,7 +700,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfiguratio
   mountDir?: string;
   /**
    * @remarks
-   * The address of the NAS service.
+   * The NAS service address.
    * 
    * @example
    * example.cn-hangzhou.nas.aliyuncs.com
@@ -747,7 +747,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfiguratio
   mountPoints?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountPoints[];
   /**
    * @remarks
-   * The ID of the user that runs the function.
+   * The user ID.
    * 
    * @example
    * 1000
@@ -852,7 +852,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigu
   bucketName?: string;
   /**
    * @remarks
-   * The path in the OSS bucket.
+   * The path of the OSS bucket.
    * 
    * @example
    * /data
@@ -860,7 +860,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigu
   bucketPath?: string;
   /**
    * @remarks
-   * The endpoint of the OSS service.
+   * The OSS service endpoint.
    * 
    * @example
    * https://oss-cn-hangzhou.aliyuncs.com
@@ -941,7 +941,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigu
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigParameterTransformConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether parameter transformation and result enhancement are enabled.
+   * Specifies whether to enable parameter transformation and result enhancement.
    */
   enabled?: boolean;
   /**
@@ -988,7 +988,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigParameterTransf
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the MCP proxy is enabled.
+   * Specifies whether to enable the MCP proxy.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -1015,7 +1015,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfigurat
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The CPU capacity. Unit: cores. Default value: 0.25.
+   * The CPU specification, in cores. Default value: 0.25.
    * 
    * @example
    * 0.25
@@ -1023,7 +1023,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfigur
   cpu?: number;
   /**
    * @remarks
-   * The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.
+   * The ephemeral disk size, in MB. Valid values: 512 and 10240.
    * 
    * @example
    * 512
@@ -1044,7 +1044,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfigur
   executionRoleArn?: string;
   /**
    * @remarks
-   * The maximum number of concurrent requests that can be processed by a single instance. Default value: 200.
+   * The maximum number of concurrent requests per instance. Default value: 200.
    * 
    * @example
    * 200
@@ -1052,7 +1052,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfigur
   instanceConcurrency?: number;
   /**
    * @remarks
-   * The memory capacity. Unit: MB. Default value: 512.
+   * The memory specification, in MB. Default value: 512.
    * 
    * @example
    * 512
@@ -1068,7 +1068,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfigur
   port?: number;
   /**
    * @remarks
-   * The timeout period for the function. Unit: seconds. Default value: 300.
+   * The function timeout period, in seconds. Default value: 300.
    * 
    * @example
    * 300
@@ -1115,7 +1115,7 @@ export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfigur
 export class ConvertMcpToFreeEditResponseBodyDataDeploymentConfig extends $dara.Model {
   /**
    * @remarks
-   * The MCP entry access control configuration.
+   * The MCP entry access control.
    */
   accessControl?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl;
   /**
@@ -1337,7 +1337,7 @@ export class ConvertMcpToFreeEditResponseBodyDataTemplate extends $dara.Model {
   templateInputSchema?: string;
   /**
    * @remarks
-   * Specifies whether an updated template version is available.
+   * Specifies whether a template version update is available.
    */
   updateAvailable?: boolean;
   static names(): { [key: string]: string } {
@@ -1382,7 +1382,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   customTags?: string[];
   /**
    * @remarks
-   * The deployment configuration for the code-deployed MCP.
+   * The deployment configuration of the code-deployed MCP.
    */
   deploymentConfig?: ConvertMcpToFreeEditResponseBodyDataDeploymentConfig;
   /**
@@ -1390,7 +1390,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
    * The description of the MCP service.
    * 
    * @example
-   * MCP service used to query the knowledge base
+   * MCP service for querying the knowledge base
    */
   description?: string;
   /**
@@ -1411,7 +1411,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The MCP source marketplace template.
+   * The source marketplace template for the MCP.
    */
   marketSource?: ConvertMcpToFreeEditResponseBodyDataMarketSource;
   /**
@@ -1432,7 +1432,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The official usage tag, which is managed by the server.
+   * The official usage tag managed by the server.
    * 
    * @example
    * KNOWLEDGE_BASE
@@ -1456,10 +1456,10 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The reason why the MCP service is in the current status.
+   * The reason for the current MCP service status.
    * 
    * @example
-   * Code package deployment failed
+   * Code package deployment failure
    */
   statusReason?: string;
   /**
@@ -1469,7 +1469,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   template?: ConvertMcpToFreeEditResponseBodyDataTemplate;
   /**
    * @remarks
-   * The MCP type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
+   * The MCP type, which can be DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), or CODE_PACKAGE (code deployment).
    * 
    * @example
    * CODE_PACKAGE
@@ -1477,7 +1477,7 @@ export class ConvertMcpToFreeEditResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Specifies whether the MCP is still constrained by the usage of the official template.
+   * Specifies whether the MCP is still subject to the usage constraints of the official template.
    */
   usageActive?: boolean;
   static names(): { [key: string]: string } {

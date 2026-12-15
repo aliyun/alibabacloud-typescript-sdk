@@ -155,7 +155,7 @@ export class DeleteManagedAgentResponseBodyData extends $dara.Model {
 export class DeleteManagedAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS for a successful request.
+   * The business status code. The value is SUCCESS if the request succeeds.
    * 
    * @example
    * SUCCESS
@@ -168,7 +168,7 @@ export class DeleteManagedAgentResponseBody extends $dara.Model {
   data?: DeleteManagedAgentResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 for a successful request.
+   * The HTTP status code. The value is 200 if the request succeeds.
    * 
    * @example
    * 200
@@ -176,7 +176,7 @@ export class DeleteManagedAgentResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message about the request processing result.
+   * The request processing result message.
    * 
    * @example
    * success

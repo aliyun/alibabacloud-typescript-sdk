@@ -43,7 +43,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
     privateIngressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+     * The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
      *
      * @example
      * true
@@ -51,7 +51,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
     publicEgressEnabled?: boolean;
     /**
      * @remarks
-     * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+     * The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
      *
      * @example
      * true
@@ -59,7 +59,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
     publicIngressEnabled?: boolean;
     /**
      * @remarks
-     * The network configuration of the user VPC.
+     * The VPC network configuration of the user.
      */
     vpc?: ListWorkspacesResponseBodyItemsNetworkConfigurationVpc;
     static names(): {
@@ -76,7 +76,7 @@ export declare class ListWorkspacesResponseBodyItemsNetworkConfiguration extends
 export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+     * The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
      *
      * @example
      * 2026-08-06T03:56:56Z
@@ -84,7 +84,7 @@ export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The workspace name.
+     * The name of the workspace.
      *
      * @example
      * production-agents
@@ -97,20 +97,23 @@ export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     networkConfiguration?: ListWorkspacesResponseBodyItemsNetworkConfiguration;
     /**
      * @remarks
-     * The ID of the region where the workspace is located.
+     * The ID of the region where the workspace resides.
      *
      * @example
      * cn-hangzhou
      */
     regionId?: string;
     /**
+     * @remarks
+     * The ID of the resource group to which the workspace belongs.
+     *
      * @example
      * rg-acfm1234567890
      */
     resourceGroupId?: string;
     /**
      * @remarks
-     * The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+     * The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
      *
      * @example
      * Initialized
@@ -126,7 +129,7 @@ export declare class ListWorkspacesResponseBodyItems extends $dara.Model {
     tenantId?: string;
     /**
      * @remarks
-     * The workspace ID.
+     * The ID of the workspace.
      *
      * @example
      * ws-123456
@@ -191,7 +194,7 @@ export declare class ListWorkspacesResponseBody extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The request ID.
+     * The ID of the request.
      *
      * @example
      * request-123456
@@ -207,7 +210,7 @@ export declare class ListWorkspacesResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of workspaces that match the query conditions.
+     * The total number of workspaces that meet the query conditions.
      *
      * @example
      * 42

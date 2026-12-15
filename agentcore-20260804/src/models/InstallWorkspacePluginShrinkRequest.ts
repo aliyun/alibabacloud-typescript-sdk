@@ -10,7 +10,7 @@ export class InstallWorkspacePluginShrinkRequest extends $dara.Model {
   bodyShrink?: string;
   /**
    * @remarks
-   * The client idempotency token.
+   * The client token.
    * 
    * @example
    * workspace-plugin-install-20260810-001

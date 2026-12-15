@@ -2,6 +2,76 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetMemoryStoreResponseBodyDataEncryption extends $dara.Model {
+  /**
+   * @remarks
+   * The version of the verified coverage list.
+   * 
+   * @example
+   * memory-common-pool-memories-ots-v1
+   */
+  coverageVersion?: string;
+  /**
+   * @remarks
+   * The authorization and availability status of the customer key. Refer to the details for the real-time status.
+   * 
+   * @example
+   * AVAILABLE
+   */
+  keyStatus?: string;
+  /**
+   * @remarks
+   * The masked ID of the customer-managed key.
+   * 
+   * @example
+   * ****abcdef
+   */
+  maskedKeyId?: string;
+  /**
+   * @remarks
+   * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+   * 
+   * @example
+   * NONE
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+   * 
+   * @example
+   * OTS_BASE_TABLES
+   */
+  scope?: string;
+  static names(): { [key: string]: string } {
+    return {
+      coverageVersion: 'coverageVersion',
+      keyStatus: 'keyStatus',
+      maskedKeyId: 'maskedKeyId',
+      mode: 'mode',
+      scope: 'scope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      coverageVersion: 'string',
+      keyStatus: 'string',
+      maskedKeyId: 'string',
+      mode: 'string',
+      scope: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetMemoryStoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -13,15 +83,20 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The MemoryStore description.
+   * The description of the MemoryStore.
    * 
    * @example
-   * Used to store long-term user preferences
+   * Used to save long-term user preferences
    */
   description?: string;
   /**
    * @remarks
-   * The number of events. You can query this value by calling GetMemoryStore.
+   * The encryption mode and verified coverage of the current memory store.
+   */
+  encryption?: GetMemoryStoreResponseBodyDataEncryption;
+  /**
+   * @remarks
+   * The number of events. You can query this by calling GetMemoryStore.
    * 
    * @example
    * 20
@@ -37,7 +112,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   extractInstructions?: string;
   /**
    * @remarks
-   * The number of valid memories. You can query this value by calling GetMemoryStore.
+   * The number of valid memories. You can query this by calling GetMemoryStore.
    * 
    * @example
    * 10
@@ -53,7 +128,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   memoryStoreId?: string;
   /**
    * @remarks
-   * The MemoryStore name. It cannot be modified after creation.
+   * The name of the MemoryStore. It cannot be modified after creation.
    * 
    * @example
    * customer-memory
@@ -87,6 +162,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'createdAt',
       description: 'description',
+      encryption: 'encryption',
       eventCount: 'eventCount',
       extractInstructions: 'extractInstructions',
       memoryCount: 'memoryCount',
@@ -102,6 +178,7 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'string',
       description: 'string',
+      encryption: GetMemoryStoreResponseBodyDataEncryption,
       eventCount: 'number',
       extractInstructions: 'string',
       memoryCount: 'number',
@@ -114,6 +191,9 @@ export class GetMemoryStoreResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.encryption && typeof (this.encryption as any).validate === 'function') {
+      (this.encryption as any).validate();
+    }
     super.validate();
   }
 

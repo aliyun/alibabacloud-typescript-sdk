@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the VPC network is enabled.
+   * Specifies whether the VPC network is enabled.
    * 
    * @example
    * true
@@ -13,7 +13,7 @@ export class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.M
   enabled?: boolean;
   /**
    * @remarks
-   * The list of vSwitch IDs.
+   * The vSwitch IDs.
    */
   vSwitchIds?: string[];
   /**
@@ -55,7 +55,7 @@ export class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends $dara.M
 export class GetWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The private ingress access switch for the workspace. A value of true indicates that it is enabled, and a value of false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
+   * The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
    * 
    * @example
    * true
@@ -63,7 +63,7 @@ export class GetWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Mode
   privateIngressEnabled?: boolean;
   /**
    * @remarks
-   * Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the use of the platform public egress by the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+   * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
    * 
    * @example
    * true
@@ -79,7 +79,7 @@ export class GetWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Mode
   publicEgressIp?: string;
   /**
    * @remarks
-   * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress of all agent endpoints in the workspace is disabled. After this feature is re-enabled, the original public ingress is restored. The INNER_DIRECT and user VPC ingress are not affected. The collaboration and Element Web ingress are not controlled by this parameter.
+   * Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
    * 
    * @example
    * true
@@ -87,7 +87,7 @@ export class GetWorkspaceResponseBodyDataNetworkConfiguration extends $dara.Mode
   publicIngressEnabled?: boolean;
   /**
    * @remarks
-   * The network configuration of the user VPC.
+   * The user VPC network configuration.
    */
   vpc?: GetWorkspaceResponseBodyDataNetworkConfigurationVpc;
   static names(): { [key: string]: string } {
@@ -169,6 +169,9 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
    */
   regionId?: string;
   /**
+   * @remarks
+   * The ID of the resource group to which the workspace belongs.
+   * 
    * @example
    * rg-acfm1234567890
    */
@@ -199,7 +202,7 @@ export class GetWorkspaceResponseBodyData extends $dara.Model {
   storageType?: string;
   /**
    * @remarks
-   * The ID of the tenant to which the workspace belongs.
+   * The tenant ID.
    * 
    * @example
    * tenant-123456
@@ -299,7 +302,7 @@ export class GetWorkspaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

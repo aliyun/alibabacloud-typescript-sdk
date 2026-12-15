@@ -54,7 +54,7 @@ export declare class CreateCredentialResponseBodyData extends $dara.Model {
     credentialId?: string;
     /**
      * @remarks
-     * The masked result of the credential content. For the apiKey type, a masked key is returned. For the mcpHeader type, only header names are returned, and values are not returned.
+     * The masked result of the credential content. For the apiKey type, a masked key is returned. For the mcpHeader type, only the header names are returned, and the values are not returned.
      *
      * @example
      * {"apiKey":"****************"}
@@ -70,7 +70,7 @@ export declare class CreateCredentialResponseBodyData extends $dara.Model {
     credentialType?: string;
     /**
      * @remarks
-     * The credential description. It can be up to 256 characters in length.
+     * The credential description. The description can be up to 256 characters in length.
      *
      * @example
      * API key used to call the model service in the production environment
@@ -78,7 +78,7 @@ export declare class CreateCredentialResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+     * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
      *
      * @example
      * model-api-key

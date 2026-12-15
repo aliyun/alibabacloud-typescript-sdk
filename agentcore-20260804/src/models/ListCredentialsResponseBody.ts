@@ -55,7 +55,7 @@ export class ListCredentialsResponseBodyItemsResourceRefs extends $dara.Model {
 export class ListCredentialsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The number of agents bound to the credential.
+   * The number of agents to which the credential is bound.
    * 
    * @example
    * 2
@@ -63,7 +63,7 @@ export class ListCredentialsResponseBodyItems extends $dara.Model {
   boundAgentsCounts?: number;
   /**
    * @remarks
-   * The creation time in UTC, formatted according to RFC 3339.
+   * The creation time. The time is in UTC and follows the RFC 3339 format.
    * 
    * @example
    * 2026-08-12T03:04:05Z
@@ -79,7 +79,7 @@ export class ListCredentialsResponseBodyItems extends $dara.Model {
   credentialId?: string;
   /**
    * @remarks
-   * The masked credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the header value is not returned.
+   * The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
    * 
    * @example
    * {"apiKey":"****************"}
@@ -103,7 +103,7 @@ export class ListCredentialsResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. You cannot use runtime reserved names.
+   * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
    * 
    * @example
    * model-api-key
@@ -124,7 +124,7 @@ export class ListCredentialsResponseBodyItems extends $dara.Model {
   resourceRefs?: ListCredentialsResponseBodyItemsResourceRefs[];
   /**
    * @remarks
-   * The applicable scope of the credential. A value of ALL indicates all scopes. A value of SPECIFIED indicates specified MCP services.
+   * The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
    * 
    * @example
    * ALL
@@ -132,7 +132,7 @@ export class ListCredentialsResponseBodyItems extends $dara.Model {
   resourceScope?: string;
   /**
    * @remarks
-   * The time of the last modification in UTC, formatted according to RFC 3339.
+   * The time of the last modification. The time is in UTC and follows the RFC 3339 format.
    * 
    * @example
    * 2026-08-12T03:04:05Z
@@ -211,12 +211,12 @@ export class ListCredentialsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The list of credentials.
+   * The credential list.
    */
   items?: ListCredentialsResponseBodyItems[];
   /**
    * @remarks
-   * The actual maximum number of records returned per page in the current query.
+   * The maximum number of records per page that takes effect in the current query.
    * 
    * @example
    * 10

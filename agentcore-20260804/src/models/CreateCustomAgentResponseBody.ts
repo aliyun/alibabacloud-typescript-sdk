@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateCustomAgentResponseBodyDataAgenticFsMounts extends $dara.Model {
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/agenticfs/data
@@ -29,7 +29,7 @@ export class CreateCustomAgentResponseBodyDataAgenticFsMounts extends $dara.Mode
   readOnly?: boolean;
   /**
    * @remarks
-   * The AgenticFS access point domain name used for mounting.
+   * The domain name of the AgenticFS access point used for mounting.
    * 
    * @example
    * ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com
@@ -65,7 +65,7 @@ export class CreateCustomAgentResponseBodyDataAgenticFsMounts extends $dara.Mode
 export class CreateCustomAgentResponseBodyDataArtifactCode extends $dara.Model {
   /**
    * @remarks
-   * The startup command for the code package. This parameter is required in code package mode. The working directory is the extracted code root directory /code, such as python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. Use scripts within the package for complex commands.
+   * The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
    * 
    * This parameter is required.
    * 
@@ -75,7 +75,7 @@ export class CreateCustomAgentResponseBodyDataArtifactCode extends $dara.Model {
   entrypoint?: string;
   /**
    * @remarks
-   * The identifier of the code runtime environment for the current saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
+   * The code runtime environment identifier of the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
    * 
    * This parameter is required.
    * 
@@ -85,7 +85,7 @@ export class CreateCustomAgentResponseBodyDataArtifactCode extends $dara.Model {
   languageRuntime?: string;
   /**
    * @remarks
-   * The oss:// address of the platform-fixed code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
+   * The oss:// address of the platform-hosted code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
    * 
    * This parameter is required.
    * 
@@ -137,7 +137,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
   entrypoint?: string;
   /**
    * @remarks
-   * The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pull and caching.
+   * The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pull and caching.
    * 
    * @example
    * registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1
@@ -153,7 +153,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
   instanceId?: string;
   /**
    * @remarks
-   * The instance name in the current workspace mapping. This field is empty if the mapping is missing.
+   * The instance name in the current workspace mapping. This is empty if the mapping is missing.
    * 
    * @example
    * Production image instance
@@ -169,7 +169,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
   namespace?: string;
   /**
    * @remarks
-   * The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This field is empty if the mapping is missing.
+   * The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This is empty if the mapping is missing.
    * 
    * @example
    * acs:ram::1234567890123456:role/acr-pull
@@ -185,7 +185,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
   repo?: string;
   /**
    * @remarks
-   * The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This field is empty if the digest is missing for historical versions.
+   * The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This is empty if the digest is missing for historical versions.
    * 
    * @example
    * sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -201,7 +201,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
   tag?: string;
   /**
    * @remarks
-   * The source type of the image. Valid values: acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+   * The source type of the image. acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
    * 
    * This parameter is required.
    * 
@@ -253,7 +253,7 @@ export class CreateCustomAgentResponseBodyDataArtifactContainer extends $dara.Mo
 export class CreateCustomAgentResponseBodyDataArtifact extends $dara.Model {
   /**
    * @remarks
-   * The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies must be packaged by the user. The platform does not install dependencies or perform online builds.
+   * The code package deployment configuration, which is mutually exclusive with container. The code package must be in ZIP or TAR.GZ format. You must package the dependencies. The platform does not install dependencies or perform online builds.
    */
   code?: CreateCustomAgentResponseBodyDataArtifactCode;
   /**
@@ -305,7 +305,7 @@ export class CreateCustomAgentResponseBodyDataArtifact extends $dara.Model {
 export class CreateCustomAgentResponseBodyDataCodePackageInfo extends $dara.Model {
   /**
    * @remarks
-   * The CRC64 checksum of the code package object.
+   * The CRC64 value of the code package object.
    * 
    * @example
    * 456
@@ -321,7 +321,7 @@ export class CreateCustomAgentResponseBodyDataCodePackageInfo extends $dara.Mode
   etag?: string;
   /**
    * @remarks
-   * The original file name of the code package.
+   * The original code package file name.
    * 
    * @example
    * main.zip
@@ -375,7 +375,7 @@ export class CreateCustomAgentResponseBodyDataCodePackageInfo extends $dara.Mode
 export class CreateCustomAgentResponseBodyDataCurrentImagePullNetwork extends $dara.Model {
   /**
    * @remarks
-   * The vSwitch ID. This field is required when type is vpc. The vSwitch must belong to the selected VPC.
+   * The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.
    * 
    * @example
    * sg-example
@@ -383,7 +383,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImagePullNetwork extends $d
   securityGroupId?: string;
   /**
    * @remarks
-   * The pull network type. This field is required and verified by the backend when pullNetwork is submitted. The default value for new creations is public network, which is independent of the agent runtime network.
+   * The type of the pull network. This parameter is required when submitting pullNetwork and verified by the backend. The default value for new creations is public network, which is independent of the agent runtime network.
    * 
    * @example
    * public
@@ -391,7 +391,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImagePullNetwork extends $d
   type?: string;
   /**
    * @remarks
-   * The vSwitch ID. This field is required when type is vpc. The vSwitch must belong to the selected VPC.
+   * The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.
    * 
    * @example
    * vsw-example
@@ -399,7 +399,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImagePullNetwork extends $d
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID. This field is required when type is vpc. The associated account and region are verified by the backend.
+   * The VPC ID. This parameter is required when type=vpc. The associated account and region are verified by the backend.
    * 
    * @example
    * vpc-example
@@ -435,7 +435,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImagePullNetwork extends $d
 export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   /**
    * @remarks
-   * The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This parameter is empty if no active version exists or the historical digest is unknown.
+   * The digest of the current active image. The value of the active version is used when the latest submission has not taken effect or has failed. This parameter is empty when no active version exists or the historical digest is unknown.
    * 
    * @example
    * sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -451,7 +451,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The instance ID for ACR sources.
+   * The instance ID for the ACR source.
    * 
    * @example
    * cri-example
@@ -459,7 +459,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The namespace for ACR sources.
+   * The namespace for the ACR source.
    * 
    * @example
    * team
@@ -467,12 +467,12 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The dedicated pull network for custom sources.
+   * The independent pull network for the custom source.
    */
   pullNetwork?: CreateCustomAgentResponseBodyDataCurrentImagePullNetwork;
   /**
    * @remarks
-   * The repository name for ACR sources.
+   * The repository name for the ACR source.
    * 
    * @example
    * agent
@@ -480,7 +480,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   repo?: string;
   /**
    * @remarks
-   * The certificate exception option for custom sources.
+   * The certificate exception option for the custom source.
    * 
    * @example
    * false
@@ -496,7 +496,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The tag for ACR sources.
+   * The tag for the ACR source.
    * 
    * @example
    * v1
@@ -555,7 +555,7 @@ export class CreateCustomAgentResponseBodyDataCurrentImage extends $dara.Model {
 export class CreateCustomAgentResponseBodyDataCustomImagePullNetwork extends $dara.Model {
   /**
    * @remarks
-   * The vSwitch ID. This field is required when type is vpc. The vSwitch must belong to the selected VPC.
+   * The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.
    * 
    * @example
    * sg-example
@@ -563,7 +563,7 @@ export class CreateCustomAgentResponseBodyDataCustomImagePullNetwork extends $da
   securityGroupId?: string;
   /**
    * @remarks
-   * The pull network type. This field is required and verified by the backend when pullNetwork is submitted. The default value for new creations is public network, which is independent of the agent runtime network.
+   * The type of the pull network. This parameter is required when submitting pullNetwork and verified by the backend. The default value for new creations is public network, which is independent of the agent runtime network.
    * 
    * @example
    * public
@@ -571,7 +571,7 @@ export class CreateCustomAgentResponseBodyDataCustomImagePullNetwork extends $da
   type?: string;
   /**
    * @remarks
-   * The vSwitch ID. This field is required when type is vpc. The vSwitch must belong to the selected VPC.
+   * The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.
    * 
    * @example
    * vsw-example
@@ -579,7 +579,7 @@ export class CreateCustomAgentResponseBodyDataCustomImagePullNetwork extends $da
   vSwitchId?: string;
   /**
    * @remarks
-   * The VPC ID. This field is required when type is vpc. The associated account and region are verified by the backend.
+   * The VPC ID. This parameter is required when type=vpc. The associated account and region are verified by the backend.
    * 
    * @example
    * vpc-example
@@ -831,7 +831,7 @@ export class CreateCustomAgentResponseBodyDataHealthCheck extends $dara.Model {
 export class CreateCustomAgentResponseBodyDataImageCachePreparation extends $dara.Model {
   /**
    * @remarks
-   * The ID of the associated cache.
+   * The ID of the cache associated with this request.
    * 
    * This parameter is required.
    * 
@@ -887,7 +887,7 @@ export class CreateCustomAgentResponseBodyDataImageCachePreparation extends $dar
 export class CreateCustomAgentResponseBodyDataImagePreparation extends $dara.Model {
   /**
    * @remarks
-   * The current image preparation phase. Configuration acceptance does not indicate successful deployment.
+   * The image preparation phase for the current task. Configuration acceptance does not mean deployment success.
    * 
    * @example
    * QUEUED
@@ -895,7 +895,7 @@ export class CreateCustomAgentResponseBodyDataImagePreparation extends $dara.Mod
   phase?: string;
   /**
    * @remarks
-   * The task ID submitted from the console. This is not the RM operation ID.
+   * The task ID submitted from the console for the current submission, which is not the RM operationId.
    * 
    * @example
    * agent-example:1
@@ -927,7 +927,7 @@ export class CreateCustomAgentResponseBodyDataImagePreparation extends $dara.Mod
 export class CreateCustomAgentResponseBodyDataLatestExecutionError extends $dara.Model {
   /**
    * @remarks
-   * The reason code for the waiting or execution failure of the latest configuration, which is used to determine the subsequent processing method.
+   * The reason code for the waiting or execution failure of the latest configuration, used to determine subsequent processing steps.
    * 
    * This parameter is required.
    * 
@@ -937,7 +937,7 @@ export class CreateCustomAgentResponseBodyDataLatestExecutionError extends $dara
   code?: string;
   /**
    * @remarks
-   * The description of the reason why the latest configuration is waiting or fails to execute. Refer to code and retryable to determine what to do next.
+   * The description of the reason why the latest configuration is waiting or failed to execute. Combine this with code and retryable to determine what to do next.
    * 
    * This parameter is required.
    * 
@@ -947,7 +947,7 @@ export class CreateCustomAgentResponseBodyDataLatestExecutionError extends $dara
   message?: string;
   /**
    * @remarks
-   * Indicates whether automatic retry is performed. A value of true indicates that you can query again later. A value of false indicates that you need to check and fix the configuration based on the reason, and then resubmit.
+   * Indicates whether the system automatically retries. If the value is true, you can query again later. If the value is false, check and fix the configuration based on the reason, and then resubmit.
    * 
    * This parameter is required.
    */
@@ -1179,7 +1179,7 @@ export class CreateCustomAgentResponseBodyDataOssMounts extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform reserved directories.
+   * The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
    * 
    * @example
    * /mnt/oss/train
@@ -1187,7 +1187,7 @@ export class CreateCustomAgentResponseBodyDataOssMounts extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The non-empty relative directory prefix within the currently configured bucket.
+   * The non-empty relative directory prefix in the currently configured bucket.
    * 
    * @example
    * datasets/train
@@ -1283,7 +1283,7 @@ export class CreateCustomAgentResponseBodyDataProtocol extends $dara.Model {
    * The invocation protocol type. Valid values:
    * - agui: AG-UI protocol.
    * - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-   * - custom: Custom protocol.
+   * - custom: custom protocol.
    * 
    * This parameter is required.
    * 
@@ -1325,10 +1325,7 @@ export class CreateCustomAgentResponseBodyDataProtocol extends $dara.Model {
 export class CreateCustomAgentResponseBodyDataRuntimeCompute extends $dara.Model {
   /**
    * @remarks
-   * The computing specification. Valid values:
-   * - INTERACTIVE: 1 vCPU and 2 GiB of memory.
-   * - STANDARD: 2 vCPUs and 4 GiB of memory.
-   * - HEAVY: 4 vCPUs and 8 GiB of memory.
+   * The compute specification. INTERACTIVE indicates 1 vCPU and 2 GiB of memory. STANDARD indicates 2 vCPUs and 4 GiB of memory. HEAVY indicates 4 vCPUs and 8 GiB of memory.
    * 
    * This parameter is required.
    * 
@@ -1429,7 +1426,7 @@ export class CreateCustomAgentResponseBodyDataRuntimeHpa extends $dara.Model {
 export class CreateCustomAgentResponseBodyDataRuntimeSessionPolicy extends $dara.Model {
   /**
    * @remarks
-   * The name of the HTTP request header used by the session policy. This parameter applies to ISOLATED_HEADER_FIELD.
+   * The name of the HTTP request header used by the session policy. This applies to ISOLATED_HEADER_FIELD.
    * 
    * @example
    * X-Session-Id
@@ -1439,7 +1436,7 @@ export class CreateCustomAgentResponseBodyDataRuntimeSessionPolicy extends $dara
    * @remarks
    * The session policy type. Valid values:
    * - AFFINITY: Session affinity.
-   * - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified in headerName.
+   * - ISOLATED_HEADER_FIELD: Uses the request header specified by headerName to associate sessions.
    * - ISOLATED_COOKIE: Not recommended.
    * The compatible value DISABLED in the request is returned as AFFINITY.
    * 
@@ -1475,19 +1472,19 @@ export class CreateCustomAgentResponseBodyDataRuntimeSessionPolicy extends $dara
 export class CreateCustomAgentResponseBodyDataRuntime extends $dara.Model {
   /**
    * @remarks
-   * The compute resource configuration for the agent runtime instance.
+   * The compute resource configuration of the agent runtime instances.
    * 
    * This parameter is required.
    */
   compute?: CreateCustomAgentResponseBodyDataRuntimeCompute;
   /**
    * @remarks
-   * The elastic policy configuration for the agent.
+   * The elastic policy configuration of the agent.
    */
   hpa?: CreateCustomAgentResponseBodyDataRuntimeHpa;
   /**
    * @remarks
-   * The session policy configuration for the agent.
+   * The session policy configuration of the agent.
    * 
    * This parameter is required.
    */
@@ -1545,7 +1542,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The unique identifier of the custom code or image agent. You can obtain this value from the response of CreateCustomAgent or ListCustomAgents.
+   * The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
    * 
    * This parameter is required.
    * 
@@ -1555,7 +1552,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.
+   * The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.
    */
   agenticFsMounts?: CreateCustomAgentResponseBodyDataAgenticFsMounts[];
   /**
@@ -1570,7 +1567,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   codePackageInfo?: CreateCustomAgentResponseBodyDataCodePackageInfo;
   /**
    * @remarks
-   * The creation method of the agent. The value is CUSTOM for custom code or image agents.
+   * The creation mode of the agent. For custom code or image agents, the value is CUSTOM.
    * 
    * @example
    * CUSTOM
@@ -1578,7 +1575,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   createMode?: string;
   /**
    * @remarks
-   * The creation time of the agent. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
+   * The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
    * 
    * @example
    * 2026-10-10T06:00:00Z
@@ -1586,17 +1583,17 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The image source snapshot of the current active configuration version. This parameter is null before the initial configuration takes effect and does not represent the health status.
+   * The image source snapshot of the current active configuration version. This parameter is null before the first configuration takes effect and does not indicate the health status.
    */
   currentImage?: CreateCustomAgentResponseBodyDataCurrentImage;
   /**
    * @remarks
-   * The recently saved source and its verified username. The image may be in preparation or failed. The password is not returned.
+   * The recently saved source and the verified username for the source. The image may be in preparation or failed. The password is not returned.
    */
   customImage?: CreateCustomAgentResponseBodyDataCustomImage;
   /**
    * @remarks
-   * The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
+   * The deployment type of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.
    * 
    * @example
    * MANAGED
@@ -1604,7 +1601,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   deployType?: string;
   /**
    * @remarks
-   * The description of the agent purpose.
+   * The description of the agent.
    * 
    * @example
    * Custom agent that provides conversation services
@@ -1625,7 +1622,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   effectiveSpecVersion?: number;
   /**
    * @remarks
-   * The environment variable configuration for the agent process.
+   * The environment variable configuration of the agent process.
    */
   environment?: CreateCustomAgentResponseBodyDataEnvironment;
   /**
@@ -1648,17 +1645,17 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   imageCacheId?: string;
   /**
    * @remarks
-   * The cache preparation acceptance summary.
+   * The summary of the cache preparation acceptance.
    */
   imageCachePreparation?: CreateCustomAgentResponseBodyDataImageCachePreparation;
   /**
    * @remarks
-   * The currently associated image preparation task. The phase indicates acceptance. Query the preparation API for real-time progress. A regular save operation does not create an image preparation task.
+   * The current associated image preparation task. The phase indicates acceptance. Query the preparation API for real-time progress. A normal save does not create an image preparation task.
    */
   imagePreparation?: CreateCustomAgentResponseBodyDataImagePreparation;
   /**
    * @remarks
-   * The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for retry or fails to execute.
+   * The waiting or execution error of the latest configuration version. This is returned only when the version is waiting for retry or fails to execute.
    */
   latestExecutionError?: CreateCustomAgentResponseBodyDataLatestExecutionError;
   /**
@@ -1673,7 +1670,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   latestSpecVersion?: number;
   /**
    * @remarks
-   * The execution status corresponding to latestSpecVersion. pending: waiting for execution. processing: executing. waiting_retry: waiting for retry. succeeded: execution succeeded. failed: execution failed. superseded: superseded by a subsequent version.
+   * The execution status corresponding to latestVersionStatus. Valid values: pending (waiting for execution), processing (executing), waiting_retry (waiting for retry), succeeded (execution succeeded), failed (execution failed), and superseded (superseded by a subsequent version).
    * 
    * @example
    * succeeded
@@ -1727,7 +1724,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ARN of the RAM role used by the agent to access user cloud resources.
+   * The ARN of the RAM role used by the agent to access cloud resources.
    * 
    * @example
    * acs:ram::1234567890123456:role/agentcore-runtime-role
@@ -1735,17 +1732,17 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * The runtime configuration of the latest commit, including compute specifications, session policy, and elastic policy.
+   * The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.
    */
   runtime?: CreateCustomAgentResponseBodyDataRuntime;
   /**
    * @remarks
-   * The number of instances by runtime phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.
+   * The count of instances by runtime phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.
    */
   sandboxPhaseCounts?: { [key: string]: number };
   /**
    * @remarks
-   * The overall status of the agent. Creating: the agent is being created. Running: the agent is running. Failed: the agent failed. Updating: the agent is being updated. Deleting: the agent is being deleted. Deleted: the agent is deleted. To check the execution progress of the latest configuration, query latestVersionStatus.
+   * The overall status of the agent. Valid values: Creating: The agent is being created. Running: The agent is running. Failed: The agent failed. Updating: The agent is being updated. Deleting: The agent is being deleted. Deleted: The agent is deleted. To check the execution progress of the latest configuration, query latestVersionStatus.
    * 
    * This parameter is required.
    * 
@@ -1755,7 +1752,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The latest update time of the agent. The time is in ISO 8601 format. The trailing Z indicates the UTC time zone. Fractional seconds may be included.
+   * The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
    * 
    * @example
    * 2026-10-10T06:05:00Z
@@ -1763,7 +1760,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The image cache switch.
+   * Specifies whether the image cache is enabled.
    * 
    * This parameter is required.
    * 
@@ -1924,7 +1921,7 @@ export class CreateCustomAgentResponseBodyData extends $dara.Model {
 export class CreateCustomAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code of the request. The value is SUCCESS if the request is successful.
+   * The result code of the request. The value is SUCCESS when the request is successful.
    * 
    * This parameter is required.
    * 
@@ -1934,14 +1931,14 @@ export class CreateCustomAgentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect.
+   * The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect yet.
    * 
    * This parameter is required.
    */
   data?: CreateCustomAgentResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code of the request. The value is 200 if the request is successful.
+   * The HTTP status code of the request. The value is 200 when the request is successful.
    * 
    * This parameter is required.
    * 
@@ -1951,7 +1948,7 @@ export class CreateCustomAgentResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The description of the request processing result. The value is success if the request is successful.
+   * The description of the processing result for the request. The value is success when the request is successful.
    * 
    * This parameter is required.
    * 
@@ -1961,7 +1958,7 @@ export class CreateCustomAgentResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique identifier of the request, which is used to locate and troubleshoot issues.
+   * The unique identifier of the request, used to locate and troubleshoot issues.
    * 
    * This parameter is required.
    * 
@@ -1971,7 +1968,7 @@ export class CreateCustomAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is processed successfully. A value of true indicates that the request is processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.
+   * Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.
    * 
    * This parameter is required.
    */

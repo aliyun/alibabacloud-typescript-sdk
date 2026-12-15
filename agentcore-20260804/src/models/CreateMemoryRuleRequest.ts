@@ -8,7 +8,7 @@ export class CreateMemoryRuleRequestBodyStrategy extends $dara.Model {
    * The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
    * 
    * @example
-   * Retain only long-term preferences explicitly expressed by users
+   * Retain only long-term preferences explicitly expressed by the user
    */
   instruction?: string;
   /**
@@ -50,7 +50,7 @@ export class CreateMemoryRuleRequestBody extends $dara.Model {
    * description
    * 
    * @example
-   * Extract long-term preferences explicitly expressed by users
+   * Extract long-term preferences explicitly expressed by the user
    */
   description?: string;
   /**

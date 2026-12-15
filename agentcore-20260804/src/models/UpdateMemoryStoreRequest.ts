@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMemoryStoreRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The description of the memory store. Maximum length: 1,024 characters.
+   * The description of the memory store. Maximum length: 1024 characters.
    * 
    * @example
-   * Memory store used to save long-term customer preferences
+   * A memory store used to save long-term customer preferences
    */
   description?: string;
   /**
    * @remarks
-   * The custom memory extraction instructions. Maximum length: 4,096 characters.
+   * Custom memory extraction instructions. Maximum length: 4096 characters.
    * 
    * @example
    * Extract only long-term preferences explicitly expressed by the user

@@ -21,7 +21,7 @@ export class DisableConnectorResponseBodyData extends $dara.Model {
   enabledAt?: string;
   /**
    * @remarks
-   * The JSON string of the connector configuration before it was disabled. This is sensitive information.
+   * The JSON string of the connector configuration before disabling. This is sensitive information.
    * 
    * @example
    * {"site":"global","organizationId":"org-xxxx"}
@@ -29,7 +29,7 @@ export class DisableConnectorResponseBodyData extends $dara.Model {
   metadata?: string;
   /**
    * @remarks
-   * The name of the connector. Currently, the value is qodercli.
+   * The name of the connector. The current value is qodercli.
    * 
    * @example
    * qodercli
@@ -104,7 +104,7 @@ export class DisableConnectorResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * request-123456
@@ -112,7 +112,7 @@ export class DisableConnectorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

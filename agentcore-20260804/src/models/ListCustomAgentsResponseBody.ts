@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomAgentsResponseBodyItemsArtifactCode extends $dara.Model {
   /**
    * @remarks
-   * The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+   * The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactCode extends $dara.Model {
   entrypoint?: string;
   /**
    * @remarks
-   * The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
+   * The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactCode extends $dara.Model {
   languageRuntime?: string;
   /**
    * @remarks
-   * The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
+   * The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.
    * 
    * This parameter is required.
    * 
@@ -69,7 +69,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactContainer extends $dara.Mo
   accountType?: string;
   /**
    * @remarks
-   * The custom container startup command and parameters. If not specified, the default startup method of the image is used.
+   * The custom container startup command and parameters. If not configured, the default startup method of the image is used.
    * 
    * @example
    * python main.py
@@ -77,7 +77,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactContainer extends $dara.Mo
   entrypoint?: string;
   /**
    * @remarks
-   * The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pulling and caching.
+   * The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal> format, omitting the protocol prefix. Both address formats support direct pulling and caching.
    * 
    * @example
    * registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1
@@ -117,10 +117,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactContainer extends $dara.Mo
   tag?: string;
   /**
    * @remarks
-   * The source type of the image. Valid values:
-   * - acr: ACR image.
-   * - custom: Custom image source.
-   * For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+   * The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
    * 
    * This parameter is required.
    * 
@@ -166,7 +163,7 @@ export class ListCustomAgentsResponseBodyItemsArtifactContainer extends $dara.Mo
 export class ListCustomAgentsResponseBodyItemsArtifact extends $dara.Model {
   /**
    * @remarks
-   * The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
+   * The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
    */
   code?: ListCustomAgentsResponseBodyItemsArtifactCode;
   /**
@@ -234,7 +231,7 @@ export class ListCustomAgentsResponseBodyItemsCodePackageInfo extends $dara.Mode
   etag?: string;
   /**
    * @remarks
-   * The original code package file name.
+   * The name of the original code package file.
    * 
    * @example
    * main.zip
@@ -288,7 +285,7 @@ export class ListCustomAgentsResponseBodyItemsCodePackageInfo extends $dara.Mode
 export class ListCustomAgentsResponseBodyItemsProtocolPaths extends $dara.Model {
   /**
    * @remarks
-   * The purpose description of the current API path.
+   * The description of the purpose of the current API path.
    * 
    * @example
    * AG-UI conversation API
@@ -330,7 +327,7 @@ export class ListCustomAgentsResponseBodyItemsProtocolPaths extends $dara.Model 
 export class ListCustomAgentsResponseBodyItemsProtocol extends $dara.Model {
   /**
    * @remarks
-   * The request header configuration for the current protocol. The key is the header name and the value is a string.
+   * The request header configuration for the current protocol, where the key is the header name and the value is a string.
    */
   headers?: { [key: string]: string };
   /**
@@ -341,9 +338,9 @@ export class ListCustomAgentsResponseBodyItemsProtocol extends $dara.Model {
   /**
    * @remarks
    * The invoke Protocol Type. Valid values:
-   * - agui: AG-UI protocol.
-   * - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-   * - custom: Custom protocol.
+   * - agui: The AG-UI protocol.
+   * - openai-chat-completion: The OpenAI Chat Completions compatible protocol.
+   * - custom: A custom protocol.
    * 
    * This parameter is required.
    * 
@@ -385,7 +382,7 @@ export class ListCustomAgentsResponseBodyItemsProtocol extends $dara.Model {
 export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The inbound access method.
+   * The inbound access mode.
    * 
    * @example
    * API_KEY
@@ -401,7 +398,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   accessScope?: string;
   /**
    * @remarks
-   * The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
+   * The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.
    * 
    * @example
    * agent-550e8400e29b41d4a716446655440000
@@ -419,7 +416,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   codePackageInfo?: ListCustomAgentsResponseBodyItemsCodePackageInfo;
   /**
    * @remarks
-   * The agent creation method. CUSTOM is returned for custom code or image agents.
+   * The creation method of the agent. Returns CUSTOM for custom code or image agents.
    * 
    * @example
    * CUSTOM
@@ -427,7 +424,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   createMode?: string;
   /**
    * @remarks
-   * The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+   * The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
    * 
    * @example
    * 2026-10-10T06:00:00Z
@@ -435,7 +432,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.
+   * The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.
    * 
    * @example
    * MANAGED
@@ -443,7 +440,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   deployType?: string;
   /**
    * @remarks
-   * The description of the agent\"s purpose.
+   * The description of the agent.
    * 
    * @example
    * Custom agent that provides conversation services
@@ -487,7 +484,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
    * - Updating: The agent is being updated.
    * - Deleting: The agent is being deleted.
    * - Deleted: The agent is deleted.
-   * To query the execution progress of the latest configuration, call GetCustomAgent.
+   * To query the execution progress of the latest configuration, call the GetCustomAgent operation.
    * 
    * @example
    * Running
@@ -495,7 +492,7 @@ export class ListCustomAgentsResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+   * The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
    * 
    * @example
    * 2026-10-10T06:05:00Z
@@ -588,7 +585,7 @@ export class ListCustomAgentsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.
+   * The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.
    */
   items?: ListCustomAgentsResponseBodyItems[];
   /**
@@ -601,7 +598,7 @@ export class ListCustomAgentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The message that describes the processing result of the request. The value is success when the request succeeds.
+   * The message that describes the processing result of the request. The value is success if the request is successful.
    * 
    * @example
    * success
@@ -617,7 +614,7 @@ export class ListCustomAgentsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The unique identifier of the request, used to locate and troubleshoot issues.
+   * The unique identifier of the request.
    * 
    * @example
    * 550E8400-E29B-41D4-A716-446655440000
@@ -625,7 +622,7 @@ export class ListCustomAgentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.
+   * Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.
    */
   success?: boolean;
   /**

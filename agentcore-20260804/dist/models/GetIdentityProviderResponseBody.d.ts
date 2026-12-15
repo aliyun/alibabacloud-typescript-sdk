@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetIdentityProviderResponseBodyDataConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required when manually filled in. Queries return short names.
+     * The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -10,7 +10,7 @@ export declare class GetIdentityProviderResponseBodyDataConfiguration extends $d
     bindingType?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).
+     * The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
      *
      * @example
      * https://idp.example.com/entity
@@ -18,7 +18,7 @@ export declare class GetIdentityProviderResponseBodyDataConfiguration extends $d
     entityId?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+     * The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -26,7 +26,7 @@ export declare class GetIdentityProviderResponseBodyDataConfiguration extends $d
     loginUrl?: string;
     /**
      * @remarks
-     * The actual switch value is Enabled or Disabled, which is not equivalent to the expected loginEnabled value saved in AC.
+     * The actual switch value is Enabled or Disabled, which differs from the expected loginEnabled value saved in AC.
      *
      * @example
      * Enabled
@@ -86,7 +86,7 @@ export declare class GetIdentityProviderResponseBodyDataMetadata extends $dara.M
     corpId?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).
+     * The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
      *
      * @example
      * https://idp.example.com/entity
@@ -94,7 +94,7 @@ export declare class GetIdentityProviderResponseBodyDataMetadata extends $dara.M
     entityId?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+     * The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -162,7 +162,7 @@ export declare class GetIdentityProviderResponseBodyDataOidc extends $dara.Model
     jwksUri?: string;
     /**
      * @remarks
-     * Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.
+     * Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.
      *
      * @example
      * true
@@ -170,7 +170,7 @@ export declare class GetIdentityProviderResponseBodyDataOidc extends $dara.Model
     pkceRequired?: boolean;
     /**
      * @remarks
-     * An array of strings that must contain openid. The default values are openid, profile, and email.
+     * An array of strings that must include openid. Default values: openid, profile, and email.
      *
      * @example
      * ["openid","profile","email"]
@@ -278,7 +278,7 @@ export declare class GetIdentityProviderResponseBodyDataOidcConfiguration extend
     jwksUri?: string;
     /**
      * @remarks
-     * Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.
+     * Specifies whether PKCE is required. Default value: true. This parameter must be set to true when client authentication is not used.
      *
      * @example
      * true
@@ -286,7 +286,7 @@ export declare class GetIdentityProviderResponseBodyDataOidcConfiguration extend
     pkceRequired?: boolean;
     /**
      * @remarks
-     * An array of strings that must contain openid. The default values are openid, profile, and email.
+     * An array of strings that must include openid. Default values: openid, profile, and email.
      *
      * @example
      * ["openid","profile","email"]
@@ -338,7 +338,7 @@ export declare class GetIdentityProviderResponseBodyDataOidcConfiguration extend
 export declare class GetIdentityProviderResponseBodyDataSaml extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This parameter is required when manually filled in. Queries return short names.
+     * The SAML binding type, which can be HTTP-Redirect or HTTP-POST. This parameter is required when manually filled in. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -346,7 +346,7 @@ export declare class GetIdentityProviderResponseBodyDataSaml extends $dara.Model
     bindingType?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations do not support replacement. It is different from the Entity ID queried by the service provider (SP).
+     * The entity identifier of the identity provider (IdP). This parameter is required when manually filled in, must be non-empty, and cannot exceed 2,048 characters. Existing configurations do not support replacement. This is different from our Entity ID queried by the service provider (SP).
      *
      * @example
      * https://idp.example.com/entity
@@ -354,7 +354,7 @@ export declare class GetIdentityProviderResponseBodyDataSaml extends $dara.Model
     entityId?: string;
     /**
      * @remarks
-     * This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+     * The single sign-on (SSO) URL of the IdP. This parameter is required when manually filled in. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -362,7 +362,7 @@ export declare class GetIdentityProviderResponseBodyDataSaml extends $dara.Model
     loginUrl?: string;
     /**
      * @remarks
-     * When manually filled in, a non-empty array is required, using PEM X.509 certificate text. The current validity period is verified, and a maximum of two certificates are allowed after deduplication.
+     * The list of IdP signing certificates. When manually filled in, a non-empty array is required, and PEM X.509 certificate text must be used. The current validity period is verified, and a maximum of two certificates are allowed after deduplication.
      *
      * @example
      * ["-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----"]
@@ -382,7 +382,7 @@ export declare class GetIdentityProviderResponseBodyDataSaml extends $dara.Model
 export declare class GetIdentityProviderResponseBodyDataSyncScope extends $dara.Model {
     /**
      * @remarks
-     * When the mode is SelectedDepartments, this list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+     * The list of department IDs. When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
      *
      * @example
      * ["10001"]
@@ -390,7 +390,7 @@ export declare class GetIdentityProviderResponseBodyDataSyncScope extends $dara.
     departmentIds?: string[];
     /**
      * @remarks
-     * The scope mode. Valid values: AllAuthorized (all authorized scopes, limited by application address book authorization) and SelectedDepartments (selected departments and all their sub-departments). A valid mode must be provided when explicitly submitting syncScope and is verified by the backend.
+     * The scope mode. AllAuthorized indicates all authorized scopes, which are subject to the authorization restrictions of the application address book. SelectedDepartments indicates the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
      *
      * @example
      * SelectedDepartments
@@ -410,7 +410,7 @@ export declare class GetIdentityProviderResponseBodyDataSyncScope extends $dara.
 export declare class GetIdentityProviderResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.
+     * The actual SAML configuration is retrieved on demand only by GetIdentityProvider. SCIM queries and preparations return the actual received status and URLs.
      */
     configuration?: GetIdentityProviderResponseBodyDataConfiguration;
     /**
@@ -447,7 +447,7 @@ export declare class GetIdentityProviderResponseBodyData extends $dara.Model {
     loginCallbackUrl?: string;
     /**
      * @remarks
-     * Indicates whether workspace users are allowed to log on through this external identity provider.
+     * Specifies whether workspace users are allowed to log on through the external identity provider.
      */
     loginEnabled?: boolean;
     /**
@@ -462,12 +462,12 @@ export declare class GetIdentityProviderResponseBodyData extends $dara.Model {
     oidc?: GetIdentityProviderResponseBodyDataOidc;
     /**
      * @remarks
-     * The security summary queried in real time from AgentIdentity. It does not contain secrets, private keys, or JIT fields. It can be empty when it is not configured or during unbinding.
+     * The security summary queried in real time from AgentIdentity. It does not contain secrets, private keys, or JIT fields. It can be empty when not configured or during unbinding.
      */
     oidcConfiguration?: GetIdentityProviderResponseBodyDataOidcConfiguration;
     /**
      * @remarks
-     * Currently, only SAML is supported. This parameter may not be returned when no valid configuration is saved. Placeholder initialization with OIDC is not supported.
+     * The logon protocol. Currently, only SAML is supported. This parameter may not be returned when no valid configuration is saved. Initialization with OIDC placeholders is not supported.
      *
      * @example
      * SAML
@@ -475,7 +475,7 @@ export declare class GetIdentityProviderResponseBodyData extends $dara.Model {
     protocol?: string;
     /**
      * @remarks
-     * The input supports either XML or complete manual entry. Queries return standardized configurations and do not echo the original XML. This parameter can be omitted when not configured.
+     * The SAML logon configuration. The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This parameter can be omitted when not configured.
      */
     saml?: GetIdentityProviderResponseBodyDataSaml;
     /**
@@ -497,7 +497,7 @@ export declare class GetIdentityProviderResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * Indicates whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.
+     * Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by the external identity provider.
      */
     syncEnabled?: boolean;
     /**

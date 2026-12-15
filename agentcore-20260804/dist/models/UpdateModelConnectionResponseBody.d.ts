@@ -47,7 +47,7 @@ export declare class UpdateModelConnectionResponseBodyData extends $dara.Model {
     endpoint?: string;
     /**
      * @remarks
-     * The name of the model connection. The length is 1 to 128 non-whitespace characters.
+     * The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
      *
      * @example
      * name
@@ -55,7 +55,7 @@ export declare class UpdateModelConnectionResponseBodyData extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+     * The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
      *
      * @example
      * OpenAI/v1
@@ -63,7 +63,7 @@ export declare class UpdateModelConnectionResponseBodyData extends $dara.Model {
     protocol?: string;
     /**
      * @remarks
-     * The model provider type.
+     * The type of the model provider.
      *
      * @example
      * qwen
@@ -79,7 +79,7 @@ export declare class UpdateModelConnectionResponseBodyData extends $dara.Model {
     status?: string;
     /**
      * @remarks
-     * The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.
+     * The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
      *
      * @example
      * GatewayOperationException

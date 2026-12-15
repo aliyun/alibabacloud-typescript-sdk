@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateWorkspaceShrinkRequest extends $dara.Model {
     /**
      * @remarks
-     * 工作空间所在的地域 ID。
+     * The ID of the region where the workspace resides.
      *
      * @example
      * cn-hangzhou
@@ -10,12 +10,12 @@ export declare class UpdateWorkspaceShrinkRequest extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The update workspace request body.
+     * The request body for updating a workspace.
      */
     bodyShrink?: string;
     /**
      * @remarks
-     * The client idempotency token.
+     * The client token used to ensure idempotence.
      *
      * @example
      * workspace-update-20260805-001

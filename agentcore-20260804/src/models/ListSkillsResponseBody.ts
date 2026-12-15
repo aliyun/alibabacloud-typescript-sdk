@@ -16,7 +16,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
    * The description.
    * 
    * @example
-   * Sample description used to illustrate the purpose of the resource
+   * A sample description used to explain the purpose of the resource
    */
   description?: string;
   /**
@@ -29,7 +29,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
   downloadCount?: number;
   /**
    * @remarks
-   * The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.
+   * The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.
    * 
    * @example
    * HEAD
@@ -42,7 +42,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
   editable?: boolean;
   /**
    * @remarks
-   * The version being edited. The value is HEAD in HEAD draft mode.
+   * The version being edited. In HEAD draft mode, the value is HEAD.
    * 
    * @example
    * 1.0.0
@@ -84,7 +84,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
   onlineCnt?: number;
   /**
    * @remarks
-   * The resource owner.
+   * The owner of the resource.
    * 
    * @example
    * alice
@@ -92,7 +92,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
   owner?: string;
   /**
    * @remarks
-   * The version under review. The value is HEAD in HEAD draft mode.
+   * The version under review. In HEAD draft mode, the value is HEAD.
    * 
    * @example
    * 1.0.0
@@ -116,7 +116,7 @@ export class ListSkillsResponseBodyDataPageItems extends $dara.Model {
   updateTime?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * ws-1234567890abcdef
@@ -251,7 +251,7 @@ export class ListSkillsResponseBody extends $dara.Model {
   data?: ListSkillsResponseBodyData;
   /**
    * @remarks
-   * The maximum number of items to return per page.
+   * The maximum number of entries to return per page.
    * 
    * @example
    * 20

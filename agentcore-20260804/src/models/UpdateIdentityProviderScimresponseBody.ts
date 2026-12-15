@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateIdentityProviderSCIMResponseBodyDataConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query returns the short name.
+   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query operation returns the short name.
    * 
    * @example
    * HTTP-Redirect
@@ -13,7 +13,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataConfiguration extends $da
   bindingType?: string;
   /**
    * @remarks
-   * The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+   * The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
    * 
    * @example
    * https://idp.example.com/entity
@@ -21,7 +21,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataConfiguration extends $da
   entityId?: string;
   /**
    * @remarks
-   * The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+   * The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
    * 
    * @example
    * https://idp.example.com/sso
@@ -29,7 +29,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataConfiguration extends $da
   loginUrl?: string;
   /**
    * @remarks
-   * The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled, which is not equivalent to the expected value of loginEnabled saved in the access configuration.
+   * The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled. This value is not equivalent to the expected value of loginEnabled saved in the access configuration.
    * 
    * @example
    * Enabled
@@ -65,7 +65,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataConfiguration extends $da
 export class UpdateIdentityProviderSCIMResponseBodyDataMetadata extends $dara.Model {
   /**
    * @remarks
-   * The SAML binding URI in the historical metadata snapshot. To update CustomSSO, use the saml.bindingType field.
+   * The SAML binding URI in the historical metadata snapshot. For CustomSSO updates, use the saml.bindingType field.
    * 
    * @example
    * urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect
@@ -73,7 +73,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataMetadata extends $dara.Mo
   binding?: string;
   /**
    * @remarks
-   * The certificate string in the historical metadata snapshot. To edit the configuration, use the saml.x509Certificates field instead of submitting the old metadata.
+   * The certificate string in the historical metadata snapshot. To edit the configuration, use the saml.x509Certificates field and do not submit the old metadata.
    * 
    * @example
    * MIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoXDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8oGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYNW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbYEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Okkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0EBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUWld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImcaWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTqP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjocJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdVjfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5
@@ -81,7 +81,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataMetadata extends $dara.Mo
   certificates?: string;
   /**
    * @remarks
-   * The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+   * The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
    * 
    * @example
    * https://idp.example.com/entity
@@ -89,7 +89,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataMetadata extends $dara.Mo
   entityId?: string;
   /**
    * @remarks
-   * The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+   * The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
    * 
    * @example
    * https://idp.example.com/sso
@@ -149,7 +149,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   clientId?: string;
   /**
    * @remarks
-   * The absolute HTTPS OIDC discovery endpoint. This field is mutually exclusive with manually entered endpoints.
+   * The absolute HTTPS OIDC discovery endpoint URL. This field is mutually exclusive with manually entered endpoints.
    * 
    * @example
    * https://idp.example.com/.well-known/openid-configuration
@@ -157,7 +157,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   discoveryEndpoint?: string;
   /**
    * @remarks
-   * The absolute HTTPS issuer of the external IdP. You cannot change the issuer in place after it is configured.
+   * The absolute HTTPS issuer URL of the external IdP. You cannot change the issuer URL in place after it is configured.
    * 
    * @example
    * https://idp.example.com
@@ -173,7 +173,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   jwksUri?: string;
   /**
    * @remarks
-   * Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+   * Default value: true. This field must be set to true when client authentication is not used.
    * 
    * @example
    * true
@@ -181,7 +181,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   pkceRequired?: boolean;
   /**
    * @remarks
-   * The array of strings that must contain openid. Default values: openid, profile, and email.
+   * An array of strings that must include openid. Default values: openid, profile, and email.
    * 
    * @example
    * ["openid","profile","email"]
@@ -189,7 +189,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   scopes?: string[];
   /**
    * @remarks
-   * The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When querying oidc, the saved value is returned. When querying oidcConfiguration, the actual upstream value is returned, which may be empty.
+   * The name of the claim in the ID token used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.
    * 
    * @example
    * oid
@@ -205,7 +205,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
   tokenEndpoint?: string;
   /**
    * @remarks
-   * The optional absolute HTTPS URL for manual mode. Leave this field empty in discovery mode.
+   * An optional absolute HTTPS URL used in manual mode. Leave this field empty in discovery mode.
    * 
    * @example
    * https://idp.example.com/userinfo
@@ -258,7 +258,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataOidc extends $dara.Model 
 export class UpdateIdentityProviderSCIMResponseBodyDataSaml extends $dara.Model {
   /**
    * @remarks
-   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query returns the short name.
+   * The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. This field is required when you manually enter the configuration. The query operation returns the short name.
    * 
    * @example
    * HTTP-Redirect
@@ -266,7 +266,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataSaml extends $dara.Model 
   bindingType?: string;
   /**
    * @remarks
-   * The IdP entity ID. This field is required when you manually enter the metadata. It must be a non-empty string of up to 2,048 characters. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned by the SP query.
+   * The IdP entity identifier. This field is required when you manually enter the metadata. The value cannot be empty and can be up to 2,048 characters in length. You cannot change the entity ID after it is configured. This ID is different from the local entity ID returned in the SP query.
    * 
    * @example
    * https://idp.example.com/entity
@@ -274,7 +274,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataSaml extends $dara.Model 
   entityId?: string;
   /**
    * @remarks
-   * The IdP SSO logon URL. This field is required when you manually enter the metadata. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+   * The IdP single sign-on (SSO) logon URL. This field is required when you manually enter the metadata. The value must be an absolute HTTPS URL and cannot contain user credentials or fragments.
    * 
    * @example
    * https://idp.example.com/sso
@@ -282,7 +282,7 @@ export class UpdateIdentityProviderSCIMResponseBodyDataSaml extends $dara.Model 
   loginUrl?: string;
   /**
    * @remarks
-   * The list of IdP signing certificates. When you manually enter the configuration, this field is required and must be a non-empty array of PEM X.509 certificate texts. The system verifies the current validity period. A maximum of two certificates are retained after deduplication.
+   * The list of IdP signing certificates. When you manually enter the configuration, you must provide a non-empty array of PEM X.509 certificate texts. The system verifies the current validity period. A maximum of two unique certificates are allowed after deduplication.
    * 
    * @example
    * ["-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----"]
@@ -321,12 +321,12 @@ export class UpdateIdentityProviderSCIMResponseBodyDataSaml extends $dara.Model 
 export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The actual upstream configuration. The actual SAML configuration is read back on demand only by the GetIdentityProvider API operation. The SCIM query and preparation operations return the actual receiving status and URL.
+   * The actual upstream configuration. The actual SAML configuration is read back on demand only by the GetIdentityProvider operation. The SCIM query and preparation operations return the actual receiving status and URL.
    */
   configuration?: UpdateIdentityProviderSCIMResponseBodyDataConfiguration;
   /**
    * @remarks
-   * The time when the record was created on the server.
+   * The creation time recorded on the server.
    * 
    * @example
    * 2026-10-26T00:00:00Z
@@ -334,7 +334,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The SAML vendor event callback URL. For CustomSSO, an empty string is returned. To obtain the SCIM receiving URL, call the SCIM query or preparation API operation. The example shows a JSON empty string "", but the actual value does not include double quotation marks.
+   * The event subscription callback URL. CustomSSO returns an empty string. You must obtain the SCIM receiving URL by calling the SCIM query or preparation operation. The example shows a JSON empty string "". The actual value does not include double quotation marks.
    * 
    * @example
    * ""
@@ -342,7 +342,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   eventSubscriptionCallbackUrl?: string;
   /**
    * @remarks
-   * The identity provider type. General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
+   * The identity provider type. General create, read, update, and delete (CRUD) operations support DingTalk, Feishu, and CustomSSO. Service provider (SP) queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.
    * 
    * @example
    * CustomSSO
@@ -350,7 +350,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   identityProviderType?: string;
   /**
    * @remarks
-   * The SAML vendor callback URL. For CustomSSO, an empty string is returned. To obtain the Assertion Consumer Service (ACS) URL for SAML, call the SP query API operation. The example shows a JSON empty string "", but the actual value does not include double quotation marks.
+   * The logon callback URL. CustomSSO returns an empty string. You must obtain the Assertion Consumer Service (ACS) URL for SAML by calling the SP query operation. The example shows a JSON empty string "". The actual value does not include double quotation marks.
    * 
    * @example
    * ""
@@ -358,12 +358,12 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   loginCallbackUrl?: string;
   /**
    * @remarks
-   * Specifies whether logon is enabled. Do not set this parameter to true during CustomSSO initialization. You must save a valid SAML configuration before enabling logon. Disabling logon does not delete the configuration. If an asynchronous task fails, this expected value does not indicate that the change has taken effect on the upstream server.
+   * Specifies whether logon is enabled. Do not set this parameter to true during CustomSSO initialization. You must save a valid Security Assertion Markup Language (SAML) configuration before enabling logon. Disabling logon does not delete the configuration. If an asynchronous task fails, this expected value does not indicate that the change has taken effect on the upstream server.
    */
   loginEnabled?: boolean;
   /**
    * @remarks
-   * The standard identity provider (IdP) metadata. Vendor parameters are used for DingTalk and Feishu. To update CustomSSO, use the protocol and saml fields. This field is not accepted for CustomSSO updates. The return value does not include vendor keys.
+   * The standard identity provider (IdP) metadata. Vendor parameters are used for DingTalk and Feishu. For CustomSSO updates, use the protocol and saml fields. This field is not accepted for CustomSSO. The response does not include vendor keys.
    */
   metadata?: UpdateIdentityProviderSCIMResponseBodyDataMetadata;
   /**
@@ -381,7 +381,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   operationStatus?: string;
   /**
    * @remarks
-   * The logon protocol. Only SAML is supported. This field may not be returned if no valid configuration is saved. You cannot use OIDC as a placeholder for initialization.
+   * The logon protocol. Only SAML is supported. This field may not be returned if no valid configuration is saved. You cannot use OpenID Connect (OIDC) as a placeholder for initialization.
    * 
    * @example
    * SAML
@@ -389,12 +389,12 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * The SAML logon configuration. You can provide the input by using XML or by manually entering all fields. The query returns the standardized configuration and does not echo the original XML. This field can be omitted if it is not configured.
+   * The SAML logon configuration. You can provide the configuration by using XML or by manually entering all fields. The query operation returns the standardized configuration and does not return the original XML. This field can be omitted if SAML is not configured.
    */
   saml?: UpdateIdentityProviderSCIMResponseBodyDataSaml;
   /**
    * @remarks
-   * The independent SCIM status. This field does not change the meaning of the original status field for shared resources and logon configurations. It corresponds to the data.status field in the query API operation.
+   * The independent SCIM status. This status does not change the meaning of the original status field for shared resources and logon configurations. This field corresponds to the data.status field in the query operation response.
    * 
    * @example
    * UPDATING
@@ -402,7 +402,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   scimStatus?: string;
   /**
    * @remarks
-   * The operation status of the CustomSSO user pool lifecycle and logon configuration tasks. This status does not indicate the result of SCIM operations. To query the result of the SCIM switch, use the GetIdentityProviderSCIM.operationStatus field. You cannot use this field to determine whether all protocols are configured.
+   * The user pool lifecycle and logon configuration task status for CustomSSO. This status does not indicate the result of SCIM operations. You can query the SCIM switch result by using the GetIdentityProviderSCIM.operationStatus field. You cannot use this status to determine whether all protocols are configured.
    * 
    * @example
    * READY
@@ -410,12 +410,12 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on the operationStatus field.
+   * Specifies whether to enable SCIM synchronization. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Determine the result based on operationStatus.
    */
   syncEnabled?: boolean;
   /**
    * @remarks
-   * The time when the record was last updated on the server.
+   * The most recent update time recorded on the server.
    * 
    * @example
    * 2026-10-26T00:00:00Z
@@ -423,7 +423,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
+   * Required. The ID of the target workspace. The region of the request must match the region of the target workspace.
    * 
    * @example
    * ws-example
@@ -495,7 +495,7 @@ export class UpdateIdentityProviderSCIMResponseBodyData extends $dara.Model {
 export class UpdateIdentityProviderSCIMResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business result code. If the request fails, use this code in combination with the HTTP status code and the result message for troubleshooting.
+   * The business result code. If the call fails, use this code in combination with the HTTP status code and the message to handle the error.
    * 
    * @example
    * SUCCESS
@@ -503,12 +503,12 @@ export class UpdateIdentityProviderSCIMResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The data object. Retains the original fields and the meaning of the status field. The new scimStatus field corresponds to the data.status field in the query API operation, and the operationStatus field retains the status of the most recent SCIM task.
+   * The original binding details and the new System for Cross-domain Identity Management (SCIM) status. The original fields and the meaning of the status field are retained. The new scimStatus field corresponds to the data.status field in the query operation response. The operationStatus field retains the status of the most recent SCIM task.
    */
   data?: UpdateIdentityProviderSCIMResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. Indicates the processing status of the current request, which does not necessarily reflect the final result of the background task.
+   * The processing status of the current request. This status does not indicate the final result of the background task.
    * 
    * @example
    * 200
@@ -516,7 +516,7 @@ export class UpdateIdentityProviderSCIMResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The result message. Indicates whether the request is accepted or returns an error message. For an asynchronous task, check the task result by calling the corresponding query API operation.
+   * The request acceptance or error message. Verify the result of the asynchronous task by calling the corresponding query operation.
    * 
    * @example
    * success
@@ -524,7 +524,7 @@ export class UpdateIdentityProviderSCIMResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Retain this ID to correlate the current call and troubleshoot failures.
+   * The request ID. Retain this ID to correlate the current call and troubleshoot issues if the call fails.
    * 
    * @example
    * request-example

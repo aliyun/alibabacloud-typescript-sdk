@@ -2,6 +2,76 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class UpdateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
+  /**
+   * @remarks
+   * The version of the verified coverage list.
+   * 
+   * @example
+   * memory-common-pool-memories-ots-v1
+   */
+  coverageVersion?: string;
+  /**
+   * @remarks
+   * The authorization and availability status of the customer key. Refer to the details for the real-time status.
+   * 
+   * @example
+   * AVAILABLE
+   */
+  keyStatus?: string;
+  /**
+   * @remarks
+   * The masked ID of the customer-managed key.
+   * 
+   * @example
+   * ****abcdef
+   */
+  maskedKeyId?: string;
+  /**
+   * @remarks
+   * The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+   * 
+   * @example
+   * NONE
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
+   * 
+   * @example
+   * OTS_BASE_TABLES
+   */
+  scope?: string;
+  static names(): { [key: string]: string } {
+    return {
+      coverageVersion: 'coverageVersion',
+      keyStatus: 'keyStatus',
+      maskedKeyId: 'maskedKeyId',
+      mode: 'mode',
+      scope: 'scope',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      coverageVersion: 'string',
+      keyStatus: 'string',
+      maskedKeyId: 'string',
+      mode: 'string',
+      scope: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
@@ -21,7 +91,12 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The number of events. You can query this value by calling the GetMemoryStore operation.
+   * The encryption mode and verified coverage of the current memory store.
+   */
+  encryption?: UpdateMemoryStoreResponseBodyDataEncryption;
+  /**
+   * @remarks
+   * The number of events. You can query this by calling the GetMemoryStore operation.
    * 
    * @example
    * 20
@@ -29,7 +104,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   eventCount?: number;
   /**
    * @remarks
-   * The custom extraction instructions.
+   * Custom extraction instructions.
    * 
    * @example
    * Extract only long-term preferences explicitly expressed by the user
@@ -37,7 +112,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   extractInstructions?: string;
   /**
    * @remarks
-   * The number of valid memories. You can query this value by calling the GetMemoryStore operation.
+   * The number of valid memories. You can query this by calling the GetMemoryStore operation.
    * 
    * @example
    * 10
@@ -45,7 +120,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   memoryCount?: number;
   /**
    * @remarks
-   * The memory store ID.
+   * The ID of the memory store.
    * 
    * @example
    * ms-2f5f9c5a8d0e4c3b
@@ -61,7 +136,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   memoryStoreName?: string;
   /**
    * @remarks
-   * The lifecycle state of the memory store.
+   * The lifecycle status of the memory store.
    * 
    * @example
    * Ready
@@ -87,6 +162,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'createdAt',
       description: 'description',
+      encryption: 'encryption',
       eventCount: 'eventCount',
       extractInstructions: 'extractInstructions',
       memoryCount: 'memoryCount',
@@ -102,6 +178,7 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
     return {
       createdAt: 'string',
       description: 'string',
+      encryption: UpdateMemoryStoreResponseBodyDataEncryption,
       eventCount: 'number',
       extractInstructions: 'string',
       memoryCount: 'number',
@@ -114,6 +191,9 @@ export class UpdateMemoryStoreResponseBodyData extends $dara.Model {
   }
 
   validate() {
+    if(this.encryption && typeof (this.encryption as any).validate === 'function') {
+      (this.encryption as any).validate();
+    }
     super.validate();
   }
 

@@ -82,7 +82,7 @@ export declare class ListPermissionRulesResponseBodyItems extends $dara.Model {
     source?: string;
     /**
      * @remarks
-     * The rule source details.
+     * The details of the rule source.
      *
      * @example
      * EXPLICIT
@@ -144,7 +144,7 @@ export declare class ListPermissionRulesResponseBody extends $dara.Model {
     items?: ListPermissionRulesResponseBodyItems[];
     /**
      * @remarks
-     * The maximum number of results returned in this response.
+     * The maximum number of entries returned in the current request.
      *
      * @example
      * 20
@@ -181,7 +181,7 @@ export declare class ListPermissionRulesResponseBody extends $dara.Model {
     success?: boolean;
     /**
      * @remarks
-     * The total number of rules that match the criteria.
+     * The total number of rules that meet the conditions.
      *
      * @example
      * 1

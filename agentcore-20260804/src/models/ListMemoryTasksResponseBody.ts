@@ -125,7 +125,7 @@ export class ListMemoryTasksResponseBodyItemsMemories extends $dara.Model {
 export class ListMemoryTasksResponseBodyItemsStrategyConfig extends $dara.Model {
   /**
    * @remarks
-   * The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+   * Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.
    * 
    * @example
    * Retain only long-term preferences explicitly expressed by the user
@@ -222,6 +222,14 @@ export class ListMemoryTasksResponseBodyItems extends $dara.Model {
   memories?: ListMemoryTasksResponseBodyItemsMemories[];
   /**
    * @remarks
+   * When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+   * 
+   * @example
+   * task-7bd1e45fa9114e2f
+   */
+  retryOf?: string;
+  /**
+   * @remarks
    * startedAt
    * 
    * @example
@@ -274,6 +282,7 @@ export class ListMemoryTasksResponseBodyItems extends $dara.Model {
       inputMessageCount: 'inputMessageCount',
       inputTokenCount: 'inputTokenCount',
       memories: 'memories',
+      retryOf: 'retryOf',
       startedAt: 'startedAt',
       status: 'status',
       strategyConfig: 'strategyConfig',
@@ -291,6 +300,7 @@ export class ListMemoryTasksResponseBodyItems extends $dara.Model {
       inputMessageCount: 'number',
       inputTokenCount: 'number',
       memories: { 'type': 'array', 'itemType': ListMemoryTasksResponseBodyItemsMemories },
+      retryOf: 'string',
       startedAt: 'string',
       status: 'string',
       strategyConfig: ListMemoryTasksResponseBodyItemsStrategyConfig,

@@ -13,7 +13,7 @@ export class GetCustomAgentImagePreparationResponseBodyDataError extends $dara.M
   code?: string;
   /**
    * @remarks
-   * The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
+   * The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
    * 
    * @example
    * tls: failed to verify certificate: x509: certificate signed by unknown authority
@@ -53,7 +53,7 @@ export class GetCustomAgentImagePreparationResponseBodyData extends $dara.Model 
   agentId?: string;
   /**
    * @remarks
-   * The error details. This parameter is returned only when the task fails. Otherwise, the value is null.
+   * The security error. This parameter is returned only when the task fails. Otherwise, the value is null.
    */
   error?: GetCustomAgentImagePreparationResponseBodyDataError;
   /**
@@ -66,7 +66,7 @@ export class GetCustomAgentImagePreparationResponseBodyData extends $dara.Model 
   failedPhase?: string;
   /**
    * @remarks
-   * The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.
+   * The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.
    * 
    * @example
    * FAILED
@@ -74,7 +74,7 @@ export class GetCustomAgentImagePreparationResponseBodyData extends $dara.Model 
   phase?: string;
   /**
    * @remarks
-   * The console task ID for the current submission.
+   * The Console task ID of the current submission.
    * 
    * @example
    * agent-example:1

@@ -17,7 +17,7 @@ export declare class CreateImageCacheResponseBodyDataError extends $dara.Model {
      * This parameter is required.
      *
      * @example
-     * The image cache creation failed. Please try again
+     * Image cache creation failed. Try again
      */
     message?: string;
     static names(): {
@@ -140,7 +140,7 @@ export declare class CreateImageCacheResponseBodyData extends $dara.Model {
     registry?: string;
     /**
      * @remarks
-     * The path of the source image repository.
+     * The repository path of the source image.
      *
      * This parameter is required.
      *
@@ -239,7 +239,7 @@ export declare class CreateImageCacheResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request is successful. This does not mean that the cache creation is complete.
+     * Indicates whether the request is successful. A successful request does not mean that the cache creation is complete.
      *
      * This parameter is required.
      *

@@ -10,7 +10,7 @@ export class GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions exte
   available?: boolean;
   /**
    * @remarks
-   * The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
+   * The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
    * 
    * @example
    * INTERNET
@@ -123,7 +123,7 @@ export class GetExternalAgentBootstrapOptionsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message about the request result.
+   * The message about the request processing result.
    * 
    * @example
    * success

@@ -85,7 +85,7 @@ export class GetWorkspacePluginResponseBodyDataConfigNetworkInternet extends $da
 export class GetWorkspacePluginResponseBodyDataConfigNetworkVpc extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the VPC network is currently enabled for the collaboration component.
+   * Indicates whether VPC network access is enabled for the collaboration component.
    * 
    * @example
    * true
@@ -303,7 +303,7 @@ export class GetWorkspacePluginResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The response message. An error description is returned if the request fails.
+   * The response message. Returns an error description when the request fails.
    * 
    * @example
    * success

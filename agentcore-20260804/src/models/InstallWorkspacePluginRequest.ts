@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InstallWorkspacePluginRequestBodyConfigNetworkInternet extends $dara.Model {
   /**
    * @remarks
-   * If set to true and no VPC is specified, PUB_NET is used. If set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC.
+   * Specifies whether to enable Internet access. If this parameter is set to true and no VPC is specified, PUB_NET is used. If this parameter is set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC access.
    * 
    * @example
    * true
@@ -35,7 +35,7 @@ export class InstallWorkspacePluginRequestBodyConfigNetworkInternet extends $dar
 export class InstallWorkspacePluginRequestBodyConfigNetworkVpc extends $dara.Model {
   /**
    * @remarks
-   * Explicitly specifies whether the collaboration component uses the VPC network. If set to false, vpcId and vSwitchIds are ignored. If set to true, you must provide both vpcId and at least two vSwitchIds.
+   * Specifies whether the collaboration component uses the VPC network. If this parameter is set to false, vpcId and vSwitchIds are ignored. If this parameter is set to true, you must provide a vpcId and at least two vSwitchIds.
    * 
    * @example
    * true
@@ -43,14 +43,14 @@ export class InstallWorkspacePluginRequestBodyConfigNetworkVpc extends $dara.Mod
   enabled?: boolean;
   /**
    * @remarks
-   * The list of vSwitch IDs. The collaboration component requires that the vSwitches cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.
+   * The list of vSwitch IDs. The collaboration component requires the vSwitches to cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.
    * 
    * This parameter is required.
    */
   vSwitchIds?: string[];
   /**
    * @remarks
-   * The user VPC ID.
+   * The ID of the user VPC.
    * 
    * This parameter is required.
    * 
@@ -89,12 +89,12 @@ export class InstallWorkspacePluginRequestBodyConfigNetworkVpc extends $dara.Mod
 export class InstallWorkspacePluginRequestBodyConfigNetwork extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the collaboration component is allowed to access the public network. This configuration only controls the public network access capability and does not expose the component service to the public network.
+   * Specifies whether the collaboration component is allowed to access the public network. This configuration only controls public network access capabilities and does not expose the component service to the public network.
    */
   internet?: InstallWorkspacePluginRequestBodyConfigNetworkInternet;
   /**
    * @remarks
-   * The user VPC and the list of vSwitches used to deploy the collaboration component. The zones corresponding to the vSwitches are queried by the server, so you do not need to specify the zones.
+   * The user VPC and the list of vSwitches used to deploy the collaboration component. The server automatically queries the zones corresponding to the vSwitches. You do not need to specify zones.
    */
   vpc?: InstallWorkspacePluginRequestBodyConfigNetworkVpc;
   static names(): { [key: string]: string } {
@@ -159,7 +159,7 @@ export class InstallWorkspacePluginRequestBodyConfig extends $dara.Model {
 export class InstallWorkspacePluginRequestBody extends $dara.Model {
   /**
    * @remarks
-   * The component-specific configuration. The configuration structure is determined by the pluginName parameter. Currently, the collaboration component supports the network configuration.
+   * The component-specific configuration. The configuration structure is determined by `pluginName`. Currently, the `collaboration` component supports `network`.
    */
   config?: InstallWorkspacePluginRequestBodyConfig;
   static names(): { [key: string]: string } {
@@ -194,7 +194,7 @@ export class InstallWorkspacePluginRequest extends $dara.Model {
   body?: InstallWorkspacePluginRequestBody;
   /**
    * @remarks
-   * The client idempotency token.
+   * The client token.
    * 
    * @example
    * workspace-plugin-install-20260810-001

@@ -23,14 +23,42 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListMemoryStoresResponseBody = exports.ListMemoryStoresResponseBodyItems = void 0;
+exports.ListMemoryStoresResponseBody = exports.ListMemoryStoresResponseBodyItems = exports.ListMemoryStoresResponseBodyItemsEncryption = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class ListMemoryStoresResponseBodyItemsEncryption extends $dara.Model {
+    static names() {
+        return {
+            coverageVersion: 'coverageVersion',
+            keyStatus: 'keyStatus',
+            maskedKeyId: 'maskedKeyId',
+            mode: 'mode',
+            scope: 'scope',
+        };
+    }
+    static types() {
+        return {
+            coverageVersion: 'string',
+            keyStatus: 'string',
+            maskedKeyId: 'string',
+            mode: 'string',
+            scope: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListMemoryStoresResponseBodyItemsEncryption = ListMemoryStoresResponseBodyItemsEncryption;
 class ListMemoryStoresResponseBodyItems extends $dara.Model {
     static names() {
         return {
             createdAt: 'createdAt',
             description: 'description',
+            encryption: 'encryption',
             extractInstructions: 'extractInstructions',
             memoryStoreId: 'memoryStoreId',
             memoryStoreName: 'memoryStoreName',
@@ -43,6 +71,7 @@ class ListMemoryStoresResponseBodyItems extends $dara.Model {
         return {
             createdAt: 'string',
             description: 'string',
+            encryption: ListMemoryStoresResponseBodyItemsEncryption,
             extractInstructions: 'string',
             memoryStoreId: 'string',
             memoryStoreName: 'string',
@@ -52,6 +81,9 @@ class ListMemoryStoresResponseBodyItems extends $dara.Model {
         };
     }
     validate() {
+        if (this.encryption && typeof this.encryption.validate === 'function') {
+            this.encryption.validate();
+        }
         super.validate();
     }
     constructor(map) {
@@ -63,6 +95,7 @@ class ListMemoryStoresResponseBody extends $dara.Model {
     static names() {
         return {
             code: 'code',
+            customerManagedEncryptionAvailable: 'customerManagedEncryptionAvailable',
             httpStatusCode: 'httpStatusCode',
             items: 'items',
             maxResults: 'maxResults',
@@ -76,6 +109,7 @@ class ListMemoryStoresResponseBody extends $dara.Model {
     static types() {
         return {
             code: 'string',
+            customerManagedEncryptionAvailable: 'boolean',
             httpStatusCode: 'number',
             items: { 'type': 'array', 'itemType': ListMemoryStoresResponseBodyItems },
             maxResults: 'number',

@@ -23,13 +23,35 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateMemoryStoreRequest = exports.CreateMemoryStoreRequestBody = void 0;
+exports.CreateMemoryStoreRequest = exports.CreateMemoryStoreRequestBody = exports.CreateMemoryStoreRequestBodyEncryption = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class CreateMemoryStoreRequestBodyEncryption extends $dara.Model {
+    static names() {
+        return {
+            keyId: 'keyId',
+            mode: 'mode',
+        };
+    }
+    static types() {
+        return {
+            keyId: 'string',
+            mode: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.CreateMemoryStoreRequestBodyEncryption = CreateMemoryStoreRequestBodyEncryption;
 class CreateMemoryStoreRequestBody extends $dara.Model {
     static names() {
         return {
             description: 'description',
+            encryption: 'encryption',
             extractInstructions: 'extractInstructions',
             memoryStoreName: 'memoryStoreName',
         };
@@ -37,11 +59,15 @@ class CreateMemoryStoreRequestBody extends $dara.Model {
     static types() {
         return {
             description: 'string',
+            encryption: CreateMemoryStoreRequestBodyEncryption,
             extractInstructions: 'string',
             memoryStoreName: 'string',
         };
     }
     validate() {
+        if (this.encryption && typeof this.encryption.validate === 'function') {
+            this.encryption.validate();
+        }
         super.validate();
     }
     constructor(map) {

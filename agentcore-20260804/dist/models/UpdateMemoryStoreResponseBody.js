@@ -23,14 +23,42 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateMemoryStoreResponseBody = exports.UpdateMemoryStoreResponseBodyData = void 0;
+exports.UpdateMemoryStoreResponseBody = exports.UpdateMemoryStoreResponseBodyData = exports.UpdateMemoryStoreResponseBodyDataEncryption = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class UpdateMemoryStoreResponseBodyDataEncryption extends $dara.Model {
+    static names() {
+        return {
+            coverageVersion: 'coverageVersion',
+            keyStatus: 'keyStatus',
+            maskedKeyId: 'maskedKeyId',
+            mode: 'mode',
+            scope: 'scope',
+        };
+    }
+    static types() {
+        return {
+            coverageVersion: 'string',
+            keyStatus: 'string',
+            maskedKeyId: 'string',
+            mode: 'string',
+            scope: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.UpdateMemoryStoreResponseBodyDataEncryption = UpdateMemoryStoreResponseBodyDataEncryption;
 class UpdateMemoryStoreResponseBodyData extends $dara.Model {
     static names() {
         return {
             createdAt: 'createdAt',
             description: 'description',
+            encryption: 'encryption',
             eventCount: 'eventCount',
             extractInstructions: 'extractInstructions',
             memoryCount: 'memoryCount',
@@ -45,6 +73,7 @@ class UpdateMemoryStoreResponseBodyData extends $dara.Model {
         return {
             createdAt: 'string',
             description: 'string',
+            encryption: UpdateMemoryStoreResponseBodyDataEncryption,
             eventCount: 'number',
             extractInstructions: 'string',
             memoryCount: 'number',
@@ -56,6 +85,9 @@ class UpdateMemoryStoreResponseBodyData extends $dara.Model {
         };
     }
     validate() {
+        if (this.encryption && typeof this.encryption.validate === 'function') {
+            this.encryption.validate();
+        }
         super.validate();
     }
     constructor(map) {

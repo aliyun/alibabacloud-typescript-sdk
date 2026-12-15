@@ -20,7 +20,7 @@ export declare class RetryImageCacheShrinkRequest extends $dara.Model {
     clientToken?: string;
     /**
      * @remarks
-     * The product entry region. It is passed as a query parameter and must match the selected region endpoint and the workspace region.
+     * The product entry region. Pass this parameter as a query parameter. It must be consistent with the selected region endpoint and the workspace region.
      *
      * This parameter is required.
      *

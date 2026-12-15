@@ -24,7 +24,7 @@ export declare class UpdateAgentIMChannelRequestBodyChannelConfig extends $dara.
 export declare class UpdateAgentIMChannelRequestBody extends $dara.Model {
     /**
      * @remarks
-     * The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.
+     * The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
      */
     channelConfig?: UpdateAgentIMChannelRequestBodyChannelConfig;
     /**
@@ -32,6 +32,14 @@ export declare class UpdateAgentIMChannelRequestBody extends $dara.Model {
      * Specifies whether to enable the IM channel. Default value: true.
      */
     enabled?: boolean;
+    /**
+     * @remarks
+     * Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+     *
+     * @example
+     * OPENAI_CHAT_COMPLETIONS
+     */
+    protocolType?: string;
     /**
      * @remarks
      * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.

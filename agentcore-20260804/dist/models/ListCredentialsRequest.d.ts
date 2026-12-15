@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListCredentialsRequest extends $dara.Model {
     /**
      * @remarks
-     * The credential type used for filtering. Valid values: apiKey and mcpHeader.
+     * Filters credentials by type. Valid values: apiKey and mcpHeader.
      *
      * @example
      * apiKey
@@ -18,7 +18,7 @@ export declare class ListCredentialsRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The credential name used for filtering.
+     * Filters credentials by name.
      *
      * @example
      * credentialxxx
@@ -26,7 +26,7 @@ export declare class ListCredentialsRequest extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The keyword used to perform fuzzy matching on credential names.
+     * The fuzzy match condition for filtering credentials by name.
      *
      * @example
      * model
@@ -34,7 +34,7 @@ export declare class ListCredentialsRequest extends $dara.Model {
     nameLike?: string;
     /**
      * @remarks
-     * The cursor used to query the next page. Leave this parameter empty in the first call. In subsequent calls, specify the nextToken value returned in the previous response.
+     * The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.
      *
      * @example
      * 10
