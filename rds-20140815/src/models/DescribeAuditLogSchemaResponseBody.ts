@@ -29,7 +29,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   filterable?: boolean;
   /**
    * @remarks
-   * Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+   * Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.
    * 
    * @example
    * false
@@ -85,7 +85,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   sortable?: boolean;
   /**
    * @remarks
-   * The aggregate functions allowed for the field. This cannot be inferred from the global function list.
+   * The aggregate functions allowed for the field. You cannot infer this from the global function list.
    * 
    * @example
    * ["example"]
@@ -93,7 +93,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
   supportedAggregateFunctions?: string[];
   /**
    * @remarks
-   * The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
+   * The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
    * 
    * @example
    * ["EQ"]
@@ -171,7 +171,7 @@ export class DescribeAuditLogSchemaResponseBodyColumns extends $dara.Model {
 export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
+   * The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.
    * 
    * @example
    * example
@@ -187,7 +187,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   columns?: DescribeAuditLogSchemaResponseBodyColumns[];
   /**
    * @remarks
-   * The logical table name of SQL asset details.
+   * The logical table name for SQL analysis details.
    * 
    * @example
    * example
@@ -195,7 +195,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   logicalTable?: string;
   /**
    * @remarks
-   * The maximum number of aggregate metrics.
+   * The maximum number of aggregate measures.
    * 
    * @example
    * 1
@@ -203,7 +203,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   maxAggregateMeasures?: number;
   /**
    * @remarks
-   * The maximum number of aggregate results.
+   * The maximum number of aggregate result rows.
    * 
    * @example
    * 1
@@ -227,7 +227,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   maxFilterNodes?: number;
   /**
    * @remarks
-   * The maximum total number of list filter values in the entire request.
+   * The maximum total number of filter values in the IN list for the entire request.
    * 
    * @example
    * 1
@@ -291,7 +291,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportedAggregateFunctions?: string[];
   /**
    * @remarks
-   * The aggregate functions that allow attached filters.
+   * The aggregate functions that allow an attached filter.
    * 
    * @example
    * ["example"]
@@ -307,7 +307,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportedTimeBuckets?: string[];
   /**
    * @remarks
-   * Indicates whether dry-run queries are supported.
+   * Indicates whether dry-run query estimation is supported.
    * 
    * @example
    * false
@@ -315,7 +315,7 @@ export class DescribeAuditLogSchemaResponseBody extends $dara.Model {
   supportsDryRun?: boolean;
   /**
    * @remarks
-   * Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+   * Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
    * 
    * @example
    * false

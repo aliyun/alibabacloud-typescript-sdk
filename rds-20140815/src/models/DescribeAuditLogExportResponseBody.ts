@@ -61,7 +61,7 @@ export class DescribeAuditLogExportResponseBody extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The size of the exported file. Unit: bytes.
+   * The size of the exported file, in bytes.
    * 
    * @example
    * 1

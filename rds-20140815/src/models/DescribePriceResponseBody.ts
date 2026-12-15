@@ -145,7 +145,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   coupons?: DescribePriceResponseBodyPriceInfoCoupons;
   /**
    * @remarks
-   * The currency unit.
+   * The currency.
    * 
    * @example
    * CNY
@@ -178,7 +178,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   ruleIds?: DescribePriceResponseBodyPriceInfoRuleIds;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
+   * The estimated hourly fee calculated based on the maximum number of RCUs that you selected.
    * 
    * @example
    * 1**
@@ -186,7 +186,7 @@ export class DescribePriceResponseBodyPriceInfo extends $dara.Model {
   tradeMaxRCUAmount?: number;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
+   * The estimated hourly fee calculated based on the minimum number of RCUs that you selected.
    * 
    * @example
    * 2**
@@ -462,7 +462,7 @@ export class DescribePriceResponseBody extends $dara.Model {
   showDiscount?: boolean;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
+   * The estimated hourly fee calculated based on the maximum number of RCUs that you selected.
    * 
    * @example
    * 2**
@@ -470,7 +470,7 @@ export class DescribePriceResponseBody extends $dara.Model {
   tradeMaxRCUAmount?: number;
   /**
    * @remarks
-   * The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
+   * The estimated hourly fee calculated based on the minimum number of RCUs that you selected.
    * 
    * @example
    * 1**

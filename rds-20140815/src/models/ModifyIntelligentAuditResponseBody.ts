@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyIntelligentAuditResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of days to retain audit details.
+   * The number of days for which audit details are retained.
    * 
    * @example
    * 7
@@ -13,7 +13,7 @@ export class ModifyIntelligentAuditResponseBody extends $dara.Model {
   auditRetentionDays?: number;
   /**
    * @remarks
-   * The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.
+   * The status of the SQL analysis task. After the current API operation delivers an asynchronous task, PENDING is returned.
    * 
    * @example
    * PENDING
@@ -29,7 +29,7 @@ export class ModifyIntelligentAuditResponseBody extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * Indicates whether legacy SLS SQL asset delivery is retained.
+   * Indicates whether the legacy Simple Log Service (SLS) audit log delivery is retained.
    * 
    * @example
    * false

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyIntelligentAuditRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.
+   * The retention period of SQL analysis logs, in days. When you enable the feature through the API for the first time, the default value is 7 days. When you modify an existing configuration, omitting this parameter retains the original setting.
    * 
    * @example
    * 30
@@ -13,9 +13,9 @@ export class ModifyIntelligentAuditRequest extends $dara.Model {
   auditRetentionDays?: number;
   /**
    * @remarks
-   * The SQL asset switch. Valid values:
-   * - **enable**: Enables the SQL asset.
-   * - **disable**: Disables the SQL asset.
+   * The SQL analysis switch. Valid values:
+   * - **enable**: enables SQL analysis.
+   * - **disable**: disables SQL analysis.
    * 
    * This parameter is required.
    * 
@@ -35,9 +35,9 @@ export class ModifyIntelligentAuditRequest extends $dara.Model {
   DBInstanceName?: string;
   /**
    * @remarks
-   * Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: **true**. Valid values:
-   * - **true**: Retains legacy SLS SQL asset delivery.
-   * - **false**: Does not retain legacy SLS SQL asset delivery.
+   * Specifies whether to retain the legacy Simple Log Service (SLS) audit log delivery. If this parameter is omitted, the existing configuration is retained. Default value for first-time enabling: **true**. Valid values:
+   * - **true**: retains the legacy SLS audit log delivery.
+   * - **false**: does not retain the legacy SLS audit log delivery.
    * 
    * @example
    * true

@@ -73,7 +73,7 @@ export class DescribeAuditDataFreshnessResponseBody extends $dara.Model {
   dataCompleteness?: DescribeAuditDataFreshnessResponseBodyDataCompleteness;
   /**
    * @remarks
-   * The last check time.
+   * The time of the last check.
    * 
    * @example
    * 2026-12-01T00:00:00Z
@@ -81,7 +81,7 @@ export class DescribeAuditDataFreshnessResponseBody extends $dara.Model {
   lastCheckedTime?: string;
   /**
    * @remarks
-   * The last successful data lake ingestion time.
+   * The time of the last successful data lake ingestion.
    * 
    * @example
    * 2026-12-01T00:00:00Z

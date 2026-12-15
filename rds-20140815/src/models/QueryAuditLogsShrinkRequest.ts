@@ -33,7 +33,7 @@ export class QueryAuditLogsShrinkRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The list of returned fields.
+   * The list of fields to return.
    * 
    * @example
    * ["account","db_name","sql_command_type"]
@@ -41,7 +41,7 @@ export class QueryAuditLogsShrinkRequest extends $dara.Model {
   fieldsShrink?: string;
   /**
    * @remarks
-   * The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+   * The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
    * 
    * @example
    * {"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}
@@ -81,7 +81,7 @@ export class QueryAuditLogsShrinkRequest extends $dara.Model {
   orderByShrink?: string;
   /**
    * @remarks
-   * The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+   * The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
    * 
    * This parameter is required.
    * 

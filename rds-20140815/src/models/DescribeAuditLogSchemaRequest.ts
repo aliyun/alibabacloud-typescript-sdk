@@ -15,7 +15,7 @@ export class DescribeAuditLogSchemaRequest extends $dara.Model {
   DBInstanceId?: string;
   /**
    * @remarks
-   * The region ID of the instance. The request uses the RDS endpoint of this region.
+   * The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DescribeAuditLogSchemaRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The schema version. If not specified, the latest version is returned by default.
+   * The schema version. If you do not specify this parameter, the latest version is returned by default.
    * 
    * @example
    * v1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePriceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+   * The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
    * 
    * @example
    * ETnLKlblzczshOTUbOCz****
@@ -15,10 +15,10 @@ export class DescribePriceShrinkRequest extends $dara.Model {
    * @remarks
    * The commodity code of the instance. Valid values:
    * 
-   * * **bards**: pay-as-you-go primary instance (China site)
-   * * **rds** (default): subscription primary instance (China site)
-   * * **rords**: pay-as-you-go read-only instance (China site)
-   * * **rds_rordspre_public_cn**: subscription read-only instance (China site)
+   * * **bards**: pay-as-you-go primary instance (Chinese site)
+   * * **rds** (default): subscription primary instance (Chinese site)
+   * * **rords**: pay-as-you-go read-only instance (Chinese site)
+   * * **rds_rordspre_public_cn**: subscription read-only instance (Chinese site)
    * * **bards_intl**: pay-as-you-go primary instance (International site)
    * * **rds_intl**: subscription primary instance (International site)
    * * **rords_intl**: pay-as-you-go read-only instance (International site)
@@ -32,7 +32,7 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The instance type. For more information, see [Instance types for primary instances](https://help.aliyun.com/document_detail/26312.html).
+   * The instance type. For more information, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html).
    * 
    * This parameter is required.
    * 
@@ -42,8 +42,8 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   DBInstanceClass?: string;
   /**
    * @remarks
-   * Instance ID of the instance whose specifications you want to change or renew.
-   * > - This parameter is required when you query the price for changing the specifications or renewing an instance.
+   * Instance ID of the instance that you want to upgrade, downgrade, or renew.
+   * > - This parameter is required when you query the price for upgrading, downgrading, or renewing an instance.
    * > - If the instance is a read-only instance, you must specify instance ID of its primary instance.
    * 
    * @example
@@ -63,12 +63,12 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The instance storage type. Valid values:
-   * * **general_essd**: Premium ESSD cloud disk
-   * * **local_ssd**: high-performance local SSD
-   * * **cloud_ssd**: standard SSD cloud disk
-   * * **cloud_essd**: PL1 ESSD cloud disk
-   * * **cloud_essd2**: PL2 ESSD cloud disk
-   * * **cloud_essd3**: PL3 ESSD cloud disk
+   * * **general_essd**: Premium ESSD
+   * * **local_ssd**: premium local SSD
+   * * **cloud_ssd**: standard SSD
+   * * **cloud_essd**: PL1 ESSD
+   * * **cloud_essd2**: PL2 ESSD
+   * * **cloud_essd3**: PL3 ESSD
    * 
    * @example
    * local_ssd
@@ -101,7 +101,7 @@ export class DescribePriceShrinkRequest extends $dara.Model {
    * @remarks
    * <props="china">The database engine version. Valid values:
    * - **MySQL**: **5.5**, **5.6**, **5.7**, and **8.0**
-   * - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD edition, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
+   * - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local disk, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
    * - **PostgreSQL**: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, and **15.0**
    * - **MariaDB**: **10.3**
    * 
@@ -109,11 +109,11 @@ export class DescribePriceShrinkRequest extends $dara.Model {
    * 
    * <props="intl">The database engine version. Valid values:
    * - **MySQL**: **5.5**, **5.6**, **5.7**, and **8.0**
-   * - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local SSD edition, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
+   * - **SQL Server**: **08r2_ent_ha** (cloud disk edition, discontinued), **2008r2** (high-performance local disk, discontinued), **2012** (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, and **2022_web**
    * - **PostgreSQL**: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, and **15.0**
    * - **MariaDB**: **10.3**
    * 
-   * > For an ApsaraDB RDS for SQL Server instance, `_ent` indicates the Enterprise Cluster Edition, `_ent_ha` indicates the Enterprise Edition, `_std_ha` indicates the Standard Edition, and `_web` indicates the Web Edition.
+   * > For SQL Server instances, `_ent` indicates Enterprise Cluster Edition, `_ent_ha` indicates Enterprise Edition, `_std_ha` indicates Standard Edition, and `_web` indicates Web Edition.
    * 
    * This parameter is required.
    * 
@@ -123,7 +123,7 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   engineVersion?: string;
   /**
    * @remarks
-   * The instance type. Valid values:
+   * The instance role. Valid values:
    * * **0**: primary instance
    * * **3**: read-only instance
    * 
@@ -167,7 +167,7 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   quantity?: number;
   /**
    * @remarks
-   * The region ID. You can call the DescribeRegions operation to query the region ID.
+   * The region ID. You can call the DescribeRegions operation to query the most recent region list.
    * 
    * @example
    * cn-hangzhou
@@ -183,9 +183,9 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   serverlessConfigShrink?: string;
   /**
    * @remarks
-   * The subscription period unit. This parameter is required when the **CommodityCode** parameter is set to **rds**, **rds_rordspre_public_cn**, **rds_intl**, or **rds_rordspre_public_intl**. Valid values:
-   * * **Year**: year
-   * * **Month**: month
+   * The subscription period. This parameter is required when the **CommodityCode** parameter is set to **rds**, **rds_rordspre_public_cn**, **rds_intl**, or **rds_rordspre_public_intl**. Valid values:
+   * * **Year**: yearly subscription
+   * * **Month**: monthly subscription
    * 
    * @example
    * Year
@@ -205,9 +205,9 @@ export class DescribePriceShrinkRequest extends $dara.Model {
   usedTime?: number;
   /**
    * @remarks
-   * The zone ID of the primary node. You can call the DescribeRegions operation to query the zone ID.
+   * The zone ID of the primary node. You can call the DescribeRegions operation to query the most recent zone list.
    * 
-   * > If you specify a VPC and a vSwitch, this parameter is required to match the zone of the vSwitch.
+   * > This parameter is required when you specify a VPC and a vSwitch to match the zone of the vSwitch.
    * 
    * @example
    * cn-hangzhou-b

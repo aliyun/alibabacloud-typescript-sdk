@@ -9247,10 +9247,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data freshness of SQL assets.
+   * Queries the time range covered by SQL execution logs to determine whether data for the target period is available for querying.
    * 
    * @remarks
-   * Data freshness indicates the scope of discovered or committed data and does not guarantee zero end-to-end data loss from the source to the data lake. If CompleteThrough does not cover the requested end time, an empty query result cannot be interpreted as an absence of SQL statements throughout the entire time window. Time values are interpreted in the ISO 8601 format with a time zone.
+   * The watermark indicates the range of data that has been discovered or committed, and does not guarantee end-to-end zero data loss from the source to the data lake. If CompleteThrough does not cover the end time of the request, an empty query result does not mean that no SQL statements exist in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
    * ### Request example
    * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
    * ```json
@@ -9294,10 +9294,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the data freshness of SQL assets.
+   * Queries the time range covered by SQL execution logs to determine whether data for the target period is available for querying.
    * 
    * @remarks
-   * Data freshness indicates the scope of discovered or committed data and does not guarantee zero end-to-end data loss from the source to the data lake. If CompleteThrough does not cover the requested end time, an empty query result cannot be interpreted as an absence of SQL statements throughout the entire time window. Time values are interpreted in the ISO 8601 format with a time zone.
+   * The watermark indicates the range of data that has been discovered or committed, and does not guarantee end-to-end zero data loss from the source to the data lake. If CompleteThrough does not cover the end time of the request, an empty query result does not mean that no SQL statements exist in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
    * ### Request example
    * The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
    * ```json
@@ -9317,12 +9317,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the export tasks for SQL asset details.
+   * Queries the status of a log export task and retrieves a temporary download URL after the task succeeds.
    * 
    * @remarks
-   * Query the ExportId returned by the creation operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, check for a read error or fault, or initiate an appropriate request again. Refresh the URL before downloading, and do not persist it or write it to logs. FileSize indicates the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+   * Query the ExportId returned by the create operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. Read the fault or initiate an appropriate request if the status is FAILED or EXPIRED. Refresh the URL before downloading, and do not persist or log it. FileSize indicates the number of bytes of the downloaded artifact, not the audit scan volume or billing storage volume.
    * ### Request example
-   * The following is a desensitized request structure, not an actual invoke response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "DescribeAuditLogExport",
@@ -9369,12 +9369,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the export tasks for SQL asset details.
+   * Queries the status of a log export task and retrieves a temporary download URL after the task succeeds.
    * 
    * @remarks
-   * Query the ExportId returned by the creation operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, check for a read error or fault, or initiate an appropriate request again. Refresh the URL before downloading, and do not persist it or write it to logs. FileSize indicates the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+   * Query the ExportId returned by the create operation for the same instance. Continue limited polling when the status is PENDING or RUNNING. Use the short-lived DownloadUrl only when the status is SUCCESS. Read the fault or initiate an appropriate request if the status is FAILED or EXPIRED. Refresh the URL before downloading, and do not persist or log it. FileSize indicates the number of bytes of the downloaded artifact, not the audit scan volume or billing storage volume.
    * ### Request example
-   * The following is a desensitized request structure, not an actual invoke response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "DescribeAuditLogExport",
@@ -9396,7 +9396,7 @@ export default class Client extends OpenApi {
    * Queries the supported log fields, field types, available operators, and query limits of an instance.
    * 
    * @remarks
-   * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of using a fixed old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It is attributed based on the current node topology and does not trace historical attribution.
+   * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It attributes data based on the current node topology and does not trace historical ownership.
    * ### Request example
    * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
@@ -9447,7 +9447,7 @@ export default class Client extends OpenApi {
    * Queries the supported log fields, field types, available operators, and query limits of an instance.
    * 
    * @remarks
-   * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of using a fixed old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It is attributed based on the current node topology and does not trace historical attribution.
+   * Reads the current schema for the same instance and identity before constructing a query. A readable field is not necessarily filterable, sortable, groupable, or aggregatable. Refer to the capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs. It attributes data based on the current node topology and does not trace historical ownership.
    * ### Request example
    * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
@@ -9467,7 +9467,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+   * Queries the list price of log storage, the recent storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
+   * 
+   * @remarks
+   * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the billing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes between different sites.
+   * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the most recently sampled billable storage capacity. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB is 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+   * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the billing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if the capacity is not specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
+   * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
    * 
    * @param request - DescribeAuditStoragePriceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9506,7 +9512,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+   * Queries the list price of log storage, the recent storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.
+   * 
+   * @remarks
+   * Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the billing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes between different sites.
+   * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the most recently sampled billable storage capacity. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB is 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+   * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the billing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if the capacity is not specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
+   * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.
    * 
    * @param request - DescribeAuditStoragePriceRequest
    * @returns DescribeAuditStoragePriceResponse
@@ -15784,12 +15796,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL analysis enabling status and log retention duration of specified instances, or lists the enabled instances in the current region.
+   * Queries the SQL analysis enabling status and log retention period of specified instances, or lists the enabled instances in the current region.
    * 
    * @remarks
-   * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is performed based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts are the results of the current page or the current specified set. The discovery mode does not provide the TotalCount for the entire account. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the conditions clears the cursor. The ErrorCode for each item must not be ignored.
+   * If DBInstanceNames is not specified, the discovery mode within the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
    * ### Request example
-   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "DescribeIntelligentAuditConfigs"
@@ -15841,12 +15853,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL analysis enabling status and log retention duration of specified instances, or lists the enabled instances in the current region.
+   * Queries the SQL analysis enabling status and log retention period of specified instances, or lists the enabled instances in the current region.
    * 
    * @remarks
-   * If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is performed based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts are the results of the current page or the current specified set. The discovery mode does not provide the TotalCount for the entire account. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the conditions clears the cursor. The ErrorCode for each item must not be ignored.
+   * If DBInstanceNames is not specified, the discovery mode within the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
    * ### Request example
-   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "DescribeIntelligentAuditConfigs"
@@ -17397,7 +17409,7 @@ export default class Client extends OpenApi {
    * Queries the pricing information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -17529,7 +17541,7 @@ export default class Client extends OpenApi {
    * Queries the pricing information of an ApsaraDB RDS instance.
    * 
    * @remarks
-   * ### Supported engines
+   * ### Applicable engines
    * - ApsaraDB RDS for MySQL
    * - ApsaraDB RDS for PostgreSQL
    * - ApsaraDB RDS for SQL Server
@@ -28535,12 +28547,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the SQL asset configuration of an instance.
+   * Enables or disables SQL analysis for an instance, or adjusts the log retention period.
    * 
    * @remarks
-   * Switching the feature and changing the retention period are asynchronous operations. A returned TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs. If the retention period is omitted, the current value is retained. The default value is 7 days when you enable the feature for the first time. Data disposal after the feature is disabled is subject to actual product policies, and immediate deletion of all data is not guaranteed. Before you use this feature, confirm the billing method for SQL assets. Capacity usage does not equal the billed amount.
+   * Enabling or disabling SQL analysis and modifying the log retention period are asynchronous operations. A returned TaskId or PENDING status indicates that the request has been accepted. Call DescribeTaskInfo to query the task progress. After the task is completed, call DescribeIntelligentAuditConfigs to verify the configuration.
+   * When you enable the feature through the API for the first time, the default retention period is 7 days if AuditRetentionDays is omitted. The console preselects 30 days in the pop-up window. When you modify an existing configuration, omitting this parameter retains the original settings. Before enabling the feature, confirm the billing method. The actual fees are subject to the bill. After the service is disabled, the handling of existing logs is subject to the product rules.
    * ### Request example
-   * The following is a sanitized request payload, not an actual API response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "ModifyIntelligentAudit",
@@ -28594,12 +28607,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the SQL asset configuration of an instance.
+   * Enables or disables SQL analysis for an instance, or adjusts the log retention period.
    * 
    * @remarks
-   * Switching the feature and changing the retention period are asynchronous operations. A returned TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs. If the retention period is omitted, the current value is retained. The default value is 7 days when you enable the feature for the first time. Data disposal after the feature is disabled is subject to actual product policies, and immediate deletion of all data is not guaranteed. Before you use this feature, confirm the billing method for SQL assets. Capacity usage does not equal the billed amount.
+   * Enabling or disabling SQL analysis and modifying the log retention period are asynchronous operations. A returned TaskId or PENDING status indicates that the request has been accepted. Call DescribeTaskInfo to query the task progress. After the task is completed, call DescribeIntelligentAuditConfigs to verify the configuration.
+   * When you enable the feature through the API for the first time, the default retention period is 7 days if AuditRetentionDays is omitted. The console preselects 30 days in the pop-up window. When you modify an existing configuration, omitting this parameter retains the original settings. Before enabling the feature, confirm the billing method. The actual fees are subject to the bill. After the service is disabled, the handling of existing logs is subject to the product rules.
    * ### Request example
-   * The following is a sanitized request payload, not an actual API response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "ModifyIntelligentAudit",
@@ -31195,12 +31209,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution records of an instance by page based on conditions such as execution time and account.
+   * Queries the SQL execution records of an instance by paging based on conditions such as execution time and account.
    * 
    * @remarks
-   * The time window is [StartTime, EndTime) with a time zone, and the end time is excluded. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and original conditions, and pagination only changes the token. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not indicate a small scan volume.
+   * The time window is [StartTime, EndTime) with a time zone, and the end point is not included. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and only the token is changed during pagination. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not prove that the scan is small.
    * ### Request example
-   * The following is a masked request payload, not an actual API response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "QueryAuditLogs",
@@ -31294,12 +31308,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution records of an instance by page based on conditions such as execution time and account.
+   * Queries the SQL execution records of an instance by paging based on conditions such as execution time and account.
    * 
    * @remarks
-   * The time window is [StartTime, EndTime) with a time zone, and the end time is excluded. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and original conditions, and pagination only changes the token. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not indicate a small scan volume.
+   * The time window is [StartTime, EndTime) with a time zone, and the end point is not included. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports a single condition or one level of logical scalar subconditions, and does not support arbitrary recursive expressions. Records is a dynamic object, and its type is interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and only the token is changed during pagination. NodeId is the current customer-facing rn- node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size. MaxResults or LIMIT does not prove that the scan is small.
    * ### Request example
-   * The following is a masked request payload, not an actual API response. Replace the instance ID, template ID, and time window.
+   * The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
    * ```json
    * {
    *   "Action": "QueryAuditLogs",
