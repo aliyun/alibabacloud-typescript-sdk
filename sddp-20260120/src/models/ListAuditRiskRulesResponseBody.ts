@@ -13,7 +13,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   alarmCount?: number;
   /**
    * @remarks
-   * The source of the alert. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+   * The alert source. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
    * 
    * @example
    * DSC
@@ -21,7 +21,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   alarmSource?: string;
   /**
    * @remarks
-   * The alert frequency calculated over a 24-hour period, expressed as the number of alerts per day, such as `1 alert/day`.
+   * The alert frequency calculated over 24 hours, expressed as the number of alerts per day. Example: `1 alert/day`.
    * 
    * @example
    * 1 alert/day
@@ -29,7 +29,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   alertFrequency?: string;
   /**
    * @remarks
-   * The number of client IP addresses involved in unhandled alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+   * The number of client IP addresses involved in unhandled alerts, deduplicated by client IP address (`ClientIp`).
    * 
    * @example
    * 0
@@ -37,7 +37,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   clientIpCount?: number;
   /**
    * @remarks
-   * The time when the first alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+   * The time of the first alert for the risk record. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1792482468000
@@ -53,7 +53,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   handleMarkTime?: number;
   /**
    * @remarks
-   * The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+   * The risk handling status. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
    * 
    * @example
    * PROCESSED
@@ -61,7 +61,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   handleStatus?: string;
   /**
    * @remarks
-   * The number of asset instances involved in unhandled alerts. The instances are deduplicated.
+   * The number of asset instances involved in unhandled alerts, deduplicated by instance.
    * 
    * @example
    * 0
@@ -69,7 +69,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   instanceCount?: number;
   /**
    * @remarks
-   * The time when the last alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.
+   * The time of the last alert for the risk record. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1794363206000
@@ -101,7 +101,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The ID of the risk handling record. This parameter is empty if the risk is unhandled.
+   * The ID of the risk handling record. This field is empty if the risk is unhandled.
    * 
    * @example
    * 10092
@@ -144,7 +144,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
    * The name of the audit risk rule.
    * 
    * @example
-   * Abnormal database operation audit
+   * Anomalous database operation audit
    */
   ruleName?: string;
   /**
@@ -154,7 +154,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   supportAi?: boolean;
   /**
    * @remarks
-   * The total number of historical alerts for the risk record.
+   * The total historical number of alerts for the risk record.
    * 
    * @example
    * 11
@@ -162,7 +162,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   totalAlarmCount?: number;
   /**
    * @remarks
-   * The total number of client IP addresses involved in historical alerts. The IP addresses are deduplicated by client IP address (`ClientIp`).
+   * The total historical number of client IP addresses involved in alerts, deduplicated by client IP address (`ClientIp`).
    * 
    * @example
    * 7
@@ -170,7 +170,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   totalClientIpCount?: number;
   /**
    * @remarks
-   * The total number of asset instances involved in historical alerts. The instances are deduplicated.
+   * The total historical number of asset instances involved in alerts, deduplicated by instance.
    * 
    * @example
    * 3
@@ -178,7 +178,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   totalInstanceCount?: number;
   /**
    * @remarks
-   * The total number of accounts involved in historical alerts. The accounts are deduplicated by username (`userName`).
+   * The total historical number of accounts involved in alerts, deduplicated by username (`userName`).
    * 
    * @example
    * 1
@@ -186,7 +186,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   totalUserNameCount?: number;
   /**
    * @remarks
-   * The number of accounts involved in unhandled alerts. The accounts are deduplicated by username (`userName`).
+   * The number of accounts involved in unhandled alerts, deduplicated by username (`userName`).
    * 
    * @example
    * 0
@@ -194,7 +194,7 @@ export class ListAuditRiskRulesResponseBodyItems extends $dara.Model {
   userNameCount?: number;
   /**
    * @remarks
-   * The code of the risk level. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+   * The risk level code. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
    * 
    * @example
    * 3
@@ -295,7 +295,7 @@ export class ListAuditRiskRulesResponseBody extends $dara.Model {
   items?: ListAuditRiskRulesResponseBodyItems[];
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10

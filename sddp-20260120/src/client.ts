@@ -101,6 +101,120 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a custom rule.
+   * 
+   * @param request - CreateAuditRuleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAuditRuleResponse
+   */
+  async createAuditRuleWithOptions(request: $_model.CreateAuditRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAuditRuleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.category)) {
+      query["Category"] = request.category;
+    }
+
+    if (!$dara.isNull(request.content)) {
+      query["Content"] = request.content;
+    }
+
+    if (!$dara.isNull(request.contentCategory)) {
+      query["ContentCategory"] = request.contentCategory;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      query["Description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.matchType)) {
+      query["MatchType"] = request.matchType;
+    }
+
+    if (!$dara.isNull(request.modelRuleIds)) {
+      query["ModelRuleIds"] = request.modelRuleIds;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.productCode)) {
+      query["ProductCode"] = request.productCode;
+    }
+
+    if (!$dara.isNull(request.productId)) {
+      query["ProductId"] = request.productId;
+    }
+
+    if (!$dara.isNull(request.riskLevelId)) {
+      query["RiskLevelId"] = request.riskLevelId;
+    }
+
+    if (!$dara.isNull(request.ruleType)) {
+      query["RuleType"] = request.ruleType;
+    }
+
+    if (!$dara.isNull(request.sourceIp)) {
+      query["SourceIp"] = request.sourceIp;
+    }
+
+    if (!$dara.isNull(request.statExpress)) {
+      query["StatExpress"] = request.statExpress;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.supportForm)) {
+      query["SupportForm"] = request.supportForm;
+    }
+
+    if (!$dara.isNull(request.target)) {
+      query["Target"] = request.target;
+    }
+
+    if (!$dara.isNull(request.templateRuleIds)) {
+      query["TemplateRuleIds"] = request.templateRuleIds;
+    }
+
+    if (!$dara.isNull(request.warnLevel)) {
+      query["WarnLevel"] = request.warnLevel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAuditRule",
+      version: "2026-01-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAuditRuleResponse>(await this.callApi(params, req, runtime), new $_model.CreateAuditRuleResponse({}));
+  }
+
+  /**
+   * Creates a custom rule.
+   * 
+   * @param request - CreateAuditRuleRequest
+   * @returns CreateAuditRuleResponse
+   */
+  async createAuditRule(request: $_model.CreateAuditRuleRequest): Promise<$_model.CreateAuditRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createAuditRuleWithOptions(request, runtime);
+  }
+
+  /**
    * Creates a column encryption rule.
    * 
    * @remarks
@@ -210,6 +324,62 @@ export default class Client extends OpenApi {
   async createDataMaskingRule(request: $_model.CreateDataMaskingRuleRequest): Promise<$_model.CreateDataMaskingRuleResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.createDataMaskingRuleWithOptions(request, runtime);
+  }
+
+  /**
+   * Creates multiple correction records.
+   * 
+   * @remarks
+   * Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+   * 
+   * @param request - CreateRevisionsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateRevisionsResponse
+   */
+  async createRevisionsWithOptions(request: $_model.CreateRevisionsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateRevisionsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.isSyncReadOnlyResult)) {
+      query["IsSyncReadOnlyResult"] = request.isSyncReadOnlyResult;
+    }
+
+    if (!$dara.isNull(request.revisionList)) {
+      query["RevisionList"] = request.revisionList;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateRevisions",
+      version: "2026-01-20",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateRevisionsResponse>(await this.callApi(params, req, runtime), new $_model.CreateRevisionsResponse({}));
+  }
+
+  /**
+   * Creates multiple correction records.
+   * 
+   * @remarks
+   * Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+   * 
+   * @param request - CreateRevisionsRequest
+   * @returns CreateRevisionsResponse
+   */
+  async createRevisions(request: $_model.CreateRevisionsRequest): Promise<$_model.CreateRevisionsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createRevisionsWithOptions(request, runtime);
   }
 
   /**
@@ -475,7 +645,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+   * Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
    * 
    * @param request - ListAuditRiskRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -558,7 +728,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+   * Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
    * 
    * @param request - ListAuditRiskRulesRequest
    * @returns ListAuditRiskRulesResponse

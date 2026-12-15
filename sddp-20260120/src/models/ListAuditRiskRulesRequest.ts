@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAuditRiskRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The alert source to filter by. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+   * The alert source used for filtering. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
    * 
    * @example
    * DSC
@@ -13,7 +13,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   alarmSource?: string;
   /**
    * @remarks
-   * The number of the page to return. Pages start from `1`. Default value: `1`.
+   * The page number to query. The starting value and default value are both `1`.
    * 
    * @example
    * 1
@@ -37,7 +37,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   handleStartTime?: number;
   /**
    * @remarks
-   * The risk handling status to filter by. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+   * The risk handling status used for filtering. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
    * 
    * @example
    * PROCESSED
@@ -45,7 +45,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   handleStatus?: string;
   /**
    * @remarks
-   * The ID of the asset instance to filter by.
+   * The ID of the asset instance used for filtering.
    * 
    * @example
    * rm-2ze1abcdefgh****
@@ -53,7 +53,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The number of rule records to return on each page. Default value: `10`. Maximum value: `50`.
+   * The number of rule records returned per page. Default value: `10`. Maximum value: `50`.
    * 
    * @example
    * 10
@@ -61,7 +61,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The code of the cloud service to filter by. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
+   * The code of the cloud service used for filtering. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
    * 
    * @example
    * ODPS
@@ -69,7 +69,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   productCode?: string;
   /**
    * @remarks
-   * The ID of the rule category to filter by.
+   * The ID of the rule category used for filtering.
    * 
    * @example
    * 9
@@ -77,7 +77,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   ruleCategoryId?: number;
   /**
    * @remarks
-   * The IDs of the rule categories to filter by. Separate multiple IDs with commas (`,`). Example: `14,9`.
+   * The IDs of the rule categories used for filtering. Separate multiple IDs with commas (`,`). Example: `14,9`.
    * 
    * @example
    * 14,9
@@ -93,15 +93,15 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   ruleId?: number;
   /**
    * @remarks
-   * The name of the audit risk rule to filter by. Fuzzy search is supported.
+   * The name of the audit risk rule used for filtering. Fuzzy search is supported.
    * 
    * @example
-   * Abnormal operation
+   * Anomalous operation
    */
   ruleName?: string;
   /**
    * @remarks
-   * The code of the risk level to filter by. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+   * The risk level code used for filtering. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
    * 
    * @example
    * 3
@@ -109,7 +109,7 @@ export class ListAuditRiskRulesRequest extends $dara.Model {
   warnLevel?: number;
   /**
    * @remarks
-   * The English name of the risk level to filter by. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
+   * The English name of the risk level used for filtering. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
    * 
    * @example
    * High

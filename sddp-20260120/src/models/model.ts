@@ -1,5 +1,6 @@
 export { CreateDataMaskingRuleRequestSubRuleList } from './CreateDataMaskingRuleRequest';
 export { CreateDataMaskingRuleRequestUserList } from './CreateDataMaskingRuleRequest';
+export { CreateRevisionsRequestRevisionList } from './CreateRevisionsRequest';
 export { DeleteDataMaskingRuleRequestSubRuleList } from './DeleteDataMaskingRuleRequest';
 export { GetDataMaskingAccountCountResponseBodyAccountCount } from './GetDataMaskingAccountCountResponseBody';
 export { GetDataMaskingColumnCountResponseBodyColumnCount } from './GetDataMaskingColumnCountResponseBody';
@@ -27,10 +28,16 @@ export { UpdateDataMaskingUsersRequestUserList } from './UpdateDataMaskingUsersR
 export { CheckDataMaskingInstanceRequest } from './CheckDataMaskingInstanceRequest';
 export { CheckDataMaskingInstanceResponseBody } from './CheckDataMaskingInstanceResponseBody';
 export { CheckDataMaskingInstanceResponse } from './CheckDataMaskingInstanceResponse';
+export { CreateAuditRuleRequest } from './CreateAuditRuleRequest';
+export { CreateAuditRuleResponseBody } from './CreateAuditRuleResponseBody';
+export { CreateAuditRuleResponse } from './CreateAuditRuleResponse';
 export { CreateDataMaskingRuleRequest } from './CreateDataMaskingRuleRequest';
 export { CreateDataMaskingRuleShrinkRequest } from './CreateDataMaskingRuleShrinkRequest';
 export { CreateDataMaskingRuleResponseBody } from './CreateDataMaskingRuleResponseBody';
 export { CreateDataMaskingRuleResponse } from './CreateDataMaskingRuleResponse';
+export { CreateRevisionsRequest } from './CreateRevisionsRequest';
+export { CreateRevisionsResponseBody } from './CreateRevisionsResponseBody';
+export { CreateRevisionsResponse } from './CreateRevisionsResponse';
 export { DeleteDataMaskingRuleRequest } from './DeleteDataMaskingRuleRequest';
 export { DeleteDataMaskingRuleShrinkRequest } from './DeleteDataMaskingRuleShrinkRequest';
 export { DeleteDataMaskingRuleResponseBody } from './DeleteDataMaskingRuleResponseBody';
