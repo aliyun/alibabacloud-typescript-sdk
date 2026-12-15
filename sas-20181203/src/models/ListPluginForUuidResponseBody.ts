@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspiciousConfigList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the plugin is enabled. Valid values:
-   * - **true**: enabled
-   * - **false**: disabled
+   * Indicates whether the plug-in is enabled. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -15,12 +15,12 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
   config?: boolean;
   /**
    * @remarks
-   * The authorization binding information of the plugin. Valid values:
+   * The authorization and binding information of the plug-in. Valid values:
    * 
-   * - **authorized**: authorized
-   * - **unauthorized**: unauthorized
-   * - **unbind**: unbound
-   * - **nonsupport**: not supported
+   * - **authorized**: Authorized.
+   * - **unauthorized**: Unauthorized.
+   * - **unbind**: Unbound.
+   * - **nonsupport**: Not supported.
    * 
    * @example
    * authorized
@@ -28,9 +28,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
   msg?: string;
   /**
    * @remarks
-   * Indicates whether this is a global configuration. Valid values:
-   * - **true**: yes
-   * - **false**: no
+   * Indicates whether the configuration is global. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -40,9 +40,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
    * @remarks
    * The name of the plugin type. Valid values:
    * 
-   * - **alihips**: performs virus and trojan protection
-   * - **alisecguard**: performs attack protection
-   * - **alinet**: protects against network-side attacks on the server
+   * - **alihips**: Executes the virus and trojan protection feature.
+   * - **alisecguard**: Executes the attack prevention feature.
+   * - **alinet**: Protects servers against network-side attacks.
    * 
    * @example
    * alisecguard
@@ -78,12 +78,24 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
 export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extends $dara.Model {
   /**
    * @remarks
-   * The list of plugin configuration information.
+   * The list of plug-in configuration information.
    */
   aegisSuspiciousConfigList?: ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspiciousConfigList[];
   /**
    * @remarks
-   * The installation code of the plugin instance.
+   * The runtime mode last reported by the plug-in. Valid values:
+   * - **1**: eBPF mode.
+   * - **0**: Kernel driver mode.
+   * 
+   * If this field is not returned, the runtime mode has not been reported.
+   * 
+   * @example
+   * 1
+   */
+  isEbpf?: number;
+  /**
+   * @remarks
+   * The installation code of the plug-in instance.
    * 
    * @example
    * k5O5nd
@@ -93,9 +105,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
    * @remarks
    * The name of the plugin type. Valid values:
    * 
-   * - **alihips**: performs virus and trojan protection
-   * - **alisecguard**: performs attack protection
-   * - **alinet**: protects against network-side attacks on the server
+   * - **alihips**: Executes the virus and trojan protection feature.
+   * - **alisecguard**: Executes the attack prevention feature.
+   * - **alinet**: Protects servers against network-side attacks.
    * 
    * @example
    * alisecguard
@@ -103,9 +115,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   pluginName?: string;
   /**
    * @remarks
-   * Indicates whether the plugin is installed. Valid values:
-   * - **true**: installed
-   * - **false**: not installed
+   * Indicates whether the plug-in is installed. Valid values:
+   * - **true**: Installed.
+   * - **false**: Not installed.
    * 
    * @example
    * true
@@ -113,9 +125,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   pluginOnlineInstalled?: boolean;
   /**
    * @remarks
-   * Indicates whether the plugin is online. Valid values:
-   * - **true**: online
-   * - **false**: offline
+   * Indicates whether the plug-in is online. Valid values:
+   * - **true**: Online.
+   * - **false**: Offline.
    * 
    * @example
    * true
@@ -123,7 +135,7 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   pluginOnlineStatus?: boolean;
   /**
    * @remarks
-   * The plugin version.
+   * The version of the plug-in.
    * 
    * @example
    * 00_10
@@ -132,6 +144,7 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   static names(): { [key: string]: string } {
     return {
       aegisSuspiciousConfigList: 'AegisSuspiciousConfigList',
+      isEbpf: 'IsEbpf',
       pluginInstallCode: 'PluginInstallCode',
       pluginName: 'PluginName',
       pluginOnlineInstalled: 'PluginOnlineInstalled',
@@ -143,6 +156,7 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   static types(): { [key: string]: any } {
     return {
       aegisSuspiciousConfigList: { 'type': 'array', 'itemType': ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSuspiciousConfigList },
+      isEbpf: 'number',
       pluginInstallCode: 'string',
       pluginName: 'string',
       pluginOnlineInstalled: 'boolean',
@@ -166,12 +180,12 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
 export class ListPluginForUuidResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of plugin information.
+   * The list of plug-in information.
    */
   aegisUuidTargetPluginConfigList?: ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList[];
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
+   * The result code. A value of **200** indicates success, while other values indicate failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -179,7 +193,7 @@ export class ListPluginForUuidResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The detailed information of the error code.
+   * The error message.
    * 
    * @example
    * successful
@@ -187,7 +201,7 @@ export class ListPluginForUuidResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used for troubleshooting and problem locating.
+   * The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 7E0618A9-D5EF-4220-9471-C42B5E92719F

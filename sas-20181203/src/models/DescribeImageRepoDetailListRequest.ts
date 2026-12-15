@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageRepoDetailListRequest extends $dara.Model {
   /**
    * @remarks
-   * The search conditions for assets. This parameter is in JSON format and contains the following fields:
-   * - **name**: the search item.
-   * - **value**: the value of the search item.
-   * - **logicalExp**: the logical relationship among multiple search item values. Valid values:
-   *     - **OR**: The search item values are evaluated by using a logical OR.
-   *     - **AND**: The search item values are evaluated by using a logical AND.
-   * > Call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
+   * Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+   * - **name**: The search field.
+   * - **value**: The value of the search field.
+   * - **logicalExp**: The logical relationship among multiple search field values. Valid values:
+   *     - **OR**: Indicates an OR relationship among multiple search field values.
+   *     - **AND**: Indicates an AND relationship among multiple search field values.
+   * > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
    * 
    * @example
    * [{"name":"vulStatus","value":"YES","logicalExp":"AND"}]
@@ -19,7 +19,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * The page number of the first page to return. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -27,9 +27,9 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The logical relationship among multiple search conditions. Valid values:
-   * - **OR**: The conditions are evaluated by using a logical OR.
-   * - **AND**: The conditions are evaluated by using a logical AND.
+   * Specifies the logical relationship among multiple search conditions. Valid values:
+   * - **OR**: Indicates an OR relationship among multiple search conditions.
+   * - **AND**: Indicates an AND relationship among multiple search conditions.
    * 
    * @example
    * OR
@@ -37,19 +37,37 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-   * > Do not leave PageSize empty.
+   * The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.
+   * 
+   * @example
+   * HAS_RISK_IMAGE_COUNT
+   */
+  sortField?: string;
+  /**
+   * @remarks
+   * The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+   * 
+   * @example
+   * DESC
+   */
+  sortOrder?: string;
   static names(): { [key: string]: string } {
     return {
       criteria: 'Criteria',
       currentPage: 'CurrentPage',
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
+      sortField: 'SortField',
+      sortOrder: 'SortOrder',
     };
   }
 
@@ -59,6 +77,8 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
       currentPage: 'number',
       logicalExp: 'string',
       pageSize: 'number',
+      sortField: 'string',
+      sortOrder: 'string',
     };
   }
 

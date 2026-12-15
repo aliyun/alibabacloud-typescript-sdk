@@ -17485,7 +17485,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the image search criteria.
+   * Retrieves image search criteria.
    * 
    * @param request - DescribeImageCriteriaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17494,6 +17494,10 @@ export default class Client extends OpenApi {
   async describeImageCriteriaWithOptions(request: $_model.DescribeImageCriteriaRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeImageCriteriaResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.criteriaScene)) {
+      query["CriteriaScene"] = request.criteriaScene;
+    }
+
     if (!$dara.isNull(request.value)) {
       query["Value"] = request.value;
     }
@@ -17516,7 +17520,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the image search criteria.
+   * Retrieves image search criteria.
    * 
    * @param request - DescribeImageCriteriaRequest
    * @returns DescribeImageCriteriaResponse
@@ -17923,7 +17927,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of images.
+   * Queries the list of images.
    * 
    * @param request - DescribeImageInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17952,6 +17956,14 @@ export default class Client extends OpenApi {
       query["Scanned"] = request.scanned;
     }
 
+    if (!$dara.isNull(request.sortField)) {
+      query["SortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.sortOrder)) {
+      query["SortOrder"] = request.sortOrder;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -17970,7 +17982,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of images.
+   * Queries the list of images.
    * 
    * @param request - DescribeImageInstancesRequest
    * @returns DescribeImageInstancesResponse
@@ -18352,6 +18364,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.sortField)) {
+      query["SortField"] = request.sortField;
+    }
+
+    if (!$dara.isNull(request.sortOrder)) {
+      query["SortOrder"] = request.sortOrder;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -31136,7 +31156,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the grayscale status of console feature modules.
+   * Retrieves the canary release status of console feature modules.
    * 
    * @param request - GetConsoleFuncGrayStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -31151,6 +31171,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -31171,7 +31195,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the grayscale status of console feature modules.
+   * Retrieves the canary release status of console feature modules.
    * 
    * @param request - GetConsoleFuncGrayStatusRequest
    * @returns GetConsoleFuncGrayStatusResponse
@@ -41272,7 +41296,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query plugin information of an asset.
+   * Queries the plug-in information of an asset.
    * 
    * @param tmpReq - ListPluginForUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -41313,7 +41337,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query plugin information of an asset.
+   * Queries the plug-in information of an asset.
    * 
    * @param request - ListPluginForUuidRequest
    * @returns ListPluginForUuidResponse

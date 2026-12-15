@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:
-   * - **name**: The search criterion.
-   * - **value**: The value of the search criterion.
-   * - **logicalExp**: The logical relationship among multiple search criterion values. Valid values:
-   *     - **OR**: indicates that the logical relationship among multiple search criterion values is **OR**.
-   *     - **AND**: indicates that the logical relationship among multiple search criterion values is **AND**.
-   * > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search criteria.
+   * Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:
+   * - **name**: The search field.
+   * - **value**: The value of the search field.
+   * - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+   *     - **OR**: The logical relationship between multiple values is OR.
+   *     - **AND**: The logical relationship between multiple values is AND.
+   * > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search conditions.
    * 
    * @example
    * [{"name":"instanceId","value":"390100182","logicalExp":"AND"}]
@@ -19,7 +19,7 @@ export class DescribeImageInstancesRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * Specifies the page number of the page to return. Pages start from page **1**. Default value: **1**.
+   * The page number of the page to return. Pages start from page **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -27,10 +27,10 @@ export class DescribeImageInstancesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the logical relationship among multiple search criteria. Valid values:
+   * Sets the logical relationship between multiple search conditions. Valid values:
    * 
-   * - **OR**: indicates that the logical relationship among multiple search criteria is **OR**.
-   * - **AND**: indicates that the logical relationship among multiple search criteria is **AND**.
+   * - **OR**: The logical relationship between multiple search conditions is OR.
+   * - **AND**: The logical relationship between multiple search conditions is AND.
    * 
    * @example
    * OR
@@ -38,8 +38,7 @@ export class DescribeImageInstancesRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-   * > Specify a value for this parameter.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
    * 
    * @example
    * 20
@@ -48,13 +47,29 @@ export class DescribeImageInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the image has been scanned. Valid values:
-   * - **true**: The image has been scanned.
-   * - **false**: The image has not been scanned.
+   * - **true**: Scanned.
+   * - **false**: Not scanned.
    * 
    * @example
    * true
    */
   scanned?: boolean;
+  /**
+   * @remarks
+   * The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.
+   * 
+   * @example
+   * LAST_SUCCESSFUL_SCAN_TIME
+   */
+  sortField?: string;
+  /**
+   * @remarks
+   * The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.
+   * 
+   * @example
+   * DESC
+   */
+  sortOrder?: string;
   static names(): { [key: string]: string } {
     return {
       criteria: 'Criteria',
@@ -62,6 +77,8 @@ export class DescribeImageInstancesRequest extends $dara.Model {
       logicalExp: 'LogicalExp',
       pageSize: 'PageSize',
       scanned: 'Scanned',
+      sortField: 'SortField',
+      sortOrder: 'SortOrder',
     };
   }
 
@@ -72,6 +89,8 @@ export class DescribeImageInstancesRequest extends $dara.Model {
       logicalExp: 'string',
       pageSize: 'number',
       scanned: 'boolean',
+      sortField: 'string',
+      sortOrder: 'string',
     };
   }
 

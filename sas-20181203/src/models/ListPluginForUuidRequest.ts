@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginForUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of plugin types.
+   * The list of plug-in types.
    */
   types?: string[];
   /**
    * @remarks
    * The UUID of the server.
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

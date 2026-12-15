@@ -24,8 +24,8 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   /**
    * @remarks
    * Indicates whether a Security Center subscription instance is purchased. Valid values:
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: Yes
+   * - **false**: No
    * 
    * @example
    * true
@@ -33,9 +33,9 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   buySasNew?: boolean;
   /**
    * @remarks
-   * The billing method. Valid values:
-   * * **0**: Subscription
-   * * **1**: Pay-as-you-go
+   * The subscription billing method. Valid values:
+   * * **0**: upfront
+   * * **1**: pay-as-you-go
    * 
    * @example
    * 1
@@ -60,8 +60,8 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   /**
    * @remarks
    * The purchase type of the instance. Valid values:
-   * - **0**: Self-purchased
-   * - **1**: Allocated by multi-account
+   * - **0**: self-purchased
+   * - **1**: multi-account allocation
    * 
    * @example
    * 0
@@ -71,9 +71,9 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
    * @remarks
    * Indicates whether the account is the management account of the resource directory. Valid values:
    * 
-   * - **yes**: Yes.
+   * - **yes**: Yes
    * 
-   * - **no**: No.
+   * - **no**: No
    * 
    * @example
    * no
@@ -89,11 +89,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isMarked?: string;
   /**
    * @remarks
-   * Indicates whether the account is a delegated administrator account for Security Center. Valid values:
+   * Indicates whether the account is a delegated administrator account of Security Center. Valid values:
    * 
-   * - **yes**: Yes.
+   * - **yes**: Yes
    * 
-   * - **no**: No.
+   * - **no**: No
    * 
    * @example
    * no
@@ -101,11 +101,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSasDaAccount?: string;
   /**
    * @remarks
-   * Indicates whether the account is a management account for Cloud Threat Detection and Response (CTDR). Valid values:
+   * Indicates whether the account is a management account of Cloud Threat Detection and Response (CTDR). Valid values:
    * 
-   * - **yes**: Yes.
+   * - **yes**: Yes
    * 
-   * - **no**: No.
+   * - **no**: No
    * 
    * @example
    * no
@@ -113,11 +113,11 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSiemControlAccount?: string;
   /**
    * @remarks
-   * Indicates whether the account is a delegated administrator account for Cloud Threat Detection and Response (CTDR). Valid values:
+   * Indicates whether the account is a delegated administrator account of Cloud Threat Detection and Response (CTDR). Valid values:
    * 
-   * - **yes**: Yes.
+   * - **yes**: Yes
    * 
-   * - **no**: No.
+   * - **no**: No
    * 
    * @example
    * no
@@ -125,9 +125,9 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   isSiemDaAccount?: string;
   /**
    * @remarks
-   * The status of the pay-as-you-go module switch. Valid values:
-   * - **0**: Disabled
-   * - **1**: Enabled
+   * The switch status of the pay-as-you-go module. Valid values:
+   * - **0**: disabled
+   * - **1**: enabled
    * 
    * @example
    * 1
@@ -135,17 +135,25 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
   postBasicService?: number;
   /**
    * @remarks
-   * The status of the pay-as-you-go module switch, in JSON string format. Valid values:
+   * The ID of the pay-as-you-go instance.
+   * 
+   * @example
+   * postpay-sas-xxx
+   */
+  postPaidInstanceId?: string;
+  /**
+   * @remarks
+   * The switch status of the pay-as-you-go modules. The value is a JSON string. Valid values:
    * - Key:
-   *   - **VUL**: Vulnerability fixing module
+   *   - **VUL**: vulnerability fixing module
    *   - **CSPM**: Cloud Security Posture Management (CSPM) module
-   *   - **AGENTLESS**: Agentless detection module
+   *   - **AGENTLESS**: agentless detection module
    *   - **SERVERLESS**: Serverless asset module
    *   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
-   *   - **RASP**: Runtime Application Self-Protection (RASP) module
-   *   - **SDK**: Malicious file detection SDK module
-   *   - **POST_HOST**: Host and container security module
-   * - Value: **0** indicates disabled. **1** indicates enabled.
+   *   - **RASP**: application protection module
+   *   - **SDK**: malicious file detection SDK module
+   *   - **POST_HOST**: host and container security module
+   * - Value: A value of 0 indicates that the module is disabled, and a value of 1 indicates that the module is enabled.
    * 
    * @example
    * {\"VUL\":0}
@@ -188,6 +196,7 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
       isSiemControlAccount: 'IsSiemControlAccount',
       isSiemDaAccount: 'IsSiemDaAccount',
       postBasicService: 'PostBasicService',
+      postPaidInstanceId: 'PostPaidInstanceId',
       postPayModuleSwitch: 'PostPayModuleSwitch',
       saleInstance: 'SaleInstance',
       sasVersion: 'SasVersion',
@@ -209,6 +218,7 @@ export class ListAccountsInResourceDirectoryResponseBodyAccounts extends $dara.M
       isSiemControlAccount: 'string',
       isSiemDaAccount: 'string',
       postBasicService: 'number',
+      postPaidInstanceId: 'string',
       postPayModuleSwitch: 'string',
       saleInstance: 'string',
       sasVersion: 'string',
@@ -232,7 +242,7 @@ export class ListAccountsInResourceDirectoryResponseBody extends $dara.Model {
   accounts?: ListAccountsInResourceDirectoryResponseBodyAccounts[];
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * B7A839E8-70AE-591D-8D9E-C5419A2240DB

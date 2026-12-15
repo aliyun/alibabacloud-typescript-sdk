@@ -55,12 +55,12 @@ export class GetConsoleFuncGrayStatusResponseBodyDataExcludeApiList extends $dar
 export class GetConsoleFuncGrayStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of unmatched APIs.
+   * The list of APIs that are not hit.
    */
   excludeApiList?: GetConsoleFuncGrayStatusResponseBodyDataExcludeApiList[];
   /**
    * @remarks
-   * Indicates whether the grayscale release is hit.
+   * Indicates whether the canary release is hit.
    * 
    * @example
    * true
@@ -95,7 +95,7 @@ export class GetConsoleFuncGrayStatusResponseBodyData extends $dara.Model {
 export class GetConsoleFuncGrayStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   data?: GetConsoleFuncGrayStatusResponseBodyData;
   /**

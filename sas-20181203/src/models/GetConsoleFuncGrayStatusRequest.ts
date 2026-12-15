@@ -13,19 +13,29 @@ export class GetConsoleFuncGrayStatusRequest extends $dara.Model {
   condition?: string;
   /**
    * @remarks
-   * Sets the language for requests and responses. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response messages. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       condition: 'Condition',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -33,6 +43,7 @@ export class GetConsoleFuncGrayStatusRequest extends $dara.Model {
     return {
       condition: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 
