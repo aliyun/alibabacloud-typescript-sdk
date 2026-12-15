@@ -29,7 +29,7 @@ export class GetAbnormalEventsCountRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The severity level of the abnormal event.
+   * The level of the anomaly events.
    * 
    * @example
    * potential
@@ -37,7 +37,7 @@ export class GetAbnormalEventsCountRequest extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * The namespace of the pod.
+   * The namespace where the pod resides.
    * 
    * @example
    * default
@@ -53,7 +53,7 @@ export class GetAbnormalEventsCountRequest extends $dara.Model {
   pod?: string;
   /**
    * @remarks
-   * Specifies whether to display abnormal events of the pod.
+   * Specifies whether to display anomaly events for pods.
    * 
    * @example
    * 1

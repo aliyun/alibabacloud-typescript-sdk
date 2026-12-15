@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAifgUrlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The URL for diagnostic details.
+   * The URL of the diagnostic details.
    * 
    * @example
    * /diagnose/detail/qe3Z34sa
@@ -43,12 +43,12 @@ export class GetAifgUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: GetAifgUrlResponseBodyData;
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * success

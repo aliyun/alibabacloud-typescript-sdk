@@ -8,7 +8,7 @@ export class DeleteAgentConfigResponseBodyData extends $dara.Model {
    * The task ID.
    * 
    * @example
-   * The ID of the currently running task
+   * The ID of the currently executing task
    */
   taskId?: string;
   static names(): { [key: string]: string } {
@@ -36,8 +36,8 @@ export class DeleteAgentConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success`: Authorization succeeded.
-   * - Other status codes indicate that authorization failed. If authorization failed, check the `message` field for detailed error messages.
+   * - If `code == Success`, the authorization succeeded.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * SysomOpenAPI.ServerError

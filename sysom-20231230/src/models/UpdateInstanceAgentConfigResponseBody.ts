@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateInstanceAgentConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The task ID.
-   * 
-   * You can use this task ID to call the GetAgentTask operation to check the task execution status.
+   * The task ID. You can call the GetAgentTask operation with this task ID to check the execution status of the task.
    * 
    * @example
    * bbe94a98-4192-4172-b856-95777e0a55d7
@@ -56,7 +54,7 @@ export class UpdateInstanceAgentConfigResponseBody extends $dara.Model {
    * 
    * @example
    * Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-   * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \\"56dae746-ef55-4f77-8373-cb3594c41457\\" \\"[\\"93811\\"]\\"!
+   * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \"56dae746-ef55-4f77-8373-cb3594c41457\" \"[\"93811\"]\"!
    */
   message?: string;
   /**

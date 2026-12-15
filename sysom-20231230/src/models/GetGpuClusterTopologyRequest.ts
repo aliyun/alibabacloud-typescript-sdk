@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGpuClusterTopologyRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the channel. Used to view the collective communication topology and the topology relationships of a specified channel ID under a specified communication group, such as the communication, tree, or ring topology among ranks within a communication group. This parameter must be used together with communication_id and topo_type. You can call the GetGpuClusterArgsOptions operation with the channel filter parameter to obtain the list of channel_id values under a specified communication_id.
+   * The ID of the channel. This parameter is used to view the collective communication topology for a specified channel ID under a communication group, such as the tree or ring communication topology among ranks within a communication group. This parameter must be used together with communication_id and topo_type. ⚠️ You can use the channel filter parameter in the GetGpuClusterArgsOptions operation to obtain the list of channel IDs under a specified communication ID.
    * 
    * @example
    * communicationId =0x412523235123
@@ -25,7 +25,7 @@ export class GetGpuClusterTopologyRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The ID of the communication group. Used to view the collective communication topology and the topology relationships of a specified communication group ID, such as the communication, tree, or ring topology among ranks within a communication group. This parameter must be used together with channel_id and topo_type. You can call the GetGpuClusterArgsOptions operation with the communication filter type to obtain the list of communication_id values.
+   * The ID of the communication group. This parameter is used to view the collective communication topology, such as the tree or ring communication topology among ranks within a specific communication group. This parameter must be used together with channel_id and topo_type. ⚠️ You can call the GetGpuClusterArgsOptions operation with the communication filter type to obtain the list of communication IDs.
    * 
    * @example
    * communicationId =0x412523235123
@@ -51,7 +51,7 @@ export class GetGpuClusterTopologyRequest extends $dara.Model {
   podList?: any;
   /**
    * @remarks
-   * The query timestamp. Default value: the current time. The timestamp must be accurate to seconds.
+   * The timestamp for the query. Default value: the current time. The timestamp must be accurate to seconds.
    * 
    * @example
    * 1709740800
@@ -67,7 +67,7 @@ export class GetGpuClusterTopologyRequest extends $dara.Model {
   taskIdList?: any;
   /**
    * @remarks
-   * The topology type. Used to view the collective communication topology and the topology relationships of a specified topology type under a specified communication group and channel ID, such as the communication, tree, or ring topology among ranks within a communication group. This parameter must be used together with communication_id and channel_id. You can call the GetGpuClusterArgsOptions operation with the topoType filter parameter to obtain the list of topo_type values under a specified communication_id and channel_id.
+   * The type of the topology. This parameter is used to view the collective communication topology for a specified topology type under a communication group and channel ID, such as the tree or ring communication topology among ranks within a communication group. This parameter must be used together with communication_id and channel_id. ⚠️ You can use the topoType filter parameter in the GetGpuClusterArgsOptions operation to obtain the list of topology types for a specified communication ID and channel ID.
    * 
    * @example
    * communicationId =0x412523235123

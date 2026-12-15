@@ -13,10 +13,10 @@ export class GetAIQueryResultResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data. The data volume can be large.
+   * The returned results. The data volume is large.
    * 
    * @example
-   * {\\"task_id\\": \\"y4ba8uRV\\"}
+   * {\"task_id\": \"y4ba8uRV\"}
    */
   data?: string;
   /**
@@ -25,7 +25,7 @@ export class GetAIQueryResultResponseBody extends $dara.Model {
    * 
    * @example
    * Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-   * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \\"56dae746-ef55-4f77-8373-cb3594c41457\\" \\"[\\"93811\\"]\\"!
+   * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \"56dae746-ef55-4f77-8373-cb3594c41457\" \"[\"93811\"]\"!
    */
   message?: string;
   /**

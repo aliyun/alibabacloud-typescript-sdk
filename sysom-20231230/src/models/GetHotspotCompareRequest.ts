@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotspotCompareRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time 1.
+   * The first end time.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   beg1End?: number;
   /**
    * @remarks
-   * The start time 1.
+   * The first start time.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   beg1Start?: number;
   /**
    * @remarks
-   * The end time 2.
+   * The second end time.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   beg2End?: number;
   /**
    * @remarks
-   * The start time 2.
+   * The second start time.
    * 
    * This parameter is required.
    * 
@@ -53,7 +53,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   hotType?: string;
   /**
    * @remarks
-   * The instance 1.
+   * The first instance.
    * 
    * This parameter is required.
    * 
@@ -63,7 +63,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   instance1?: string;
   /**
    * @remarks
-   * The instance 2.
+   * The second instance.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class GetHotspotCompareRequest extends $dara.Model {
   instance2?: string;
   /**
    * @remarks
-   * The process of instance 1.
+   * The process of the first instance.
    * 
    * @example
    * 0
@@ -81,10 +81,10 @@ export class GetHotspotCompareRequest extends $dara.Model {
   pid1?: number;
   /**
    * @remarks
-   * The process of instance 2.
+   * The process of the second instance.
    * 
    * @example
-   * i-2zei55fwj8nnu31h3z46
+   * 12345
    */
   pid2?: number;
   /**

@@ -89,7 +89,7 @@ export class GetVmcoreDiagnosisTaskResponseBodyData extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * bbe94a98-4192-4172-b856-95777e0a55d7
@@ -97,7 +97,7 @@ export class GetVmcoreDiagnosisTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task status.
+   * The status of the task.
    * 
    * @example
    * running
@@ -105,7 +105,7 @@ export class GetVmcoreDiagnosisTaskResponseBodyData extends $dara.Model {
   taskStatus?: string;
   /**
    * @remarks
-   * The task type.
+   * The type of the task.
    * 
    * @example
    * vmcore
@@ -113,7 +113,7 @@ export class GetVmcoreDiagnosisTaskResponseBodyData extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The download links for files related to the task.
+   * The download links for the related files attached to the task.
    */
   urls?: GetVmcoreDiagnosisTaskResponseBodyDataUrls;
   static names(): { [key: string]: string } {
@@ -156,8 +156,8 @@ export class GetVmcoreDiagnosisTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -165,7 +165,7 @@ export class GetVmcoreDiagnosisTaskResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    */
   data?: GetVmcoreDiagnosisTaskResponseBodyData;
   /**

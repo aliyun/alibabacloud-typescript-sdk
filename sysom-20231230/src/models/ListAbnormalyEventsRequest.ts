@@ -13,7 +13,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
   cluster?: string;
   /**
    * @remarks
-   * The current page number. This field exists when pagination is used.
+   * The current page number. This parameter is required when pagination is used.
    * 
    * @example
    * 1
@@ -32,7 +32,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
    * The name of the anomaly event.
    * 
    * @example
-   * Node root filesystem usage check
+   * Node root file system usage check
    */
   event?: string;
   /**
@@ -53,7 +53,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
   level?: string;
   /**
    * @remarks
-   * The namespace of the pod.
+   * The namespace of the Pod.
    * 
    * @example
    * default
@@ -61,7 +61,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 5. Valid values: 1 to 100.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 5.
    * 
    * @example
    * 10
@@ -69,7 +69,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The pod name.
+   * The Pod name.
    * 
    * @example
    * test-pod
@@ -77,7 +77,7 @@ export class ListAbnormalyEventsRequest extends $dara.Model {
   pod?: string;
   /**
    * @remarks
-   * Specifies whether to display anomaly events of the pod.
+   * Specifies whether to display the anomaly events of the Pod.
    * 
    * @example
    * 1

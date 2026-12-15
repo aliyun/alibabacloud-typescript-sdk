@@ -5,9 +5,33 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotspotPidListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of field names.
+   * The name of the pod to query.
+   * 
+   * @example
+   * sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+   */
+  cgroup?: string;
+  /**
+   * @remarks
+   * The list of column names.
    */
   columns?: string[];
+  /**
+   * @remarks
+   * The scope of the pod query.
+   * 
+   * @example
+   * all
+   */
+  podScope?: string;
+  /**
+   * @remarks
+   * The name of the table to query.
+   * 
+   * @example
+   * prof_atp_java
+   */
+  table?: string;
   /**
    * @remarks
    * The list of process information.
@@ -15,14 +39,20 @@ export class GetHotspotPidListResponseBodyData extends $dara.Model {
   values?: string[][];
   static names(): { [key: string]: string } {
     return {
+      cgroup: 'cgroup',
       columns: 'columns',
+      podScope: 'podScope',
+      table: 'table',
       values: 'values',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      cgroup: 'string',
       columns: { 'type': 'array', 'itemType': 'string' },
+      podScope: 'string',
+      table: 'string',
       values: { 'type': 'array', 'itemType': { 'type': 'array', 'itemType': 'string' } },
     };
   }

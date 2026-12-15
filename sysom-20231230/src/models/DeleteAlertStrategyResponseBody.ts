@@ -6,8 +6,8 @@ export class DeleteAlertStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization was successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault.
    * 
    * @example
    * Success
@@ -15,7 +15,7 @@ export class DeleteAlertStrategyResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    * 
    * @example
    * {
@@ -23,7 +23,7 @@ export class DeleteAlertStrategyResponseBody extends $dara.Model {
    *     "name": "test",
    *     "strategy": {
    *       "items": [
-   *         "Node CPU usage detection"
+   *         "Node CPU utilization detection"
    *       ],
    *       "clusters": [
    *         "1"
@@ -40,7 +40,7 @@ export class DeleteAlertStrategyResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error information of the request.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * success

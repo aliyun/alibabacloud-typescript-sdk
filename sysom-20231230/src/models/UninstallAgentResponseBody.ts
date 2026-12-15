@@ -44,8 +44,8 @@ export class UninstallAgentResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If `code == Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization succeeded.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field to obtain the detailed error information.
    * 
    * @example
    * Success
@@ -53,14 +53,14 @@ export class UninstallAgentResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: UninstallAgentResponseBodyData;
   /**
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the current execution turn. The time is in the ISO 8601 format.
+   * The time when the current execution turn was created. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:00:00+08:00
@@ -13,7 +13,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
   createdAt?: string;
   /**
    * @remarks
-   * The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+   * The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
    * 
    * @example
    * 2026-09-09T09:03:00+08:00
@@ -37,7 +37,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
   outputTokens?: number;
   /**
    * @remarks
-   * The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+   * The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
    * 
    * @example
    * iso-boot-validation
@@ -45,7 +45,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
   pendingInputId?: string;
   /**
    * @remarks
-   * The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+   * The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
    * 
    * @example
    * running
@@ -53,7 +53,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
   status?: string;
   /**
    * @remarks
-   * The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+   * The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
    * 
    * @example
    * t001
@@ -61,7 +61,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
   turnId?: string;
   /**
    * @remarks
-   * The last update time of the current execution turn. The time is in the ISO 8601 format.
+   * The time when the current execution turn was last updated. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:02:00+08:00
@@ -105,7 +105,7 @@ export class UpdateCopilotSessionResponseBodyDataActiveTurn extends $dara.Model 
 export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the current execution turn. The time is in the ISO 8601 format.
+   * The time when the current execution turn was created. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:00:00+08:00
@@ -113,7 +113,7 @@ export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+   * The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
    * 
    * @example
    * 2026-09-09T09:03:00+08:00
@@ -137,7 +137,7 @@ export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   outputTokens?: number;
   /**
    * @remarks
-   * The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+   * The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
    * 
    * @example
    * iso-boot-validation
@@ -145,7 +145,7 @@ export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   pendingInputId?: string;
   /**
    * @remarks
-   * The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+   * The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
    * 
    * @example
    * running
@@ -153,7 +153,7 @@ export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+   * The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
    * 
    * @example
    * t001
@@ -161,7 +161,7 @@ export class UpdateCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   turnId?: string;
   /**
    * @remarks
-   * The last update time of the current execution turn. The time is in the ISO 8601 format.
+   * The time when the current execution turn was last updated. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:02:00+08:00
@@ -221,7 +221,7 @@ export class UpdateCopilotSessionResponseBodyDataScheduledTask extends $dara.Mod
   scheduledAt?: string;
   /**
    * @remarks
-   * The time when Copilot starts processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
+   * The time when Copilot started processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
    * 
    * @example
    * 2026-09-09T01:00:03+00:00
@@ -290,7 +290,7 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
   activeTurn?: UpdateCopilotSessionResponseBodyDataActiveTurn;
   /**
    * @remarks
-   * The creation time of the session. The time is in the ISO 8601 format.
+   * The time when the session was created. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:00:00+08:00
@@ -314,12 +314,12 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
    * The session title.
    * 
    * @example
-   * Troubleshoot CPU load
+   * CPU load troubleshooting
    */
   name?: string;
   /**
    * @remarks
-   * The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+   * The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
    */
   scheduledTask?: UpdateCopilotSessionResponseBodyDataScheduledTask;
   /**
@@ -332,7 +332,7 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The source of the session creation. Valid values: openapi (proactive call), cron (scheduled task), im_dingtalk (DingTalk), im_feishu (Lark), and alert (alert). This is determined by the server, and subsequent follow-up questions do not change the source.
+   * The source from which the session was created. Valid values: openapi: active call; cron: scheduled task; im_dingtalk: DingTalk; im_feishu: Lark; alert: alert. This value is determined by the server and is not changed by subsequent follow-up questions.
    * 
    * @example
    * openapi
@@ -340,7 +340,7 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
   sessionType?: string;
   /**
    * @remarks
-   * The session status. Valid values: active (not archived) and archived (archived). This field does not indicate whether the execution has ended.
+   * The session status. Valid values: active: not archived; archived: archived. This field does not indicate whether the execution has ended.
    * 
    * @example
    * active
@@ -348,7 +348,7 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The last update time of the session. The time is in the ISO 8601 format.
+   * The time when the session was last updated. The time is in the ISO 8601 format.
    * 
    * @example
    * 2026-09-09T09:02:00+08:00
@@ -405,7 +405,7 @@ export class UpdateCopilotSessionResponseBodyData extends $dara.Model {
 export class UpdateCopilotSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+   * The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.
    * 
    * @example
    * Success
@@ -418,7 +418,7 @@ export class UpdateCopilotSessionResponseBody extends $dara.Model {
   data?: UpdateCopilotSessionResponseBodyData;
   /**
    * @remarks
-   * The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
+   * The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
    * 
    * @example
    * Service temporarily unavailable
@@ -426,7 +426,7 @@ export class UpdateCopilotSessionResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. It can be used for end-to-end diagnostics.
+   * The request ID. You can use this ID for end-to-end diagnostics.
    * 
    * @example
    * 5BC79EF5-798B-5499-9683-4E14EBBBF712

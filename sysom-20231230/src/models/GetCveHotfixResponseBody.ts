@@ -13,7 +13,7 @@ export class GetCveHotfixResponseBodyDataHotfixPackages extends $dara.Model {
   arch?: string;
   /**
    * @remarks
-   * The distribution. The value is null if the distribution is not registered.
+   * The distribution. This value is null if the distribution is not registered.
    * 
    * @example
    * alinux3
@@ -24,7 +24,7 @@ export class GetCveHotfixResponseBodyDataHotfixPackages extends $dara.Model {
   distro?: string;
   /**
    * @remarks
-   * The adapted full kernel version.
+   * The compatible full kernel version.
    * 
    * @example
    * 5.10.134-18.al8.x86_64
@@ -92,7 +92,7 @@ export class GetCveHotfixResponseBodyDataHotfix extends $dara.Model {
   moduleName?: string;
   /**
    * @remarks
-   * The list of published packages that meet the kernel conditions.
+   * The list of published packages that meet the kernel requirements.
    */
   packages?: GetCveHotfixResponseBodyDataHotfixPackages[];
   /**
@@ -183,7 +183,7 @@ export class GetCveHotfixResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * - If `code == Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAlertStrategyRequestStrategy extends $dara.Model {
   /**
    * @remarks
-   * The list of clusters that receive alerts.
+   * The collection of clusters that receive alerts.
    */
   clusters?: string[];
   /**
@@ -15,12 +15,12 @@ export class CreateAlertStrategyRequestStrategy extends $dara.Model {
   destinations?: number[];
   /**
    * @remarks
-   * The list of exception items that receive alerts.
+   * The collection of anomaly metrics that trigger alerts.
    */
   items?: string[];
   /**
    * @remarks
-   * The list of alert levels.
+   * The collection of alert levels.
    */
   levels?: string[];
   static names(): { [key: string]: string } {
@@ -80,7 +80,7 @@ export class CreateAlertStrategyRequest extends $dara.Model {
   k8sLabel?: boolean;
   /**
    * @remarks
-   * The alert policy name.
+   * The Policy Name of the alerting policy.
    * 
    * This parameter is required.
    * 

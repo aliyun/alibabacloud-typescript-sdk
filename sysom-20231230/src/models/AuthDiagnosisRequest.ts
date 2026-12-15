@@ -47,17 +47,17 @@ export class AuthDiagnosisRequestInstances extends $dara.Model {
 export class AuthDiagnosisRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable automatic creation of the service-linked role.
+   * Specifies whether to automatically create the service-linked role.
    */
   autoCreateRole?: boolean;
   /**
    * @remarks
-   * Specifies whether to automatically install the latest version of the agent if it is not already installed.
+   * Specifies whether to automatically install the latest version of the agent if the agent is not installed.
    */
   autoInstallAgent?: boolean;
   /**
    * @remarks
-   * The list of instances authorized for diagnostics.
+   * The list of instances to authorize for diagnosis.
    */
   instances?: AuthDiagnosisRequestInstances[];
   static names(): { [key: string]: string } {

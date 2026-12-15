@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPluginsInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number for paginated queries. This field indicates the current page.
+   * The current page number. This field is available when page number-based pagination is used.
    * 
    * @example
    * 5
@@ -29,7 +29,7 @@ export class ListPluginsInstancesRequest extends $dara.Model {
   instanceTag?: string;
   /**
    * @remarks
-   * Filters instances by plug-in installation status.
+   * Filters instances by the plugin installation status.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class ListPluginsInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Specifies the agent ID to filter the instance list for the specified agent.
+   * Filters instances by the specified agent.
    * 
    * This parameter is required.
    * 

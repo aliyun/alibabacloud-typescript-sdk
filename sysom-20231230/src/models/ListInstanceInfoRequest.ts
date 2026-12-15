@@ -29,7 +29,7 @@ export class ListInstanceInfoRequest extends $dara.Model {
   managedType?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of results per page.
    * 
    * @example
    * 10

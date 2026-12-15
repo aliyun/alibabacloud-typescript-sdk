@@ -45,7 +45,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessagesContent extends $
 export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Model {
   /**
    * @remarks
-   * The human-readable content summary of the event. To restore the complete interactive interface, use the original event in metadata.
+   * The human-readable content summary of the event. To restore the complete interactive interface, use the original event in the metadata.
    */
   content?: ListCopilotSessionMessagesResponseBodyDataMessagesContent[];
   /**
@@ -66,7 +66,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
   eventId?: string;
   /**
    * @remarks
-   * Currently, an empty string is returned. This field is not used to determine whether the execution has finished.
+   * Currently returns an empty string. Do not use this field to determine whether the execution has finished.
    * 
    * @example
    * ""
@@ -82,7 +82,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
   id?: string;
   /**
    * @remarks
-   * The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for further JSON string parsing.
+   * The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for additional JSON string parsing.
    * 
    * @example
    * {"type":"TEXT_MESSAGE_CONTENT","messageId":"m001","delta":"Checking."}
@@ -90,7 +90,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
   metadata?: any;
   /**
    * @remarks
-   * Currently, an empty string is returned. This field is not used to identify the event type.
+   * Currently returns an empty string. Do not use this field to identify the event type.
    * 
    * @example
    * ""
@@ -98,7 +98,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
   name?: string;
   /**
    * @remarks
-   * The role in the original event. An empty string is returned if the event does not contain a role.
+   * The role in the original event. Returns an empty string if the event does not contain a role.
    * 
    * @example
    * user
@@ -106,7 +106,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
   role?: string;
   /**
    * @remarks
-   * The ID of the associated execution. This field is empty if there is no associated execution.
+   * The ID of the associated turn. This field is empty if there is no associated turn.
    * 
    * @example
    * t001
@@ -165,7 +165,7 @@ export class ListCopilotSessionMessagesResponseBodyDataMessages extends $dara.Mo
 export class ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask extends $dara.Model {
   /**
    * @remarks
-   * The ID of this scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.
+   * The ID of this scheduled execution. Multiple triggers of the same scheduled task use different runIds.
    * 
    * @example
    * run-example-001
@@ -173,7 +173,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask exte
   runId?: string;
   /**
    * @remarks
-   * The scheduled trigger time, in ISO 8601 format with time zone. This field is empty if there is no record.
+   * The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.
    * 
    * @example
    * 2026-09-09T01:00:00+00:00
@@ -181,7 +181,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask exte
   scheduledAt?: string;
   /**
    * @remarks
-   * The time when Copilot started processing this schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.
+   * The time when Copilot started processing this scheduled task, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.
    * 
    * @example
    * 2026-09-09T01:00:03+00:00
@@ -245,7 +245,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask exte
 export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Model {
   /**
    * @remarks
-   * The agent identifier in the session summary, which does not represent the current executor. The current executor is subject to activeTurn.agentId.
+   * The agent identifier in the session summary. This does not represent the current executor. The current executor is determined by activeTurn.agentId.
    * 
    * @example
    * sysagent
@@ -261,7 +261,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Mod
   createdAt?: string;
   /**
    * @remarks
-   * The session ID, which is the same as sessionId. We recommend using sessionId to initiate subsequent requests.
+   * The session ID, which is the same as sessionId. Use sessionId to initiate subsequent requests.
    * 
    * @example
    * s001
@@ -277,12 +277,12 @@ export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+   * The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
    */
   scheduledTask?: ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask;
   /**
    * @remarks
-   * The session ID. Use this value when you send follow-up questions, query history, or delete the session.
+   * The session ID. Use this value when sending subsequent questions, querying history, and deleting the session.
    * 
    * @example
    * s001
@@ -296,7 +296,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Mod
    * - im_dingtalk: DingTalk.
    * - im_feishu: Lark.
    * - alert: Alert.
-   * This value is determined by the server and is not changed by follow-up questions.
+   * This value is determined by the server and remains unchanged for subsequent follow-up questions.
    * 
    * @example
    * openapi
@@ -312,7 +312,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Mod
   updatedAt?: string;
   /**
    * @remarks
-   * The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.
+   * The ID of the user to whom the session belongs. This value is determined by the server based on the calling identity and is not used as a parameter for the client to specify the identity.
    * 
    * @example
    * 10001
@@ -361,7 +361,7 @@ export class ListCopilotSessionMessagesResponseBodyDataSession extends $dara.Mod
 export class ListCopilotSessionMessagesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a round of execution has finished.
+   * The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a turn of execution has finished.
    * 
    * @example
    * 12
@@ -369,7 +369,7 @@ export class ListCopilotSessionMessagesResponseBodyData extends $dara.Model {
   cursor?: string;
   /**
    * @remarks
-   * Indicates whether there are subsequent historical events. Valid values:
+   * Indicates whether there are more historical events. Valid values:
    * - true: Yes.
    * - false: No.
    */
@@ -384,12 +384,12 @@ export class ListCopilotSessionMessagesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The history event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a chunk of text or a tool calling (invoke) event.
+   * The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a text chunk or a fragment used to invoke a tool.
    */
   messages?: ListCopilotSessionMessagesResponseBodyDataMessages[];
   /**
    * @remarks
-   * The token for the next page. Pass this value back as is in the next request. An empty value indicates that there is no next page.
+   * The token for the next page. Pass this value back as-is in the next request. An empty value indicates that there are no more pages.
    * 
    * @example
    * 50
@@ -397,7 +397,7 @@ export class ListCopilotSessionMessagesResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The session summary of the current user. This object does not contain the active execution summary. To query the execution status, call GetCopilotSession.
+   * The session summary of the current user. This object does not contain the active turn summary. To query the execution status, call GetCopilotSession.
    */
   session?: ListCopilotSessionMessagesResponseBodyDataSession;
   static names(): { [key: string]: string } {
@@ -440,7 +440,7 @@ export class ListCopilotSessionMessagesResponseBodyData extends $dara.Model {
 export class ListCopilotSessionMessagesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+   * The returned status code. A value of Success indicates that the request was successful. Other values indicate that the request failed.
    * 
    * @example
    * Success
@@ -453,7 +453,7 @@ export class ListCopilotSessionMessagesResponseBody extends $dara.Model {
   data?: ListCopilotSessionMessagesResponseBodyData;
   /**
    * @remarks
-   * A field retained for historical compatibility, which may be omitted. Use data.maxResults instead.
+   * A backward-compatible field that may be omitted. Use data.maxResults instead.
    * 
    * @example
    * 50
@@ -461,7 +461,7 @@ export class ListCopilotSessionMessagesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
+   * The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
    * 
    * @example
    * Service temporarily unavailable

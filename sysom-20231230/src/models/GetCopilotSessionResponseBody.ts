@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   /**
    * @remarks
-   * The time when the execution turn was created, in ISO 8601 format.
+   * The creation time of the current execution turn, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:01:00Z
@@ -13,7 +13,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.
+   * The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.
    * 
    * @example
    * 2026-09-09T01:03:00Z
@@ -21,7 +21,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The cumulative number of input tokens in this execution turn.
+   * The cumulative number of input tokens for the current turn.
    * 
    * @example
    * 1200
@@ -29,7 +29,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   inputTokens?: number;
   /**
    * @remarks
-   * The cumulative number of output tokens in this execution turn.
+   * The cumulative number of output tokens for the current turn.
    * 
    * @example
    * 80
@@ -37,7 +37,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   outputTokens?: number;
   /**
    * @remarks
-   * The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.
+   * The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.
    * 
    * @example
    * iso-boot-validation
@@ -53,7 +53,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.
+   * The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.
    * 
    * @example
    * e499819f351242dba59ab8af31bc8b0f
@@ -61,7 +61,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
   turnId?: string;
   /**
    * @remarks
-   * The time when the execution turn was last updated, in ISO 8601 format.
+   * The last update time of the current execution turn, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:02:00Z
@@ -105,7 +105,7 @@ export class GetCopilotSessionResponseBodyDataActiveTurn extends $dara.Model {
 export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   /**
    * @remarks
-   * The time when the execution turn was created, in ISO 8601 format.
+   * The creation time of the current execution turn, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:01:00Z
@@ -113,7 +113,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The time when the execution turn ended, in ISO 8601 format. This field is empty if the execution has not ended.
+   * The end time of the current execution turn, in ISO 8601 format. This field is empty if the turn has not finished.
    * 
    * @example
    * 2026-09-09T01:03:00Z
@@ -121,7 +121,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The cumulative number of input tokens in this execution turn.
+   * The cumulative number of input tokens for the current turn.
    * 
    * @example
    * 1200
@@ -129,7 +129,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   inputTokens?: number;
   /**
    * @remarks
-   * The cumulative number of output tokens in this execution turn.
+   * The cumulative number of output tokens for the current turn.
    * 
    * @example
    * 80
@@ -137,7 +137,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   outputTokens?: number;
   /**
    * @remarks
-   * The ID of the form that is waiting for user input. It is used when you submit user input. This field is empty if no form needs to be filled out.
+   * The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty if there is no form to be filled.
    * 
    * @example
    * iso-boot-validation
@@ -153,7 +153,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The ID of the execution turn. It is used when you submit user input, reconnect, or stop the execution.
+   * The ID of the current execution turn. It is used when submitting user input, reconnecting, or stopping execution.
    * 
    * @example
    * e499819f351242dba59ab8af31bc8b0f
@@ -161,7 +161,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
   turnId?: string;
   /**
    * @remarks
-   * The time when the execution turn was last updated, in ISO 8601 format.
+   * The last update time of the current execution turn, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:02:00Z
@@ -205,7 +205,7 @@ export class GetCopilotSessionResponseBodyDataLastTurn extends $dara.Model {
 export class GetCopilotSessionResponseBodyDataScheduledTask extends $dara.Model {
   /**
    * @remarks
-   * The ID of this scheduled execution. It is used to associate with the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.
+   * The ID of this scheduled execution, which is used to associate the scheduled execution record. Multiple triggers of the same scheduled task use different runIds.
    * 
    * @example
    * run-example-001
@@ -213,7 +213,7 @@ export class GetCopilotSessionResponseBodyDataScheduledTask extends $dara.Model 
   runId?: string;
   /**
    * @remarks
-   * The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.
+   * The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.
    * 
    * @example
    * 2026-09-09T01:00:00+00:00
@@ -221,7 +221,7 @@ export class GetCopilotSessionResponseBodyDataScheduledTask extends $dara.Model 
   scheduledAt?: string;
   /**
    * @remarks
-   * The time when the processing of this schedule started, in ISO 8601 format with a time zone.
+   * The time when the processing of this schedule starts, in ISO 8601 format with a time zone.
    * 
    * @example
    * 2026-09-09T01:00:03+00:00
@@ -237,7 +237,7 @@ export class GetCopilotSessionResponseBodyDataScheduledTask extends $dara.Model 
   taskId?: number;
   /**
    * @remarks
-   * The name of the scheduled task when this trigger occurred. Subsequent changes to the task name do not change this snapshot.
+   * The name of the scheduled task at the time of this trigger. Subsequent changes to the task name do not affect this snapshot.
    * 
    * @example
    * Daily inspection
@@ -290,7 +290,7 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   activeTurn?: GetCopilotSessionResponseBodyDataActiveTurn;
   /**
    * @remarks
-   * The time when the session was created, in ISO 8601 format.
+   * The creation time of the session, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:00:00Z
@@ -306,7 +306,7 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   cursor?: string;
   /**
    * @remarks
-   * The information about the most recent execution turn.
+   * The information of the most recent execution.
    */
   lastTurn?: GetCopilotSessionResponseBodyDataLastTurn;
   /**
@@ -319,7 +319,7 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The snapshot information captured when the scheduled task was triggered.
+   * The snapshot information when the scheduled task is triggered.
    */
   scheduledTask?: GetCopilotSessionResponseBodyDataScheduledTask;
   /**
@@ -333,11 +333,11 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The session source. Valid values:
-   * - openapi: API call.
-   * - cron: Scheduled task.
-   * - im_dingtalk: DingTalk.
-   * - im_feishu: Lark.
-   * - alert: Alert.
+   * - openapi: proactive call
+   * - cron: scheduled task
+   * - im_dingtalk: DingTalk
+   * - im_feishu: Lark
+   * - alert: alert
    * 
    * @example
    * openapi
@@ -346,8 +346,8 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The session status. Valid values:
-   * - active: The session is not archived.
-   * - archived: The session is archived.
+   * - active: Not archived.
+   * - archived: Archived.
    * 
    * @example
    * active
@@ -355,7 +355,7 @@ export class GetCopilotSessionResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time when the session was last updated, in ISO 8601 format.
+   * The last update time of the session, in ISO 8601 format.
    * 
    * @example
    * 2026-09-09T01:02:00Z
@@ -426,7 +426,7 @@ export class GetCopilotSessionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
+   * - If code is Success, this field is empty.
    * - Otherwise, this field contains the request error message.
    * 
    * @example
@@ -435,7 +435,7 @@ export class GetCopilotSessionResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. You can use it for end-to-end diagnostics.
+   * The request ID. It can be used for end-to-end diagnostics.
    * 
    * @example
    * 5BC79EF5-798B-5499-9683-4E14EBBBF712

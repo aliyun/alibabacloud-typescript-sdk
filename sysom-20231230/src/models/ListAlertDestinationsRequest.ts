@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertDestinationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number (starting from 1).
+   * The current page number, starting from 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAlertDestinationsRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * The maximum number of records to retrieve in a single request.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class ListAlertDestinationsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries per page.
    * 
    * @example
    * 10

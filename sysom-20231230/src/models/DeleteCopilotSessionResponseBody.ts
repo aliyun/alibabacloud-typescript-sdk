@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCopilotSessionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the session was deleted.
+   * Indicates whether the deletion was successful.
    * 
    * @example
    * true
@@ -45,9 +45,9 @@ export class DeleteCopilotSessionResponseBodyData extends $dara.Model {
 export class DeleteCopilotSessionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
-   * - If `code` is `Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+   * The status code. Valid values:
+   * - `Success`: The authorization is successful.
+   * - Other status codes: The authorization failed. If the authorization fails, check the `message` field for detailed fault information.
    * 
    * @example
    * Success

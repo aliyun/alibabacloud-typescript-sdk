@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster to query. Specify a cluster, such as "cluster1". To query multiple clusters, separate them with commas, such as "cluster1,cluster2,cluster3".
+   * The cluster to query, such as cluster1. To query multiple clusters, separate the cluster IDs with commas, such as cluster1,cluster2,cluster3.
    * 
    * @example
    * "cluster1"
@@ -13,7 +13,7 @@ export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   alarmCluster?: string;
   /**
    * @remarks
-   * The instance ID or container used to filter anomalies.
+   * Filters anomalies by instance ID or container.
    * 
    * @example
    * instance id
@@ -21,7 +21,7 @@ export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   alarmExtInfo?: string;
   /**
    * @remarks
-   * The task to query. Specify a task, such as "task1". To query multiple tasks, separate them with commas, such as "task1,task2,task3".
+   * The task to query, such as task1. To query multiple tasks, separate the task IDs with commas, such as task1,task2,task3.
    * 
    * @example
    * task id
@@ -29,7 +29,7 @@ export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   alarmTask?: string;
   /**
    * @remarks
-   * The specific time or time range to query. Specify a specific time, such as "2025-08-22 18:16:25". To specify a time range, use the "start,end" format, such as "2025-08-22 18:16:25,2025-08-23 18:16:25".
+   * The specific time to query, such as 2025-08-22 18:16:25. To query a time range, use the start,end format, such as 2025-08-22 18:16:25,2025-08-23 18:16:25.
    * 
    * @example
    * "2025-08-22 18:16:25,2025-08-23 18:16:25"
@@ -37,7 +37,7 @@ export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   alarmTime?: string;
   /**
    * @remarks
-   * The anomaly type used to filter results, such as GPU memory access out of bounds or task hang.
+   * The anomaly type used to filter results, such as GPU memory out-of-bounds access or task hang.
    * 
    * @example
    * cuda error
@@ -65,7 +65,7 @@ export class GetGpuClusterListAlarmRecordRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The task status used to filter results. Valid values: blocking, running, exited, and restart.
+   * The task status used to filter results, such as blocking, running, exited, and restart.
    * 
    * @example
    * Running

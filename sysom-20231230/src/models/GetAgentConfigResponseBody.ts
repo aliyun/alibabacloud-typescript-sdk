@@ -61,7 +61,7 @@ export class GetAgentConfigResponseBodyData extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * The type of the configuration.
+   * The configuration type.
    * 
    * @example
    * Custom
@@ -72,7 +72,7 @@ export class GetAgentConfigResponseBodyData extends $dara.Model {
    * The text of the chat content.
    * 
    * @example
-   * The specific content of the copilot reply
+   * The specific content of the Copilot reply
    */
   content?: string;
   /**
@@ -150,7 +150,7 @@ export class GetAgentConfigResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error message of the request.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

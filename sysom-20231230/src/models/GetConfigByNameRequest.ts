@@ -25,7 +25,7 @@ export class GetConfigByNameRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * The entity ID. Default value: "default".
+   * The entity ID. Default value: default.
    * 
    * @example
    * i-bptest
@@ -33,7 +33,7 @@ export class GetConfigByNameRequest extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * Specifies whether to use a global UID.
+   * Specifies whether to use the global UID.
    * 
    * @example
    * false

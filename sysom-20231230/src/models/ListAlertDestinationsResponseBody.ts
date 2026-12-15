@@ -6,8 +6,8 @@ export class ListAlertDestinationsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization was successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If code is Success, the authorization succeeds.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the message field for the detailed fault message.
    * 
    * @example
    * Success
@@ -23,7 +23,7 @@ export class ListAlertDestinationsResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * The maximum number of records to retrieve in a single request.
+   * The maximum number of records to return in a single request.
    * 
    * @example
    * 10
@@ -32,8 +32,8 @@ export class ListAlertDestinationsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - If code is Success, this field is empty.
+   * - Otherwise, this field contains the error information of the request.
    * 
    * @example
    * server error
@@ -57,7 +57,7 @@ export class ListAlertDestinationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The maximum number of records returned by MaxResults for this request.
+   * The maximum number of records returned in the current request.
    * 
    * @example
    * 623

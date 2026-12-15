@@ -21,7 +21,7 @@ export class ListAgentsResponseBodyDataVersions extends $dara.Model {
   installScript?: string;
   /**
    * @remarks
-   * The uninstall script of the component.
+   * The uninstallation script of the component.
    * 
    * @example
    * sysom.sh uninstall
@@ -29,7 +29,7 @@ export class ListAgentsResponseBodyDataVersions extends $dara.Model {
   uninstallScript?: string;
   /**
    * @remarks
-   * The time when the component version was last updated.
+   * The time when the component version was updated.
    * 
    * @example
    * 2024-09-14T20:46:08
@@ -37,7 +37,7 @@ export class ListAgentsResponseBodyDataVersions extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The upgrade script of the component.
+   * The update script of the component.
    * 
    * @example
    * sysom.sh upgrade
@@ -45,7 +45,7 @@ export class ListAgentsResponseBodyDataVersions extends $dara.Model {
   upgradeScript?: string;
   /**
    * @remarks
-   * The version number of the component.
+   * The component version number.
    * 
    * @example
    * 3.4.0-1
@@ -125,8 +125,8 @@ export class ListAgentsResponseBodyData extends $dara.Model {
   supportArch?: string;
   /**
    * @remarks
-   * The type of the component. Valid values:
-   * - Control: control-type component.
+   * The component type. Valid values:
+   * - Control: control component.
    * - AI: AI component.
    * 
    * @example
@@ -135,7 +135,7 @@ export class ListAgentsResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the component was last updated.
+   * The time when the component was updated.
    * 
    * @example
    * 2024-09-14T20:46:08
@@ -196,8 +196,8 @@ export class ListAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -212,7 +212,7 @@ export class ListAgentsResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

@@ -13,12 +13,12 @@ export class StartAIDiffAnalysisRequestTask1 extends $dara.Model {
   analysisId?: string;
   /**
    * @remarks
-   * The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+   * The process IDs of the AI job. You can specify multiple IDs separated by commas.
    */
   pids?: string[];
   /**
    * @remarks
-   * The step end time, calculated based on the selected step number.
+   * The end time of the step, calculated based on the selected step number.
    * 
    * @example
    * 4660551334179.955
@@ -26,7 +26,7 @@ export class StartAIDiffAnalysisRequestTask1 extends $dara.Model {
   stepEnd?: number;
   /**
    * @remarks
-   * The step start time, calculated based on the selected step number.
+   * The start time of the step, calculated based on the selected step number.
    * 
    * @example
    * 4660550379415.497
@@ -75,7 +75,7 @@ export class StartAIDiffAnalysisRequestTask2 extends $dara.Model {
   analysisId?: string;
   /**
    * @remarks
-   * The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+   * The process IDs of the AI job. You can specify multiple IDs separated by commas.
    * 
    * This parameter is required.
    * 
@@ -85,7 +85,7 @@ export class StartAIDiffAnalysisRequestTask2 extends $dara.Model {
   pids?: string[];
   /**
    * @remarks
-   * The step end time, calculated based on the selected step number.
+   * The end time of the step, calculated based on the selected step number.
    * 
    * This parameter is required.
    * 
@@ -95,7 +95,7 @@ export class StartAIDiffAnalysisRequestTask2 extends $dara.Model {
   stepEnd?: number;
   /**
    * @remarks
-   * The step start time, calculated based on the selected step number.
+   * The start time of the step, calculated based on the selected step number.
    * 
    * This parameter is required.
    * 
@@ -151,7 +151,7 @@ export class StartAIDiffAnalysisRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * task2 parameters. Currently, only comparison with the same analysisId and PID is supported
+   * task2 parameters. Currently, only comparisons with the same analysisId and PID are supported
    */
   task2?: StartAIDiffAnalysisRequestTask2;
   static names(): { [key: string]: string } {

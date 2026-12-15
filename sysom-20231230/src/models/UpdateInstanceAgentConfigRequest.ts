@@ -45,7 +45,7 @@ export class UpdateInstanceAgentConfigRequestInstances extends $dara.Model {
 export class UpdateInstanceAgentConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the component whose configuration is to be updated.
+   * The ID of the agent corresponding to the configuration to update.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class UpdateInstanceAgentConfigRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The ID of the component configuration to be applied to the instance.
+   * The ID of the component configuration to apply to the instance.
    * 
    * This parameter is required.
    * 

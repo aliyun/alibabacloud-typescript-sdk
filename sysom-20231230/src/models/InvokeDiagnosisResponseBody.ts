@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InvokeDiagnosisResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic task ID. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnostic result.
+   * The ID of the diagnostic task. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnosis result.
    * 
    * @example
    * ihqhAcrt
@@ -36,8 +36,8 @@ export class InvokeDiagnosisResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
    * 
    * @example
    * Success
@@ -52,7 +52,7 @@ export class InvokeDiagnosisResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error message.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

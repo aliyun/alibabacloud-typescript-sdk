@@ -43,12 +43,12 @@ export class CreateClusterVpcEndpointConnectionResponseBody extends $dara.Model 
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: CreateClusterVpcEndpointConnectionResponseBodyData;
   /**
    * @remarks
-   * The description of the error code. This parameter is empty if no error occurs.
+   * The error message. This parameter is empty if no error occurs.
    * 
    * @example
    * success

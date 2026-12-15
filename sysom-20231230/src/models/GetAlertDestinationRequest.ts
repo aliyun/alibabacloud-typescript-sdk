@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAlertDestinationRequest extends $dara.Model {
   /**
    * @remarks
-   * The alert contact ID.
+   * The ID of the alert contact.
    * 
    * @example
    * 1

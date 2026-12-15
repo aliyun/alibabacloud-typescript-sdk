@@ -31,7 +31,7 @@ export class GetAgentConfigRequest extends $dara.Model {
   configName?: string;
   /**
    * @remarks
-   * The current page number. This parameter is available only when pagination by page number is used.
+   * The current page number when page-based pagination is used.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class GetAgentConfigRequest extends $dara.Model {
   current?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 10.
+   * The number of entries to return per page. Default value: 10.
    * 
    * @example
    * 10

@@ -13,7 +13,7 @@ export class GetServiceFuncStatusResponseBodyDataArgs extends $dara.Model {
   addCmd?: string;
   /**
    * @remarks
-   * The ONCPU tracing switch.
+   * The on-CPU tracing switch.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class GetServiceFuncStatusResponseBodyDataArgs extends $dara.Model {
   locks?: string;
   /**
    * @remarks
-   * The tracing interval.
+   * The tracing cycle.
    * 
    * @example
    * -1
@@ -126,8 +126,8 @@ export class GetServiceFuncStatusResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If `code == Success`, the authorization succeeds.
-   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+   * - If `code == Success`, the authorization succeeded.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -135,13 +135,13 @@ export class GetServiceFuncStatusResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned results.
+   * The returned result.
    */
   data?: GetServiceFuncStatusResponseBodyData;
   /**
    * @remarks
    * The error message.
-   * - If code is Success, this field is empty.
+   * - If `code == Success`, this field is empty.
    * - Otherwise, this field contains the request error message.
    * 
    * @example

@@ -56,8 +56,8 @@ export class GetResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code` is `Success`, the authorization succeeds.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
    * 
    * @example
    * Success
@@ -71,8 +71,8 @@ export class GetResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - If `code` is `Success`, this field is empty.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * result: code=1 msg=(Request failed, status_code != 200)

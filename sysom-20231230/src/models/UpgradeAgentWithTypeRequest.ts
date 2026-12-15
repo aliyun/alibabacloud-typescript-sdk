@@ -59,7 +59,7 @@ export class UpgradeAgentWithTypeRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The version to which the component is updated.
+   * The version of the component to update.
    * 
    * This parameter is required.
    * 
@@ -77,7 +77,7 @@ export class UpgradeAgentWithTypeRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The list of instances on which to update the component.
+   * The list of instances for which you want to update the component.
    * 
    * This parameter is required.
    */

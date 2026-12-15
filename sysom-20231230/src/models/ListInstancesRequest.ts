@@ -8,12 +8,12 @@ export class ListInstancesRequest extends $dara.Model {
    * The cluster ID.
    * 
    * @example
-   * xxxxx
+   * 12345678-abcd-4abc-8def-1234567890ab
    */
   clusterId?: string;
   /**
    * @remarks
-   * The current page number. This field is present when pagination is used.
+   * The current page number for pagination.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListInstancesRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * The ECS instance ID used to filter results.
+   * The ECS instance ID used to filter instances.
    * 
    * @example
    * i-8vbfd3g9vs32sfuvv38h
@@ -37,7 +37,7 @@ export class ListInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters instances by region.
+   * The region used to filter instances.
    * 
    * @example
    * cn-shenzhen
@@ -45,7 +45,7 @@ export class ListInstancesRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * Filters instances by status.
+   * The instance status used to filter instances.
    * 
    * @example
    * Running

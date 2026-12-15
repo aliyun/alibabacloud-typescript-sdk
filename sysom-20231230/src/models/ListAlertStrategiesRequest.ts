@@ -13,7 +13,7 @@ export class ListAlertStrategiesRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * The maximum number of records to return in a single request.
+   * The maximum number of records to return per request.
    * 
    * @example
    * 20
@@ -37,7 +37,7 @@ export class ListAlertStrategiesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10

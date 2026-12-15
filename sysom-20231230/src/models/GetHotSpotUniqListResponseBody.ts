@@ -5,9 +5,33 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotSpotUniqListResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * The name of the queried pod.
+   * 
+   * @example
+   * sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+   */
+  cgroup?: string;
+  /**
+   * @remarks
    * The list of data names.
    */
   columns?: string[];
+  /**
+   * @remarks
+   * The scope of the queried pods.
+   * 
+   * @example
+   * all
+   */
+  podScope?: string;
+  /**
+   * @remarks
+   * The name of the queried table.
+   * 
+   * @example
+   * prof_atp_java
+   */
+  table?: string;
   /**
    * @remarks
    * The list of data values.
@@ -15,14 +39,20 @@ export class GetHotSpotUniqListResponseBodyData extends $dara.Model {
   values?: string[];
   static names(): { [key: string]: string } {
     return {
+      cgroup: 'cgroup',
       columns: 'columns',
+      podScope: 'podScope',
+      table: 'table',
       values: 'values',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      cgroup: 'string',
       columns: { 'type': 'array', 'itemType': 'string' },
+      podScope: 'string',
+      table: 'string',
       values: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -46,8 +76,8 @@ export class GetHotSpotUniqListResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+   * - `code == Success`: The authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -55,12 +85,12 @@ export class GetHotSpotUniqListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetHotSpotUniqListResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The response message.
    * 
    * @example
    * success
@@ -76,9 +106,7 @@ export class GetHotSpotUniqListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * - true: The API call is successful.
-   * - false: The API call failed.
+   * Indicates whether the API call is successful.
    * 
    * @example
    * true

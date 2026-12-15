@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesWithEcsInfoShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number for pagination. This field indicates the current page.
+   * The current page number for pagination.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListInstancesWithEcsInfoShrinkRequest extends $dara.Model {
   healthStatus?: string;
   /**
    * @remarks
-   * Specifies the instance ID to filter the Agent installation status of the specified instance.
+   * Filters the Agent installation status of a specified instance.
    * 
    * @example
    * i-bp118piqcio9tiwgh84b
@@ -37,7 +37,7 @@ export class ListInstancesWithEcsInfoShrinkRequest extends $dara.Model {
   instanceIdName?: string;
   /**
    * @remarks
-   * The name of the component instance.
+   * The instance name.
    * 
    * @example
    * block-load-balancer-hjdm9
@@ -50,7 +50,7 @@ export class ListInstancesWithEcsInfoShrinkRequest extends $dara.Model {
   instanceTagShrink?: string;
   /**
    * @remarks
-   * Filters instances by managed status.
+   * Filters instances by management status.
    * 
    * @example
    * 1

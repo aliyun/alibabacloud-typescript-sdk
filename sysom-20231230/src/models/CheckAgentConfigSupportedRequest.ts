@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckAgentConfigSupportedRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the component to update. You can obtain the component ID from the ListAgents operation.
+   * The ID of the component to update. You can obtain the component ID from ListAgents.
    * 
    * This parameter is required.
    * 
@@ -44,12 +44,12 @@ export class CheckAgentConfigSupportedRequest extends $dara.Model {
    * The configuration content.
    * 
    * @example
-   * {\\"code\\": \\"BABA\\", \\"changeRate\\": \\"-1.434%\\", \\"exchange\\": \\"NYSE\\", \\"price\\": \\"112.690\\", \\"changePrice\\": \\"-$1.640\\", \\"currency\\": \\"USD\\", \\"date\\": \\"2026-06-11T20:01 EDT\\"}
+   * {\"code\": \"BABA\", \"changeRate\": \"-1.434%\", \"exchange\": \"NYSE\", \"price\": \"112.690\", \"changePrice\": \"-$1.640\", \"currency\": \"USD\", \"date\": \"2026-06-11T20:01 EDT\"}
    */
   content?: string;
   /**
    * @remarks
-   * The list of instances. Separate multiple instance IDs with commas (,).
+   * The list of instances. Separate multiple instances with commas (,).
    * 
    * @example
    * i-bp10ktsji8vsbd8gco5i,i-bp1163pp7k7njfggvuqp,i-bp12ytprghv6rwzfgypm

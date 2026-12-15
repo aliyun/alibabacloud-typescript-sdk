@@ -24,7 +24,7 @@ export class ListAifgJobsResponseBodyData extends $dara.Model {
    * The first parameter in the root data.
    * 
    * @example
-   * {\\"key1\\": \\"value1\\"}
+   * {\"key1\": \"value1\"}
    */
   params?: any;
   /**
@@ -61,7 +61,7 @@ export class ListAifgJobsResponseBodyData extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The time when the data was submitted.
+   * The data submission time.
    * 
    * @example
    * 2023-09-01 12:00:00
@@ -69,7 +69,7 @@ export class ListAifgJobsResponseBodyData extends $dara.Model {
   submitTime?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * 123456
@@ -146,7 +146,7 @@ export class ListAifgJobsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Indicates the read position returned by the current call. An empty value indicates that all data has been read.
+   * The position returned by the current call. An empty value indicates that all data has been read.
    * 
    * This parameter is required.
    * 
@@ -156,7 +156,9 @@ export class ListAifgJobsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination cursor. A non-empty value indicates that more data is available.
+   * The pagination cursor.
+   * 
+   * > A non-empty value indicates that more data is available.
    * 
    * @example
    * U+w1wv2R4ZWR5oZLXD0+Dp4dD+2BRJj42DLT6GrZysw=

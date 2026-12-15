@@ -45,7 +45,7 @@ export class GetHotspotAnalysisRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The process PID.
+   * The process ID.
    * 
    * @example
    * 1657494

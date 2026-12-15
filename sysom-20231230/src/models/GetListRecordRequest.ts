@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetListRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the specified analysis record.
+   * The ID of the analysis record.
    * 
    * @example
    * xxxxxxxxx-f37b-478d-87f6-2259ed8766bf
@@ -19,6 +19,13 @@ export class GetListRecordRequest extends $dara.Model {
    * 5
    */
   current?: number;
+  /**
+   * @remarks
+   * **[Deprecated]** This parameter is deprecated.
+   * 
+   * @example
+   * 123
+   */
   customId?: number;
   /**
    * @remarks

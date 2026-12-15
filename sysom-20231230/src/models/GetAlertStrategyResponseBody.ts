@@ -18,7 +18,7 @@ export class GetAlertStrategyResponseBodyDataStrategy extends $dara.Model {
   destinations?: any;
   /**
    * @remarks
-   * The list of anomaly items that receive alerts.
+   * The list of anomaly items that trigger alerts.
    * 
    * @example
    * Node CPU usage detection
@@ -89,7 +89,7 @@ export class GetAlertStrategyResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The K8s labels.
+   * The k8s labels.
    */
   k8sLabel?: boolean;
   /**
@@ -164,7 +164,7 @@ export class GetAlertStrategyResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * - If `code == Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault information.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success

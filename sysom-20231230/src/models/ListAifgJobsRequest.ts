@@ -23,7 +23,9 @@ export class ListAifgJobsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor. A non-empty value indicates that more data is available.
+   * The pagination cursor.
+   * 
+   * > A non-empty value indicates that more data is available.
    * 
    * @example
    * c2f78a783f49457caba6bace6f6f79e4

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVmcoreDiagnosisTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of past days for which to query tasks. Maximum value: 30.
+   * The number of past days for which tasks are queried. The maximum value is 30.
    * 
    * This parameter is required.
    * 

@@ -13,7 +13,7 @@ export class ListDiagnosisRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of items per page.
    * 
    * @example
    * 10
@@ -21,10 +21,10 @@ export class ListDiagnosisRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The diagnostic parameters. Different diagnostic types require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.
+   * The diagnostic parameters. Different diagnostic types require different parameters. You can use this field to filter records that match specific parameter values.
    * 
    * @example
-   * [{\\"key\\":\\"region\\",\\"value\\":\\"cn-beijing\\"}]
+   * [{\"key\":\"region\",\"value\":\"cn-beijing\"}]
    */
   params?: string;
   /**
@@ -37,9 +37,7 @@ export class ListDiagnosisRequest extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The execution status of the diagnostic task.
-   * 
-   * Valid values:
+   * The execution status of the diagnostic task. Valid values:
    * - **Ready**: Ready.
    * - **Running**: Running.
    * - **Success**: Succeeded.

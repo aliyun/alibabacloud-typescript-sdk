@@ -76,7 +76,7 @@ export class ListPodsOfInstanceResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The maximum number of records returned in this request.
+   * The maximum number of records returned by this request.
    * 
    * @example
    * 42

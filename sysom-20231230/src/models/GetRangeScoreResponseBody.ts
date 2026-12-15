@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetRangeScoreResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The point in time.
+   * The timestamp.
    * 
    * @example
    * 1725797727754
@@ -56,8 +56,8 @@ export class GetRangeScoreResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -72,7 +72,7 @@ export class GetRangeScoreResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error message of the request.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * ""
@@ -88,7 +88,7 @@ export class GetRangeScoreResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total data volume.
+   * The total number of data entries.
    * 
    * @example
    * 2

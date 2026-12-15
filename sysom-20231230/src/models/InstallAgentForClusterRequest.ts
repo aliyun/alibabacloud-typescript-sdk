@@ -23,7 +23,7 @@ export class InstallAgentForClusterRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > Pass the ID of the ACK cluster for this parameter.
+   * > You must specify the ID of an ACK cluster.
    * 
    * @example
    * c9d7f3fc3d42942afbcb65c1100ffb19d
@@ -39,7 +39,7 @@ export class InstallAgentForClusterRequest extends $dara.Model {
   configId?: string;
   /**
    * @remarks
-   * The canary release environment.
+   * The grayscale configuration.
    * 
    * @example
    * {"type":"numeric","config":{"value":2}}

@@ -21,7 +21,7 @@ export class GetHotfixTaskResponseBodyDataJobs extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The hotfix status.
+   * The status of the hotfix.
    * 
    * @example
    * CONFLICT
@@ -114,7 +114,7 @@ export class GetHotfixTaskResponseBodyData extends $dara.Model {
   jobs?: GetHotfixTaskResponseBodyDataJobs[];
   /**
    * @remarks
-   * The operation type of the task.
+   * The type of the task operation.
    * 
    * @example
    * Install
@@ -176,8 +176,8 @@ export class GetHotfixTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If `code` is `Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+   * - If `code` is `Success`, the authorization succeeds.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
    * 
    * @example
    * Success

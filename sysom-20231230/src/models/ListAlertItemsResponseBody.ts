@@ -7,7 +7,7 @@ export class ListAlertItemsResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * - If `code == Success`, the authorization is successful.
-   * - Other status codes indicate authorization failure. If authorization fails, check the `message` field for detailed error messages.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
    * 
    * @example
    * Success
@@ -21,15 +21,15 @@ export class ListAlertItemsResponseBody extends $dara.Model {
    * {
    *     "NODE": {
    *       "Saturation": [
-   *         "Node CPU utilization detection",
-   *         "Node kernel-mode CPU utilization detection",
-   *         "Node softirq CPU utilization detection",
+   *         "Node CPU usage detection",
+   *         "Node kernel-mode CPU usage detection",
+   *         "Node softirq CPU usage detection",
    *         "Node memory usage detection",
    *         "Node kernel memory usage detection",
    *         "Node file descriptor usage detection",
    *         "Node root file system usage detection",
    *         "Node cgroup leak detection",
-   *         "Node socket usage detection",
+   *         "Node sockets usage detection",
    *         "Node TCP memory usage detection"
    *       ],
    *       "Latency": [
@@ -50,7 +50,7 @@ export class ListAlertItemsResponseBody extends $dara.Model {
    *     "POD": {
    *       "Saturation": [
    *         "Pod memory usage detection",
-   *         "Pod CPU utilization detection"
+   *         "Pod CPU usage detection"
    *       ],
    *       "Errors": [
    *         "Pod CPU throttling detection",
@@ -63,7 +63,7 @@ export class ListAlertItemsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
+   * - If `code` is `Success`, this field is empty.
    * - Otherwise, this field contains the request error message.
    * 
    * @example

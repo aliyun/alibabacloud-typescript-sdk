@@ -36,8 +36,8 @@ export class GetGpuClusterTopologyResponseBodyDataData extends $dara.Model {
    *           "style": {
    *             "lineWidth": "0.01",
    *             "opacity": "1",
-   *             "selectedStyle": "\\"{\\\\\\"opacity\\\\\\": 1, \\\\\\"lineWidth\\\\\\": 1}\\"",
-   *             "stroke": "#e94242\\n"
+   *             "selectedStyle": "\"{\\\"opacity\\\": 1, \\\"lineWidth\\\": 1}\"",
+   *             "stroke": "#e94242\n"
    *           }
    *         }
    *       ]
@@ -45,7 +45,7 @@ export class GetGpuClusterTopologyResponseBodyDataData extends $dara.Model {
   edges?: any;
   /**
    * @remarks
-   * The node data in the topology structure.
+   * The node data in the topology data.
    * 
    * @example
    * "nodes": [
@@ -176,7 +176,7 @@ export class GetGpuClusterTopologyResponseBodyData extends $dara.Model {
 export class GetGpuClusterTopologyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
+   * The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
    * 
    * @example
    * Fail/Success

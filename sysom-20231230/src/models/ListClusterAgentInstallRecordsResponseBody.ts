@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClusterAgentInstallRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The component configuration ID.
+   * The ID of the component configuration.
    * 
    * @example
    * f0078fbb-4213-11f0-a19b-00163e4ae208
@@ -13,7 +13,7 @@ export class ListClusterAgentInstallRecordsResponseBodyData extends $dara.Model 
   agentConfigId?: string;
   /**
    * @remarks
-   * The component configuration name.
+   * The name of the component configuration.
    * 
    * @example
    * 123
@@ -47,7 +47,7 @@ export class ListClusterAgentInstallRecordsResponseBodyData extends $dara.Model 
   grayscaleConfig?: string;
   /**
    * @remarks
-   * The component ID.
+   * The plug-in ID.
    * 
    * @example
    * 74a86327-3170-412c-8e67-da3389ec56a9
@@ -116,8 +116,8 @@ export class ListClusterAgentInstallRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success`: The authorization succeeded.
-   * - Other status codes: The authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+   * - If the value is `Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -125,14 +125,14 @@ export class ListClusterAgentInstallRecordsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   data?: ListClusterAgentInstallRecordsResponseBodyData[];
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error message.
+   * - If the value of `code` is `Success`, this field is empty.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * success
@@ -140,7 +140,7 @@ export class ListClusterAgentInstallRecordsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The total number of query results.
+   * The total number of queried entries.
    * 
    * @example
    * 42

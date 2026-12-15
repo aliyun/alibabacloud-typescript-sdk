@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetDiagnosisResultRequest extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic task ID.
+   * The ID of the diagnostic task.
    * 
    * This parameter is required.
    * 

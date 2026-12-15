@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetListGpuClusterRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region to query.
+   * The ID of the target region.
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class GetListGpuClusterRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The time range to query. Unit: milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
+   * The time range for the query, in milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
    * 
    * @example
    * [1757820000, 1757823600]

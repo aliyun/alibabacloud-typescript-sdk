@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UninstallAgentForClusterResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The task ID. You can use this task ID to call the GetAgentTasK operation to query the execution status of the task.
+   * The task ID.
+   * You can call GetAgentTasK by using this task ID to query the execution status of the task.
    * 
    * @example
    * 049ea0609515414b9e19c3389d7ba638
@@ -44,8 +45,8 @@ export class UninstallAgentForClusterResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization was successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -53,14 +54,14 @@ export class UninstallAgentForClusterResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: UninstallAgentForClusterResponseBodyData;
   /**
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * SysomOpenAPIException: SysomOpenAPI.NotAuthorizedInstance Instance 21 is not authorized

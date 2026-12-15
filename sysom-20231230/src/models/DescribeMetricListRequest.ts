@@ -21,7 +21,7 @@ export class DescribeMetricListRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The metric name.
+   * The name of the metric.
    * 
    * @example
    * sysom_cpu_graph

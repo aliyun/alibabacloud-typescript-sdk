@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateFuncSwitchRecordRequestParamsArgs extends $dara.Model {
   /**
    * @remarks
-   * The configuration process.
+   * The process to configure.
    * 
    * @example
    * java
@@ -13,7 +13,7 @@ export class UpdateFuncSwitchRecordRequestParamsArgs extends $dara.Model {
   addCmd?: string;
   /**
    * @remarks
-   * The ONCPU tracing switch.
+   * The on-CPU tracing switch.
    * 
    * @example
    * true
@@ -21,7 +21,7 @@ export class UpdateFuncSwitchRecordRequestParamsArgs extends $dara.Model {
   cpu?: string;
   /**
    * @remarks
-   * The start duration, in seconds (s).
+   * The duration, in seconds.
    * 
    * @example
    * 3600
@@ -45,7 +45,7 @@ export class UpdateFuncSwitchRecordRequestParamsArgs extends $dara.Model {
   locks?: string;
   /**
    * @remarks
-   * The tracing cycle.
+   * The tracing period.
    * 
    * @example
    * -1
@@ -61,7 +61,7 @@ export class UpdateFuncSwitchRecordRequestParamsArgs extends $dara.Model {
   mem?: string;
   /**
    * @remarks
-   * The process PID.
+   * The process ID.
    * 
    * @example
    * 1243

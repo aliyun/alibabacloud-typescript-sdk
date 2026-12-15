@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHealthPercentageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The health level of the node or pod.
+   * The health level of the node or Pod.
    * 
    * @example
    * health
@@ -13,7 +13,7 @@ export class GetHealthPercentageResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The quantity.
+   * The count.
    * 
    * @example
    * 1
@@ -46,8 +46,8 @@ export class GetHealthPercentageResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization was successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field to obtain the detailed fault information.
    * 
    * @example
    * SysomOpenAPI.ServerError

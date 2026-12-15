@@ -23,7 +23,7 @@ export class UninstallAgentForClusterRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > This parameter must be set to the ID of an ACK cluster.
+   * > You must specify the ID of an ACK cluster.
    * 
    * @example
    * c822f83bb45994ddbac9326b4c2f04f35

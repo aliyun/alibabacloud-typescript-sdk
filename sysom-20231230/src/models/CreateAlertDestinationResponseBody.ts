@@ -21,7 +21,7 @@ export class CreateAlertDestinationResponseBodyDataParams extends $dara.Model {
   phone?: string;
   /**
    * @remarks
-   * The secret key of the bot.
+   * The secret key of the chatbot.
    * 
    * @example
    * SECxxx
@@ -29,7 +29,7 @@ export class CreateAlertDestinationResponseBodyDataParams extends $dara.Model {
   sec?: string;
   /**
    * @remarks
-   * The webhook URL of the bot.
+   * The webhook URL of the chatbot.
    * 
    * @example
    * https://oapi.dingtalk.com/robot/send?access_token=xxx
@@ -102,7 +102,7 @@ export class CreateAlertDestinationResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The push target. Currently, only DingTalk bots are supported.
+   * The push target. Currently, only DingTalk chatbots are supported.
    * 
    * @example
    * dingtalk

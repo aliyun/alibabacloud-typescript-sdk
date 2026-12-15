@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateClusterVpcEndpointConnectionRequest extends $dara.Model {
   /**
    * @remarks
-   * The ACK cluster ID.
+   * The ID of the ACK cluster.
    * 
    * This parameter is required.
    * 

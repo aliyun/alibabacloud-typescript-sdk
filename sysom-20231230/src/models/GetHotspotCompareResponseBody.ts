@@ -130,12 +130,12 @@ export class GetHotspotCompareResponseBodyData extends $dara.Model {
   flame?: GetHotspotCompareResponseBodyDataFlame;
   /**
    * @remarks
-   * The hot spot time series 1.
+   * The first hot spot time series.
    */
   seriesInstance1?: GetHotspotCompareResponseBodyDataSeriesInstance1;
   /**
    * @remarks
-   * The hot spot time series 2.
+   * The second hot spot time series.
    */
   seriesInstance2?: GetHotspotCompareResponseBodyDataSeriesInstance2;
   static names(): { [key: string]: string } {
@@ -204,9 +204,7 @@ export class GetHotspotCompareResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
-   * - true: The API call was successful.
-   * - false: The API call failed.
+   * Indicates whether the API call is successful. Valid values: true: The API call is successful. false: The API call failed.
    * 
    * @example
    * true

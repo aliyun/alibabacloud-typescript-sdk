@@ -15,7 +15,7 @@ export class ListInstancesEcsInfoListRequest extends $dara.Model {
   infoType?: string;
   /**
    * @remarks
-   * Specifies the instance ID to filter the Agent installation status of the specified instance.
+   * Filters the agent installation status for the specified instance.
    * 
    * @example
    * i-bp118piqcio9tiwgh84b
@@ -31,7 +31,7 @@ export class ListInstancesEcsInfoListRequest extends $dara.Model {
   managedType?: string;
   /**
    * @remarks
-   * Specifies the component ID to filter the instance information list for the corresponding component.
+   * Filters the list of instance information for the specified component.
    * 
    * @example
    * 74a86327-3170-412c-8e67-da3389ec56a9
@@ -39,7 +39,7 @@ export class ListInstancesEcsInfoListRequest extends $dara.Model {
   pluginId?: string;
   /**
    * @remarks
-   * The region used to filter instances.
+   * Filters instances by region.
    * 
    * This parameter is required.
    * 

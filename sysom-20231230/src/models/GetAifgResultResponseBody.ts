@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAifgResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic results.
+   * The diagnostic result.
    * 
    * @example
    * success
@@ -24,7 +24,7 @@ export class GetAifgResultResponseBodyData extends $dara.Model {
    * The root data status.
    * 
    * @example
-   * success
+   * Success
    */
   status?: string;
   /**

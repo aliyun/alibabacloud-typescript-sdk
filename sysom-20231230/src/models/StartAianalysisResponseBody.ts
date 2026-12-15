@@ -43,7 +43,7 @@ export class StartAIAnalysisResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: StartAIAnalysisResponseBodyData;
   /**

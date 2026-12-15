@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class StartAIAnalysisRequest extends $dara.Model {
   /**
    * @remarks
-   * The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.
+   * The analysis tool. This parameter is not required when you call the operation by using OpenAPI.
    * 
    * @example
    * gp/pyki/analysis
@@ -13,7 +13,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   analysisTool?: string;
   /**
    * @remarks
-   * The data richness.
+   * The data enrichment.
    */
   analysisParams?: string[];
   /**
@@ -26,7 +26,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   channel?: string;
   /**
    * @remarks
-   * The process name. This parameter is optional.
+   * The process names. This parameter is optional.
    * 
    * @example
    * python_test
@@ -34,7 +34,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   comms?: string;
   /**
    * @remarks
-   * The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.
+   * The creator. This parameter is not required when you call the operation by using OpenAPI.
    * 
    * @example
    * 445333
@@ -50,7 +50,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.
+   * The instance type. This parameter is not required when you call the operation by using OpenAPI.
    * 
    * @example
    * ip/sn/hostname
@@ -74,12 +74,15 @@ export class StartAIAnalysisRequest extends $dara.Model {
   iterationMod?: string;
   /**
    * @remarks
-   * The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.
+   * The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).
+   * 
+   * @example
+   * [5,14]
    */
   iterationRange?: number[];
   /**
    * @remarks
-   * The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).
+   * The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.
    * 
    * @example
    * 2421,36547,10043
@@ -95,9 +98,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The AI Infra analysis duration.
-   * Unit: milliseconds.
-   * Default value: 2000.
+   * The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.
    * 
    * @example
    * 2000
@@ -105,7 +106,7 @@ export class StartAIAnalysisRequest extends $dara.Model {
   timeout?: number;
   /**
    * @remarks
-   * The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.
+   * The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.
    * 
    * @example
    * 123423414

@@ -215,7 +215,7 @@ export class ListAllInstancesResponseBodyData extends $dara.Model {
    * The resource group name.
    * 
    * @example
-   * xxxx
+   * Sample resource group
    */
   resourceGroupName?: string;
   /**
@@ -223,8 +223,6 @@ export class ListAllInstancesResponseBodyData extends $dara.Model {
    * The running status of the instance. Valid values:
    * - **Running**: The instance is running.
    * - **Offline**: The instance is offline.
-   * 
-   * 
    * 
    * > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
    * 
@@ -324,7 +322,7 @@ export class ListAllInstancesResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error message.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * instance not exists
@@ -332,9 +330,9 @@ export class ListAllInstancesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The pagination cursor.
+   * The pagination token.
    * 
-   * > A non-empty value indicates that more data is available.
+   * > If this parameter is not empty, more data is available.
    * 
    * @example
    * c2f78a783f49457caba6bace6f6f79e4

@@ -13,7 +13,7 @@ export class ListPodsOfInstanceRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The current page number (starting from 1).
+   * The current page number, starting from 1.
    * 
    * @example
    * 1

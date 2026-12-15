@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateCopilotResponseRequest extends $dara.Model {
   /**
    * @remarks
-   * The input parameter for the Copilot LLM service. Refer to the standard LLM API input parameter dict, convert it to a string, and pass it to llmParamString.
+   * Specifies the input parameters for the Copilot LLM service. Convert the standard LLM API input parameter dictionary to a string and assign it to llmParamString.
    * 
    * @example
-   * "{\\"model\\":\\"Qwen-7B-Chat\\",\\"temperature\\":0.9,\\"max_tokens\\":1000,\\"top_p\\":1,\\"frequency_penalty\\":0.0,\\"presence_penalty\\":0.6,\\"messages\\":[{\\"role\\":\\"user\\",\\"content\\":\\"I am an OS engineer\\"},{\\"role\\":\\"assistant\\",\\"content\\":\\"Hello. I am an AI language model, happy to help you. What can I do for you?\\"},{\\"role\\":\\"user\\",\\"content\\":\\"Do you know what Alinux is?\\"}]}"
+   * "{\"model\":\"Qwen-7B-Chat\",\"temperature\":0.9,\"max_tokens\":1000,\"top_p\":1,\"frequency_penalty\":0.0,\"presence_penalty\":0.6,\"messages\":[{\"role\":\"user\",\"content\":\"I am an OS engineer\"},{\"role\":\"assistant\",\"content\":\"Hello. I am an AI language model, and I am happy to help you. How can I assist you?\"},{\"role\":\"user\",\"content\":\"Do you know what Alinux is?\"}]}"
    */
   llmParamString?: string;
   static names(): { [key: string]: string } {

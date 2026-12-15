@@ -51,12 +51,12 @@ export class GetHotSpotUniqListRequest extends $dara.Model {
   table?: string;
   /**
    * @remarks
-   * The identifier flag.
+   * The flag.
    * 
    * This parameter is required.
    * 
    * @example
-   * The default value must be "flag", which specifies the field to query
+   * The default value must be "flag", which is the field to query
    */
   uniq?: string;
   static names(): { [key: string]: string } {

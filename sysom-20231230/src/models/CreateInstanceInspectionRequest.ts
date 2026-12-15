@@ -13,7 +13,7 @@ export class CreateInstanceInspectionRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The anomaly items.
+   * The exception items.
    */
   items?: string[];
   /**

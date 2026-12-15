@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetVmcoreDiagnosisTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * This parameter is required.
    * 

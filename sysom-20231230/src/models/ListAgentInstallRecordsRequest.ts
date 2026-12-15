@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentInstallRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number. Pages start from page 1.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAgentInstallRecordsRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * The instance ID. If you specify this parameter, only the Agent installation records for the specified instance are returned.
+   * Filters the installation records by instance ID.
    * 
    * @example
    * i-bp118piqcio9tiwgh84b
@@ -29,7 +29,7 @@ export class ListAgentInstallRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The Agent ID. If you specify this parameter, only the installation records for the specified Agent are returned. You can use this parameter together with the plugin_version parameter.
+   * Filters the installation records by agent ID. You can use this parameter together with the plugin_version parameter.
    * 
    * @example
    * 74a86327-3170-412c-8e67-da3389ec56a9
@@ -37,7 +37,7 @@ export class ListAgentInstallRecordsRequest extends $dara.Model {
   pluginId?: string;
   /**
    * @remarks
-   * The Agent version. This parameter cannot be used alone. Use it together with the plugin_id parameter to filter the installation records for a specific version of the specified Agent.
+   * Filters the installation records by agent version. This parameter cannot be used alone and must be used together with the plugin_id parameter.
    * 
    * @example
    * 3.4.0-1
@@ -53,7 +53,7 @@ export class ListAgentInstallRecordsRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The status used to filter component installation records.
+   * Filters the component installation records by status.
    * 
    * @example
    * Installed

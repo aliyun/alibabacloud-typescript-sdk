@@ -25,7 +25,7 @@ export class UpdateClusterAgentConfigRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The ID of the component configuration to be installed on the cluster.
+   * The ID of the component configuration to install on the cluster.
    * 
    * This parameter is required.
    * 

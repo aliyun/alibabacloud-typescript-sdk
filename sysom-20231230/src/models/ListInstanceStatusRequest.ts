@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number (starting from 1). This field is present when pagination is used.
+   * The current page number for pagination. Pages start from 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListInstanceStatusRequest extends $dara.Model {
   instance?: string;
   /**
    * @remarks
-   * The number of entries per page. Default value: 10.
+   * The number of entries to return per page. Default value: 10.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class ListInstanceStatusRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The instance status used to filter the instance list. If this parameter is specified, only instances in the specified status are returned.
+   * Filters the instance list by status. If this parameter is specified, only instances in the specified status are returned.
    * 
    * @example
    * Running

@@ -21,7 +21,7 @@ export class CreateAlertDestinationRequestParams extends $dara.Model {
   phone?: string;
   /**
    * @remarks
-   * The secret key of the bot.
+   * The secret key of the chatbot.
    * 
    * @example
    * SECxxx
@@ -29,7 +29,7 @@ export class CreateAlertDestinationRequestParams extends $dara.Model {
   sec?: string;
   /**
    * @remarks
-   * The webhook URL of the bot.
+   * The webhook URL of the chatbot.
    * 
    * @example
    * https://oapi.dingtalk.com/robot/send?access_token=xxx
@@ -65,7 +65,7 @@ export class CreateAlertDestinationRequestParams extends $dara.Model {
 export class CreateAlertDestinationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the IM bot.
+   * The ID of the IM chatbot.
    * 
    * @example
    * 0ab724ba952448eab4b5ed7ebe1d51ab
@@ -73,7 +73,7 @@ export class CreateAlertDestinationRequest extends $dara.Model {
   appId?: string;
   /**
    * @remarks
-   * The secret key of the IM bot.
+   * The secret key of the IM chatbot.
    * 
    * @example
    * cmxjamd2a2MwbzAweHgqZ2U4TH55RjNOP0RUOy8tVVo
@@ -81,12 +81,12 @@ export class CreateAlertDestinationRequest extends $dara.Model {
   appSecret?: string;
   /**
    * @remarks
-   * The ID of the group.
+   * The group ID.
    */
   groupId?: string[];
   /**
    * @remarks
-   * Specifies whether the IM bot is enabled.
+   * Specifies whether the IM chatbot is enabled.
    * 
    * @example
    * true
@@ -115,7 +115,7 @@ export class CreateAlertDestinationRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The push target. Currently, only DingTalk bots are supported.
+   * The push target. Currently, only DingTalk chatbots are supported.
    * 
    * @example
    * dingtalk

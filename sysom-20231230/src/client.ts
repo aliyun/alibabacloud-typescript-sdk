@@ -34,14 +34,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+   * Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
    * 
    * @remarks
-   * >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-   * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
-   * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
-   * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
-   * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+   * >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+   * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+   * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+   * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+   * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
    * 
    * @param request - AuthDiagnosisRequest
    * @param headers - map
@@ -82,14 +82,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+   * Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
    * 
    * @remarks
-   * >Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-   * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
-   * - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
-   * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
-   * - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+   * >Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+   * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
+   * - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
+   * - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
+   * - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
    * 
    * @param request - AuthDiagnosisRequest
    * @returns AuthDiagnosisResponse
@@ -101,7 +101,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether resources such as clusters and nodes support the current configuration.
+   * Checks whether resources (clusters and nodes) support the current configuration.
    * 
    * @remarks
    * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
@@ -157,7 +157,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether resources such as clusters and nodes support the current configuration.
+   * Checks whether resources (clusters and nodes) support the current configuration.
    * 
    * @remarks
    * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
@@ -172,10 +172,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether target instances are supported by SysOM.
+   * Checks whether the target instance is supported by SysOM.
    * 
    * @remarks
-   * The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - CheckInstanceSupportRequest
    * @param headers - map
@@ -212,10 +212,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks whether target instances are supported by SysOM.
+   * Checks whether the target instance is supported by SysOM.
    * 
    * @remarks
-   * The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - CheckInstanceSupportRequest
    * @returns CheckInstanceSupportResponse
@@ -227,7 +227,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the CPU high agent streaming SSE interface.
+   * Streams responses from the high CPU agent.
    * 
    * @param request - CpuHighAgentStreamResponseRequest
    * @param headers - map
@@ -274,7 +274,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the CPU high agent streaming SSE interface.
+   * Streams responses from the high CPU agent.
    * 
    * @param request - CpuHighAgentStreamResponseRequest
    * @param headers - map
@@ -307,7 +307,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the CPU high agent streaming SSE interface.
+   * Streams responses from the high CPU agent.
    * 
    * @param request - CpuHighAgentStreamResponseRequest
    * @returns CpuHighAgentStreamResponseResponse
@@ -505,8 +505,8 @@ export default class Client extends OpenApi {
    * Creates a VPC endpoint connection for a cluster.
    * 
    * @remarks
-   * - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
-   * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+   * - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+   * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
    * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
    * 
    * @param request - CreateClusterVpcEndpointConnectionRequest
@@ -551,8 +551,8 @@ export default class Client extends OpenApi {
    * Creates a VPC endpoint connection for a cluster.
    * 
    * @remarks
-   * - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
-   * - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+   * - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+   * - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
    * - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
    * 
    * @param request - CreateClusterVpcEndpointConnectionRequest
@@ -683,7 +683,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+   * Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
    * 
    * @param request - CreateVmcoreDiagnosisTaskRequest
    * @param headers - map
@@ -732,7 +732,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+   * Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
    * 
    * @param request - CreateVmcoreDiagnosisTaskRequest
    * @returns CreateVmcoreDiagnosisTaskResponse
@@ -838,7 +838,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an alert policy for push alerting.
+   * Deletes an alert push policy.
    * 
    * @param request - DeleteAlertStrategyRequest
    * @param headers - map
@@ -871,7 +871,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an alert policy for push alerting.
+   * Deletes an alert push policy.
    * 
    * @param request - DeleteAlertStrategyRequest
    * @returns DeleteAlertStrategyResponse
@@ -886,11 +886,11 @@ export default class Client extends OpenApi {
    * Deletes a specified Copilot session.
    * 
    * @remarks
-   * - You can delete only the sessions of the current user.
-   * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
-   * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
-   * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
-   * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+   * - You can only delete sessions that belong to the current user.
+   * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+   * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+   * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+   * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
    * 
    * @param request - DeleteCopilotSessionRequest
    * @param headers - map
@@ -930,11 +930,11 @@ export default class Client extends OpenApi {
    * Deletes a specified Copilot session.
    * 
    * @remarks
-   * - You can delete only the sessions of the current user.
-   * - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
-   * - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
-   * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
-   * - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+   * - You can only delete sessions that belong to the current user.
+   * - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
+   * - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
+   * - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
+   * - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
    * 
    * @param request - DeleteCopilotSessionRequest
    * @returns DeleteCopilotSessionResponse
@@ -946,10 +946,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries metric data.
+   * Queries metrics.
    * 
    * @remarks
-   * The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - DescribeMetricListRequest
    * @param headers - map
@@ -994,10 +994,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries metric data.
+   * Queries metrics.
    * 
    * @remarks
-   * The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - DescribeMetricListRequest
    * @returns DescribeMetricListResponse
@@ -1009,11 +1009,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the response result from the Copilot service.
+   * Retrieves the response from the Copilot service.
    * 
    * @remarks
-   * - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+   * - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+   * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
    * 
    * @param request - GenerateCopilotResponseRequest
    * @param headers - map
@@ -1046,11 +1046,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the response result from the Copilot service.
+   * Retrieves the response from the Copilot service.
    * 
    * @remarks
-   * - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+   * - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+   * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
    * 
    * @param request - GenerateCopilotResponseRequest
    * @returns GenerateCopilotResponseResponse
@@ -1062,12 +1062,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a streaming SSE interface for the OS Copilot service.
+   * Calls the streaming Copilot service API.
    * 
    * @remarks
-   * - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+   * - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
    * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+   * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
    * 
    * @param request - GenerateCopilotStreamResponseRequest
    * @param headers - map
@@ -1114,12 +1114,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a streaming SSE interface for the OS Copilot service.
+   * Calls the streaming Copilot service API.
    * 
    * @remarks
-   * - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+   * - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
    * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+   * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
    * 
    * @param request - GenerateCopilotStreamResponseRequest
    * @param headers - map
@@ -1152,12 +1152,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Provides a streaming SSE interface for the OS Copilot service.
+   * Calls the streaming Copilot service API.
    * 
    * @remarks
-   * - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+   * - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
    * - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+   * - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
    * 
    * @param request - GenerateCopilotStreamResponseRequest
    * @returns GenerateCopilotStreamResponseResponse
@@ -1169,7 +1169,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries AI Infra analysis results.
+   * Retrieves the AI Infra analysis results.
    * 
    * @param request - GetAIQueryResultRequest
    * @param headers - map
@@ -1202,7 +1202,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries AI Infra analysis results.
+   * Retrieves the AI Infra analysis results.
    * 
    * @param request - GetAIQueryResultRequest
    * @returns GetAIQueryResultResponse
@@ -1214,7 +1214,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+   * Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
    * 
    * @param request - GetAbnormalEventsCountRequest
    * @param headers - map
@@ -1275,7 +1275,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+   * Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
    * 
    * @param request - GetAbnormalEventsCountRequest
    * @returns GetAbnormalEventsCountResponse
@@ -1493,10 +1493,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the URL for diagnostic results.
+   * Retrieves the URL of the diagnostic result.
    * 
    * @remarks
-   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
    * 
    * @param request - GetAifgUrlRequest
    * @param headers - map
@@ -1529,10 +1529,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the URL for diagnostic results.
+   * Retrieves the URL of the diagnostic result.
    * 
    * @remarks
-   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
    * 
    * @param request - GetAifgUrlRequest
    * @returns GetAifgUrlResponse
@@ -1544,7 +1544,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the information of a specified alert contact.
+   * Retrieves the information about a specified alert contact.
    * 
    * @param request - GetAlertDestinationRequest
    * @param headers - map
@@ -1577,7 +1577,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the information of a specified alert contact.
+   * Retrieves the information about a specified alert contact.
    * 
    * @param request - GetAlertDestinationRequest
    * @returns GetAlertDestinationResponse
@@ -1589,7 +1589,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a user alert based on the policy ID.
+   * Retrieves an alert policy for a user based on the policy ID.
    * 
    * @param request - GetAlertStrategyRequest
    * @param headers - map
@@ -1622,7 +1622,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a user alert based on the policy ID.
+   * Retrieves an alert policy for a user based on the policy ID.
    * 
    * @param request - GetAlertStrategyRequest
    * @returns GetAlertStrategyResponse
@@ -1634,7 +1634,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves configuration information by configuration name.
+   * Retrieves the configuration information based on the configuration name.
    * 
    * @param request - GetConfigByNameRequest
    * @param headers - map
@@ -1683,7 +1683,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves configuration information by configuration name.
+   * Retrieves the configuration information based on the configuration name.
    * 
    * @param request - GetConfigByNameRequest
    * @returns GetConfigByNameResponse
@@ -1743,10 +1743,10 @@ export default class Client extends OpenApi {
    * Retrieves the Copilot session and execution status.
    * 
    * @remarks
-   * - You can query only the sessions of the current user, one session at a time.
-   * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
-   * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
-   * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+   * - You can only query sessions of the current user, one session at a time.
+   * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+   * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+   * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
    * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
    * 
    * @param request - GetCopilotSessionRequest
@@ -1777,10 +1777,10 @@ export default class Client extends OpenApi {
    * Retrieves the Copilot session and execution status.
    * 
    * @remarks
-   * - You can query only the sessions of the current user, one session at a time.
-   * - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
-   * - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
-   * - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+   * - You can only query sessions of the current user, one session at a time.
+   * - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+   * - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
+   * - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
    * - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
    * 
    * @param request - GetCopilotSessionRequest
@@ -1793,10 +1793,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries hotfixes and compatible packages for CVEs.
+   * Queries the hotfixes and compatible packages for CVEs.
    * 
    * @remarks
-   * Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+   * Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
    * 
    * @param request - GetCveHotfixRequest
    * @param headers - map
@@ -1833,10 +1833,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries hotfixes and compatible packages for CVEs.
+   * Queries the hotfixes and compatible packages for CVEs.
    * 
    * @remarks
-   * Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+   * Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
    * 
    * @param request - GetCveHotfixRequest
    * @returns GetCveHotfixResponse
@@ -1848,10 +1848,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves diagnostic results.
+   * Retrieves the diagnostic results.
    * 
    * @remarks
-   * The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
    * 
    * @param request - GetDiagnosisResultRequest
    * @param headers - map
@@ -1884,10 +1884,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves diagnostic results.
+   * Retrieves the diagnostic results.
    * 
    * @remarks
-   * The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+   * The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
    * 
    * @param request - GetDiagnosisResultRequest
    * @returns GetDiagnosisResultResponse
@@ -1902,9 +1902,9 @@ export default class Client extends OpenApi {
    * Retrieves the list of parameters for a GPU cluster.
    * 
    * @remarks
-   * After you install the component for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+   * After the component is installed for the target ACK cluster:
+   * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetGpuClusterArgsOptionsRequest
    * @param headers - map
@@ -1944,9 +1944,9 @@ export default class Client extends OpenApi {
    * Retrieves the list of parameters for a GPU cluster.
    * 
    * @remarks
-   * After you install the component for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+   * After the component is installed for the target ACK cluster:
+   * 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetGpuClusterArgsOptionsRequest
    * @returns GetGpuClusterArgsOptionsResponse
@@ -1958,12 +1958,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of GPU cluster alerts.
+   * Retrieves a list of GPU cluster alerts.
    * 
    * @remarks
-   * After you install the component for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+   * After the component is installed for the target ACK cluster:
+   * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
    * 
    * @param request - GetGpuClusterListAlarmRecordRequest
    * @param headers - map
@@ -2024,12 +2024,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of GPU cluster alerts.
+   * Retrieves a list of GPU cluster alerts.
    * 
    * @remarks
-   * After you install the component for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+   * After the component is installed for the target ACK cluster:
+   * 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
    * 
    * @param request - GetGpuClusterListAlarmRecordRequest
    * @returns GetGpuClusterListAlarmRecordResponse
@@ -2045,7 +2045,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * After you install the component for the target ACK cluster:
-   * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
    * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetGpuClusterTopologyRequest
@@ -2111,7 +2111,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * After you install the component for the target ACK cluster:
-   * 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
    * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetGpuClusterTopologyRequest
@@ -2124,7 +2124,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the health status distribution of nodes or pods over a specified time period.
+   * Retrieves the proportion of node and Pod health statuses over a specified period.
    * 
    * @param request - GetHealthPercentageRequest
    * @param headers - map
@@ -2169,7 +2169,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the health status distribution of nodes or pods over a specified time period.
+   * Retrieves the proportion of node and Pod health statuses over a specified period.
    * 
    * @param request - GetHealthPercentageRequest
    * @returns GetHealthPercentageResponse
@@ -2181,7 +2181,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the number of nodes or node Pods in a cluster.
+   * Retrieves the number of nodes or pods in a cluster.
    * 
    * @param request - GetHostCountRequest
    * @param headers - map
@@ -2226,7 +2226,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the number of nodes or node Pods in a cluster.
+   * Retrieves the number of nodes or pods in a cluster.
    * 
    * @param request - GetHostCountRequest
    * @returns GetHostCountResponse
@@ -2238,7 +2238,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of a specific field under an instance.
+   * Retrieves a list of fields for an instance.
    * 
    * @param request - GetHotSpotUniqListRequest
    * @param headers - map
@@ -2291,7 +2291,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of a specific field under an instance.
+   * Retrieves a list of fields for an instance.
    * 
    * @param request - GetHotSpotUniqListRequest
    * @returns GetHotSpotUniqListResponse
@@ -2354,7 +2354,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves hot spot analysis results.
+   * Retrieves hotspot analysis results.
    * 
    * @param request - GetHotspotAnalysisRequest
    * @param headers - map
@@ -2407,7 +2407,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves hot spot analysis results.
+   * Retrieves hotspot analysis results.
    * 
    * @param request - GetHotspotAnalysisRequest
    * @returns GetHotspotAnalysisResponse
@@ -2419,7 +2419,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of a hot spot comparison trace.
+   * Retrieves the hot spot comparison tracking results.
    * 
    * @param request - GetHotspotCompareRequest
    * @param headers - map
@@ -2488,7 +2488,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the results of a hot spot comparison trace.
+   * Retrieves the hot spot comparison tracking results.
    * 
    * @param request - GetHotspotCompareRequest
    * @returns GetHotspotCompareResponse
@@ -2500,7 +2500,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of hot spot instances.
+   * Retrieves a list of hot spot instances.
    * 
    * @param request - GetHotspotInstanceListRequest
    * @param headers - map
@@ -2541,7 +2541,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of hot spot instances.
+   * Retrieves a list of hot spot instances.
    * 
    * @param request - GetHotspotInstanceListRequest
    * @returns GetHotspotInstanceListResponse
@@ -2553,7 +2553,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the PID list of a specified instance.
+   * Retrieves the list of PIDs for an instance.
    * 
    * @param request - GetHotspotPidListRequest
    * @param headers - map
@@ -2598,7 +2598,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the PID list of a specified instance.
+   * Retrieves the list of PIDs for an instance.
    * 
    * @param request - GetHotspotPidListRequest
    * @returns GetHotspotPidListResponse
@@ -2675,7 +2675,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a SysOM inspection report.
+   * Retrieves the SysOM inspection report.
    * 
    * @param request - GetInspectionReportRequest
    * @param headers - map
@@ -2708,7 +2708,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a SysOM inspection report.
+   * Retrieves the SysOM inspection report.
    * 
    * @param request - GetInspectionReportRequest
    * @returns GetInspectionReportResponse
@@ -2769,12 +2769,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of GPU clusters.
+   * Retrieves a list of GPU clusters.
    * 
    * @remarks
-   * After you install components for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+   * After you install the component for the target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetListGpuClusterRequest
    * @param headers - map
@@ -2811,12 +2811,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of GPU clusters.
+   * Retrieves a list of GPU clusters.
    * 
    * @remarks
-   * After you install components for the target ACK cluster:
-   * 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
-   * 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+   * After you install the component for the target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetListGpuClusterRequest
    * @returns GetListGpuClusterResponse
@@ -2829,6 +2829,11 @@ export default class Client extends OpenApi {
 
   /**
    * Retrieves a list of AI Infra analysis records.
+   * 
+   * @remarks
+   * After you install the component for the target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
    * 
    * @param request - GetListRecordRequest
    * @param headers - map
@@ -2879,6 +2884,11 @@ export default class Client extends OpenApi {
   /**
    * Retrieves a list of AI Infra analysis records.
    * 
+   * @remarks
+   * After you install the component for the target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
+   * 
    * @param request - GetListRecordRequest
    * @returns GetListRecordResponse
    */
@@ -2889,7 +2899,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+   * Queries the proportion of node or pod anomalies in a cluster within a specified time range.
    * 
    * @param request - GetProblemPercentageRequest
    * @param headers - map
@@ -2934,7 +2944,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+   * Queries the proportion of node or pod anomalies in a cluster within a specified time range.
    * 
    * @param request - GetProblemPercentageRequest
    * @returns GetProblemPercentageResponse
@@ -3056,7 +3066,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the feature module configuration.
+   * Retrieves the configuration of feature modules.
    * 
    * @remarks
    * This operation retrieves the service configuration status.
@@ -3106,7 +3116,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the feature module configuration.
+   * Retrieves the configuration of feature modules.
    * 
    * @remarks
    * This operation retrieves the service configuration status.
@@ -3121,7 +3131,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution status and diagnostic result of a diagnostic task by task ID.
+   * Queries the execution status and diagnostic results of a task based on the task ID.
    * 
    * @param request - GetVmcoreDiagnosisTaskRequest
    * @param headers - map
@@ -3154,7 +3164,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution status and diagnostic result of a diagnostic task by task ID.
+   * Queries the execution status and diagnostic results of a task based on the task ID.
    * 
    * @param request - GetVmcoreDiagnosisTaskRequest
    * @returns GetVmcoreDiagnosisTaskResponse
@@ -3169,10 +3179,10 @@ export default class Client extends OpenApi {
    * Initializes SysOM to ensure that the service-linked role exists.
    * 
    * @remarks
-   * Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
-   * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+   * Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+   * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
    * > 
-   * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+   * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
    * 
    * @param request - InitialSysomRequest
    * @param headers - map
@@ -3212,10 +3222,10 @@ export default class Client extends OpenApi {
    * Initializes SysOM to ensure that the service-linked role exists.
    * 
    * @remarks
-   * Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
-   * - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+   * Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
+   * - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
    * > 
-   * > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+   * > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
    * 
    * @param request - InitialSysomRequest
    * @returns InitialSysomResponse
@@ -3227,10 +3237,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs an agent on a specified instance.
+   * Installs an agent on specified instances.
    * 
    * @remarks
-   * Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+   * Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - InstallAgentRequest
    * @param headers - map
@@ -3275,10 +3285,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs an agent on a specified instance.
+   * Installs an agent on specified instances.
    * 
    * @remarks
-   * Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+   * Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - InstallAgentRequest
    * @returns InstallAgentResponse
@@ -3290,12 +3300,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs a component on an ACK cluster.
+   * Installs a component for a cluster.
    * 
    * @remarks
-   * After you install a component on the target ACK cluster:
-   * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
-   * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+   * After you install a component for a target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - InstallAgentForClusterRequest
    * @param headers - map
@@ -3344,12 +3354,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs a component on an ACK cluster.
+   * Installs a component for a cluster.
    * 
    * @remarks
-   * After you install a component on the target ACK cluster:
-   * 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
-   * 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+   * After you install a component for a target ACK cluster:
+   * 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+   * 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
    * 
    * @param request - InstallAgentForClusterRequest
    * @returns InstallAgentForClusterResponse
@@ -3364,7 +3374,7 @@ export default class Client extends OpenApi {
    * Installs an agent on a specified instance.
    * 
    * @remarks
-   * Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+   * Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - InstallAgentWithTypeRequest
    * @param headers - map
@@ -3420,7 +3430,7 @@ export default class Client extends OpenApi {
    * Installs an agent on a specified instance.
    * 
    * @remarks
-   * Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+   * Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - InstallAgentWithTypeRequest
    * @returns InstallAgentWithTypeResponse
@@ -3432,10 +3442,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs CVE hotfixes asynchronously on the specified instances.
+   * Installs CVE hotfixes asynchronously on specified instances.
    * 
    * @remarks
-   * Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+   * The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
    * 
    * @param request - InstallHotfixRequest
    * @param headers - map
@@ -3472,10 +3482,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Installs CVE hotfixes asynchronously on the specified instances.
+   * Installs CVE hotfixes asynchronously on specified instances.
    * 
    * @remarks
-   * Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+   * The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
    * 
    * @param request - InstallHotfixRequest
    * @returns InstallHotfixResponse
@@ -3487,7 +3497,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates an anomaly diagnosis.
+   * Initiates diagnostics for exception items.
    * 
    * @param request - InvokeAnomalyDiagnosisRequest
    * @param headers - map
@@ -3520,7 +3530,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates an anomaly diagnosis.
+   * Initiates diagnostics for exception items.
    * 
    * @param request - InvokeAnomalyDiagnosisRequest
    * @returns InvokeAnomalyDiagnosisResponse
@@ -3532,14 +3542,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a diagnostic task.
+   * Initiates a diagnosis.
    * 
    * @remarks
-   * The following requirements must be met to diagnose a target ECS instance:
-   * - The target ECS instance status must be Running.
-   * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
-   * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
-   * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+   * The following requirements apply to diagnosing a target ECS instance:
+   * - The target ECS instance must be in the Running state.
+   * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+   * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+   * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
    * 
    * @param request - InvokeDiagnosisRequest
    * @param headers - map
@@ -3580,14 +3590,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Initiates a diagnostic task.
+   * Initiates a diagnosis.
    * 
    * @remarks
-   * The following requirements must be met to diagnose a target ECS instance:
-   * - The target ECS instance status must be Running.
-   * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
-   * - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
-   * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+   * The following requirements apply to diagnosing a target ECS instance:
+   * - The target ECS instance must be in the Running state.
+   * - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
+   * - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+   * - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
    * 
    * @param request - InvokeDiagnosisRequest
    * @returns InvokeDiagnosisResponse
@@ -3599,7 +3609,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+   * Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
    * 
    * @param request - ListAbnormalyEventsRequest
    * @param headers - map
@@ -3672,7 +3682,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+   * Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
    * 
    * @param request - ListAbnormalyEventsRequest
    * @returns ListAbnormalyEventsResponse
@@ -3684,7 +3694,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the installation records of an Agent.
+   * Lists the installation records of agents.
    * 
    * @param request - ListAgentInstallRecordsRequest
    * @param headers - map
@@ -3741,7 +3751,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the installation records of an Agent.
+   * Lists the installation records of agents.
    * 
    * @param request - ListAgentInstallRecordsRequest
    * @returns ListAgentInstallRecordsResponse
@@ -3753,7 +3763,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of Agents.
+   * Retrieves a list of agents.
    * 
    * @param request - ListAgentsRequest
    * @param headers - map
@@ -3798,7 +3808,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of Agents.
+   * Retrieves a list of agents.
    * 
    * @param request - ListAgentsRequest
    * @returns ListAgentsResponse
@@ -3810,10 +3820,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of diagnostic tasks.
+   * Queries a list of diagnostic tasks.
    * 
    * @remarks
-   * This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+   * This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
    * 
    * @param request - ListAifgJobsRequest
    * @param headers - map
@@ -3866,10 +3876,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of diagnostic tasks.
+   * Queries a list of diagnostic tasks.
    * 
    * @remarks
-   * This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+   * This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
    * 
    * @param request - ListAifgJobsRequest
    * @returns ListAifgJobsResponse
@@ -3881,7 +3891,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of alert contacts.
+   * Retrieves the list of alert contacts.
    * 
    * @param request - ListAlertDestinationsRequest
    * @param headers - map
@@ -3930,7 +3940,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of alert contacts.
+   * Retrieves the list of alert contacts.
    * 
    * @param request - ListAlertDestinationsRequest
    * @returns ListAlertDestinationsResponse
@@ -3977,7 +3987,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all alert policies for pushing alerts.
+   * Retrieves all alert notification policies for the user.
    * 
    * @param request - ListAlertStrategiesRequest
    * @param headers - map
@@ -4026,7 +4036,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all alert policies for pushing alerts.
+   * Retrieves all alert notification policies for the user.
    * 
    * @param request - ListAlertStrategiesRequest
    * @returns ListAlertStrategiesResponse
@@ -4038,7 +4048,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of managed and unmanaged instances along with their details.
+   * Retrieves a list of managed and unmanaged instances along with their details.
    * 
    * @param request - ListAllInstancesRequest
    * @param headers - map
@@ -4103,7 +4113,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of managed and unmanaged instances along with their details.
+   * Retrieves a list of managed and unmanaged instances along with their details.
    * 
    * @param request - ListAllInstancesRequest
    * @returns ListAllInstancesResponse
@@ -4180,7 +4190,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all managed clusters for the current user.
+   * Queries all managed clusters of the current user.
    * 
    * @param request - ListClustersRequest
    * @param headers - map
@@ -4237,7 +4247,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all managed clusters for the current user.
+   * Queries all managed clusters of the current user.
    * 
    * @param request - ListClustersRequest
    * @returns ListClustersResponse
@@ -4249,11 +4259,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on the persisted history messages and events in a specified session with paging.
+   * Performs a paging query for the persisted historical messages and events in a specified session.
    * 
    * @remarks
-   * - You can query only the sessions of the current user.
-   * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+   * - Only sessions of the current user are supported.
+   * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
    * 
    * @param request - ListCopilotSessionMessagesRequest
    * @param headers - map
@@ -4306,11 +4316,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query on the persisted history messages and events in a specified session with paging.
+   * Performs a paging query for the persisted historical messages and events in a specified session.
    * 
    * @remarks
-   * - You can query only the sessions of the current user.
-   * - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+   * - Only sessions of the current user are supported.
+   * - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
    * 
    * @param request - ListCopilotSessionMessagesRequest
    * @returns ListCopilotSessionMessagesResponse
@@ -4322,14 +4332,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the sessions of the current user and supports filtering by session source or scheduled task.
+   * Queries the sessions of the current user, and supports filtering by session source or scheduled task.
    * 
    * @remarks
    * - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
-   * - If agentId is not specified, the aggregated session list of the current user is queried.
-   * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
-   * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
-   * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+   * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+   * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+   * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+   * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
    * 
    * @param request - ListCopilotSessionsRequest
    * @param headers - map
@@ -4378,14 +4388,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the sessions of the current user and supports filtering by session source or scheduled task.
+   * Queries the sessions of the current user, and supports filtering by session source or scheduled task.
    * 
    * @remarks
    * - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
-   * - If agentId is not specified, the aggregated session list of the current user is queried.
-   * - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
-   * - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
-   * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+   * - If agentId is not specified, the system queries the aggregated sessions of the current user.
+   * - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
+   * - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
+   * - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
    * 
    * @param request - ListCopilotSessionsRequest
    * @returns ListCopilotSessionsResponse
@@ -4458,7 +4468,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the health status list of cluster nodes or pods within a specified time range.
+   * Retrieves the health status list of cluster nodes and pods within a specified time period.
    * 
    * @param request - ListInstanceHealthRequest
    * @param headers - map
@@ -4511,7 +4521,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the health status list of cluster nodes or pods within a specified time range.
+   * Retrieves the health status list of cluster nodes and pods within a specified time period.
    * 
    * @param request - ListInstanceHealthRequest
    * @returns ListInstanceHealthResponse
@@ -4523,7 +4533,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all values of a specific type of instance information.
+   * Retrieves all values of a specified instance information type.
    * 
    * @param request - ListInstanceInfoRequest
    * @param headers - map
@@ -4580,7 +4590,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves all values of a specific type of instance information.
+   * Retrieves all values of a specified instance information type.
    * 
    * @param request - ListInstanceInfoRequest
    * @returns ListInstanceInfoResponse
@@ -4595,7 +4605,7 @@ export default class Client extends OpenApi {
    * Retrieves the instance status.
    * 
    * @remarks
-   * Retrieves the list of machines managed by SysOM.
+   * This operation retrieves the list of machines managed by SysOM.
    * 
    * @param request - ListInstanceStatusRequest
    * @param headers - map
@@ -4647,7 +4657,7 @@ export default class Client extends OpenApi {
    * Retrieves the instance status.
    * 
    * @remarks
-   * Retrieves the list of machines managed by SysOM.
+   * This operation retrieves the list of machines managed by SysOM.
    * 
    * @param request - ListInstanceStatusRequest
    * @returns ListInstanceStatusResponse
@@ -4659,10 +4669,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of managed instances.
+   * Retrieves a list of instances.
    * 
    * @remarks
-   * This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListInstancesRequest
    * @param headers - map
@@ -4715,10 +4725,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of managed instances.
+   * Retrieves a list of instances.
    * 
    * @remarks
-   * This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListInstancesRequest
    * @returns ListInstancesResponse
@@ -4730,10 +4740,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+   * Retrieves a list of ECS information, such as tags and public IP addresses.
    * 
    * @remarks
-   * The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListInstancesEcsInfoListRequest
    * @param headers - map
@@ -4782,10 +4792,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+   * Retrieves a list of ECS information, such as tags and public IP addresses.
    * 
    * @remarks
-   * The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListInstancesEcsInfoListRequest
    * @returns ListInstancesEcsInfoListResponse
@@ -4797,10 +4807,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about managed and unmanaged instances, including ECS information.
+   * Retrieves information about managed and unmanaged instances, including ECS instance details.
    * 
    * @remarks
-   * The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * 
+   * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
    * 
    * @param tmpReq - ListInstancesWithEcsInfoRequest
    * @param headers - map
@@ -4895,14 +4907,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves information about managed and unmanaged instances, including ECS information.
+   * Retrieves information about managed and unmanaged instances, including ECS instance details.
    * 
    * @remarks
-   * The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * 
+   * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
    * 
    * @param request - ListInstancesWithEcsInfoRequest
    * @returns ListInstancesWithEcsInfoResponse
    */
+  // Deprecated
   async listInstancesWithEcsInfo(request: $_model.ListInstancesWithEcsInfoRequest): Promise<$_model.ListInstancesWithEcsInfoResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
@@ -4910,10 +4925,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of instances for plug-in installation, update, or uninstallation.
+   * Queries the list of instances for plugin installation, update, or uninstallation.
    * 
    * @remarks
-   * The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListPluginsInstancesRequest
    * @param headers - map
@@ -4970,10 +4985,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of instances for plug-in installation, update, or uninstallation.
+   * Queries the list of instances for plugin installation, update, or uninstallation.
    * 
    * @remarks
-   * The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+   * The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
    * 
    * @param request - ListPluginsInstancesRequest
    * @returns ListPluginsInstancesResponse
@@ -4985,7 +5000,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of pods in a cluster or instance.
+   * Queries the pods in a cluster or an instance.
    * 
    * @param request - ListPodsOfInstanceRequest
    * @param headers - map
@@ -5030,7 +5045,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of pods in a cluster or instance.
+   * Queries the pods in a cluster or an instance.
    * 
    * @param request - ListPodsOfInstanceRequest
    * @returns ListPodsOfInstanceResponse
@@ -5045,7 +5060,7 @@ export default class Client extends OpenApi {
    * Lists all regions with managed instances.
    * 
    * @remarks
-   * This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+   * This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5073,7 +5088,7 @@ export default class Client extends OpenApi {
    * Lists all regions with managed instances.
    * 
    * @remarks
-   * This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+   * This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
    * @returns ListRegionsResponse
    */
   async listRegions(): Promise<$_model.ListRegionsResponse> {
@@ -5083,7 +5098,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of historical down diagnosis tasks.
+   * Queries the list of historical downtime diagnostics.
    * 
    * @param request - ListVmcoreDiagnosisTaskRequest
    * @param headers - map
@@ -5116,7 +5131,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of historical down diagnosis tasks.
+   * Queries the list of historical downtime diagnostics.
    * 
    * @param request - ListVmcoreDiagnosisTaskRequest
    * @returns ListVmcoreDiagnosisTaskResponse
@@ -5131,7 +5146,7 @@ export default class Client extends OpenApi {
    * Asynchronously queries the CVE hotfix status on the specified instances.
    * 
    * @remarks
-   * Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+   * Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
    * 
    * @param request - QueryHotfixStatusRequest
    * @param headers - map
@@ -5171,7 +5186,7 @@ export default class Client extends OpenApi {
    * Asynchronously queries the CVE hotfix status on the specified instances.
    * 
    * @remarks
-   * Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+   * Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
    * 
    * @param request - QueryHotfixStatusRequest
    * @returns QueryHotfixStatusResponse
@@ -5280,10 +5295,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an AI Infra differential analysis.
+   * Initiates AI Infra differential analysis.
    * 
    * @remarks
-   * Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+   * Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
    * 
    * @param request - StartAIDiffAnalysisRequest
    * @param headers - map
@@ -5320,10 +5335,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Starts an AI Infra differential analysis.
+   * Initiates AI Infra differential analysis.
    * 
    * @remarks
-   * Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+   * Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
    * 
    * @param request - StartAIDiffAnalysisRequest
    * @returns StartAIDiffAnalysisResponse
@@ -5398,10 +5413,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a specified version of a component.
+   * Uninstalls a component of a specified version.
    * 
    * @remarks
-   * Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UninstallAgentRequest
    * @param headers - map
@@ -5442,10 +5457,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a specified version of a component.
+   * Uninstalls a component of a specified version.
    * 
    * @remarks
-   * Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UninstallAgentRequest
    * @returns UninstallAgentResponse
@@ -5510,10 +5525,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a specified version of a component.
+   * Uninstalls the specified version of a component.
    * 
    * @remarks
-   * Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UninstallAgentWithTypeRequest
    * @param headers - map
@@ -5558,10 +5573,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uninstalls a specified version of a component.
+   * Uninstalls the specified version of a component.
    * 
    * @remarks
-   * Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UninstallAgentWithTypeRequest
    * @returns UninstallAgentWithTypeResponse
@@ -5573,10 +5588,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously uninstalls a CVE hotfix from a specified instance.
+   * Asynchronously uninstalls CVE hotfixes from specified instances.
    * 
    * @remarks
-   * Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+   * Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
    * 
    * @param request - UninstallHotfixRequest
    * @param headers - map
@@ -5613,10 +5628,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Asynchronously uninstalls a CVE hotfix from a specified instance.
+   * Asynchronously uninstalls CVE hotfixes from specified instances.
    * 
    * @remarks
-   * Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+   * Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
    * 
    * @param request - UninstallHotfixRequest
    * @returns UninstallHotfixResponse
@@ -5628,10 +5643,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a component.
+   * Updates the component configuration.
    * 
    * @remarks
-   * After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+   * After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
    * 
    * @param request - UpdateAgentConfigRequest
    * @param headers - map
@@ -5672,10 +5687,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the configuration of a component.
+   * Updates the component configuration.
    * 
    * @remarks
-   * After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+   * After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
    * 
    * @param request - UpdateAgentConfigRequest
    * @returns UpdateAgentConfigResponse
@@ -5688,6 +5703,9 @@ export default class Client extends OpenApi {
 
   /**
    * Updates an alert contact.
+   * 
+   * @remarks
+   * 、
    * 
    * @param request - UpdateAlertDestinationRequest
    * @param headers - map
@@ -5754,6 +5772,9 @@ export default class Client extends OpenApi {
   /**
    * Updates an alert contact.
    * 
+   * @remarks
+   * 、
+   * 
    * @param request - UpdateAlertDestinationRequest
    * @returns UpdateAlertDestinationResponse
    */
@@ -5764,7 +5785,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of a push alert policy.
+   * Updates the status of an alert push policy.
    * 
    * @param request - UpdateAlertEnabledRequest
    * @param headers - map
@@ -5801,7 +5822,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the status of a push alert policy.
+   * Updates the status of an alert push policy.
    * 
    * @param request - UpdateAlertEnabledRequest
    * @returns UpdateAlertEnabledResponse
@@ -5931,7 +5952,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Only sessions of the current user can be modified.
-   * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+   * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
    * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
    * - Archiving retains the history. After a session is restored, you can continue to send messages.
    * 
@@ -5974,7 +5995,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * - Only sessions of the current user can be modified.
-   * - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+   * - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
    * - You can modify the title when an active execution is in progress, but you cannot modify the session status.
    * - Archiving retains the history. After a session is restored, you can continue to send messages.
    * 
@@ -5988,7 +6009,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+   * Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
    * 
    * @param request - UpdateEventsAttentionRequest
    * @param headers - map
@@ -6029,7 +6050,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+   * Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
    * 
    * @param request - UpdateEventsAttentionRequest
    * @returns UpdateEventsAttentionResponse
@@ -6044,8 +6065,8 @@ export default class Client extends OpenApi {
    * Updates the configuration of a service feature module.
    * 
    * @remarks
-   * - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+   * - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+   * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
    * 
    * @param tmpReq - UpdateFuncSwitchRecordRequest
    * @param headers - map
@@ -6095,8 +6116,8 @@ export default class Client extends OpenApi {
    * Updates the configuration of a service feature module.
    * 
    * @remarks
-   * - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
-   * - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+   * - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+   * - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
    * 
    * @param request - UpdateFuncSwitchRecordRequest
    * @returns UpdateFuncSwitchRecordResponse
@@ -6108,7 +6129,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the component configurations of an instance.
+   * Updates the component configuration of an instance.
    * 
    * @param request - UpdateInstanceAgentConfigRequest
    * @param headers - map
@@ -6149,7 +6170,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the component configurations of an instance.
+   * Updates the component configuration of an instance.
    * 
    * @param request - UpdateInstanceAgentConfigRequest
    * @returns UpdateInstanceAgentConfigResponse
@@ -6161,10 +6182,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an installed component to a specified version.
+   * Updates the version of an installed component to a specified version.
    * 
    * @remarks
-   * Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
    * 
    * @param request - UpgradeAgentRequest
    * @param headers - map
@@ -6205,10 +6226,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an installed component to a specified version.
+   * Updates the version of an installed component to a specified version.
    * 
    * @remarks
-   * Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
    * 
    * @param request - UpgradeAgentRequest
    * @returns UpgradeAgentResponse
@@ -6273,10 +6294,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the version of an installed component to a specified version.
+   * Updates the version of an installed component to the specified version.
    * 
    * @remarks
-   * Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UpgradeAgentWithTypeRequest
    * @param headers - map
@@ -6321,10 +6342,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the version of an installed component to a specified version.
+   * Updates the version of an installed component to the specified version.
    * 
    * @remarks
-   * Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+   * This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
    * 
    * @param request - UpgradeAgentWithTypeRequest
    * @returns UpgradeAgentWithTypeResponse

@@ -36,7 +36,7 @@ export class UpdateAgentConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If `code == Success`, the authorization is successful.
+   * - `code == Success` indicates that the authorization is successful.
    * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
@@ -51,8 +51,8 @@ export class UpdateAgentConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error message.
+   * - If code is Success, this field is empty.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

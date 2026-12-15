@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotspotInstanceListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The field names.
+   * The column names.
    */
   columns?: string[];
   /**
    * @remarks
-   * The instance list.
+   * The list of instances.
    */
   values?: string[];
   static names(): { [key: string]: string } {

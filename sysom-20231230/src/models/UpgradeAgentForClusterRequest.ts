@@ -23,7 +23,7 @@ export class UpgradeAgentForClusterRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * > Pass the ID of the ACK cluster for this parameter.
+   * > Specify the ID of an ACK cluster.
    * 
    * @example
    * c1c187fd513cb41a19876bac0e6b05212

@@ -21,7 +21,7 @@ export class GetListRecordResponseBodyData extends $dara.Model {
   analysisTime?: string;
   /**
    * @remarks
-   * The parameters for the AI job analysis.
+   * The analysis parameters for the AI job.
    * 
    * @example
    * timeout=2000 ms
@@ -32,7 +32,7 @@ export class GetListRecordResponseBodyData extends $dara.Model {
    * The analysis failure log.
    * 
    * @example
-   * Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for \\"e59ce870-dbd4-4c44-a814-174ac6ab5bcf\\" \\"[\\"118534\\"]\\"!
+   * Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for \"e59ce870-dbd4-4c44-a814-174ac6ab5bcf\" \"[\"118534\"]\"!
    */
   failedLog?: string;
   /**
@@ -88,7 +88,7 @@ export class GetListRecordResponseBody extends $dara.Model {
   data?: GetListRecordResponseBodyData[];
   /**
    * @remarks
-   * The status code description.
+   * The description of the status code.
    * 
    * @example
    * ""

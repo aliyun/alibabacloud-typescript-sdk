@@ -5,22 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertStrategiesResponseBodyDataStrategy extends $dara.Model {
   /**
    * @remarks
-   * The list of clusters that receive alerts.
+   * The collection of clusters that receive alerts.
    */
   clusters?: string[];
   /**
    * @remarks
-   * The alert contacts and the list of policy destinations.
+   * The list of alert contacts and policy destinations.
    */
   destinations?: number[];
   /**
    * @remarks
-   * The list of anomaly items that trigger alerts.
+   * The list of anomaly items that receive alerts.
    */
   items?: string[];
   /**
    * @remarks
-   * The list of alert levels.
+   * The collection of alert levels.
    */
   levels?: string[];
   static names(): { [key: string]: string } {
@@ -89,7 +89,7 @@ export class ListAlertStrategiesResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Specifies whether Kubernetes labels are required.
+   * Indicates whether Kubernetes labels are required.
    */
   k8sLabel?: boolean;
   /**
@@ -164,7 +164,7 @@ export class ListAlertStrategiesResponseBody extends $dara.Model {
    * @remarks
    * The status code.
    * - If `code == Success`, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -172,12 +172,12 @@ export class ListAlertStrategiesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The returned results.
    */
   data?: ListAlertStrategiesResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of returned records.
+   * The maximum number of results returned.
    * 
    * @example
    * 20
@@ -186,8 +186,8 @@ export class ListAlertStrategiesResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If the value of `code` is `Success`, this field is empty.
-   * - Otherwise, this field contains the error message of the request.
+   * - If `code == Success`, this field is empty.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * success

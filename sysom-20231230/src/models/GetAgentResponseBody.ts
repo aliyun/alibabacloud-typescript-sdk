@@ -13,7 +13,7 @@ export class GetAgentResponseBodyDataVersions extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The installation script for this agent version.
+   * The installation script for the agent version.
    * 
    * @example
    * sysom.sh install
@@ -21,7 +21,7 @@ export class GetAgentResponseBodyDataVersions extends $dara.Model {
   installScript?: string;
   /**
    * @remarks
-   * The uninstallation script for this agent version.
+   * The uninstallation script for the agent version.
    * 
    * @example
    * sysom.sh uninstall
@@ -29,7 +29,7 @@ export class GetAgentResponseBodyDataVersions extends $dara.Model {
   uninstallScript?: string;
   /**
    * @remarks
-   * The time when the agent version was last updated.
+   * The time when the agent version was updated.
    * 
    * @example
    * 2024-09-14T20:46:08
@@ -37,7 +37,7 @@ export class GetAgentResponseBodyDataVersions extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The upgrade script for this agent version.
+   * The update script for the agent version.
    * 
    * @example
    * sysom.sh upgrade
@@ -45,7 +45,7 @@ export class GetAgentResponseBodyDataVersions extends $dara.Model {
   upgradeScript?: string;
   /**
    * @remarks
-   * The version number of the agent.
+   * The agent version number.
    * 
    * @example
    * 3.4.0-1
@@ -93,7 +93,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the component.
+   * The component description.
    * 
    * @example
    * SysOM Agent
@@ -109,7 +109,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the component.
+   * The component name.
    * 
    * @example
    * SysOM
@@ -117,7 +117,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The supported architecture.
+   * The supported architectures.
    * 
    * @example
    * x86
@@ -133,7 +133,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time when the component was last updated.
+   * The update time.
    * 
    * @example
    * 2024-09-14T20:46:08
@@ -141,7 +141,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The version information of the component.
+   * The component version information.
    */
   versions?: GetAgentResponseBodyDataVersions[];
   static names(): { [key: string]: string } {
@@ -185,7 +185,7 @@ export class GetAgentResponseBodyData extends $dara.Model {
 export class GetAgentResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, which can be used for end-to-end diagnostics.
+   * The request ID. You can use this ID for end-to-end diagnostics.
    * 
    * @example
    * 2024-09-14T20:46:08
@@ -194,8 +194,8 @@ export class GetAgentResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -210,7 +210,7 @@ export class GetAgentResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error information of the request.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * SysomOpenAPIException: SysomOpenAPI.InvalidParameter Invalid params, should be json string or dict

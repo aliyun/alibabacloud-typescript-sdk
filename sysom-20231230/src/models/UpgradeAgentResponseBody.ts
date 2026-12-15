@@ -43,9 +43,9 @@ export class UpgradeAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status code. Valid values:
-   * - Success: The authorization is successful.
-   * - Other values indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * The status code.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -59,8 +59,8 @@ export class UpgradeAgentResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If code is Success, this field is empty.
-   * - Otherwise, this field contains the error information of the request.
+   * - If `code == Success`, this field is empty.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * SysomOpenAPIException: SysomOpenAPI.InvalidParameter Invalid params, should be json string or dict

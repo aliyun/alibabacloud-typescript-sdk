@@ -21,7 +21,7 @@ export class UpdateAlertDestinationRequestParams extends $dara.Model {
   phone?: string;
   /**
    * @remarks
-   * The secret of the chatbot.
+   * The chatbot secret.
    * 
    * @example
    * SECxxx
@@ -94,7 +94,7 @@ export class UpdateAlertDestinationRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * Specifies whether the contact is an IM chatbot.
+   * Specifies whether the chatbot is an IM chatbot.
    * 
    * @example
    * true

@@ -29,7 +29,7 @@ export class ListAgentInstallRecordsResponseBodyData extends $dara.Model {
   pluginId?: string;
   /**
    * @remarks
-   * The plug-in version.
+   * The plugin version.
    * 
    * @example
    * 3.4.0-1
@@ -94,8 +94,8 @@ export class ListAgentInstallRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success
@@ -103,14 +103,14 @@ export class ListAgentInstallRecordsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The returned results.
    */
   data?: ListAgentInstallRecordsResponseBodyData[];
   /**
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error information of the request.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom

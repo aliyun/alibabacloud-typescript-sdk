@@ -13,7 +13,7 @@ export class GetAlertDestinationResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The alert contact ID.
+   * The ID of the alert contact.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class GetAlertDestinationResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The alert contact name.
+   * The name of the alert contact.
    * 
    * @example
    * name1
@@ -56,7 +56,7 @@ export class GetAlertDestinationResponseBodyData extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 1234123412352311
@@ -109,8 +109,8 @@ export class GetAlertDestinationResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault message.
+   * - `code == Success`: Authorization succeeded.
+   * - Other status codes: Authorization failed. Check the `message` field for the detailed fault message.
    * 
    * @example
    * Success or Sysom.ServerError
@@ -125,7 +125,7 @@ export class GetAlertDestinationResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - Otherwise, this field contains the error message of the request.
    * 
    * @example
    * SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom
@@ -133,7 +133,7 @@ export class GetAlertDestinationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 2D693121-C925-5154-8DF6-C09A8B369822

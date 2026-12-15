@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateEventsAttentionResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The updated attention level value.
+   * The updated attention level.
    * 
    * @example
    * 1
@@ -44,8 +44,8 @@ export class UpdateEventsAttentionResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
    * 
    * @example
    * Success

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHotspotTrackingResponseBodyDataFlame extends $dara.Model {
   /**
    * @remarks
-   * The list of field names.
+   * The list of column names.
    */
   columns?: string[];
   /**
@@ -45,7 +45,7 @@ export class GetHotspotTrackingResponseBodyDataFlame extends $dara.Model {
 export class GetHotspotTrackingResponseBodyDataSeries extends $dara.Model {
   /**
    * @remarks
-   * The list of field names.
+   * The list of column names.
    */
   columns?: string[];
   /**
@@ -85,25 +85,55 @@ export class GetHotspotTrackingResponseBodyDataSeries extends $dara.Model {
 export class GetHotspotTrackingResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * The name of the pod to query.
+   * 
+   * @example
+   * sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+   */
+  cgroup?: string;
+  /**
+   * @remarks
    * The flame graph data.
    */
   flame?: GetHotspotTrackingResponseBodyDataFlame;
   /**
    * @remarks
-   * The data list.
+   * The pod scope for the query.
+   * 
+   * @example
+   * all
+   */
+  podScope?: string;
+  /**
+   * @remarks
+   * The list of data.
    */
   series?: GetHotspotTrackingResponseBodyDataSeries;
+  /**
+   * @remarks
+   * The name of the table to query.
+   * 
+   * @example
+   * prof_atp_java
+   */
+  table?: string;
   static names(): { [key: string]: string } {
     return {
+      cgroup: 'cgroup',
       flame: 'flame',
+      podScope: 'podScope',
       series: 'series',
+      table: 'table',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      cgroup: 'string',
       flame: GetHotspotTrackingResponseBodyDataFlame,
+      podScope: 'string',
       series: GetHotspotTrackingResponseBodyDataSeries,
+      table: 'string',
     };
   }
 
@@ -133,7 +163,7 @@ export class GetHotspotTrackingResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GetHotspotTrackingResponseBodyData;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCopilotSessionRequest extends $dara.Model {
   /**
    * @remarks
-   * The session title. The length is 1 to 255 characters.
+   * The session title. The title must be 1 to 255 characters in length.
    * 
    * @example
    * CPU load analysis record

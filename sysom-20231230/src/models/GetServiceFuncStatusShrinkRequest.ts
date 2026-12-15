@@ -15,7 +15,7 @@ export class GetServiceFuncStatusShrinkRequest extends $dara.Model {
   channel?: string;
   /**
    * @remarks
-   * The diagnostic parameters. Different types of diagnostics require different diagnostic parameters. You can use this field to filter records where the parameters match the specified values.
+   * Diagnostic parameters. Different types of diagnostics require different diagnostic parameters. You can use this field to filter records where the parameters match the specified values.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentTaskResponseBodyDataJobs extends $dara.Model {
   /**
    * @remarks
-   * The cause of the task failure. This field returns an error when the task execution fails.
+   * The cause of the task failure. This field is returned when the task execution fails.
    * 
    * @example
    * Deprecated (misused)
@@ -14,7 +14,7 @@ export class GetAgentTaskResponseBodyDataJobs extends $dara.Model {
   /**
    * @remarks
    * The error code for the subtask execution failure. Valid values:
-   * * Empty: The task is executed normally.
+   * * Empty: The task executed normally.
    * * INSTANCE_NOT_SUPPORTED: The instance type is not supported.
    * * INSTANCE_NOT_EXISTS: The instance does not exist.
    * * INSTANCE_RELEASED: The instance is released.
@@ -24,14 +24,14 @@ export class GetAgentTaskResponseBodyDataJobs extends $dara.Model {
    * * AGENT_NOT_INSTALLED: The agent is not installed.
    * * AGENT_SAME_VERSION: The version is the same.
    * * HAS_RUNNING_JOB: A task is running.
-   * * RPM_LOCK_HELD: The RPM lock is occupied.
+   * * RPM_LOCK_HELD: The RPM lock is held.
    * * DISK_SPACE_INSUFFICIENT: Insufficient disk space.
    * * NODE_LOAD_HIGH: The node load is high.
-   * * COMMAND_FAILED: The command execution failed.
-   * * CLIENT_NOT_RUNNING: The Cloud Assistant agent is not running.
-   * * CLIENT_NOT_RESPONSE: The Cloud Assistant agent is not responding.
-   * * DELIVERY_TIMEOUT: The command delivery timed out.
-   * * EXECUTION_TIMEOUT: The command execution timed out.
+   * * COMMAND_FAILED: Command execution failed.
+   * * CLIENT_NOT_RUNNING: The Cloud Assistant Agent is not running.
+   * * CLIENT_NOT_RESPONSE: The Cloud Assistant Agent is not responding.
+   * * DELIVERY_TIMEOUT: Command delivery timed out.
+   * * EXECUTION_TIMEOUT: Command execution timed out.
    * * TASK_CONCURRENCY_LIMIT: The task concurrency limit is reached.
    * 
    * @example
@@ -49,15 +49,15 @@ export class GetAgentTaskResponseBodyDataJobs extends $dara.Model {
    * * The agent is already installed.
    * * The agent is not installed.
    * * The agent version is the same. No upgrade is required.
-   * * A task is running. Please try again later.
-   * * The RPM lock is occupied. Please try again later.
+   * * A task is running. Try again later.
+   * * The RPM lock is held. Try again later.
    * * Insufficient disk space.
-   * * The node load is too high. Please try again later.
-   * * The command execution failed. Please try again later.
-   * * The Cloud Assistant agent is not running.
-   * * The Cloud Assistant agent is not responding.
-   * * The command delivery timed out.
-   * * The command execution timed out.
+   * * The node load is too high. Try again later.
+   * * Command execution failed. Try again later.
+   * * The Cloud Assistant Agent is not running.
+   * * The Cloud Assistant Agent is not responding.
+   * * Command delivery timed out.
+   * * Command execution timed out.
    * * The task concurrency limit is reached.
    * 
    * @example
@@ -106,7 +106,7 @@ export class GetAgentTaskResponseBodyDataJobs extends $dara.Model {
    * The subtask status. Valid values:
    * - Created: The task is created.
    * - Running: The task is running.
-   * - Success: The task is successful.
+   * - Success: The task ran successfully.
    * - Fail: The task failed.
    * 
    * @example
@@ -156,7 +156,7 @@ export class GetAgentTaskResponseBodyData extends $dara.Model {
   jobs?: GetAgentTaskResponseBodyDataJobs[];
   /**
    * @remarks
-   * The running status of the agent task.
+   * The execution status of the agent task.
    * 
    * @example
    * Running
@@ -201,7 +201,7 @@ export class GetAgentTaskResponseBodyData extends $dara.Model {
 export class GetAgentTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, which can be used for end-to-end diagnostics.
+   * The request ID. This ID can be used for end-to-end diagnostics.
    * 
    * @example
    * 2E75336A-0DB2-5263-B201-A6488EC97B50
@@ -210,8 +210,8 @@ export class GetAgentTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If the value of code is Success, the authorization is successful.
-   * - Other status codes indicate that the authorization failed. If the authorization fails, check the message field for the detailed fault message.
+   * - If `code == Success`, the authorization is successful.
+   * - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -225,7 +225,7 @@ export class GetAgentTaskResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If the value of code is Success, this field is empty.
+   * - If `code == Success`, this field is empty.
    * - Otherwise, this field contains the request error message.
    * 
    * @example

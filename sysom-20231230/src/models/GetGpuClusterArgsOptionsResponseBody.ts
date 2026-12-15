@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGpuClusterArgsOptionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code, which is Success or Sysom.ServerError.
+   * The response code. Valid values: Success and Sysom.ServerError.
    * 
    * @example
    * Success  Fail
@@ -13,7 +13,7 @@ export class GetGpuClusterArgsOptionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of the parameter retrieval.
+   * The returned data for the parameter query.
    * 
    * @example
    * ["instance1", "instance2"]
@@ -21,7 +21,7 @@ export class GetGpuClusterArgsOptionsResponseBody extends $dara.Model {
   data?: any;
   /**
    * @remarks
-   * The error message returned when the code is not Success.
+   * The error message returned when the response code is not Success.
    * 
    * @example
    * some error msg while fail，“” if success

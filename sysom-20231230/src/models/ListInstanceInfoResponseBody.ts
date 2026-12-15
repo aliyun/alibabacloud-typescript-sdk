@@ -63,12 +63,12 @@ export class ListInstanceInfoResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The returned results.
    */
   data?: ListInstanceInfoResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of records returned in a single request.
+   * The maximum number of records returned per request.
    * 
    * @example
    * 20
@@ -78,7 +78,7 @@ export class ListInstanceInfoResponseBody extends $dara.Model {
    * @remarks
    * The error message.
    * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the error message of the request.
+   * - Otherwise, this field contains the request error message.
    * 
    * @example
    * success

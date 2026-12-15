@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDiagnosisResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic error code. A value of 0 indicates no error.
+   * The diagnostic error code. A value of 0 indicates no errors.
    * 
    * @example
    * 0
@@ -298,9 +298,7 @@ export class ListDiagnosisResponseBodyData extends $dara.Model {
   serviceName?: string;
   /**
    * @remarks
-   * The execution status of the diagnostic task.
-   * 
-   * Valid values:
+   * The execution status of the diagnostic task. Valid values:
    * - **Ready**: Ready.
    * - **Running**: Running.
    * - **Success**: Succeeded.
@@ -328,7 +326,7 @@ export class ListDiagnosisResponseBodyData extends $dara.Model {
   updatedAt?: string;
   /**
    * @remarks
-   * The URL of the diagnostic details.
+   * The URL for diagnostic details.
    * 
    * @example
    * /diagnose/detail/qe3Z34sa
@@ -378,7 +376,7 @@ export class ListDiagnosisResponseBodyData extends $dara.Model {
 export class ListDiagnosisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID, which can be used for end-to-end diagnostics.
+   * The request ID. It can be used for end-to-end diagnostics.
    * 
    * @example
    * 44841312-7227-55C9-AE03-D59729BFAE38
@@ -387,8 +385,8 @@ export class ListDiagnosisResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - `code == Success` indicates that the authorization is successful.
-   * - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+   * - If `code` is `Success`, the authorization is successful.
+   * - Any other status code indicates that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
    * 
    * @example
    * Success
@@ -402,8 +400,8 @@ export class ListDiagnosisResponseBody extends $dara.Model {
   /**
    * @remarks
    * The error message.
-   * - If `code == Success`, this field is empty.
-   * - Otherwise, this field contains the request error information.
+   * - If `code` is `Success`, this field is empty.
+   * - Otherwise, this field contains the request error message.
    * 
    * This parameter is required.
    * 
@@ -413,7 +411,7 @@ export class ListDiagnosisResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total count.
    * 
    * @example
    * 319

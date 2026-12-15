@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetAbnormalEventsCountResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of abnormal events.
+   * The list of anomaly events.
    */
   eventList?: string[];
   /**
    * @remarks
-   * The type of the abnormality.
+   * The anomaly type.
    * 
    * @example
    * health
@@ -18,7 +18,7 @@ export class GetAbnormalEventsCountResponseBodyData extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The number of abnormalities of this type.
+   * The number of anomalies of the type.
    * 
    * @example
    * 1
@@ -68,7 +68,7 @@ export class GetAbnormalEventsCountResponseBody extends $dara.Model {
   data?: GetAbnormalEventsCountResponseBodyData[];
   /**
    * @remarks
-   * The business error message. This parameter is not empty when success is false.
+   * The business error message. This value is not empty when success is false.
    * 
    * @example
    * result: code=1 msg=(Request failed, status_code != 200)

@@ -6,8 +6,8 @@ export class StartAIDiffAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status code.
-   * - If code is Success, the authorization is successful.
-   * - Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.
+   * - If `code == Success`, the authorization succeeds.
+   * - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
    * 
    * @example
    * Success
@@ -15,7 +15,7 @@ export class StartAIDiffAnalysisResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The AI differential analysis result data.
+   * The result data of the AI differential analysis.
    * 
    * @example
    * "[
@@ -27,9 +27,9 @@ export class StartAIDiffAnalysisResponseBody extends $dara.Model {
    *       before_time_perc: "80%", # Total time percentage of the former
    *       after_time_perc: "23%", # Total time percentage of the latter
    *       time_perc_diff: "-54%",  # Time percentage difference
-   *       before_count: 1, # Total call count of the former
-   *       after_count: 2,  # Total call count of the latter
-   *       count_diff: 1,   # Call count difference
+   *       before_count: 1, # Total calls of the former
+   *       after_count: 2,  # Total calls of the latter
+   *       count_diff: 1,   # Call difference
    *       before_count_perc: "56%", # Total call percentage of the former
    *       after_count_perc: "32%",  # Total call percentage of the latter
    *       count_perc_diff: "44%",   # Call percentage difference
@@ -40,7 +40,7 @@ export class StartAIDiffAnalysisResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The error code description. This field is empty if no error occurs.
+   * The error code description. This field is empty if no errors occur.
    * 
    * @example
    * ""

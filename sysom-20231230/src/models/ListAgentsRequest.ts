@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentsRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number. Pages start from page 1.
+   * The current page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAgentsRequest extends $dara.Model {
   current?: number;
   /**
    * @remarks
-   * Filters plug-ins by plug-in name.
+   * Filters plugins by name.
    * 
    * @example
    * SysOM
@@ -29,7 +29,7 @@ export class ListAgentsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.
+   * Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.
    * 
    * @example
    * control

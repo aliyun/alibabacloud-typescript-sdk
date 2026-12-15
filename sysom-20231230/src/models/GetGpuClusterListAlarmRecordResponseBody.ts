@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The cluster where the alert is triggered.
+   * The cluster where the alert occurred.
    * 
    * @example
    * cluster1
@@ -51,7 +51,7 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
   alarmTask?: string;
   /**
    * @remarks
-   * The date and time when the alert is triggered.
+   * The time when the alert was triggered.
    * 
    * @example
    * 2025-08-22 18:16:25
@@ -72,13 +72,13 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
    *                   "Basic": [
    *                     {
    *                       "value": "1",
-   *                       "key": "Gpu Number\\n"
+   *                       "key": "Gpu Number\n"
    *                     }
    *                   ],
    *                   "Metric": [
    *                     {
    *                       "value": "50",
-   *                       "key": "gpu_util(%)\\n"
+   *                       "key": "gpu_util(%)\n"
    *                     }
    *                   ],
    *                   "Exception": [
@@ -90,7 +90,7 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
    *                 },
    *                 "name": "GPU1",
    *                 "style": {
-   *                   "fill": "#e94242\\n",
+   *                   "fill": "#e94242\n",
    *                   "opacity": "0.1"
    *                 },
    *                 "id": "6cc37fbc"
@@ -116,10 +116,10 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
    *                 }
    *               ]
    *             },
-   *             "name": "i-xxxxxx\\n",
+   *             "name": "i-xxxxxx\n",
    *             "style": {
    *               "fillOpacity": "0.5",
-   *               "fill": "#e94242\\n"
+   *               "fill": "#e94242\n"
    *             },
    *             "id": "975fbcb0"
    *           }
@@ -130,8 +130,8 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
    *             "values": {
    *               "Basic": [
    *                 {
-   *                   "value": "v2.22.3\\n",
-   *                   "key": "NCCL Version\\n"
+   *                   "value": "v2.22.3\n",
+   *                   "key": "NCCL Version\n"
    *                 }
    *               ],
    *               "Metric": [
@@ -151,7 +151,7 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
    *             "style": {
    *               "opacity": "0.1",
    *               "lineWidth": "1",
-   *               "selectedStyle": "\\"{\\\\\\"opacity\\\\\\": 1, \\\\\\"lineWidth\\\\\\": 1}\\"\\n",
+   *               "selectedStyle": "\"{\\\"opacity\\\": 1, \\\"lineWidth\\\": 1}\"\n",
    *               "stroke": "#e94242"
    *             },
    *             "type": "GPU"
@@ -178,7 +178,7 @@ export class GetGpuClusterListAlarmRecordResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The UUID of the cloud account.
+   * The UUID of the Alibaba Cloud account.
    * 
    * @example
    * 1234123412352311
@@ -239,7 +239,7 @@ export class GetGpuClusterListAlarmRecordResponseBody extends $dara.Model {
   data?: GetGpuClusterListAlarmRecordResponseBodyData[];
   /**
    * @remarks
-   * The error message returned when the code is not Success.
+   * The error message returned when the response code is not Success.
    * 
    * @example
    * server error
